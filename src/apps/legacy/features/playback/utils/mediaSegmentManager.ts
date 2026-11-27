@@ -17,6 +17,7 @@ import { MediaSegmentAction } from '../constants/mediaSegmentAction';
 
 class MediaSegmentManager extends PlaybackSubscriber {
     private hasSegments = false;
+    private playbackGeneration = 0;
     private isLastSegmentIgnored = false;
     private lastSegmentIndex = 0;
     private lastTime = -1;
@@ -28,14 +29,18 @@ class MediaSegmentManager extends PlaybackSubscriber {
     private async fetchMediaSegments(
         api: Api,
         itemId: string,
-        includeSegmentTypes: MediaSegmentType[]
+        includeSegmentTypes: MediaSegmentType[],
+        generation: number
     ) {
         try {
             const { data: mediaSegments } = await getMediaSegmentApi(
                 api
             ).getItemSegments({ itemId, includeSegmentTypes });
-            this.mediaSegments = mediaSegments.Items || [];
+            if (generation === this.playbackGeneration) {
+                this.mediaSegments = mediaSegments.Items || [];
+            }
         } catch (err) {
+            if (generation !== this.playbackGeneration) return;
             console.error(
                 '[MediaSegmentManager] failed to fetch segments',
                 err
@@ -59,7 +64,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
             // If there is an end time, seek to it
             // Do not skip if duration < 1s to avoid slow stream changes
             if (
-                mediaSegment.StartTicks &&
+                mediaSegment.StartTicks !== undefined &&
                 mediaSegment.EndTicks - mediaSegment.StartTicks <
                     TICKS_PER_SECOND
             ) {
@@ -86,7 +91,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
 
     promptToSkip(mediaSegment: MediaSegmentDto) {
         if (
-            mediaSegment.StartTicks &&
+            mediaSegment.StartTicks !== undefined &&
             mediaSegment.EndTicks &&
             mediaSegment.EndTicks - mediaSegment.StartTicks <
                 TICKS_PER_SECOND * 3
@@ -123,7 +128,22 @@ class MediaSegmentManager extends PlaybackSubscriber {
         }
     }
 
+    private resetSegments() {
+        this.playbackGeneration++;
+        this.hasSegments = false;
+        this.mediaSegments = [];
+    }
+
+    onPlayerPlaybackStop() {
+        this.resetSegments();
+    }
+
+    onPlayerChange() {
+        this.resetSegments();
+    }
+
     onPlayerPlaybackStart(_e: Event, state: PlayerState) {
+        this.resetSegments();
         this.isLastSegmentIgnored = false;
         this.lastSegmentIndex = 0;
         this.lastTime = -1;
@@ -174,7 +194,8 @@ class MediaSegmentManager extends PlaybackSubscriber {
             itemId,
             Object.keys(this.mediaSegmentTypeActions).map(
                 (t) => t as keyof typeof MediaSegmentType
-            )
+            ),
+            this.playbackGeneration
         );
     }
 
