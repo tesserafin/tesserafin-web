@@ -6,8 +6,8 @@ import { detailPlayControl } from './support/b2';
  * B1 (#54) — playback failure, through the real product UI.
  *
  * The suite already proves a great deal about playback SUCCEEDING, and
- * `playback-attempt-id-contract.spec.ts` proves that ONE failed media URL is retried under
- * the same attempt id. What nothing proved is what a user is left with when playback fails
+ * the attempt-id contract spec (removed with the V2 flag) proved that ONE failed media URL is
+ * retried under the same attempt id. What nothing proved is what a user is left with when playback fails
  * for good: whether the retry ladder ends in a visible error or in silence, whether the
  * application is still usable afterwards, and whether the dead attempt leaves a transcode
  * running on the server.
@@ -20,8 +20,7 @@ import { detailPlayControl } from './support/b2';
  * playable.
  *
  * WHY NOT A BROKEN FIXTURE. A file the browser cannot decode does not fail the same way:
- * the server transcodes it and playback succeeds, which is exactly what
- * `playback-v2-server-contract.spec.ts` asserts. The failure B1 asks about is the one where
+ * the server transcodes it and playback succeeds. The failure B1 asks about is the one where
  * the media itself cannot be obtained.
  *
  * ────────────────────────────────────────────────────────────────────────────────────────

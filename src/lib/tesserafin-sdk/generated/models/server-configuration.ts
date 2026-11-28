@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { CastReceiverApplication } from './cast-receiver-application';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ImageResolution } from './image-resolution';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -30,9 +27,6 @@ import type { NameValuePair } from './name-value-pair';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { PathSubstitution } from './path-substitution';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaybackShadowOptions } from './playback-shadow-options';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { RepositoryInfo } from './repository-info';
@@ -70,12 +64,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'CacheSize'?: number;
-    /**
-     * Gets or sets the list of cast receiver applications.
-     * @type {Array<CastReceiverApplication>}
-     * @memberof ServerConfiguration
-     */
-    'CastReceiverApplications'?: Array<CastReceiverApplication>;
     /**
      * Gets or sets the chapter image resolution.
      * @type {ImageResolution}
@@ -292,12 +280,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'PathSubstitutions'?: Array<PathSubstitution>;
-    /**
-     * Gets or sets the options controlling the PR98 v2-playback-engine shadow comparison.
-     * @type {PlaybackShadowOptions}
-     * @memberof ServerConfiguration
-     */
-    'PlaybackShadow'?: PlaybackShadowOptions;
     /**
      * 
      * @type {Array<RepositoryInfo>}

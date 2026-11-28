@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 466,
+    "fileCount": 461,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "4ce0462243b434e4636571929dd47f54b8a1ebf6351d51f8b93079cbe5c5df97"
+            "sha256": "5682389d76cd99d078373cbfa073ba7cf1f17722be33cee9b0dc4e9cb7857d29"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -365,10 +365,6 @@
             "sha256": "d2bc3a1c826f5a6768bacf9ad6bded409b9f28d1e65000a7d835ec73e10c7257"
         },
         {
-            "path": "models/cast-receiver-application.ts",
-            "sha256": "55dee07661c9ea94f7a7f75f69e7894a7d02d56ed5598c231e70569f39e4f90c"
-        },
-        {
             "path": "models/channel-features.ts",
             "sha256": "cbab7c3d45ddc9428308167b9ced9f60b14a263fe593b77c09d74848c27026bf"
         },
@@ -718,7 +714,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "c7d09250b63494a2c263b3b63f043cb1ccd62e294c75d7d5456cf0966bc0c083"
+            "sha256": "96bffbbad5106fe94a22496d456ea8d5e4dd0c7cb9844ec90ef45a3af44b5576"
         },
         {
             "path": "models/installation-info.ts",
@@ -1137,14 +1133,6 @@
             "sha256": "afebe40545912fec0f4a59dacad72a32275077e7a82387706031e07ff9ce8867"
         },
         {
-            "path": "models/playback-engine-mode.ts",
-            "sha256": "eaff8aeeabcc7b0ab5d47ec34d8eadb363c5d43e06735f7ce4fe1c9a4654b05c"
-        },
-        {
-            "path": "models/playback-live-fallback-reason.ts",
-            "sha256": "a0f7450d5028c4213042fcba663d00ee2bd880566e635214493fc3c642f05aa2"
-        },
-        {
             "path": "models/playback-order.ts",
             "sha256": "752a4fc99469e349e994a9a9a6066ce3af0ff5a5ccf49abcde2b6863b5c81837"
         },
@@ -1162,11 +1150,7 @@
         },
         {
             "path": "models/playback-session-stream-descriptor.ts",
-            "sha256": "b3d4ce9bce47704c22e1dfd508685eb20bca9db5e0cc9dbc898f72a463609095"
-        },
-        {
-            "path": "models/playback-shadow-options.ts",
-            "sha256": "413f61ebf13ff50c9efc1973328d08ab623e8d1408bfc6abf2667940c2a8d7bb"
+            "sha256": "232e8eae752cb3e35cc8f07dec2feb32c4be612f219c98a6f778908996682677"
         },
         {
             "path": "models/playback-start-info.ts",
@@ -1175,10 +1159,6 @@
         {
             "path": "models/playback-stop-info.ts",
             "sha256": "2c2e08bfcf3ea2e7384b55eb0907e17be7ee6be75c7e3af339580b1b30ae465b"
-        },
-        {
-            "path": "models/playback-stop-threshold-options.ts",
-            "sha256": "9b6591d8832daa58c81e2a5135b4cb871e04aed335da91e7aadcaa0918abd358"
         },
         {
             "path": "models/player-state-info.ts",
@@ -1494,7 +1474,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "94f01c7938b4e0a0f5787609aa2380132ae0ab1c4b3019dbbb39e1927a5c47a3"
+            "sha256": "54e6597a89ae59659cf072bf30bc2d86e29e05fb12abde26eb7a87e3db98f61d"
         },
         {
             "path": "models/server-discovery-info.ts",
@@ -1638,7 +1618,7 @@
         },
         {
             "path": "models/system-info.ts",
-            "sha256": "fb8611cc06dc31a858b21be162d431aa83bd504fa5d9cbe3c2ed71e04d9b08f7"
+            "sha256": "413e4e455a2c92d8d1424b1be9ce8a0ff2823b479395a95cc72d176eea4427f9"
         },
         {
             "path": "models/system-storage-dto.ts",
@@ -1794,7 +1774,7 @@
         },
         {
             "path": "models/user-configuration.ts",
-            "sha256": "1d15bd9343647d69da60f7863627fb576756314e6d61f504c494386ddd0a408c"
+            "sha256": "b71e4f3558ff0491a67e2c31c058577741050b2bfb164a7eb906c5faa95d0368"
         },
         {
             "path": "models/user-data-change-info.ts",
