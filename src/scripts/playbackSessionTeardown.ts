@@ -265,7 +265,7 @@ const LOG_PREFIX = '[playbackSessionTeardown]';
  * cancelled in flight - and because `release()` had already marked the record released, the
  * keepalive `pagehide` backstop was suppressed and issued nothing. The session survived to its
  * TTL with the server never having seen a single request. Observed once in eight runs of
- * `tests/e2e/playback-v2-lifecycle-oracle.spec.ts`.
+ * the v2 lifecycle oracle spec (since removed with the V2 flag).
  *
  * There is no teardown for which the ordinary transport is correct: this request exists
  * precisely to outlive the playback context that produced it. Making it unconditional removes
