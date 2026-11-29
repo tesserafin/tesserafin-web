@@ -1,9 +1,9 @@
-import type { MediaSegmentDto } from '@jellyfin/sdk/lib/generated-client/models/media-segment-dto';
-import { MediaSegmentType } from '@jellyfin/sdk/lib/generated-client/models/media-segment-type';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PlaybackManager } from 'components/playback/playbackmanager';
 import { TICKS_PER_SECOND } from 'constants/time';
+import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
+import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
 import type { PlayerState } from 'types/playbackStopInfo';
 import type { Event } from 'utils/events';
 
