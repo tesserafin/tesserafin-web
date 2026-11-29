@@ -1,7 +1,7 @@
-import type { Api } from '@jellyfin/sdk/lib/api';
-import type { MediaSegmentDto } from '@jellyfin/sdk/lib/generated-client/models/media-segment-dto';
-import { MediaSegmentType } from '@jellyfin/sdk/lib/generated-client/models/media-segment-type';
-import { getMediaSegmentApi } from '@jellyfin/sdk/lib/utils/api/media-segment-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
+import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
+import { MediaSegmentApi } from 'lib/tesserafin-sdk/generated/api/media-segment-api';
 
 import type { PlaybackManager } from 'components/playback/playbackmanager';
 import { TICKS_PER_MILLISECOND, TICKS_PER_SECOND } from 'constants/time';
@@ -27,14 +27,16 @@ class MediaSegmentManager extends PlaybackSubscriber {
     private mediaSegments: MediaSegmentDto[] = [];
 
     private async fetchMediaSegments(
-        api: Api,
+        api: TesserafinApi,
         itemId: string,
         includeSegmentTypes: MediaSegmentType[],
         generation: number
     ) {
         try {
-            const { data: mediaSegments } = await getMediaSegmentApi(
-                api
+            const { data: mediaSegments } = await new MediaSegmentApi(
+                api.configuration,
+                undefined,
+                api.axiosInstance
             ).getItemSegments({ itemId, includeSegmentTypes });
             if (generation === this.playbackGeneration) {
                 this.mediaSegments = mediaSegments.Items || [];
@@ -180,7 +182,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
             return;
         }
 
-        const api = ServerConnections.getApi(serverId);
+        const api = ServerConnections.getTesserafinApi(serverId);
         if (!api) {
             console.error(
                 '[MediaSegmentManager] no api instance available for server',

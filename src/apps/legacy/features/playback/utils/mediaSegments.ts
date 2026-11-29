@@ -1,4 +1,4 @@
-import type { MediaSegmentDto } from '@jellyfin/sdk/lib/generated-client/models/media-segment-dto';
+import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
 
 const isBeforeSegment = (
     segment: MediaSegmentDto,
