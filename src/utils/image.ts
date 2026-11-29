@@ -1,5 +1,5 @@
-import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
+import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import type { DeviceInfoDto, SessionInfoDto } from 'lib/tesserafin-sdk';
 
 const BASE_DEVICE_IMAGE_URL = 'assets/img/devices/';

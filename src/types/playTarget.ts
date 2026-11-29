@@ -1,5 +1,5 @@
-import type { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
-import type { UserDto } from '@jellyfin/sdk/lib/generated-client/models/user-dto';
+import type { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models/user-dto';
 
 export interface PlayTarget {
     id: string;

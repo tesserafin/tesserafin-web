@@ -1,4 +1,4 @@
-import { PersonKind } from '@jellyfin/sdk/lib/generated-client/models/person-kind';
+import { PersonKind } from 'lib/tesserafin-sdk/generated/models/person-kind';
 
 import dialogHelper from '../dialogHelper/dialogHelper';
 import layoutManager from '../layoutManager';

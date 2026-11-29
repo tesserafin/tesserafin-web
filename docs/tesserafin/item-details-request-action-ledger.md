@@ -1938,9 +1938,9 @@ nothing imports any more.
 | `react-router-dom` | `OUTWARD_NAVIGATION` | `service.router` | Link and useSearchParams |
 | `constants/appFeature` | `PURE` | — |  |
 | `constants/eventType` | `PURE` | — |  |
-| `@jellyfin/sdk/lib/generated-client/models/base-item-kind` | `PURE` | — | type constants only |
+| `lib/tesserafin-sdk/generated/models/base-item-kind` | `PURE` | — | type constants only |
 | `@jellyfin/sdk/lib/generated-client/models/item-fields` | `PURE` | — | type constants only |
-| `@jellyfin/sdk/lib/generated-client/models/person-kind` | `PURE` | — | type constants only |
+| `lib/tesserafin-sdk/generated/models/person-kind` | `PURE` | — | type constants only |
 | `ui/presentation/PresentationContext` | `CAPABILITY` | — | #129 Step 2. `usePresentation()` reads an already-resolved value from a context above the app; it issues nothing and reaches no surface. The single call site is `ItemDetailsView`, the composition boundary. |
 | `themes/platform/contract` | `PURE` | — | #129 Step 2. `ITEM_DETAILS_SECTIONS` and the recipe types — the closed vocabulary the composition maps the private `data-detail-section` names onto. |
 | `themes/platform/resolvePresentation` | `PURE` | — | #129 Step 2. `PLATFORM_DEFAULT_PRESENTATION`, read only for the fallback order when a recipe selects nothing renderable. No manifest is parsed and no schema is loaded on this path. |

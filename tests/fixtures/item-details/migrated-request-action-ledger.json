@@ -365,7 +365,7 @@
             "note": null
         },
         {
-            "module": "@jellyfin/sdk/lib/generated-client/models/base-item-kind",
+            "module": "lib/tesserafin-sdk/generated/models/base-item-kind",
             "classification": "PURE",
             "surface": null,
             "note": "type constants only"
@@ -377,7 +377,7 @@
             "note": "type constants only"
         },
         {
-            "module": "@jellyfin/sdk/lib/generated-client/models/person-kind",
+            "module": "lib/tesserafin-sdk/generated/models/person-kind",
             "classification": "PURE",
             "surface": null,
             "note": "type constants only"

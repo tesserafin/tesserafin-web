@@ -1,6 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
+import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 
 import { setBackdropTransparency } from '../backdrop/backdrop';
 import globalize from '../../lib/globalize';

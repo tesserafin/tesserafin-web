@@ -1,8 +1,8 @@
-import type { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import type { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import type { UserItemDataDto } from '@jellyfin/sdk/lib/generated-client/models/user-item-data-dto';
-import type { BaseItemDtoImageBlurHashes } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto-image-blur-hashes';
-import type { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
+import type { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import type { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import type { UserItemDataDto } from 'lib/tesserafin-sdk/generated/models/user-item-data-dto';
+import type { BaseItemDtoImageBlurHashes } from 'lib/tesserafin-sdk/generated/models/base-item-dto-image-blur-hashes';
+import type { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import type { QueryKey } from '@tanstack/react-query';
 
 import type { CardShape } from 'components/cardbuilder/utils/shape';
