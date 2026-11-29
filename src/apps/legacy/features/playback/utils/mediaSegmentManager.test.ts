@@ -12,13 +12,15 @@ import { MediaSegmentAction } from '../constants/mediaSegmentAction';
 
 const { getItemSegments } = vi.hoisted(() => ({ getItemSegments: vi.fn() }));
 
-vi.mock('@jellyfin/sdk/lib/utils/api/media-segment-api', () => ({
-    getMediaSegmentApi: () => ({ getItemSegments })
+vi.mock('lib/tesserafin-sdk/generated/api/media-segment-api', () => ({
+    MediaSegmentApi: class {
+        getItemSegments = getItemSegments;
+    }
 }));
 vi.mock('lib/jellyfin-apiclient', () => ({
     ServerConnections: {
         currentApiClient: () => ({ serverId: () => 'server' }),
-        getApi: () => ({})
+        getTesserafinApi: () => ({})
     }
 }));
 vi.mock('scripts/settings/userSettings', () => ({ currentSettings: {} }));
