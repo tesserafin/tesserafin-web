@@ -1,4 +1,3 @@
-import { getLyricApi } from '@jellyfin/sdk/lib/utils/api/lyric-api';
 import escapeHtml from 'escape-html';
 
 import { AutoScroll } from 'apps/legacy/features/lyrics/constants/autoScroll';
@@ -13,6 +12,7 @@ import { ServerConnections } from 'lib/jellyfin-apiclient';
 import keyboardNavigation from 'scripts/keyboardNavigation';
 import LibraryMenu from 'scripts/libraryMenu';
 import Events from 'utils/events';
+import { getLyricApi } from 'utils/lyricApi';
 
 import 'styles/lyrics.scss';
 
@@ -143,7 +143,7 @@ export default function (view) {
     }
 
     function getLyrics(serverId, itemId) {
-        const api = ServerConnections.getApi(serverId);
+        const api = ServerConnections.getTesserafinApi(serverId);
         if (!api) {
             console.error(
                 '[Lyrics] no Api instance available for server',
