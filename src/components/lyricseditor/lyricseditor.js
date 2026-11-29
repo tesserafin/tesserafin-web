@@ -1,6 +1,5 @@
 import escapeHtml from 'escape-html';
 
-import { getLyricApi } from '@jellyfin/sdk/lib/utils/api/lyric-api';
 import dialogHelper from '../dialogHelper/dialogHelper';
 import layoutManager from '../layoutManager';
 import globalize from 'lib/globalize';
@@ -20,12 +19,13 @@ import toast from '../toast/toast';
 import template from './lyricseditor.template.html';
 import templatePreview from './lyricspreview.template.html';
 import { deleteLyrics } from '../../scripts/deleteHelper';
+import { getLyricApi } from 'utils/lyricApi';
 
 let currentItem;
 let hasChanges;
 
 function downloadRemoteLyrics(context, id) {
-    const api = ServerConnections.getApi(currentItem.ServerId);
+    const api = ServerConnections.getTesserafinApi(currentItem.ServerId);
     getLyricApi(api)
         .downloadRemoteLyrics({
             itemId: currentItem.Id,
@@ -172,7 +172,7 @@ function renderSearchResults(context, results) {
 function searchForLyrics(context) {
     loading.show();
 
-    const api = ServerConnections.getApi(currentItem.ServerId);
+    const api = ServerConnections.getTesserafinApi(currentItem.ServerId);
     getLyricApi(api)
         .searchRemoteLyrics({
             itemId: currentItem.Id
@@ -352,7 +352,7 @@ function onDeleteLyrics(e) {
 }
 
 function fillCurrentLyrics(context, apiClient, item) {
-    const api = ServerConnections.getApi(apiClient.serverId());
+    const api = ServerConnections.getTesserafinApi(apiClient.serverId());
     getLyricApi(api)
         .getLyrics({
             itemId: item.Id
