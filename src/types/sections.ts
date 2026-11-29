@@ -1,6 +1,6 @@
-import type { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import type { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import type { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order';
+import type { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import type { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import type { SortOrder } from 'lib/tesserafin-sdk/generated/models/sort-order';
 
 import { CardOptions } from './cardOptions';
 

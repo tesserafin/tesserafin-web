@@ -1,6 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 
 import confirm from 'components/confirm/confirm';
 import globalize from 'lib/globalize';

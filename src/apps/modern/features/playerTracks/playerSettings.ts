@@ -7,7 +7,7 @@
  * the snapshot waits on the server for the user's transcoding permission; the playback is checked
  * again once that answer is in, so a slow answer cannot open a menu for A over film B.
  */
-import { RepeatMode } from '@jellyfin/sdk/lib/generated-client/models/repeat-mode';
+import { RepeatMode } from 'lib/tesserafin-sdk/generated/models/repeat-mode';
 
 import { playbackManager } from 'components/playback/playbackmanager';
 import { getVideoQualityOptions } from 'components/qualityOptions';

@@ -1,4 +1,4 @@
-import { MediaSegmentType } from '@jellyfin/sdk/lib/generated-client/models/media-segment-type';
+import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
 
 import { MediaSegmentAction } from 'apps/legacy/features/playback/constants/mediaSegmentAction';
 import {

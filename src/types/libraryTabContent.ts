@@ -1,5 +1,5 @@
-import type { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import type { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
+import type { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import type { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import type { LibraryTab } from './libraryTab';
 import type { SectionType } from './sections';
 

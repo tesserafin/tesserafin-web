@@ -12,7 +12,7 @@ import {
     vi
 } from 'vitest';
 
-import { RepeatMode } from '@jellyfin/sdk/lib/generated-client/models/repeat-mode';
+import { RepeatMode } from 'lib/tesserafin-sdk/generated/models/repeat-mode';
 
 import Events from 'utils/events';
 

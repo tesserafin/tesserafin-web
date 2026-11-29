@@ -1,6 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
+import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 
 import { getImageUrl } from 'apps/legacy/features/playback/utils/image';
 import { getItemTextLines } from 'apps/legacy/features/playback/utils/itemText';
