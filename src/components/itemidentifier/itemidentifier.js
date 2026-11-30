@@ -1,456 +1,527 @@
-/**
- * Module for itemidentifier media item.
- * @module components/itemidentifier/itemidentifier
- */
-
 import escapeHtml from 'escape-html';
-import dialogHelper from '../dialogHelper/dialogHelper';
-import loading from '../loading/loading';
-import globalize from '../../lib/globalize';
 import { ServerConnections } from 'lib/jellyfin-apiclient';
-import scrollHelper from '../../scripts/scrollHelper';
-import layoutManager from '../layoutManager';
-import focusManager from '../focusManager';
+import { getLibraryApi, ItemLookupApi } from 'lib/tesserafin-sdk';
+import globalize from '../../lib/globalize';
 import browser from '../../scripts/browser';
+import scrollHelper from '../../scripts/scrollHelper';
+import dialogHelper from '../dialogHelper/dialogHelper';
+import focusManager from '../focusManager';
+import layoutManager from '../layoutManager';
+import loading from '../loading/loading';
+import toast from '../toast/toast';
 import '../../elements/emby-input/emby-input';
 import '../../elements/emby-checkbox/emby-checkbox';
 import '../../elements/emby-button/paper-icon-button-light';
 import '../formdialog.scss';
 import 'material-design-icons-iconfont';
 import '../cardbuilder/card.scss';
-import toast from '../toast/toast';
 import template from './itemidentifier.template.html';
-import datetime from '../../scripts/datetime';
+import { parseSeriesSearch, seriesCatalogLink } from './seriesSearch';
 
-const enableFocusTransform = !browser.slow && !browser.edge;
+const remoteSearch = {
+    Book: (api, query, options) =>
+        api.getBookRemoteSearchResults(
+            { bookInfoRemoteSearchQuery: query },
+            options
+        ),
+    BoxSet: (api, query, options) =>
+        api.getBoxSetRemoteSearchResults(
+            { boxSetInfoRemoteSearchQuery: query },
+            options
+        ),
+    Movie: (api, query, options) =>
+        api.getMovieRemoteSearchResults(
+            { movieInfoRemoteSearchQuery: query },
+            options
+        ),
+    MusicAlbum: (api, query, options) =>
+        api.getMusicAlbumRemoteSearchResults(
+            { albumInfoRemoteSearchQuery: query },
+            options
+        ),
+    MusicArtist: (api, query, options) =>
+        api.getMusicArtistRemoteSearchResults(
+            { artistInfoRemoteSearchQuery: query },
+            options
+        ),
+    MusicVideo: (api, query, options) =>
+        api.getMusicVideoRemoteSearchResults(
+            { musicVideoInfoRemoteSearchQuery: query },
+            options
+        ),
+    Person: (api, query, options) =>
+        api.getPersonRemoteSearchResults(
+            { personLookupInfoRemoteSearchQuery: query },
+            options
+        ),
+    Series: (api, query, options) =>
+        api.getSeriesRemoteSearchResults(
+            { seriesInfoRemoteSearchQuery: query },
+            options
+        ),
+    Trailer: (api, query, options) =>
+        api.getTrailerRemoteSearchResults(
+            { trailerInfoRemoteSearchQuery: query },
+            options
+        )
+};
 
-let currentItem;
-let currentItemType;
-let currentServerId;
-let currentResolve;
-let currentReject;
-let hasChanges = false;
-let currentSearchResult;
-
-function getApiClient() {
-    return ServerConnections.getApiClient(currentServerId);
-}
-
-function searchForIdentificationResults(page) {
-    let lookupInfo = {
-        ProviderIds: {}
-    };
-
-    let i;
-    let length;
-    const identifyField = page.querySelectorAll('.identifyField');
-    let value;
-    for (i = 0, length = identifyField.length; i < length; i++) {
-        value = identifyField[i].value;
-
-        if (value) {
-            if (identifyField[i].type === 'number') {
-                value = parseInt(value, 10);
-            }
-
-            lookupInfo[identifyField[i].getAttribute('data-lookup')] = value;
-        }
-    }
-
-    let hasId = false;
-
-    const txtLookupId = page.querySelectorAll('.txtLookupId');
-    for (i = 0, length = txtLookupId.length; i < length; i++) {
-        value = txtLookupId[i].value;
-
-        if (value) {
-            hasId = true;
-        }
-        lookupInfo.ProviderIds[
-            txtLookupId[i].getAttribute('data-providerkey')
-        ] = value;
-    }
-
-    if (!hasId && !lookupInfo.Name) {
-        toast(globalize.translate('PleaseEnterNameOrId'));
+function imageUrl(value) {
+    if (typeof value !== 'string') {
         return;
     }
-
-    lookupInfo = {
-        SearchInfo: lookupInfo
-    };
-
-    if (currentItem?.Id) {
-        lookupInfo.ItemId = currentItem.Id;
-    } else {
-        lookupInfo.IncludeDisabledProviders = true;
+    try {
+        const url = new URL(value, window.location.origin);
+        if (['https:', 'http:'].includes(url.protocol)) {
+            return url.href;
+        }
+    } catch {
+        // The result card can render without artwork.
     }
-
-    loading.show();
-
-    const apiClient = getApiClient();
-
-    apiClient
-        .ajax({
-            type: 'POST',
-            url: apiClient.getUrl(`Items/RemoteSearch/${currentItemType}`),
-            data: JSON.stringify(lookupInfo),
-            contentType: 'application/json',
-            dataType: 'json'
-        })
-        .then((results) => {
-            loading.hide();
-            showIdentificationSearchResults(page, results);
-        });
 }
 
-function showIdentificationSearchResults(page, results) {
-    const identificationSearchResults = page.querySelector(
-        '.identificationSearchResults'
+function resultButton(result, type) {
+    const shape =
+        type === 'MusicAlbum' || type === 'MusicArtist' ? 'square' : 'portrait';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.classList.add(
+        'card',
+        'scalableCard',
+        shape + 'Card',
+        shape + 'Card-scalable'
     );
-
-    page.querySelector('.popupIdentifyForm').classList.add('hide');
-    identificationSearchResults.classList.remove('hide');
-    page.querySelector('.identifyOptionsForm').classList.add('hide');
-    page.querySelector('.dialogContentInner').classList.remove(
-        'dialog-content-centered'
-    );
-
-    let html = '';
-    let i;
-    let length;
-    for (i = 0, length = results.length; i < length; i++) {
-        const result = results[i];
-        html += getSearchResultHtml(result, i);
-    }
-
-    const elem = page.querySelector('.identificationSearchResultList');
-    elem.innerHTML = html;
-
-    function onSearchImageClick() {
-        const index = parseInt(this.getAttribute('data-index'), 10);
-
-        const currentResult = results[index];
-
-        if (currentItem != null) {
-            showIdentifyOptions(page, currentResult);
-        } else {
-            finishFindNewDialog(page, currentResult);
-        }
-    }
-
-    const searchImages = elem.querySelectorAll('.card');
-    for (i = 0, length = searchImages.length; i < length; i++) {
-        searchImages[i].addEventListener('click', onSearchImageClick);
-    }
-
     if (layoutManager.tv) {
-        focusManager.autoFocus(identificationSearchResults);
-    }
-}
-
-function finishFindNewDialog(dlg, identifyResult) {
-    currentSearchResult = identifyResult;
-    hasChanges = true;
-    loading.hide();
-
-    dialogHelper.close(dlg);
-}
-
-function showIdentifyOptions(page, identifyResult) {
-    const identifyOptionsForm = page.querySelector('.identifyOptionsForm');
-
-    page.querySelector('.popupIdentifyForm').classList.add('hide');
-    page.querySelector('.identificationSearchResults').classList.add('hide');
-    identifyOptionsForm.classList.remove('hide');
-    page.querySelector('#chkIdentifyReplaceImages').checked = true;
-    page.querySelector('.dialogContentInner').classList.add(
-        'dialog-content-centered'
-    );
-
-    currentSearchResult = identifyResult;
-
-    const lines = [];
-    lines.push(escapeHtml(identifyResult.Name));
-
-    if (identifyResult.ProductionYear) {
-        lines.push(
-            datetime.toLocaleString(identifyResult.ProductionYear, {
-                useGrouping: false
-            })
-        );
-    }
-
-    let resultHtml = lines.join('<br/>');
-
-    if (identifyResult.ImageUrl) {
-        resultHtml = `<div style="display:flex;align-items:center;"><img src="${identifyResult.ImageUrl}" style="max-height:240px;" /><div style="margin-left:1em;">${resultHtml}</div>`;
-    }
-
-    page.querySelector('.selectedSearchResult').innerHTML = resultHtml;
-
-    focusManager.focus(identifyOptionsForm.querySelector('.btnSubmit'));
-}
-
-function getSearchResultHtml(result, index) {
-    // TODO move card creation code to Card component
-
-    let html = '';
-    let cssClass = 'card scalableCard';
-    let cardBoxCssClass = 'cardBox';
-    let padderClass;
-
-    if (currentItemType === 'Episode') {
-        cssClass += ' backdropCard backdropCard-scalable';
-        padderClass = 'cardPadder-backdrop';
-    } else if (
-        currentItemType === 'MusicAlbum' ||
-        currentItemType === 'MusicArtist'
-    ) {
-        cssClass += ' squareCard squareCard-scalable';
-        padderClass = 'cardPadder-square';
-    } else {
-        cssClass += ' portraitCard portraitCard-scalable';
-        padderClass = 'cardPadder-portrait';
-    }
-
-    if (layoutManager.tv) {
-        cssClass += ' show-focus';
-
-        if (enableFocusTransform) {
-            cssClass += ' show-animation';
+        button.classList.add('show-focus');
+        if (!browser.slow && !browser.edge) {
+            button.classList.add('show-animation');
         }
     }
 
-    cardBoxCssClass += ' cardBox-bottompadded';
-
-    html += `<button type="button" class="${cssClass}" data-index="${index}">`;
-    html += `<div class="${cardBoxCssClass}">`;
-    html += '<div class="cardScalable">';
-    html += `<div class="${padderClass}"></div>`;
-
-    html += '<div class="cardContent searchImage">';
-
-    if (result.ImageUrl) {
-        html += `<div class="cardImageContainer coveredImage" style="background-image:url('${result.ImageUrl}');"></div>`;
+    const url = imageUrl(result.ImageUrl);
+    const lines = [
+        result.Name,
+        result.SearchProviderName,
+        result.AlbumArtist?.Name,
+        result.ProductionYear
+    ].filter(Boolean);
+    const labels = lines.map((line, index) => {
+        const position = index === 0 ? 'first' : 'secondary';
+        return (
+            '<div class="cardText cardText-' +
+            position +
+            ' cardTextCentered">' +
+            escapeHtml(line) +
+            '</div>'
+        );
+    });
+    button.innerHTML =
+        '<div class="cardBox cardBox-bottompadded"><div class="cardScalable">' +
+        '<div class="cardPadder-' +
+        shape +
+        '"></div><div class="cardContent searchImage">' +
+        '<div class="cardImageContainer coveredImage" aria-hidden="true"></div></div></div>' +
+        labels.join('') +
+        '</div>';
+    const artwork = button.querySelector('.cardImageContainer');
+    if (url) {
+        artwork.style.backgroundImage = 'url(' + JSON.stringify(url) + ')';
     } else {
-        html += `<div class="cardImageContainer coveredImage defaultCardBackground defaultCardBackground1"><div class="cardText cardCenteredText">${escapeHtml(result.Name)}</div></div>`;
+        artwork.classList.add(
+            'defaultCardBackground',
+            'defaultCardBackground1'
+        );
+        const label = document.createElement('div');
+        label.className = 'cardText cardCenteredText';
+        label.textContent = result.Name;
+        artwork.append(label);
     }
-    html += '</div>';
-    html += '</div>';
+    return button;
+}
 
-    let numLines = 3;
-    if (currentItemType === 'MusicAlbum') {
-        numLines++;
+function showSelection(panel, result, series) {
+    const name = document.createElement('h4');
+    name.textContent = [result.Name, result.ProductionYear]
+        .filter(Boolean)
+        .join(' · ');
+    panel.replaceChildren(name);
+
+    const url = imageUrl(result.ImageUrl);
+    if (url) {
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = '';
+        image.style.maxHeight = '240px';
+        image.style.maxWidth = '100%';
+        panel.append(image);
     }
-
-    const lines = [result.Name];
-
-    lines.push(result.SearchProviderName);
-
-    if (result.AlbumArtist) {
-        lines.push(result.AlbumArtist.Name);
-    }
-    if (result.ProductionYear) {
-        lines.push(result.ProductionYear);
-    }
-
-    for (let i = 0; i < numLines; i++) {
-        if (i === 0) {
-            html += '<div class="cardText cardText-first cardTextCentered">';
+    if (result.SearchProviderName) {
+        const source = document.createElement('p');
+        const link =
+            series &&
+            seriesCatalogLink(result.SearchProviderName, result.ProviderIds);
+        if (link) {
+            const anchor = document.createElement('a');
+            anchor.href = link;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+            anchor.textContent = result.SearchProviderName;
+            source.append(anchor);
         } else {
-            html +=
-                '<div class="cardText cardText-secondary cardTextCentered">';
+            source.textContent = result.SearchProviderName;
         }
-        html += escapeHtml(lines[i] || '') || '&nbsp;';
-        html += '</div>';
+        panel.append(source);
+    }
+}
+
+function addExternalIds(container, idList) {
+    for (const { Key, Name, Type } of idList) {
+        if (!Key || !Name) continue;
+
+        const field = document.createElement('div');
+        field.className = 'inputContainer';
+        const label = Type ? Name + ' ' + globalize.translate(Type) : Name;
+        const input = document.createElement('input', { is: 'emby-input' });
+        input.className = 'txtLookupId';
+        input.dataset.providerkey = Key;
+        input.id = 'txtLookup' + Key;
+        input.setAttribute(
+            'label',
+            globalize.translate('LabelDynamicExternalId', label)
+        );
+        field.append(input);
+        container.append(field);
+    }
+}
+
+function initializeDialog(dialog, item, lookup, library) {
+    const series = item.Type === 'Series';
+    const form = dialog.querySelector('.popupIdentifyForm');
+    const title = dialog.querySelector('#txtLookupName');
+    const year = dialog.querySelector('#txtLookupYear');
+    const searchButton = form.querySelector('button[type=submit]');
+    const status = form.querySelector('.identifyStatus');
+    const resultsPanel = dialog.querySelector('.identificationSearchResults');
+    const resultList = resultsPanel.querySelector(
+        '.identificationSearchResultList'
+    );
+    const confirm = dialog.querySelector('.identifyOptionsForm');
+    const applyButton = confirm.querySelector('.btnSubmit');
+    const applyStatus = confirm.querySelector('.identifyApplyStatus');
+    const imageCheckbox = confirm.querySelector('#chkIdentifyReplaceImages');
+
+    let currentPanel = form;
+    let searchRequest;
+    let selected;
+    let lastResultButton;
+    let application;
+    let changed = false;
+    let closed = false;
+    let providerSelect;
+
+    if (item.Path) {
+        dialog.querySelector('.fldPath').classList.remove('hide');
+        dialog.querySelector('.txtPath').textContent = item.Path;
+    }
+    if (item.Type === 'Person' || item.Type === 'BoxSet') {
+        year.closest('.fldLookupYear').classList.add('hide');
     }
 
-    html += '</div>';
-    html += '</button>';
-    return html;
-}
-
-function submitIdentficationResult(page) {
-    loading.show();
-
-    const options = {
-        ReplaceAllImages: page.querySelector('#chkIdentifyReplaceImages')
-            .checked
-    };
-
-    const apiClient = getApiClient();
-
-    apiClient
-        .ajax({
-            type: 'POST',
-            url: apiClient.getUrl(
-                `Items/RemoteSearch/Apply/${currentItem.Id}`,
-                options
-            ),
-            data: JSON.stringify(currentSearchResult),
-            contentType: 'application/json'
-        })
-        .then(
-            () => {
-                hasChanges = true;
-                loading.hide();
-
-                dialogHelper.close(page);
-            },
-            () => {
-                loading.hide();
-
-                dialogHelper.close(page);
-            }
+    const options = form.querySelector('.identifyOptions');
+    if (series) {
+        title.value = item.Name || '';
+        title.setAttribute(
+            'label',
+            globalize.translate('IdentifySeriesTitleOrLink')
         );
-}
+        form.querySelector('.identifyHelp').classList.add('hide');
+        const more = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = globalize.translate('IdentifyMoreOptions');
+        options.before(more);
+        more.append(summary, options);
+        more.addEventListener('toggle', async () => {
+            if (!more.open || providerSelect) return;
+            try {
+                const { data } = await library.getLibraryOptionsInfo({
+                    libraryContentType: 'tvshows'
+                });
+                const fetchers = data.TypeOptions?.find(
+                    (entry) => entry.Type === 'Series'
+                )?.MetadataFetchers;
+                if (
+                    closed ||
+                    providerSelect ||
+                    !fetchers?.some((fetcher) => fetcher.Name)
+                )
+                    return;
 
-function showIdentificationForm(page, item) {
-    const apiClient = getApiClient();
-
-    apiClient
-        .getJSON(apiClient.getUrl(`Items/${item.Id}/ExternalIdInfos`))
-        .then((idList) => {
-            let html = '';
-
-            for (let i = 0, length = idList.length; i < length; i++) {
-                const idInfo = idList[i];
-
-                const id = `txtLookup${idInfo.Key}`;
-
-                html += '<div class="inputContainer">';
-
-                let fullName = idInfo.Name;
-                if (idInfo.Type) {
-                    fullName = `${idInfo.Name} ${globalize.translate(idInfo.Type)}`;
-                }
-
-                const idLabel = globalize.translate(
-                    'LabelDynamicExternalId',
-                    escapeHtml(fullName)
+                const label = document.createElement('label');
+                label.className = 'selectContainer';
+                label.textContent = globalize.translate('IdentifyProvider');
+                providerSelect = document.createElement('select');
+                providerSelect.append(
+                    new Option(globalize.translate('IdentifyAllProviders'), '')
                 );
-
-                html += `<input is="emby-input" class="txtLookupId" data-providerkey="${idInfo.Key}" id="${id}" label="${idLabel}"/>`;
-
-                html += '</div>';
+                for (const { Name } of fetchers) {
+                    if (Name) providerSelect.append(new Option(Name, Name));
+                }
+                label.append(providerSelect);
+                options.prepend(label);
+            } catch {
+                // Title and explicit ID searches still work.
             }
-
-            page.querySelector('#txtLookupName').value = '';
-
-            if (item.Type === 'Person' || item.Type === 'BoxSet') {
-                page.querySelector('.fldLookupYear').classList.add('hide');
-                page.querySelector('#txtLookupYear').value = '';
-            } else {
-                page.querySelector('.fldLookupYear').classList.remove('hide');
-                page.querySelector('#txtLookupYear').value = '';
-            }
-
-            page.querySelector('.identifyProviderIds').innerHTML = html;
-
-            page.querySelector('.formDialogHeaderTitle').innerHTML =
-                globalize.translate('Identify');
         });
+    }
+    lookup
+        .getExternalIdInfos({ itemId: item.Id })
+        .then(({ data }) => {
+            if (!closed)
+                addExternalIds(
+                    options.querySelector('.identifyProviderIds'),
+                    data
+                );
+        })
+        .catch(() => {
+            // The existing title search and recognized catalog links still work.
+        });
+
+    function showPanel(panel, focusTarget) {
+        currentPanel.classList.add('hide');
+        panel.classList.remove('hide');
+        currentPanel = panel;
+        panel
+            .closest('.dialogContentInner')
+            .classList.toggle(
+                'dialog-content-centered',
+                panel !== resultsPanel
+            );
+        if (focusTarget) focusManager.focus(focusTarget);
+    }
+
+    function setStatus(element, key, ...args) {
+        element.textContent = key ? globalize.translate(key, ...args) : '';
+        element.hidden = !key;
+    }
+
+    function cancelSearch() {
+        searchRequest?.abort();
+        searchRequest = undefined;
+        searchButton.disabled = false;
+        setStatus(status);
+    }
+
+    form.addEventListener('input', cancelSearch);
+    form.addEventListener('change', cancelSearch);
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (searchRequest) return;
+
+        const input = title.value.trim();
+        const ids = Object.fromEntries(
+            Array.from(form.querySelectorAll('.txtLookupId'))
+                .filter((field) => field.value.trim())
+                .map((field) => [field.dataset.providerkey, field.value.trim()])
+        );
+        const parsed = series && parseSeriesSearch(input);
+        if (parsed?.error) {
+            setStatus(status, parsed.error);
+            return;
+        }
+
+        const explicitIds = parsed?.catalog
+            ? { [parsed.catalog]: parsed.id }
+            : ids;
+        const hasIds = Object.keys(explicitIds).length > 0;
+        if (!hasIds && !input) {
+            setStatus(status, 'PleaseEnterNameOrId');
+            return;
+        }
+        const query = {
+            ItemId: item.Id,
+            SearchInfo: { ProviderIds: explicitIds }
+        };
+        if (!series || !hasIds) {
+            if (input) query.SearchInfo.Name = input;
+            if (year.value) query.SearchInfo.Year = Number(year.value);
+        }
+        if (providerSelect?.value)
+            query.SearchProviderName = providerSelect.value;
+
+        const request = new AbortController();
+        searchRequest = request;
+        searchButton.disabled = true;
+        setStatus(status, 'IdentifySearching');
+
+        try {
+            const { data } = await remoteSearch[item.Type](lookup, query, {
+                signal: request.signal
+            });
+            if (searchRequest !== request) return;
+
+            const results = parsed?.catalog
+                ? data.filter((result) =>
+                      Object.entries(result.ProviderIds ?? {}).some(
+                          ([key, id]) =>
+                              key.toLowerCase() ===
+                                  parsed.catalog.toLowerCase() &&
+                              id === parsed.id
+                      )
+                  )
+                : data;
+            if (!results.length) {
+                setStatus(
+                    status,
+                    series && hasIds
+                        ? 'IdentifySeriesExactMatchEmpty'
+                        : 'IdentifyNoMatches'
+                );
+                return;
+            }
+
+            resultList.replaceChildren(
+                ...results.map((result) => {
+                    const button = resultButton(result, item.Type);
+                    button.addEventListener('click', () => {
+                        selected = result;
+                        lastResultButton = button;
+                        imageCheckbox.checked = !series;
+                        setStatus(applyStatus);
+                        showSelection(
+                            confirm.querySelector('.selectedSearchResult'),
+                            result,
+                            series
+                        );
+                        showPanel(confirm, applyButton);
+                    });
+                    return button;
+                })
+            );
+            setStatus(status);
+            showPanel(
+                resultsPanel,
+                layoutManager.tv
+                    ? resultList.querySelector('button')
+                    : resultsPanel.querySelector('h4')
+            );
+        } catch {
+            if (searchRequest === request)
+                setStatus(status, 'IdentifySearchFailed');
+        } finally {
+            if (searchRequest === request) {
+                searchRequest = undefined;
+                searchButton.disabled = false;
+            }
+        }
+    });
+
+    function editSearch() {
+        showPanel(form, title);
+    }
+
+    resultsPanel
+        .querySelector('.btnEditSearch')
+        .addEventListener('click', editSearch);
+    dialog.querySelector('.btnCancel').addEventListener('click', () => {
+        if (application) return;
+        if (currentPanel === confirm) {
+            showPanel(resultsPanel, lastResultButton);
+        } else if (currentPanel === resultsPanel) {
+            editSearch();
+        } else {
+            dialogHelper.close(dialog);
+        }
+    });
+
+    confirm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (application || !selected) return;
+
+        applyButton.disabled = true;
+        setStatus(applyStatus);
+        try {
+            application = lookup.applySearchCriteria({
+                itemId: item.Id,
+                remoteSearchResult: selected,
+                replaceAllImages: imageCheckbox.checked
+            });
+            await application;
+            changed = true;
+            if (!closed) dialogHelper.close(dialog);
+        } catch {
+            if (!closed) {
+                setStatus(applyStatus, 'IdentifyApplyFailed');
+                focusManager.focus(applyButton);
+            }
+        } finally {
+            application = undefined;
+            applyButton.disabled = false;
+        }
+    });
+
+    dialog.addEventListener('closing', () => {
+        closed = true;
+        cancelSearch();
+    });
+
+    return new Promise((resolve, reject) => {
+        dialog.addEventListener(
+            'close',
+            async () => {
+                try {
+                    await application;
+                } catch {
+                    // The apply handler reports the failure while the dialog is open.
+                }
+                if (changed) {
+                    resolve();
+                } else {
+                    reject();
+                }
+            },
+            { once: true }
+        );
+        dialogHelper.open(dialog);
+        if (series) focusManager.focus(title);
+    });
 }
 
-function showEditor(itemId) {
+export async function show(itemId, serverId) {
     loading.show();
-
-    const apiClient = getApiClient();
-
-    apiClient.getItem(apiClient.getCurrentUserId(), itemId).then((item) => {
-        currentItem = item;
-        currentItemType = currentItem.Type;
-
-        const dialogOptions = {
-            size: 'small',
+    let dialog;
+    let item;
+    let lookup;
+    let library;
+    try {
+        const api = ServerConnections.getTesserafinApi(serverId);
+        library = getLibraryApi(api);
+        lookup = new ItemLookupApi(
+            api.configuration,
+            undefined,
+            api.axiosInstance
+        );
+        ({ data: item } = await library.getItem({ itemId }));
+        dialog = dialogHelper.createDialog({
+            size: layoutManager.tv ? 'fullscreen' : 'small',
             removeOnClose: true,
             scrollY: false
-        };
-
-        if (layoutManager.tv) {
-            dialogOptions.size = 'fullscreen';
-        }
-
-        const dlg = dialogHelper.createDialog(dialogOptions);
-
-        dlg.classList.add('formDialog');
-        dlg.classList.add('recordingDialog');
-
-        let html = '';
-        html += globalize.translateHtml(template, 'core');
-
-        dlg.innerHTML = html;
-
-        // Has to be assigned a z-index after the call to .open()
-        dlg.addEventListener('close', onDialogClosed);
-
+        });
+        dialog.classList.add('formDialog', 'recordingDialog', 'identifyDialog');
+        dialog.innerHTML = globalize.translateHtml(template, 'core');
         if (layoutManager.tv) {
             scrollHelper.centerFocus.on(
-                dlg.querySelector('.formDialogContent'),
+                dialog.querySelector('.formDialogContent'),
                 false
             );
         }
-
-        if (item.Path) {
-            dlg.querySelector('.fldPath').classList.remove('hide');
-        } else {
-            dlg.querySelector('.fldPath').classList.add('hide');
-        }
-
-        dlg.querySelector('.txtPath').innerText = item.Path || '';
-
-        dialogHelper.open(dlg);
-
-        dlg.querySelector('.popupIdentifyForm').addEventListener(
-            'submit',
-            (e) => {
-                e.preventDefault();
-                searchForIdentificationResults(dlg);
-                return false;
-            }
-        );
-
-        dlg.querySelector('.identifyOptionsForm').addEventListener(
-            'submit',
-            (e) => {
-                e.preventDefault();
-                submitIdentficationResult(dlg);
-                return false;
-            }
-        );
-
-        dlg.querySelector('.btnCancel').addEventListener('click', () => {
-            dialogHelper.close(dlg);
-        });
-
-        dlg.classList.add('identifyDialog');
-
-        showIdentificationForm(dlg, item);
+    } catch (error) {
+        toast(globalize.translate('IdentifySearchFailed'));
+        throw error;
+    } finally {
         loading.hide();
-    });
-}
-
-function onDialogClosed() {
-    loading.hide();
-    if (hasChanges) {
-        currentResolve();
-    } else {
-        currentReject();
     }
+
+    return initializeDialog(dialog, item, lookup, library);
 }
 
-export function show(itemId, serverId) {
-    return new Promise((resolve, reject) => {
-        currentResolve = resolve;
-        currentReject = reject;
-        currentServerId = serverId;
-        hasChanges = false;
-
-        showEditor(itemId);
-    });
-}
-
-export default {
-    show: show
-};
+export default { show };
