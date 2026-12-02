@@ -1,5 +1,5 @@
+import { loadSubtitleApi } from 'lib/tesserafin-sdk/httpApis';
 import escapeHtml from 'escape-html';
-import { getSubtitleApi } from '@jellyfin/sdk/lib/utils/api/subtitle-api';
 
 import dialogHelper from '../../components/dialogHelper/dialogHelper';
 import dom from '../../utils/dom';
@@ -99,7 +99,7 @@ async function onSubmit(e) {
         '#chkIsHearingImpaired'
     ).checked;
 
-    const api = ServerConnections.getApi(currentServerId);
+    const api = ServerConnections.getTesserafinApi(currentServerId);
     if (!api) {
         console.error(
             '[SubtitleUploader] No Api instance available for server',
@@ -113,17 +113,19 @@ async function onSubmit(e) {
         .substring(file.name.lastIndexOf('.') + 1)
         .toLowerCase();
 
-    getSubtitleApi(api)
-        .uploadSubtitle({
-            itemId: currentItemId,
-            uploadSubtitleDto: {
-                Data: data,
-                Language: language,
-                IsForced: isForced,
-                Format: format,
-                IsHearingImpaired: isHearingImpaired
-            }
-        })
+    loadSubtitleApi(api)
+        .then((client) =>
+            client.uploadSubtitle({
+                itemId: currentItemId,
+                uploadSubtitleDto: {
+                    Data: data,
+                    Language: language,
+                    IsForced: isForced,
+                    Format: format,
+                    IsHearingImpaired: isHearingImpaired
+                }
+            })
+        )
         .then(function () {
             dlg.querySelector('#uploadSubtitle').value = '';
             loading.hide();

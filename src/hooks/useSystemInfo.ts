@@ -1,18 +1,22 @@
+import { loadSystemApi } from 'lib/tesserafin-sdk/httpApis';
 import { queryOptions, useQuery } from '@tanstack/react-query';
-import type { Api } from '@jellyfin/sdk';
-import { getSystemApi } from '@jellyfin/sdk/lib/utils/api/system-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from './useApi';
 
 export const QUERY_KEY = 'SystemInfo';
 
-const fetchSystemInfo = async (api: Api, options?: AxiosRequestConfig) => {
-    const response = await getSystemApi(api).getSystemInfo(options);
+const fetchSystemInfo = async (
+    api: TesserafinApi,
+    options?: AxiosRequestConfig
+) => {
+    const systemApi = await loadSystemApi(api);
+    const response = await systemApi.getSystemInfo(options);
     return response.data;
 };
 
-export const getSystemInfoQuery = (api?: Api) =>
+export const getSystemInfoQuery = (api?: TesserafinApi) =>
     queryOptions({
         queryKey: [QUERY_KEY],
         queryFn: ({ signal }) =>
@@ -24,6 +28,6 @@ export const getSystemInfoQuery = (api?: Api) =>
     });
 
 export const useSystemInfo = () => {
-    const { api } = useApi();
+    const { reefinApi: api } = useApi();
     return useQuery(getSystemInfoQuery(api));
 };

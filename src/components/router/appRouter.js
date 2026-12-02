@@ -146,7 +146,7 @@ class AppRouter {
     showItem(item, serverId, options) {
         // TODO: Refactor this so it only gets items, not strings.
         if (typeof item === 'string') {
-            const api = ServerConnections.getApi(serverId);
+            const api = ServerConnections.getTesserafinApi(serverId);
             const apiClient = serverId
                 ? ServerConnections.getApiClient(serverId)
                 : ServerConnections.currentApiClient();

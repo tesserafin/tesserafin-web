@@ -1,8 +1,8 @@
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { getStudioApi } from '@jellyfin/sdk/lib/utils/api/studio-api';
+import { loadStudioApi } from 'lib/tesserafin-sdk/httpApis';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
 
 import cardBuilder from 'components/cardbuilder/cardBuilder';
 import {
@@ -224,7 +224,9 @@ function getFetchDataFn(section) {
         const userId = apiClient.getCurrentUserId();
 
         if (section.types === BaseItemKind.Studio) {
-            const api = ServerConnections.getApi(apiClient.serverId());
+            const api = ServerConnections.getTesserafinApi(
+                apiClient.serverId()
+            );
             if (!api) {
                 console.error(
                     '[Favorites] no Api instance available for server',
@@ -233,15 +235,17 @@ function getFetchDataFn(section) {
                 return Promise.resolve(undefined);
             }
 
-            return getStudioApi(api)
-                .getStudios({
-                    userId,
-                    isFavorite: true,
-                    fields: [ItemFields.PrimaryImageAspectRatio],
-                    enableImageTypes: [ImageType.Thumb],
-                    enableTotalRecordCount: false,
-                    limit: options.Limit
-                })
+            return loadStudioApi(api)
+                .then((client) =>
+                    client.getStudios({
+                        userId,
+                        isFavorite: true,
+                        fields: [ItemFields.PrimaryImageAspectRatio],
+                        enableImageTypes: [ImageType.Thumb],
+                        enableTotalRecordCount: false,
+                        limit: options.Limit
+                    })
+                )
                 .then(({ data }) => data);
         }
 

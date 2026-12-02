@@ -1,5 +1,5 @@
 import type { Api } from '@jellyfin/sdk';
-import type { UserDto } from '@jellyfin/sdk/lib/generated-client';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models';
 import type { ApiClient, Event } from 'jellyfin-apiclient';
 import React, {
     type FC,
@@ -17,14 +17,9 @@ import events from 'utils/events';
 
 export interface TesserafinApiContext {
     __legacyApiClient__?: ApiClient;
+    /** Server message subscriptions on the current connection. */
     api?: Api;
-    /**
-     * Parallel `tesserafin-sdk` client for the same session/device as `api` (design doc §8 PR3) -
-     * additive, not a replacement: see `TesserafinApi`'s doc comment (`lib/tesserafin-sdk`) for why `api`
-     * (still the only field with WebSocket support via `.subscribe()`) isn't being swapped out
-     * wholesale. New call sites against Reefin-superset routes (generated `*Api` classes) should
-     * prefer this over `api`; existing `api` consumers are unaffected.
-     */
+    /** Generated HTTP client for the current connection. */
     reefinApi?: TesserafinApi;
     user?: UserDto;
 }

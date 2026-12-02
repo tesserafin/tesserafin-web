@@ -1,5 +1,5 @@
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
+import type { ItemDto } from 'types/base/models/item-dto';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import type { ApiClient } from 'jellyfin-apiclient';
 
 import ServerConnections from 'lib/jellyfin-apiclient/ServerConnections';
@@ -14,7 +14,7 @@ import { getCardImageUrl } from './utils/url';
  */
 export function buildCardImage(
     apiClient: ApiClient,
-    item: BaseItemDto,
+    item: ItemDto,
     options: CardOptions
 ): string {
     let shape: CardShape = CardShape.Square;
@@ -31,7 +31,7 @@ export function buildCardImage(
     }
 
     const image = getCardImageUrl({
-        api: ServerConnections.getApi(apiClient.serverId()),
+        api: ServerConnections.getTesserafinApi(apiClient.serverId()),
         item,
         options,
         shape

@@ -65,7 +65,7 @@ declare module 'jellyfin-apiclient' {
         UserPolicy,
         UtcTimeResponse,
         VirtualFolderInfo
-    } from '@jellyfin/sdk/lib/generated-client';
+    } from 'lib/tesserafin-sdk/generated/models';
     import type { ConnectionState } from 'lib/jellyfin-apiclient';
 
     class ApiClient {

@@ -75,7 +75,8 @@ vi.mock('../../src/lib/globalize', () => {
 const serverConnections = {
     getApiClient: vi.fn(),
     currentApiClient: vi.fn(),
-    getApi: vi.fn()
+    getApi: vi.fn(),
+    getTesserafinApi: vi.fn()
 };
 vi.mock('../../src/lib/jellyfin-apiclient', () => ({
     ServerConnections: serverConnections,
@@ -96,6 +97,10 @@ vi.mock('../../src/lib/jellyfin-apiclient/ServerConnections', () => ({
 const libraryApiRef: { current: Record<string, unknown> } = { current: {} };
 vi.mock('@jellyfin/sdk/lib/utils/api/library-api', () => ({
     getLibraryApi: () => libraryApiRef.current
+}));
+vi.mock('../../src/lib/tesserafin-sdk/httpApis', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('lib/tesserafin-sdk/httpApis')>()),
+    loadLibraryApi: async () => libraryApiRef.current
 }));
 
 vi.mock('../../src/scripts/libraryMenu', () => ({
@@ -189,6 +194,7 @@ async function mountCase(caseId: string) {
     serverConnections.getApiClient.mockReturnValue(api.apiClient);
     serverConnections.currentApiClient.mockReturnValue(api.apiClient);
     serverConnections.getApi.mockReturnValue({});
+    serverConnections.getTesserafinApi.mockReturnValue({});
 
     const { default: ItemDetailsPage } = await import(
         '../../src/apps/modern/features/details/components/ItemDetailsPage'

@@ -1,4 +1,4 @@
-import { getAuthenticationApi } from '@jellyfin/sdk/lib/utils/api/authentication-api';
+import { loadAuthenticationApi } from 'lib/tesserafin-sdk/httpApis';
 import { useQuery } from '@tanstack/react-query';
 import type { AxiosRequestConfig } from 'axios';
 
@@ -8,11 +8,11 @@ const fetchQuickConnectEnabled = async (
     apiContext: TesserafinApiContext,
     options?: AxiosRequestConfig
 ) => {
-    const { api } = apiContext;
+    const { reefinApi: api } = apiContext;
     if (!api) throw new Error('No API instance available');
 
-    const response =
-        await getAuthenticationApi(api).getQuickConnectEnabled(options);
+    const authenticationApi = await loadAuthenticationApi(api);
+    const response = await authenticationApi.getQuickConnectEnabled(options);
     return response.data;
 };
 

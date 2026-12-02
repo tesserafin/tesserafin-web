@@ -22,7 +22,7 @@ interface UseCardProps {
 }
 
 function useCard({ item, cardOptions }: UseCardProps) {
-    const { api } = useApi();
+    const { reefinApi: api } = useApi();
     const action = resolveAction({
         defaultAction: cardOptions.action ?? ItemAction.Link,
         isFolder: item.IsFolder ?? false,
@@ -72,7 +72,7 @@ function useCard({ item, cardOptions }: UseCardProps) {
         itemPath: item.Path,
         itemStartDate: item.StartDate,
         itemEndDate: item.EndDate,
-        itemUserData: item.UserData,
+        itemUserData: item.UserData ?? undefined,
         prefix
     });
 

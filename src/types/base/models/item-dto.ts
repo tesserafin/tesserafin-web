@@ -6,7 +6,7 @@ import type {
     TimerInfoDto,
     UserItemDataDto,
     VirtualFolderInfo
-} from '@jellyfin/sdk/lib/generated-client';
+} from 'lib/tesserafin-sdk/generated/models';
 import type { ItemStatus } from './item-status';
 import type { ItemKind } from './item-kind';
 import type { ItemMediaKind } from './item-media-kind';

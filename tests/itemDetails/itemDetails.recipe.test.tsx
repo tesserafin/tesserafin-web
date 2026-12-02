@@ -89,12 +89,19 @@ vi.mock('@jellyfin/sdk/lib/utils/api/library-api', async () => {
     const { libraryApiRef } = await import('./support/ledgerHarness');
     return { getLibraryApi: () => libraryApiRef.current };
 });
-vi.mock('@jellyfin/sdk/lib/utils/api/user-data-api', async () => {
-    const { services } = await import('./support/ledgerHarness');
-    return { getUserDataApi: () => services.userDataApi };
+vi.mock('../../src/lib/tesserafin-sdk/httpApis', async (importOriginal) => {
+    const { libraryApiRef, services } = await import('./support/ledgerHarness');
+    return {
+        ...(await importOriginal<
+            typeof import('lib/tesserafin-sdk/httpApis')
+        >()),
+        loadLibraryApi: async () => libraryApiRef.current,
+        loadUserDataApi: async () => services.userDataApi
+    };
 });
+
 vi.mock('../../src/hooks/useApi', () => ({
-    useApi: () => ({ api: { axiosInstance: {} }, user: { Id: 'user-1' } })
+    useApi: () => ({ reefinApi: { axiosInstance: {} }, user: { Id: 'user-1' } })
 }));
 vi.mock('../../src/components/playback/playbackmanager', async () => {
     const { services } = await import('./support/ledgerHarness');

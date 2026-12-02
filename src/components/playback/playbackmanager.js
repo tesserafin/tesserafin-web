@@ -1,9 +1,9 @@
 import { debug } from 'utils/debug';
 
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ItemFilter } from 'lib/tesserafin-sdk/generated/models/item-filter';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 import merge from 'lodash-es/merge';
 import Screenfull from 'screenfull';
 
@@ -1329,7 +1329,7 @@ export class PlaybackManager {
                 return player.setMaxStreamingBitrate(options);
             }
 
-            const api = ServerConnections.getApi(
+            const api = ServerConnections.getTesserafinApi(
                 self.currentItem(player).ServerId
             );
             const apiClient = ServerConnections.getApiClient(
@@ -2967,7 +2967,7 @@ export class PlaybackManager {
         }
 
         function detectBitrate(item, mediaType) {
-            const api = ServerConnections.getApi(item.ServerId);
+            const api = ServerConnections.getTesserafinApi(item.ServerId);
             const apiClient = ServerConnections.getApiClient(item.ServerId);
 
             // FIXME: This is gnarly, but don't want to change too much here in a bugfix

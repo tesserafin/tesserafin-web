@@ -954,7 +954,7 @@ function buildCard(index, item, apiClient, options) {
     // TODO move card creation code to Card component
 
     const imgInfo = getCardImageUrl({
-        api: ServerConnections.getApi(apiClient.serverId()),
+        api: ServerConnections.getTesserafinApi(apiClient.serverId()),
         item,
         options,
         shape

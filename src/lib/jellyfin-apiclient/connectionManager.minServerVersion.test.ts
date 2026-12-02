@@ -165,6 +165,37 @@ describe('ConnectionManager minimum server version', () => {
         expect(result.State).toBe(ConnectionState.ServerSignIn);
     });
 
+    it('checks a saved token against the selected server and returns to sign-in when it is rejected', async () => {
+        const connectionManager = await createConnectionManager();
+        respondWithVersion('0.3.0');
+        const server = {
+            ...manualServer(),
+            ManualAddress: 'http://tesserafin.test:8096/media',
+            AccessToken: 'expired-token',
+            UserId: 'old-user'
+        };
+        ajax.mockImplementationOnce(async () => ({
+            Id: SERVER_ID,
+            Version: '0.3.0',
+            StartupWizardCompleted: true
+        }));
+        ajax.mockRejectedValueOnce(new Error('Unauthorized'));
+
+        const result = await connectionManager.connectToServer(server);
+
+        expect(result.State).toBe(ConnectionState.ServerSignIn);
+        expect(ajax).toHaveBeenNthCalledWith(
+            2,
+            expect.objectContaining({
+                url: 'http://tesserafin.test:8096/media/System/Info',
+                headers: {
+                    Authorization:
+                        'MediaBrowser Client="Tesserafin%20Web", Device="Test%20Device", DeviceId="test-device-id", Version="1.0.0", Token="expired-token"'
+                }
+            })
+        );
+    });
+
     it('rejects a server older than the pinned contract (withdrawn pre-launch 0.2.0)', async () => {
         const connectionManager = await createConnectionManager();
         respondWithVersion('0.2.0');

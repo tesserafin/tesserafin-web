@@ -125,14 +125,15 @@ export const services = {
     userDataApi: new Proxy(
         {},
         {
-            get:
-                (_target, property: string) =>
-                (...args: unknown[]) => {
+            get(_target, property: string) {
+                if (property === 'then') return undefined;
+                return (...args: unknown[]) => {
                     record('sdk.userData', property, args);
                     return Promise.resolve({
                         data: { Played: true, IsFavorite: true }
                     });
-                }
+                };
+            }
         }
     )
 };
@@ -144,7 +145,8 @@ export const libraryApiRef: { current: Record<string, unknown> } = {
 export const serverConnections = {
     getApiClient: vi.fn(),
     currentApiClient: vi.fn(),
-    getApi: vi.fn()
+    getApi: vi.fn(),
+    getTesserafinApi: vi.fn()
 };
 
 export function findCase(id: string): ItemDetailsCase {
@@ -257,6 +259,7 @@ export async function mountForLedger(
     serverConnections.getApiClient.mockReturnValue(api.apiClient);
     serverConnections.currentApiClient.mockReturnValue(api.apiClient);
     serverConnections.getApi.mockReturnValue({});
+    serverConnections.getTesserafinApi.mockReturnValue({});
 
     const { default: ItemDetailsPage } = await import(
         '../../../src/apps/modern/features/details/components/ItemDetailsPage'

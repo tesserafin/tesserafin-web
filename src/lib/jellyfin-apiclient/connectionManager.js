@@ -1,8 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { AUTHORIZATION_HEADER } from '@jellyfin/sdk/lib/constants';
-import { getAuthorizationHeader } from '@jellyfin/sdk/lib/utils';
-import { getSessionApi } from '@jellyfin/sdk/lib/utils/api/session-api';
+import { createTesserafinApi } from 'lib/tesserafin-sdk/client';
 
 // Imported from the module directly rather than through the `lib/tesserafin-sdk` barrel: the barrel
 // re-exports `generated/`, and this file is in `main.jellyfin.bundle.js`.
@@ -301,23 +299,17 @@ export default class ConnectionManager {
         }
 
         function validateAuthentication(server, serverUrl) {
+            const api = createTesserafinApi(
+                serverUrl,
+                server.AccessToken,
+                { id: self.deviceId(), name: self.deviceName() },
+                { name: self.appName(), version: self.appVersion() }
+            );
             return ajax({
                 type: 'GET',
-                url: `${serverUrl}/System/Info`,
+                url: api.getUri('/System/Info'),
                 dataType: 'json',
-                headers: {
-                    [AUTHORIZATION_HEADER]: getAuthorizationHeader(
-                        {
-                            name: self.appName(),
-                            version: self.appVersion()
-                        },
-                        {
-                            id: self.deviceId(),
-                            name: self.deviceName()
-                        },
-                        server.AccessToken
-                    )
-                }
+                headers: { Authorization: api.authorizationHeader }
             }).then(
                 (systemInfo) => {
                     updateServerInfo(server, systemInfo);
@@ -420,17 +412,7 @@ export default class ConnectionManager {
                 events.trigger(self, 'localusersignedout', [logoutInfo]);
             };
 
-            apiClient._sdk ??= toApi(apiClient);
-            const api = apiClient._sdk;
-
-            const sessionApi = api ? getSessionApi(api) : undefined;
-
-            const logoutPromises = [
-                apiClient.logout(),
-                sessionApi?.reportSessionEnded()
-            ].filter(Boolean);
-
-            return Promise.allSettled(logoutPromises).then(onLogout, onLogout);
+            return apiClient.logout().then(onLogout, onLogout);
         }
 
         self.getSavedServers = () => {
@@ -955,7 +937,7 @@ export default class ConnectionManager {
 
     /**
      * Gets the ApiClient for a given BaseItem or ServerId.
-     * @param {import('@jellyfin/sdk/lib/generated-client').BaseItemDto | string | null | undefined} item
+     * @param {import('lib/tesserafin-sdk/generated/models').BaseItemDto | string | null | undefined} item
      * @returns {import('jellyfin-apiclient').ApiClient | undefined}
      */
     getApiClient(item) {
@@ -1000,9 +982,7 @@ export default class ConnectionManager {
     }
 
     /**
-     * `getApi()`'s tesserafin-sdk counterpart (design doc §8 PR3) - returns the same server/session's
-     * parallel `TesserafinApi` instance, additive alongside (not instead of) `getApi()`'s `@jellyfin/sdk`
-     * instance. See `TesserafinApi`'s doc comment (`lib/tesserafin-sdk`) for why this isn't a replacement.
+     * Returns the generated HTTP client for the selected server connection.
      * @param {string} [serverId] The ID of the server
      * @returns {import('lib/tesserafin-sdk').TesserafinApi|undefined}
      */

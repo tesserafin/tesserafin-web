@@ -10,8 +10,9 @@
  *
  * Nothing here renders. Nothing that renders imports this.
  */
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
+import { getLibraryApi as getDownloadApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { loadLibraryApi } from 'lib/tesserafin-sdk/httpApis';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
 import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
 
 import { ServerConnections } from 'lib/jellyfin-apiclient';
@@ -383,15 +384,17 @@ export function fetchItemCollections(
     item: DetailItem,
     userId: string
 ): Promise<DetailItem[]> {
-    const api = ServerConnections.getApi(item.ServerId);
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
     if (!api) return Promise.resolve([]);
 
-    return getLibraryApi(api)
-        .getItemCollections({
-            itemId: item.Id as string,
-            userId,
-            fields: [ItemFields.PrimaryImageAspectRatio]
-        })
+    return loadLibraryApi(api)
+        .then((client) =>
+            client.getItemCollections({
+                itemId: item.Id as string,
+                userId,
+                fields: [ItemFields.PrimaryImageAspectRatio]
+            })
+        )
         .then((response) => (response.data?.Items ?? []) as DetailItem[]);
 }
 
@@ -399,7 +402,7 @@ export function fetchItemCollections(
 export function itemDownloadUrl(item: DetailItem): string | null {
     const api = ServerConnections.getApi(item.ServerId);
     if (!api) return null;
-    return getLibraryApi(api).getDownloadUrl({ itemId: item.Id as string });
+    return getDownloadApi(api).getDownloadUrl({ itemId: item.Id as string });
 }
 
 /** The live-TV channel a programme airs on — the target `Play` uses for a `Program`. */

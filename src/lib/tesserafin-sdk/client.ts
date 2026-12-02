@@ -70,25 +70,9 @@ const buildAuthorizationHeader = (
     ].join(', ');
 
 /**
- * Configured access to the generated Reefin API client for one server connection - the
- * `tesserafin-sdk` equivalent of `@jellyfin/sdk`'s `Api` class. Deliberately narrower: no WebSocket
- * (`subscribe`), no deprecated `authenticateUserByName`/`logout` convenience methods - those are
- * connection/session lifecycle concerns (design doc §4.2, "successor of `jellyfin-apiclient`"),
- * out of scope for the SDK construction wrapper itself.
- *
- * **Exposed in parallel, not as a replacement (design doc §8 PR3).** `useApi()`
- * (`hooks/useApi.tsx`) exposes this as `reefinApi`, alongside the still-primary `@jellyfin/sdk`
- * `api` field it has always exposed. `api` is NOT being replaced in this PR: an audit before this
- * change found ~134 files calling `useApi()` and ~15+ files calling `api.subscribe(...)`
- * (WebSocket - SyncPlay, live sessions/tasks dashboards, item-refresh indicators, cache
- * invalidation, playback remote control, guide timers) - `TesserafinApi` has no WebSocket support, so
- * swapping the primary `api` field today would silently break all of that. `reefinApi` is additive:
- * a second, fully independent field new call sites can opt into (this PR's proof is
- * `apps/dashboard/features/storage`), while every existing `api`/`__legacyApiClient__` consumer
- * keeps working completely unchanged. `utils/jellyfin-apiclient/connectionManager.js` caches this
- * instance on the legacy `ApiClient` as `_tesserafinSdk` (mirroring the existing `_sdk` cache for
- * `@jellyfin/sdk`) and calls `.update()` on it at the same two points it already updates `_sdk`, so
- * it stays current across re-login/token refresh without needing its own reconnect logic.
+ * HTTP client configuration for one server connection. ConnectionManager updates the cached
+ * instance when the address or session credentials change. New generated API instances read
+ * the current configuration when they are created.
  */
 export class TesserafinApi {
     private _basePath: string;
@@ -173,14 +157,7 @@ export class TesserafinApi {
         });
     }
 
-    /**
-     * Updates this instance's identity/session fields in place - same purpose as `@jellyfin/sdk`'s
-     * `Api.update()`, minus the WebSocket reconnection it also does there (`TesserafinApi` has no
-     * WebSocket, by design - see the class doc comment). Exists so `utils/jellyfin-apiclient/
-     * connectionManager.js` can keep a long-lived `TesserafinApi` (cached on the legacy `ApiClient`,
-     * mirroring how it already caches the `@jellyfin/sdk` instance as `_sdk`) current across
-     * re-login/token refresh, instead of every reader risking a stale `accessToken`.
-     */
+    /** Updates the connection's server address, identity and session credentials. */
     update(data: {
         basePath?: string;
         clientInfo?: TesserafinClientInfo;

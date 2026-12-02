@@ -1,19 +1,23 @@
+import { loadSyncPlayApi } from 'lib/tesserafin-sdk/httpApis';
 import { useQuery } from '@tanstack/react-query';
-import type { Api } from '@jellyfin/sdk/lib/api';
-import { getSyncPlayApi } from '@jellyfin/sdk/lib/utils/api/sync-play-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from 'hooks/useApi';
 
 export const QUERY_KEY = ['SyncPlay', 'Groups'];
 
-const fetchSyncPlayGroups = async (api: Api, options?: AxiosRequestConfig) => {
-    const response = await getSyncPlayApi(api).syncPlayGetGroups(options);
+const fetchSyncPlayGroups = async (
+    api: TesserafinApi,
+    options?: AxiosRequestConfig
+) => {
+    const syncPlayApi = await loadSyncPlayApi(api);
+    const response = await syncPlayApi.syncPlayGetGroups(options);
     return response.data;
 };
 
 export const useSyncPlayGroups = () => {
-    const { api } = useApi();
+    const { reefinApi: api } = useApi();
     return useQuery({
         queryKey: QUERY_KEY,
         queryFn: ({ signal }) => fetchSyncPlayGroups(api!, { signal }),

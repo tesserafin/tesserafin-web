@@ -168,7 +168,10 @@ class ServerConnections extends ConnectionManager {
     onLocalUserSignedIn(user) {
         const apiClient = this.getApiClient(user.ServerId);
         this.setLocalApiClient(apiClient);
-        setTimeout(() => detectBitrate(this.getApi(user.ServerId), true), 6000);
+        setTimeout(
+            () => detectBitrate(this.getTesserafinApi(user.ServerId), true),
+            6000
+        );
         return setUserInfo(user.Id, apiClient).then(() => {
             if (
                 window.NativeShell &&

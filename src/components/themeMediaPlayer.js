@@ -1,6 +1,6 @@
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { loadLibraryApi } from 'lib/tesserafin-sdk/httpApis';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 
 import { getItemQuery } from 'hooks/useItem';
 import { ServerConnections } from 'lib/jellyfin-apiclient';
@@ -80,7 +80,7 @@ const excludeTypes = [
 ];
 
 async function loadThemeMedia(serverId, itemId) {
-    const api = ServerConnections.getApi(serverId);
+    const api = ServerConnections.getTesserafinApi(serverId);
     const apiClient = ServerConnections.getApiClient(serverId);
     const userId = apiClient?.getCurrentUserId();
 
@@ -99,7 +99,8 @@ async function loadThemeMedia(serverId, itemId) {
             return;
         }
 
-        const { data: themeMedia } = await getLibraryApi(api).getThemeMedia({
+        const libraryApi = await loadLibraryApi(api);
+        const { data: themeMedia } = await libraryApi.getThemeMedia({
             userId,
             itemId: item.Id,
             inheritFromParent: true,
