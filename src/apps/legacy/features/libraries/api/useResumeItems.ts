@@ -32,7 +32,7 @@ export const getResumeItemsQuery = (
     });
 
 export const useResumeItems = (params?: LibraryApiGetResumeItemsRequest) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getResumeItemsQuery(api, {
             ...params,

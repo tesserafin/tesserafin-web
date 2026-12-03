@@ -14,7 +14,7 @@ import {
 } from 'hooks/useConfiguration';
 import { QUERY_KEY as SYSTEM_INFO_QUERY_KEY } from 'hooks/useSystemInfo';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
     type ActionFunctionArgs,

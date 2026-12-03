@@ -1,6 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { Credentials } from 'jellyfin-apiclient';
+import { Credentials } from './credentials';
 
 import { appHost } from 'components/apphost';
 import appSettings from 'scripts/settings/appSettings';
@@ -8,7 +8,7 @@ import { setUserInfo } from 'scripts/settings/userSettings';
 import { detectBitrate } from 'utils/bitrateTest';
 import Dashboard from 'utils/dashboard';
 import Events from 'utils/events';
-import { createApiClient } from 'utils/jellyfin-apiclient/createApiClient';
+import { createApiClient } from 'utils/serverApi/createApiClient';
 
 import { disposePlaybackCredentials } from 'lib/playbackCredentials/broker';
 
@@ -51,11 +51,6 @@ class ServerConnections extends ConnectionManager {
         this.firstConnection = null;
 
         Events.on(this, 'localusersignedout', (_e, logoutInfo) => {
-            // #153-A1: the media capabilities belong to the session that just ended. Dropping
-            // them here cancels every renewal timer, so nothing keeps extending a credential for
-            // a user who signed out. The socket is not this handler's business: ConnectionManager
-            // calls `Api.update()` with an empty access token, and the patched WebSocketService
-            // disconnects and cancels any ticket mint in flight.
             for (const apiClient of this.getApiClients()) {
                 disposePlaybackCredentials(apiClient);
             }
@@ -74,19 +69,6 @@ class ServerConnections extends ConnectionManager {
         Events.on(this, 'apiclientcreated', (_e, apiClient) => {
             apiClient.getMaxBandwidth = getMaxBandwidth;
             apiClient.normalizeImageOptions = normalizeImageOptions;
-
-            // Calling getApi will ensure apiClient._sdk is initialized.
-            this.getApi(apiClient.serverId());
-            // ...and getTesserafinApi the same for _tesserafinSdk, which is what the credential
-            // broker mints through.
-            this.getTesserafinApi(apiClient.serverId());
-
-            // #153-A1-R2: nothing is installed onto `_sdk.webSocket` any more. `Api.subscribe()`
-            // builds the SHIPPED WebSocketService, which the sdk patcher taught to mint a fresh
-            // single-use ticket for every physical upgrade attempt - including every reconnect -
-            // and to refuse to connect at all when no ticket can be minted. Both this binding and
-            // the direct `api.subscribe(...)` call sites get that socket with no seam in between.
-            apiClient.subscribe = apiClient._sdk.subscribe.bind(apiClient._sdk);
         });
     }
 
@@ -101,7 +83,6 @@ class ServerConnections extends ConnectionManager {
             appHost.deviceId()
         );
 
-        apiClient.enableAutomaticNetworking = false;
         apiClient.manualAddressOnly = true;
 
         this.addApiClient(apiClient);
@@ -112,7 +93,7 @@ class ServerConnections extends ConnectionManager {
     }
 
     /**
-     * @returns {Promise<import('jellyfin-apiclient').ConnectResponse>} The result of the connection attempt.
+     * @returns {Promise<import('lib/tesserafin-sdk/sessionClient').ConnectResponse>} The result of the connection attempt.
      */
     connect(options) {
         return super.connect({
@@ -125,8 +106,6 @@ class ServerConnections extends ConnectionManager {
         if (apiClient) {
             this.localApiClient = apiClient;
             window.ApiClient = apiClient;
-            // Calling getApi will ensure apiClient._sdk is initialized.
-            this.getApi(apiClient.serverId());
         }
     }
 
@@ -136,7 +115,7 @@ class ServerConnections extends ConnectionManager {
 
     /**
      * Gets the ApiClient that is currently connected.
-     * @returns {import('jellyfin-apiclient').ApiClient|undefined} apiClient
+     * @returns {import('lib/tesserafin-sdk/sessionClient').ApiClient|undefined} apiClient
      */
     currentApiClient() {
         let apiClient = this.getLocalApiClient();
@@ -168,7 +147,10 @@ class ServerConnections extends ConnectionManager {
     onLocalUserSignedIn(user) {
         const apiClient = this.getApiClient(user.ServerId);
         this.setLocalApiClient(apiClient);
-        setTimeout(() => detectBitrate(this.getApi(user.ServerId), true), 6000);
+        setTimeout(
+            () => detectBitrate(this.getTesserafinApi(user.ServerId), true),
+            6000
+        );
         return setUserInfo(user.Id, apiClient).then(() => {
             if (
                 window.NativeShell &&

@@ -169,7 +169,7 @@ const RETIRED_SINKS = [
     },
     {
         signature: 'opening web socket with url',
-        origin: 'jellyfin-apiclient openWebSocket — the socket url built with `api_key=<accessToken()>` (#152); removed at install time by scripts/patch-jellyfin-apiclient.mjs, so a hit means the patch did not run'
+        origin: 'jellyfin-apiclient openWebSocket — the socket url built with `api_key=<accessToken()>` (#152); removed with the dependency'
     }
 ];
 
@@ -455,8 +455,7 @@ function checkBundle(options) {
                 'carries `ApiKey=<the session access token>`, so this ships a credential disclosure ' +
                 'to every user.\n' +
                 (vendor.length
-                    ? 'For a DEPENDENCY hit the repair is scripts/patch-jellyfin-apiclient.mjs — ' +
-                      'check that `postinstall` ran and that the package version is still pinned.\n'
+                    ? 'For a dependency hit, update or replace the package that ships the sink.\n'
                     : '')
         );
         process.exit(1);

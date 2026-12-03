@@ -9,11 +9,11 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useApiKeys';
 
 export const useCreateKey = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: AuthenticationApiCreateKeyRequest) =>
-            getAuthenticationApi(reefinApi!).createKey(params),
+            getAuthenticationApi(api!).createKey(params),
         onSuccess: () => {
             void queryClient.invalidateQueries({
                 queryKey: [QUERY_KEY]

@@ -29,7 +29,7 @@ const ITEM = 'item-1';
 const OTHER_ITEM = 'item-2';
 
 vi.mock('hooks/useApi', () => ({
-    useApi: () => ({ reefinApi: {}, user: { Id: USER } })
+    useApi: () => ({ api: {}, user: { Id: USER } })
 }));
 
 const adapter = {

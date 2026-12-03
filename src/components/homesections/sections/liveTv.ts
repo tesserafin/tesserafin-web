@@ -2,7 +2,7 @@ import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
 import type { UserDto } from 'lib/tesserafin-sdk/generated/models/user-dto';
-import type { ApiClient } from 'jellyfin-apiclient';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 
 import { getRecommendedProgramsQuery } from 'apps/legacy/features/liveTv/api/useRecommendedPrograms';
 import { appRouter } from 'components/router/appRouter';
@@ -10,7 +10,7 @@ import cardBuilder from 'components/cardbuilder/cardBuilder';
 import { getBackdropShape } from 'components/cardbuilder/utils/shape';
 import layoutManager from 'components/layoutManager';
 import globalize from 'lib/globalize';
-import ServerConnections from 'lib/jellyfin-apiclient/ServerConnections';
+import ServerConnections from 'lib/serverConnections/ServerConnections';
 import { queryClient } from 'utils/query/queryClient';
 
 import type { SectionContainerElement, SectionOptions } from './section';

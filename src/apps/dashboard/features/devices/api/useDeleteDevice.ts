@@ -9,11 +9,11 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useDevices';
 
 export const useDeleteDevice = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: DeviceApiDeleteDeviceRequest) =>
-            getDeviceApi(reefinApi!).deleteDevice(params),
+            getDeviceApi(api!).deleteDevice(params),
         onSuccess: () => {
             void queryClient.invalidateQueries({
                 queryKey: [QUERY_KEY]

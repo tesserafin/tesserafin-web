@@ -1,4 +1,4 @@
-import type { ApiClient } from 'jellyfin-apiclient';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ContentPackBrowsingPreference } from './browsingPreference';

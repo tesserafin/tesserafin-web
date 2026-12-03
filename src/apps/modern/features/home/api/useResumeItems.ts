@@ -34,9 +34,9 @@ export const getResumeItemsQuery = (
 
 /** Hook for fetching "continuer à regarder" items on the home page. */
 export const useResumeItems = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
-        getResumeItemsQuery(reefinApi, {
+        getResumeItemsQuery(api, {
             userId: user?.Id,
             mediaTypes: [MediaType.Video],
             limit: RESUME_ITEMS_LIMIT,

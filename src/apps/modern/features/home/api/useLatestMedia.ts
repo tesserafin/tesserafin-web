@@ -38,9 +38,9 @@ export const getLatestMediaQuery = (
 
 /** Hook for fetching one library view's "ajouts récents" on the home page. */
 export const useLatestMedia = (parentId?: string) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
-        getLatestMediaQuery(reefinApi, {
+        getLatestMediaQuery(api, {
             userId: user?.Id,
             parentId,
             limit: LATEST_MEDIA_LIMIT

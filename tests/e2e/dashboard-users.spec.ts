@@ -4,7 +4,7 @@ import { signIn } from './support/b2';
 
 /**
  * Consolidation step 3 (#306): the dashboard user pages (add, profile, access, parental control,
- * delete) call the generated Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().reefinApi`
+ * delete) call the generated Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().api`
  * instead of `@jellyfin/sdk`. This drives one user's whole lifecycle against a real server and
  * asserts that every call the migrated code makes reaches the server authenticated and succeeds.
  *

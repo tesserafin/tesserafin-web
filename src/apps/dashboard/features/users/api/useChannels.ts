@@ -18,11 +18,11 @@ const fetchChannels = async (
 };
 
 export const useChannels = (params?: ChannelApiGetChannelsRequest) => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['Channels'],
-        queryFn: ({ signal }) => fetchChannels(reefinApi!, params, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchChannels(api!, params, { signal }),
+        enabled: !!api
     });
 };

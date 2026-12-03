@@ -6,7 +6,7 @@ import loading from '../../components/loading/loading';
 import scrollHelper from '../../scripts/scrollHelper';
 import layoutManager from '../layoutManager';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import template from './lyricsuploader.template.html';
 import toast from '../toast/toast';
 import '../../elements/emby-button/emby-button';

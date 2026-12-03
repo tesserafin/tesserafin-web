@@ -9,7 +9,7 @@ import { pluginManager } from 'components/pluginManager';
 import { AppFeature } from 'constants/appFeature';
 import { PluginType } from 'constants/pluginType';
 import { MILLISECONDS_PER_MINUTE } from 'constants/time';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import {
     ID as STILL_WATCHING_ID,
     StillWatchingConfiguration,

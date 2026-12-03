@@ -11,7 +11,7 @@ const getChannel = async (
     params: LiveTvApiGetChannelRequest,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = apiContext;
+    const { api, user } = apiContext;
 
     if (!api) throw new Error('[getChannel] No API instance available');
     if (!user?.Id) throw new Error('[getChannel] No User ID provided');
@@ -37,10 +37,7 @@ export const getChannelQuery = (
     queryOptions({
         queryKey: ['Channel', params.channelId],
         queryFn: ({ signal }) => getChannel(apiContext, params, { signal }),
-        enabled:
-            !!apiContext.reefinApi &&
-            !!apiContext.user?.Id &&
-            !!params.channelId
+        enabled: !!apiContext.api && !!apiContext.user?.Id && !!params.channelId
     });
 
 export const useGetChannel = (params: LiveTvApiGetChannelRequest) => {

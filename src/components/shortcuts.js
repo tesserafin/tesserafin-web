@@ -1,11 +1,11 @@
+import { loadPlaylistApi } from 'lib/tesserafin-sdk/httpApis';
 /**
  * "Shortcut" action handlers for BaseItems.
  */
-import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
 
 import { EventType } from 'constants/eventType';
 import { ItemAction } from 'constants/itemAction';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Events from 'utils/events';
 
 import { playbackManager } from './playback/playbackmanager';
@@ -145,7 +145,7 @@ function showContextMenu(card, options = {}) {
             }
         }
 
-        const api = ServerConnections.getApi(item.ServerId);
+        const api = ServerConnections.getTesserafinApi(item.ServerId);
         const apiClient = ServerConnections.getApiClient(item.ServerId);
 
         Promise.all([
@@ -155,11 +155,13 @@ function showContextMenu(card, options = {}) {
             apiClient?.getCurrentUser(),
             // Fetch playlist perms if item is a child of a playlist
             api && playlistId
-                ? getPlaylistApi(api)
-                      .getPlaylistUser({
-                          playlistId,
-                          userId: apiClient?.getCurrentUserId()
-                      })
+                ? loadPlaylistApi(api)
+                      .then((client) =>
+                          client.getPlaylistUser({
+                              playlistId,
+                              userId: apiClient?.getCurrentUserId()
+                          })
+                      )
                       .then(({ data }) => data)
                       .catch((err) => {
                           // If a user doesn't have access, then the request will 404 and throw

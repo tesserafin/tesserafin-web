@@ -41,7 +41,7 @@ export const getUserQuery = (
     });
 
 export const useUser = ({ userId }: GetUserByIdParams) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery(getUserQuery(api, { userId: userId || user?.Id }));
 };

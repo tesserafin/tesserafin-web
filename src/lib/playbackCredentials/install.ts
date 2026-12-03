@@ -1,21 +1,4 @@
-/**
- * Attaching the credential machinery to one `ApiClient` (#153-A1).
- *
- * Loaded behind `import()` from `./boot`, which is the eager half. See that file for why the split
- * exists and what it does not change about the bytes a visitor downloads.
- *
- * THE SEAM IS THE ONE THAT ALREADY EXISTS. `connectionManager.js` caches a `@jellyfin/sdk` `Api` on
- * every `ApiClient` as `_sdk` and a `TesserafinApi` as `_tesserafinSdk`, and calls `.update()` on both
- * at every re-login and token refresh. `ServerConnections`'s `apiclientcreated` handler is where
- * per-instance wiring already happens (it is where `apiClient.subscribe` is bound). Everything here
- * hangs off that, so there is no module-level state and no way for two servers or two users to
- * reach each other's credentials.
- *
- * THE GENERATED CLIENTS ARE IMPORTED LAZILY. `ServerConnections` is reached eagerly from the
- * application's entry chunk; `lib/tesserafin-sdk/client.ts` already points at concrete generated
- * modules rather than the barrel for exactly that reason. `import()` inside the async mint keeps
- * both generated API classes out of the eager graph entirely.
- */
+/** Media capabilities use the SDK configured for the current server connection. */
 import type { PlaybackCapabilityRequestDto } from 'lib/tesserafin-sdk/generated/models/playback-capability-request-dto';
 
 import { PlaybackCredentialBroker } from './PlaybackCredentialBroker';
@@ -27,7 +10,7 @@ interface CredentialCapableApiClient {
     deviceId: () => string;
     accessToken: () => string;
     serverAddress: () => string;
-    _tesserafinSdk?: {
+    api?: {
         basePath: string;
         configuration: unknown;
     };
@@ -37,7 +20,7 @@ interface CredentialCapableApiClient {
 }
 
 function requireTesserafinApi(apiClient: CredentialCapableApiClient) {
-    const api = apiClient._tesserafinSdk;
+    const api = apiClient.api;
     if (!api) {
         // Failed initialisation is a refusal, not a silent degrade to the durable token.
         throw new Error(
@@ -95,11 +78,6 @@ export function createBroker(
 
 /**
  * The media broker for one `ApiClient`, built once.
- *
- * #153-A1-R2 removed the socket half. The WebSocket credential is minted inside the patched
- * `@jellyfin/sdk` service now (`scripts/patch-jellyfin-sdk.mjs`), once per physical connection
- * attempt, so nothing here participates in the socket lifecycle and nothing here is needed at
- * start-up. What remains is media capability minting, which is wanted only once playback begins.
  *
  * Idempotent: called again for the same `ApiClient`, it returns the existing broker rather than
  * building a second one, because two brokers on one connection would each keep their own renewal

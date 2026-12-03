@@ -21,11 +21,11 @@ const fetchTasks = async (
 };
 
 export const useTasks = (params?: ScheduledTaskApiGetTasksRequest) => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: [QUERY_KEY],
-        queryFn: ({ signal }) => fetchTasks(reefinApi!, params, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchTasks(api!, params, { signal }),
+        enabled: !!api
     });
 };

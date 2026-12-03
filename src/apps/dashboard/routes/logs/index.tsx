@@ -2,7 +2,7 @@ import React, { ChangeEvent, useCallback, useEffect, useState } from 'react';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { getSystemApi, type ServerConfiguration } from 'lib/tesserafin-sdk';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';

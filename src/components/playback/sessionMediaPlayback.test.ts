@@ -50,10 +50,6 @@ const legacyTranscodeDescriptor = () => ({
 const fetchCalls: Array<{ url: string; method?: string }> = [];
 const alerts: unknown[] = [];
 
-vi.mock('@jellyfin/sdk/lib/utils/api/media-info-api', () => ({
-    getMediaInfoApi: () => ({ getPostedPlaybackInfo: postedPlaybackInfo })
-}));
-
 vi.mock('scripts/playbackExecutionDecision', async (importOriginal) => {
     const actual =
         await importOriginal<
@@ -126,7 +122,7 @@ const tesserafinApi = {
 };
 
 const apiClient = {
-    _tesserafinSdk: tesserafinApi,
+    api: tesserafinApi,
     serverId: () => SERVER_ID,
     serverAddress: () => 'http://127.0.0.1:8096',
     accessToken: () => 'test-token',
@@ -161,12 +157,12 @@ const serverConnectionsMock = {
     }
 };
 
-vi.mock('lib/jellyfin-apiclient', async (importOriginal) => {
+vi.mock('lib/serverConnections', async (importOriginal) => {
     const actual =
-        await importOriginal<typeof import('lib/jellyfin-apiclient')>();
+        await importOriginal<typeof import('lib/serverConnections')>();
     return { ...actual, ...serverConnectionsMock };
 });
-vi.mock('lib/jellyfin-apiclient/ServerConnections', () => ({
+vi.mock('lib/serverConnections/ServerConnections', () => ({
     default: serverConnectionsMock.ServerConnections
 }));
 

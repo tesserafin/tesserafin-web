@@ -11,7 +11,7 @@ interface UserAvatarProps extends AvatarProps {
 }
 
 const UserAvatar: FC<UserAvatarProps> = ({ user, size }) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return user ? (
         <Avatar

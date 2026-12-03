@@ -96,20 +96,21 @@ export async function sessionStreamStatus(
     return response.status();
 }
 
-export async function liveSessions(a: Admin, itemId: string): Promise<number> {
-    const response = await a.api.get('/System/PlaybackDiagnostics/Sessions', {
-        headers: adminHeaders(a)
-    });
-    expect(response.ok(), 'the admin diagnostics listing must answer').toBe(
-        true
+export async function liveSessions(
+    a: Admin,
+    sessionIds: readonly string[]
+): Promise<number> {
+    expect(
+        sessionIds.length,
+        'the player must create a session'
+    ).toBeGreaterThan(0);
+    const statuses = await Promise.all(
+        [...new Set(sessionIds)].map((sessionId) =>
+            sessionStreamStatus(a, sessionId)
+        )
     );
-    const normalize = (id: string | null | undefined) =>
-        (id ?? '').replace(/-/g, '').toLowerCase();
-    const sessions = (await response.json()) as Array<{
-        ItemId?: string | null;
-    }>;
-    return sessions.filter((s) => normalize(s.ItemId) === normalize(itemId))
-        .length;
+    for (const status of statuses) expect([200, 404]).toContain(status);
+    return statuses.filter((status) => status === 200).length;
 }
 
 /** The server's FFmpeg logs for one media source: name and the command line each one ran. */

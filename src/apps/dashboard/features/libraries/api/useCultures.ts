@@ -13,11 +13,11 @@ const fetchCultures = async (
 };
 
 export const useCultures = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['Cultures'],
-        queryFn: ({ signal }) => fetchCultures(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchCultures(api!, { signal }),
+        enabled: !!api
     });
 };

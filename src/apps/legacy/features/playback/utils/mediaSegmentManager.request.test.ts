@@ -11,7 +11,7 @@ import { bindMediaSegmentManager } from './mediaSegmentManager';
 
 const { getTesserafinApi } = vi.hoisted(() => ({ getTesserafinApi: vi.fn() }));
 
-vi.mock('lib/jellyfin-apiclient', () => ({
+vi.mock('lib/serverConnections', () => ({
     ServerConnections: {
         currentApiClient: () => ({ serverId: () => 'server' }),
         getTesserafinApi

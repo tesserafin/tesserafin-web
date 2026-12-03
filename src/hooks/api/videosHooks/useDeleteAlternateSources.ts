@@ -9,7 +9,7 @@ const deleteAlternateSources = async (
     apiContext: TesserafinApiContext,
     params: VideoApiDeleteAlternateSourcesRequest
 ) => {
-    const { reefinApi: api } = apiContext;
+    const { api } = apiContext;
 
     if (!api)
         throw new Error('[deleteAlternateSources] No API instance available');

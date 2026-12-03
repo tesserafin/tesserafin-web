@@ -41,7 +41,7 @@ export const getDisplayPreferencesQuery = (
 export const useDisplayPreferences = (
     params: DisplayPreferenceApiGetDisplayPreferencesRequest
 ) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getDisplayPreferencesQuery(api, {
             ...params,

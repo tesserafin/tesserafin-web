@@ -15,7 +15,7 @@ export const fetchConfiguration = async (
 };
 
 export const useConfiguration = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: [QUERY_KEY],

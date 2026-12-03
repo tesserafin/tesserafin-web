@@ -21,7 +21,7 @@ vi.mock('lib/globalize', () => ({
         translate: (key: string) => key
     }
 }));
-vi.mock('lib/jellyfin-apiclient', () => ({ ServerConnections: {} }));
+vi.mock('lib/serverConnections', () => ({ ServerConnections: {} }));
 vi.mock('components/itemHelper', () => ({ default: {} }));
 vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({}) }));
 

@@ -20,11 +20,11 @@ const fetchNetworkConfig = async (
 };
 
 export const useNetworkConfig = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['NetConfig'],
-        queryFn: ({ signal }) => fetchNetworkConfig(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchNetworkConfig(api!, { signal }),
+        enabled: !!api
     });
 };

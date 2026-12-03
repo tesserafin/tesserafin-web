@@ -1,5 +1,5 @@
-import type { GroupInfoDto } from '@jellyfin/sdk/lib/generated-client/models/group-info-dto';
-import type { ApiClient } from 'jellyfin-apiclient';
+import type { GroupInfoDto } from 'lib/tesserafin-sdk/generated/models/group-info-dto';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 import { useCallback, useEffect, useState } from 'react';
 
 import { pluginManager } from 'components/pluginManager';

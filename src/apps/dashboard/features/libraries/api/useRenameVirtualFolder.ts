@@ -9,10 +9,10 @@ import { useApi } from 'hooks/useApi';
 import { invalidateVirtualFolders } from './invalidateVirtualFolders';
 
 export const useRenameVirtualFolder = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     return useMutation({
         mutationFn: (params: LibraryStructureApiRenameVirtualFolderRequest) =>
-            getLibraryStructureApi(reefinApi!).renameVirtualFolder(params),
+            getLibraryStructureApi(api!).renameVirtualFolder(params),
         onSuccess: () => {
             invalidateVirtualFolders(user);
         }

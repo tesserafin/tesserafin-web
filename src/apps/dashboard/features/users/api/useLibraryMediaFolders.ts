@@ -20,12 +20,12 @@ const fetchLibraryMediaFolders = async (
 export const useLibraryMediaFolders = (
     params?: LibraryApiGetMediaFoldersRequest
 ) => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['LibraryMediaFolders'],
         queryFn: ({ signal }) =>
-            fetchLibraryMediaFolders(reefinApi!, params, { signal }),
-        enabled: !!reefinApi
+            fetchLibraryMediaFolders(api!, params, { signal }),
+        enabled: !!api
     });
 };

@@ -10,7 +10,7 @@ import browser from '../../scripts/browser';
 import dom from '../../utils/dom';
 import loading from '../../components/loading/loading';
 import focusManager from '../../components/focusManager';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 const ItemsContainerPrototype = Object.create(HTMLDivElement.prototype);

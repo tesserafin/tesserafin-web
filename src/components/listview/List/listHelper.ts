@@ -1,7 +1,7 @@
-import { Api } from '@jellyfin/sdk';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import { getImageApi } from '@jellyfin/sdk/lib/utils/api/image-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import { getItemImageUrl } from 'lib/tesserafin-sdk/imageUrl';
 
 import globalize from 'lib/globalize';
 import type { ItemDto } from 'types/base/models/item-dto';
@@ -88,7 +88,7 @@ export function getIndex(item: ItemDto, listOptions: ListOptions): string {
 
 export function getImageUrl(
     item: ItemDto,
-    api: Api | undefined,
+    api: TesserafinApi | undefined,
     size: number | undefined
 ) {
     let imgTag;
@@ -114,7 +114,7 @@ export function getImageUrl(
     }
 
     if (api && imgTag && imgType && itemId) {
-        const response = getImageApi(api).getItemImageUrlById(itemId, imgType, {
+        const response = getItemImageUrl(api, itemId, imgType, {
             fillWidth: fillWidth,
             fillHeight: fillHeight,
             tag: imgTag
@@ -134,7 +134,7 @@ export function getImageUrl(
 
 export function getChannelImageUrl(
     item: ItemDto,
-    api: Api | undefined,
+    api: TesserafinApi | undefined,
     size: number | undefined
 ) {
     let imgTag;
@@ -150,15 +150,11 @@ export function getChannelImageUrl(
     }
 
     if (api && imgTag && itemId) {
-        const response = getImageApi(api).getItemImageUrlById(
-            itemId,
-            ImageType.Primary,
-            {
-                fillWidth,
-                fillHeight,
-                tag: imgTag
-            }
-        );
+        const response = getItemImageUrl(api, itemId, ImageType.Primary, {
+            fillWidth,
+            fillHeight,
+            tag: imgTag
+        });
 
         return {
             imgUrl: response,

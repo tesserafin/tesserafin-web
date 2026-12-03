@@ -1,7 +1,7 @@
-import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
+import { loadPlaylistApi } from 'lib/tesserafin-sdk/httpApis';
 
 import listView from 'components/listview/listview';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 function getFetchPlaylistItemsFn(apiClient, itemId) {
     return function () {
@@ -32,7 +32,7 @@ function getItemsHtmlFn(playlistId, isEditable = false) {
 }
 
 async function init(page, item) {
-    const api = ServerConnections.getApi(item.ServerId);
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
     const apiClient = ServerConnections.getApiClient(item.ServerId);
 
     if (!api || !apiClient) {
@@ -44,11 +44,13 @@ async function init(page, item) {
     }
 
     let isEditable = false;
-    const { data } = await getPlaylistApi(api)
-        .getPlaylistUser({
-            playlistId: item.Id,
-            userId: apiClient.getCurrentUserId()
-        })
+    const { data } = await loadPlaylistApi(api)
+        .then((client) =>
+            client.getPlaylistUser({
+                playlistId: item.Id,
+                userId: apiClient.getCurrentUserId()
+            })
+        )
         .catch((err) => {
             // If a user doesn't have access, then the request will 404 and throw
             console.info(
