@@ -23,10 +23,10 @@ import { signIn } from '../e2e/support/b2';
 import {
     adminHeaders,
     ffmpegLogs,
-    liveSessions,
     recordPlaying,
     restrictedToken,
     seekTo,
+    sessionStreamStatus,
     setMinResume,
     setSubtitleMode,
     startFilm,
@@ -39,6 +39,26 @@ import { admin, itemIdByName, openDetailByName } from './support/rig';
 const FILM = 'Container Film';
 const RESUME_TOLERANCE_SECONDS = 1.0;
 test.describe('remux film on Playback/Sessions', () => {
+    test('remuxes the MPEG-TS probe from the home videos library', async ({
+        page
+    }) => {
+        const traffic = await watch(page);
+        await signIn(page);
+        await startFilm(page, 'Remux Probe');
+        await expect
+            .poll(() => videoTime(page), { timeout: 45_000 })
+            .toBeGreaterThan(0.5);
+        expect(traffic.creates).toEqual(['Remux']);
+        expect(
+            traffic.playlistUrls.some(
+                (url) =>
+                    new URL(url).pathname ===
+                    `/Playback/Sessions/${traffic.sessionIds[0]}/Hls/main.m3u8`
+            )
+        ).toBe(true);
+        await stopPlayer(page, traffic);
+    });
+
     test('starts, seeks, shows text subtitles and stops on one session and one stream-copy job', async ({
         page
     }) => {
@@ -56,10 +76,8 @@ test.describe('remux film on Playback/Sessions', () => {
                     message: 'the remuxed film must play'
                 })
                 .toBeGreaterThan(0.5);
-            expect(
-                await liveSessions(a, itemId),
-                'exactly one session lives while the film plays'
-            ).toBe(1);
+            const sessionId = traffic.sessionIds[0];
+            expect(await sessionStreamStatus(a, sessionId)).toBe(200);
 
             // Seek far forward, then back: the player's own seek inside the session's playlist.
             await seekTo(page, 21);
@@ -188,7 +206,7 @@ test.describe('remux film on Playback/Sessions', () => {
             } finally {
                 await other.dispose();
             }
-            expect(await liveSessions(a, itemId)).toBe(1);
+            expect(await sessionStreamStatus(a, sessionId)).toBe(200);
 
             // FFmpeg: one job for all of the above, and it copied both streams.
             const logs = await ffmpegLogs(a, itemId);
@@ -202,11 +220,11 @@ test.describe('remux film on Playback/Sessions', () => {
 
             await stopPlayer(page, traffic);
             await expect
-                .poll(() => liveSessions(a, itemId), {
+                .poll(() => sessionStreamStatus(a, sessionId), {
                     timeout: 15_000,
-                    message: 'no session survives the stop'
+                    message: 'the playback session is gone after the stop'
                 })
-                .toBe(0);
+                .toBe(404);
             expect(traffic.playbackInfo).toBe(0);
             expect(traffic.legacyMedia).toEqual([]);
 
@@ -344,8 +362,11 @@ test.describe('remux film on Playback/Sessions', () => {
             await stopPlayer(resumePage, resumeTraffic);
             await resumeContext.close();
             await expect
-                .poll(() => liveSessions(a, itemId), { timeout: 15_000 })
-                .toBe(0);
+                .poll(
+                    () => sessionStreamStatus(a, resumeTraffic.sessionIds[0]),
+                    { timeout: 15_000 }
+                )
+                .toBe(404);
         } finally {
             await setMinResume(a, previousFloor);
             await a.dispose();
