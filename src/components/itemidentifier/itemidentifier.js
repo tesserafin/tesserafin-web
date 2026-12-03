@@ -1,5 +1,5 @@
 import escapeHtml from 'escape-html';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { getLibraryApi, ItemLookupApi } from 'lib/tesserafin-sdk';
 import globalize from '../../lib/globalize';
 import browser from '../../scripts/browser';

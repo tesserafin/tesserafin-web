@@ -29,7 +29,7 @@ import useLiveTasks from 'apps/dashboard/features/tasks/hooks/useLiveTasks';
 import ConfirmDialog from 'components/ConfirmDialog';
 
 export const Component = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     const { data: backups, isPending, isError } = useBackups();
     const [isCreateFormOpen, setIsCreateFormOpen] = useState(false);
     const [backupInProgress, setBackupInProgress] = useState(false);

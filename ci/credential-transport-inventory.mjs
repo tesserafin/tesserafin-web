@@ -86,20 +86,7 @@ const SDK_FILES = walk(join(ROOT, GENERATED_SDK))
     .map((f) => relative(ROOT, f))
     .sort();
 
-const DEP_FILE = join(
-    'node_modules',
-    'jellyfin-apiclient',
-    'dist',
-    'jellyfin-apiclient.js'
-);
-const DEP_PRESENT = existsSync(join(ROOT, DEP_FILE));
-
-const SDK_DEP_DIR = join('node_modules', '@jellyfin', 'sdk', 'lib');
-const SDK_DEP_FILES = walk(join(ROOT, SDK_DEP_DIR))
-    .filter((f) => /\.js$/.test(f))
-    .map((f) => relative(ROOT, f))
-    .sort();
-const SDK_DEP_PRESENT = SDK_DEP_FILES.length > 0;
+const SOCKET_FILE = 'src/lib/tesserafin-sdk/connectionSocket.ts';
 
 const DIST_DIR = join(ROOT, 'dist');
 const DIST_FILES = walk(DIST_DIR)
@@ -138,96 +125,8 @@ function countIn(file, rx) {
 // the categories
 // ---------------------------------------------------------------------------------------------
 
-/**
- * Shape of a category:
- *   kind          'producers' | 'absence'
- *   surface       the runtime family it names
- *   producer      who builds the url
- *   consumer      who requests it
- *   construction  'sync' | 'async' | 'server' | 'browser'
- *   identities    which of item / mediaSource / playSession are known BEFORE construction
- *   scope         the capability scope this family must demand
- *   childInherits how child requests get their query (inherit | reconstruct | n/a)
- *   durableToday  does the durable session token reach the url today
- *   provingTest   the runtime test that will prove the migration
- *   hits/assert   resolved evidence
- */
-/**
- * Every `new WebSocket(` site the shipped bundle is allowed to contain, enumerated:
- *
- *   1. `jellyfin-apiclient`'s `openWebSocket` — DEAD CODE in this app (zero first-party callers);
- *      the patcher replaces its `?api_key=` fragment with a refusal.
- *   2. `@jellyfin/sdk`'s `WebSocketService` — the EFFECTIVE producer. It is the only site that
- *      actually opens a socket in this app, and `scripts/patch-jellyfin-sdk.mjs` rewrites it so
- *      that it mints a fresh single-use ticket for every physical upgrade attempt, including every
- *      reconnect, and refuses to connect at all when no ticket can be minted. The same patcher
- *      removes the durable token from the two socket URI constructions in `lib/api.js`.
- *
- * CORRECTED IN #153-A1-R2. This list used to name a third producer, the first-party
- * `TicketedWebSocketService`, and to call the sdk's service "unreachable once `boot.ts` occupies
- * `Api.webSocket` before the first subscriber". Both statements are now false and their combination
- * was the defect: diverting the shipped service meant shipping a duplicate WebSocket runtime, which
- * cost its own start-up chunk that no delivery ceiling had room for. The duplicate is deleted, the
- * seam is gone, and the shipped service is fixed rather than bypassed — so the count falls from 3
- * to 2. An "unreachable" producer is also a claim no gate here can check, which is exactly the kind
- * of statement that goes stale silently.
- *
- * A third site is a producer nobody inventoried.
- */
-const KNOWN_WEBSOCKET_PRODUCERS = 2;
-
-/**
- * Every durable-token url construction the shipped bundle may contain, ENUMERATED and two-way.
- *
- * A count is what this gate first asserted, and a count is the wrong shape: it drifted 5 -> 4 while
- * first-party sites were migrated and could not say which site the arithmetic had lost. Worse, the
- * pattern it counted with (`ApiKey:` or `api_key=`) silently missed the OBJECT-PROPERTY form
- * `{api_key: ...}`, so `jellyfin-apiclient`'s own download-url builder was invisible to it.
- *
- * Each entry is now checked in BOTH directions:
- *
- *   `mustBeAbsent`  a site a repository-owned patcher removes. Finding it means the patcher did not
- *                   run, or ran against something it no longer matches.
- *   otherwise       a site that is deliberately permitted and must still be THERE. Its
- *                   disappearance means the package changed under us and the exemption is stale.
- */
-const ALLOWED_DURABLE_TOKEN_SITES = [
-    {
-        id: 'apiclient-openwebsocket',
-        bundle: 'node_modules.jellyfin-apiclient',
-        fragment: '?api_key=',
-        mustBeAbsent: 'scripts/patch-jellyfin-apiclient.mjs',
-        why: "jellyfin-apiclient's openWebSocket built the socket url with the durable token. Dead code in this app — zero first-party callers — and the patcher replaces it with a refusal."
-    },
-    {
-        id: 'sdk-socket-update',
-        bundle: 'node_modules.@jellyfin.sdk',
-        fragment: 'updateUrl(this.getUri("socket"',
-        mustBeAbsent: 'scripts/patch-jellyfin-sdk.mjs',
-        why: '@jellyfin/sdk Api.update() reconnected with the durable token in the url.'
-    },
-    {
-        id: 'sdk-socket-subscribe',
-        bundle: 'node_modules.@jellyfin.sdk',
-        fragment: 'w.V(this.accessToken?this.getUri("socket"',
-        mustBeAbsent: 'scripts/patch-jellyfin-sdk.mjs',
-        why: '@jellyfin/sdk Api.subscribe() built the first socket with the durable token in the url.'
-    },
-    {
-        id: 'sdk-item-download',
-        bundle: 'node_modules.@jellyfin.sdk',
-        fragment: '/Download`',
-        mustBeAbsent: null,
-        why: '@jellyfin/sdk LibraryApi.getDownloadUrl() -> /Items/{id}/Download?ApiKey=. A GENERAL-API route: AuthorizationContext reads ApiKey there by design and a playback capability must NEVER authenticate it, since Policies.MediaDelivery is the only policy naming the capability scheme. Deliberately out of scope for #153-A1.'
-    },
-    {
-        id: 'apiclient-item-download',
-        bundle: 'node_modules.jellyfin-apiclient',
-        fragment: '"/Download")',
-        mustBeAbsent: null,
-        why: "jellyfin-apiclient's own getDownloadUrl -> Items/{id}/Download?api_key=. Same general-API route and the same exemption. Invisible to the gate until the pattern was widened to the object-property form."
-    }
-];
+const KNOWN_WEBSOCKET_PRODUCERS = 1;
+const DOWNLOAD_SITE = /\/Download`[^;]{0,20}ApiKey\s*:/;
 
 /** `ApiKey=`, `api_key=`, `ApiKey:` and `api_key:` — the last of which the first pattern missed. */
 const DURABLE_TOKEN_PATTERN = /ApiKey\s*[:=]|api_key\s*[:=]/g;
@@ -274,8 +173,7 @@ producers({
 producers({
     id: 'geturl',
     surface: 'the synchronous url builder every family goes through',
-    producer:
-        'jellyfin-apiclient ApiClient.getUrl(name, params, serverAddress)',
+    producer: 'Tesserafin ApiClient.getUrl(name, params, serverAddress)',
     consumer: 'all first-party callers',
     construction: 'sync',
     identities: 'whatever the caller already holds',
@@ -284,28 +182,6 @@ producers({
     durableToday: true,
     provingTest: 'unit: getUrl stays synchronous and gains no network call',
     hits: grep(SRC_FILES, /\.getUrl\(/)
-});
-
-producers({
-    id: 'geturl-dependency-definition',
-    surface: 'the installed dependency definition of getUrl',
-    producer: 'node_modules/jellyfin-apiclient (prebuilt bundle)',
-    consumer: 'first-party callers',
-    construction: 'sync',
-    identities: 'n/a',
-    scope: 'n/a',
-    childInherits: 'n/a',
-    durableToday: false,
-    provingTest: 'patcher test: pristine -> patched bytes',
-    hits: DEP_PRESENT
-        ? [
-              {
-                  file: DEP_FILE,
-                  line: 0,
-                  text: `getUrl definitions: ${countIn(DEP_FILE, /key:"getUrl"/g)}; ApiKey occurrences: ${countIn(DEP_FILE, /ApiKey/g)}; api_key occurrences: ${countIn(DEP_FILE, /api_key/g)}`
-              }
-          ]
-        : []
 });
 
 // --- 3. direct video ---------------------------------------------------------------------------
@@ -533,55 +409,33 @@ producers({
     )
 });
 
-// --- 14. websocket -----------------------------------------------------------------------------
+// --- 14. WebSocket -----------------------------------------------------------------------------
 producers({
     id: 'websocket-upgrade',
-    surface: 'ws(s)://…/socket?api_key=…&deviceId=…',
-    producer:
-        'jellyfin-apiclient openWebSocket() — SYNCHRONOUS, throws without an access token; the ONLY api_key in the installed bundle',
-    consumer: 'the browser WebSocket upgrade',
-    construction: 'sync',
-    identities: 'device known; no item/media source/play session',
-    scope: 'n/a — a WebSocket ticket, not a playback capability',
-    childInherits: 'n/a',
-    durableToday: true,
-    provingTest:
-        'browser matrix: initial upgrade, message exchange and reconnect each carry a distinct webSocketTicket and no api_key',
-    hits: DEP_PRESENT
-        ? [
-              {
-                  file: DEP_FILE,
-                  line: 0,
-                  text: `openWebSocket definitions: ${countIn(DEP_FILE, /key:"openWebSocket"/g)}; api_key occurrences: ${countIn(DEP_FILE, /api_key/g)}`
-              },
-              ...grep(SRC_FILES, /openWebSocket|ensureWebSocket|closeWebSocket/)
-          ]
-        : grep(SRC_FILES, /openWebSocket|ensureWebSocket|closeWebSocket/)
+    surface: 'the WebSocket upgrade',
+    producer: 'Tesserafin connection socket',
+    consumer: 'the browser',
+    construction: 'after minting a ticket',
+    identities: 'user and device',
+    scope: 'single-use WebSocket ticket',
+    childInherits: 'none',
+    durableToday: false,
+    provingTest: 'connectionSocket.test.ts and browser matrix',
+    hits: grep([SOCKET_FILE], /new WebSocket\(|mintWebSocketTicket/)
 });
 
 producers({
     id: 'websocket-reconnection',
-    surface: 'the reconnect path that re-enters openWebSocket',
-    producer:
-        'jellyfin-apiclient onclose -> websocketclose event; first-party listeners re-ensure',
-    consumer: 'the browser WebSocket upgrade',
-    construction: 'sync',
-    identities: 'device known',
-    scope: 'n/a',
-    childInherits: 'n/a',
-    durableToday: true,
-    provingTest:
-        'browser matrix: a forced close mints a SECOND ticket, never reuses the first',
-    hits: DEP_PRESENT
-        ? [
-              {
-                  file: DEP_FILE,
-                  line: 0,
-                  text: `websocketclose handlers: ${countIn(DEP_FILE, /websocketclose/g)}; ensureWebSocket definitions: ${countIn(DEP_FILE, /key:"ensureWebSocket"/g)}`
-              },
-              ...grep(SRC_FILES, /websocketclose|websocketopen/)
-          ]
-        : grep(SRC_FILES, /websocketclose|websocketopen/)
+    surface: 'retry after a closed socket',
+    producer: 'Tesserafin connection socket',
+    consumer: 'the browser',
+    construction: 'timer, then ticket issuance',
+    identities: 'user and device',
+    scope: 'fresh WebSocket ticket',
+    childInherits: 'none',
+    durableToday: false,
+    provingTest: 'connectionSocket.test.ts and browser matrix',
+    hits: grep([SOCKET_FILE], /this\.retry\(\)|this\.connect\(\)/)
 });
 
 // --- 15. server-emitted urls — REMOVED -------------------------------------------------------
@@ -632,51 +486,6 @@ producers({
     hits: grep(SDK_FILES, /PlaybackCredentialsApi|WebSocketTicketsApi/)
 });
 
-// --- 16b. the SECOND websocket producer: @jellyfin/sdk -----------------------------------------
-producers({
-    id: 'sdk-websocket-producer',
-    surface:
-        'ws(s)://…/socket?ApiKey=… built by @jellyfin/sdk, NOT by jellyfin-apiclient',
-    producer:
-        '@jellyfin/sdk Api.subscribe() and Api.update() call getUri(WEBSOCKET_URL_PATH, { ApiKey: accessToken }); WebSocketService then owns the socket',
-    consumer:
-        'every first-party api.subscribe(...) caller — useApi hooks, serverNotifications, taskbutton, playbackmanager remote control, guide, recordingfields, itemDetailsApi',
-    construction: 'sync',
-    identities: 'device and user known; no item/media source/play session',
-    scope: 'n/a — a WebSocket ticket',
-    childInherits: 'n/a',
-    durableToday: true,
-    provingTest:
-        'browser matrix: the sdk socket upgrade carries webSocketTicket only, and a reconnect mints a NEW ticket',
-    hits: SDK_DEP_PRESENT
-        ? grep(
-              SDK_DEP_FILES,
-              /AUTHORIZATION_PARAMETER|WEBSOCKET_URL_PATH|new WebSocket\(/
-          )
-        : []
-});
-
-producers({
-    id: 'sdk-websocket-reconnect-reuses-url',
-    surface: 'the sdk reconnect path',
-    producer:
-        "@jellyfin/sdk WebSocketService: the 'close' handler re-enters initSocket() after an exponential backoff and rebuilds the socket from the STORED this.url",
-    consumer: 'the browser WebSocket upgrade',
-    construction: 'sync, on a timer',
-    identities: 'none — the url is replayed verbatim',
-    scope: 'n/a',
-    childInherits: 'n/a',
-    durableToday: true,
-    provingTest:
-        'unit + browser: a forced close must not replay the previous ticket; a consumed ticket must never be re-presented',
-    hits: SDK_DEP_PRESENT
-        ? grep(
-              SDK_DEP_FILES,
-              /reconnectionTimeout|calculateBackoffDelay|autoReconnectDisabled/
-          )
-        : []
-});
-
 absence({
     id: 'websocket-producers-in-production-bundle',
     surface: 'every WebSocket constructed by the shipped bundle',
@@ -688,8 +497,7 @@ absence({
     scope: 'n/a',
     childInherits: 'n/a',
     durableToday: true,
-    provingTest:
-        'bundle scan: exactly the two known producers construct a WebSocket; a third fails this category',
+    provingTest: 'bundle scan: one WebSocket constructor',
     assert: () => {
         if (!DIST_PRESENT) {
             return {
@@ -707,8 +515,6 @@ absence({
         const apiKeyProp = js
             .map((f) => countIn(f, /ApiKey\s*:/g))
             .reduce((a, b) => a + b, 0);
-        // TWO producers, and only two: the patched jellyfin-apiclient bundle and @jellyfin/sdk.
-        // A third `new WebSocket(` site is a producer nobody inventoried.
         const ok = sites === KNOWN_WEBSOCKET_PRODUCERS;
         return {
             ok,
@@ -770,10 +576,6 @@ absence({
         const firstParty = grep(SRC_FILES, rx).filter(
             (h) => !/\.(test|spec)\./.test(h.file)
         );
-        // The packaged dependency is a second producer surface: patched or not, it ships.
-        const dependency = DEP_PRESENT
-            ? grep([DEP_FILE], /Audio\/[^'"`\s]*\/stream/)
-            : [];
         // The bundle is the only surface a browser can execute. A tree-shaken template that
         // never reaches dist/ is not a producer; one that does is, whoever wrote it.
         const bundle = DIST_PRESENT
@@ -788,21 +590,14 @@ absence({
                 detail: 'no production build present — the bundle half of this proof cannot be evaluated; run npm run build:production'
             };
         }
-        const ok =
-            firstParty.length === 0 &&
-            dependency.length === 0 &&
-            bundle.length === 0;
+        const ok = firstParty.length === 0 && bundle.length === 0;
         return {
             ok,
             detail: ok
-                ? `REMOVED: no first-party producer (${SRC_FILES.length} source file(s) scanned), none in ${DEP_FILE}, and none in ${
+                ? `REMOVED: no first-party producer (${SRC_FILES.length} source file(s) scanned), none in ${
                       DIST_FILES.filter((f) => f.endsWith('.js')).length
                   } built script(s). The generated SDK still declares the operations, which is what a generated client does; nothing reaches them.`
-                : `DIRECT AUDIO IS BACK: ${[
-                      ...firstParty,
-                      ...dependency,
-                      ...bundle
-                  ]
+                : `DIRECT AUDIO IS BACK: ${[...firstParty, ...bundle]
                       .map((h) => `${h.file}:${h.line}`)
                       .join(', ')}`
         };
@@ -924,38 +719,23 @@ absence({
             }
         }
 
-        const unexplained = [];
-        const matchedIds = new Set();
-        for (const site of found) {
-            const allowed = ALLOWED_DURABLE_TOKEN_SITES.find(
-                (candidate) =>
-                    site.file.includes(candidate.bundle) &&
-                    site.context.includes(candidate.fragment)
+        const downloads = found.filter((site) =>
+            DOWNLOAD_SITE.test(site.context)
+        );
+        const problems = found
+            .filter((site) => !DOWNLOAD_SITE.test(site.context))
+            .map((site) => `${site.file} @ ${site.offset}`);
+        if (downloads.length !== 1) {
+            problems.push(
+                `expected one authenticated item-download URL, found ${downloads.length}`
             );
-            if (allowed) matchedIds.add(allowed.id);
-            else unexplained.push(`${site.file} @ ${site.offset}`);
         }
 
-        const wronglyPresent = ALLOWED_DURABLE_TOKEN_SITES.filter(
-            (site) => site.mustBeAbsent && matchedIds.has(site.id)
-        ).map(
-            (site) =>
-                `${site.id} survives; ${site.mustBeAbsent} should have removed it`
-        );
-
-        const wronglyAbsent = ALLOWED_DURABLE_TOKEN_SITES.filter(
-            (site) => !site.mustBeAbsent && !matchedIds.has(site.id)
-        ).map(
-            (site) =>
-                `${site.id} is gone; the exemption naming it is stale and must be re-derived`
-        );
-
-        const problems = [...unexplained, ...wronglyPresent, ...wronglyAbsent];
         return {
             ok: problems.length === 0,
             detail:
                 problems.length === 0
-                    ? `${found.length} durable-token site(s); every one is an enumerated, deliberately permitted general-api site: ${[...matchedIds].sort().join(', ')}`
+                    ? 'the authenticated item-download URL is the only durable-token site'
                     : problems.join(', ')
         };
     }
@@ -989,37 +769,13 @@ if (PHASE === 'migrated') {
     migratedAssertions.push({
         id: 'no-apikey-parameter-in-sdk-websocket',
         assert: () => {
-            if (!SDK_DEP_PRESENT) {
-                return { ok: false, detail: '@jellyfin/sdk missing' };
-            }
-            const hits = grep(
-                SDK_DEP_FILES,
-                /AUTHORIZATION_PARAMETER\]\s*:\s*this\.accessToken/
-            );
+            const hits = grep([SOCKET_FILE], DURABLE_TOKEN_PATTERN);
             return {
                 ok: hits.length === 0,
                 detail:
                     hits.length === 0
-                        ? 'the sdk no longer names the durable token in the socket uri'
-                        : hits.map((h) => `${h.file}:${h.line}`).join(', ')
-            };
-        }
-    });
-    migratedAssertions.push({
-        id: 'no-socket-api_key-in-installed-dependency',
-        assert: () => {
-            if (!DEP_PRESENT) {
-                return { ok: false, detail: 'installed dependency missing' };
-            }
-            // NOT "zero occurrences". One survives by design: the general-api download-url
-            // builder, `getUrl(t, {api_key: this.accessToken()})`, on a route where
-            // AuthorizationContext reads the key and a capability must never work. What must be
-            // gone is the SOCKET construction.
-            const socket = countIn(DEP_FILE, /\?api_key=/g);
-            const total = countIn(DEP_FILE, /api_key/g);
-            return {
-                ok: socket === 0 && total === 1,
-                detail: `installed jellyfin-apiclient: socket api_key=${socket} (must be 0), total api_key=${total} (must be 1, the general-api download builder)`
+                        ? 'socket upgrade uses a ticket'
+                        : 'socket upgrade contains a durable-token parameter'
             };
         }
     });
@@ -1058,7 +814,6 @@ const report = {
     sources: {
         srcFiles: SRC_FILES.length,
         generatedSdkFiles: SDK_FILES.length,
-        installedDependency: DEP_PRESENT ? DEP_FILE : null,
         productionBundleFiles: DIST_FILES.length
     },
     categories: results.map((r) => ({

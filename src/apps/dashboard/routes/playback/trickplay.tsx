@@ -1,7 +1,7 @@
 import React from 'react';
 
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import {
     type ActionFunctionArgs,
     Form,

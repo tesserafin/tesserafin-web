@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useApi } from 'hooks/useApi';
 
 const useShutdownServer = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: () => {

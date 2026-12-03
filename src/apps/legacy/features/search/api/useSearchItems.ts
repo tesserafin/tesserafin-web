@@ -58,7 +58,7 @@ export const useSearchItems = (
     );
     const { data: liveTvSections, isPending: isLiveTvPending } =
         useLiveTvSearch(parentId, collectionType, searchTerm);
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     const userId = user?.Id;
 
     const isArtistsEnabled =

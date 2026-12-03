@@ -32,7 +32,7 @@ export const getUserViewsQuery = (
     });
 
 export const useUserViews = (params?: UserViewApiGetUserViewsRequest) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getUserViewsQuery(api, {
             ...params,

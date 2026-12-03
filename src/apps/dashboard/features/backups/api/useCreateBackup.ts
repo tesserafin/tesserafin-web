@@ -7,7 +7,7 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useBackups';
 
 export const useCreateBackup = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (backupOptions: BackupOptionsDto) =>

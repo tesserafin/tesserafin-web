@@ -7,7 +7,7 @@
  * server, so it is kept out of the start-up graph and imported only by the two surfaces that
  * actually write — the wizard step and the display-preferences page, both lazy.
  */
-import type { ApiClient } from 'jellyfin-apiclient';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 
 import type { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import type { UserConfiguration } from 'lib/tesserafin-sdk/generated/models/user-configuration';

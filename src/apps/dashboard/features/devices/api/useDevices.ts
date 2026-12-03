@@ -23,12 +23,11 @@ const fetchDevices = async (
 };
 
 export const useDevices = (requestParams: DeviceApiGetDevicesRequest) => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
     return useQuery({
         queryKey: [QUERY_KEY, requestParams],
-        queryFn: ({ signal }) =>
-            fetchDevices(reefinApi!, requestParams, { signal }),
-        enabled: !!reefinApi,
+        queryFn: ({ signal }) => fetchDevices(api!, requestParams, { signal }),
+        enabled: !!api,
         staleTime: 0 // ensure we load the latest device data
     });
 };

@@ -60,12 +60,12 @@ export interface ContentPackMembership {
 }
 
 export const useCreateContentPack = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const queryClient = useQueryClient();
 
     return useMutation({
         mutationFn: (body: ContentPackWriteBody) =>
-            createContentPack(reefinApi!, body),
+            createContentPack(api!, body),
         onSuccess: async (created: ContentPackDto) => {
             if (created.Id) {
                 queryClient.setQueryData(
@@ -81,7 +81,7 @@ export const useCreateContentPack = () => {
 };
 
 export const useUpdateContentPack = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const queryClient = useQueryClient();
 
     return useMutation({
@@ -91,7 +91,7 @@ export const useUpdateContentPack = () => {
         }: {
             packId: string;
             body: ContentPackWriteBody;
-        }) => updateContentPack(reefinApi!, packId, body),
+        }) => updateContentPack(api!, packId, body),
         /*
          * `packId` comes from the REQUEST, not from the response: the identifier is the server's
          * guarantee to keep stable, and reading it back off the response body would make a
@@ -124,12 +124,11 @@ export const useUpdateContentPack = () => {
  * sent.
  */
 export const useReorderContentPacks = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: (packIds: string[]) =>
-            reorderContentPacks(reefinApi!, packIds),
+        mutationFn: (packIds: string[]) => reorderContentPacks(api!, packIds),
         onSuccess: async () => {
             await queryClient.invalidateQueries({
                 queryKey: contentPackKeys.list(user?.Id)
@@ -139,11 +138,11 @@ export const useReorderContentPacks = () => {
 };
 
 export const useDeleteContentPack = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: (packId: string) => deleteContentPack(reefinApi!, packId),
+        mutationFn: (packId: string) => deleteContentPack(api!, packId),
         onSuccess: async (_result, packId) => {
             queryClient.removeQueries({
                 queryKey: contentPackKeys.detail(user?.Id, packId)
@@ -200,24 +199,24 @@ const invalidateMembership = async (
  * with the write it guards.
  */
 export const useAddContentPackItem = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const queryClient = useQueryClient();
 
     return useMutation({
         mutationFn: ({ packId, itemId }: ContentPackMembership) =>
-            addContentPackItem(reefinApi!, packId, itemId),
+            addContentPackItem(api!, packId, itemId),
         onSuccess: (_result, membership) =>
             invalidateMembership(queryClient, user?.Id, membership)
     });
 };
 
 export const useRemoveContentPackItem = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const queryClient = useQueryClient();
 
     return useMutation({
         mutationFn: ({ packId, itemId }: ContentPackMembership) =>
-            removeContentPackItem(reefinApi!, packId, itemId),
+            removeContentPackItem(api!, packId, itemId),
         onSuccess: (_result, membership) =>
             invalidateMembership(queryClient, user?.Id, membership)
     });

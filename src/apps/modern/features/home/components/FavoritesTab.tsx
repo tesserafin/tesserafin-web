@@ -20,7 +20,7 @@ const EPISODE_OPTIONS = { imageAspect: 'backdrop' as const, preferThumb: true };
  * message of its own.
  */
 const FavoritesTab: FC = () => {
-    const { __legacyApiClient__ } = useApi();
+    const { client } = useApi();
 
     const moviesQuery = useFavoriteItems([BaseItemKind.Movie]);
     const seriesQuery = useFavoriteItems([BaseItemKind.Series]);
@@ -57,7 +57,7 @@ const FavoritesTab: FC = () => {
                 <MediaShelf id='home-favorites-movies' title={moviesTitle}>
                     {toMediaCardPropsArray(
                         moviesQuery.data?.Items,
-                        __legacyApiClient__,
+                        client,
                         PORTRAIT_FAVORITE_OPTIONS
                     ).map((cardProps) => (
                         <MediaCard key={cardProps.href} {...cardProps} />
@@ -75,7 +75,7 @@ const FavoritesTab: FC = () => {
                 <MediaShelf id='home-favorites-shows' title={showsTitle}>
                     {toMediaCardPropsArray(
                         seriesQuery.data?.Items,
-                        __legacyApiClient__,
+                        client,
                         PORTRAIT_FAVORITE_OPTIONS
                     ).map((cardProps) => (
                         <MediaCard key={cardProps.href} {...cardProps} />
@@ -93,7 +93,7 @@ const FavoritesTab: FC = () => {
                 <MediaShelf id='home-favorites-episodes' title={episodesTitle}>
                     {toMediaCardPropsArray(
                         episodesQuery.data?.Items,
-                        __legacyApiClient__,
+                        client,
                         EPISODE_OPTIONS
                     ).map((cardProps) => (
                         <MediaCard key={cardProps.href} {...cardProps} />

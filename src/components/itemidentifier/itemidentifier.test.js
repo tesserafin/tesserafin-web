@@ -6,7 +6,7 @@ const lookup = vi.hoisted(() => ({
     applySearchCriteria: vi.fn()
 }));
 
-vi.mock('lib/jellyfin-apiclient', () => ({
+vi.mock('lib/serverConnections', () => ({
     ServerConnections: { getTesserafinApi: () => ({}) }
 }));
 vi.mock('lib/tesserafin-sdk', () => ({

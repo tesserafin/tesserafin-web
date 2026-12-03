@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import React, { type FC, type MouseEvent, useCallback, useState } from 'react';
 
 import itemHelper from 'components/itemHelper';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import globalize from 'lib/globalize';
 
 /**

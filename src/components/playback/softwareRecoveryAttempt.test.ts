@@ -120,7 +120,7 @@ const reportPlaybackStart = vi.fn((_info: unknown) => Promise.resolve());
 const reportPlaybackStopped = vi.fn((_info: unknown) => Promise.resolve());
 
 const apiClient = {
-    _tesserafinSdk: { basePath: 'http://127.0.0.1:8096', configuration: {} },
+    api: { basePath: 'http://127.0.0.1:8096', configuration: {} },
     serverId: () => SERVER_ID,
     serverAddress: () => 'http://127.0.0.1:8096',
     accessToken: () => 'test-token',
@@ -162,12 +162,12 @@ const serverConnectionsMock = {
     }
 };
 
-vi.mock('lib/jellyfin-apiclient', async (importOriginal) => {
+vi.mock('lib/serverConnections', async (importOriginal) => {
     const actual =
-        await importOriginal<typeof import('lib/jellyfin-apiclient')>();
+        await importOriginal<typeof import('lib/serverConnections')>();
     return { ...actual, ...serverConnectionsMock };
 });
-vi.mock('lib/jellyfin-apiclient/ServerConnections', () => ({
+vi.mock('lib/serverConnections/ServerConnections', () => ({
     default: serverConnectionsMock.ServerConnections
 }));
 

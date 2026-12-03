@@ -88,7 +88,7 @@ const ContentPackMosaicGrid: FC<ContentPackMosaicGridProps> = ({
  * `presentation.page.contentPacks` — there is no such capability and this route does not need one.
  */
 const ContentPackMosaic: FC = () => {
-    const { __legacyApiClient__: apiClient } = useApi();
+    const { client: apiClient } = useApi();
     const packsQuery = useContentPacks();
     const location = useLocation();
     const onRetry = useCallback(() => void packsQuery.refetch(), [packsQuery]);

@@ -31,7 +31,7 @@ import 'elements/emby-ratingbutton/emby-ratingbutton';
 import 'styles/videoosd.scss';
 import shell from 'scripts/shell';
 import { appRouter } from 'components/router/appRouter';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import LibraryMenu from 'scripts/libraryMenu';
 import {
     setBackdropTransparency,

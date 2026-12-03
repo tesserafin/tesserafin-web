@@ -25,7 +25,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { QUERY_KEY as CONFIG_QUERY_KEY } from 'hooks/useConfiguration';
 import { queryClient } from 'utils/query/queryClient';
 import {

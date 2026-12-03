@@ -8,7 +8,7 @@ import {
 } from 'lib/tesserafin-sdk';
 
 export const useDeleteProvider = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: LiveTvApiDeleteListingProviderRequest) =>

@@ -1,7 +1,7 @@
 import escapeHtml from 'escape-html';
 
 import { getUserViewsQuery } from 'hooks/api/useUserViews';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { queryClient } from 'utils/query/queryClient';
 
 import layoutManager from '../layoutManager';

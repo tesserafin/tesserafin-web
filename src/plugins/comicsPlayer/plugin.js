@@ -1,8 +1,8 @@
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 import { Archive } from 'libarchive.js';
 
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import loading from '../../components/loading/loading';
 import dialogHelper from '../../components/dialogHelper/dialogHelper';
@@ -354,7 +354,7 @@ export class ComicsPlayer {
             workerUrl: appRouter.baseUrl() + '/libraries/worker-bundle.js'
         });
 
-        const api = ServerConnections.getApi(item.ServerId);
+        const api = ServerConnections.getTesserafinApi(item.ServerId);
         if (!api) {
             console.error(
                 '[ComicsPlayer] no Api instance available for server',
@@ -363,7 +363,7 @@ export class ComicsPlayer {
             return;
         }
 
-        const downloadUrl = getLibraryApi(api).getDownloadUrl({
+        const downloadUrl = getItemDownloadUrl(api, {
             itemId: item.Id
         });
         this.archiveSource = new ArchiveSource(downloadUrl);

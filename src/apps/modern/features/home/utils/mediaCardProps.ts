@@ -10,7 +10,7 @@ import { getWatchState } from 'utils/watchState';
 
 /**
  * The slice of `jellyfin-apiclient`'s `ApiClient` this adapter needs (RFC-0005 §11 W13.6, WP4) -
- * `useApi().__legacyApiClient__`'s type, narrowed so tests can pass a plain object instead of a
+ * `useApi().client`'s type, narrowed so tests can pass a plain object instead of a
  * full `ApiClient`. Deliberately not `@jellyfin/sdk`'s `Api`/`getImageApi` (forbidden import for
  * this slice, RFC-0005 §4.2) nor `components/cardbuilder/utils/url.ts`'s `getCardImageUrl`
  * (forbidden `components/cardbuilder/*` import) - both are still `apiClient`/`getImageUrl`-based

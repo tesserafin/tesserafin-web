@@ -14,7 +14,7 @@ const fetchLocalizationOptions = async (
 };
 
 export const useLocalizationOptions = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['LocalizationOptions'],

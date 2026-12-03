@@ -1,5 +1,5 @@
-import { SyncPlayApiSyncPlayJoinGroupRequest } from '@jellyfin/sdk/lib/generated-client/api/sync-play-api';
-import { getSyncPlayApi } from '@jellyfin/sdk/lib/utils/api/sync-play-api';
+import { loadSyncPlayApi } from 'lib/tesserafin-sdk/httpApis';
+import { SyncPlayApiSyncPlayJoinGroupRequest } from 'lib/tesserafin-sdk/generated/api/sync-play-api';
 import { useMutation } from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';
@@ -12,7 +12,9 @@ export const useJoinSyncPlayGroup = () => {
 
     return useMutation({
         mutationFn: (joinGroup: SyncPlayApiSyncPlayJoinGroupRequest) =>
-            getSyncPlayApi(api!).syncPlayJoinGroup(joinGroup),
+            loadSyncPlayApi(api!).then((client) =>
+                client.syncPlayJoinGroup(joinGroup)
+            ),
         onSuccess: () => {
             // Invalidate any queries related to SyncPlay groups
             void queryClient.invalidateQueries({

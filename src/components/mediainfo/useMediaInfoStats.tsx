@@ -207,7 +207,7 @@ function useMediaInfoStats({
 
     const audioStream = getAudioStreamForDisplay(item);
 
-    addVideoType(showVideoTypeInfo, item.VideoType, addMiscInfo);
+    addVideoType(showVideoTypeInfo, item.VideoType ?? undefined, addMiscInfo);
 
     addResolution(showResolutionInfo, videoStream, addMiscInfo);
 

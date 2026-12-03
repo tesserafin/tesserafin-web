@@ -35,7 +35,7 @@ const SyncPlayMenu: FC<SyncPlayMenuProps> = ({
     open,
     onMenuClose
 }) => {
-    const { __legacyApiClient__, user } = useApi();
+    const { client, user } = useApi();
     const {
         isActive: isSyncPlayEnabled,
         currentGroup,
@@ -94,13 +94,9 @@ const SyncPlayMenu: FC<SyncPlayMenuProps> = ({
                 '../../../../../plugins/syncPlay/ui/settings/SettingsEditor'
             )
         ).default;
-        new SyncPlaySettingsEditor(
-            __legacyApiClient__,
-            syncPlay.Manager.getTimeSyncCore(),
-            {
-                groupInfo: currentGroup
-            }
-        )
+        new SyncPlaySettingsEditor(client, syncPlay.Manager.getTimeSyncCore(), {
+            groupInfo: currentGroup
+        })
             .embed()
             .catch((err) => {
                 if (err) {
@@ -112,21 +108,21 @@ const SyncPlayMenu: FC<SyncPlayMenuProps> = ({
             });
 
         onMenuClose();
-    }, [__legacyApiClient__, currentGroup, onMenuClose, syncPlay]);
+    }, [client, currentGroup, onMenuClose, syncPlay]);
 
     const onStartGroupPlaybackClick = useCallback(() => {
-        if (__legacyApiClient__) {
-            syncPlay?.Manager.resumeGroupPlayback(__legacyApiClient__);
+        if (client) {
+            syncPlay?.Manager.resumeGroupPlayback(client);
             onMenuClose();
         }
-    }, [__legacyApiClient__, onMenuClose, syncPlay]);
+    }, [client, onMenuClose, syncPlay]);
 
     const onStopGroupPlaybackClick = useCallback(() => {
-        if (__legacyApiClient__) {
-            syncPlay?.Manager.haltGroupPlayback(__legacyApiClient__);
+        if (client) {
+            syncPlay?.Manager.haltGroupPlayback(client);
             onMenuClose();
         }
-    }, [__legacyApiClient__, onMenuClose, syncPlay]);
+    }, [client, onMenuClose, syncPlay]);
 
     const menuItems = [];
     if (isSyncPlayEnabled) {

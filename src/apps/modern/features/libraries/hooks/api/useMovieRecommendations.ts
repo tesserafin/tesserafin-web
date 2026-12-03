@@ -38,7 +38,7 @@ export const useMovieRecommendations = (
     params?: MovieApiGetMovieRecommendationsRequest,
     enabled?: boolean
 ) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getMovieRecommendationsQuery(
             api,

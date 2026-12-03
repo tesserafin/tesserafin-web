@@ -15,7 +15,7 @@ const fixture = vi.hoisted(() => ({
 vi.mock('components/playback/playbackmanager', () => ({
     playbackManager: fixture.manager
 }));
-vi.mock('lib/jellyfin-apiclient', () => ({
+vi.mock('lib/serverConnections', () => ({
     ServerConnections: fixture.connections
 }));
 import { initialize } from './autocast';

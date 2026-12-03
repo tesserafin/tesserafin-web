@@ -1,8 +1,8 @@
 import { playbackManager } from '../playback/playbackmanager';
 import Events from '../../utils/events.ts';
 import globalize from '../../lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
-import { getItems } from '../../utils/jellyfin-apiclient/getItems.ts';
+import { ServerConnections } from 'lib/serverConnections';
+import { getItems } from '../../utils/serverApi/getItems.ts';
 import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 import NotificationIcon from 'assets/branding/notification.png';

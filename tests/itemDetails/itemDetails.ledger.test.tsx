@@ -65,7 +65,7 @@ vi.mock('../../src/lib/globalize', () => {
     return { ...api, FALLBACK_CULTURE: 'en-us', default: api };
 });
 
-vi.mock('../../src/lib/jellyfin-apiclient', async () => {
+vi.mock('../../src/lib/serverConnections', async () => {
     const { serverConnections } = await import('./support/ledgerHarness');
     return {
         ServerConnections: serverConnections,
@@ -73,25 +73,39 @@ vi.mock('../../src/lib/jellyfin-apiclient', async () => {
         ConnectionMode: { Local: 0, Remote: 1, Manual: 2 }
     };
 });
-vi.mock('../../src/lib/jellyfin-apiclient/ServerConnections', async () => {
+vi.mock('../../src/lib/serverConnections/ServerConnections', async () => {
     const { serverConnections } = await import('./support/ledgerHarness');
     return { default: serverConnections };
 });
-vi.mock('@jellyfin/sdk/lib/utils/api/library-api', async () => {
+vi.mock('../../src/lib/tesserafin-sdk/downloadUrl', async () => {
     const { libraryApiRef } = await import('./support/ledgerHarness');
-    return { getLibraryApi: () => libraryApiRef.current };
+    return {
+        getItemDownloadUrl: (_api: unknown, request: unknown) =>
+            (
+                libraryApiRef.current.getDownloadUrl as (
+                    params: unknown
+                ) => string
+            )(request)
+    };
+});
+vi.mock('../../src/lib/tesserafin-sdk/httpApis', async (importOriginal) => {
+    const { libraryApiRef, services } = await import('./support/ledgerHarness');
+    return {
+        ...(await importOriginal<
+            typeof import('lib/tesserafin-sdk/httpApis')
+        >()),
+        loadLibraryApi: async () => libraryApiRef.current,
+        loadUserDataApi: async () => services.userDataApi
+    };
 });
 
 /*
  * The user-data mutations run for real, through `hooks/useFetchItems`, and are observed where they
- * leave the application: at `getUserDataApi(api)`. Stubbing the mutation hooks instead — which the
+ * leave the application: at `loadUserDataApi(api)`. Stubbing the mutation hooks instead — which the
  * P6 action suite does, because it asserts something else — would make the played and favourite
  * rows unfalsifiable, and those are the two mutations this route owns.
  */
-vi.mock('@jellyfin/sdk/lib/utils/api/user-data-api', async () => {
-    const { services } = await import('./support/ledgerHarness');
-    return { getUserDataApi: () => services.userDataApi };
-});
+
 vi.mock('../../src/hooks/useApi', () => ({
     useApi: () => ({ api: { axiosInstance: {} }, user: { Id: 'user-1' } })
 }));

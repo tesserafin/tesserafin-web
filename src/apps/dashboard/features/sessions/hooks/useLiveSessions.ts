@@ -4,7 +4,7 @@ import { useCallback, useEffect } from 'react';
 import { QUERY_KEY, useSessions } from '../api/useSessions';
 import { queryClient } from 'utils/query/queryClient';
 import filterSessions from '../utils/filterSessions';
-import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 const QUERY_PARAMS = {
     activeWithinSeconds: 960
@@ -42,17 +42,12 @@ const useLiveSessions = () => {
 
     useEffect(() => {
         // Return function for unsubscribing
-        return api?.subscribe(
-            [OutboundWebSocketMessageType.Sessions],
-            ({ Data }) => {
-                queryClient.setQueryData(
-                    [QUERY_KEY, QUERY_PARAMS],
-                    // The WebSocket (still on @jellyfin/sdk: the generated client has no socket) delivers
-                    // the same wire payload GET /Sessions returns; re-type it at this boundary.
-                    updateSessions((Data ?? []) as unknown as SessionInfoDto[])
-                );
-            }
-        );
+        return api?.subscribe([ServerMessageType.Sessions], ({ Data }) => {
+            queryClient.setQueryData(
+                [QUERY_KEY, QUERY_PARAMS],
+                updateSessions(Data ?? [])
+            );
+        });
     }, [api, updateSessions]);
 
     return sessionsQuery;

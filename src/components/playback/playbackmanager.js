@@ -1,9 +1,9 @@
 import { debug } from 'utils/debug';
 
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ItemFilter } from 'lib/tesserafin-sdk/generated/models/item-filter';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 import merge from 'lodash-es/merge';
 import Screenfull from 'screenfull';
 
@@ -22,8 +22,8 @@ import alert from '../alert';
 import confirm from '../confirm/confirm';
 import toast from '../toast/toast';
 import { includesAny } from '../../utils/container.ts';
-import { getItems } from '../../utils/jellyfin-apiclient/getItems.ts';
-import { getItemBackdropImageUrl } from '../../utils/jellyfin-apiclient/backdropImage';
+import { getItems } from '../../utils/serverApi/getItems.ts';
+import { getItemBackdropImageUrl } from '../../utils/serverApi/backdropImage';
 
 import { PlayerEvent } from 'apps/legacy/features/playback/constants/playerEvent';
 import { bindMediaSegmentManager } from 'apps/legacy/features/playback/utils/mediaSegmentManager';
@@ -31,10 +31,10 @@ import { bindMediaSessionSubscriber } from 'apps/legacy/features/playback/utils/
 import { AppFeature } from 'constants/appFeature';
 import { PluginType } from 'constants/pluginType';
 import { TICKS_PER_SECOND } from 'constants/time';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { brokerFor } from 'lib/playbackCredentials/broker';
 import { isSessionMediaCandidate } from './sessionMediaCandidate.ts';
-import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 import { MediaError } from 'types/mediaError';
 import { getMediaError } from 'utils/mediaError';
 import { bindSkipSegment } from './skipsegment.ts';
@@ -1329,7 +1329,7 @@ export class PlaybackManager {
                 return player.setMaxStreamingBitrate(options);
             }
 
-            const api = ServerConnections.getApi(
+            const api = ServerConnections.getTesserafinApi(
                 self.currentItem(player).ServerId
             );
             const apiClient = ServerConnections.getApiClient(
@@ -1799,22 +1799,17 @@ export class PlaybackManager {
          * Drops a stream change's answer when the change is stale. The transcode the answer was
          * for is released; the player, its state and whatever it is playing now are left
          * exactly as they are.
-         * @param {object} apiClient The API client.
          * @param {object} player The player.
          * @param {object} change What the change started under.
-         * @param {string} [playSessionId] The play session the answer opened.
+         * @param {object} [streamInfo] The server session to release.
          * @returns {boolean} `true` when the answer was dropped and the caller must stop.
          */
-        function abandonStaleChange(apiClient, player, change, playSessionId) {
+        function abandonStaleChange(player, change, streamInfo) {
             if (!change || !isStaleChange(player, change)) {
                 return false;
             }
 
-            if (playSessionId) {
-                apiClient.stopActiveEncodings(playSessionId).catch(function () {
-                    /* best effort, as everywhere else */
-                });
-            }
+            void releaseStreamOnServer(streamInfo);
 
             if (
                 change.playback &&
@@ -1830,14 +1825,7 @@ export class PlaybackManager {
         function setSrcIntoPlayer(apiClient, player, streamInfo, change) {
             const playerData = getPlayerData(player);
 
-            if (
-                abandonStaleChange(
-                    apiClient,
-                    player,
-                    change,
-                    streamInfo.playSessionId
-                )
-            ) {
+            if (abandonStaleChange(player, change, streamInfo)) {
                 return Promise.resolve();
             }
 
@@ -1849,7 +1837,7 @@ export class PlaybackManager {
                         // Stopped or replaced while the new stream was loading. Its transcode
                         // is released, and the stream is stopped unless the player has since
                         // been given another playback's.
-                        releaseStreamOnServer(apiClient, streamInfo);
+                        releaseStreamOnServer(streamInfo);
                         // Only while this stream is still the player's: after a reported
                         // stop the player is gone already, and after a replacement it is
                         // the next playback's.
@@ -2967,7 +2955,7 @@ export class PlaybackManager {
         }
 
         function detectBitrate(item, mediaType) {
-            const api = ServerConnections.getApi(item.ServerId);
+            const api = ServerConnections.getTesserafinApi(item.ServerId);
             const apiClient = ServerConnections.getApiClient(item.ServerId);
 
             // FIXME: This is gnarly, but don't want to change too much here in a bugfix
@@ -3163,20 +3151,13 @@ export class PlaybackManager {
             return streamInfo?.executionDecision?.sessionOwned === true;
         }
 
-        /**
-         * Ends what a stream held on the server: its session when the stream is session-owned
-         * (which stops its job and revokes its capabilities), the legacy active encodings
-         * otherwise. Best effort, like every call it replaces.
-         */
-        function releaseStreamOnServer(apiClient, streamInfo, playSessionId) {
-            const released = isSessionOwnedStream(streamInfo)
-                ? Promise.resolve().then(() => streamInfo.releaseSession?.())
-                : apiClient.stopActiveEncodings(
-                      playSessionId ?? streamInfo?.playSessionId
-                  );
-            return released.catch(function () {
-                /* best effort, as everywhere else */
-            });
+        /** Releases the session and its output. */
+        async function releaseStreamOnServer(streamInfo) {
+            try {
+                await streamInfo?.releaseSession?.();
+            } catch {
+                // The session may already have expired or been released.
+            }
         }
 
         /**
@@ -3209,7 +3190,7 @@ export class PlaybackManager {
             const cannotStart = function (outcome) {
                 end();
                 if (isStaleChange(player, change)) {
-                    abandonStaleChange(apiClient, player, change);
+                    abandonStaleChange(player, change);
                     return;
                 }
                 // What the viewer is told, as the existing chain told it (#195): a withdrawn or
@@ -3293,11 +3274,11 @@ export class PlaybackManager {
                         return;
                     }
                     if (outcome.kind === 'planned' && stale) {
-                        releaseStreamOnServer(apiClient, outcome.streamInfo);
+                        releaseStreamOnServer(outcome.streamInfo);
                     }
                     if (stale || outcome.kind === 'stale') {
                         end();
-                        abandonStaleChange(apiClient, player, change);
+                        abandonStaleChange(player, change);
                         return;
                     }
                     if (outcome.kind !== 'planned') {
@@ -4681,46 +4662,7 @@ export class PlaybackManager {
                         progressEventName
                     );
                 }
-
-                if (
-                    streamInfo?.liveStreamId &&
-                    new Date().getTime() -
-                        (streamInfo.lastMediaInfoQuery || 0) >=
-                        600000
-                ) {
-                    getLiveStreamMediaInfo(
-                        player,
-                        streamInfo,
-                        self.currentMediaSource(player),
-                        streamInfo.liveStreamId,
-                        serverId
-                    );
-                }
             }
-        }
-
-        function getLiveStreamMediaInfo(
-            player,
-            streamInfo,
-            mediaSource,
-            liveStreamId,
-            serverId
-        ) {
-            debug('getLiveStreamMediaInfo');
-
-            streamInfo.lastMediaInfoQuery = new Date().getTime();
-
-            ServerConnections.getApiClient(serverId)
-                .getLiveStreamMediaInfo(liveStreamId)
-                .then(
-                    function (info) {
-                        mediaSource.MediaStreams = info.MediaStreams;
-                        Events.trigger(player, 'mediastreamschange');
-                    },
-                    function () {
-                        // Swallow errors
-                    }
-                );
         }
 
         self.onAppClose = function () {
@@ -4748,16 +4690,16 @@ export class PlaybackManager {
 
         if (appHost.supports(AppFeature.RemoteControl)) {
             // Defer setup past module evaluation to avoid the circular dependency:
-            // playbackmanager → lib/jellyfin-apiclient → ServerConnections → utils/dashboard → backdrop → playbackmanager
+            // playbackmanager → lib/serverConnections → ServerConnections → utils/dashboard → backdrop → playbackmanager
             queueMicrotask(() => {
                 let _unsubscribeRemoteControl;
                 Events.on(ServerConnections, 'localusersignedin', () => {
                     _unsubscribeRemoteControl?.();
-                    const api = ServerConnections.getApi();
+                    const api = ServerConnections.getTesserafinApi();
                     _unsubscribeRemoteControl = api?.subscribe(
                         [
-                            OutboundWebSocketMessageType.ServerShuttingDown,
-                            OutboundWebSocketMessageType.ServerRestarting
+                            ServerMessageType.ServerShuttingDown,
+                            ServerMessageType.ServerRestarting
                         ],
                         self.setDefaultPlayerActive.bind(self)
                     );

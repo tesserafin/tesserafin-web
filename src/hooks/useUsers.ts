@@ -1,10 +1,8 @@
+import { loadUserApi } from 'lib/tesserafin-sdk/httpApis';
 import type { AxiosRequestConfig } from 'axios';
-import type { Api } from '@jellyfin/sdk';
-import type {
-    UserApiGetUsersRequest,
-    UserDto
-} from '@jellyfin/sdk/lib/generated-client';
-import { getUserApi } from '@jellyfin/sdk/lib/utils/api/user-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import type { UserApiGetUsersRequest } from 'lib/tesserafin-sdk/generated/api/user-api';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models/user-dto';
 import { useQuery } from '@tanstack/react-query';
 
 import { useApi } from './useApi';
@@ -19,11 +17,12 @@ interface UseUsersOptions {
 export const QUERY_KEY = 'Users';
 
 const fetchUsers = async (
-    api: Api,
+    api: TesserafinApi,
     requestParams?: UserApiGetUsersRequest,
     options?: AxiosRequestConfig
 ) => {
-    const response = await getUserApi(api).getUsers(requestParams, {
+    const userApi = await loadUserApi(api);
+    const response = await userApi.getUsers(requestParams, {
         signal: options?.signal
     });
 

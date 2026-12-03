@@ -9,13 +9,12 @@
  *     the page for the film tests and counted: a single one fails the test even if playback would
  *     have survived it. The bytes must come from the session's own file route, as 206 range
  *     responses, with a `playbackCapability` and never a durable token.
- *   * Exactly one Sessions session is alive while it plays (admin diagnostics listing), and none
- *     after the stop; the file url replayed after the stop is refused.
+ *   * The created session exposes its stream descriptor while it plays. After stopping,
+ *     the descriptor and the file URL are both refused.
  *   * Resume is measured in MEDIA TIME: the stopped position is stored, and the resumed player's
  *     first `playing` event is at that position within {@link RESUME_TOLERANCE_SECONDS}.
  *   * Withdrawing the user's access to the library while the session lives stops the file route.
- *   * A film the server decides to transcode releases its session before the legacy chain plays it,
- *     so one session at most is alive, and it still plays.
+ *   * A film the server decides to transcode plays through one session-owned HLS stream.
  *
  * `createStreamInfo` cannot be observed from a browser; `directPlayFilmPlayback.test.ts` asserts it
  * at the playback manager. OUTPUT SAFETY: urls are kept in memory; reports carry paths and status
@@ -24,6 +23,7 @@
 import { expect, request, test, type Page } from '@playwright/test';
 
 import { signIn } from '../e2e/support/b2';
+import { liveSessions } from './support/filmSession';
 import {
     admin,
     itemIdByName,
@@ -43,6 +43,7 @@ const RESTRICTED_PASSWORD =
 interface Traffic {
     playbackInfo: number;
     creates: string[];
+    sessionIds: string[];
     deletes: number;
     fileStatuses: number[];
     fileUrls: string[];
@@ -53,6 +54,7 @@ function watch(page: Page, forbidPlaybackInfo: boolean): Traffic {
     const traffic: Traffic = {
         playbackInfo: 0,
         creates: [],
+        sessionIds: [],
         deletes: 0,
         fileStatuses: [],
         fileUrls: [],
@@ -73,6 +75,7 @@ function watch(page: Page, forbidPlaybackInfo: boolean): Traffic {
         ) {
             const body = await response.json().catch(() => ({}));
             traffic.creates.push(String(body.Method ?? response.status()));
+            if (body.Id) traffic.sessionIds.push(String(body.Id));
         }
         if (
             method === 'DELETE' &&
@@ -87,24 +90,6 @@ function watch(page: Page, forbidPlaybackInfo: boolean): Traffic {
         }
     });
     return traffic;
-}
-
-async function liveSessions(a: Admin, itemId: string): Promise<number> {
-    const response = await a.api.get('/System/PlaybackDiagnostics/Sessions', {
-        headers: {
-            Authorization: `MediaBrowser Client="e2e", Device="e2e", DeviceId="e2e-admin", Version="1", Token="${a.token}"`
-        }
-    });
-    expect(response.ok(), 'the admin diagnostics listing must answer').toBe(
-        true
-    );
-    const normalize = (id: string | null | undefined) =>
-        (id ?? '').replace(/-/g, '').toLowerCase();
-    const sessions = (await response.json()) as Array<{
-        ItemId?: string | null;
-    }>;
-    return sessions.filter((s) => normalize(s.ItemId) === normalize(itemId))
-        .length;
 }
 
 async function videoTime(page: Page): Promise<number> {
@@ -166,7 +151,6 @@ test.describe('direct-play film on Playback/Sessions', () => {
     }) => {
         const a = await admin();
         try {
-            const itemId = await itemIdByName(a, FILM);
             const traffic = watch(page, true);
             await signIn(page);
             await startFilm(page);
@@ -178,7 +162,7 @@ test.describe('direct-play film on Playback/Sessions', () => {
                 })
                 .toBeGreaterThan(0.2);
             expect(
-                await liveSessions(a, itemId),
+                await liveSessions(a, traffic.sessionIds),
                 'exactly one session lives while the film plays'
             ).toBe(1);
 
@@ -221,7 +205,7 @@ test.describe('direct-play film on Playback/Sessions', () => {
             const replayUrl = traffic.fileUrls[0];
             await stopPlayer(page, traffic);
             await expect
-                .poll(() => liveSessions(a, itemId), {
+                .poll(() => liveSessions(a, traffic.sessionIds), {
                     timeout: 15_000,
                     message: 'no session survives the stop'
                 })
@@ -456,7 +440,6 @@ test.describe('direct-play film on Playback/Sessions', () => {
     }) => {
         const a = await admin();
         try {
-            const itemId = await itemIdByName(a, TRANSCODE_TITLE);
             const traffic = watch(page, true);
             const hls: string[] = [];
             page.on('response', (response) => {
@@ -509,7 +492,10 @@ test.describe('direct-play film on Playback/Sessions', () => {
                 hls.some((url) => /[?&](ApiKey|api_key)=/i.test(url)),
                 'no durable token in a media url'
             ).toBe(false);
-            expect(await liveSessions(a, itemId), 'one session lives').toBe(1);
+            expect(
+                await liveSessions(a, traffic.sessionIds),
+                'one session lives'
+            ).toBe(1);
             await page.keyboard.press('Escape');
         } finally {
             await a.dispose();

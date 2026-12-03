@@ -1,20 +1,6 @@
 import type { OutboundWebSocketMessage } from './generated/models/outbound-web-socket-message';
 import { SessionMessageType } from './generated/models/session-message-type';
 
-/**
- * Server-to-client WebSocket messages, typed by the generated contract.
- *
- * This module is the one seam between Web code and the connection's WebSocket. Callers name the
- * message types they want (`ServerMessageType`) and receive the generated message shapes; which
- * socket implementation carries them is the connection layer's business. Today that socket is
- * the one the connection's `@jellyfin/sdk` `Api` builds (ticket-authenticated, see
- * `lib/jellyfin-apiclient/ServerConnections.js`), reached through the `subscribe` of the `Api`
- * or of the legacy `ApiClient` bound to it; replacing it changes this module only.
- *
- * Kept free of the `lib/tesserafin-sdk` barrel: element and home code that subscribes is in the
- * main bundle.
- */
-
 /** Every message type the server sends, by name. */
 export const ServerMessageType = SessionMessageType;
 export type ServerMessageType = OutboundWebSocketMessage['MessageType'];

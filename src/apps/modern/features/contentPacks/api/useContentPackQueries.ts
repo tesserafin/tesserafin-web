@@ -35,14 +35,14 @@ import { retryUnlessNotFound } from './contentPackErrors';
  * re-counting the list here is exactly what §3.8 reserves to the server.
  */
 export const useContentPacks = (options?: { enabled?: boolean }) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: contentPackKeys.list(user?.Id),
-        queryFn: () => fetchContentPacks(reefinApi!),
+        queryFn: () => fetchContentPacks(api!),
         // `options.enabled` matches the two hooks below: a surface that is mounted but not visible
         // — a closed dialog, say — must be able to stop issuing this read too.
-        enabled: !!reefinApi && !!user?.Id && (options?.enabled ?? true)
+        enabled: !!api && !!user?.Id && (options?.enabled ?? true)
     });
 };
 
@@ -55,12 +55,12 @@ export const useContentPacks = (options?: { enabled?: boolean }) => {
  * the previous pack" failure this route is required not to have.
  */
 export const useContentPack = (packId: string | undefined) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery<ContentPackDto>({
         queryKey: contentPackKeys.detail(user?.Id, packId),
-        queryFn: () => fetchContentPack(reefinApi!, packId!),
-        enabled: !!reefinApi && !!user?.Id && !!packId,
+        queryFn: () => fetchContentPack(api!, packId!),
+        enabled: !!api && !!user?.Id && !!packId,
         retry: retryUnlessNotFound
     });
 };
@@ -99,18 +99,17 @@ export const useContentPackItems = (
     page: ContentPackItemsPageArgs,
     options?: { enabled?: boolean }
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery<ContentPackItemsPage>({
         queryKey: contentPackKeys.items(user?.Id, packId, page),
         queryFn: () =>
-            fetchContentPackItems(reefinApi!, {
+            fetchContentPackItems(api!, {
                 packId: packId!,
                 startIndex: page.startIndex,
                 limit: page.limit
             }),
-        enabled:
-            !!reefinApi && !!user?.Id && !!packId && (options?.enabled ?? true),
+        enabled: !!api && !!user?.Id && !!packId && (options?.enabled ?? true),
         retry: retryUnlessNotFound,
         placeholderData: keepPreviousPageOfSamePack(packId)
     });
@@ -128,12 +127,11 @@ export const useContentPacksForItem = (
     itemId: string | undefined,
     options?: { enabled?: boolean }
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery<ContentPackDto[]>({
         queryKey: contentPackKeys.forItem(user?.Id, itemId),
-        queryFn: () => fetchContentPacksForItem(reefinApi!, itemId!),
-        enabled:
-            !!reefinApi && !!user?.Id && !!itemId && (options?.enabled ?? true)
+        queryFn: () => fetchContentPacksForItem(api!, itemId!),
+        enabled: !!api && !!user?.Id && !!itemId && (options?.enabled ?? true)
     });
 };

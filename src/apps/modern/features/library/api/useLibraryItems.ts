@@ -143,13 +143,13 @@ export const getLibraryItemsQueryKey = (
  * loads, instead of flashing `LoadingState` on every pagination click (mission step 2).
  */
 export const useLibraryItems = (params: LibraryItemsParams | undefined) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: getLibraryItemsQueryKey(user?.Id, params),
         queryFn: ({ signal }) =>
-            fetchLibraryItems(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: !!reefinApi && !!user?.Id && !!params,
+            fetchLibraryItems(api!, user!.Id!, params!, { signal }),
+        enabled: !!api && !!user?.Id && !!params,
         placeholderData: keepPreviousData
     });
 };

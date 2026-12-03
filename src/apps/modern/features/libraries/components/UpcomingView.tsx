@@ -9,7 +9,7 @@ import SectionContainer from 'components/common/SectionContainer';
 import type { LibraryViewProps } from 'types/library';
 
 const UpcomingView: FC<LibraryViewProps> = ({ parentId }) => {
-    const { __legacyApiClient__ } = useApi();
+    const { client } = useApi();
     const { isLoading, data: groupsUpcomingEpisodes } =
         useGetGroupsUpcomingEpisodes(parentId);
 
@@ -39,7 +39,7 @@ const UpcomingView: FC<LibraryViewProps> = ({ parentId }) => {
                 missingIndicator: false,
                 cardLayout: false,
                 queryKey: ['GroupsUpcomingEpisodes'],
-                serverId: __legacyApiClient__?.serverId()
+                serverId: client?.serverId()
             }}
         />
     ));

@@ -8,7 +8,7 @@ import {
 } from 'lib/tesserafin-sdk';
 
 export const useDeleteTuner = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: LiveTvApiDeleteTunerHostRequest) =>

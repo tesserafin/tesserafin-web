@@ -1,8 +1,8 @@
 import React, { type FC } from 'react';
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client';
-import type { NameGuidPair } from '@jellyfin/sdk/lib/generated-client/models/name-guid-pair';
-import { PersonKind } from '@jellyfin/sdk/lib/generated-client/models/person-kind';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
+import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models';
+import type { NameGuidPair } from 'lib/tesserafin-sdk/generated/models/name-guid-pair';
+import { PersonKind } from 'lib/tesserafin-sdk/generated/models/person-kind';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import LinkButton from 'elements/emby-button/LinkButton';

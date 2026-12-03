@@ -1,4 +1,4 @@
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import dom from '../../utils/dom';
 import recordingHelper from './recordinghelper';
 

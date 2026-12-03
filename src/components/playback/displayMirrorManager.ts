@@ -1,5 +1,5 @@
 import { getItemQuery } from 'hooks/useItem';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { queryClient } from 'utils/query/queryClient';
 
 import { playbackManager } from './playbackmanager';
@@ -13,7 +13,7 @@ async function mirrorIfEnabled(serverId: string, itemId: string) {
             !playerInfo.isLocalPlayer &&
             playerInfo.supportedCommands.indexOf('DisplayContent') !== -1
         ) {
-            const api = ServerConnections.getApi(serverId);
+            const api = ServerConnections.getTesserafinApi(serverId);
             const apiClient = ServerConnections.getApiClient(serverId);
             const userId = apiClient?.getCurrentUserId();
 

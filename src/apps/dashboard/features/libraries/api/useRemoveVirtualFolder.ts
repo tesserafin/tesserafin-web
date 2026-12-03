@@ -9,10 +9,10 @@ import { useApi } from 'hooks/useApi';
 import { invalidateVirtualFolders } from './invalidateVirtualFolders';
 
 export const useRemoveVirtualFolder = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     return useMutation({
         mutationFn: (params: LibraryStructureApiRemoveVirtualFolderRequest) =>
-            getLibraryStructureApi(reefinApi!).removeVirtualFolder(params),
+            getLibraryStructureApi(api!).removeVirtualFolder(params),
         onSuccess: () => {
             invalidateVirtualFolders(user);
         }

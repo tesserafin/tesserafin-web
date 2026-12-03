@@ -20,7 +20,7 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListItemText from '@mui/material/ListItemText';
 import imageeditor from 'components/imageeditor/imageeditor';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import InputDialog from 'components/InputDialog';
 import { useRenameVirtualFolder } from '../api/useRenameVirtualFolder';
 import RefreshDialog from 'components/refreshdialog/refreshdialog';
@@ -35,7 +35,7 @@ type LibraryCardProps = {
 };
 
 const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const actionRef = useRef<HTMLButtonElement | null>(null);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -47,14 +47,10 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
     const removeVirtualFolder = useRemoveVirtualFolder();
 
     const imageUrl = useMemo(() => {
-        if (
-            virtualFolder.PrimaryImageItemId &&
-            virtualFolder.ItemId &&
-            reefinApi
-        ) {
+        if (virtualFolder.PrimaryImageItemId && virtualFolder.ItemId && api) {
             const dpr = window?.devicePixelRatio || 1;
             return getItemImageUrl(
-                reefinApi,
+                api,
                 virtualFolder.ItemId,
                 ImageType.Primary,
                 {
@@ -62,7 +58,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 }
             );
         }
-    }, [reefinApi, virtualFolder]);
+    }, [api, virtualFolder]);
 
     const typeName =
         getCollectionTypeOptions().filter(function (t) {

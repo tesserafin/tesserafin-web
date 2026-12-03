@@ -8,7 +8,8 @@
  * replaced is dropped, so the panel never shows film A's figures over film B.
  */
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
+import type { SessionInfoDto } from 'lib/tesserafin-sdk/generated/models/session-info-dto';
 import { getReadableSize } from 'utils/file';
 
 import { PluginType } from 'constants/pluginType';
@@ -55,22 +56,6 @@ interface Stream {
     SampleRate?: number;
 }
 
-interface Session {
-    NowPlayingItem?: unknown;
-    PlayState?: { PlayMethod?: string };
-    TranscodingInfo?: {
-        VideoCodec?: string;
-        AudioCodec?: string;
-        Bitrate?: number;
-        AudioChannels?: number;
-        IsVideoDirect?: boolean;
-        IsAudioDirect?: boolean;
-        CompletionPercentage?: number;
-        Framerate?: number;
-        TranscodeReasons?: string[];
-    };
-}
-
 interface PlayerStatsResult {
     categories?: { name?: string; subText?: string; stats: StatRow[] }[];
 }
@@ -110,7 +95,7 @@ function videoStream(player: PlaybackRef['player']): Stream {
 }
 
 function transcodingRows(
-    session: Session,
+    session: SessionInfoDto,
     player: PlaybackRef['player'],
     method: string | null | undefined
 ): StatRow[] {
@@ -268,17 +253,17 @@ export interface StatsReader {
 
 /** A reader for one playback, with its own 10 s session cache. */
 export function createStatsReader(ref: PlaybackRef): StatsReader {
-    let session: Session = {};
+    let session: SessionInfoDto = {};
     let sessionAt = 0;
 
-    const getSession = async (): Promise<Session> => {
+    const getSession = async (): Promise<SessionInfoDto> => {
         if (Date.now() - sessionAt < SESSION_MAX_AGE_MS) return session;
         const apiClient = ServerConnections.getApiClient(
             playbackManager.currentItem(ref.player)?.ServerId
         );
         if (!apiClient) return {};
         try {
-            const sessions: Session[] = await apiClient.getSessions({
+            const sessions: SessionInfoDto[] = await apiClient.getSessions({
                 deviceId: apiClient.deviceId()
             });
             session = sessions[0] || {};
