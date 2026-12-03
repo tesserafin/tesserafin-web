@@ -1,5 +1,7 @@
 import React, { type FC, type ReactNode } from 'react';
 
+import { SectionTitle } from 'ui';
+
 import type {
     DetailSectionColumn,
     DetailSectionName
@@ -23,6 +25,8 @@ interface DetailSectionProps {
     slot?: string;
     /** Already-translated heading text, or nothing for a section with no heading. */
     heading?: string;
+    /** `lang` of the heading when it is not in the interface language (a text slot's fallback). */
+    headingLang?: string;
     /** Suppress the heading element while keeping the section. `renderChildren` does this for
      * albums and seasons, and the frozen fixture records no heading for those classes. */
     headingHidden?: boolean;
@@ -45,6 +49,7 @@ const DetailSection: FC<DetailSectionProps> = ({
     column = 'full',
     slot,
     heading,
+    headingLang,
     headingHidden,
     children
 }) => (
@@ -56,12 +61,13 @@ const DetailSection: FC<DetailSectionProps> = ({
         aria-label={heading && headingHidden ? heading : undefined}
     >
         {heading && !headingHidden ? (
-            <h2
+            <SectionTitle
                 className='rf-item-details__section-title'
                 data-detail-heading={name}
+                lang={headingLang}
             >
                 {heading}
-            </h2>
+            </SectionTitle>
         ) : null}
         {children}
     </section>

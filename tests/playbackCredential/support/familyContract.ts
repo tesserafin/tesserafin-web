@@ -42,29 +42,34 @@ export interface FamilyEntry {
  */
 export const FAMILY_CONTRACT: Record<string, FamilyEntry> = {
     'direct-video': {
+        status: 'unreached',
+        note: 'consolidation step 1 (tesserafin#129): every library video of the rig (films, episodes, the Remux Probe home video) now direct-plays from its session (session-file). /Videos/{id}/stream is still served to PlaybackInfo clients (Android) and Live TV, neither of which this browser suite drives; server-side its contract is PlaybackUrlContractEndToEndTests. Drop when step 2 removes the route.'
+    },
+    'session-file': {
         status: 'required',
-        owner: 'matrix.spec.ts',
-        note: 'the rig seeds Smoke Test Movie; direct-play is its default path'
+        owner: 'migratedTrace.spec.ts',
+        note: 'consolidation step 1: Smoke Test Movie (a film) direct-plays from /Playback/Sessions/{id}/File, as every library video now does'
     },
     'universal-audio': {
+        status: 'unreached',
+        note: 'consolidation step 1 (tesserafin#129): every local audio item - music tracks and audiobooks - plays through Playback/Sessions (sessionAudio.spec.ts), so nothing of this rig reaches /Audio/{id}/universal. It is still built for channel-plugin audio and a player with no HLS output, neither of which this browser suite drives; server-side its authorization is MediaByteAuthorizationEndToEndTests and MediaRouteMetadataTests. Drop with the Web legacy chain.'
+    },
+    'session-hls': {
         status: 'required',
-        owner: 'matrix.spec.ts',
-        note: 'seedAudioLibrary; the client builds /universal for every audio item'
+        owner: 'migratedTrace.spec.ts',
+        note: 'consolidation step 1: Transcode Probe (a film, MPEG-4 Part 2 + AC-3) is transcoded from /Playback/Sessions/{id}/Hls/main.m3u8 and its hls1 segments; a WMA track is transcoded to AAC and an AAC-in-Matroska track remuxed the same way (sessionAudio.spec.ts)'
     },
     'hls-master': {
-        status: 'required',
-        owner: 'migratedTrace.spec.ts',
-        note: 'the rig seeds Transcode Probe, whose PlaybackInfo returns an HLS master'
+        status: 'unreached',
+        note: 'consolidation step 1 (tesserafin#129): every library video of the rig is now played from its session (session-file, session-hls). /Videos/{id}/master.m3u8 is still served to a plan the session journey does not execute (tone mapping, burn-in, a target other than H.264/AAC) and to PlaybackInfo clients, which this rig does not drive; server-side its contract is PlaybackUrlContractEndToEndTests and HlsOutputIsolationEndToEndTests. Promote with a non-film transcode fixture, or drop when step 2 removes the route.'
     },
     'hls-variant': {
-        status: 'required',
-        owner: 'migratedTrace.spec.ts',
-        note: 'follows the master'
+        status: 'unreached',
+        note: "consolidation step 1: the existing chain's audio HLS output (/Audio/{id}/main.m3u8) was reached through /universal only; see universal-audio. Every audio transcode or remux of the rig is now the session's (session-hls)."
     },
     'hls-segment': {
-        status: 'required',
-        owner: 'migratedTrace.spec.ts',
-        note: 'follows the variant'
+        status: 'unreached',
+        note: 'follows hls-variant: no hls1 segment of the existing chain is reached by this rig any more.'
     },
     subtitle: {
         status: 'required',

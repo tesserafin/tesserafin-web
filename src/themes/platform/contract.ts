@@ -41,9 +41,13 @@ export const THEME_CAPABILITIES = [
     'presentation.surface',
     'presentation.mediaCard',
     'presentation.navigation',
+    'presentation.sectionTitle',
+    'presentation.grid',
+    'presentation.header',
     'presentation.page.home',
     'presentation.page.library',
     'presentation.page.itemDetails',
+    'text.slots',
     'source.web.css'
 ] as const;
 
@@ -84,9 +88,13 @@ export const WEB_RENDERER_CAPABILITIES: readonly ThemeCapability[] = [
     'presentation.surface',
     'presentation.mediaCard',
     'presentation.navigation',
+    'presentation.sectionTitle',
+    'presentation.grid',
+    'presentation.header',
     'presentation.page.home',
     'presentation.page.library',
-    'presentation.page.itemDetails'
+    'presentation.page.itemDetails',
+    'text.slots'
 ] as const;
 
 export type ThemeMode = 'light' | 'dark';
@@ -118,21 +126,132 @@ export interface SurfacePresentation {
     elevation?: 'level0' | 'level1' | 'level2' | 'level3';
 }
 
+/**
+ * How many lines a card's title may take before it is cut (THEME-A1). The THEME'S DEFAULT: a call
+ * site that states its own (`titleLines={2}` in search, where the title is what tells results apart)
+ * keeps it. An overlay title never takes fewer than two — there is no caption below to finish it.
+ */
+export const MEDIA_CARD_TITLE_LINES = [1, 2, 3] as const;
+
+export type MediaCardTitleLines = (typeof MEDIA_CARD_TITLE_LINES)[number];
+
 export interface MediaCardPresentation {
     imageAspect?: 'poster' | 'backdrop' | 'square';
     titlePlacement?: 'below' | 'overlay';
     hoverEffect?: 'none' | 'lift' | 'zoom';
     progressStyle?: 'bar' | 'none';
+    titleLines?: MediaCardTitleLines;
 }
+
+/**
+ * The section-title vocabulary (THEME-A1): one recipe for every section heading of Home, Library
+ * and Item Details, whatever state the section is in. It changes how a heading LOOKS — never its
+ * level, its text or whether it exists: an `h2` stays an `h2` under every value.
+ *
+ *   - `size` / `weight`: `auto` keeps what the page does today, including the Item Details hero's
+ *     own heading scale (smaller under `minimal`, larger and bolder under `immersive`). Any other
+ *     value is a deliberate choice and wins over the hero, which is what lets an immersive page
+ *     carry small section titles.
+ *   - `align`: `start` or `center`, in logical terms (right-to-left languages mirror `start`).
+ *   - `case`: `uppercase` adds the letter spacing capitals need; the text in the DOM is unchanged,
+ *     so screen readers and search read the real words.
+ *   - `spacing`: `loose` puts room above and below the heading; `normal` is today's.
+ *
+ * Every size is a step of the token type scale, in `rem`, so it follows the user's zoom.
+ */
+export const SECTION_TITLE_SIZES = [
+    'auto',
+    'small',
+    'medium',
+    'large'
+] as const;
+export const SECTION_TITLE_WEIGHTS = [
+    'auto',
+    'regular',
+    'medium',
+    'bold'
+] as const;
+export const SECTION_TITLE_ALIGNS = ['start', 'center'] as const;
+export const SECTION_TITLE_CASES = ['none', 'uppercase'] as const;
+export const SECTION_TITLE_SPACINGS = ['normal', 'loose'] as const;
+
+export interface SectionTitlePresentation {
+    size?: (typeof SECTION_TITLE_SIZES)[number];
+    weight?: (typeof SECTION_TITLE_WEIGHTS)[number];
+    align?: (typeof SECTION_TITLE_ALIGNS)[number];
+    case?: (typeof SECTION_TITLE_CASES)[number];
+    spacing?: (typeof SECTION_TITLE_SPACINGS)[number];
+}
+
+/**
+ * Media grids by SEMANTIC CONTEXT (THEME-A1), never by component or route:
+ *
+ *   - `library`: a library's items, its genres, a content pack's items;
+ *   - `people`: cast and crew;
+ *   - `episodes`: a container's children (the Item Details `episodes` family);
+ *   - `chapters`: an item's chapters.
+ *
+ * Each takes a bounded item size. It scales the grid's minimum column width; it never sets a pixel
+ * value, never changes what is listed, and never overrides the user's own density toggle — `small`
+ * cards under the user's `compact` are smaller still. `large` applies only where there is room for
+ * it (from a 40em-wide viewport, in `em` so it follows zoom); a phone keeps `medium`.
+ */
+export const GRID_CONTEXTS = [
+    'library',
+    'people',
+    'episodes',
+    'chapters'
+] as const;
+
+export type GridContext = (typeof GRID_CONTEXTS)[number];
+
+export const GRID_ITEM_SIZES = ['small', 'medium', 'large'] as const;
+
+export type GridItemSize = (typeof GRID_ITEM_SIZES)[number];
+
+export type GridPresentation = Partial<Record<GridContext, GridItemSize>>;
+
+/**
+ * The navigation vocabulary, as runtime lists for the reason {@link HOME_SECTIONS} is one: the
+ * applied-presentation record is hand-editable, and since the modern shell began READING `shell`
+ * (THEME-IDENTITY-1) an unknown value would otherwise reach a layout branch.
+ *
+ *   - `topbar`: the destinations sit in the application bar, above the page;
+ *   - `sidebar`: a persistent column beside the page on wide screens, one destination per row;
+ *   - `rail`: the same column, narrow, with each label under its icon.
+ *
+ * On a narrow screen every shell collapses to the drawer: a persistent column on a phone costs the
+ * content it is meant to organise, and a theme cannot overrule that (usage before identity).
+ */
+export const NAVIGATION_SHELLS = ['sidebar', 'rail', 'topbar'] as const;
+
+export type NavigationShell = (typeof NAVIGATION_SHELLS)[number];
+
+export const NAVIGATION_LABELS = ['always', 'active', 'never'] as const;
+
+export type NavigationLabels = (typeof NAVIGATION_LABELS)[number];
+
+export const NAVIGATION_POSITIONS = ['start', 'end'] as const;
+
+export type NavigationPosition = (typeof NAVIGATION_POSITIONS)[number];
+
+/**
+ * How in-page tabs are drawn (THEME-A1) — Home's and a library's destinations. The theme's default:
+ * a call site that states its own variant keeps it. Same tabs, same order, same keyboard contract.
+ */
+export const NAVIGATION_TABS = ['underline', 'pills'] as const;
+
+export type NavigationTabs = (typeof NAVIGATION_TABS)[number];
 
 /**
  * How navigation LOOKS. Never what it CONTAINS: which destinations exist is authorization and
  * library state, and a theme has no say in it (RFC-0007 §6.1).
  */
 export interface NavigationPresentation {
-    shell?: 'sidebar' | 'rail' | 'topbar';
-    labels?: 'always' | 'active' | 'never';
-    position?: 'start' | 'end';
+    shell?: NavigationShell;
+    labels?: NavigationLabels;
+    position?: NavigationPosition;
+    tabs?: NavigationTabs;
 }
 
 /**
@@ -254,15 +373,72 @@ export type ItemDetailsSection = (typeof ITEM_DETAILS_SECTIONS)[number];
  *
  * No value here causes an extra image or API request, none overrides the user's details-banner
  * setting, none gives a `Person` or a `Book` a backdrop, and the poster is rendered under all
- * three — `MUST PRESERVE` #9 is a product guarantee, not a theme preference.
+ * four — `MUST PRESERVE` #9 is a product guarantee, not a theme preference.
+ *
+ * `immersive` (THEME-IDENTITY-1) makes the item's backdrop the page's lead: a full-width band
+ * with the identity, facts and actions set over its foot, and the poster as a smaller inset. It
+ * reads the same backdrop URL `backdrop` reads, so it adds no request, and it degrades to the
+ * `poster` layout whenever the band cannot render — an item with no backdrop, a `Person`, a
+ * `Book`, or a user who turned the details banner off.
  */
-export const ITEM_DETAILS_HEROES = ['backdrop', 'poster', 'minimal'] as const;
+export const ITEM_DETAILS_HEROES = [
+    'backdrop',
+    'poster',
+    'minimal',
+    'immersive'
+] as const;
 
 export type ItemDetailsHero = (typeof ITEM_DETAILS_HEROES)[number];
+
+/**
+ * How the item's factual lists — people, studios, genres — are GROUPED (THEME-IDENTITY-1).
+ *
+ *   - `table`: one labelled row per list, label and values in two aligned columns. A catalogue
+ *     reading: every fact has a fixed place, so the eye finds "Director" in the same spot on
+ *     every page.
+ *   - `inline`: the lists run together on one line under the item's identity, values first and
+ *     labels kept for assistive technology only. The fact line reads as part of the title block
+ *     rather than as a form.
+ *
+ * Neither value changes WHICH lists exist, their order, their links or their data: the six lists
+ * and their gates are the route's, and the same links are emitted under both.
+ */
+export const ITEM_DETAILS_FACTS = ['table', 'inline'] as const;
+
+export type ItemDetailsFacts = (typeof ITEM_DETAILS_FACTS)[number];
+
+/**
+ * How the FIXED controls are dressed — the action bar and the track selectors (THEME-IDENTITY-1).
+ *
+ *   - `form`: a labelled form. Rectangular buttons in a row; each selector with its label in a
+ *     column of its own.
+ *   - `pill`: a player's controls. The play action is a large pill with a play glyph, secondary
+ *     actions are outlined pills, icon actions are round, and the selectors run as one row of chips
+ *     with the label set inside each chip.
+ *
+ * A presentation of the fixed region, never a decision about it: the same controls, in the same
+ * order, with the same labels, states and keyboard behaviour exist under both values. Which actions
+ * and tracks are offered stays the route's, as RFC-0007 §6.1 requires.
+ */
+export const ITEM_DETAILS_CONTROLS = ['form', 'pill'] as const;
+
+export type ItemDetailsControls = (typeof ITEM_DETAILS_CONTROLS)[number];
+
+/**
+ * How people (cast, crew, guest stars) are drawn: `cards` are poster cards with the name and role
+ * under them; `portraits` are round head-shots with the name centred under them. Same people, same
+ * order, same links.
+ */
+export const ITEM_DETAILS_PEOPLE = ['cards', 'portraits'] as const;
+
+export type ItemDetailsPeople = (typeof ITEM_DETAILS_PEOPLE)[number];
 
 export interface ItemDetailsRecipe {
     hero?: ItemDetailsHero;
     backdrop?: PageBackdrop;
+    facts?: ItemDetailsFacts;
+    controls?: ItemDetailsControls;
+    people?: ItemDetailsPeople;
     sections?: readonly ItemDetailsSection[];
 }
 
@@ -310,11 +486,47 @@ export interface PageRecipes {
     itemDetails?: ItemDetailsRecipe;
 }
 
+/** THEME-B1: the header recipe's vocabulary lives with its resolver, outside the start-up bundle. */
+export type { HeaderPresentation } from './headerRecipe';
+import type { HeaderPresentation } from './headerRecipe';
+
 export interface ThemePresentation {
     surface?: SurfacePresentation;
     mediaCard?: MediaCardPresentation;
     navigation?: NavigationPresentation;
+    sectionTitle?: SectionTitlePresentation;
+    grid?: GridPresentation;
+    header?: HeaderPresentation;
     page?: PageRecipes;
+}
+
+/**
+ * Per-language wording of a closed set of semantic text slots (THEME-A2,
+ * `docs/tesserafin/design-theme-text-slots.md`): `slots[<slot id>][<locale>] = <template>`.
+ *
+ * The slot ids and their metadata live in `themes/platform/textSlots.ts`, which only validation and
+ * the Theme Studio load. The application reads a slot by id with its own default key and variables,
+ * so the start-up bundle carries no registry.
+ */
+/** The closed slot vocabulary. A type only: the runtime list lives with the registry. */
+export type TextSlotId =
+    | 'home.libraries.title'
+    | 'home.continueWatching.title'
+    | 'home.nextUp.title'
+    | 'home.latestMedia.title'
+    | 'library.suggestions.continueWatching.title'
+    | 'library.suggestions.nextUp.title'
+    | 'library.suggestions.upcomingEpisodes.title'
+    | 'details.schedule.title'
+    | 'details.overview.expand.label'
+    | 'details.overview.collapse.label';
+
+export type ThemeTextSlots = Readonly<
+    Record<string, Readonly<Record<string, string>>>
+>;
+
+export interface ThemeText {
+    slots?: ThemeTextSlots;
 }
 
 export interface ThemeRendererDeclaration {
@@ -355,6 +567,7 @@ export interface ThemeManifest {
     profiles?: Partial<Record<ThemeProfileName, ThemeTokensPartial>>;
     assets?: Partial<Record<ThemeAssetRole, string>>;
     presentation?: ThemePresentation;
+    text?: ThemeText;
     capabilities?: {
         required?: readonly ThemeCapability[];
         optional?: readonly ThemeCapability[];

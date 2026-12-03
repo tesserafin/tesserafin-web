@@ -1,9 +1,9 @@
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
-import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
+import { ItemFilter } from 'lib/tesserafin-sdk/generated/models/item-filter';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import { SortOrder } from 'lib/tesserafin-sdk/generated/models/sort-order';
 
 import { CardShape } from 'components/cardbuilder/utils/shape';
 import { ItemAction } from 'constants/itemAction';

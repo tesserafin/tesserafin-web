@@ -2,7 +2,13 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from 'hooks/useApi';
-import { getLibraryApi, ImageType, ItemFields } from 'lib/tesserafin-sdk';
+import {
+    getLibraryApi,
+    ImageType,
+    ItemFields,
+    ItemSortBy as ItemSortField,
+    SortOrder as SortDirection
+} from 'lib/tesserafin-sdk';
 import type {
     BaseItemKind,
     ItemSortBy,
@@ -58,7 +64,35 @@ export interface LibraryItemsParams {
      * already applies for the legacy pages, kept identical so the two produce the same result set.
      */
     letter?: string;
+    /** Add tie-breakers, because pages of one result set must agree across separate requests. */
+    stableOrder?: boolean;
 }
+
+/**
+ * A current server ends every deterministic order on the item's Id (`ApplyOrder`). An older one ends
+ * on the requested fields with no unique key, so equal values may fall on either side of a page
+ * boundary: for it these narrow the ties without removing them, and the continuous grid drops repeats.
+ */
+const TIE_BREAKERS: readonly ItemSortBy[] = [
+    ItemSortField.SortName,
+    ItemSortField.ProductionYear,
+    ItemSortField.DateCreated
+];
+
+const orderFields = (params: LibraryItemsParams) => {
+    // A random draw has no ties to break.
+    if (!params.stableOrder || params.sortBy === ItemSortField.Random) {
+        return { sortBy: [params.sortBy], sortOrder: [params.sortOrder] };
+    }
+    const ties = TIE_BREAKERS.filter((field) => field !== params.sortBy);
+    return {
+        sortBy: [params.sortBy, ...ties],
+        sortOrder: [
+            params.sortOrder,
+            ...ties.map(() => SortDirection.Ascending)
+        ]
+    };
+};
 
 export const fetchLibraryItems = async (
     api: TesserafinApi,
@@ -72,8 +106,7 @@ export const fetchLibraryItems = async (
             parentId: params.parentId,
             includeItemTypes: params.includeItemTypes,
             recursive: true,
-            sortBy: [params.sortBy],
-            sortOrder: [params.sortOrder],
+            ...orderFields(params),
             startIndex: params.startIndex,
             limit: params.limit,
             genres: params.genre ? [params.genre] : undefined,

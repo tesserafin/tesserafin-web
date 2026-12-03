@@ -73,6 +73,56 @@
     align-self: center;
 }
 
+.rf-library-view__order-note {
+    margin: 0;
+    color: var(--rf-color-text-muted, inherit);
+}
+
+/* Padding stands for the rows that are not mounted. Sizes are all set from the measured row. */
+.rf-library-continuous {
+    overflow-anchor: none;
+
+    [data-rf-slot='media-card'] {
+        min-height: var(--rf-library-row-height);
+    }
+}
+
+.rf-library-continuous__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rf-spacing-sm, 8px);
+    min-height: var(--rf-library-row-height);
+    border-radius: var(--rf-shape-radius-md, 8px);
+    background: var(--rf-color-surface, rgb(128 128 128 / 12%));
+    text-align: center;
+
+    p {
+        margin: 0;
+    }
+}
+
+.rf-library-continuous__gap {
+    grid-column: 1 / -1;
+}
+
+.rf-library-continuous__item {
+    display: grid;
+    min-width: 0;
+}
+
+/* Snapping would re-snap each time cards mount, and undo a restored offset. Anchoring would move the
+   scroller as the spacers change. Positions here are arithmetic, so neither has anything to add. */
+.rf-library-continuous--shelf .rf-media-shelf__scroller {
+    scroll-snap-type: none;
+    overflow-anchor: none;
+
+    > * {
+        scroll-snap-align: none;
+    }
+}
+
 .rf-library-view__destinations {
     /* Four destinations fit a 360px viewport without overflow — the counted reason the design
        (§5) stops at four. The wrap is a safety net for very long translations, not the layout. */
@@ -129,6 +179,14 @@
        column count comes from `minItemWidth: 100%`; this only relaxes the row height so a card can
        lay itself out horizontally. */
     grid-auto-rows: auto;
+
+    /* At the full width of the column a poster would stand taller than the viewport. */
+    [data-rf-slot='media-card'] {
+        display: grid;
+        grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--rf-spacing-md, 16px);
+    }
 }
 
 .rf-library-view__shelves {

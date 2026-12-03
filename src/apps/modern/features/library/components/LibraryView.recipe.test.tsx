@@ -8,7 +8,15 @@ import React, { type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react-dom/test-utils';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi
+} from 'vitest';
 
 /**
  * The Library page-composition vertical, asserted on the REAL route component.
@@ -44,6 +52,19 @@ vi.stubGlobal('__WEBPACK_SERVE__', false);
 
 vi.mock('lib/globalize', () => ({
     default: {
+        getCurrentLocale: () => 'en-us',
+        translateWithLocale(key: string, ...args: unknown[]) {
+            // THEME-A2 `useSlotText`: the mocked text, as written in the mocked locale.
+            return {
+                text: (
+                    this as {
+                        translate: (k: string, ...a: unknown[]) => string;
+                    }
+                ).translate(key, ...args),
+                lang: 'en-us'
+            };
+        },
+
         translate: (key: string, ...args: string[]) =>
             [key, ...args].join(' ').trim()
     },
@@ -260,7 +281,7 @@ const { PLATFORM_DEFAULT_PRESENTATION } = await import(
     'themes/platform/resolvePresentation'
 );
 const { saveAppliedPresentation, clearAppliedPresentation } = await import(
-    'themes/platform/localPresentation'
+    'themes/platform/localPresentationWrite'
 );
 
 let container: HTMLDivElement;
@@ -345,6 +366,11 @@ const PRE_BINDING_COMPOSITION = {
     cardAspect: 'poster',
     filters: 'inline'
 };
+
+// The grid is a lazy chunk; loading it up front keeps the first test's render as quick as the rest.
+beforeAll(async () => {
+    await import('./ContinuousLibraryGrid');
+});
 
 describe('Library composition — the platform default', () => {
     it('reproduces the composition Library had before the binding', async () => {
@@ -548,8 +574,8 @@ describe('Library composition — a recipe cannot change the catalogue query', (
             parentId: 'lib-movies',
             includeItemTypes: ['Movie'],
             recursive: true,
-            sortBy: ['SortName'],
-            sortOrder: ['Ascending'],
+            sortBy: ['SortName', 'ProductionYear', 'DateCreated'],
+            sortOrder: ['Ascending', 'Ascending', 'Ascending'],
             startIndex: 0,
             limit: 24
         });
@@ -597,8 +623,8 @@ describe('Library composition — a recipe cannot change the catalogue query', (
         ).toMatchObject({
             startIndex: 24,
             limit: 24,
-            sortBy: ['ProductionYear'],
-            sortOrder: ['Descending'],
+            sortBy: ['ProductionYear', 'SortName', 'DateCreated'],
+            sortOrder: ['Descending', 'Ascending', 'Ascending'],
             genres: ['Drama'],
             studioIds: ['studio-1'],
             isFavorite: true,
@@ -937,26 +963,33 @@ describe('Library composition — layout never writes user state', () => {
         ).toMatchObject({ limit: 24, startIndex: 0 });
     });
 
-    it('shows the same pagination state under a grid and under a shelf', async () => {
-        // The visible half of the same claim: a shelf displays fewer items AT ONCE, and still holds
-        // page 1 of 5. A recipe that changed `limit` would change this label too.
-        await renderRecipe(RECIPES[3]); // grid
-        const fromGrid = container.querySelector(
-            '.rf-library-view__pagination'
-        )?.textContent;
-        expect(fromGrid).toBeTruthy();
+    it('reaches the whole result set without page controls under both layouts', async () => {
+        // The same first request either way (the ledger test above); only the axis differs.
+        for (const recipe of [RECIPES[3], RECIPES[4]]) {
+            await renderRecipe(recipe);
+            expect(
+                container.querySelector('.rf-library-continuous')
+            ).toBeTruthy();
+            expect(
+                container.querySelector('.rf-library-view__pagination')
+            ).toBeNull();
 
-        act(() => root.unmount());
-        container.remove();
-        localStorage.clear();
-        container = document.createElement('div');
-        document.body.appendChild(container);
-        root = createRoot(container);
+            act(() => root.unmount());
+            container.remove();
+            localStorage.clear();
+            container = document.createElement('div');
+            document.body.appendChild(container);
+            root = createRoot(container);
+        }
+    });
 
-        await renderRecipe(RECIPES[4]); // shelf
+    it('keeps a shelf paged where the order is redrawn on each request', async () => {
+        await renderRecipe(RECIPES[4], '/library/lib-movies?sort=Random');
+
+        expect(container.querySelector('.rf-library-continuous')).toBeNull();
         expect(
             container.querySelector('.rf-library-view__pagination')?.textContent
-        ).toBe(fromGrid);
+        ).toContain('PaginationPageLabel');
     });
 });
 

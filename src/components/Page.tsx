@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import React, {
     type FC,
     type PropsWithChildren,

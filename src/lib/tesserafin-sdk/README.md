@@ -92,32 +92,6 @@ Current state against the pinned contract: **0 affected schemas**. Pinned by
 `src/lib/tesserafin-sdk/idObjectContract.test.ts`, which asserts both that it is a no-op today and
 that it fails loudly - rather than silently correcting - if the shape returns.
 
-### deepObject query serialization (`scripts/openapi-templates/`)
-
-The corrected contract declares `explode: true` on the eight `streamOptions` parameters, naming
-`?streamOptions[key]=value`. openapi-generator's stock `typescript-axios` template expands an
-exploded object *without* the parameter name, emitting `?key=value`. This server's model binder
-accepts that too, but acceptance by one binder is not permission for a generated client to ignore
-the contract it was generated from.
-
-Generation therefore passes `--template-dir scripts/openapi-templates/typescript-axios`, which
-overrides exactly one template (`apiInner.mustache`); openapi-generator falls back to its built-in
-copy for every other file. The corrected branch is the generator's own
-exploded/non-primitive/non-array branch - i.e. precisely deepObject semantics - so it names no
-route, parameter or operation, and scalar and array serialization are untouched.
-
-Because a vendored template is a fork, `npm run verify:openapi-templates` fails if the vendored copy
-differs from the pinned generator's built-in template by anything other than the single declared
-hunk. A generator bump that touches this template fails loudly instead of silently reverting the
-correction or discarding an upstream fix. The resulting URLs are pinned by
-`src/lib/tesserafin-sdk/deepObjectSerialization.test.ts`, which drives the real client through a stub
-axios and asserts the query string actually produced.
-
-Finally, the script strips the `/* eslint-disable */` line the `typescript-axios` template
-unconditionally emits in every generated file's header (`stripEslintDisableHeaders()`) - dead
-weight since this repo has had no ESLint since RFC-0002 step 5 (Biome doesn't read that pragma).
-Without this the regenerated tree would never match what's committed, even with zero spec changes.
-
 ## Freshness check (`verify:tesserafin-sdk-fresh`)
 
 ```sh

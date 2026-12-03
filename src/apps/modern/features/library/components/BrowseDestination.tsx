@@ -6,8 +6,11 @@ import {
 } from 'lib/tesserafin-sdk';
 import React, {
     type FC,
+    lazy,
+    Suspense,
     useCallback,
     useMemo,
+    useEffect,
     useState,
     useRef,
     useLayoutEffect
@@ -15,9 +18,15 @@ import React, {
 import { useSearchParams } from 'react-router-dom';
 import { useLocalStorage } from 'usehooks-ts';
 
+import { useApi } from 'hooks/useApi';
 import { useUserSettings } from 'hooks/useUserSettings';
 import globalize from 'lib/globalize';
-import { FilterDrawer, SortSelect, type SortSelectOption } from 'ui';
+import {
+    FilterDrawer,
+    LoadingState,
+    SortSelect,
+    type SortSelectOption
+} from 'ui';
 
 import { useLibraryFilters } from '../api/useLibraryFilters';
 import { useLibraryStudios } from '../api/useLibraryDestinations';
@@ -59,8 +68,14 @@ import {
     type ActiveLibraryFilter
 } from '../utils/activeFilters';
 import { ActiveLibraryFilters } from './ActiveLibraryFilters';
+import type { LegacyStart } from './ContinuousLibraryGrid';
 import LibraryAlphaPicker from './LibraryAlphaPicker';
-import LibraryItemsGrid from './LibraryItemsGrid';
+import LibraryItemsGrid, {
+    type LibraryItemsGridProps
+} from './LibraryItemsGrid';
+
+// Lazy: only this route's continuous presentations need it, and it would otherwise land in the initial bundle.
+const ContinuousLibraryGrid = lazy(() => import('./ContinuousLibraryGrid'));
 
 const SORT_OPTIONS: SortSelectOption[] = [
     { value: ItemSortBy.SortName, label: globalize.translate('Name') },
@@ -99,6 +114,75 @@ export interface BrowseDestinationProps {
     recipe: ResolvedLibraryRecipe;
 }
 
+interface PagedBrowseResultsProps
+    extends Pick<
+        LibraryItemsGridProps,
+        | 'density'
+        | 'viewMode'
+        | 'layout'
+        | 'cardAspect'
+        | 'apiClient'
+        | 'label'
+        | 'onResetFilters'
+    > {
+    params: Omit<LibraryItemsParams, 'startIndex' | 'limit'>;
+    page: number;
+    pageSize: number;
+    isRandom: boolean;
+    onPageChange: (page: number) => void;
+}
+
+/** Every Browse presentation the continuous grid does not cover yet, and Random, which it never can. */
+const PagedBrowseResults: FC<PagedBrowseResultsProps> = ({
+    params,
+    page,
+    pageSize,
+    isRandom,
+    onPageChange,
+    ...gridProps
+}) => {
+    const itemsQuery = useLibraryItems({
+        ...params,
+        stableOrder: true,
+        startIndex: pageToStartIndex(page, pageSize),
+        limit: pageSize
+    });
+    const totalPages = getTotalPages(
+        itemsQuery.data?.TotalRecordCount ?? 0,
+        pageSize
+    );
+    const onPreviousPage = useCallback(
+        () => onPageChange(clampPage(page - 1, totalPages)),
+        [onPageChange, page, totalPages]
+    );
+    const onNextPage = useCallback(
+        () => onPageChange(clampPage(page + 1, totalPages)),
+        [onPageChange, page, totalPages]
+    );
+
+    // Corrects an out-of-range `page` (e.g. a shared `?page=999` link, or a page that outlived a
+    // filter shrinking the result set) once `TotalRecordCount` is known.
+    useCanonicalPage(page, totalPages, itemsQuery.isSuccess, onPageChange);
+
+    return (
+        <>
+            {isRandom && (
+                <p className='rf-library-view__order-note'>
+                    {globalize.translate('MessageRandomOrderIsPaged')}
+                </p>
+            )}
+            <LibraryItemsGrid
+                {...gridProps}
+                itemsQuery={itemsQuery}
+                page={page}
+                totalPages={totalPages}
+                onPreviousPage={onPreviousPage}
+                onNextPage={onNextPage}
+            />
+        </>
+    );
+};
+
 /**
  * Browse — the canonical destination, rendered by `/library/:libraryId` itself (design §5: the
  * short URL is canonical, there is no redirect to `/browse`).
@@ -119,6 +203,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
     recipe
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
+    const { user } = useApi();
     const { libraryPageSize: pageSize } = useUserSettings();
     const [isFilterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
@@ -173,25 +258,42 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         [granularity, primaryItemType]
     );
 
-    const itemsParams: LibraryItemsParams | undefined = useMemo(() => {
-        if (!libraryId) return undefined;
+    // Random is redrawn by the server on every request, so its pages are not parts of one order.
+    // Everything not demonstrated yet keeps its pagination: see docs/ux/library-browsing.md.
+    // A shelf has no list view: the stored `viewMode` means nothing to it.
+    const isContinuous =
+        !!libraryId &&
+        queryState.sortBy !== ItemSortBy.Random &&
+        (primaryItemType === BaseItemKind.Movie ||
+            (primaryItemType === BaseItemKind.Series &&
+                (recipe.layout === 'shelf' || viewMode === 'grid')));
 
-        return {
+    const baseParams = useMemo(
+        () => ({
             parentId: libraryId,
             includeItemTypes,
             sortBy: queryState.sortBy,
             sortOrder: queryState.sortOrder,
-            startIndex: pageToStartIndex(queryState.page, pageSize),
-            limit: pageSize,
             genre: queryState.genre,
             year: queryState.year,
             studioIds: queryState.studioIds,
             isFavorite: queryState.favorite,
             letter: queryState.letter
-        };
-    }, [libraryId, includeItemTypes, queryState, pageSize]);
+        }),
+        [
+            libraryId,
+            includeItemTypes,
+            queryState.sortBy,
+            queryState.sortOrder,
+            queryState.genre,
+            queryState.year,
+            queryState.studioIds,
+            queryState.favorite,
+            queryState.letter
+        ]
+    );
+    const resultSet = JSON.stringify([user?.ServerId, user?.Id, baseParams]);
 
-    const itemsQuery = useLibraryItems(itemsParams);
     // The genre/year facets follow the *primary* kind, not the granularity: switching to Episodes
     // must not silently repopulate the genre list from episode metadata mid-session.
     const filtersQuery = useLibraryFilters(libraryId || undefined, [
@@ -294,27 +396,49 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         (page: number) => updateQueryState({ page }),
         [updateQueryState]
     );
-    const totalPages = getTotalPages(
-        itemsQuery.data?.TotalRecordCount ?? 0,
-        pageSize
-    );
-    const onPreviousPage = useCallback(
-        () => onPageChange(clampPage(queryState.page - 1, totalPages)),
-        [onPageChange, queryState.page, totalPages]
-    );
-    const onNextPage = useCallback(
-        () => onPageChange(clampPage(queryState.page + 1, totalPages)),
-        [onPageChange, queryState.page, totalPages]
-    );
 
-    // Corrects an out-of-range `page` (e.g. a shared `?page=999` link, or a page that outlived a
-    // filter shrinking the result set) once `TotalRecordCount` is known.
-    useCanonicalPage(
-        queryState.page,
-        totalPages,
-        itemsQuery.isSuccess,
-        onPageChange
-    );
+    // A `?page=N` link, or a paged view switched to the grid, opens at that page's first item. The
+    // URL then drops `page`: from here on it would only describe where the viewer once was.
+    // Held until the result set changes: the lazy grid can mount after `page` has left the URL. A
+    // grid already mounted acts on `request` in a layout effect, so before this one removes `page`.
+    const legacyStart = useRef<LegacyStart & { resultSet: string }>();
+    const legacyRequests = useRef(0);
+    const legacyActive = useRef(false);
+    if (!isContinuous) {
+        legacyStart.current = undefined;
+    }
+    if (isContinuous && queryState.page > FIRST_PAGE) {
+        if (!legacyActive.current) {
+            legacyActive.current = true;
+            legacyRequests.current += 1;
+            legacyStart.current = {
+                resultSet,
+                index: pageToStartIndex(queryState.page, pageSize),
+                request: legacyRequests.current
+            };
+        }
+    } else {
+        legacyActive.current = false;
+    }
+    useEffect(() => {
+        if (isContinuous && queryState.page > FIRST_PAGE) {
+            onPageChange(FIRST_PAGE);
+        }
+    }, [isContinuous, onPageChange, queryState.page]);
+
+    // A new result set starts at its beginning; the controls above it stay where they were.
+    const results = useRef<HTMLDivElement>(null);
+    const previousResultSet = useRef(resultSet);
+    useLayoutEffect(() => {
+        if (previousResultSet.current === resultSet) return;
+        previousResultSet.current = resultSet;
+        const element = results.current;
+        if (!isContinuous || !element) return;
+        const top = element.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY > top) {
+            window.scrollTo({ top, behavior: 'instant' });
+        }
+    }, [isContinuous, resultSet]);
 
     const onToggleViewMode = useCallback(() => {
         const next = toggleViewMode(viewMode);
@@ -493,22 +617,58 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                 onSelect={onLetterSelect}
             />
 
-            <LibraryItemsGrid
-                itemsQuery={itemsQuery}
-                onResetFilters={
-                    activeFilters.length ? onResetFilters : undefined
-                }
-                density={density}
-                viewMode={viewMode}
-                layout={recipe.layout}
-                cardAspect={recipe.cardAspect}
-                apiClient={apiClient}
-                label={libraryName}
-                page={queryState.page}
-                totalPages={totalPages}
-                onPreviousPage={onPreviousPage}
-                onNextPage={onNextPage}
-            />
+            <div ref={results} className='rf-library-view__results'>
+                {isContinuous ? (
+                    <Suspense
+                        fallback={
+                            <LoadingState
+                                variant='grid'
+                                label={globalize.translate('Loading')}
+                            />
+                        }
+                    >
+                        <ContinuousLibraryGrid
+                            key={`${recipe.layout}:${resultSet}`}
+                            params={baseParams}
+                            context={`${recipe.layout}:${resultSet}`}
+                            layout={recipe.layout}
+                            pageSize={pageSize}
+                            legacyStart={
+                                legacyStart.current?.resultSet === resultSet
+                                    ? legacyStart.current
+                                    : undefined
+                            }
+                            viewMode={viewMode}
+                            density={density}
+                            cardAspect={recipe.cardAspect}
+                            apiClient={apiClient}
+                            label={libraryName}
+                            onResetFilters={
+                                activeFilters.length
+                                    ? onResetFilters
+                                    : undefined
+                            }
+                        />
+                    </Suspense>
+                ) : (
+                    <PagedBrowseResults
+                        params={baseParams}
+                        page={queryState.page}
+                        pageSize={pageSize}
+                        isRandom={queryState.sortBy === ItemSortBy.Random}
+                        onPageChange={onPageChange}
+                        onResetFilters={
+                            activeFilters.length ? onResetFilters : undefined
+                        }
+                        density={density}
+                        viewMode={viewMode}
+                        layout={recipe.layout}
+                        cardAspect={recipe.cardAspect}
+                        apiClient={apiClient}
+                        label={libraryName}
+                    />
+                )}
+            </div>
         </>
     );
 };

@@ -1,4 +1,4 @@
-import { SyncPlayUserAccessType } from '@jellyfin/sdk/lib/generated-client/models/sync-play-user-access-type';
+import { SyncPlayUserAccessType } from 'lib/tesserafin-sdk/generated/models/sync-play-user-access-type';
 import Badge from '@mui/material/Badge';
 import Groups from '@mui/icons-material/Groups';
 import IconButton from '@mui/material/IconButton';
@@ -53,7 +53,10 @@ const SyncPlayButton = () => {
 
     return (
         <>
-            <Tooltip title={globalize.translate('ButtonSyncPlay')}>
+            <Tooltip
+                slotProps={{ popper: { disablePortal: true } }}
+                title={globalize.translate('ButtonSyncPlay')}
+            >
                 <IconButton
                     size='large'
                     aria-label={globalize.translate('ButtonSyncPlay')}

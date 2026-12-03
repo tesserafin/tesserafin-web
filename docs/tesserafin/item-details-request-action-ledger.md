@@ -5,7 +5,7 @@
 > record. `tests/itemDetails/ledger.consistency.test.ts` fails if this file and that fixture
 > disagree, so there is one source of truth and this is not it.
 
-Frozen for [#129](https://github.com/tesserafin-project/tesserafin-web/issues/129) **Step 1c**:
+Frozen for [#129](https://github.com/tesserafin/tesserafin-web/issues/129) **Step 1c**:
 the migrated `/details` route's complete request and action ledger, recorded *before* any
 presentation recipe is bound. Step 2 binds the recipe and must leave every row here unchanged.
 
@@ -1916,6 +1916,7 @@ nothing imports any more.
 | `elements/emby-playstatebutton/PlayedButton` | `OUTWARD_MUTATION` | `sdk.userData` | markPlayedItem / markUnplayedItem through hooks/useFetchItems |
 | `elements/emby-ratingbutton/FavoriteButton` | `OUTWARD_MUTATION` | `sdk.userData` | markFavoriteItem / unmarkFavoriteItem through hooks/useFetchItems |
 | `components/itemDetails/ItemDetailsMetadataList` | `OUTWARD_NAVIGATION` | `service.appRouter` | renders the six metadata link lists |
+| `elements/emby-button/LinkButton` | `OUTWARD_NAVIGATION` | `service.appRouter` | the fact-list links (THEME-IDENTITY-1): the same element ItemDetailsMetadataList rendered, now imported by MetadataLists.tsx, which lays the six lists out as one definition list; appRouter.show, or shell.openUrl for a target |
 | `@tanstack/react-query` | `CACHE` | — | query keys and invalidation; issues nothing itself |
 | `components/apphost` | `CAPABILITY` | — | AppFeature gates for downloads and external links |
 | `components/layoutManager` | `CAPABILITY` | — | the TV-layout gate on external links |
@@ -1924,6 +1925,7 @@ nothing imports any more.
 | `components/mediainfo/SecondaryMediaInfo` | `PURE` | — | renders item fields; issues nothing |
 | `components/mediainfo/usePrimaryMediaInfo` | `PURE` | — | derives display strings from the item |
 | `components/mediainfo/useSecondaryMediaInfo` | `PURE` | — | derives display strings from the item |
+| `hooks/useSlotText` | `PURE` | — | THEME-A2. Picks the words of a text slot: the applied Studio draft's override or the theme's (both already in PresentationContext), else globalize's translation. Reads no storage itself and issues nothing. |
 | `components/Page` | `UI` | — | the page shell |
 | `ui` | `UI` | — | the published design system: MediaCard, MediaGrid, EmptyState, ErrorState, LoadingState |
 | `lib/globalize` | `PURE` | — | translation |
@@ -1936,9 +1938,9 @@ nothing imports any more.
 | `react-router-dom` | `OUTWARD_NAVIGATION` | `service.router` | Link and useSearchParams |
 | `constants/appFeature` | `PURE` | — |  |
 | `constants/eventType` | `PURE` | — |  |
-| `@jellyfin/sdk/lib/generated-client/models/base-item-kind` | `PURE` | — | type constants only |
+| `lib/tesserafin-sdk/generated/models/base-item-kind` | `PURE` | — | type constants only |
 | `@jellyfin/sdk/lib/generated-client/models/item-fields` | `PURE` | — | type constants only |
-| `@jellyfin/sdk/lib/generated-client/models/person-kind` | `PURE` | — | type constants only |
+| `lib/tesserafin-sdk/generated/models/person-kind` | `PURE` | — | type constants only |
 | `ui/presentation/PresentationContext` | `CAPABILITY` | — | #129 Step 2. `usePresentation()` reads an already-resolved value from a context above the app; it issues nothing and reaches no surface. The single call site is `ItemDetailsView`, the composition boundary. |
 | `themes/platform/contract` | `PURE` | — | #129 Step 2. `ITEM_DETAILS_SECTIONS` and the recipe types — the closed vocabulary the composition maps the private `data-detail-section` names onto. |
 | `themes/platform/resolvePresentation` | `PURE` | — | #129 Step 2. `PLATFORM_DEFAULT_PRESENTATION`, read only for the fallback order when a recipe selects nothing renderable. No manifest is parsed and no schema is loaded on this path. |

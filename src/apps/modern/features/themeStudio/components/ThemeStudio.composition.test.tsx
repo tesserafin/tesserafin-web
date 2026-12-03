@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react-dom/test-utils';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
@@ -11,6 +11,31 @@ import { createDraft } from '../draftState';
 import { getOfficialSource } from '../officialSources';
 
 import { ThemeStudio } from './ThemeStudio';
+
+/*
+ * The Studio reads the application's wording since THEME-A2 (text slots). The real module's import
+ * chain needs the app host, so it is replaced by the shipped English dictionary, interpolated the
+ * way `translate` does.
+ */
+vi.mock('lib/globalize', async () => {
+    const dictionary = (await import('../../../../../strings/en-us.json'))
+        .default as Record<string, string>;
+    const translate = (key: string, ...args: unknown[]) =>
+        args.reduce<string>(
+            (text, value, index) =>
+                text.split(`{${index}}`).join(String(value)),
+            dictionary[key] ?? key
+        );
+    const api = {
+        translate,
+        getCurrentLocale: () => 'en-us',
+        translateWithLocale: (key: string, ...args: unknown[]) => ({
+            text: translate(key, ...args),
+            lang: 'en-us'
+        })
+    };
+    return { ...api, default: api };
+});
 
 /**
  * The Home composition control, asserted as a REAL control.
@@ -390,10 +415,14 @@ describe('Theme Studio — the Item Details composition control is real', () => 
     it('starts from the theme it copied, not from an invented default', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Glass');
-        // Glass lifts the cast to second and pushes the fact panel last.
-        expect(selectedItemDetailsOrder()[1]).toBe('Cast and crew');
+        // Glass leads with its fact line, then the overview, then lifts the cast to third.
+        expect(selectedItemDetailsOrder().slice(0, 3)).toEqual([
+            'Details, tags and links',
+            'Overview and tagline',
+            'Cast and crew'
+        ]);
         expect(selectedItemDetailsOrder().at(-1)).toBe(
-            'Details, tags and links'
+            'Related and collections'
         );
     });
 
@@ -451,11 +480,13 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         clickButtonLabelled('Apply to Tesserafin');
 
         const applied = loadAppliedPresentation();
-        expect(applied?.page?.itemDetails?.hero).toBe('poster');
+        expect(applied?.page?.itemDetails?.hero).toBe('immersive');
+        expect(applied?.page?.itemDetails?.facts).toBe('inline');
 
         // And the live renderer resolves it — the same call `PresentationProvider` makes.
         const resolved = resolvePresentation({ presentation: applied ?? {} });
-        expect(resolved.presentation.page.itemDetails.hero).toBe('poster');
+        expect(resolved.presentation.page.itemDetails.hero).toBe('immersive');
+        expect(resolved.presentation.page.itemDetails.facts).toBe('inline');
         expect(resolved.fallbacks).toEqual([]);
     });
 
@@ -474,6 +505,14 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         const resolved = resolvePresentation({ presentation: applied ?? {} });
         expect(resolved.presentation.page.home.backdrop).toBe('ambient');
         expect(resolved.presentation.page.itemDetails.backdrop).toBe('ambient');
+        // THEME-IDENTITY-1: the same holds for the keys this slice added — a section edit must
+        // not quietly turn Glass's immersive, inline-facts page back into Classic's.
+        expect(applied?.page?.itemDetails?.hero).toBe('immersive');
+        expect(applied?.page?.itemDetails?.facts).toBe('inline');
+        expect(applied?.page?.itemDetails?.controls).toBe('pill');
+        expect(applied?.page?.itemDetails?.people).toBe('portraits');
+        expect(applied?.navigation?.shell).toBe('topbar');
+        expect(applied?.mediaCard?.titlePlacement).toBe('overlay');
     });
 
     it('does not touch the live record until Apply', () => {

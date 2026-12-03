@@ -20,10 +20,8 @@ import { signIn } from '../e2e/support/b2';
 import {
     enableFallbackFont,
     mediaItemIdByName,
-    seedAssLibrary,
-    seedAudioLibrary
+    seedAssLibrary
 } from './support/fixtures';
-import { checkFamilyContract, familiesOwnedBy } from './support/familyContract';
 import { admin, playControl, sessionToken } from './support/rig';
 
 interface Observed {
@@ -43,6 +41,8 @@ function family(url: string): string | null {
     if (/\/attachments\//.test(u)) return 'attachment';
     if (/\/trickplay\//.test(u)) return 'trickplay';
     if (/\/subtitles\//.test(u)) return 'subtitle';
+    if (/\/playback\/sessions\/[^/]+\/file/.test(u)) return 'session-file';
+    if (/\/playback\/sessions\/[^/]+\/hls\//.test(u)) return 'session-hls';
     if (/\/hls\//.test(u)) return 'legacy-hls';
     if (/hls1\//.test(u)) return 'hls-segment';
     if (/master\.m3u8/.test(u)) return 'hls-master';
@@ -102,9 +102,10 @@ test.describe('#153-A1 browser matrix', () => {
         test.setTimeout(600_000);
 
         const a = await admin();
-        const audio = await seedAudioLibrary(a);
-        // Its OWN library, like the audio one above. `seedAssLibrary` derives the item name
-        // from the label, so two specs sharing the default would share an item as well.
+        // Its OWN library. `seedAssLibrary` derives the item name from the label, so two specs
+        // sharing the default would share an item as well. No audio here: every local audio item,
+        // audiobooks included, plays through Playback/Sessions (sessionAudio.spec.ts), so nothing
+        // of the rig reaches /Audio/{id}/universal any more.
         const ass = await seedAssLibrary(a, 'A1 Matrix Subtitles');
         const fallbackFont = await enableFallbackFont(a);
 
@@ -229,23 +230,11 @@ test.describe('#153-A1 browser matrix', () => {
             expect(token.length).toBeGreaterThan(0);
 
             // Ids, not search: see openDetailById.
-            const audioId = await mediaItemIdByName(
-                a,
-                'A1 Audio Probe',
-                'Audio'
-            );
             const assId = await mediaItemIdByName(
                 a,
                 'A1 Matrix Subtitles Probe',
                 'Video'
             );
-
-            // ── audio: universal and/or direct ────────────────────────────────────────────────
-            await openDetailById(page, audioId);
-            await playControl(page).click();
-            await page.waitForTimeout(8_000);
-            await page.keyboard.press('Escape');
-            await dismissDialogs(page);
 
             // ── ASS subtitles: unlocks attachments AND the fallback font list ─────────────────
             await openDetailById(page, assId);
@@ -278,13 +267,10 @@ test.describe('#153-A1 browser matrix', () => {
             await page.waitForTimeout(2_000);
         } finally {
             await fallbackFont.dispose();
-            await audio.dispose();
             await ass.dispose();
             await a.dispose();
             writeReport();
         }
-
-        const families = [...new Set(observed.map((o) => o.family))].sort();
 
         // Whatever was reached must be clean. A family that was NOT reached is reported above and
         // is not silently asserted as passing.
@@ -311,26 +297,11 @@ test.describe('#153-A1 browser matrix', () => {
             ).toBe(true);
         }
 
-        // THE CONTRACT, not a disjunction over what happened to be reached.
-        //
-        // What stood here required `direct-audio || universal-audio` and nothing else, so this file
-        // passed having reached exactly two of the eleven families its own classifier can name. A
-        // branch that stopped reaching one went green by absence. `familyContract.ts` declares the
-        // status of every family, and both directions fail: a family this file owns and did not
-        // reach, and a family declared unreachable that it DID reach - the second because a stale
-        // excuse is how the first hole grows back.
-        const verdict = checkFamilyContract(
-            families,
-            familiesOwnedBy('matrix.spec.ts')
-        );
-        expect(
-            verdict.missing,
-            `families this file owns but did not reach; reached ${families.join(', ')}`
-        ).toEqual([]);
-        expect(
-            verdict.staleExcuses,
-            'a family declared unreachable in familyContract.ts was reached; promote it'
-        ).toEqual([]);
+        // The family contract is no longer this file's: the families it was written to reach
+        // (universal-audio and the existing chain's audio HLS) left the rig when every local audio
+        // item moved onto Playback/Sessions, and each required family is checked by the spec that
+        // owns it (familyContract.ts). What stays here is the request-level rule above for whatever
+        // this playback reaches, and the socket lifecycle below.
 
         // Socket lifecycle: more than one physical attempt, each with its OWN ticket.
         const ticketed = sockets.filter((s) => s.ticketDigest !== null);

@@ -59,8 +59,23 @@ const BASELINE_SPEC = 'baselineTrace.spec.ts';
  * so the roster is a reviewed list rather than whatever happens to be on disk.
  */
 const ACCEPTANCE_ROSTER = [
-    'audioRevocation.spec.ts',
     'dependencyDisclosure.spec.ts',
+    // tesserafin#129 consolidation step 1: the direct-play film journey on Playback/Sessions.
+    'directPlayFilm.spec.ts',
+    // Second journey: the remux film on Playback/Sessions.
+    'remuxFilm.spec.ts',
+    // Third journey: the SDR transcode film on Playback/Sessions (start, track and quality changes).
+    'transcodeFilm.spec.ts',
+    // Fourth journey: local episodes on Playback/Sessions, the queue moving to the next one included.
+    'sessionEpisode.spec.ts',
+    // Audio: a track the browser plays as it is, from the session's file route.
+    'sessionAudio.spec.ts',
+    // Live TV: a channel of a paced software tuner, from the session's live playlist.
+    'sessionLiveTv.spec.ts',
+    // Live TV: a recording still being written, from the session's live playlist.
+    'sessionLiveRecording.spec.ts',
+    // tesserafin#129 W1-W3: a .strm played from its session, and a refusal said, never PlaybackInfo.
+    'sessionNoFallback.spec.ts',
     'directPlayRevocation.spec.ts',
     'disclosure.spec.ts',
     'libassFamilies.spec.ts',

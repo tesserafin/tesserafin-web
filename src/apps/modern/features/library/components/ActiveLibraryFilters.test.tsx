@@ -12,8 +12,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.stubGlobal('__WEBPACK_SERVE__', false);
 vi.mock('lib/globalize', () => ({
     default: {
+        getCurrentLocale: () => 'en-us',
+        translateWithLocale(key: string, ...args: unknown[]) {
+            // THEME-A2 `useSlotText`: the mocked text, as written in the mocked locale.
+            return {
+                text: (
+                    this as {
+                        translate: (k: string, ...a: unknown[]) => string;
+                    }
+                ).translate(key, ...args),
+                lang: 'en-us'
+            };
+        },
+
         translate: (key: string, ...args: unknown[]) => [key, ...args].join(' ')
     }
+}));
+// The real hook reaches `playbackmanager`, whose module start-up throws under vitest.
+vi.mock('hooks/useApi', () => ({
+    useApi: () => ({ user: { Id: 'user', ServerId: 'server' } })
 }));
 vi.mock('hooks/useUserSettings', () => ({
     useUserSettings: () => ({ libraryPageSize: 100 })
@@ -101,7 +118,8 @@ async function render(theme = 'official.classic', params = query) {
             { path: '/outside', element: <div>Outside</div> },
             { path: '/library/lib', element: <Harness /> }
         ],
-        { initialEntries: ['/outside', `/library/lib?${params}`] }
+        // A Series list stays paged, which is the path this file's useLibraryItems fixture answers.
+        { initialEntries: ['/outside', `/library/lib?${params}&view=list`] }
     );
     await act(async () => {
         root.render(

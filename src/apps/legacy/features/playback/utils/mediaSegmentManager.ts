@@ -1,7 +1,7 @@
-import type { Api } from '@jellyfin/sdk/lib/api';
-import type { MediaSegmentDto } from '@jellyfin/sdk/lib/generated-client/models/media-segment-dto';
-import { MediaSegmentType } from '@jellyfin/sdk/lib/generated-client/models/media-segment-type';
-import { getMediaSegmentApi } from '@jellyfin/sdk/lib/utils/api/media-segment-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
+import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
+import { MediaSegmentApi } from 'lib/tesserafin-sdk/generated/api/media-segment-api';
 
 import type { PlaybackManager } from 'components/playback/playbackmanager';
 import { TICKS_PER_MILLISECOND, TICKS_PER_SECOND } from 'constants/time';
@@ -17,6 +17,7 @@ import { MediaSegmentAction } from '../constants/mediaSegmentAction';
 
 class MediaSegmentManager extends PlaybackSubscriber {
     private hasSegments = false;
+    private playbackGeneration = 0;
     private isLastSegmentIgnored = false;
     private lastSegmentIndex = 0;
     private lastTime = -1;
@@ -26,16 +27,22 @@ class MediaSegmentManager extends PlaybackSubscriber {
     private mediaSegments: MediaSegmentDto[] = [];
 
     private async fetchMediaSegments(
-        api: Api,
+        api: TesserafinApi,
         itemId: string,
-        includeSegmentTypes: MediaSegmentType[]
+        includeSegmentTypes: MediaSegmentType[],
+        generation: number
     ) {
         try {
-            const { data: mediaSegments } = await getMediaSegmentApi(
-                api
+            const { data: mediaSegments } = await new MediaSegmentApi(
+                api.configuration,
+                undefined,
+                api.axiosInstance
             ).getItemSegments({ itemId, includeSegmentTypes });
-            this.mediaSegments = mediaSegments.Items || [];
+            if (generation === this.playbackGeneration) {
+                this.mediaSegments = mediaSegments.Items || [];
+            }
         } catch (err) {
+            if (generation !== this.playbackGeneration) return;
             console.error(
                 '[MediaSegmentManager] failed to fetch segments',
                 err
@@ -59,7 +66,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
             // If there is an end time, seek to it
             // Do not skip if duration < 1s to avoid slow stream changes
             if (
-                mediaSegment.StartTicks &&
+                mediaSegment.StartTicks !== undefined &&
                 mediaSegment.EndTicks - mediaSegment.StartTicks <
                     TICKS_PER_SECOND
             ) {
@@ -86,7 +93,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
 
     promptToSkip(mediaSegment: MediaSegmentDto) {
         if (
-            mediaSegment.StartTicks &&
+            mediaSegment.StartTicks !== undefined &&
             mediaSegment.EndTicks &&
             mediaSegment.EndTicks - mediaSegment.StartTicks <
                 TICKS_PER_SECOND * 3
@@ -123,7 +130,22 @@ class MediaSegmentManager extends PlaybackSubscriber {
         }
     }
 
+    private resetSegments() {
+        this.playbackGeneration++;
+        this.hasSegments = false;
+        this.mediaSegments = [];
+    }
+
+    onPlayerPlaybackStop() {
+        this.resetSegments();
+    }
+
+    onPlayerChange() {
+        this.resetSegments();
+    }
+
     onPlayerPlaybackStart(_e: Event, state: PlayerState) {
+        this.resetSegments();
         this.isLastSegmentIgnored = false;
         this.lastSegmentIndex = 0;
         this.lastTime = -1;
@@ -160,7 +182,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
             return;
         }
 
-        const api = ServerConnections.getApi(serverId);
+        const api = ServerConnections.getTesserafinApi(serverId);
         if (!api) {
             console.error(
                 '[MediaSegmentManager] no api instance available for server',
@@ -174,7 +196,8 @@ class MediaSegmentManager extends PlaybackSubscriber {
             itemId,
             Object.keys(this.mediaSegmentTypeActions).map(
                 (t) => t as keyof typeof MediaSegmentType
-            )
+            ),
+            this.playbackGeneration
         );
     }
 

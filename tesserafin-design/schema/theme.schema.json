@@ -108,7 +108,18 @@
                 "surface": { "$ref": "#/$defs/surfaceVariant" },
                 "mediaCard": { "$ref": "#/$defs/mediaCardVariant" },
                 "navigation": { "$ref": "#/$defs/navigationVariant" },
+                "sectionTitle": { "$ref": "#/$defs/sectionTitleVariant" },
+                "grid": { "$ref": "#/$defs/gridVariant" },
+                "header": { "$ref": "#/$defs/headerVariant" },
                 "page": { "$ref": "#/$defs/pageRecipes" }
+            }
+        },
+        "text": {
+            "type": "object",
+            "description": "Per-language wording for a closed set of semantic text slots (THEME-A2, docs/tesserafin/design-theme-text-slots.md). Plain text only; variables are named in braces and checked beyond this schema by the validator.",
+            "additionalProperties": false,
+            "properties": {
+                "slots": { "$ref": "#/$defs/textSlots" }
             }
         },
         "capabilities": {
@@ -177,6 +188,122 @@
             "description": "Package-relative path. No scheme, no protocol, no parent traversal — a theme can only name a file it ships.",
             "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*(/[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*)*$"
         },
+        "textSlots": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The closed slot registry. A slot is listed only once a renderer surface reads it.",
+            "properties": {
+                "home.libraries.title": { "$ref": "#/$defs/textTitle" },
+                "home.continueWatching.title": { "$ref": "#/$defs/textTitle" },
+                "home.nextUp.title": { "$ref": "#/$defs/textTitle" },
+                "home.latestMedia.title": { "$ref": "#/$defs/textTitle" },
+                "library.suggestions.continueWatching.title": {
+                    "$ref": "#/$defs/textTitle"
+                },
+                "library.suggestions.nextUp.title": {
+                    "$ref": "#/$defs/textTitle"
+                },
+                "library.suggestions.upcomingEpisodes.title": {
+                    "$ref": "#/$defs/textTitle"
+                },
+                "details.schedule.title": { "$ref": "#/$defs/textTitle" },
+                "details.overview.expand.label": {
+                    "$ref": "#/$defs/textAction"
+                },
+                "details.overview.collapse.label": {
+                    "$ref": "#/$defs/textAction"
+                }
+            }
+        },
+        "textLocale": {
+            "description": "A supported interface locale, normalised as globalize normalises it (lower case, `_` read as `-`).",
+            "enum": [
+                "af",
+                "ar",
+                "be-by",
+                "bg-bg",
+                "bn-bd",
+                "ca",
+                "cs",
+                "cy",
+                "da",
+                "de",
+                "el",
+                "en-gb",
+                "en-us",
+                "eo",
+                "es",
+                "es-419",
+                "es-ar",
+                "es-do",
+                "es-mx",
+                "et",
+                "eu",
+                "fa",
+                "fi",
+                "fil",
+                "fr",
+                "fr-ca",
+                "gl",
+                "gsw",
+                "he",
+                "hi-in",
+                "hr",
+                "hu",
+                "id",
+                "it",
+                "ja",
+                "kk",
+                "ko",
+                "lt-lt",
+                "lv",
+                "mr",
+                "ms",
+                "nb",
+                "nl",
+                "nn",
+                "pl",
+                "pr",
+                "pt",
+                "pt-br",
+                "pt-pt",
+                "ro",
+                "ru",
+                "sk",
+                "sl-si",
+                "sq",
+                "sv",
+                "ta",
+                "th",
+                "tr",
+                "uk",
+                "ur-pk",
+                "vi",
+                "zh-cn",
+                "zh-hk",
+                "zh-tw"
+            ]
+        },
+        "textTitle": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "$ref": "#/$defs/textLocale" },
+            "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+            }
+        },
+        "textAction": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "$ref": "#/$defs/textLocale" },
+            "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+            }
+        },
         "capabilityName": {
             "type": "string",
             "description": "A capability defined by RFC-0007 §5.2. The list is closed: an unknown capability name is a validation error, not an ignored extension, so a theme cannot claim a capability the platform has never defined.",
@@ -187,9 +314,13 @@
                 "presentation.surface",
                 "presentation.mediaCard",
                 "presentation.navigation",
+                "presentation.sectionTitle",
+                "presentation.grid",
+                "presentation.header",
                 "presentation.page.home",
                 "presentation.page.library",
                 "presentation.page.itemDetails",
+                "text.slots",
                 "source.web.css"
             ]
         },
@@ -218,7 +349,11 @@
                 "imageAspect": { "enum": ["poster", "backdrop", "square"] },
                 "titlePlacement": { "enum": ["below", "overlay"] },
                 "hoverEffect": { "enum": ["none", "lift", "zoom"] },
-                "progressStyle": { "enum": ["bar", "none"] }
+                "progressStyle": { "enum": ["bar", "none"] },
+                "titleLines": {
+                    "description": "Lines a card title may take before it is cut. The theme's default: a call site that states its own keeps it, and an overlay title never takes fewer than two.",
+                    "enum": [1, 2, 3]
+                }
             }
         },
         "navigationVariant": {
@@ -228,7 +363,76 @@
             "properties": {
                 "shell": { "enum": ["sidebar", "rail", "topbar"] },
                 "labels": { "enum": ["always", "active", "never"] },
-                "position": { "enum": ["start", "end"] }
+                "position": { "enum": ["start", "end"] },
+                "tabs": {
+                    "description": "How in-page tabs (Home, a library's destinations) are drawn. Same tabs, same order, same keyboard contract.",
+                    "enum": ["underline", "pills"]
+                }
+            }
+        },
+        "sectionTitleVariant": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "One recipe for every section heading of Home, Library and Item Details, in every state. It changes how a heading looks, never its level, its text or whether it exists. `auto` keeps the page's own scale, including the Item Details hero's.",
+            "properties": {
+                "size": { "enum": ["auto", "small", "medium", "large"] },
+                "weight": { "enum": ["auto", "regular", "medium", "bold"] },
+                "align": { "enum": ["start", "center"] },
+                "case": { "enum": ["none", "uppercase"] },
+                "spacing": { "enum": ["normal", "loose"] }
+            }
+        },
+        "headerVariant": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The application header (THEME-B1). How the bar looks, never which actions, destinations or menus it holds. Absent `nav.style` is derived from `surface.variant` (glass: floating, else plain).",
+            "properties": {
+                "density": { "enum": ["compact", "comfortable", "spacious"] },
+                "shape": { "enum": ["bar", "floating"] },
+                "material": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "rest": { "enum": ["transparent", "surface", "glass"] },
+                        "scrolled": { "enum": ["surface", "glass"] }
+                    }
+                },
+                "separator": { "enum": ["none", "hairline", "shadow"] },
+                "brand": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "show": { "enum": ["markAndName", "mark", "name"] },
+                        "size": { "enum": ["small", "medium", "large"] },
+                        "label": { "enum": ["server", "product"] }
+                    }
+                },
+                "nav": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "style": {
+                            "enum": [
+                                "plain",
+                                "underline",
+                                "segmented",
+                                "floating"
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "gridItemSize": { "enum": ["small", "medium", "large"] },
+        "gridVariant": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Media grid item size by semantic context. It scales the grid's minimum column width within bounds, never sets a length, never changes what is listed, and never overrides the user's own density choice.",
+            "properties": {
+                "library": { "$ref": "#/$defs/gridItemSize" },
+                "people": { "$ref": "#/$defs/gridItemSize" },
+                "episodes": { "$ref": "#/$defs/gridItemSize" },
+                "chapters": { "$ref": "#/$defs/gridItemSize" }
             }
         },
         "pageRecipes": {
@@ -280,7 +484,27 @@
                     "additionalProperties": false,
                     "description": "The Item Details recipe. `hero` selects an artwork LAYOUT treatment — it never causes an extra request, never overrides the user's details-banner setting, never gives a Person or a Book a backdrop, and the poster is rendered under all three. `sections` orders and selects durable user-facing CONTENT FAMILIES. The enum widened from five to eleven names in #129 Step 2, when the route began reading the recipe: the original five are retained verbatim so every manifest valid before remains valid, and the six additions are the families the five could not name. None of these is a DOM identifier, a component name or an item type, and there is deliberately no name for the item's identity, its action bar, its track selectors, its user-data controls, its recording editor, a permission gate or a warning — those are fixed regions outside theme authority (RFC-0007 §6.1).",
                     "properties": {
-                        "hero": { "enum": ["backdrop", "poster", "minimal"] },
+                        "hero": {
+                            "description": "The artwork layout. `immersive` makes the item's backdrop a full-width lead band with the identity, facts and actions over its foot and the poster as an inset; it reads the backdrop `backdrop` reads, so it adds no request, and it falls back to the `poster` layout wherever the band cannot render (no backdrop, a Person or a Book, or the user's details banner turned off).",
+                            "enum": [
+                                "backdrop",
+                                "poster",
+                                "minimal",
+                                "immersive"
+                            ]
+                        },
+                        "controls": {
+                            "description": "How the fixed action bar and track selectors are dressed. `form`: rectangular buttons and labelled selector rows. `pill`: a large play pill, outlined secondary pills, round icon actions and one row of selector chips with the label inside. The same controls, order, labels, states and keyboard behaviour exist under both.",
+                            "enum": ["form", "pill"]
+                        },
+                        "people": {
+                            "description": "How cast and crew are drawn: `cards` (poster cards, name and role below) or `portraits` (round head-shots, name centred below). Same people, order and links.",
+                            "enum": ["cards", "portraits"]
+                        },
+                        "facts": {
+                            "description": "How the item's people, studio and genre lists are grouped. `table` gives each list a labelled row; `inline` runs the values together on one line under the title, keeping the labels for assistive technology. Neither changes which lists exist, their order, their links or their data.",
+                            "enum": ["table", "inline"]
+                        },
                         "backdrop": {
                             "description": "What stands behind the Item Details composition. `ambient` lays the poster the page already shows, blurred and dimmed, behind the page; it issues no request of its own and shows nothing for an item without a poster.",
                             "enum": ["none", "ambient"]

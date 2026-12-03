@@ -18,6 +18,10 @@
  */
 
 import {
+    GRID_CONTEXTS,
+    GRID_ITEM_SIZES,
+    type GridPresentation,
+    type HeaderPresentation,
     PAGE_BACKDROPS,
     HOME_SECTIONS,
     HOME_SHELF_DENSITIES,
@@ -25,25 +29,38 @@ import {
     type HomeRecipe,
     type HomeSection,
     type HomeShelfDensity,
+    ITEM_DETAILS_CONTROLS,
+    ITEM_DETAILS_FACTS,
     ITEM_DETAILS_HEROES,
+    ITEM_DETAILS_PEOPLE,
     ITEM_DETAILS_SECTIONS,
+    type ItemDetailsControls,
+    type ItemDetailsFacts,
     type ItemDetailsHero,
+    type ItemDetailsPeople,
     type ItemDetailsRecipe,
     type ItemDetailsSection,
     LIBRARY_CARD_ASPECTS,
     LIBRARY_FILTER_PRESENTATIONS,
     LIBRARY_LAYOUTS,
-    type LibraryCardAspect,
-    type LibraryFilterPresentation,
-    type LibraryLayout,
     type LibraryRecipe,
+    MEDIA_CARD_TITLE_LINES,
     type MediaCardPresentation,
+    NAVIGATION_LABELS,
+    NAVIGATION_POSITIONS,
+    NAVIGATION_SHELLS,
+    NAVIGATION_TABS,
     type NavigationPresentation,
+    SECTION_TITLE_ALIGNS,
+    SECTION_TITLE_CASES,
+    SECTION_TITLE_SIZES,
+    SECTION_TITLE_SPACINGS,
+    SECTION_TITLE_WEIGHTS,
+    type SectionTitlePresentation,
     type SurfacePresentation,
     type ThemeCapability,
     type ThemeManifest,
-    type ThemePresentation,
-    WEB_RENDERER_CAPABILITIES
+    type ThemePresentation
 } from './contract';
 
 /**
@@ -54,6 +71,13 @@ export interface ResolvedPresentation {
     surface: Required<SurfacePresentation>;
     mediaCard: Required<MediaCardPresentation>;
     navigation: Required<NavigationPresentation>;
+    sectionTitle: Required<SectionTitlePresentation>;
+    grid: Required<GridPresentation>;
+    /**
+     * THEME-B1: the theme's header group as declared, or `{}`. Resolved by the header itself
+     * (`headerRecipe.ts#resolveHeader`), outside the start-up bundle.
+     */
+    header: HeaderPresentation;
     page: {
         home: {
             sections: readonly HomeSection[];
@@ -65,6 +89,9 @@ export interface ResolvedPresentation {
             hero: ItemDetailsHero;
             sections: readonly ItemDetailsSection[];
             backdrop: PageBackdrop;
+            facts: ItemDetailsFacts;
+            controls: ItemDetailsControls;
+            people: ItemDetailsPeople;
         };
     };
 }
@@ -89,13 +116,44 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
         imageAspect: 'poster',
         titlePlacement: 'below',
         hoverEffect: 'lift',
-        progressStyle: 'bar'
+        progressStyle: 'bar',
+        // What every card rendered before the key existed; search states its own 2.
+        titleLines: 1
     },
+    /*
+     * Corrected when the modern shell began reading `shell` (THEME-IDENTITY-1), on the terms Home's
+     * order and Item Details' order were corrected before it: while nothing read it this said
+     * `sidebar`, and every user saw destinations in the application bar. Binding the value without
+     * correcting the default would have moved navigation into a column for every theme that never
+     * declared one. `topbar` is what the shell rendered; Classic now asks for `sidebar` and gets it.
+     */
     navigation: {
-        shell: 'sidebar',
+        shell: 'topbar',
         labels: 'always',
-        position: 'start'
+        position: 'start',
+        // Home and Library both drew underlined tabs before the key existed.
+        tabs: 'underline'
     },
+    /*
+     * THEME-A1. Every value reproduces what the three page families drew before the recipe existed:
+     * all their section headings were `font-size-lg` / `font-weight-medium` with no margin, and
+     * `auto` keeps the Item Details hero's own heading scale.
+     */
+    sectionTitle: {
+        size: 'auto',
+        weight: 'auto',
+        align: 'start',
+        case: 'none',
+        spacing: 'normal'
+    },
+    grid: {
+        library: 'medium',
+        people: 'medium',
+        episodes: 'medium',
+        chapters: 'medium'
+    },
+    // THEME-B1: resolved by the header itself; see `headerRecipe.ts`.
+    header: {},
     page: {
         home: {
             /*
@@ -155,10 +213,28 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
         itemDetails: {
             hero: 'backdrop',
             sections: [...ITEM_DETAILS_SECTIONS],
-            backdrop: 'none'
+            backdrop: 'none',
+            // What the route rendered before these keys existed.
+            facts: 'table',
+            controls: 'form',
+            people: 'cards'
         }
     }
 };
+
+/**
+ * The Web renderer's capabilities, told by exception: everything in the closed vocabulary except
+ * the two it defines and does not bind (see `WEB_RENDERER_CAPABILITIES`). Equivalent to that list
+ * — `contract.parity.test.ts` holds them equal — and kept as a two-name set so the start-up bundle
+ * does not carry the thirteen-name list just to default a parameter (THEME-B1 paid for its bytes so).
+ */
+const UNBOUND_BY_WEB: ReadonlySet<ThemeCapability> = new Set([
+    'assets.roles',
+    'source.web.css'
+]);
+
+export const isBoundByWebRenderer = (capability: ThemeCapability) =>
+    !UNBOUND_BY_WEB.has(capability);
 
 export interface CapabilityFallback {
     capability: ThemeCapability;
@@ -177,24 +253,23 @@ export interface PresentationResolution {
     presentation: ResolvedPresentation;
 }
 
-/** Which capability governs which `presentation` key. */
-const CAPABILITY_FOR_PRESENTATION_KEY = {
-    surface: 'presentation.surface',
-    mediaCard: 'presentation.mediaCard',
-    navigation: 'presentation.navigation'
-} as const satisfies Record<
-    'surface' | 'mediaCard' | 'navigation',
-    ThemeCapability
->;
-
-const CAPABILITY_FOR_PAGE_KEY = {
-    home: 'presentation.page.home',
-    library: 'presentation.page.library',
-    itemDetails: 'presentation.page.itemDetails'
-} as const satisfies Record<
-    'home' | 'library' | 'itemDetails',
-    ThemeCapability
->;
+/**
+ * Which capability governs which `presentation` key: `presentation.<key>`, and
+ * `presentation.page.<key>` for a page recipe. Derived rather than tabled, and checked by the
+ * compiler: a key whose derived name is not a published capability does not type-check.
+ */
+type GroupKey =
+    | 'surface'
+    | 'mediaCard'
+    | 'navigation'
+    | 'sectionTitle'
+    | 'grid'
+    | 'header';
+type PageKey = 'home' | 'library' | 'itemDetails';
+const groupCapability = (key: GroupKey) =>
+    `presentation.${key}` as const satisfies ThemeCapability;
+const pageCapability = (key: PageKey) =>
+    `presentation.page.${key}` as const satisfies ThemeCapability;
 
 const HOME_SECTION_NAMES: ReadonlySet<string> = new Set(HOME_SECTIONS);
 const HOME_SHELF_DENSITY_NAMES: ReadonlySet<string> = new Set(
@@ -227,52 +302,71 @@ const PAGE_BACKDROP_NAMES: ReadonlySet<string> = new Set(PAGE_BACKDROPS);
  * degrades to the default instead of preventing boot.
  */
 function sanitizeHomeRecipe(override: HomeRecipe | undefined): HomeRecipe {
-    if (!override || typeof override !== 'object') return {};
-
-    const clean: HomeRecipe = {};
-
-    if (Array.isArray(override.sections)) {
-        const seen = new Set<string>();
-        const sections = override.sections.filter(
-            (section): section is HomeSection => {
-                if (typeof section !== 'string') return false;
-                if (!HOME_SECTION_NAMES.has(section)) return false;
-                if (seen.has(section)) return false;
-                seen.add(section);
-                return true;
-            }
-        );
-        if (sections.length > 0) clean.sections = sections;
-    }
-
-    if (
-        typeof override.shelfDensity === 'string' &&
-        HOME_SHELF_DENSITY_NAMES.has(override.shelfDensity)
-    ) {
-        clean.shelfDensity = override.shelfDensity;
-    }
-
-    if (
-        typeof override.backdrop === 'string' &&
-        PAGE_BACKDROP_NAMES.has(override.backdrop)
-    ) {
-        clean.backdrop = override.backdrop;
-    }
-
+    const clean = pickEnums<HomeRecipe>(override, {
+        shelfDensity: HOME_SHELF_DENSITY_NAMES,
+        backdrop: PAGE_BACKDROP_NAMES
+    });
+    const sections = pickSections<HomeSection>(
+        override?.sections,
+        HOME_SECTION_NAMES
+    );
+    if (sections) clean.sections = sections;
     return clean;
 }
 
-const LIBRARY_LAYOUT_NAMES: ReadonlySet<string> = new Set(LIBRARY_LAYOUTS);
-const LIBRARY_CARD_ASPECT_NAMES: ReadonlySet<string> = new Set(
-    LIBRARY_CARD_ASPECTS
-);
-const LIBRARY_FILTER_PRESENTATION_NAMES: ReadonlySet<string> = new Set(
-    LIBRARY_FILTER_PRESENTATIONS
-);
+/**
+ * The scalar half of every sanitiser below, written once (THEME-IDENTITY-1 added the fourth
+ * caller, `navigation`, and a fifth copy of the same `typeof … && set.has(…)` block was the wrong
+ * way to pay for it in the start-up bundle). Each key of `table` is kept when `override` names one
+ * of its published values and dropped otherwise, INDEPENDENTLY of the others; anything that is not
+ * an object yields `{}`. It never throws and never reports.
+ */
+function pickEnums<T>(
+    override: unknown,
+    table: Record<string, ReadonlySet<unknown>>
+): Partial<T> {
+    const clean: Record<string, unknown> = {};
+    if (override && typeof override === 'object') {
+        for (const key of Object.keys(table)) {
+            const value = (override as Record<string, unknown>)[key];
+            // `Set.has` is an identity check, so a number (`titleLines`) passes only as a number
+            // and an object or array never matches a published value.
+            if (table[key].has(value)) clean[key] = value;
+        }
+    }
+    return clean as Partial<T>;
+}
+
+/**
+ * The array half: known names only, first occurrence kept, and `undefined` when nothing survives
+ * so the platform default order applies (an empty composition is not one anyone chose). A value
+ * that is not an array is ignored entirely.
+ */
+function pickSections<S extends string>(
+    value: unknown,
+    names: ReadonlySet<string>
+): S[] | undefined {
+    if (!Array.isArray(value)) return undefined;
+    const seen = new Set<string>();
+    const sections = value.filter(
+        (section): section is S =>
+            typeof section === 'string' &&
+            names.has(section) &&
+            !seen.has(section) &&
+            !!seen.add(section)
+    );
+    return sections.length > 0 ? sections : undefined;
+}
+
+const LIBRARY_ENUMS = {
+    layout: new Set<string>(LIBRARY_LAYOUTS),
+    cardAspect: new Set<string>(LIBRARY_CARD_ASPECTS),
+    filters: new Set<string>(LIBRARY_FILTER_PRESENTATIONS)
+};
 
 /**
  * The Library recipe's three keys are scalar enums, which is exactly why they need this: `object`
- * spread in {@link mergeGroup} would merge `{"layout":"enormous"}` straight into the resolved
+ * spread in {@link resolvePresentation} would merge `{"layout":"enormous"}` straight into the resolved
  * presentation, and the route would then branch on a value no renderer defines.
  *
  * Same rule as {@link sanitizeHomeRecipe}, and same reason — a hand-edited `localStorage` record
@@ -285,40 +379,19 @@ const LIBRARY_FILTER_PRESENTATION_NAMES: ReadonlySet<string> = new Set(
 function sanitizeLibraryRecipe(
     override: LibraryRecipe | undefined
 ): LibraryRecipe {
-    if (!override || typeof override !== 'object') return {};
-
-    const clean: LibraryRecipe = {};
-
-    if (
-        typeof override.layout === 'string' &&
-        LIBRARY_LAYOUT_NAMES.has(override.layout)
-    ) {
-        clean.layout = override.layout as LibraryLayout;
-    }
-
-    if (
-        typeof override.cardAspect === 'string' &&
-        LIBRARY_CARD_ASPECT_NAMES.has(override.cardAspect)
-    ) {
-        clean.cardAspect = override.cardAspect as LibraryCardAspect;
-    }
-
-    if (
-        typeof override.filters === 'string' &&
-        LIBRARY_FILTER_PRESENTATION_NAMES.has(override.filters)
-    ) {
-        clean.filters = override.filters as LibraryFilterPresentation;
-    }
-
-    return clean;
+    return pickEnums<LibraryRecipe>(override, LIBRARY_ENUMS);
 }
 
 const ITEM_DETAILS_SECTION_NAMES: ReadonlySet<string> = new Set(
     ITEM_DETAILS_SECTIONS
 );
-const ITEM_DETAILS_HERO_NAMES: ReadonlySet<string> = new Set(
-    ITEM_DETAILS_HEROES
-);
+const ITEM_DETAILS_ENUMS = {
+    hero: new Set<string>(ITEM_DETAILS_HEROES),
+    backdrop: PAGE_BACKDROP_NAMES,
+    facts: new Set<string>(ITEM_DETAILS_FACTS),
+    controls: new Set<string>(ITEM_DETAILS_CONTROLS),
+    people: new Set<string>(ITEM_DETAILS_PEOPLE)
+};
 
 /**
  * The Item Details recipe has one of each shape the other two recipes have separately — an ordered
@@ -332,7 +405,8 @@ const ITEM_DETAILS_HERO_NAMES: ReadonlySet<string> = new Set(
  *     `localStorage` record;
  *   - if nothing survives, `sections` is ignored and the platform default order applies — an Item
  *     Details page with no content is not a composition anyone chose;
- *   - an unknown `hero` or `backdrop` is ignored on its own, so one bad key never costs another.
+ *   - an unknown `hero`, `backdrop` or `facts` is ignored on its own, so one bad key never costs
+ *     another.
  *
  * The last point is the one Step 2 is asked to prove: `{"hero":"cinematic","sections":["cast"]}`
  * must keep `cast` and fall back to the default hero, not discard both.
@@ -340,56 +414,69 @@ const ITEM_DETAILS_HERO_NAMES: ReadonlySet<string> = new Set(
 function sanitizeItemDetailsRecipe(
     override: ItemDetailsRecipe | undefined
 ): ItemDetailsRecipe {
-    if (!override || typeof override !== 'object') return {};
-
-    const clean: ItemDetailsRecipe = {};
-
-    if (Array.isArray(override.sections)) {
-        const seen = new Set<string>();
-        const sections = override.sections.filter(
-            (section): section is ItemDetailsSection => {
-                if (typeof section !== 'string') return false;
-                if (!ITEM_DETAILS_SECTION_NAMES.has(section)) return false;
-                if (seen.has(section)) return false;
-                seen.add(section);
-                return true;
-            }
-        );
-        if (sections.length > 0) clean.sections = sections;
-    }
-
-    if (
-        typeof override.hero === 'string' &&
-        ITEM_DETAILS_HERO_NAMES.has(override.hero)
-    ) {
-        clean.hero = override.hero;
-    }
-
-    if (
-        typeof override.backdrop === 'string' &&
-        PAGE_BACKDROP_NAMES.has(override.backdrop)
-    ) {
-        clean.backdrop = override.backdrop;
-    }
-
+    const clean = pickEnums<ItemDetailsRecipe>(override, ITEM_DETAILS_ENUMS);
+    const sections = pickSections<ItemDetailsSection>(
+        override?.sections,
+        ITEM_DETAILS_SECTION_NAMES
+    );
+    if (sections) clean.sections = sections;
     return clean;
 }
 
-function mergeGroup<T extends object>(
-    defaults: T,
-    override: Partial<T> | undefined,
-    supported: boolean,
-    capability: ThemeCapability,
-    fallbacks: CapabilityFallback[]
-): T {
-    if (!override || Object.keys(override).length === 0) return defaults;
-    if (!supported) {
-        // The theme asked for something this renderer cannot express. Record it and use the
-        // default — an unsupported capability is a documented downgrade, not an error.
-        fallbacks.push({ capability, reason: 'unsupported-by-renderer' });
-        return defaults;
-    }
-    return { ...defaults, ...override };
+const GRID_SIZE_NAMES: ReadonlySet<string> = new Set(GRID_ITEM_SIZES);
+
+/**
+ * The scalar enums of the top-level groups, checked key by key with {@link pickEnums}.
+ *
+ * `navigation` became a LAYOUT input when the modern shell began reading `shell`
+ * (THEME-IDENTITY-1). Spread unchecked, `{"shell":"floating"}` from a hand-edited record would
+ * reach that branch as a value no renderer defines. `sectionTitle` and `grid` (THEME-A1) are read
+ * the same way from the start. Same rule as the page recipes: each key is kept only when it names a
+ * published value, independently of the others, and nothing throws.
+ *
+ * `surface` and `mediaCard` predate the rule and are still spread as declared, except for
+ * `mediaCard.titleLines`, the one key of theirs that is new: see {@link sanitizeGroup}.
+ */
+const GROUP_ENUMS: Partial<
+    Record<GroupKey, Record<string, ReadonlySet<unknown>>>
+> = {
+    mediaCard: { titleLines: new Set<unknown>(MEDIA_CARD_TITLE_LINES) },
+    navigation: {
+        shell: new Set<string>(NAVIGATION_SHELLS),
+        labels: new Set<string>(NAVIGATION_LABELS),
+        position: new Set<string>(NAVIGATION_POSITIONS),
+        tabs: new Set<string>(NAVIGATION_TABS)
+    },
+    sectionTitle: {
+        size: new Set<string>(SECTION_TITLE_SIZES),
+        weight: new Set<string>(SECTION_TITLE_WEIGHTS),
+        align: new Set<string>(SECTION_TITLE_ALIGNS),
+        case: new Set<string>(SECTION_TITLE_CASES),
+        spacing: new Set<string>(SECTION_TITLE_SPACINGS)
+    },
+    grid: Object.fromEntries(
+        GRID_CONTEXTS.map((context) => [context, GRID_SIZE_NAMES])
+    )
+};
+
+/**
+ * `mediaCard` keeps every key it declares and is checked only on `titleLines`: the four older keys
+ * were spread unchecked before this rule existed, and tightening them is a change of its own.
+ */
+function sanitizeGroup(
+    key: GroupKey,
+    override: object | undefined
+): object | undefined {
+    // THEME-B1: the header passes through as declared (an object, or nothing).
+    if (key === 'header')
+        return override && typeof override === 'object' ? override : undefined;
+    const table = GROUP_ENUMS[key];
+    if (!table) return override;
+    const clean = pickEnums<object>(override, table);
+    if (key !== 'mediaCard' || !override) return clean;
+    const { titleLines: _checked, ...declared } =
+        override as MediaCardPresentation;
+    return { ...declared, ...clean };
 }
 
 /**
@@ -398,11 +485,12 @@ function mergeGroup<T extends object>(
  */
 export function resolvePresentation(
     manifest: Pick<ThemeManifest, 'presentation' | 'capabilities'>,
-    rendererCapabilities: readonly ThemeCapability[] = WEB_RENDERER_CAPABILITIES
+    rendererCapabilities?: readonly ThemeCapability[]
 ): PresentationResolution {
     const supportedSet = new Set(rendererCapabilities);
-    const supports = (capability: ThemeCapability) =>
-        supportedSet.has(capability);
+    const supports = rendererCapabilities
+        ? (capability: ThemeCapability) => supportedSet.has(capability)
+        : isBoundByWebRenderer;
 
     const missingRequired = (manifest.capabilities?.required ?? []).filter(
         (capability) => !supports(capability)
@@ -412,49 +500,51 @@ export function resolvePresentation(
     const themePresentation: ThemePresentation = manifest.presentation ?? {};
     const defaults = PLATFORM_DEFAULT_PRESENTATION;
 
+    const merge = <T extends object>(
+        groupDefaults: T,
+        override: object | undefined,
+        capability: ThemeCapability
+    ): T => {
+        if (!override || Object.keys(override).length === 0)
+            return groupDefaults;
+        if (!supports(capability)) {
+            // The theme asked for something this renderer cannot express. Record it and use the
+            // default — an unsupported capability is a documented downgrade, not an error.
+            fallbacks.push({ capability, reason: 'unsupported-by-renderer' });
+            return groupDefaults;
+        }
+        return { ...groupDefaults, ...override };
+    };
+    const group = <K extends GroupKey>(key: K): ResolvedPresentation[K] =>
+        merge(
+            defaults[key],
+            sanitizeGroup(key, themePresentation[key]),
+            groupCapability(key)
+        );
+
+    // Built in this order, which is also the order `fallbacks` reports in.
     const presentation: ResolvedPresentation = {
-        surface: mergeGroup(
-            defaults.surface,
-            themePresentation.surface,
-            supports(CAPABILITY_FOR_PRESENTATION_KEY.surface),
-            CAPABILITY_FOR_PRESENTATION_KEY.surface,
-            fallbacks
-        ),
-        mediaCard: mergeGroup(
-            defaults.mediaCard,
-            themePresentation.mediaCard,
-            supports(CAPABILITY_FOR_PRESENTATION_KEY.mediaCard),
-            CAPABILITY_FOR_PRESENTATION_KEY.mediaCard,
-            fallbacks
-        ),
-        navigation: mergeGroup(
-            defaults.navigation,
-            themePresentation.navigation,
-            supports(CAPABILITY_FOR_PRESENTATION_KEY.navigation),
-            CAPABILITY_FOR_PRESENTATION_KEY.navigation,
-            fallbacks
-        ),
+        surface: group('surface'),
+        mediaCard: group('mediaCard'),
+        navigation: group('navigation'),
+        sectionTitle: group('sectionTitle'),
+        grid: group('grid'),
+        header: group('header'),
         page: {
-            home: mergeGroup(
+            home: merge(
                 defaults.page.home,
                 sanitizeHomeRecipe(themePresentation.page?.home),
-                supports(CAPABILITY_FOR_PAGE_KEY.home),
-                CAPABILITY_FOR_PAGE_KEY.home,
-                fallbacks
+                pageCapability('home')
             ),
-            library: mergeGroup(
+            library: merge(
                 defaults.page.library,
                 sanitizeLibraryRecipe(themePresentation.page?.library),
-                supports(CAPABILITY_FOR_PAGE_KEY.library),
-                CAPABILITY_FOR_PAGE_KEY.library,
-                fallbacks
+                pageCapability('library')
             ),
-            itemDetails: mergeGroup(
+            itemDetails: merge(
                 defaults.page.itemDetails,
                 sanitizeItemDetailsRecipe(themePresentation.page?.itemDetails),
-                supports(CAPABILITY_FOR_PAGE_KEY.itemDetails),
-                CAPABILITY_FOR_PAGE_KEY.itemDetails,
-                fallbacks
+                pageCapability('itemDetails')
             )
         }
     };

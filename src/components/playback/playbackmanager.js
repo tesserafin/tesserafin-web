@@ -4,8 +4,6 @@ import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-ite
 import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter';
 import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
 import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
-import { PlaybackErrorCode } from '@jellyfin/sdk/lib/generated-client/models/playback-error-code';
-import { getMediaInfoApi } from '@jellyfin/sdk/lib/utils/api/media-info-api';
 import merge from 'lodash-es/merge';
 import Screenfull from 'screenfull';
 
@@ -35,31 +33,21 @@ import { PluginType } from 'constants/pluginType';
 import { TICKS_PER_SECOND } from 'constants/time';
 import { ServerConnections } from 'lib/jellyfin-apiclient';
 import { brokerFor } from 'lib/playbackCredentials/broker';
+import { isSessionMediaCandidate } from './sessionMediaCandidate.ts';
 import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
 import { MediaError } from 'types/mediaError';
 import { getMediaError } from 'utils/mediaError';
 import { bindSkipSegment } from './skipsegment.ts';
-import { getParam } from './getUrlParam.ts';
 import * as bitrateTest from 'utils/bitrateTest';
 // Static import is safe for the bundle budget: `playbackAttemptId.ts` has zero imports of its own
 // (see its file-level comment), so it pulls no `lib/tesserafin-sdk` scope into the main chunk and the
 // v2 path stays behind its lazy trigger.
-import {
-    applyPlaybackAttemptId,
-    beginPlaybackAttempt
-} from '../../scripts/playbackAttemptId.ts';
-import { triggerShadowPlaybackSession } from '../../scripts/playbackSessionShadowTrigger.ts';
-import { applyV2PlaybackUrlIfEnabled } from '../../scripts/playbackSessionV2UrlTrigger.ts';
-// reefin #43: the retry path's re-entry into v2 (PUT re-plan). Same lazy-boundary discipline as
-// the POST trigger above: this module is an eager, dependency-light gate and everything
-// SDK-touching stays behind the shared `playback-v2-url` chunk.
-import { applyV2PlaybackReplanIfEnabled } from '../../scripts/playbackSessionV2ReplanTrigger.ts';
+import { beginPlaybackAttempt } from '../../scripts/playbackAttemptId.ts';
 // reefin #43: static import is safe for the bundle budget - the module it pulls in
 // (`playbackSessionTeardown.ts`) has zero imports of its own, same constraint
 // `playbackAttemptId.ts` documents, so `lib/tesserafin-sdk` stays behind the lazy boundary.
 import {
     adoptPlaybackSessionForTeardown,
-    adoptedV2PlaybackSessionId,
     releasePlaybackSessionOnStop
 } from '../../scripts/playbackSessionTeardownTrigger.ts';
 // Static import is deliberate and does NOT reintroduce bundle anchor 2 (reefin#44 §5):
@@ -263,40 +251,6 @@ function mergePlaybackQueries(obj1, obj2) {
     return query;
 }
 
-function getMimeType(type, container) {
-    container = (container || '').toLowerCase();
-
-    if (type === 'audio') {
-        if (container === 'opus') {
-            return 'audio/ogg';
-        }
-        if (container === 'webma') {
-            return 'audio/webm';
-        }
-        if (container === 'm4a') {
-            return 'audio/mp4';
-        }
-    } else if (type === 'video') {
-        if (container === 'mkv') {
-            return 'video/x-matroska';
-        }
-        if (container === 'm4v') {
-            return 'video/mp4';
-        }
-        if (container === 'mov') {
-            return 'video/quicktime';
-        }
-        if (container === 'mpg') {
-            return 'video/mpeg';
-        }
-        if (container === 'flv') {
-            return 'video/x-flv';
-        }
-    }
-
-    return type + '/' + container;
-}
-
 function isAutomaticPlayer(player) {
     return player.isLocalPlayer;
 }
@@ -392,8 +346,6 @@ function getAudioMaxValues(deviceProfile) {
     };
 }
 
-let startingPlaySession = new Date().getTime();
-
 /**
  * A play session id that is never empty.
  *
@@ -403,8 +355,17 @@ let startingPlaySession = new Date().getTime();
  * synthetic value is safe there; a route that does name one (the transcoding url) reads the
  * server's own value instead of calling this.
  */
-function playSessionIdFor(requestOptions) {
-    return requestOptions?.playSessionId || String(++startingPlaySession);
+/**
+ * The session video journey, loaded on first use (it brings the generated Playback/Library API
+ * clients). The cached promise holds the function, not the module namespace, so export mangling
+ * still applies to the chunk.
+ */
+let planSessionMediaLoader;
+function loadPlanSessionMedia() {
+    planSessionMediaLoader ??= import('./sessionMedia.ts').then(
+        (module) => module.planSessionMedia
+    );
+    return planSessionMediaLoader;
 }
 
 /**
@@ -434,196 +395,6 @@ function releaseCapabilitiesForPlaySession(serverId, playSessionId) {
         .then((broker) => broker?.releasePlaySession(playSessionId))
         .catch(() => undefined);
 }
-/**
- * #153-A1: ASYNC, because the universal-audio url is the one family built BEFORE any
- * `PlaybackInfo` round trip - it invents its own `PlaySessionId` - so the mint has to happen here.
- * The route names no media source, so the capability is minted with `mediaSourceId: null`: the
- * server's demand comparison treats a null on the route side as a refusal for a bound capability,
- * never as a wildcard, so a media-source-bound one would not satisfy it.
- */
-async function getAudioStreamUrl(
-    item,
-    transcodingProfile,
-    directPlayContainers,
-    apiClient,
-    startPosition,
-    maxValues
-) {
-    const url = 'Audio/' + item.Id + '/universal';
-
-    startingPlaySession++;
-    const playSessionId = String(startingPlaySession);
-    // #153-A1: the capability IS bound to `playSessionId`, the value this client reports playback
-    // lifecycle with. That is the contract in #153 - bound to the play session, invalidated when it
-    // ends - and this is the one family whose play session the client has to invent, because the
-    // url is built before any `PlaybackInfo` round trip.
-    //
-    // MEASURED, AND CORRECTED. An earlier revision refused to bind here, on the observation that
-    // binding made the next request answer 401. The 401 was real; the play session was not its
-    // cause. `SessionManager.OnPlaybackStopped` revokes every capability bound to the reported play
-    // session - correctly - and the broker then served the SAME capability out of its cache,
-    // because nothing dropped the cache entry when playback ended. `onPlaybackStopped` now hands
-    // the play session back, so the second playback mints a fresh capability.
-    //
-    // Re-measured on the real rig with the binding restored: the audio path reports exactly one
-    // `/Sessions/Playing` at 0 ms, one `/Sessions/Playing/Progress`, and one
-    // `/Sessions/Playing/Stopped` at the end of the track. There is no stop at 0 ms during start.
-    // `tests/playbackCredential/audioRevocation.spec.ts` plays the same item twice in one document
-    // and fails with a 401 if the release wiring is removed.
-    const capability = await (await brokerFor(apiClient)).mediaValue(
-        item.Id,
-        null,
-        playSessionId
-    );
-
-    return apiClient.getUrl(url, {
-        UserId: apiClient.getCurrentUserId(),
-        DeviceId: apiClient.deviceId(),
-        MaxStreamingBitrate: maxValues.maxAudioBitrate || maxValues.maxBitrate,
-        Container: directPlayContainers,
-        TranscodingContainer: transcodingProfile.Container || null,
-        TranscodingProtocol: transcodingProfile.Protocol || null,
-        AudioCodec: transcodingProfile.AudioCodec,
-        MaxAudioSampleRate: maxValues.maxAudioSampleRate,
-        MaxAudioBitDepth: maxValues.maxAudioBitDepth,
-        playbackCapability: capability,
-        PlaySessionId: playSessionId,
-        StartTimeTicks: startPosition || 0,
-        EnableRedirection: true,
-        EnableRemoteMedia: appHost.supports(AppFeature.RemoteAudio),
-        EnableAudioVbrEncoding: transcodingProfile.EnableAudioVbrEncoding
-    });
-}
-
-async function getAudioStreamUrlFromDeviceProfile(
-    item,
-    deviceProfile,
-    maxBitrate,
-    apiClient,
-    startPosition
-) {
-    const transcodingProfile = deviceProfile.TranscodingProfiles.filter(
-        function (p) {
-            return p.Type === 'Audio' && p.Context === 'Streaming';
-        }
-    )[0];
-
-    let directPlayContainers = '';
-
-    deviceProfile.DirectPlayProfiles.forEach((p) => {
-        if (p.Type === 'Audio') {
-            if (directPlayContainers) {
-                directPlayContainers += ',' + p.Container;
-            } else {
-                directPlayContainers = p.Container;
-            }
-
-            if (p.AudioCodec) {
-                directPlayContainers += '|' + p.AudioCodec;
-            }
-        }
-    });
-
-    const maxValues = getAudioMaxValues(deviceProfile);
-
-    return getAudioStreamUrl(
-        item,
-        transcodingProfile,
-        directPlayContainers,
-        apiClient,
-        startPosition,
-        { maxBitrate, ...maxValues }
-    );
-}
-
-async function getStreamUrls(
-    items,
-    deviceProfile,
-    maxBitrate,
-    apiClient,
-    startPosition
-) {
-    const audioTranscodingProfile = deviceProfile.TranscodingProfiles.filter(
-        function (p) {
-            return p.Type === 'Audio' && p.Context === 'Streaming';
-        }
-    )[0];
-
-    let audioDirectPlayContainers = '';
-
-    deviceProfile.DirectPlayProfiles.forEach((p) => {
-        if (p.Type === 'Audio') {
-            if (audioDirectPlayContainers) {
-                audioDirectPlayContainers += ',' + p.Container;
-            } else {
-                audioDirectPlayContainers = p.Container;
-            }
-
-            if (p.AudioCodec) {
-                audioDirectPlayContainers += '|' + p.AudioCodec;
-            }
-        }
-    });
-
-    const maxValues = getAudioMaxValues(deviceProfile);
-
-    const streamUrls = [];
-
-    for (let i = 0, length = items.length; i < length; i++) {
-        const item = items[i];
-        let streamUrl;
-
-        if (item.MediaType === 'Audio' && !itemHelper.isLocalItem(item)) {
-            streamUrl = await getAudioStreamUrl(
-                item,
-                audioTranscodingProfile,
-                audioDirectPlayContainers,
-                apiClient,
-                startPosition,
-                { maxBitrate, ...maxValues }
-            );
-        }
-
-        streamUrls.push(streamUrl || '');
-
-        if (i === 0) {
-            startPosition = 0;
-        }
-    }
-
-    return streamUrls;
-}
-
-function setStreamUrls(
-    items,
-    deviceProfile,
-    maxBitrate,
-    apiClient,
-    startPosition
-) {
-    return getStreamUrls(
-        items,
-        deviceProfile,
-        maxBitrate,
-        apiClient,
-        startPosition
-    ).then(function (streamUrls) {
-        for (let i = 0, length = items.length; i < length; i++) {
-            const item = items[i];
-            const streamUrl = streamUrls[i];
-
-            if (streamUrl) {
-                item.PresetMediaSource = {
-                    StreamUrl: streamUrl,
-                    Id: item.Id,
-                    MediaStreams: [],
-                    RunTimeTicks: item.RunTimeTicks
-                };
-            }
-        }
-    });
-}
-
 /** The item kinds that are a Live TV channel rather than a library item. */
 const LIVE_TV_CHANNEL_ITEM_KINDS = [
     BaseItemKind.TvChannel,
@@ -636,328 +407,6 @@ const LIVE_TV_CHANNEL_ITEM_KINDS = [
  */
 function isLiveTvChannelItem(item) {
     return LIVE_TV_CHANNEL_ITEM_KINDS.includes(item?.Type);
-}
-
-/**
- * #153-LTV-P0. A Live TV channel's `BaseItemDto` carries a *placeholder* media source whose `Id`
- * is the channel's own item id (server `BaseItem.cs`, `GetVersionInfo`). The real source id belongs
- * to the tuner and is only known once the server has selected it. Sending the placeholder makes the
- * server narrow the source list to nothing (`MediaInfoHelper.cs`, `GetPlaybackInfo`) and playback
- * dies with `NoCompatibleStream`; omitting it lets the server pick the tuner source.
- *
- * The item-kind guard is load-bearing: an ordinary library item legitimately has a media source id
- * equal to its item id, and that request must keep its `MediaSourceId`.
- *
- * The comparison is exact on purpose. The only producer of the placeholder is
- * `mediaSourceId ||= item.Id` on the play path, so the two are the same string by construction -
- * normalising the compare would start dropping genuinely distinct ids.
- *
- * @param {{ Id?: string, Type?: string }} item
- * @param {string | null | undefined} mediaSourceId candidate `MediaSourceId` for the request.
- * @returns {boolean} whether the request should carry `MediaSourceId`.
- */
-function shouldSendMediaSourceId(item, mediaSourceId) {
-    if (!mediaSourceId) {
-        return false;
-    }
-
-    return !isLiveTvChannelItem(item) || mediaSourceId !== item.Id;
-}
-
-async function getPlaybackInfo(
-    player,
-    apiClient,
-    item,
-    deviceProfile,
-    mediaSourceId,
-    liveStreamId,
-    options
-) {
-    if (
-        !itemHelper.isLocalItem(item) &&
-        item.MediaType === 'Audio' &&
-        !player.useServerPlaybackInfoForAudio
-    ) {
-        return {
-            MediaSources: [
-                {
-                    StreamUrl: await getAudioStreamUrlFromDeviceProfile(
-                        item,
-                        deviceProfile,
-                        options.maxBitrate,
-                        apiClient,
-                        options.startPosition
-                    ),
-                    Id: item.Id,
-                    MediaStreams: [],
-                    RunTimeTicks: item.RunTimeTicks
-                }
-            ]
-        };
-    }
-
-    if (item.PresetMediaSource) {
-        return {
-            MediaSources: [item.PresetMediaSource]
-        };
-    }
-
-    const itemId = item.Id;
-
-    const query = {
-        UserId: apiClient.getCurrentUserId(),
-        StartTimeTicks: options.startPosition || 0
-    };
-
-    const api = ServerConnections.getApi(apiClient.serverId());
-
-    if (options.isPlayback) {
-        query.IsPlayback = true;
-        query.AutoOpenLiveStream = true;
-    } else {
-        query.IsPlayback = false;
-        query.AutoOpenLiveStream = false;
-    }
-
-    if (options.audioStreamIndex != null) {
-        query.AudioStreamIndex = options.audioStreamIndex;
-    }
-    if (options.subtitleStreamIndex != null) {
-        query.SubtitleStreamIndex = options.subtitleStreamIndex;
-    }
-    if (options.secondarySubtitleStreamIndex != null) {
-        query.SecondarySubtitleStreamIndex =
-            options.secondarySubtitleStreamIndex;
-    }
-    if (options.enableDirectPlay != null) {
-        query.EnableDirectPlay = options.enableDirectPlay;
-    }
-    if (options.enableDirectStream != null) {
-        query.EnableDirectStream = options.enableDirectStream;
-    }
-    if (options.allowVideoStreamCopy != null) {
-        query.AllowVideoStreamCopy = options.allowVideoStreamCopy;
-    }
-    if (options.allowAudioStreamCopy != null) {
-        query.AllowAudioStreamCopy = options.allowAudioStreamCopy;
-    }
-    if (shouldSendMediaSourceId(item, mediaSourceId)) {
-        query.MediaSourceId = mediaSourceId;
-    }
-    if (liveStreamId) {
-        query.LiveStreamId = liveStreamId;
-    }
-    if (options.maxBitrate) {
-        query.MaxStreamingBitrate = options.maxBitrate;
-    }
-    if (player.enableMediaProbe && !player.enableMediaProbe(item)) {
-        query.EnableMediaProbe = false;
-    }
-
-    // lastly, enforce player overrides for special situations
-    if (
-        query.EnableDirectStream !== false &&
-        player.supportsPlayMethod &&
-        !player.supportsPlayMethod('DirectStream', item)
-    ) {
-        query.EnableDirectStream = false;
-    }
-
-    if (player.getDirectPlayProtocols) {
-        query.DirectPlayProtocols = player.getDirectPlayProtocols();
-    }
-
-    query.AlwaysBurnInSubtitleWhenTranscoding =
-        appSettings.alwaysBurnInSubtitleWhenTranscoding();
-
-    query.DeviceProfile = deviceProfile;
-
-    // reefin #43: stamps THIS attempt's `PlaybackAttemptId` onto the `PlaybackInfoDto`, taken from
-    // the caller's `options` rather than from any ambient state - so two attempts starting at once
-    // cannot stamp each other's id. Diagnostics only: the server treats it as opaque and nothing
-    // here reads it back. Set only when there is a usable id (the helper omits the key otherwise:
-    // absent is valid, blank is a 400). `changeStream()`'s transcoding retry re-enters this function
-    // with the same id recovered from the player's state, so a retry sends the SAME id as the
-    // initial call - which is what makes the retry chain stitchable server-side.
-    applyPlaybackAttemptId(query, options.playbackAttemptId);
-
-    const res = await getMediaInfoApi(api).getPostedPlaybackInfo({
-        itemId: itemId,
-        playbackInfoDto: query
-    });
-
-    // PR116b (docs/pr116-client-migration-design.md, `reefin` repo): best-effort shadow
-    // `POST Playback/Sessions`, behind a flag (default off). PR116e: the flag is now checked, and
-    // the shadow module (+ its native capabilities builder + tesserafin-sdk client) only dynamically
-    // `import()`-ed, INSIDE `triggerShadowPlaybackSession()` - see that module's doc comment. Never
-    // awaited here - it never throws/rejects and must never delay or affect the real response above.
-    triggerShadowPlaybackSession({
-        api,
-        itemId,
-        userId: query.UserId,
-        mediaSourceId
-    });
-
-    return res.data;
-}
-
-function getOptimalMediaSource(apiClient, item, versions) {
-    const promises = versions.map(function (v) {
-        return supportsDirectPlay(apiClient, item, v);
-    });
-
-    if (!promises.length) {
-        return Promise.reject();
-    }
-
-    return Promise.all(promises).then(function (results) {
-        for (let i = 0, length = versions.length; i < length; i++) {
-            versions[i].enableDirectPlay = results[i] || false;
-        }
-        let optimalVersion = versions.filter(function (v) {
-            return v.enableDirectPlay;
-        })[0];
-
-        if (!optimalVersion) {
-            optimalVersion = versions.filter(function (v) {
-                return v.SupportsDirectStream;
-            })[0];
-        }
-
-        optimalVersion =
-            optimalVersion ||
-            versions.filter(function (s) {
-                return s.SupportsTranscoding;
-            })[0];
-
-        return optimalVersion || versions[0];
-    });
-}
-
-function getLiveStream(
-    player,
-    apiClient,
-    item,
-    playSessionId,
-    deviceProfile,
-    mediaSource,
-    options
-) {
-    const postData = {
-        DeviceProfile: deviceProfile,
-        OpenToken: mediaSource.OpenToken
-    };
-
-    const query = {
-        UserId: apiClient.getCurrentUserId(),
-        StartTimeTicks: options.startPosition || 0,
-        ItemId: item.Id,
-        PlaySessionId: playSessionId
-    };
-
-    if (options.maxBitrate) {
-        query.MaxStreamingBitrate = options.maxBitrate;
-    }
-    if (options.audioStreamIndex != null) {
-        query.AudioStreamIndex = options.audioStreamIndex;
-    }
-    if (options.subtitleStreamIndex != null) {
-        query.SubtitleStreamIndex = options.subtitleStreamIndex;
-    }
-
-    // lastly, enforce player overrides for special situations
-    if (
-        query.EnableDirectStream !== false &&
-        player.supportsPlayMethod &&
-        !player.supportsPlayMethod('DirectStream', item)
-    ) {
-        query.EnableDirectStream = false;
-    }
-
-    return apiClient.ajax({
-        url: apiClient.getUrl('LiveStreams/Open', query),
-        type: 'POST',
-        data: JSON.stringify(postData),
-        contentType: 'application/json',
-        dataType: 'json'
-    });
-}
-
-function isHostReachable(mediaSource, apiClient) {
-    if (mediaSource.IsRemote) {
-        return Promise.resolve(true);
-    }
-
-    return apiClient.getEndpointInfo().then(function (endpointInfo) {
-        if (endpointInfo.IsInNetwork) {
-            if (!endpointInfo.IsLocal) {
-                const path = (mediaSource.Path || '').toLowerCase();
-                if (
-                    path.indexOf('localhost') !== -1 ||
-                    path.indexOf('127.0.0.1') !== -1
-                ) {
-                    // This will only work if the app is on the same machine as the server
-                    return Promise.resolve(false);
-                }
-            }
-
-            return Promise.resolve(true);
-        }
-
-        // media source is in network, but connection is out of network
-        return Promise.resolve(false);
-    });
-}
-
-function supportsDirectPlay(apiClient, item, mediaSource) {
-    // folder rip hacks due to not yet being supported by the stream building engine
-    const isFolderRip =
-        mediaSource.VideoType === 'BluRay' ||
-        mediaSource.VideoType === 'Dvd' ||
-        mediaSource.VideoType === 'HdDvd';
-
-    if (mediaSource.SupportsDirectPlay || isFolderRip) {
-        if (mediaSource.IsRemote && !appHost.supports(AppFeature.RemoteVideo)) {
-            return Promise.resolve(false);
-        }
-
-        if (
-            mediaSource.Protocol === 'Http' &&
-            !mediaSource.RequiredHttpHeaders.length
-        ) {
-            // If this is the only way it can be played, then allow it
-            if (
-                !mediaSource.SupportsDirectStream &&
-                !mediaSource.SupportsTranscoding
-            ) {
-                return Promise.resolve(true);
-            } else {
-                return isHostReachable(mediaSource, apiClient);
-            }
-        }
-    }
-
-    return Promise.resolve(false);
-}
-
-/**
- * @param {PlaybackManager} instance
- * @param {import('@jellyfin/sdk/lib/generated-client/index.js').PlaybackInfoResponse} result
- * @returns {boolean}
- */
-function validatePlaybackInfoResult(instance, result) {
-    if (result.ErrorCode) {
-        // NOTE: To avoid needing to retranslate the "NoCompatibleStream" message,
-        // we need to keep the key in the same format.
-        const errMessage =
-            result.ErrorCode === PlaybackErrorCode.NoCompatibleStream
-                ? 'PlaybackErrorNoCompatibleStream'
-                : `PlaybackError.${result.ErrorCode}`;
-        showPlaybackInfoErrorMessage(instance, errMessage);
-        return false;
-    }
-
-    return true;
 }
 
 /** How long a recovery reload may take to start before it is declared failed. */
@@ -982,6 +431,55 @@ function endSoftwareRecovery(playerData) {
         loading.hide();
     }
 }
+
+/**
+ * The message for a session media failure: a refusal says the reason the server named
+ * (tesserafin#129 audit W2), an authorization failure says so, anything else is the default.
+ * @param {{ failure?: string, reason?: string } | undefined} err The failure.
+ * @returns {string} The string key to show.
+ */
+function sessionMediaErrorMessage(err) {
+    switch (err?.failure) {
+        case 'unauthenticated':
+        case 'forbidden':
+            return 'PlaybackError.NotAllowed';
+        case 'refused':
+            return (
+                SESSION_REFUSAL_MESSAGES[err.reason] ??
+                'PlaybackErrorNoCompatibleStream'
+            );
+        default:
+            return 'ErrorDefault';
+    }
+}
+
+/**
+ * The stop code (`PlaybackError` + code) for a stream change that cannot start: a withdrawn or
+ * missing item, a refusal with the reason the server named, or a server error.
+ * @param {{ failure?: string, reason?: string } | undefined} outcome The change's failed outcome.
+ * @returns {string} The code, starting with the character that follows `PlaybackError`.
+ */
+function changeFailureCode(outcome) {
+    // A 404: withdrawn and missing are one answer (tesserafin-web#195).
+    if (outcome?.failure === 'notFound') {
+        return '.ItemUnavailable';
+    }
+    if (outcome?.failure === 'refused') {
+        return sessionMediaErrorMessage(outcome).slice('PlaybackError'.length);
+    }
+    return `.${MediaError.SERVER_ERROR}`;
+}
+
+/** The server's refusal reasons (`LocalMediaRefusal`) and the string each one shows. */
+const SESSION_REFUSAL_MESSAGES = {
+    NoSource: 'PlaybackError.ItemUnavailable',
+    NotTheHeldLiveStream: 'PlaybackError.ItemUnavailable',
+    NoSessionProvider: 'PlaybackError.SourceNotReadable',
+    ToneMappingUnavailable: 'PlaybackError.ToneMappingUnavailable',
+    HdrOutputNotExecuted: 'PlaybackError.HdrOutputNotExecuted',
+    SubtitleDeliveryNotExecuted: 'PlaybackError.SubtitleDeliveryNotExecuted',
+    TranscodeTargetNotExecuted: 'PlaybackErrorNoCompatibleStream'
+};
 
 function showPlaybackInfoErrorMessage(instance, errorCode) {
     alert({
@@ -2205,6 +1703,12 @@ export class PlaybackManager {
                 return;
             }
 
+            // A session-owned stream is being re-planned: the stream still attached is on its
+            // way out, and one change at a time is made on it.
+            if (getPlayerData(player).sessionReplan) {
+                return;
+            }
+
             params = params || {};
 
             // What this change belongs to. Its answer is several requests away; by then the
@@ -2222,250 +1726,25 @@ export class PlaybackManager {
                 change.playback.pendingChange = change;
             }
 
-            const liveStreamId = getPlayerData(player).streamInfo.liveStreamId;
-            const lastMediaInfoQuery =
-                getPlayerData(player).streamInfo.lastMediaInfoQuery;
+            // Consolidation step 1: a session-owned video playback never re-plans through
+            // PlaybackInfo. See replanSessionOwnedStream for the one case that comes back here.
+            if (isSessionOwnedStream(getPlayerData(player).streamInfo)) {
+                replanSessionOwnedStream(player, ticks, params, change);
+                return;
+            }
 
-            const playSessionId = self.playSessionId(player);
-
-            const currentItem = self.currentItem(player);
-
-            player
-                .getDeviceProfile(currentItem, {
-                    isRetry: params.EnableDirectPlay === false
-                })
-                .then(function (deviceProfile) {
-                    const audioStreamIndex =
-                        params.AudioStreamIndex == null
-                            ? getPlayerData(player).audioStreamIndex
-                            : params.AudioStreamIndex;
-                    const subtitleStreamIndex =
-                        params.SubtitleStreamIndex == null
-                            ? getPlayerData(player).subtitleStreamIndex
-                            : params.SubtitleStreamIndex;
-                    const secondarySubtitleStreamIndex =
-                        params.SecondarySubtitleStreamIndex == null
-                            ? getPlayerData(player).secondarySubtitleStreamIndex
-                            : params.SecondarySubtitleStreamIndex;
-
-                    let currentMediaSource = self.currentMediaSource(player);
-                    const apiClient = ServerConnections.getApiClient(
-                        currentItem.ServerId
-                    );
-
-                    if (ticks) {
-                        ticks = parseInt(ticks, 10);
-                    }
-
-                    const maxBitrate =
-                        params.MaxStreamingBitrate ||
-                        self.getMaxStreamingBitrate(player);
-
-                    const currentPlayOptions =
-                        currentItem.playOptions || getDefaultPlayOptions();
-
-                    const options = {
-                        maxBitrate,
-                        startPosition: ticks,
-                        isPlayback: true,
-                        audioStreamIndex,
-                        subtitleStreamIndex,
-                        enableDirectPlay: params.EnableDirectPlay,
-                        enableDirectStream: params.EnableDirectStream,
-                        allowVideoStreamCopy: params.AllowVideoStreamCopy,
-                        allowAudioStreamCopy: params.AllowAudioStreamCopy,
-                        // reefin #43: a retry belongs to the attempt that started this player, so
-                        // it reuses that attempt's id rather than minting a new one - that identity
-                        // is what stitches the retry chain back to the one user action behind it.
-                        playbackAttemptId:
-                            getPlayerData(player).playbackAttemptId
-                    };
-
-                    getPlaybackInfo(
-                        player,
-                        apiClient,
-                        currentItem,
-                        deviceProfile,
-                        currentMediaSource.Id,
-                        liveStreamId,
-                        options
-                    )
-                        .then(async function (result) {
-                            if (
-                                abandonStaleChange(
-                                    apiClient,
-                                    player,
-                                    change,
-                                    result?.PlaySessionId
-                                )
-                            ) {
-                                return;
-                            }
-
-                            if (validatePlaybackInfoResult(self, result)) {
-                                currentMediaSource = result.MediaSources[0];
-
-                                // #153-A1: the play session the capability binds to.
-                                options.playSessionId = result.PlaySessionId;
-
-                                const streamInfo = await createStreamInfo(
-                                    apiClient,
-                                    currentItem.MediaType,
-                                    currentItem,
-                                    currentMediaSource,
-                                    ticks,
-                                    player,
-                                    options
-                                );
-                                streamInfo.fullscreen =
-                                    currentPlayOptions.fullscreen;
-                                streamInfo.lastMediaInfoQuery =
-                                    lastMediaInfoQuery;
-                                streamInfo.resetSubtitleOffset = false;
-
-                                if (!streamInfo.url) {
-                                    onChangeCannotStart(player, change);
-                                    cancelPlayback();
-                                    showPlaybackInfoErrorMessage(
-                                        self,
-                                        `PlaybackError.${MediaError.NO_MEDIA_ERROR}`
-                                    );
-                                    return;
-                                }
-
-                                // reefin #43: re-enter v2 on the retry/stream-change path. Until this
-                                // call, a retry ALWAYS played the legacy URL built above, silently
-                                // abandoning the v2 session the player adopted at start while the
-                                // server kept serving its stale plan. When this player still holds a
-                                // live adopted v2 session (the teardown trigger is the owner of
-                                // record), re-plan it with PUT Playback/Sessions/{id} - carrying the
-                                // SAME PlaybackAttemptId as the PlaybackInfo call just above (the
-                                // retry belongs to the attempt that started it) plus the retry
-                                // ladder's constraint prohibitions - and play the re-planned stream.
-                                // Any failure (flag off, no adopted session, PUT/GET failure, 422)
-                                // leaves streamInfo untouched, so the legacy URL below plays exactly
-                                // as before; failures past the fork log an explicit console warning
-                                // rather than a silent fallback. Awaited for the same reason the
-                                // initial path awaits its trigger: changeStreamToUrl() hands this
-                                // exact object to player.play().
-                                await applyV2PlaybackReplanIfEnabled(
-                                    streamInfo,
-                                    {
-                                        api: ServerConnections.getApi(
-                                            apiClient.serverId()
-                                        ),
-                                        itemId: currentItem.Id,
-                                        mediaType: currentItem.MediaType,
-                                        userId: apiClient.getCurrentUserId(),
-                                        mediaSourceId: currentMediaSource.Id,
-                                        startTimeTicks: ticks || 0,
-                                        playbackAttemptId:
-                                            getPlayerData(player)
-                                                .playbackAttemptId,
-                                        sessionId: adoptedV2PlaybackSessionId(
-                                            getPlayerData(player)
-                                        ),
-                                        // The PlaySessionId the outgoing (v2) streamInfo carries -
-                                        // captured before changeStreamToUrl() replaces it. A re-plan
-                                        // keeps the session's original id; only a new attempt mints
-                                        // a new one.
-                                        playSessionId,
-                                        // The ladder's own prohibitions, so the server re-plans AWAY
-                                        // from the decision that just failed. `?? undefined`
-                                        // collapses the legacy `null` ("not constrained") onto the
-                                        // constraint builder's own defaults.
-                                        constraintOverrides: {
-                                            allowDirectPlay:
-                                                params.EnableDirectPlay ??
-                                                undefined,
-                                            allowDirectStream:
-                                                params.EnableDirectStream ??
-                                                undefined,
-                                            allowVideoStreamCopy:
-                                                params.AllowVideoStreamCopy ??
-                                                undefined,
-                                            allowAudioStreamCopy:
-                                                params.AllowAudioStreamCopy ??
-                                                undefined
-                                        }
-                                    },
-                                    apiClient,
-                                    {
-                                        // Same fallback-only role as on the initial path (see the
-                                        // applyV2PlaybackUrlIfEnabled call site): the server's
-                                        // reported MimeType outranks this for every play method.
-                                        directPlayMimeType: getMimeType(
-                                            (
-                                                currentItem.MediaType || ''
-                                            ).toLowerCase(),
-                                            (
-                                                currentMediaSource.Container ||
-                                                ''
-                                            ).toLowerCase()
-                                        ),
-                                        requestOptions: options
-                                    }
-                                );
-
-                                if (
-                                    abandonStaleChange(
-                                        apiClient,
-                                        player,
-                                        change,
-                                        streamInfo.playSessionId
-                                    )
-                                ) {
-                                    return;
-                                }
-
-                                getPlayerData(player).subtitleStreamIndex =
-                                    subtitleStreamIndex;
-                                getPlayerData(
-                                    player
-                                ).secondarySubtitleStreamIndex =
-                                    secondarySubtitleStreamIndex;
-                                getPlayerData(player).audioStreamIndex =
-                                    audioStreamIndex;
-                                getPlayerData(player).maxStreamingBitrate =
-                                    maxBitrate;
-
-                                changeStreamToUrl(
-                                    apiClient,
-                                    player,
-                                    playSessionId,
-                                    streamInfo,
-                                    change
-                                );
-                            } else {
-                                onChangeCannotStart(player, change);
-                            }
-                        })
-                        .catch(function (err) {
-                            // No answer, or one that could not be turned into a stream. A recovery
-                            // is ended by its timer; a switch simply did not happen.
-                            console.error(
-                                '[playbackmanager] stream change failed',
-                                err?.message
-                            );
-                            if (!change.afterFailure) {
-                                endChange(change);
-                            } else if (
-                                !change.recovery &&
-                                !isStaleChange(player, change)
-                            ) {
-                                // The failed stream is gone and its replacement was refused:
-                                // nothing will play. Without this the player sat on its last
-                                // frame with no word (#195). A recovery has its own timer.
-                                const code = isItemUnavailable(err)
-                                    ? '.ItemUnavailable'
-                                    : `.${MediaError.SERVER_ERROR}`;
-                                Events.trigger(self, 'playbackerror', [
-                                    code.slice(1)
-                                ]);
-                                onPlaybackStopped.call(player, {}, code);
-                            }
-                        });
-                });
+            // tesserafin#129 audit W3 (decided 2026-11-27): a server item plays only from its
+            // session, so a stream that is not session-owned is never re-planned through
+            // PlaybackInfo. The change does not happen.
+            console.error(
+                '[session-media] a stream that is not session-owned cannot be changed'
+            );
+            getPlayerData(player).isChangingStream = false;
+            if (change.afterFailure) {
+                onChangeCannotStart(player, change);
+            } else {
+                endChange(change);
+            }
         }
 
         /**
@@ -2485,12 +1764,12 @@ export class PlaybackManager {
          * @param {object} player The player.
          * @param {object} change The change.
          */
-        function onChangeCannotStart(player, change) {
+        function onChangeCannotStart(player, change, displayErrorCode) {
             if (
                 change.recovery &&
                 getPlayerData(player).softwareRecovery === change.recovery
             ) {
-                onPlaybackStopped.call(player, {});
+                onPlaybackStopped.call(player, {}, displayErrorCode);
                 return;
             }
             // After a failure nothing is playing, and the position stays the one to report.
@@ -2548,58 +1827,6 @@ export class PlaybackManager {
             return true;
         }
 
-        function changeStreamToUrl(
-            apiClient,
-            player,
-            playSessionId,
-            streamInfo,
-            change
-        ) {
-            const playerData = getPlayerData(player);
-
-            playerData.isChangingStream = true;
-
-            if (playerData.streamInfo && playSessionId) {
-                // #67: stopping the previous transcode is BEST-EFFORT CLEANUP, and it must not
-                // be able to strand the stream change. It used to carry a success handler only,
-                // so when the request failed the chain rejected, `setSrcIntoPlayer` was never
-                // called, and `isChangingStream` — which only `setSrcIntoPlayer`'s settlement
-                // handlers clear — stayed set forever. `onPlaybackError` was never re-entered,
-                // so it never reached its terminal branch: the retry ladder did not exhaust, it
-                // STALLED, and playback failed in complete silence with no dialog, no toast and
-                // no error state.
-                //
-                // That is not a contrived case. This request goes to the media host, so it fails
-                // in exactly the situation a stream change is being attempted for — the media is
-                // unreachable. Both settlements now continue identically, which is already the
-                // shape used for `afterSetSrc` immediately below. The ladder therefore always
-                // reaches a terminal state, `onPlaybackError` falls through to
-                // `onPlaybackStopped` with a `displayErrorCode`, and the error is reported.
-                const proceed = function () {
-                    // Stop the first transcoding afterwards because the player may still send requests to the original url
-                    const afterSetSrc = function () {
-                        // Best-effort too: swallow, never reject into an empty chain.
-                        apiClient
-                            .stopActiveEncodings(playSessionId)
-                            .catch(function () {
-                                /* the transcode is already unreachable; nothing to recover */
-                            });
-                    };
-                    setSrcIntoPlayer(
-                        apiClient,
-                        player,
-                        streamInfo,
-                        change
-                    ).then(afterSetSrc, afterSetSrc);
-                };
-                apiClient
-                    .stopActiveEncodings(playSessionId)
-                    .then(proceed, proceed);
-            } else {
-                setSrcIntoPlayer(apiClient, player, streamInfo, change);
-            }
-        }
-
         function setSrcIntoPlayer(apiClient, player, streamInfo, change) {
             const playerData = getPlayerData(player);
 
@@ -2622,11 +1849,7 @@ export class PlaybackManager {
                         // Stopped or replaced while the new stream was loading. Its transcode
                         // is released, and the stream is stopped unless the player has since
                         // been given another playback's.
-                        apiClient
-                            .stopActiveEncodings(streamInfo.playSessionId)
-                            .catch(function () {
-                                /* best effort, as everywhere else */
-                            });
+                        releaseStreamOnServer(apiClient, streamInfo);
                         // Only while this stream is still the player's: after a reported
                         // stop the player is gone already, and after a replacement it is
                         // the next playback's.
@@ -3568,23 +2791,17 @@ export class PlaybackManager {
             mediaSourceId,
             options
         ) {
-            return setStreamUrls(
-                items,
-                deviceProfile,
-                options.maxBitrate,
-                apiClient,
-                options.startPosition
-            ).then(function () {
-                loading.hide();
+            // A remote player plays the items from its own session: it is told what to play,
+            // never handed a stream url (tesserafin#129 step 7).
+            loading.hide();
 
-                return player.play({
-                    items,
-                    startPositionTicks: options.startPosition || 0,
-                    mediaSourceId,
-                    audioStreamIndex: options.audioStreamIndex,
-                    subtitleStreamIndex: options.subtitleStreamIndex,
-                    startIndex: options.startIndex
-                });
+            return player.play({
+                items,
+                startPositionTicks: options.startPosition || 0,
+                mediaSourceId,
+                audioStreamIndex: options.audioStreamIndex,
+                subtitleStreamIndex: options.subtitleStreamIndex,
+                startIndex: options.startIndex
             });
         }
 
@@ -3790,6 +3007,423 @@ export class PlaybackManager {
                 .catch(() => getSavedMaxStreamingBitrate(apiClient, mediaType));
         }
 
+        /**
+         * Consolidation step 1: plans a library video or audio track through `Playback/Sessions` alone. Resolves to
+         * `{ kind: 'planned', streamInfo, api }` when the server decided a direct play, a remux
+         * or a transcode it serves from the session, to `{ kind: 'fallback' }` when it decided something this
+         * journey does not cover (its session already released), and to `{ kind: 'ended' }` when
+         * the attempt was refused, failed or was cancelled - never to the legacy chain in those
+         * cases.
+         */
+        async function planSessionMediaPlayback({
+            apiClient,
+            item,
+            mediaSourceId,
+            options,
+            playOptions,
+            maxBitrate,
+            quiet
+        }) {
+            self._sessionMediaAbort?.abort();
+            const controller = new AbortController();
+            self._sessionMediaAbort = controller;
+            const api = ServerConnections.getTesserafinApi(
+                apiClient.serverId()
+            );
+
+            let outcome;
+            try {
+                const planSessionMedia = await loadPlanSessionMedia();
+                outcome = await planSessionMedia(
+                    {
+                        api,
+                        itemId: item.Id,
+                        userId: apiClient.getCurrentUserId(),
+                        mediaSourceId,
+                        playbackAttemptId: playOptions.playbackAttemptId,
+                        startPositionTicks: playOptions.startPositionTicks || 0,
+                        maxBitrate,
+                        preferredAudioStreamIndex: options.audioStreamIndex,
+                        preferredSubtitleStreamIndex:
+                            options.subtitleStreamIndex,
+                        // What a retry after an error forbids; undefined leaves the default.
+                        allowDirectPlay: options.enableDirectPlay ?? undefined,
+                        allowDirectStream:
+                            options.enableDirectStream ?? undefined,
+                        allowVideoStreamCopy:
+                            options.allowVideoStreamCopy ?? undefined,
+                        allowAudioStreamCopy:
+                            options.allowAudioStreamCopy ?? undefined
+                    },
+                    {
+                        mintMediaCapability: async (
+                            itemId,
+                            sourceId,
+                            playSessionId
+                        ) =>
+                            (await brokerFor(apiClient)).mediaValue(
+                                itemId,
+                                sourceId,
+                                playSessionId
+                            ),
+                        authorizeSubtitle: async (
+                            path,
+                            itemId,
+                            sourceId,
+                            playSessionId
+                        ) =>
+                            (await brokerFor(apiClient)).rewriteSubtitle(
+                                path,
+                                itemId,
+                                sourceId,
+                                playSessionId
+                            ),
+                        signal: controller.signal
+                    }
+                );
+            } catch (err) {
+                loading.hide();
+                if (quiet) {
+                    return {
+                        kind: 'ended',
+                        failure: err?.failure,
+                        reason: err?.reason
+                    };
+                }
+                if (err?.failure !== 'cancelled') {
+                    // The error carries status and stage only: no URL, no credential.
+                    console.error(
+                        `[session-media] playback of ${item.Id} ended: ${err?.failure ?? 'failed'} (${err?.message ?? ''})`
+                    );
+                    showPlaybackInfoErrorMessage(
+                        self,
+                        sessionMediaErrorMessage(err)
+                    );
+                }
+                return { kind: 'ended' };
+            } finally {
+                if (self._sessionMediaAbort === controller) {
+                    self._sessionMediaAbort = null;
+                }
+            }
+
+            outcome.streamInfo.backdropUrl =
+                getItemBackdropImageUrl(apiClient, item, {}, true) || undefined;
+            // The one handle that ends this session before its playback stops: a change the
+            // player cannot make by itself releases the session it replaces through it.
+            outcome.streamInfo.releaseSession = outcome.session.release;
+            return { kind: 'planned', streamInfo: outcome.streamInfo, api };
+        }
+
+        /**
+         * Plays a library video or audio track through `Playback/Sessions` alone: {@link planSessionMediaPlayback}, then the
+         * shared start. `{ kind: 'started', started }` replaces `planned`.
+         */
+        async function playSessionMedia({
+            player,
+            apiClient,
+            item,
+            mediaSourceId,
+            options,
+            playOptions,
+            maxBitrate,
+            onPlaybackStartedFn
+        }) {
+            const outcome = await planSessionMediaPlayback({
+                apiClient,
+                item,
+                mediaSourceId,
+                options,
+                playOptions,
+                maxBitrate
+            });
+            if (outcome.kind !== 'planned') {
+                return outcome;
+            }
+
+            return {
+                kind: 'started',
+                started: startPlayerWithStreamInfo(
+                    player,
+                    outcome.streamInfo,
+                    outcome.streamInfo.mediaSource,
+                    playOptions,
+                    maxBitrate,
+                    onPlaybackStartedFn,
+                    outcome.api
+                )
+            };
+        }
+
+        /**
+         * Whether what the player holds is served by routes of its own `Playback/Sessions`
+         * session (a direct play, remux or transcode).
+         */
+        function isSessionOwnedStream(streamInfo) {
+            return streamInfo?.executionDecision?.sessionOwned === true;
+        }
+
+        /**
+         * Ends what a stream held on the server: its session when the stream is session-owned
+         * (which stops its job and revokes its capabilities), the legacy active encodings
+         * otherwise. Best effort, like every call it replaces.
+         */
+        function releaseStreamOnServer(apiClient, streamInfo, playSessionId) {
+            const released = isSessionOwnedStream(streamInfo)
+                ? Promise.resolve().then(() => streamInfo.releaseSession?.())
+                : apiClient.stopActiveEncodings(
+                      playSessionId ?? streamInfo?.playSessionId
+                  );
+            return released.catch(function () {
+                /* best effort, as everywhere else */
+            });
+        }
+
+        /**
+         * A change the player cannot make by itself (another audio track, another quality, a
+         * retry after an error) on a session-owned video playback. The session in place is
+         * released first, then the change is planned through `Playback/Sessions` again, with
+         * whatever the change forbids (a retry forbids direct play and stream copy): at no point
+         * are there two sessions for one playback, and `PlaybackInfo`/`createStreamInfo` are never
+         * asked on its behalf. Only when the server then decides something the session video journey does
+         * not cover (tone mapping, a burnt-in subtitle, a delivery that is not HLS) does the
+         * change continue on the existing chain - the same rule as at start.
+         *
+         * While it runs, `playerData.sessionReplan` is set: the stream still attached belongs to
+         * a session that is being, or has been, released, so what it reports (a 404 on its next
+         * segment) is not an error of this playback, and a second change is not started on it.
+         */
+        function replanSessionOwnedStream(player, ticks, params, change) {
+            const playerData = getPlayerData(player);
+            const current = playerData.streamInfo;
+            const item = self.currentItem(player);
+            const apiClient = ServerConnections.getApiClient(item.ServerId);
+            const end = function () {
+                if (playerData.sessionReplan === change) {
+                    playerData.sessionReplan = null;
+                }
+                playerData.isChangingStream = false;
+            };
+            // Nothing will play: said as an error, so that a queue does not move on as if the
+            // item had finished. A recovery is ended by its own rules.
+            const cannotStart = function (outcome) {
+                end();
+                if (isStaleChange(player, change)) {
+                    abandonStaleChange(apiClient, player, change);
+                    return;
+                }
+                // What the viewer is told, as the existing chain told it (#195): a withdrawn or
+                // missing item says so, a refusal says the reason the server named.
+                const code = changeFailureCode(outcome);
+                if (change.recovery) {
+                    onChangeCannotStart(player, change, code);
+                    return;
+                }
+                Events.trigger(self, 'playbackerror', [code.slice(1)]);
+                onPlaybackStopped.call(player, {}, code);
+            };
+
+            playerData.sessionReplan = change;
+            playerData.isChangingStream = true;
+            Promise.resolve()
+                .then(() => current.releaseSession?.())
+                .then(
+                    function () {
+                        if (isStaleChange(player, change)) {
+                            return { kind: 'stale' };
+                        }
+                        // Released on the server: the stop path has nothing left to give back.
+                        // Only while the tracker still holds THIS session - never a later one.
+                        const tracker = playerData.playbackSessionTracker;
+                        if (
+                            tracker?.liveSessionId ===
+                            current.executionDecision.playbackSessionId
+                        ) {
+                            tracker.forget();
+                        }
+                        return planSessionMediaPlayback({
+                            apiClient,
+                            item,
+                            mediaSourceId: self.currentMediaSource(player).Id,
+                            options: {
+                                audioStreamIndex:
+                                    params.AudioStreamIndex == null
+                                        ? playerData.audioStreamIndex
+                                        : params.AudioStreamIndex,
+                                subtitleStreamIndex:
+                                    params.SubtitleStreamIndex == null
+                                        ? playerData.subtitleStreamIndex
+                                        : params.SubtitleStreamIndex,
+                                enableDirectPlay: params.EnableDirectPlay,
+                                enableDirectStream: params.EnableDirectStream,
+                                allowVideoStreamCopy:
+                                    params.AllowVideoStreamCopy,
+                                allowAudioStreamCopy:
+                                    params.AllowAudioStreamCopy
+                            },
+                            playOptions: {
+                                startPositionTicks: ticks
+                                    ? parseInt(ticks, 10)
+                                    : 0,
+                                playbackAttemptId: playerData.playbackAttemptId
+                            },
+                            maxBitrate:
+                                params.MaxStreamingBitrate ||
+                                self.getMaxStreamingBitrate(player),
+                            quiet: true
+                        });
+                    },
+                    function (err) {
+                        // The session in place could not be released, so no other may be
+                        // created. A switch the viewer asked for simply did not happen and the
+                        // item plays on; after a failure there is nothing left to keep.
+                        console.error(
+                            `[session-media] session of ${item.Id} could not be released for a change (${err?.message ?? err})`
+                        );
+                        return { kind: change.afterFailure ? 'ended' : 'kept' };
+                    }
+                )
+                .then(function (outcome) {
+                    const stale = isStaleChange(player, change);
+                    if (outcome.kind === 'kept') {
+                        end();
+                        if (!stale) {
+                            endChange(change);
+                        }
+                        return;
+                    }
+                    if (outcome.kind === 'planned' && stale) {
+                        releaseStreamOnServer(apiClient, outcome.streamInfo);
+                    }
+                    if (stale || outcome.kind === 'stale') {
+                        end();
+                        abandonStaleChange(apiClient, player, change);
+                        return;
+                    }
+                    if (outcome.kind !== 'planned') {
+                        cannotStart(outcome);
+                        return;
+                    }
+
+                    outcome.streamInfo.fullscreen = current.fullscreen;
+                    outcome.streamInfo.aspectRatio = current.aspectRatio;
+                    outcome.streamInfo.resetSubtitleOffset = false;
+                    if (params.MaxStreamingBitrate) {
+                        playerData.maxStreamingBitrate =
+                            params.MaxStreamingBitrate;
+                    }
+                    // From here on the player's stream is the new one, and what it reports
+                    // is this playback's again.
+                    playerData.sessionReplan = null;
+                    const started = setSrcIntoPlayer(
+                        apiClient,
+                        player,
+                        outcome.streamInfo,
+                        change
+                    );
+                    // setSrcIntoPlayer made it this player's stream: its session is now the one
+                    // the stop path gives back.
+                    adoptPlaybackSessionForTeardown(playerData, outcome.api);
+                    return started;
+                })
+                .catch(function (err) {
+                    console.error(
+                        `[session-media] change of ${item.Id} could not be planned (${err?.message ?? err})`
+                    );
+                    cannotStart();
+                });
+        }
+
+        /**
+         * The start shared by the legacy chain and the session video journey: hands `streamInfo`
+         * to the player, records it as this player's playback, and takes ownership of a
+         * `Playback/Sessions` session for teardown when `streamInfo.executionDecision` names one.
+         */
+        function startPlayerWithStreamInfo(
+            player,
+            streamInfo,
+            mediaSource,
+            playOptions,
+            maxBitrate,
+            onPlaybackStartedFn,
+            teardownApi
+        ) {
+            streamInfo.aspectRatio = playOptions.aspectRatio;
+            streamInfo.fullscreen = playOptions.fullscreen;
+
+            const playerData = getPlayerData(player);
+
+            playerData.isChangingStream = false;
+            playerData.maxStreamingBitrate = maxBitrate;
+            playerData.streamInfo = streamInfo;
+            // reefin #43: the retry path's only way back to this attempt's id.
+            // `changeStream()` is driven by a player error event, so it has no lexical
+            // access to the `playInternal()` frame that minted the id and must recover it
+            // from per-player state. Deliberately NOT on `streamInfo`: `changeStream()`
+            // replaces that object wholesale, which would drop the id on exactly the retry
+            // being correlated. `playerData` survives, so the id does too.
+            playerData.playbackAttemptId = playOptions.playbackAttemptId;
+
+            // tesserafin#119: a new play request is a new incident. `playerData` is the
+            // player object itself and outlives the item, so this is reset here.
+            endSoftwareRecovery(playerData);
+            // A re-plan still in flight belongs to the playback this one replaces: it is stale
+            // from here on (isStaleChange), and must neither block this playback's own changes
+            // nor hide its errors.
+            playerData.sessionReplan = null;
+            const startedPlayback = {
+                stopped: false,
+                pendingChange: null
+            };
+            playerData.playback = startedPlayback;
+            playerData.softwareRecoveryAttempted = false;
+            playerData.transcodeFailureTicks = 0;
+            player.lastPlaybackFailure = null;
+
+            // reefin #43: take ownership of the v2 session this streamInfo was built
+            // from, so the stop path can give it back with DELETE. A no-op unless the
+            // decision above actually came from v2 (flag on, POST succeeded) - legacy
+            // playback creates no tracker and registers no listener.
+            adoptPlaybackSessionForTeardown(playerData, teardownApi);
+
+            return player.play(streamInfo).then(
+                function () {
+                    loading.hide();
+                    onPlaybackStartedFn();
+                    onPlaybackStarted(
+                        player,
+                        playOptions,
+                        streamInfo,
+                        mediaSource
+                    );
+                },
+                function (err) {
+                    // Stopped or replaced while it was loading: not this playback's
+                    // start, nor its error, to report any more.
+                    if (playerData.playback !== startedPlayback) {
+                        return;
+                    }
+                    // TODO: Improve this because it will report playback start on a failure
+                    onPlaybackStartedFn();
+                    onPlaybackStarted(
+                        player,
+                        playOptions,
+                        streamInfo,
+                        mediaSource
+                    );
+                    setTimeout(function () {
+                        if (playerData.playback !== startedPlayback) {
+                            return;
+                        }
+                        onPlaybackError.call(player, err, {
+                            type: getMediaError(err),
+                            streamInfo
+                        });
+                    }, 100);
+                }
+            );
+        }
+
         function playAfterBitrateDetect(
             maxBitrate,
             item,
@@ -3933,277 +3567,42 @@ export class PlaybackManager {
                     mediaSourceId ||= item.Id;
                 }
 
-                return getPlaybackMediaSource(
+                // Consolidation step 1: a server item on a local player is planned through
+                // Playback/Sessions alone (sessionMedia.ts): a direct play, a remux or a
+                // transcode the server serves from the session. A refusal or a failure ends the
+                // attempt, and so does an item the journey does not own: there is no PlaybackInfo
+                // chain to fall back to (tesserafin#129 audit W1-W2, decided 2026-11-27).
+                if (!isSessionMediaCandidate(item, player)) {
+                    loading.hide();
+                    console.error(
+                        `[session-media] item ${item.Id} (${item.Type}, ${item.LocationType}) is not played from a session on ${player.id}`
+                    );
+                    showPlaybackInfoErrorMessage(
+                        self,
+                        item.LocationType === 'Virtual' || item.IsPlaceHolder
+                            ? 'PlaybackError.ItemUnavailable'
+                            : 'PlaybackError.NotPlayableHere'
+                    );
+                    return undefined;
+                }
+
+                return playSessionMedia({
                     player,
                     apiClient,
-                    deviceProfile,
                     item,
                     mediaSourceId,
-                    options
-                ).then(async (mediaSource) => {
-                    if (
-                        trackOptions.DefaultSecondarySubtitleStreamIndex != null
-                    ) {
-                        mediaSource.DefaultSecondarySubtitleStreamIndex =
-                            trackOptions.DefaultSecondarySubtitleStreamIndex;
+                    options,
+                    playOptions,
+                    maxBitrate,
+                    onPlaybackStartedFn
+                }).then((outcome) => {
+                    if (outcome.kind === 'started') {
+                        return outcome.started;
                     }
-
-                    if (
-                        mediaSource.DefaultSubtitleStreamIndex == null ||
-                        mediaSource.DefaultSubtitleStreamIndex < 0
-                    ) {
-                        if (
-                            mediaSource.DefaultSecondarySubtitleStreamIndex !=
-                            null
-                        ) {
-                            mediaSource.DefaultSubtitleStreamIndex =
-                                mediaSource.DefaultSecondarySubtitleStreamIndex;
-                        }
-                        mediaSource.DefaultSecondarySubtitleStreamIndex = -1;
-                    }
-
-                    const subtitleTrack1 =
-                        mediaSource.MediaStreams[
-                            mediaSource.DefaultSubtitleStreamIndex
-                        ];
-                    const subtitleTrack2 =
-                        mediaSource.MediaStreams[
-                            mediaSource.DefaultSecondarySubtitleStreamIndex
-                        ];
-
-                    if (
-                        !self.trackHasSecondarySubtitleSupport(
-                            subtitleTrack1,
-                            player
-                        ) ||
-                        !self.trackHasSecondarySubtitleSupport(
-                            subtitleTrack2,
-                            player
-                        )
-                    ) {
-                        mediaSource.DefaultSecondarySubtitleStreamIndex = -1;
-                    }
-
-                    const streamInfo = await createStreamInfo(
-                        apiClient,
-                        item.MediaType,
-                        item,
-                        mediaSource,
-                        startPosition,
-                        player,
-                        options
-                    );
-
-                    // PR116d (docs/pr116-client-migration-design.md §3, docs/pr116d-url-contract-design.md,
-                    // `reefin` repo): behind a flag (default off), try the v2 `POST Playback/Sessions` +
-                    // `GET .../Stream` URL and use it instead of the legacy-constructed one above. ANY
-                    // failure (network, 4xx/5xx, missing fields, flag off) silently keeps the legacy
-                    // `streamInfo` already built - v2 can never break playback (see
-                    // playbackSessionV2Url.ts for the full fallback matrix).
-                    await applyV2PlaybackUrlIfEnabled(
-                        streamInfo,
-                        {
-                            api: ServerConnections.getApi(apiClient.serverId()),
-                            itemId: item.Id,
-                            mediaType: item.MediaType,
-                            userId: apiClient.getCurrentUserId(),
-                            mediaSourceId: mediaSource.Id,
-                            startTimeTicks: startPosition,
-                            // reefin #43: same attempt id as the `PlaybackInfo` POST above, passed
-                            // explicitly so this POST can never pick up a concurrent attempt's id.
-                            playbackAttemptId: playOptions.playbackAttemptId
-                        },
-                        apiClient,
-                        {
-                            // Fallback only. Since `reefin` #46 the v2 `GET .../Stream` response
-                            // reports the effective output `Container` and `MimeType`, and the
-                            // server's `MimeType` outranks this for every play method - which is
-                            // what re-enables remux and transcode on the v2 path (issue #44 §8-A).
-                            // This still covers a pre-#46 server, where a v2 DirectPlay needs the
-                            // source container's mime type from here; a remux/transcode against
-                            // such a server keeps the whole legacy decision (see V2ExecutionContext).
-                            directPlayMimeType: getMimeType(
-                                (item.MediaType || '').toLowerCase(),
-                                (mediaSource.Container || '').toLowerCase()
-                            ),
-                            requestOptions: options
-                        }
-                    );
-
-                    streamInfo.aspectRatio = playOptions.aspectRatio;
-                    streamInfo.fullscreen = playOptions.fullscreen;
-
-                    const playerData = getPlayerData(player);
-
-                    playerData.isChangingStream = false;
-                    playerData.maxStreamingBitrate = maxBitrate;
-                    playerData.streamInfo = streamInfo;
-                    // reefin #43: the retry path's only way back to this attempt's id.
-                    // `changeStream()` is driven by a player error event, so it has no lexical
-                    // access to the `playInternal()` frame that minted the id and must recover it
-                    // from per-player state. Deliberately NOT on `streamInfo`: `changeStream()`
-                    // replaces that object wholesale, which would drop the id on exactly the retry
-                    // being correlated. `playerData` survives, so the id does too.
-                    playerData.playbackAttemptId =
-                        playOptions.playbackAttemptId;
-
-                    // tesserafin#119: a new play request is a new incident. `playerData` is the
-                    // player object itself and outlives the item, so this is reset here.
-                    endSoftwareRecovery(playerData);
-                    const startedPlayback = {
-                        stopped: false,
-                        pendingChange: null
-                    };
-                    playerData.playback = startedPlayback;
-                    playerData.softwareRecoveryAttempted = false;
-                    playerData.transcodeFailureTicks = 0;
-                    player.lastPlaybackFailure = null;
-
-                    // reefin #43: take ownership of the v2 session this streamInfo was built
-                    // from, so the stop path can give it back with DELETE. A no-op unless the
-                    // decision above actually came from v2 (flag on, POST succeeded) - legacy
-                    // playback creates no tracker and registers no listener.
-                    adoptPlaybackSessionForTeardown(
-                        playerData,
-                        ServerConnections.getApi(apiClient.serverId())
-                    );
-
-                    return player.play(streamInfo).then(
-                        function () {
-                            loading.hide();
-                            onPlaybackStartedFn();
-                            onPlaybackStarted(
-                                player,
-                                playOptions,
-                                streamInfo,
-                                mediaSource
-                            );
-                        },
-                        function (err) {
-                            // Stopped or replaced while it was loading: not this playback's
-                            // start, nor its error, to report any more.
-                            if (playerData.playback !== startedPlayback) {
-                                return;
-                            }
-                            // TODO: Improve this because it will report playback start on a failure
-                            onPlaybackStartedFn();
-                            onPlaybackStarted(
-                                player,
-                                playOptions,
-                                streamInfo,
-                                mediaSource
-                            );
-                            setTimeout(function () {
-                                if (playerData.playback !== startedPlayback) {
-                                    return;
-                                }
-                                onPlaybackError.call(player, err, {
-                                    type: getMediaError(err),
-                                    streamInfo
-                                });
-                            }, 100);
-                        }
-                    );
+                    return undefined;
                 });
             });
         }
-
-        self.getPlaybackInfo = function (item, options) {
-            options = options || {};
-            const startPosition = options.startPositionTicks || 0;
-            const mediaType = options.mediaType || item.MediaType;
-            const player = getPlayer(item, options);
-            const apiClient = ServerConnections.getApiClient(item.ServerId);
-
-            // Call this just to ensure the value is recorded, it is needed with getSavedMaxStreamingBitrate
-            return apiClient.getEndpointInfo().then(function () {
-                const maxBitrate = getSavedMaxStreamingBitrate(
-                    ServerConnections.getApiClient(item.ServerId),
-                    mediaType
-                );
-
-                return player
-                    .getDeviceProfile(item)
-                    .then(function (deviceProfile) {
-                        const mediaOptions = {
-                            maxBitrate,
-                            startPosition,
-                            isPlayback: null,
-                            audioStreamIndex: options.audioStreamIndex,
-                            subtitleStreamIndex: options.subtitleStreamIndex,
-                            startIndex: null,
-                            enableDirectPlay: null,
-                            enableDirectStream: null,
-                            allowVideoStreamCopy: null,
-                            allowAudioStreamCopy: null
-                        };
-
-                        return getPlaybackMediaSource(
-                            player,
-                            apiClient,
-                            deviceProfile,
-                            item,
-                            options.mediaSourceId,
-                            mediaOptions
-                        ).then(function (mediaSource) {
-                            return createStreamInfo(
-                                apiClient,
-                                item.MediaType,
-                                item,
-                                mediaSource,
-                                startPosition,
-                                player,
-                                mediaOptions
-                            );
-                        });
-                    });
-            });
-        };
-
-        self.getPlaybackMediaSources = function (item, options) {
-            options = options || {};
-            const startPosition = options.startPositionTicks || 0;
-            const mediaType = options.mediaType || item.MediaType;
-            // TODO: Remove the true forceLocalPlayer hack
-            const player = getPlayer(item, options, true);
-            const apiClient = ServerConnections.getApiClient(item.ServerId);
-
-            // Call this just to ensure the value is recorded, it is needed with getSavedMaxStreamingBitrate
-            return apiClient.getEndpointInfo().then(function () {
-                const maxBitrate = getSavedMaxStreamingBitrate(
-                    ServerConnections.getApiClient(item.ServerId),
-                    mediaType
-                );
-
-                return player
-                    .getDeviceProfile(item)
-                    .then(function (deviceProfile) {
-                        const mediaOptions = {
-                            maxBitrate,
-                            startPosition,
-                            isPlayback: true,
-                            audioStreamIndex: null,
-                            subtitleStreamIndex: null,
-                            enableDirectPlay: null,
-                            enableDirectStream: null,
-                            allowVideoStreamCopy: null,
-                            allowAudioStreamCopy: null
-                        };
-
-                        return getPlaybackInfo(
-                            player,
-                            apiClient,
-                            item,
-                            deviceProfile,
-                            null,
-                            null,
-                            mediaOptions
-                        ).then(function (playbackInfoResult) {
-                            return playbackInfoResult.MediaSources;
-                        });
-                    });
-            });
-        };
 
         /**
          * @param {object} [requestOptions] The `PlaybackInfo` request options this stream was
@@ -4211,333 +3610,6 @@ export class PlaybackManager {
          * `allowAudioStreamCopy` are client-originated and used to be recovered by string-matching
          * the resulting URL (see `playbackExecutionDecision.ts`).
          */
-        /**
-         * #153-A1: ASYNC because a playback capability is minted before the url is built, never
-         * inside `getUrl`. All three call sites already sit inside a `.then(...)` of the
-         * `PlaybackInfo` round trip, so this adds no new asynchrony to the playback flow - it
-         * only makes the existing boundary the place the credential is obtained.
-         */
-        async function createStreamInfo(
-            apiClient,
-            type,
-            item,
-            mediaSource,
-            startPosition,
-            player,
-            requestOptions
-        ) {
-            let mediaUrl;
-            let contentType;
-            let transcodingOffsetTicks = 0;
-            const playerStartPositionTicks = startPosition;
-            const liveStreamId = mediaSource.LiveStreamId;
-
-            let playMethod = 'Transcode';
-
-            const mediaSourceContainer = (
-                mediaSource.Container || ''
-            ).toLowerCase();
-            let directOptions;
-
-            // #153-A1: the `player.useFullSubtitleUrls` block that used to absolutise every
-            // `DeliveryUrl` here is gone. No player in this repository sets that flag - the only
-            // read of it in the whole tree was this one - so it was a branch that could not run,
-            // and `getTextTracks` now rewrites each url anyway.
-
-            if (type === 'Video' || type === 'Audio') {
-                contentType = getMimeType(
-                    type.toLowerCase(),
-                    mediaSourceContainer
-                );
-
-                if (mediaSource.enableDirectPlay) {
-                    mediaUrl = mediaSource.Path;
-
-                    playMethod = 'DirectPlay';
-                } else if (mediaSource.StreamUrl) {
-                    // Only used for audio
-                    mediaUrl = mediaSource.StreamUrl;
-                    // Use the default playMethod value of Transcode
-                } else if (
-                    mediaSource.SupportsDirectPlay ||
-                    mediaSource.SupportsDirectStream
-                ) {
-                    // #153-A1: a Media capability bound to THIS item, media source AND play
-                    // session, minted here at the asynchronous boundary. There is no ApiKey
-                    // fallback: a refused mint rejects, and the caller's existing
-                    // playback-failure path reports it.
-                    //
-                    // THE PLAY SESSION GOES IN THE URL, and that is load-bearing rather than
-                    // cosmetic. `streamInfo.playSessionId` is read back out of this url with
-                    // `getParam('playSessionId', mediaUrl)`, and it is what the client reports
-                    // every lifecycle event with and what `onPlaybackStopped` hands back. Minted
-                    // under an id the url did not carry, the capability was filed under a play
-                    // session NOTHING ever reports: every `/Sessions/Playing*` call went out with
-                    // an empty `PlaySessionId`, `SessionManager.OnPlaybackStopped` skips
-                    // revocation on an empty one, and the capability went on serving media after
-                    // the playback that minted it had ended. Measured, 206 on a replay after the
-                    // stop; `tests/playbackCredential/directPlayRevocation.spec.ts` is that
-                    // measurement turned into a gate.
-                    const playSessionId = playSessionIdFor(requestOptions);
-                    const mediaCapability = await (
-                        await brokerFor(apiClient)
-                    ).mediaValue(item.Id, mediaSource.Id, playSessionId);
-
-                    directOptions = {
-                        Static: true,
-                        mediaSourceId: mediaSource.Id,
-                        deviceId: apiClient.deviceId(),
-                        PlaySessionId: playSessionId,
-                        playbackCapability: mediaCapability
-                    };
-
-                    if (mediaSource.ETag) {
-                        directOptions.Tag = mediaSource.ETag;
-                    }
-
-                    if (mediaSource.LiveStreamId) {
-                        directOptions.LiveStreamId = mediaSource.LiveStreamId;
-                    }
-
-                    const prefix = type === 'Video' ? 'Videos' : 'Audio';
-                    mediaUrl = apiClient.getUrl(
-                        prefix +
-                            '/' +
-                            item.Id +
-                            '/stream.' +
-                            mediaSourceContainer,
-                        directOptions
-                    );
-
-                    playMethod = mediaSource.SupportsDirectPlay
-                        ? 'DirectPlay'
-                        : 'DirectStream';
-                } else if (mediaSource.SupportsTranscoding) {
-                    // #153-A1: the server built this url with `api_key=`. Same Media capability as
-                    // the direct branch - the HLS children inherit it, because
-                    // `DynamicHlsController` echoes this request's query into every segment uri.
-                    mediaUrl = apiClient.getUrl(
-                        await (await brokerFor(apiClient)).rewriteMedia(
-                            mediaSource.TranscodingUrl,
-                            item.Id,
-                            mediaSource.Id,
-                            requestOptions.playSessionId ?? ''
-                        )
-                    );
-
-                    if (mediaSource.TranscodingSubProtocol === 'hls') {
-                        contentType = 'application/x-mpegURL';
-                    } else {
-                        contentType = getMimeType(
-                            type.toLowerCase(),
-                            mediaSource.TranscodingContainer
-                        );
-
-                        if (
-                            mediaUrl
-                                .toLowerCase()
-                                .indexOf('copytimestamps=true') === -1
-                        ) {
-                            transcodingOffsetTicks = startPosition || 0;
-                        }
-                    }
-                }
-            } else {
-                // All other media types
-                mediaUrl = mediaSource.Path;
-                playMethod = 'DirectPlay';
-            }
-
-            // Fallback (used for offline items)
-            if (!mediaUrl && mediaSource.SupportsDirectPlay) {
-                mediaUrl = mediaSource.Path;
-                playMethod = 'DirectPlay';
-            }
-
-            const resultInfo = {
-                url: mediaUrl,
-                mimeType: contentType,
-                transcodingOffsetTicks: transcodingOffsetTicks,
-                playMethod: playMethod,
-                playerStartPositionTicks: playerStartPositionTicks,
-                item: item,
-                mediaSource: mediaSource,
-                textTracks: await getTextTracks(
-                    apiClient,
-                    item,
-                    mediaSource,
-                    playSessionIdFor(requestOptions)
-                ),
-                mediaType: type,
-                liveStreamId: liveStreamId,
-                playSessionId: getParam('playSessionId', mediaUrl),
-                title: item.Name
-            };
-
-            // The legacy execution state, captured as a typed unit. On the v2 path
-            // applyV2PlaybackUrlToStreamInfo() replaces this wholesale, together with every field it
-            // describes - never field by field (reefin issue #41).
-            resultInfo.executionDecision = buildLegacyExecutionDecision(
-                resultInfo,
-                requestOptions
-            );
-
-            const backdropUrl = getItemBackdropImageUrl(
-                apiClient,
-                item,
-                {},
-                true
-            );
-            if (backdropUrl) {
-                resultInfo.backdropUrl = backdropUrl;
-            }
-
-            return resultInfo;
-        }
-
-        /**
-         * #153-A1: ASYNC. Every external subtitle's `DeliveryUrl` is built by the SERVER with
-         * `?ApiKey=` already appended (`StreamInfo.GetSubtitleStreamInfo`), so this is a
-         * server-emitted family: the client consumes it verbatim and has to rewrite it.
-         */
-        async function getTextTracks(
-            apiClient,
-            item,
-            mediaSource,
-            playSessionId
-        ) {
-            const subtitleStreams = mediaSource.MediaStreams.filter(
-                function (s) {
-                    return s.Type === 'Subtitle';
-                }
-            );
-
-            const textStreams = subtitleStreams.filter(function (s) {
-                return s.DeliveryMethod === 'External';
-            });
-
-            const tracks = [];
-
-            for (let i = 0, length = textStreams.length; i < length; i++) {
-                const textStream = textStreams[i];
-                let textStreamUrl;
-
-                if (itemHelper.isLocalItem(item)) {
-                    textStreamUrl = textStream.Path;
-                } else if (textStream.IsExternalUrl) {
-                    // Someone else's server entirely; this client has no credential for it and
-                    // must not attach one.
-                    textStreamUrl = textStream.DeliveryUrl;
-                } else {
-                    textStreamUrl = apiClient.getUrl(
-                        await (await brokerFor(apiClient)).rewriteSubtitle(
-                            textStream.DeliveryUrl,
-                            item.Id,
-                            mediaSource.Id,
-                            playSessionId
-                        )
-                    );
-                }
-
-                tracks.push({
-                    url: textStreamUrl,
-                    language: textStream.Language || 'und',
-                    isDefault:
-                        textStream.Index ===
-                        mediaSource.DefaultSubtitleStreamIndex,
-                    index: textStream.Index,
-                    format: textStream.Codec
-                });
-            }
-
-            return tracks;
-        }
-
-        function getPlaybackMediaSource(
-            player,
-            apiClient,
-            deviceProfile,
-            item,
-            mediaSourceId,
-            options
-        ) {
-            options.isPlayback = true;
-
-            return getPlaybackInfo(
-                player,
-                apiClient,
-                item,
-                deviceProfile,
-                mediaSourceId,
-                null,
-                options
-            ).then(function (playbackInfoResult) {
-                if (validatePlaybackInfoResult(self, playbackInfoResult)) {
-                    // #153-A1: carry the play session forward on the same options object
-                    // `createStreamInfo` is called with, so the capability can bind to it.
-                    options.playSessionId = playbackInfoResult.PlaySessionId;
-
-                    return getOptimalMediaSource(
-                        apiClient,
-                        item,
-                        playbackInfoResult.MediaSources
-                    ).then(function (mediaSource) {
-                        if (mediaSource) {
-                            if (
-                                mediaSource.RequiresOpening &&
-                                !mediaSource.LiveStreamId
-                            ) {
-                                options.audioStreamIndex = null;
-                                options.subtitleStreamIndex = null;
-
-                                return getLiveStream(
-                                    player,
-                                    apiClient,
-                                    item,
-                                    playbackInfoResult.PlaySessionId,
-                                    deviceProfile,
-                                    mediaSource,
-                                    options
-                                ).then(function (openLiveStreamResult) {
-                                    return supportsDirectPlay(
-                                        apiClient,
-                                        item,
-                                        openLiveStreamResult.MediaSource
-                                    ).then(function (result) {
-                                        openLiveStreamResult.MediaSource.enableDirectPlay =
-                                            result;
-                                        return openLiveStreamResult.MediaSource;
-                                    });
-                                });
-                            } else {
-                                if (item.AlbumId != null) {
-                                    return apiClient
-                                        .getItem(
-                                            apiClient.getCurrentUserId(),
-                                            item.AlbumId
-                                        )
-                                        .then(function (result) {
-                                            mediaSource.albumNormalizationGain =
-                                                result.NormalizationGain;
-                                            return mediaSource;
-                                        });
-                                }
-                                return mediaSource;
-                            }
-                        } else {
-                            showPlaybackInfoErrorMessage(
-                                self,
-                                `PlaybackError.${MediaError.NO_MEDIA_ERROR}`
-                            );
-                            return Promise.reject();
-                        }
-                    });
-                } else {
-                    return Promise.reject();
-                }
-            });
-        }
-
         function getPlayer(item, playOptions, forceLocalPlayers) {
             const serverItem = isServerItem(item);
             return getAutomaticPlayers(self, forceLocalPlayers).filter(
@@ -4815,25 +3887,11 @@ export class PlaybackManager {
                 player && !enableLocalPlaylistManagement(player);
 
             if (queueDirectToPlayer) {
-                const apiClient = ServerConnections.getApiClient(
-                    items[0].ServerId
-                );
-
-                player.getDeviceProfile(items[0]).then(function (profile) {
-                    setStreamUrls(
-                        items,
-                        profile,
-                        self.getMaxStreamingBitrate(player),
-                        apiClient,
-                        0
-                    ).then(function () {
-                        if (mode === 'next') {
-                            player.queueNext(items);
-                        } else {
-                            player.queue(items);
-                        }
-                    });
-                });
+                if (mode === 'next') {
+                    player.queueNext(items);
+                } else {
+                    player.queue(items);
+                }
 
                 return;
             }
@@ -5072,6 +4130,12 @@ export class PlaybackManager {
             if (playerData.softwareRecovery) {
                 // The failed stream is already being replaced. Anything more it reports is the
                 // same failure, and must neither start a second reload nor end the first.
+                return;
+            }
+
+            if (playerData.sessionReplan && !error.streamInfo) {
+                // The stream reporting belongs to a session released for a re-plan in flight:
+                // its segments are gone on purpose. Not an error of this playback.
                 return;
             }
 
@@ -5969,6 +5033,8 @@ export class PlaybackManager {
     }
 
     stop(player) {
+        // A library item still being planned through Playback/Sessions is cancelled; its session is released.
+        this._sessionMediaAbort?.abort();
         player = player || this._currentPlayer;
         if (player) {
             if (enableLocalPlaylistManagement(player)) {

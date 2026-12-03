@@ -1,5 +1,7 @@
 import React, { type FC, type ReactNode, type Ref } from 'react';
 
+import { SectionTitle } from '../SectionTitle/SectionTitle';
+
 import './MediaShelf.scss';
 
 /**
@@ -11,6 +13,8 @@ export type MediaShelfDensity = 'compact' | 'comfortable' | 'spacious';
 
 export interface MediaShelfProps {
     title: string;
+    /** `lang` of the title when it is not in the interface language (a theme text slot's fallback). */
+    titleLang?: string;
     /** Renders a "view all" link next to the title when set. */
     viewAllHref?: string;
     /** Label for the "view all" link; required together with `viewAllHref`. */
@@ -23,6 +27,8 @@ export interface MediaShelfProps {
     id?: string;
     /** The horizontal scroll container, for a route that saves and restores a row's offset. */
     scrollerRef?: Ref<HTMLDivElement>;
+    /** `list` when the children are `role=listitem` slots carrying their place in the set. */
+    scrollerRole?: 'group' | 'list';
 }
 
 /**
@@ -33,13 +39,15 @@ export interface MediaShelfProps {
  */
 export const MediaShelf: FC<MediaShelfProps> = ({
     title,
+    titleLang,
     viewAllHref,
     viewAllLabel,
     density = 'comfortable',
     children,
     className,
     id,
-    scrollerRef
+    scrollerRef,
+    scrollerRole = 'group'
 }) => {
     const classes = ['rf-media-shelf', className].filter(Boolean).join(' ');
     const headingId = id ? `${id}-heading` : undefined;
@@ -47,19 +55,24 @@ export const MediaShelf: FC<MediaShelfProps> = ({
     return (
         <section className={classes} data-rf-slot='media-shelf' id={id}>
             <div className='rf-media-shelf__header'>
-                <h2 className='rf-media-shelf__title' id={headingId}>
+                <SectionTitle
+                    className='rf-media-shelf__title'
+                    id={headingId}
+                    lang={titleLang}
+                >
                     {title}
-                </h2>
+                </SectionTitle>
                 {viewAllHref && viewAllLabel && (
                     <a className='rf-media-shelf__view-all' href={viewAllHref}>
                         {viewAllLabel}
                     </a>
                 )}
             </div>
+            {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: `group` and `list` both take a name */}
             <div
                 ref={scrollerRef}
                 className={`rf-media-shelf__scroller rf-media-shelf__scroller--${density}`}
-                role='group'
+                role={scrollerRole}
                 aria-labelledby={headingId}
             >
                 {children}

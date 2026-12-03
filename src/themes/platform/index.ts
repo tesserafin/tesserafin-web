@@ -9,16 +9,29 @@ export type {
     HomeRecipe,
     HomeSection,
     HomeShelfDensity,
+    ItemDetailsControls,
+    ItemDetailsFacts,
     ItemDetailsHero,
+    ItemDetailsPeople,
     ItemDetailsRecipe,
     ItemDetailsSection,
     LibraryCardAspect,
     LibraryFilterPresentation,
     LibraryLayout,
     LibraryRecipe,
+    GridContext,
+    GridItemSize,
+    GridPresentation,
+    HeaderPresentation,
     MediaCardPresentation,
+    MediaCardTitleLines,
+    NavigationLabels,
+    NavigationPosition,
     NavigationPresentation,
+    NavigationShell,
+    NavigationTabs,
     PageRecipes,
+    SectionTitlePresentation,
     SurfacePresentation,
     ThemeAssetRole,
     ThemeCapability,
@@ -29,18 +42,36 @@ export type {
     ThemePresentation,
     ThemeProfileName,
     ThemeRendererDeclaration,
+    TextSlotId,
+    ThemeText,
+    ThemeTextSlots,
     ThemeTokensPartial,
     WebRendererDeclaration
 } from './contract';
 export {
+    GRID_CONTEXTS,
+    GRID_ITEM_SIZES,
     HOME_SECTIONS,
     HOME_SHELF_DENSITIES,
+    ITEM_DETAILS_CONTROLS,
+    ITEM_DETAILS_FACTS,
     ITEM_DETAILS_HEROES,
+    ITEM_DETAILS_PEOPLE,
     ITEM_DETAILS_SECTIONS,
     LIBRARY_CARD_ASPECTS,
     LIBRARY_FILTER_PRESENTATIONS,
     LIBRARY_LAYOUTS,
+    MEDIA_CARD_TITLE_LINES,
+    NAVIGATION_LABELS,
+    NAVIGATION_POSITIONS,
+    NAVIGATION_SHELLS,
+    NAVIGATION_TABS,
     PAGE_BACKDROPS,
+    SECTION_TITLE_ALIGNS,
+    SECTION_TITLE_CASES,
+    SECTION_TITLE_SIZES,
+    SECTION_TITLE_SPACINGS,
+    SECTION_TITLE_WEIGHTS,
     THEME_CAPABILITIES,
     THEME_CONTRACT_VERSION,
     WEB_RENDERER_CAPABILITIES
@@ -58,11 +89,11 @@ export {
 
 export { getManifestForThemeId, MANIFEST_THEME_IDS } from './manifests';
 
+export { loadAppliedPresentation } from './localPresentation';
 export {
     clearAppliedPresentation,
-    loadAppliedPresentation,
     saveAppliedPresentation
-} from './localPresentation';
+} from './localPresentationWrite';
 
 export type {
     ThemeValidationCode,
@@ -75,3 +106,18 @@ export {
     validateManifest,
     validateThemePackage
 } from './validateManifest';
+
+export {
+    HEADER_BRAND_LABELS,
+    HEADER_BRAND_SHOWS,
+    HEADER_BRAND_SIZES,
+    HEADER_DENSITIES,
+    HEADER_NAV_STYLES,
+    HEADER_REST_MATERIALS,
+    HEADER_SCROLLED_MATERIALS,
+    HEADER_SEPARATORS,
+    HEADER_SHAPES,
+    PLATFORM_DEFAULT_HEADER,
+    resolveHeader
+} from './headerRecipe';
+export type { ResolvedHeader } from './headerRecipe';

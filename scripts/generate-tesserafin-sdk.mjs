@@ -94,21 +94,10 @@ export const PROVENANCE_SCHEMA_VERSION = 2;
 export const TRANSFORM_VERSION = 1;
 
 /** The one server repository whose canonical contract this SDK may be generated from. */
-export const SERVER_REPOSITORY = 'tesserafin-project/tesserafin';
+export const SERVER_REPOSITORY = 'tesserafin/tesserafin';
 
 /** Repository-relative root the generated-file manifest covers. Nothing under it is excluded. */
 export const GENERATED_MANIFEST_ROOT = 'src/lib/tesserafin-sdk/generated';
-
-/**
- * Template overrides for the `typescript-axios` generator (#226).
- *
- * openapi-generator resolves every template from this directory FIRST and falls back to its own
- * built-in copy for each file absent here, so only the one template that needs correcting is
- * vendored. `scripts/verify-openapi-templates.mjs` fails if the vendored copy differs from the
- * generator's built-in template by anything other than the single intended hunk, so the override
- * cannot silently drift as the pinned generator version moves.
- */
-const TEMPLATE_DIR = join(__dirname, 'openapi-templates', 'typescript-axios');
 
 /**
  * Path of the canonical contract *inside* the `reefin` server repo. This is the file the server
@@ -792,9 +781,6 @@ function runGenerator() {
             PINNED_SPEC_PATH,
             '--generator-name',
             'typescript-axios',
-            // See TEMPLATE_DIR: overrides only, with built-in fallback per file.
-            '--template-dir',
-            TEMPLATE_DIR,
             '--output',
             GENERATED_DIR,
             '--additional-properties',
@@ -811,16 +797,6 @@ function runGenerator() {
         ],
         { cwd: REPO_ROOT, stdio: 'inherit' }
     );
-
-    // Validate the vendored template override against the generator's own copy. This runs AFTER
-    // the generator, on purpose: the pinned jar is downloaded lazily on first use, so before this
-    // point it may simply not exist yet. Running it here makes the check impossible to skip -
-    // every regeneration, including the one `verify:tesserafin-sdk-fresh` performs (and therefore
-    // the server's SDK Provenance gate), has to satisfy it.
-    execFileSync('node', [join(__dirname, 'verify-openapi-templates.mjs')], {
-        cwd: REPO_ROOT,
-        stdio: 'inherit'
-    });
 }
 
 /** Removes generator boilerplate irrelevant to a committed-in-app SDK, and dead lint headers. */
