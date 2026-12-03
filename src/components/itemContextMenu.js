@@ -1,8 +1,8 @@
 import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 
 import { AppFeature } from 'constants/appFeature';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import browser from '../scripts/browser';
 import { copy } from '../scripts/clipboard';
@@ -445,7 +445,7 @@ function executeCommand(item, id, options) {
     const itemId = item.Id;
     const serverId = item.ServerId;
     const apiClient = ServerConnections.getApiClient(serverId);
-    const api = ServerConnections.getApi(serverId);
+    const api = ServerConnections.getTesserafinApi(serverId);
 
     return new Promise(function (resolve, reject) {
         switch (id) {
@@ -483,7 +483,7 @@ function executeCommand(item, id, options) {
                 break;
             case 'download':
                 import('../scripts/fileDownloader').then((fileDownloader) => {
-                    const url = getLibraryApi(api).getDownloadUrl({ itemId });
+                    const url = getItemDownloadUrl(api, { itemId });
                     fileDownloader.download([
                         {
                             url,
@@ -504,9 +504,9 @@ function executeCommand(item, id, options) {
                             const downloads = items
                                 .filter((i) => i.CanDownload)
                                 .map((i) => {
-                                    const url = getLibraryApi(
-                                        api
-                                    ).getDownloadUrl({ itemId: i.Id });
+                                    const url = getItemDownloadUrl(api, {
+                                        itemId: i.Id
+                                    });
                                     return {
                                         url,
                                         item: i,
@@ -563,7 +563,7 @@ function executeCommand(item, id, options) {
                 break;
             }
             case 'copy-stream': {
-                const downloadHref = getLibraryApi(api).getDownloadUrl({
+                const downloadHref = getItemDownloadUrl(api, {
                     itemId
                 });
                 copy(downloadHref)

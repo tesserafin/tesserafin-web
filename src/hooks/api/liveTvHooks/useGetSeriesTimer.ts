@@ -11,7 +11,7 @@ const getSeriesTimer = async (
     params: LiveTvApiGetSeriesTimerRequest,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api } = apiContext;
+    const { api } = apiContext;
 
     if (!api) throw new Error('[getSeriesTimer] No API instance available');
 
@@ -30,8 +30,7 @@ export const getSeriesTimerQuery = (
     queryOptions({
         queryKey: ['SeriesTimer', params.timerId],
         queryFn: ({ signal }) => getSeriesTimer(apiContext, params, { signal }),
-        enabled:
-            !!apiContext.reefinApi && !!apiContext.user?.Id && !!params.timerId
+        enabled: !!apiContext.api && !!apiContext.user?.Id && !!params.timerId
     });
 
 export const useGetSeriesTimer = (

@@ -11,7 +11,7 @@ const getDownload = async (
     params: LibraryApiGetDownloadRequest,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = apiContext;
+    const { api, user } = apiContext;
 
     if (!api) throw new Error('[getDownload] No API instance available');
     if (!user?.Id) throw new Error('[getDownload] No User ID provided');
@@ -31,8 +31,7 @@ export const getDownloadQuery = (
     queryOptions({
         queryKey: ['Download', params.itemId],
         queryFn: ({ signal }) => getDownload(apiContext, params, { signal }),
-        enabled:
-            !!apiContext.reefinApi && !!apiContext.user?.Id && !!params.itemId
+        enabled: !!apiContext.api && !!apiContext.user?.Id && !!params.itemId
     });
 
 export const useGetDownload = (params: LibraryApiGetDownloadRequest) => {

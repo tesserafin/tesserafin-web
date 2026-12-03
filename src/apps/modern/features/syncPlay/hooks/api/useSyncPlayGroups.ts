@@ -17,7 +17,7 @@ const fetchSyncPlayGroups = async (
 };
 
 export const useSyncPlayGroups = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     return useQuery({
         queryKey: QUERY_KEY,
         queryFn: ({ signal }) => fetchSyncPlayGroups(api!, { signal }),

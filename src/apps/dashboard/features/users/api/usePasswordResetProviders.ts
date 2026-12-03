@@ -15,12 +15,11 @@ const fetchPasswordResetProviders = async (
 };
 
 export const usePasswordResetProviders = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['PasswordResetProviders'],
-        queryFn: ({ signal }) =>
-            fetchPasswordResetProviders(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchPasswordResetProviders(api!, { signal }),
+        enabled: !!api
     });
 };

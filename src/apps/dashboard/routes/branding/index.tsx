@@ -32,7 +32,7 @@ import Page from 'components/Page';
 import { SPLASHSCREEN_URL } from 'constants/branding';
 import { useApi } from 'hooks/useApi';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
 
@@ -78,7 +78,7 @@ export const loader = async () => {
 };
 
 export const Component = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     const navigation = useNavigation();
     const actionData = useActionData() as ActionData | undefined;
     const isSubmitting = navigation.state === 'submitting';

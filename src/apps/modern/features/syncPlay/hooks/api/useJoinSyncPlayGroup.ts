@@ -8,7 +8,7 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useSyncPlayGroups';
 
 export const useJoinSyncPlayGroup = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (joinGroup: SyncPlayApiSyncPlayJoinGroupRequest) =>

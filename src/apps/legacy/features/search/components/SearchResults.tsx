@@ -85,7 +85,7 @@ const SearchResults: FC<SearchResultsProps> = ({
         collectionType,
         query?.trim()
     );
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     const { getActions, onContextMenu, runCommand } = useSearchCardActions();
     const selection = useSearchSelection();
     const density = usePresentation().page.home.shelfDensity;

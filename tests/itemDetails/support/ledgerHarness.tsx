@@ -145,7 +145,6 @@ export const libraryApiRef: { current: Record<string, unknown> } = {
 export const serverConnections = {
     getApiClient: vi.fn(),
     currentApiClient: vi.fn(),
-    getApi: vi.fn(),
     getTesserafinApi: vi.fn()
 };
 
@@ -258,7 +257,6 @@ export async function mountForLedger(
     libraryApiRef.current = api.libraryApi;
     serverConnections.getApiClient.mockReturnValue(api.apiClient);
     serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-    serverConnections.getApi.mockReturnValue({});
     serverConnections.getTesserafinApi.mockReturnValue({});
 
     const { default: ItemDetailsPage } = await import(

@@ -26,7 +26,7 @@ const CardContent: FC<CardContentProps> = ({
     blurhash,
     forceName
 }) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     const cardContentClass = classNames(
         'cardContent',

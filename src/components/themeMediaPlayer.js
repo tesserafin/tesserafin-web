@@ -3,7 +3,7 @@ import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
 import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 
 import { getItemQuery } from 'hooks/useItem';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import { ItemKind } from 'types/base/models/item-kind';
 import Events from 'utils/events.ts';

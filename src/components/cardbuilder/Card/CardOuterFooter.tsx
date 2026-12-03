@@ -22,7 +22,7 @@ const CardOuterFooter: FC<CardOuterFooterProps> = ({
     imgUrl,
     forceName
 }) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     const logoInfo = getCardLogoUrl(item, api, cardOptions);
     const logoUrl = logoInfo.logoUrl;
 

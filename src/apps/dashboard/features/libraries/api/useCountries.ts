@@ -13,11 +13,11 @@ const fetchCountries = async (
 };
 
 export const useCountries = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['Countries'],
-        queryFn: ({ signal }) => fetchCountries(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchCountries(api!, { signal }),
+        enabled: !!api
     });
 };

@@ -1,7 +1,7 @@
 import escapeHtml from 'escape-html';
 
 import { ItemAction } from 'constants/itemAction';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 import inputManager from '../../scripts/inputManager';

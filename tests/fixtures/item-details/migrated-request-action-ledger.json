@@ -137,13 +137,13 @@
             "note": "#138 M2. The assignment dialog behind btnContentPacks: getContentPacks / getContentPacksForItem, addContentPackItem / removeContentPackItem. Dynamically imported at click time, so it is not in this route's chunk, and unreachable without the capability above."
         },
         {
-            "module": "lib/jellyfin-apiclient",
+            "module": "lib/serverConnections",
             "classification": "OUTWARD_API",
             "surface": "legacy",
             "note": "ServerConnections \u2014 the legacy apiClient and the SDK Api for this route"
         },
         {
-            "module": "@jellyfin/sdk/lib/utils/api/library-api",
+            "module": "lib/tesserafin-sdk/downloadUrl",
             "classification": "OUTWARD_API",
             "surface": "sdk",
             "note": "getDownloadUrl"
@@ -155,7 +155,7 @@
             "note": "getItemCollections"
         },
         {
-            "module": "@jellyfin/sdk/lib/websocket",
+            "module": "lib/tesserafin-sdk/serverMessages",
             "classification": "OUTWARD_API",
             "surface": "legacy",
             "note": "names the UserDataChanged subscription"

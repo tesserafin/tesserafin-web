@@ -2,7 +2,7 @@ import DOMPurify from 'dompurify';
 import markdownIt from 'markdown-it';
 
 import { AppFeature } from 'constants/appFeature';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import { appHost } from 'components/apphost';
 import appSettings from 'scripts/settings/appSettings';
@@ -351,7 +351,7 @@ export default function (view, params) {
         const apiClient = getApiClient();
 
         apiClient
-            .getQuickConnect('Enabled')
+            .getQuickConnectEnabled()
             .then((enabled) => {
                 if (enabled === true) {
                     view.querySelector('.btnQuick').classList.remove('hide');

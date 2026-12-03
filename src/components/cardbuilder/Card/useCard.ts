@@ -22,7 +22,7 @@ interface UseCardProps {
 }
 
 function useCard({ item, cardOptions }: UseCardProps) {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     const action = resolveAction({
         defaultAction: cardOptions.action ?? ItemAction.Link,
         isFolder: item.IsFolder ?? false,

@@ -2,7 +2,7 @@ import { type SessionInfoDto } from 'lib/tesserafin-sdk';
 import itemHelper from 'components/itemHelper';
 import formatDistanceToNow from 'date-fns/formatDistanceToNow';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { getLocaleWithSuffix } from 'utils/dateFnsLocale';
 
 type NowPlayingInfo = {

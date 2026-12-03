@@ -49,7 +49,7 @@ const fetchGetItems = async (
     parametersOptions: LibraryApiGetItemsRequest,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const libraryApi = await loadLibraryApi(api);
         const response = await libraryApi.getItems(
@@ -83,7 +83,7 @@ export const useGetItems = (parametersOptions: LibraryApiGetItemsRequest) => {
         gcTime: isRandom ? Infinity : undefined,
         refetchOnMount: isRandom ? false : undefined,
         refetchOnWindowFocus: isRandom ? false : undefined,
-        enabled: !!currentApi.reefinApi && !!currentApi.user?.Id
+        enabled: !!currentApi.api && !!currentApi.user?.Id
     });
 };
 
@@ -93,7 +93,7 @@ const fetchGetGenres = async (
     parentId: ParentId,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const genreApi = await loadGenreApi(api);
         const response = await genreApi.getGenres(
@@ -119,7 +119,7 @@ export const useGetGenres = (itemType: BaseItemKind[], parentId: ParentId) => {
         queryKey: ['Genres', parentId],
         queryFn: ({ signal }) =>
             fetchGetGenres(currentApi, itemType, parentId, { signal }),
-        enabled: !!currentApi.reefinApi && !!currentApi.user?.Id && !!parentId
+        enabled: !!currentApi.api && !!currentApi.user?.Id && !!parentId
     });
 };
 
@@ -129,7 +129,7 @@ const fetchGetStudios = async (
     itemType: BaseItemKind[],
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const studioApi = await loadStudioApi(api);
         const response = await studioApi.getStudios(
@@ -160,10 +160,7 @@ export const useGetStudios = (parentId: ParentId, itemType: BaseItemKind[]) => {
         queryFn: ({ signal }) =>
             fetchGetStudios(currentApi, parentId, itemType, { signal }),
         enabled:
-            !!currentApi.reefinApi &&
-            !!currentApi.user?.Id &&
-            !!parentId &&
-            !isLivetv
+            !!currentApi.api && !!currentApi.user?.Id && !!parentId && !isLivetv
     });
 };
 
@@ -173,7 +170,7 @@ const fetchGetQueryFiltersLegacy = async (
     itemType: BaseItemKind[],
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const filterApi = await loadFilterApi(api);
         const response = await filterApi.getQueryFiltersLegacy(
@@ -203,10 +200,7 @@ export const useGetQueryFiltersLegacy = (
                 signal
             }),
         enabled:
-            !!currentApi.reefinApi &&
-            !!currentApi.user?.Id &&
-            !!parentId &&
-            !isLivetv
+            !!currentApi.api && !!currentApi.user?.Id && !!parentId && !isLivetv
     });
 };
 
@@ -218,7 +212,7 @@ const fetchGetItemsViewByType = async (
     libraryViewSettings: LibraryViewSettings,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const isFavorite =
             libraryViewSettings.Filters?.Status?.includes(
@@ -445,7 +439,7 @@ export const useGetItemsViewByType = (
             ),
         refetchOnWindowFocus: false,
         enabled:
-            !!currentApi.reefinApi &&
+            !!currentApi.api &&
             !!currentApi.user?.Id &&
             viewType &&
             [
@@ -478,7 +472,7 @@ const fetchPlaylistsMoveItem = async (
     currentApi: TesserafinApiContext,
     requestParameters: PlaylistApiMoveItemRequest
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const playlistApi = await loadPlaylistApi(api);
         const response = await playlistApi.moveItem({
@@ -549,7 +543,7 @@ const fetchGetGroupsUpcomingEpisodes = async (
     parentId: ParentId,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const showApi = await loadShowApi(api);
         const response = await showApi.getUpcomingEpisodes(
@@ -581,7 +575,7 @@ export const useGetGroupsUpcomingEpisodes = (parentId: ParentId) => {
         queryKey: ['GroupsUpcomingEpisodes', parentId],
         queryFn: ({ signal }) =>
             fetchGetGroupsUpcomingEpisodes(currentApi, parentId, { signal }),
-        enabled: !!currentApi.reefinApi && !!currentApi.user?.Id && !!parentId
+        enabled: !!currentApi.api && !!currentApi.user?.Id && !!parentId
     });
 };
 
@@ -595,7 +589,7 @@ const fetchUpdateFavoriteStatus = async (
     itemId: string,
     isFavorite: boolean
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const userDataApi = await loadUserDataApi(api);
         if (isFavorite) {
@@ -632,7 +626,7 @@ const fetchUpdatePlayedState = async (
     itemId: string,
     isPlayed: boolean
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         const userDataApi = await loadUserDataApi(api);
         if (isPlayed) {
@@ -726,7 +720,7 @@ const fetchGetTimers = async (
     indexByDate?: boolean,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api } = currentApi;
+    const { api } = currentApi;
     if (api) {
         const liveTvApi = await loadLiveTvApi(api);
         const response = await liveTvApi.getTimers(
@@ -755,7 +749,7 @@ export const useGetTimers = (
         queryFn: ({ signal }) =>
             fetchGetTimers(currentApi, indexByDate, { signal }),
         enabled:
-            !!currentApi.reefinApi &&
+            !!currentApi.api &&
             !!currentApi.user?.Id &&
             isUpcomingRecordingsEnabled
     });
@@ -767,7 +761,7 @@ const fetchGetSectionItems = async (
     section: Section,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api, user } = currentApi;
+    const { api, user } = currentApi;
     if (api && user?.Id) {
         let response;
         switch (section.apiMethod) {
@@ -1028,7 +1022,7 @@ export const useGetSuggestionSectionsWithItems = (
                 suggestionSectionType,
                 { signal }
             ),
-        enabled: !!currentApi.reefinApi && !!currentApi.user?.Id && !!parentId
+        enabled: !!currentApi.api && !!currentApi.user?.Id && !!parentId
     });
 };
 
@@ -1048,6 +1042,6 @@ export const useGetProgramsSectionsWithItems = (
                 programSectionType,
                 { signal }
             ),
-        enabled: !!currentApi.reefinApi && !!currentApi.user?.Id
+        enabled: !!currentApi.api && !!currentApi.user?.Id
     });
 };

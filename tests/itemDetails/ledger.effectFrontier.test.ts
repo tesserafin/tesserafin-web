@@ -156,15 +156,14 @@ describe('migrated Item Details ledger — the effect frontier is classified', (
      * request would be one nobody had to declare.
      */
     it('the legacy API client is reached from the adapter and nowhere else', () => {
-        const reachedFrom = imported.get('lib/jellyfin-apiclient') ?? [];
+        const reachedFrom = imported.get('lib/serverConnections') ?? [];
         expect(reachedFrom).toEqual([
             'src/apps/modern/features/details/adapters/itemDetailsApi.ts'
         ]);
     });
 
     it('the SDK library API is reached from the adapter and nowhere else', () => {
-        const reachedFrom =
-            imported.get('@jellyfin/sdk/lib/utils/api/library-api') ?? [];
+        const reachedFrom = imported.get('lib/tesserafin-sdk/httpApis') ?? [];
         expect(reachedFrom).toEqual([
             'src/apps/modern/features/details/adapters/itemDetailsApi.ts'
         ]);

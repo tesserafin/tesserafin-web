@@ -31,7 +31,7 @@ const ListImageContainer: FC<ListImageContainerProps> = ({
     clickEntireItem,
     downloadWidth
 }) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     const { getMediaSourceIndicator, getProgressBar, getPlayedIndicator } =
         useIndicator(item);
     const imgInfo =

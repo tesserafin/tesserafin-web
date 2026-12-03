@@ -34,7 +34,7 @@ const createApiClientStub = () =>
             get: (target: Record<string, unknown>, prop: string | symbol) => {
                 if (prop in target) return target[prop as string];
                 if (typeof prop === 'symbol') return undefined;
-                // Private members such as `_sdk`/`_tesserafinSdk` are assigned with `??=`
+                // Private members such as `_sdk`/`api` are assigned with `??=`
                 // and must stay undefined until then; everything else is called as a method.
                 if (prop.startsWith('_')) return undefined;
                 const method = vi.fn();
@@ -50,16 +50,8 @@ const createApiClientStub = () =>
 
 const createApiClient = vi.fn(() => createApiClientStub());
 
-vi.mock('utils/jellyfin-apiclient/createApiClient', () => ({
+vi.mock('utils/serverApi/createApiClient', () => ({
     createApiClient: () => createApiClient()
-}));
-
-const toApi = vi.fn(() => ({ update: vi.fn() }));
-const toTesserafinApi = vi.fn(() => ({ update: vi.fn() }));
-
-vi.mock('utils/jellyfin-apiclient/compat', () => ({
-    toApi: () => toApi(),
-    toTesserafinApi: () => toTesserafinApi()
 }));
 
 const SERVER_ID = 'server-under-test';
@@ -115,11 +107,9 @@ describe('ConnectionManager minimum server version', () => {
     beforeEach(() => {
         ajax.mockReset();
         createApiClient.mockClear();
-        toApi.mockClear();
-        toTesserafinApi.mockClear();
     });
 
-    it('reuses one API client and both SDK wrappers across repeated lookups', async () => {
+    it('reuses one connection across repeated lookups', async () => {
         const connectionManager = await createConnectionManager();
         const server = manualServer();
         const first = connectionManager._getOrAddApiClient(
@@ -134,8 +124,7 @@ describe('ConnectionManager minimum server version', () => {
             expect(next).toBe(first);
         }
         expect(createApiClient).toHaveBeenCalledTimes(1);
-        expect(toApi).toHaveBeenCalledTimes(1);
-        expect(toTesserafinApi).toHaveBeenCalledTimes(1);
+
         expect(ajax).not.toHaveBeenCalled();
     });
 

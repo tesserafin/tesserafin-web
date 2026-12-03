@@ -32,7 +32,7 @@ export const getRecordingsQuery = (
     });
 
 export const useRecordings = (params?: LiveTvApiGetRecordingsRequest) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getRecordingsQuery(api, {
             ...params,

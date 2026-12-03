@@ -13,11 +13,11 @@ const fetchParentalRatings = async (
 };
 
 export const useParentalRatings = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['ParentalRatings'],
-        queryFn: ({ signal }) => fetchParentalRatings(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchParentalRatings(api!, { signal }),
+        enabled: !!api
     });
 };

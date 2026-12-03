@@ -8,7 +8,7 @@ const fetchQuickConnectEnabled = async (
     apiContext: TesserafinApiContext,
     options?: AxiosRequestConfig
 ) => {
-    const { reefinApi: api } = apiContext;
+    const { api } = apiContext;
     if (!api) throw new Error('No API instance available');
 
     const authenticationApi = await loadAuthenticationApi(api);

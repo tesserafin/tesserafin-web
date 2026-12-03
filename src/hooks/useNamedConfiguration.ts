@@ -25,7 +25,7 @@ const fetchNamedConfiguration = async (
 export const useNamedConfiguration = <ConfigType = NamedConfiguration>(
     key: string
 ) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: [QUERY_KEY, key],

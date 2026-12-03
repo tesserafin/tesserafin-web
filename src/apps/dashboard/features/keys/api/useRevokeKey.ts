@@ -9,11 +9,11 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useApiKeys';
 
 export const useRevokeKey = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: AuthenticationApiRevokeKeyRequest) =>
-            getAuthenticationApi(reefinApi!).revokeKey(params),
+            getAuthenticationApi(api!).revokeKey(params),
         onSuccess: () => {
             void queryClient.invalidateQueries({
                 queryKey: [QUERY_KEY]

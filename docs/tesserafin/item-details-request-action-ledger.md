@@ -58,7 +58,7 @@ persisted recipe and one mixing valid and invalid fields — and asserts the req
 
 | Surface | What it is |
 | --- | --- |
-| `legacy` | the jellyfin-apiclient instance returned by ServerConnections, reached only through adapters/itemDetailsApi.ts |
+| `legacy` | the connection returned by ServerConnections, reached only through adapters/itemDetailsApi.ts |
 | `sdk` | loadLibraryApi(api) from the generated Tesserafin client |
 | `sdk.userData` | loadUserDataApi(api) from the generated Tesserafin client, reached through hooks/useFetchItems |
 | `service.playbackManager` | components/playback/playbackmanager |
@@ -1898,12 +1898,12 @@ nothing imports any more.
 
 | Module | Classification | Surface | Note |
 | --- | --- | --- | --- |
-| `lib/jellyfin-apiclient` | `OUTWARD_API` | `legacy` | ServerConnections — the legacy apiClient and the SDK Api for this route |
+| `lib/serverConnections` | `OUTWARD_API` | `legacy` | ServerConnections — the legacy apiClient and the SDK Api for this route |
 | `apps/modern/features/contentPacks/hooks/useContentPackManagement` | `CAPABILITY` | — | #138 M2. `UserPolicy.EnableContentPackManagement`, read from the session. A policy read; it issues no request. |
 | `apps/modern/features/contentPacks/components/ContentPackAssignment` | `OUTWARD_MUTATION` | `sdk.contentPacks` | #138 M2. The assignment dialog behind `btnContentPacks`. Dynamically imported at click time, so it is not in this route's chunk, and unreachable without the capability above. |
-| `@jellyfin/sdk/lib/utils/api/library-api` | `OUTWARD_API` | `sdk` | getDownloadUrl |
+| `lib/tesserafin-sdk/downloadUrl` | `OUTWARD_API` | `sdk` | getDownloadUrl |
 | `lib/tesserafin-sdk/httpApis` | `OUTWARD_API` | `sdk` | getItemCollections |
-| `@jellyfin/sdk/lib/websocket` | `OUTWARD_API` | `legacy` | names the UserDataChanged subscription |
+| `lib/tesserafin-sdk/serverMessages` | `OUTWARD_API` | `legacy` | names the UserDataChanged subscription |
 | `components/playback/playbackmanager` | `OUTWARD_SERVICE` | `service.playbackManager` | play, replay, instantMix, shuffle, playTrailers; also the canPlay/getSupportedCommands capability gates |
 | `components/itemContextMenu` | `OUTWARD_SERVICE` | `service.itemContextMenu` | getCommands (render) and show (action) |
 | `components/confirm/confirm` | `OUTWARD_SERVICE` | `service.confirm` | the split-versions confirmation |

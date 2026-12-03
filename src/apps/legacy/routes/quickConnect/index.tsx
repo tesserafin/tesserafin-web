@@ -11,7 +11,7 @@ import { useApi } from 'hooks/useApi';
 import './quickConnect.scss';
 
 const QuickConnectPage: FC = () => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     const [searchParams] = useSearchParams();
     const [code, setCode] = useState(searchParams.get('code') ?? '');
     const [error, setError] = useState<string>();

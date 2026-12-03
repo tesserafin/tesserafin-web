@@ -35,7 +35,7 @@ export const getRecommendedProgramsQuery = (
 export const useRecommendedPrograms = (
     params?: LiveTvApiGetRecommendedProgramsRequest
 ) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getRecommendedProgramsQuery(api, {
             ...params,

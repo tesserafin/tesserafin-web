@@ -28,6 +28,6 @@ export const getSystemInfoQuery = (api?: TesserafinApi) =>
     });
 
 export const useSystemInfo = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     return useQuery(getSystemInfoQuery(api));
 };

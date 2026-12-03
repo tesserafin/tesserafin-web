@@ -18,7 +18,7 @@ function apiClient() {
         accessToken: () => 'token-1',
         serverAddress: () => 'http://server.example:8096',
         _sdk: {} as { webSocket?: unknown },
-        _tesserafinSdk: {
+        api: {
             basePath: 'http://server.example:8096',
             configuration: {}
         }

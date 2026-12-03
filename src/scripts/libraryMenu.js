@@ -6,7 +6,7 @@ import { PluginType } from 'constants/pluginType';
 import { getUserViewsQuery } from 'hooks/api/useUserViews';
 import globalize from 'lib/globalize';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { EventType } from 'constants/eventType';
 import { queryClient } from 'utils/query/queryClient';
 
@@ -815,7 +815,7 @@ function setTabs(type, selectedIndex, builder) {
 
 /**
  * Fetch the server name and update the document title.
- * @param {import('jellyfin-apiclient').ApiClient} [_apiClient] The current api client.
+ * @param {import('lib/tesserafin-sdk/sessionClient').ApiClient} [_apiClient] The current api client.
  */
 const fetchServerName = (_apiClient) => {
     _apiClient

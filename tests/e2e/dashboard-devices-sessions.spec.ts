@@ -11,7 +11,7 @@ import { BASE_URL, PASSWORD, signIn, USER } from './support/b2';
 
 /**
  * Consolidation step 3 (#306): the dashboard devices page and session cards call the generated
- * Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().reefinApi` instead of `@jellyfin/sdk`.
+ * Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().api` instead of `@jellyfin/sdk`.
  * These cases drive them against a real server and assert that every call the migrated code makes
  * reaches the server authenticated and succeeds.
  *

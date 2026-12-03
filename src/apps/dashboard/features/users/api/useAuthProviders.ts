@@ -14,11 +14,11 @@ const fetchAuthProviders = async (
 };
 
 export const useAuthProviders = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['AuthProviders'],
-        queryFn: ({ signal }) => fetchAuthProviders(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchAuthProviders(api!, { signal }),
+        enabled: !!api
     });
 };

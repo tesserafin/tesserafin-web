@@ -30,6 +30,6 @@ export const getItemQuery = (
 
 export const useItem = (itemId?: string) => {
     const apiContext = useApi();
-    const { reefinApi: api, user } = apiContext;
+    const { api, user } = apiContext;
     return useQuery(getItemQuery(api, itemId, user?.Id));
 };

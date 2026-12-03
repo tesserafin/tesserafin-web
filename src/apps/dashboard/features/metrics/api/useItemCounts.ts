@@ -29,6 +29,6 @@ const getItemCountsQuery = (
     });
 
 export const useItemCounts = (params?: LibraryApiGetItemCountsRequest) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     return useQuery(getItemCountsQuery(api, params));
 };

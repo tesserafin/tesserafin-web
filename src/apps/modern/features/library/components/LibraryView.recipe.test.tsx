@@ -243,10 +243,9 @@ const legacyApiClient = {
 
 vi.mock('hooks/useApi', () => ({
     useApi: () => ({
-        api: { basePath: 'https://server' },
-        reefinApi: { axiosInstance: {} },
+        api: { basePath: 'https://server', axiosInstance: {} },
         user: { Id: 'user-1' },
-        __legacyApiClient__: legacyApiClient
+        client: legacyApiClient
     })
 }));
 

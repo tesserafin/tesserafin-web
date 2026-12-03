@@ -5,7 +5,7 @@ import { signIn } from './support/b2';
 /**
  * Consolidation step 3 (#306): the dashboard scheduled tasks pages and the dashboard home's
  * running-tasks widget call the generated Tesserafin SDK (`lib/tesserafin-sdk`) through
- * `useApi().reefinApi` instead of `@jellyfin/sdk`. These cases drive them against a real server and
+ * `useApi().api` instead of `@jellyfin/sdk`. These cases drive them against a real server and
  * assert that every call the migrated code makes reaches the server authenticated and succeeds.
  *
  * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.

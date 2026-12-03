@@ -1,7 +1,7 @@
 import { loadPlaylistApi } from 'lib/tesserafin-sdk/httpApis';
 
 import listView from 'components/listview/listview';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 function getFetchPlaylistItemsFn(apiClient, itemId) {
     return function () {

@@ -1,6 +1,6 @@
 import EmbyProgressRing from '../emby-progressring/emby-progressring';
 import dom from '../../utils/dom';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 import 'webcomponents.js/webcomponents-lite';

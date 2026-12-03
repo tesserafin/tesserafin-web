@@ -47,7 +47,7 @@ const getUserCell = (users: UsersRecords) =>
     };
 
 export const Component = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
     const {
         data,
         isLoading: isDevicesLoading,
@@ -112,11 +112,7 @@ export const Component = () => {
         if (devices) {
             Promise.all(
                 devices.map((item) => {
-                    if (
-                        reefinApi &&
-                        item.Id &&
-                        reefinApi.deviceInfo.id !== item.Id
-                    ) {
+                    if (api && item.Id && api.deviceInfo.id !== item.Id) {
                         return deleteDevice.mutateAsync({ id: [item.Id] });
                     }
                     return Promise.resolve();
@@ -132,7 +128,7 @@ export const Component = () => {
                     onCloseDeleteAllConfirmDialog();
                 });
         }
-    }, [reefinApi, deleteDevice, devices, onCloseDeleteAllConfirmDialog]);
+    }, [api, deleteDevice, devices, onCloseDeleteAllConfirmDialog]);
 
     const UserCell = getUserCell(users);
 
@@ -243,9 +239,7 @@ export const Component = () => {
         },
         renderRowActions: ({ row, table }) => {
             const isDeletable =
-                reefinApi &&
-                row.original.Id &&
-                reefinApi.deviceInfo.id === row.original.Id;
+                api && row.original.Id && api.deviceInfo.id === row.original.Id;
             return (
                 <Box
                     sx={{

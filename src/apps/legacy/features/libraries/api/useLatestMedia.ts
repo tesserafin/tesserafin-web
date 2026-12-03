@@ -32,7 +32,7 @@ export const getLatestMediaQuery = (
     });
 
 export const useLatestMedia = (params?: LibraryApiGetLatestMediaRequest) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getLatestMediaQuery(api, {
             ...params,

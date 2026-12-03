@@ -7,9 +7,12 @@ import React, {
     useState
 } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import type { ApiClient, ConnectResponse } from 'jellyfin-apiclient';
+import type {
+    ApiClient,
+    ConnectResponse
+} from 'lib/tesserafin-sdk/sessionClient';
 
-import { ConnectionState, ServerConnections } from 'lib/jellyfin-apiclient';
+import { ConnectionState, ServerConnections } from 'lib/serverConnections';
 
 import ConnectionErrorPage from './ConnectionErrorPage';
 import Loading from './loading/LoadingComponent';

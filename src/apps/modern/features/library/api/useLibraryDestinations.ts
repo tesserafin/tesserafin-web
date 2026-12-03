@@ -34,7 +34,7 @@ const enabled = (
 ): boolean => !!api && !!userId && !!params;
 
 export const useLibraryGenres = (params: LibraryGenresParams | undefined) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -46,15 +46,15 @@ export const useLibraryGenres = (params: LibraryGenresParams | undefined) => {
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryGenres(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params)
+            fetchLibraryGenres(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params)
     });
 };
 
 export const useLibraryCollections = (
     params: LibraryCollectionsParams | undefined
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -66,8 +66,8 @@ export const useLibraryCollections = (
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryCollections(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params),
+            fetchLibraryCollections(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params),
         // Collections paginate, so keep the current page on screen while the next one loads —
         // the same reason `useLibraryItems` does it.
         placeholderData: keepPreviousData
@@ -80,7 +80,7 @@ export const useLibraryCollections = (
  * Studios is a control here rather than a tab.
  */
 export const useLibraryStudios = (params: LibraryStudiosParams | undefined) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -92,8 +92,8 @@ export const useLibraryStudios = (params: LibraryStudiosParams | undefined) => {
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryStudios(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params)
+            fetchLibraryStudios(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params)
     });
 };
 
@@ -101,7 +101,7 @@ export const useLibraryStudios = (params: LibraryStudiosParams | undefined) => {
 export const useLibraryUpcoming = (
     params: LibraryUpcomingParams | undefined
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -113,8 +113,8 @@ export const useLibraryUpcoming = (
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryUpcoming(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params)
+            fetchLibraryUpcoming(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params)
     });
 };
 
@@ -133,7 +133,7 @@ export const useLibraryUpcoming = (
 export const useLibraryResumeItems = (
     params: LibraryShelfParams | undefined
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -145,15 +145,15 @@ export const useLibraryResumeItems = (
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryResumeItems(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params)
+            fetchLibraryResumeItems(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params)
     });
 };
 
 export const useLibraryLatestItems = (
     params: LibraryShelfParams | undefined
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -165,13 +165,13 @@ export const useLibraryLatestItems = (
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryLatestItems(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params)
+            fetchLibraryLatestItems(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params)
     });
 };
 
 export const useLibraryNextUp = (params: LibraryShelfParams | undefined) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -183,15 +183,15 @@ export const useLibraryNextUp = (params: LibraryShelfParams | undefined) => {
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryNextUp(reefinApi!, user!.Id!, params!, { signal }),
-        enabled: enabled(reefinApi, user?.Id, params)
+            fetchLibraryNextUp(api!, user!.Id!, params!, { signal }),
+        enabled: enabled(api, user?.Id, params)
     });
 };
 
 export const useLibraryMovieRecommendations = (
     params: LibraryShelfParams | undefined
 ) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
 
     return useQuery({
         queryKey: [
@@ -203,9 +203,9 @@ export const useLibraryMovieRecommendations = (
             params
         ],
         queryFn: ({ signal }) =>
-            fetchLibraryMovieRecommendations(reefinApi!, user!.Id!, params!, {
+            fetchLibraryMovieRecommendations(api!, user!.Id!, params!, {
                 signal
             }),
-        enabled: enabled(reefinApi, user?.Id, params)
+        enabled: enabled(api, user?.Id, params)
     });
 };

@@ -33,7 +33,7 @@ export const useUsers = (
     requestParams?: UserApiGetUsersRequest,
     options?: UseUsersOptions
 ) => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     return useQuery({
         queryKey: [QUERY_KEY],
         queryFn: ({ signal }) => fetchUsers(api!, requestParams, { signal }),

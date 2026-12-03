@@ -152,7 +152,7 @@ export const useLiveTvSearch = (
     collectionType?: CollectionType,
     searchTerm?: string
 ) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     const userId = user?.Id;
 
     return useQuery({

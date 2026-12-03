@@ -26,6 +26,6 @@ export const getBrandingOptionsQuery = (api?: TesserafinApi) =>
     });
 
 export const useBrandingOptions = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
     return useQuery(getBrandingOptionsQuery(api));
 };

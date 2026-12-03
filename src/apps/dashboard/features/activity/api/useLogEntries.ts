@@ -21,12 +21,12 @@ const fetchLogEntries = async (
 };
 
 export const useLogEntries = (requestParams: SystemApiGetLogEntriesRequest) => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
     return useQuery({
         queryKey: ['ActivityLogEntries', requestParams],
         queryFn: ({ signal }) =>
-            fetchLogEntries(reefinApi!, requestParams, { signal }),
-        enabled: !!reefinApi,
+            fetchLogEntries(api!, requestParams, { signal }),
+        enabled: !!api,
         refetchOnMount: false,
         staleTime: 0 // ensure we load the latest log entries
     });

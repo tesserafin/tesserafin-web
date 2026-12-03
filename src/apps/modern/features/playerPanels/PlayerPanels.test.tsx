@@ -127,7 +127,7 @@ const engine = vi.hoisted(() => {
 vi.mock('components/playback/playbackmanager', () => ({
     playbackManager: engine.pm
 }));
-vi.mock('lib/jellyfin-apiclient', () => ({
+vi.mock('lib/serverConnections', () => ({
     ServerConnections: { getApiClient: () => engine.apiClient }
 }));
 vi.mock('components/pluginManager', () => ({

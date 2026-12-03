@@ -1,8 +1,8 @@
 import type { ItemDto } from 'types/base/models/item-dto';
 import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
-import type { ApiClient } from 'jellyfin-apiclient';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 
-import ServerConnections from 'lib/jellyfin-apiclient/ServerConnections';
+import ServerConnections from 'lib/serverConnections/ServerConnections';
 import type { CardOptions } from 'types/cardOptions';
 
 import { getDefaultText } from './cardBuilder';

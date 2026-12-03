@@ -1,5 +1,5 @@
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
-import type { ApiClient } from 'jellyfin-apiclient';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 import { randomInt } from '../number';
 

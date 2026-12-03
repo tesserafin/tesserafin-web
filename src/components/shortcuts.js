@@ -5,7 +5,7 @@ import { loadPlaylistApi } from 'lib/tesserafin-sdk/httpApis';
 
 import { EventType } from 'constants/eventType';
 import { ItemAction } from 'constants/itemAction';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Events from 'utils/events';
 
 import { playbackManager } from './playback/playbackmanager';
