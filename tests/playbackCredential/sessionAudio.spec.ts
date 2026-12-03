@@ -109,7 +109,7 @@ test.describe('local audio on Playback/Sessions', () => {
                     )
                     .toBeGreaterThan(0.5);
                 expect(
-                    await liveSessions(a, itemId),
+                    await liveSessions(a, traffic.sessionIds),
                     'exactly one session lives while the track plays'
                 ).toBe(1);
 
@@ -150,7 +150,7 @@ test.describe('local audio on Playback/Sessions', () => {
                     })
                     .toBeGreaterThan(0);
                 await expect
-                    .poll(() => liveSessions(a, itemId), {
+                    .poll(() => liveSessions(a, traffic.sessionIds), {
                         timeout: 15_000,
                         message: 'no session survives the stop'
                     })
@@ -219,7 +219,7 @@ test.describe('local audio on Playback/Sessions', () => {
                     )
                     .toBeGreaterThan(0.5);
                 expect(
-                    await liveSessions(a, itemId),
+                    await liveSessions(a, traffic.sessionIds),
                     'exactly one session lives while the track plays'
                 ).toBe(1);
 
@@ -265,7 +265,7 @@ test.describe('local audio on Playback/Sessions', () => {
                     })
                     .toBeGreaterThan(0);
                 await expect
-                    .poll(() => liveSessions(a, itemId), {
+                    .poll(() => liveSessions(a, traffic.sessionIds), {
                         timeout: 15_000,
                         message: 'no session survives the stop'
                     })
