@@ -86,6 +86,16 @@ export const adminHeaders = (a: Admin) => ({
     Authorization: `MediaBrowser Client="e2e", Device="e2e", DeviceId="e2e-admin", Version="1", Token="${a.token}"`
 });
 
+export async function sessionStreamStatus(
+    a: Admin,
+    sessionId: string
+): Promise<number> {
+    const response = await a.api.get(`/Playback/Sessions/${sessionId}/Stream`, {
+        headers: adminHeaders(a)
+    });
+    return response.status();
+}
+
 export async function liveSessions(a: Admin, itemId: string): Promise<number> {
     const response = await a.api.get('/System/PlaybackDiagnostics/Sessions', {
         headers: adminHeaders(a)
