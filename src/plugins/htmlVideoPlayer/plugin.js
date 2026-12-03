@@ -8,7 +8,7 @@ import { useCustomSubtitles } from 'apps/legacy/features/playback/utils/subtitle
 import subtitleAppearanceHelper from 'components/subtitlesettings/subtitleappearancehelper';
 import { AppFeature } from 'constants/appFeature';
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { brokerFor } from 'lib/playbackCredentials/broker';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import { MediaError } from 'types/mediaError';

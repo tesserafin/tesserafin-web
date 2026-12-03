@@ -36,9 +36,9 @@ vi.mock('lib/globalize', () => ({
 }));
 
 const apiState: {
-    reefinApi?: unknown;
+    api?: unknown;
     user?: { Id?: string; Policy?: Record<string, unknown> };
-    __legacyApiClient__?: { getImageUrl: (id: string) => string };
+    client?: { getImageUrl: (id: string) => string };
 } = {};
 vi.mock('hooks/useApi', () => ({ useApi: () => apiState }));
 
@@ -72,9 +72,9 @@ const PACKS: ContentPackDto[] = [
 ];
 
 beforeEach(() => {
-    apiState.reefinApi = {};
+    apiState.api = {};
     apiState.user = { Id: 'user-1', Policy: {} };
-    apiState.__legacyApiClient__ = {
+    apiState.client = {
         getImageUrl: (id: string) => `https://example.com/Items/${id}/Images`
     };
     packsQuery.data = PACKS;

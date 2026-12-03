@@ -111,7 +111,7 @@ const LibraryView: FC = () => {
     }>();
     const [searchParams, setSearchParams] = useSearchParams();
     const navigate = useNavigate();
-    const { __legacyApiClient__ } = useApi();
+    const { client } = useApi();
 
     /*
      * The route's own read of the resolved recipe (RFC-0007 §4.6). Read HERE, at the top of the
@@ -322,7 +322,7 @@ const LibraryView: FC = () => {
                         collectionType={collectionType}
                         primaryItemType={primaryItemType}
                         density={density}
-                        apiClient={__legacyApiClient__}
+                        apiClient={client}
                         recipe={recipe}
                     />
                 )}
@@ -343,7 +343,7 @@ const LibraryView: FC = () => {
                     <CollectionsDestination
                         libraryId={libraryId}
                         density={density}
-                        apiClient={__legacyApiClient__}
+                        apiClient={client}
                         recipe={recipe}
                     />
                 )}
@@ -353,7 +353,7 @@ const LibraryView: FC = () => {
                         libraryId={libraryId}
                         collectionType={collectionType}
                         density={density}
-                        apiClient={__legacyApiClient__}
+                        apiClient={client}
                         cardAspect={cardAspect}
                     />
                 )}

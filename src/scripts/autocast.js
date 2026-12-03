@@ -1,7 +1,7 @@
 import { debug } from 'utils/debug';
 
 import { playbackManager } from 'components/playback/playbackmanager';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Events from 'utils/events.ts';
 
 export function enable(enabled) {

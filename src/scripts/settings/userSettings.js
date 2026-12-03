@@ -1,7 +1,7 @@
 import { getDisplayPreferencesQuery } from 'hooks/api/useDisplayPreferences';
 import { getUserQuery } from 'hooks/api/useUser';
 import { QUERY_KEY } from 'hooks/useUsers';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { StillWatchingOptions } from 'plugins/stillWatching/constants';
 import Events from 'utils/events';
 import { queryClient } from 'utils/query/queryClient';
@@ -81,7 +81,7 @@ export class UserSettings {
     /**
      * Bind UserSettings instance to user.
      * @param {string|undefined} userId - User identifier.
-     * @param {import('jellyfin-apiclient').ApiClient} apiClient - ApiClient instance.
+     * @param {import('lib/tesserafin-sdk/sessionClient').ApiClient} apiClient - ApiClient instance.
      */
     setUserInfo(userId, apiClient) {
         if (this.saveTimeout) {

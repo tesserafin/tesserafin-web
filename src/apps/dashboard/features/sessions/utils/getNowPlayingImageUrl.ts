@@ -1,5 +1,5 @@
 import { type BaseItemDto, ImageType } from 'lib/tesserafin-sdk';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import dom from 'utils/dom';
 
 const getNowPlayingImageUrl = (item: BaseItemDto) => {

@@ -32,7 +32,7 @@ export const getNextUpQuery = (
     });
 
 export const useNextUp = (params?: ShowApiGetNextUpRequest) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
         getNextUpQuery(api, {
             ...params,

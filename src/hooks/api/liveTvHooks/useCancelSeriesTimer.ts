@@ -9,7 +9,7 @@ const cancelSeriesTimer = async (
     apiContext: TesserafinApiContext,
     params: LiveTvApiCancelSeriesTimerRequest
 ) => {
-    const { reefinApi: api } = apiContext;
+    const { api } = apiContext;
 
     if (!api) throw new Error('[cancelSeriesTimer] No API instance available');
 

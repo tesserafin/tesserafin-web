@@ -14,12 +14,12 @@ const fetchServerLogs = async (
 };
 
 export const useServerLogs = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: ['ServerLogs'],
-        queryFn: ({ signal }) => fetchServerLogs(reefinApi!, { signal }),
-        enabled: !!reefinApi,
+        queryFn: ({ signal }) => fetchServerLogs(api!, { signal }),
+        enabled: !!api,
         staleTime: 0 // ensure we load the latest log entries
     });
 };

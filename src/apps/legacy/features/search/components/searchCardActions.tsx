@@ -10,7 +10,7 @@ import {
     useToggleFavoriteMutation,
     useTogglePlayedMutation
 } from 'hooks/useFetchItems';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import globalize from 'lib/globalize';
 import type { MediaCardAction } from 'ui';
 

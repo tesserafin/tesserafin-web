@@ -29,7 +29,7 @@ const fetchBackups = async (
 };
 
 export const useBackups = () => {
-    const { reefinApi: api } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: [QUERY_KEY],

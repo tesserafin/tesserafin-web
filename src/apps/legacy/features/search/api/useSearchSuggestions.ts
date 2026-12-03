@@ -37,7 +37,7 @@ const fetchGetItems = async (
 };
 
 export const useSearchSuggestions = (parentId?: string) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     const userId = user?.Id;
 
     return useQuery({

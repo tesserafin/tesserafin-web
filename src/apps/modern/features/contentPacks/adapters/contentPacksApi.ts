@@ -10,7 +10,7 @@
  *
  * **Why the factory lives here and not in `lib/tesserafin-sdk/index.ts`,** where `getLibraryApi`
  * and its siblings live. That barrel is eagerly reachable from
- * `utils/jellyfin-apiclient/compat.ts` and therefore from `main.tesserafin.bundle.js`; adding a
+ * `utils/serverApi/compat.ts` and therefore from `main.tesserafin.bundle.js`; adding a
  * `getContentPacksApi` there would pull the 61 KB generated `content-packs-api.ts` into the initial
  * bundle. The measured initial-delivery headroom on `main` is 880 B gzip and *zero* assets, so that
  * is not a stylistic preference — it is the difference between the delivery-budget gate passing and

@@ -16,11 +16,11 @@ const fetchApiKeys = async (
 };
 
 export const useApiKeys = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useQuery({
         queryKey: [QUERY_KEY],
-        queryFn: ({ signal }) => fetchApiKeys(reefinApi!, { signal }),
-        enabled: !!reefinApi
+        queryFn: ({ signal }) => fetchApiKeys(api!, { signal }),
+        enabled: !!api
     });
 };

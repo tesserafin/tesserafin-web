@@ -10,11 +10,12 @@
  *
  * Nothing here renders. Nothing that renders imports this.
  */
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
-import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
+import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
+import { loadLibraryApi } from 'lib/tesserafin-sdk/httpApis';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import type { DetailsRouteParams } from '../utils/routeParams';
 
@@ -383,23 +384,25 @@ export function fetchItemCollections(
     item: DetailItem,
     userId: string
 ): Promise<DetailItem[]> {
-    const api = ServerConnections.getApi(item.ServerId);
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
     if (!api) return Promise.resolve([]);
 
-    return getLibraryApi(api)
-        .getItemCollections({
-            itemId: item.Id as string,
-            userId,
-            fields: [ItemFields.PrimaryImageAspectRatio]
-        })
+    return loadLibraryApi(api)
+        .then((client) =>
+            client.getItemCollections({
+                itemId: item.Id as string,
+                userId,
+                fields: [ItemFields.PrimaryImageAspectRatio]
+            })
+        )
         .then((response) => (response.data?.Items ?? []) as DetailItem[]);
 }
 
 /** The download URL for a downloadable item. A URL builder, not a request. */
 export function itemDownloadUrl(item: DetailItem): string | null {
-    const api = ServerConnections.getApi(item.ServerId);
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
     if (!api) return null;
-    return getLibraryApi(api).getDownloadUrl({ itemId: item.Id as string });
+    return getItemDownloadUrl(api, { itemId: item.Id as string });
 }
 
 /** The live-TV channel a programme airs on — the target `Play` uses for a `Program`. */
@@ -429,8 +432,5 @@ export function subscribeToUserData(
     client: LegacyApiClient,
     handler: (message: { Data?: unknown }) => void
 ): () => void {
-    return client.subscribe(
-        [OutboundWebSocketMessageType.UserDataChanged],
-        handler
-    );
+    return client.subscribe([ServerMessageType.UserDataChanged], handler);
 }

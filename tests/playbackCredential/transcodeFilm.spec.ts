@@ -149,7 +149,7 @@ test.describe('transcode film on Playback/Sessions', () => {
                 })
                 .toBeGreaterThan(0.5);
             expect(
-                await liveSessions(a, itemId),
+                await liveSessions(a, traffic.sessionIds),
                 'exactly one session lives while the film plays'
             ).toBe(1);
             expect(traffic.creates, 'one POST, decided as a transcode').toEqual(
@@ -254,7 +254,7 @@ test.describe('transcode film on Playback/Sessions', () => {
             ).toBeLessThan(beforeTrack + 12);
             expect(traffic.deletes, 'the first session was released').toBe(1);
             expect(
-                await liveSessions(a, itemId),
+                await liveSessions(a, traffic.sessionIds),
                 'one session after the track change'
             ).toBe(1);
             logs = await ffmpegLogs(a, itemId);
@@ -327,7 +327,7 @@ test.describe('transcode film on Playback/Sessions', () => {
             ).toBe(mappedInputs(trackJob!.text));
             expect(traffic.deletes, 'the second session was released').toBe(2);
             expect(
-                await liveSessions(a, itemId),
+                await liveSessions(a, traffic.sessionIds),
                 'one session after the quality change'
             ).toBe(1);
             expectOnlySessionRoutes(traffic);
@@ -338,7 +338,7 @@ test.describe('transcode film on Playback/Sessions', () => {
                 traffic.playlistUrls[traffic.playlistUrls.length - 1];
             await stopPlayer(page, traffic);
             await expect
-                .poll(() => liveSessions(a, itemId), {
+                .poll(() => liveSessions(a, traffic.sessionIds), {
                     timeout: 15_000,
                     message: 'no session survives the stop'
                 })
@@ -474,7 +474,14 @@ test.describe('transcode film on Playback/Sessions', () => {
             await stopPlayer(resumePage, resumeTraffic);
             await resumeContext.close();
             await expect
-                .poll(() => liveSessions(a, itemId), { timeout: 15_000 })
+                .poll(
+                    () =>
+                        liveSessions(a, [
+                            ...traffic.sessionIds,
+                            ...resumeTraffic.sessionIds
+                        ]),
+                    { timeout: 15_000 }
+                )
                 .toBe(0);
         } finally {
             await setMinResume(a, previousFloor);

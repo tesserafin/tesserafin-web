@@ -1,6 +1,6 @@
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
-import type { ApiClient } from 'jellyfin-apiclient';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
+import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 import { randomInt } from '../number';
 
 export interface ScaleImageOptions {

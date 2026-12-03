@@ -100,7 +100,7 @@ test.describe('Live TV recordings on Playback/Sessions', () => {
                 )
                 .toBeGreaterThan(beyond);
             expect(
-                await liveSessions(a, recordingId),
+                await liveSessions(a, traffic.sessionIds),
                 'exactly one session lives while the recording plays'
             ).toBe(1);
 
@@ -153,7 +153,7 @@ test.describe('Live TV recordings on Playback/Sessions', () => {
                 })
                 .toBeGreaterThan(0);
             await expect
-                .poll(() => liveSessions(a, recordingId), {
+                .poll(() => liveSessions(a, traffic.sessionIds), {
                     timeout: 15_000,
                     message: 'no session survives the stop'
                 })

@@ -21,7 +21,7 @@ If you have any questions, please open an issue or discussion on the [Tesserafin
 ### New Code
 
 * New files **MUST** be written in TypeScript.
-* New Tesserafin-owned API interactions **MUST** use the Tesserafin SDK (`src/lib/tesserafin-sdk`), generated from the Tesserafin server OpenAPI contract. The upstream `@jellyfin/sdk` and `jellyfin-apiclient` remain in place for existing inherited call sites.
+* New Tesserafin-owned API interactions **MUST** use the Tesserafin SDK (`src/lib/tesserafin-sdk`), generated from the Tesserafin server OpenAPI contract. The active connection provides the SDK instance for HTTP requests and WebSocket subscriptions.
 * New app pages **MUST** be written using React components using `src/components/Page.tsx` as the base component.
 * **SHOULD** be covered by unit tests when possible (legacy component/view code is deemed untestable).
 * **SHOULD** avoid whitespace only changes in unchanged sections of code.

@@ -1,22 +1,18 @@
 import { debug } from 'utils/debug';
 
-import { AUTHORIZATION_HEADER } from '@jellyfin/sdk/lib/constants';
-import { getAuthorizationHeader } from '@jellyfin/sdk/lib/utils';
-import { getSessionApi } from '@jellyfin/sdk/lib/utils/api/session-api';
+import { createTesserafinApi } from 'lib/tesserafin-sdk/client';
 
 // Imported from the module directly rather than through the `lib/tesserafin-sdk` barrel: the barrel
 // re-exports `generated/`, and this file is in `main.jellyfin.bundle.js`.
 import { MINIMUM_VERSION } from 'lib/tesserafin-sdk/versions';
 import events from 'utils/events';
 import { ajax } from 'utils/fetch';
-import { createApiClient } from 'utils/jellyfin-apiclient/createApiClient';
+import { createApiClient } from 'utils/serverApi/createApiClient';
 import { equalsIgnoreCase } from 'utils/string';
 import { compareVersions } from 'utils/versions';
 
 import { ConnectionMode } from './connectionMode';
 import { ConnectionState } from './connectionState';
-import { toApi, toTesserafinApi } from 'utils/jellyfin-apiclient/compat';
-import { safeDecodeURIComponent } from 'utils/url';
 
 const DEFAULT_CONNECTION_TIMEOUT = 20000;
 
@@ -117,10 +113,6 @@ export default class ConnectionManager {
 
         self.addApiClient = (apiClient) => {
             self._apiClients.push(apiClient);
-            apiClient._sdk ??= toApi(apiClient);
-            // Parallel tesserafin-sdk instance (design doc §8 PR3) - additive, does not affect `_sdk`
-            // or anything reading it (WebSocket subscribe/etc. stay on `_sdk` exclusively).
-            apiClient._tesserafinSdk ??= toTesserafinApi(apiClient);
 
             const existingServers = credentialProvider
                 .credentials()
@@ -191,8 +183,6 @@ export default class ConnectionManager {
                 };
                 events.trigger(self, 'apiclientcreated', [apiClient]);
             }
-            apiClient._sdk ??= toApi(apiClient);
-            apiClient._tesserafinSdk ??= toTesserafinApi(apiClient);
 
             return apiClient;
         };
@@ -240,35 +230,9 @@ export default class ConnectionManager {
             credentialProvider.credentials(credentials);
 
             // Disable the legacy apiclient's bitrate detection as this feature is now upstreamed.
-            apiClient.enableAutomaticBitrateDetection = false;
 
             apiClient.serverInfo(server);
             apiClient.setAuthenticationInfo(result.AccessToken, result.User.Id);
-
-            // Update SDK Api instance
-            apiClient._sdk?.update({
-                basePath: apiClient.serverAddress(),
-                accessToken: apiClient.accessToken(),
-                clientInfo: {
-                    name: safeDecodeURIComponent(apiClient.appName()),
-                    version: safeDecodeURIComponent(apiClient.appVersion())
-                },
-                deviceInfo: {
-                    name: safeDecodeURIComponent(apiClient.deviceName()),
-                    id: safeDecodeURIComponent(apiClient.deviceId())
-                }
-            });
-
-            // Parallel tesserafin-sdk instance (design doc §8 PR3) - same session, only `clientInfo.name`
-            // differs (sourced from TESSERAFIN_CLIENT_IDENTITY, see utils/jellyfin-apiclient/compat.ts).
-            apiClient._tesserafinSdk?.update({
-                basePath: apiClient.serverAddress(),
-                accessToken: apiClient.accessToken(),
-                deviceInfo: {
-                    name: safeDecodeURIComponent(apiClient.deviceName()),
-                    id: safeDecodeURIComponent(apiClient.deviceId())
-                }
-            });
 
             afterConnected(apiClient, options);
 
@@ -283,7 +247,6 @@ export default class ConnectionManager {
             if (options.reportCapabilities !== false) {
                 apiClient.reportCapabilities(capabilities);
             }
-            apiClient.enableAutomaticBitrateDetection = false;
         }
 
         function onLocalUserSignIn(server, serverUrl, user) {
@@ -301,23 +264,17 @@ export default class ConnectionManager {
         }
 
         function validateAuthentication(server, serverUrl) {
+            const api = createTesserafinApi(
+                serverUrl,
+                server.AccessToken,
+                { id: self.deviceId(), name: self.deviceName() },
+                { name: self.appName(), version: self.appVersion() }
+            );
             return ajax({
                 type: 'GET',
-                url: `${serverUrl}/System/Info`,
+                url: api.getUri('/System/Info'),
                 dataType: 'json',
-                headers: {
-                    [AUTHORIZATION_HEADER]: getAuthorizationHeader(
-                        {
-                            name: self.appName(),
-                            version: self.appVersion()
-                        },
-                        {
-                            id: self.deviceId(),
-                            name: self.deviceName()
-                        },
-                        server.AccessToken
-                    )
-                }
+                headers: { Authorization: api.authorizationHeader }
             }).then(
                 (systemInfo) => {
                     updateServerInfo(server, systemInfo);
@@ -420,17 +377,7 @@ export default class ConnectionManager {
                 events.trigger(self, 'localusersignedout', [logoutInfo]);
             };
 
-            apiClient._sdk ??= toApi(apiClient);
-            const api = apiClient._sdk;
-
-            const sessionApi = api ? getSessionApi(api) : undefined;
-
-            const logoutPromises = [
-                apiClient.logout(),
-                sessionApi?.reportSessionEnded()
-            ].filter(Boolean);
-
-            return Promise.allSettled(logoutPromises).then(onLogout, onLogout);
+            return apiClient.logout().then(onLogout, onLogout);
         }
 
         self.getSavedServers = () => {
@@ -764,40 +711,12 @@ export default class ConnectionManager {
             result.Servers.push(server);
 
             // Disable the legacy apiclient's bitrate detection as this feature is now upstreamed.
-            result.ApiClient.enableAutomaticBitrateDetection = false;
 
             result.ApiClient.updateServerInfo(server, serverUrl);
             result.ApiClient.setAuthenticationInfo(
                 server.AccessToken,
                 server.UserId
             );
-
-            // Update SDK Api instance
-            result.ApiClient._sdk?.update({
-                basePath: result.ApiClient.serverAddress(),
-                accessToken: result.ApiClient.accessToken(),
-                clientInfo: {
-                    name: safeDecodeURIComponent(result.ApiClient.appName()),
-                    version: safeDecodeURIComponent(
-                        result.ApiClient.appVersion()
-                    )
-                },
-                deviceInfo: {
-                    name: safeDecodeURIComponent(result.ApiClient.deviceName()),
-                    id: safeDecodeURIComponent(result.ApiClient.deviceId())
-                }
-            });
-
-            // Parallel tesserafin-sdk instance (design doc §8 PR3) - same session, only `clientInfo.name`
-            // differs (sourced from TESSERAFIN_CLIENT_IDENTITY, see utils/jellyfin-apiclient/compat.ts).
-            result.ApiClient._tesserafinSdk?.update({
-                basePath: result.ApiClient.serverAddress(),
-                accessToken: result.ApiClient.accessToken(),
-                deviceInfo: {
-                    name: safeDecodeURIComponent(result.ApiClient.deviceName()),
-                    id: safeDecodeURIComponent(result.ApiClient.deviceId())
-                }
-            });
 
             const resolveActions = function () {
                 resolve(result);
@@ -955,8 +874,8 @@ export default class ConnectionManager {
 
     /**
      * Gets the ApiClient for a given BaseItem or ServerId.
-     * @param {import('@jellyfin/sdk/lib/generated-client').BaseItemDto | string | null | undefined} item
-     * @returns {import('jellyfin-apiclient').ApiClient | undefined}
+     * @param {import('lib/tesserafin-sdk/generated/models').BaseItemDto | string | null | undefined} item
+     * @returns {import('lib/tesserafin-sdk/sessionClient').ApiClient | undefined}
      */
     getApiClient(item) {
         if (!item) {
@@ -977,48 +896,13 @@ export default class ConnectionManager {
     }
 
     /**
-     * Returns or creates an Api instance for a given server. If no serverId is provided,
-     * the last used server will be used instead.
-     * @param {string} [serverId] The ID of the server
-     * @returns {import('@jellyfin/sdk').Api|undefined}
-     */
-    getApi(serverId) {
-        // If no serverId is provided, try to use the last used server
-        if (!serverId) {
-            const server = this.getLastUsedServer();
-            serverId = server?.Id;
-        }
-
-        // If no serverId is available still, return undefined
-        if (!serverId) {
-            return undefined;
-        }
-
-        const apiClient = this.getApiClient(serverId);
-        apiClient._sdk ??= toApi(apiClient);
-        return apiClient._sdk;
-    }
-
-    /**
-     * `getApi()`'s tesserafin-sdk counterpart (design doc §8 PR3) - returns the same server/session's
-     * parallel `TesserafinApi` instance, additive alongside (not instead of) `getApi()`'s `@jellyfin/sdk`
-     * instance. See `TesserafinApi`'s doc comment (`lib/tesserafin-sdk`) for why this isn't a replacement.
+     * Returns the generated HTTP client for the selected server connection.
      * @param {string} [serverId] The ID of the server
      * @returns {import('lib/tesserafin-sdk').TesserafinApi|undefined}
      */
     getTesserafinApi(serverId) {
-        if (!serverId) {
-            const server = this.getLastUsedServer();
-            serverId = server?.Id;
-        }
-
-        if (!serverId) {
-            return undefined;
-        }
-
-        const apiClient = this.getApiClient(serverId);
-        apiClient._tesserafinSdk ??= toTesserafinApi(apiClient);
-        return apiClient._tesserafinSdk;
+        if (serverId) return this.getApiClient(serverId)?.api;
+        return this.currentApiClient?.()?.api ?? this.getApiClients()[0]?.api;
     }
 
     minServerVersion(val) {

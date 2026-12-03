@@ -4,7 +4,7 @@ import type {
     MediaSourceInfo,
     MediaType,
     PlayerStateInfo
-} from '@jellyfin/sdk/lib/generated-client';
+} from 'lib/tesserafin-sdk/generated/models';
 
 import type { ItemDto } from 'types/base/models/item-dto';
 

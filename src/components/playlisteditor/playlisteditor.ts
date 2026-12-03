@@ -1,14 +1,13 @@
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
-import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
+import { loadLibraryApi, loadPlaylistApi } from 'lib/tesserafin-sdk/httpApis';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
 import escapeHtml from 'escape-html';
 
 import toast from 'components/toast/toast';
 import { EventType } from 'constants/eventType';
 import { PluginType } from 'constants/pluginType';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import dom from 'utils/dom';
 import Events from 'utils/events';
@@ -104,7 +103,7 @@ function createPlaylist(dlg: DialogElement) {
     if (isBlank(name))
         return Promise.reject(new Error('Playlist name should not be blank'));
 
-    const api = ServerConnections.getApi(currentServerId);
+    const api = ServerConnections.getTesserafinApi(currentServerId);
     const apiClient = ServerConnections.getApiClient(currentServerId);
     const itemIds =
         dlg.querySelector<HTMLInputElement>('.fldSelectedItemIds')?.value ||
@@ -112,17 +111,20 @@ function createPlaylist(dlg: DialogElement) {
 
     if (!api) return Promise.reject(new Error('No Api instance available'));
 
-    return getPlaylistApi(api)
-        .createPlaylist({
-            createPlaylistDto: {
-                Name: name ?? '',
-                IsPublic:
-                    dlg.querySelector<HTMLInputElement>('#chkPlaylistPublic')
-                        ?.checked,
-                Ids: itemIds?.split(','),
-                UserId: apiClient?.getCurrentUserId()
-            }
-        })
+    return loadPlaylistApi(api)
+        .then((client) =>
+            client.createPlaylist({
+                createPlaylistDto: {
+                    Name: name ?? '',
+                    IsPublic:
+                        dlg.querySelector<HTMLInputElement>(
+                            '#chkPlaylistPublic'
+                        )?.checked,
+                    Ids: itemIds?.split(','),
+                    UserId: apiClient?.getCurrentUserId()
+                }
+            })
+        )
         .then((result) => {
             dlg.submitted = true;
             dialogHelper.close(dlg);
@@ -144,8 +146,8 @@ function redirectToPlaylist(id: string | undefined) {
 }
 
 function updatePlaylist(dlg: DialogElement) {
-    if (!dlg.playlistId)
-        return Promise.reject(new Error('Missing playlist ID'));
+    const { playlistId } = dlg;
+    if (!playlistId) return Promise.reject(new Error('Missing playlist ID'));
 
     const name = dlg.querySelector<HTMLInputElement>(
         '#txtNewPlaylistName'
@@ -153,19 +155,22 @@ function updatePlaylist(dlg: DialogElement) {
     if (isBlank(name))
         return Promise.reject(new Error('Playlist name should not be blank'));
 
-    const api = ServerConnections.getApi(currentServerId);
+    const api = ServerConnections.getTesserafinApi(currentServerId);
     if (!api) return Promise.reject(new Error('No Api instance available'));
 
-    return getPlaylistApi(api)
-        .updatePlaylist({
-            playlistId: dlg.playlistId,
-            updatePlaylistDto: {
-                Name: name,
-                IsPublic:
-                    dlg.querySelector<HTMLInputElement>('#chkPlaylistPublic')
-                        ?.checked
-            }
-        })
+    return loadPlaylistApi(api)
+        .then((client) =>
+            client.updatePlaylist({
+                playlistId,
+                updatePlaylistDto: {
+                    Name: name,
+                    IsPublic:
+                        dlg.querySelector<HTMLInputElement>(
+                            '#chkPlaylistPublic'
+                        )?.checked
+                }
+            })
+        )
         .then(() => {
             dlg.submitted = true;
             dialogHelper.close(dlg);
@@ -173,7 +178,7 @@ function updatePlaylist(dlg: DialogElement) {
 }
 
 function addToPlaylist(dlg: DialogElement, id: string) {
-    const api = ServerConnections.getApi(currentServerId);
+    const api = ServerConnections.getTesserafinApi(currentServerId);
     const apiClient = ServerConnections.getApiClient(currentServerId);
     const itemIds =
         dlg.querySelector<HTMLInputElement>('.fldSelectedItemIds')?.value || '';
@@ -194,12 +199,14 @@ function addToPlaylist(dlg: DialogElement, id: string) {
 
     if (!api) return Promise.reject(new Error('No Api instance available'));
 
-    return getPlaylistApi(api)
-        .addItemToPlaylist({
-            playlistId: id,
-            ids: itemIds.split(','),
-            userId: apiClient?.getCurrentUserId()
-        })
+    return loadPlaylistApi(api)
+        .then((client) =>
+            client.addItemToPlaylist({
+                playlistId: id,
+                ids: itemIds.split(','),
+                userId: apiClient?.getCurrentUserId()
+            })
+        )
         .then(() => {
             dlg.submitted = true;
             dialogHelper.close(dlg);
@@ -228,20 +235,22 @@ function populatePlaylists(
 
     panel.querySelector('.newPlaylistInfo')?.classList.add('hide');
 
-    const api = ServerConnections.getApi(currentServerId);
+    const api = ServerConnections.getTesserafinApi(currentServerId);
     const apiClient = ServerConnections.getApiClient(currentServerId);
     const SyncPlay = pluginManager.firstOfType(PluginType.SyncPlay)?.instance;
 
     if (!api) return Promise.reject(new Error('No Api instance available'));
 
-    return getLibraryApi(api)
-        .getItems({
-            userId: apiClient?.getCurrentUserId(),
-            includeItemTypes: [BaseItemKind.Playlist],
-            sortBy: [ItemSortBy.SortName],
-            recursive: true,
-            enableUserData: false
-        })
+    return loadLibraryApi(api)
+        .then((client) =>
+            client.getItems({
+                userId: apiClient?.getCurrentUserId(),
+                includeItemTypes: [BaseItemKind.Playlist],
+                sortBy: [ItemSortBy.SortName],
+                recursive: true,
+                enableUserData: false
+            })
+        )
         .then(({ data }) => {
             return Promise.all(
                 (data.Items || []).map((item) => {
@@ -250,14 +259,17 @@ function populatePlaylists(
                         permissions: undefined
                     };
                     const userId = apiClient?.getCurrentUserId();
+                    const playlistId = item.Id;
 
-                    if (!item.Id || !userId) return playlist;
+                    if (!playlistId || !userId) return playlist;
 
-                    return getPlaylistApi(api)
-                        .getPlaylistUser({
-                            playlistId: item.Id,
-                            userId
-                        })
+                    return loadPlaylistApi(api)
+                        .then((client) =>
+                            client.getPlaylistUser({
+                                playlistId,
+                                userId
+                            })
+                        )
                         .then(({ data: permissions }) => ({
                             ...playlist,
                             permissions
@@ -403,6 +415,7 @@ function initEditor(
             })
             .finally(loading.hide);
     } else if (options.id) {
+        const playlistId = options.id;
         content.querySelector('.fldSelectPlaylist')?.classList.add('hide');
         const panel = dom.parentWithClass(
             content,
@@ -413,18 +426,22 @@ function initEditor(
             return;
         }
 
-        const api = ServerConnections.getApi(currentServerId);
+        const api = ServerConnections.getTesserafinApi(currentServerId);
         if (!api) {
             console.error('[PlaylistEditor] no Api instance available');
             return;
         }
 
         Promise.all([
-            getLibraryApi(api).getItem({ itemId: options.id }),
-            getPlaylistApi(api).getPlaylist({ playlistId: options.id })
+            loadLibraryApi(api).then((client) =>
+                client.getItem({ itemId: playlistId })
+            ),
+            loadPlaylistApi(api).then((client) =>
+                client.getPlaylist({ playlistId })
+            )
         ])
             .then(([{ data: playlistItem }, { data: playlist }]) => {
-                panel.playlistId = options.id;
+                panel.playlistId = playlistId;
 
                 const nameField = panel.querySelector<HTMLInputElement>(
                     '#txtNewPlaylistName'

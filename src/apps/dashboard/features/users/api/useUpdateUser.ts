@@ -5,11 +5,11 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from 'hooks/api/useUser';
 
 export const useUpdateUser = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: UserApiUpdateUserRequest) =>
-            getUserApi(reefinApi!).updateUser(params),
+            getUserApi(api!).updateUser(params),
         onSuccess: (_, params) => {
             void queryClient.invalidateQueries({
                 queryKey: [QUERY_KEY, params.userId]

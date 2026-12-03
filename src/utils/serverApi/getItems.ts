@@ -1,5 +1,5 @@
-import type { BaseItemDtoQueryResult } from '@jellyfin/sdk/lib/generated-client';
-import { ApiClient } from 'jellyfin-apiclient';
+import type { BaseItemDtoQueryResult } from 'lib/tesserafin-sdk/generated/models';
+import { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 
 interface GetItemsRequest {
     Ids?: string;

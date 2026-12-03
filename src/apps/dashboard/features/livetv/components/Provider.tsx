@@ -18,7 +18,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import LocationSearchingIcon from '@mui/icons-material/LocationSearching';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ChannelMapper from 'components/channelMapper/channelMapper';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { useDeleteProvider } from '../api/useDeleteProvider';
 
 interface ProviderProps {

@@ -8,11 +8,11 @@ import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useTasks';
 
 export const useStopTask = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: ScheduledTaskApiStartTaskRequest) =>
-            getScheduledTaskApi(reefinApi!).stopTask(params),
+            getScheduledTaskApi(api!).stopTask(params),
         onSuccess: () => {
             void queryClient.invalidateQueries({
                 queryKey: [QUERY_KEY]

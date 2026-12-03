@@ -33,7 +33,7 @@ export const usePeopleSearch = (
     collectionType?: CollectionType,
     searchTerm?: string
 ) => {
-    const { reefinApi: api, user } = useApi();
+    const { api, user } = useApi();
     const userId = user?.Id;
 
     const isPeopleEnabled =

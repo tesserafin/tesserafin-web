@@ -6,7 +6,7 @@
  * `@jellyfin/sdk`-based stack checks server compatibility against
  * `@jellyfin/sdk/lib/versions`' `MINIMUM_VERSION` ('10.10.0'), a Jellyfin version number that has
  * nothing to do with the `reefin` server this app actually targets. `ConnectionManager` now takes
- * its default minimum from here instead - see `lib/jellyfin-apiclient/connectionManager.js` and its
+ * its default minimum from here instead - see `lib/serverConnections/connectionManager.js` and its
  * regression suite `connectionManager.minServerVersion.test.ts` (tesserafin-web#65).
  */
 

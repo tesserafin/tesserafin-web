@@ -23,12 +23,11 @@ const fetchSessions = async (
 };
 
 export const useSessions = (requestParams: SessionApiGetSessionsRequest) => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
     return useQuery({
         queryKey: [QUERY_KEY, requestParams],
-        queryFn: ({ signal }) =>
-            fetchSessions(reefinApi!, requestParams, { signal }),
-        enabled: !!reefinApi,
+        queryFn: ({ signal }) => fetchSessions(api!, requestParams, { signal }),
+        enabled: !!api,
         refetchOnWindowFocus: false
     });
 };

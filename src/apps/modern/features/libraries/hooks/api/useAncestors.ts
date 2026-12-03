@@ -40,6 +40,6 @@ export const getAncestorsQuery = (
 /** Hook to fetch the hierarchy of ancestors of a given item. */
 export const useAncestors = (params: AncestorsParams) => {
     const apiContext = useApi();
-    const { reefinApi: api } = apiContext;
+    const { api } = apiContext;
     return useQuery(getAncestorsQuery(api, params));
 };

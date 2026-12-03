@@ -11,7 +11,7 @@ import { RepeatMode } from 'lib/tesserafin-sdk/generated/models/repeat-mode';
 
 import { playbackManager } from 'components/playback/playbackmanager';
 import { getVideoQualityOptions } from 'components/qualityOptions';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import { type PlaybackRef, currentRef, isCurrent } from './playerTracks';
 

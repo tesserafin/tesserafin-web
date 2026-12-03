@@ -1,5 +1,5 @@
 import globalize from '../../lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 import loading from '../loading/loading';
 import dom from '../../utils/dom';

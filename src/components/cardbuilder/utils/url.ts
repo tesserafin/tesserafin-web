@@ -1,6 +1,6 @@
-import { Api } from '@jellyfin/sdk';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import { getImageApi } from '@jellyfin/sdk/lib/utils/api/image-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import { getItemImageUrl } from 'lib/tesserafin-sdk/imageUrl';
 
 import { ItemDto } from 'types/base/models/item-dto';
 import { CardOptions } from 'types/cardOptions';
@@ -9,7 +9,7 @@ import { getDesiredAspect } from './builder';
 import { CardShape } from './shape';
 
 interface CardImageUrlParams {
-    api?: Api;
+    api?: TesserafinApi;
     item: ItemDto;
     options: CardOptions;
     shape?: CardShape;
@@ -181,7 +181,7 @@ export function getCardImageUrl({
 
         const dpr = window?.devicePixelRatio || 1;
 
-        imgUrl = getImageApi(api).getItemImageUrlById(itemId, imgType, {
+        imgUrl = getItemImageUrl(api, itemId, imgType, {
             // Dimensions must be rounded or the API will reject the request
             fillHeight: height ? Math.ceil(height * dpr) : undefined,
             fillWidth: width ? Math.ceil(width * dpr) : undefined,

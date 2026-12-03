@@ -30,7 +30,7 @@ const SuggestionsSectionView: FC<SuggestionsSectionViewProps> = ({
     sectionType,
     isMovieRecommendationEnabled = false
 }) => {
-    const { __legacyApiClient__ } = useApi();
+    const { client } = useApi();
     const { isLoading, data: sectionsWithItems } =
         useGetSuggestionSectionsWithItems(parentId, sectionType);
 
@@ -123,7 +123,7 @@ const SuggestionsSectionView: FC<SuggestionsSectionViewProps> = ({
                         centerText: true,
                         cardLayout: false,
                         overlayText: false,
-                        serverId: __legacyApiClient__?.serverId()
+                        serverId: client?.serverId()
                     }}
                 />
             ))}
@@ -147,7 +147,7 @@ const SuggestionsSectionView: FC<SuggestionsSectionViewProps> = ({
                         showTitle: true,
                         centerText: true,
                         cardLayout: false,
-                        serverId: __legacyApiClient__?.serverId()
+                        serverId: client?.serverId()
                     }}
                 />
             ))}

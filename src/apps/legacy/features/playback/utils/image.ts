@@ -1,7 +1,7 @@
 import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import type { ItemDto } from 'types/base/models/item-dto';
 
 interface ImageOptions {

@@ -82,10 +82,10 @@ vi.mock('../../src/lib/globalize', () => {
 const serverConnections = {
     getApiClient: vi.fn(),
     currentApiClient: vi.fn(),
-    getApi: vi.fn()
+    getTesserafinApi: vi.fn()
 };
 
-vi.mock('../../src/lib/jellyfin-apiclient', () => ({
+vi.mock('../../src/lib/serverConnections', () => ({
     ServerConnections: serverConnections,
     ConnectionState: {
         SignedIn: 'SignedIn',
@@ -97,13 +97,20 @@ vi.mock('../../src/lib/jellyfin-apiclient', () => ({
     },
     ConnectionMode: { Local: 0, Remote: 1, Manual: 2 }
 }));
-vi.mock('../../src/lib/jellyfin-apiclient/ServerConnections', () => ({
+vi.mock('../../src/lib/serverConnections/ServerConnections', () => ({
     default: serverConnections
 }));
 
 const libraryApiRef: { current: Record<string, unknown> } = { current: {} };
-vi.mock('@jellyfin/sdk/lib/utils/api/library-api', () => ({
-    getLibraryApi: () => libraryApiRef.current
+vi.mock('../../src/lib/tesserafin-sdk/downloadUrl', () => ({
+    getItemDownloadUrl: (_api: unknown, request: unknown) =>
+        (libraryApiRef.current.getDownloadUrl as (params: unknown) => string)(
+            request
+        )
+}));
+vi.mock('../../src/lib/tesserafin-sdk/httpApis', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('lib/tesserafin-sdk/httpApis')>()),
+    loadLibraryApi: async () => libraryApiRef.current
 }));
 
 const libraryMenu = { setTitle: vi.fn(), setTransparentMenu: vi.fn() };
@@ -321,7 +328,7 @@ async function mountCase(
     libraryApiRef.current = api.libraryApi;
     serverConnections.getApiClient.mockReturnValue(api.apiClient);
     serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-    serverConnections.getApi.mockReturnValue({});
+    serverConnections.getTesserafinApi.mockReturnValue({});
 
     const { default: ItemDetailsPage } = await import(
         '../../src/apps/modern/features/details/components/ItemDetailsPage'
@@ -796,7 +803,7 @@ describe('migrated Item Details — loading and failure', () => {
         libraryApiRef.current = api.libraryApi;
         serverConnections.getApiClient.mockReturnValue(api.apiClient);
         serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-        serverConnections.getApi.mockReturnValue({});
+        serverConnections.getTesserafinApi.mockReturnValue({});
 
         const { default: ItemDetailsPage } = await import(
             '../../src/apps/modern/features/details/components/ItemDetailsPage'
@@ -855,7 +862,7 @@ describe('migrated Item Details — loading and failure', () => {
         libraryApiRef.current = api.libraryApi;
         serverConnections.getApiClient.mockReturnValue(api.apiClient);
         serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-        serverConnections.getApi.mockReturnValue({});
+        serverConnections.getTesserafinApi.mockReturnValue({});
 
         const { default: ItemDetailsPage } = await import(
             '../../src/apps/modern/features/details/components/ItemDetailsPage'
@@ -936,7 +943,7 @@ describe('migrated Item Details — websocket subscription lifecycle', () => {
         libraryApiRef.current = api.libraryApi;
         serverConnections.getApiClient.mockReturnValue(api.apiClient);
         serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-        serverConnections.getApi.mockReturnValue({});
+        serverConnections.getTesserafinApi.mockReturnValue({});
 
         const { default: ItemDetailsPage } = await import(
             '../../src/apps/modern/features/details/components/ItemDetailsPage'

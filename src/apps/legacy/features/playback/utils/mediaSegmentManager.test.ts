@@ -17,7 +17,7 @@ vi.mock('lib/tesserafin-sdk/generated/api/media-segment-api', () => ({
         getItemSegments = getItemSegments;
     }
 }));
-vi.mock('lib/jellyfin-apiclient', () => ({
+vi.mock('lib/serverConnections', () => ({
     ServerConnections: {
         currentApiClient: () => ({ serverId: () => 'server' }),
         getTesserafinApi: () => ({})

@@ -1,5 +1,5 @@
-import type { UserDto } from '@jellyfin/sdk/lib/generated-client';
-import { ApiClient } from 'jellyfin-apiclient';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models';
+import { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 import { useCallback, useEffect, useState } from 'react';
 
 import { appHost } from 'components/apphost';
@@ -19,7 +19,7 @@ import {
 } from 'apps/modern/features/contentPacks/adapters/browsingPreference';
 import type { UserConfiguration } from 'lib/tesserafin-sdk/generated/models/user-configuration';
 import events from 'utils/events';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 interface UseDisplaySettingsParams {
     userId?: string | null;
@@ -30,11 +30,11 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
     const [userSettings, setUserSettings] = useState<UserSettings>();
     const [displaySettings, setDisplaySettings] =
         useState<DisplaySettingsValues>();
-    const { __legacyApiClient__, user: currentUser } = useApi();
+    const { client, user: currentUser } = useApi();
     const { defaultTheme } = useThemes();
 
     useEffect(() => {
-        if (!userId || !currentUser || !__legacyApiClient__) {
+        if (!userId || !currentUser || !client) {
             return;
         }
 
@@ -42,7 +42,7 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
 
         void (async () => {
             const loadedSettings = await loadDisplaySettings({
-                api: __legacyApiClient__,
+                api: client,
                 currentUser,
                 userId,
                 defaultTheme
@@ -57,21 +57,21 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
         return () => {
             setLoading(false);
         };
-    }, [__legacyApiClient__, currentUser, userId]);
+    }, [client, currentUser, userId]);
 
     const saveSettings = useCallback(
         async (newSettings: DisplaySettingsValues) => {
-            if (!userId || !userSettings || !__legacyApiClient__) {
+            if (!userId || !userSettings || !client) {
                 return;
             }
             return saveDisplaySettings({
-                api: __legacyApiClient__,
+                api: client,
                 newDisplaySettings: newSettings,
                 userSettings,
                 userId
             });
         },
-        [__legacyApiClient__, userSettings, userId]
+        [client, userSettings, userId]
     );
 
     return {

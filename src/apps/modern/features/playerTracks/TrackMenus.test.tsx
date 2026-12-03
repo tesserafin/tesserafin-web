@@ -167,7 +167,7 @@ vi.mock('apps/modern/features/playerPanels/subtitleOffset', () => ({
     syncSubtitleOffset: panels.syncSubtitleOffset
 }));
 
-vi.mock('lib/jellyfin-apiclient', () => ({
+vi.mock('lib/serverConnections', () => ({
     ServerConnections: {
         getApiClient: () => ({ getCurrentUser: server.getCurrentUser })
     }

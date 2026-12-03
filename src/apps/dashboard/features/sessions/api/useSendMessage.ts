@@ -6,10 +6,10 @@ import { useMutation } from '@tanstack/react-query';
 import { useApi } from 'hooks/useApi';
 
 export const useSendMessage = () => {
-    const { reefinApi } = useApi();
+    const { api } = useApi();
 
     return useMutation({
         mutationFn: (params: SessionApiSendMessageCommandRequest) =>
-            getSessionApi(reefinApi!).sendMessageCommand(params)
+            getSessionApi(api!).sendMessageCommand(params)
     });
 };

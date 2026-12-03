@@ -1,3 +1,4 @@
+import { loadAuthenticationApi } from 'lib/tesserafin-sdk/httpApis';
 import { ForgotPasswordAction } from 'lib/tesserafin-sdk/generated/models/forgot-password-action';
 import { useMutation } from '@tanstack/react-query';
 import React, { useCallback, useState } from 'react';
@@ -8,8 +9,7 @@ import Page from 'components/Page';
 import Button from 'elements/emby-button/Button';
 import Input from 'elements/emby-input/Input';
 import globalize from 'lib/globalize';
-import ServerConnections from 'lib/jellyfin-apiclient/ServerConnections';
-import { getAuthenticationApi } from 'utils/sdk/authentication-api';
+import ServerConnections from 'lib/serverConnections/ServerConnections';
 
 export const ForgotPasswordPage = () => {
     const navigate = useNavigate();
@@ -17,13 +17,12 @@ export const ForgotPasswordPage = () => {
 
     const forgotPasswordMutation = useMutation({
         mutationFn: async (enteredUsername: string) => {
-            const currentApi = ServerConnections.getApi();
+            const currentApi = ServerConnections.getTesserafinApi();
             if (!currentApi) {
                 throw new Error('API not available');
             }
-            const response = await getAuthenticationApi(
-                currentApi
-            ).forgotPassword({
+            const authenticationApi = await loadAuthenticationApi(currentApi);
+            const response = await authenticationApi.forgotPassword({
                 forgotPasswordDto: {
                     EnteredUsername: enteredUsername
                 }
