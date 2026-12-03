@@ -1,0 +1,196 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const lookup = vi.hoisted(() => ({
+    getExternalIdInfos: vi.fn(),
+    getSeriesRemoteSearchResults: vi.fn(),
+    applySearchCriteria: vi.fn()
+}));
+
+vi.mock('lib/serverConnections', () => ({
+    ServerConnections: { getTesserafinApi: () => ({}) }
+}));
+vi.mock('lib/tesserafin-sdk', () => ({
+    getLibraryApi: () => ({
+        getItem: async () => ({
+            data: { Id: 'series-id', Type: 'Series', Name: 'Unmatched Smoke' }
+        })
+    }),
+    ItemLookupApi: class {
+        constructor() {
+            return lookup;
+        }
+    }
+}));
+vi.mock('../../lib/globalize', () => ({
+    default: {
+        translate: (key) => key,
+        translateHtml: (value) => value.replace(/\$\{(\w+)\}/g, '$1')
+    }
+}));
+vi.mock('../dialogHelper/dialogHelper', () => ({
+    default: {
+        createDialog: () => document.createElement('div'),
+        open: (dialog) => document.body.append(dialog),
+        close: (dialog) => {
+            dialog.dispatchEvent(new Event('closing'));
+            dialog.dispatchEvent(new Event('close'));
+            dialog.remove();
+        }
+    }
+}));
+vi.mock('../focusManager', () => ({
+    default: { focus: (element) => element.focus() }
+}));
+vi.mock('../layoutManager', () => ({ default: { tv: false } }));
+vi.mock('../loading/loading', () => ({
+    default: { show: vi.fn(), hide: vi.fn() }
+}));
+vi.mock('../toast/toast', () => ({ default: vi.fn() }));
+vi.mock('../../elements/emby-input/emby-input', () => ({}));
+vi.mock('../../elements/emby-checkbox/emby-checkbox', () => ({}));
+vi.mock('../../elements/emby-button/paper-icon-button-light', () => ({}));
+
+import { show } from './itemidentifier';
+
+const lost = {
+    Name: 'Lost',
+    SearchProviderName: 'TVmaze',
+    ProviderIds: { Imdb: 'tt0411008', TvMaze: '123' }
+};
+
+function submit(selector) {
+    document
+        .querySelector(selector)
+        .dispatchEvent(new Event('submit', { cancelable: true }));
+}
+
+function enterTitle(value) {
+    const input = document.querySelector('#txtLookupName');
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+describe('identify series', () => {
+    beforeEach(() => {
+        vi.resetAllMocks();
+        lookup.getExternalIdInfos.mockResolvedValue({ data: [] });
+    });
+
+    afterEach(() => document.body.replaceChildren());
+
+    it('searches a pasted link by exact ID, keeps the query on back, and applies a selected match', async () => {
+        lookup.getSeriesRemoteSearchResults.mockResolvedValue({
+            data: [
+                { Name: 'Other Lost', ProviderIds: { Imdb: 'tt1234567' } },
+                lost
+            ]
+        });
+        lookup.applySearchCriteria.mockResolvedValue({});
+        const closed = show('series-id', 'server-id');
+
+        await vi.waitFor(() =>
+            expect(document.querySelector('#txtLookupName')?.value).toBe(
+                'Unmatched Smoke'
+            )
+        );
+        enterTitle('https://www.imdb.com/title/tt0411008/');
+        submit('.popupIdentifyForm');
+        await vi.waitFor(() =>
+            expect(
+                document.querySelectorAll(
+                    '.identificationSearchResultList button'
+                )
+            ).toHaveLength(1)
+        );
+        expect(lookup.getSeriesRemoteSearchResults).toHaveBeenCalledWith(
+            {
+                seriesInfoRemoteSearchQuery: {
+                    ItemId: 'series-id',
+                    SearchInfo: { ProviderIds: { Imdb: 'tt0411008' } }
+                }
+            },
+            { signal: expect.any(AbortSignal) }
+        );
+        document.querySelector('.btnEditSearch').click();
+        expect(document.activeElement.value).toBe(
+            'https://www.imdb.com/title/tt0411008/'
+        );
+
+        submit('.popupIdentifyForm');
+        await vi.waitFor(() =>
+            expect(
+                document
+                    .querySelector('.identificationSearchResults')
+                    .classList.contains('hide')
+            ).toBe(false)
+        );
+        document
+            .querySelector('.identificationSearchResultList button')
+            .click();
+        expect(document.querySelector('.selectedSearchResult a').href).toBe(
+            'https://www.tvmaze.com/shows/123'
+        );
+        expect(
+            document.querySelector('#chkIdentifyReplaceImages').checked
+        ).toBe(false);
+        submit('.identifyOptionsForm');
+
+        await closed;
+        expect(lookup.applySearchCriteria).toHaveBeenCalledWith({
+            itemId: 'series-id',
+            remoteSearchResult: lost,
+            replaceAllImages: false
+        });
+    });
+
+    it('deduplicates an in-flight submission and ignores a response after the query changes', async () => {
+        let firstResponse;
+        lookup.getSeriesRemoteSearchResults
+            .mockImplementationOnce(
+                () =>
+                    new Promise((resolve) => {
+                        firstResponse = resolve;
+                    })
+            )
+            .mockResolvedValueOnce({
+                data: [
+                    { ...lost, Name: 'Current match' },
+                    { ...lost, Name: 'Another match' }
+                ]
+            });
+        const closed = show('series-id', 'server-id').catch(() => undefined);
+
+        await vi.waitFor(() =>
+            expect(document.querySelector('#txtLookupName')).not.toBeNull()
+        );
+        enterTitle('first');
+        submit('.popupIdentifyForm');
+        submit('.popupIdentifyForm');
+        expect(lookup.getSeriesRemoteSearchResults).toHaveBeenCalledTimes(1);
+        const [, firstOptions] =
+            lookup.getSeriesRemoteSearchResults.mock.calls[0];
+
+        enterTitle('second');
+        expect(firstOptions.signal.aborted).toBe(true);
+        submit('.popupIdentifyForm');
+        await vi.waitFor(() =>
+            expect(
+                document.querySelectorAll(
+                    '.identificationSearchResultList button'
+                )
+            ).toHaveLength(2)
+        );
+        firstResponse({ data: [lost] });
+        await Promise.resolve();
+        expect(
+            document.querySelector('.identificationSearchResultList')
+                .textContent
+        ).toContain('Current match');
+        expect(
+            document.querySelectorAll('.identificationSearchResultList button')
+        ).toHaveLength(2);
+        document.querySelector('.btnCancel').click();
+        document.querySelector('.btnCancel').click();
+        await closed;
+    });
+});
