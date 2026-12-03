@@ -1,7 +1,7 @@
 import { matchPath } from 'react-router-dom';
 
-import { ASYNC_USER_ROUTES } from '../../routes/asyncRoutes';
-import { LEGACY_USER_ROUTES } from '../../routes/legacyRoutes';
+import { ASYNC_USER_ROUTES } from '../../routes/asyncRoutes/user';
+import { LEGACY_USER_ROUTES } from '../../routes/legacyRoutes/user';
 
 const DRAWERLESS_ROUTES = [
     'video' // video player

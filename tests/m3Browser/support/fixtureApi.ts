@@ -104,7 +104,7 @@ export interface FixtureFaults {
     createPackStatus?: number;
     /** `POST /ContentPacks` fails for exactly these names, then succeeds on retry. */
     createPackFailsOnceFor?: string[];
-    /** `POST /Users/{id}/Configuration` answers this status instead of `204`. */
+    /** `POST /Users/Configuration` answers this status instead of `204`. */
     configurationStatus?: number;
 }
 
@@ -169,7 +169,7 @@ export interface InstalledFixture {
     profile: FixtureProfile;
     /** Names sent to `POST /ContentPacks`, in order, including duplicates. */
     createdPackNames: () => string[];
-    /** The last body sent to `POST /Users/{id}/Configuration`, or null. */
+    /** The last body sent to `POST /Users/Configuration`, or null. */
     lastConfigurationWrite: () => Record<string, unknown> | null;
     /**
      * Point the stored session at another account, as signing out and back in would.
@@ -238,8 +238,10 @@ export async function installFixtureApi(
             );
         },
         lastConfigurationWrite: () => {
-            const writes = ledger.writes.filter((w) =>
-                /^\/users\/[^/]+\/configuration$/.test(w.path.toLowerCase())
+            const writes = ledger.writes.filter(
+                (w) =>
+                    w.method === 'POST' &&
+                    w.path.toLowerCase() === '/users/configuration'
             );
             return (
                 (writes.at(-1)?.body as Record<string, unknown> | undefined) ??
@@ -329,19 +331,10 @@ export async function installFixtureApi(
         const method = route.request().method();
         ledger.requests.push(`${method} ${path}`);
 
-        /*
-         * `jellyfin-apiclient` lower-cases the paths it builds (`getUrl` normalises), while the
-         * generated SDK sends them cased. The fixture therefore matches on a lower-cased copy and
-         * keeps the original for the ledger, so a spec still reads `POST /ContentPacks` rather than
-         * having to know which client issued it.
-         */
+        // Match paths case-insensitively while retaining their wire spelling in the ledger.
         const lower = path.toLowerCase();
 
-        /*
-         * Read case-insensitively on purpose: the generated SDK sends `parentId` and
-         * `jellyfin-apiclient` sends `ParentId`, and a branch that saw only one of them would be a
-         * fixture that answers differently depending on which client happened to ask.
-         */
+        // ASP.NET binds query parameter names case-insensitively.
         const parentId =
             Array.from(url.searchParams.entries()).find(
                 ([key]) => key.toLowerCase() === 'parentid'
@@ -400,6 +393,9 @@ export async function installFixtureApi(
         if (lower === '/system/endpoint')
             return json({ IsLocal: true, IsInNetwork: true });
         if (lower.startsWith('/sessions')) return noContent();
+        // The browser fixture has no WebSocket server.
+        if (lower === '/websocket/tickets' && method === 'POST')
+            return status(hasToken ? 503 : 401);
         if (lower.startsWith('/displaypreferences'))
             return json({ CustomPrefs: {} });
         if (lower.startsWith('/branding')) return json({});
@@ -560,6 +556,18 @@ export async function installFixtureApi(
         }
 
         // --- the caller's own user --------------------------------------------------------------
+        if (lower === '/users/configuration' && method === 'POST') {
+            if (!hasToken) return status(401);
+            const body = recordWrite() as Record<string, unknown> | null;
+            if (faults.configurationStatus)
+                return status(faults.configurationStatus);
+            // The server replaces the whole configuration document.
+            const userId =
+                url.searchParams.get('userId') ?? current.currentUserId;
+            findUser(userId).configuration = body ?? {};
+            return noContent();
+        }
+
         const userMatch = lower.match(/^\/users\/([^/]+)$/);
         if (lower === '/users/me' || userMatch) {
             if (!hasToken) return status(401);
@@ -568,18 +576,6 @@ export async function installFixtureApi(
                     ? current.currentUserId
                     : path.split('/')[2];
             return json(userDto(findUser(id)));
-        }
-
-        const configMatch = lower.match(/^\/users\/([^/]+)\/configuration$/);
-        if (configMatch && method === 'POST') {
-            if (!hasToken) return status(401);
-            const body = recordWrite() as Record<string, unknown> | null;
-            if (faults.configurationStatus)
-                return status(faults.configurationStatus);
-            // Stored verbatim. The server replaces the whole document, which is exactly why the
-            // client has to send back everything it was given.
-            findUser(path.split('/')[2]).configuration = body ?? {};
-            return noContent();
         }
 
         // --- content packs ----------------------------------------------------------------------
