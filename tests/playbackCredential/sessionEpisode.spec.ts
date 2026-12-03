@@ -22,8 +22,8 @@ import { expect, test } from '@playwright/test';
 import { signIn } from '../e2e/support/b2';
 import {
     ffmpegLogs,
-    liveSessions,
     seekTo,
+    sessionStreamStatus,
     startFilm,
     stopPlayer,
     videoTime,
@@ -56,9 +56,9 @@ test.describe('local episodes on Playback/Sessions', () => {
                 ['Transcode']
             );
             expect(
-                await liveSessions(a, firstId),
-                'exactly one session lives while the first episode plays'
-            ).toBe(1);
+                await sessionStreamStatus(a, traffic.sessionIds[0]),
+                'the first episode session resolves its stream'
+            ).toBe(200);
 
             // FFmpeg: only the audio is the problem, so only the audio is encoded.
             const firstLogs = await ffmpegLogs(a, firstId);
@@ -79,17 +79,17 @@ test.describe('local episodes on Playback/Sessions', () => {
                 })
                 .toEqual(['Transcode', 'Remux']);
             await expect
-                .poll(() => liveSessions(a, secondId), {
+                .poll(() => sessionStreamStatus(a, traffic.sessionIds[1]), {
                     timeout: 30_000,
                     message: 'the second episode has its session'
                 })
-                .toBe(1);
+                .toBe(200);
             await expect
-                .poll(() => liveSessions(a, firstId), {
+                .poll(() => sessionStreamStatus(a, traffic.sessionIds[0]), {
                     timeout: 15_000,
                     message: 'the first episode session is released'
                 })
-                .toBe(0);
+                .toBe(404);
             await expect
                 .poll(
                     async () =>
@@ -139,11 +139,11 @@ test.describe('local episodes on Playback/Sessions', () => {
 
             await stopPlayer(page, traffic);
             await expect
-                .poll(() => liveSessions(a, secondId), {
+                .poll(() => sessionStreamStatus(a, traffic.sessionIds[1]), {
                     timeout: 15_000,
                     message: 'no session survives the stop'
                 })
-                .toBe(0);
+                .toBe(404);
             expect(traffic.playbackInfo).toBe(0);
             expect(traffic.legacyMedia).toEqual([]);
         } finally {

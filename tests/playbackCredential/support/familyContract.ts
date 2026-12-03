@@ -43,12 +43,12 @@ export interface FamilyEntry {
 export const FAMILY_CONTRACT: Record<string, FamilyEntry> = {
     'direct-video': {
         status: 'unreached',
-        note: 'consolidation step 1 (tesserafin#129): every library video of the rig (films, episodes, the Remux Probe home video) now direct-plays from its session (session-file). /Videos/{id}/stream is still served to PlaybackInfo clients (Android) and Live TV, neither of which this browser suite drives; server-side its contract is PlaybackUrlContractEndToEndTests. Drop when step 2 removes the route.'
+        note: 'Library video uses session-file for direct play and session-hls for remux or transcode.'
     },
     'session-file': {
         status: 'required',
         owner: 'migratedTrace.spec.ts',
-        note: 'consolidation step 1: Smoke Test Movie (a film) direct-plays from /Playback/Sessions/{id}/File, as every library video now does'
+        note: 'Smoke Test Movie direct-plays from /Playback/Sessions/{id}/File.'
     },
     'universal-audio': {
         status: 'unreached',
