@@ -3,43 +3,28 @@ import type {
     AllThemeMediaResult,
     BaseItemDto,
     BaseItemDtoQueryResult,
-    BufferRequestDto,
     ClientCapabilitiesDto,
     CountryInfo,
     CultureDto,
     DisplayPreferencesDto,
     FileSystemEntryInfo,
     GeneralCommand,
-    GroupInfoDto,
     GuideInfo,
-    IgnoreWaitRequestDto,
     ImageInfo,
     ImageProviderInfo,
     ImageType,
     ItemCounts,
-    MovePlaylistItemRequestDto,
-    NewGroupRequestDto,
-    NextItemRequestDto,
     ParentalRating,
-    PingRequestDto,
     PlaybackProgressInfo,
     PlaybackStartInfo,
     PlaybackStopInfo,
     PlaystateCommand,
-    PreviousItemRequestDto,
     QueryFiltersLegacy,
-    QueueRequestDto,
-    ReadyRequestDto,
     RecommendationDto,
     RemoteImageResult,
-    RemoveFromPlaylistRequestDto,
-    SeekRequestDto,
     SeriesTimerInfoDto,
     SeriesTimerInfoDtoQueryResult,
     SessionInfoDto,
-    SetPlaylistItemRequestDto,
-    SetRepeatModeRequestDto,
-    SetShuffleModeRequestDto,
     SystemInfo,
     TimerInfoDto,
     TimerInfoDtoQueryResult,
@@ -47,7 +32,6 @@ import type {
     UserDto,
     UserItemDataDto,
     UserPolicy,
-    UtcTimeResponse,
     VirtualFolderInfo
 } from './generated/models';
 
@@ -68,7 +52,6 @@ export interface SessionOperations {
     cancelLiveTvTimer(id: string): Promise<void>;
     createLiveTvSeriesTimer(item: string): Promise<void>;
     createLiveTvTimer(item: string): Promise<void>;
-    createSyncPlayGroup(options?: NewGroupRequestDto): Promise<void>;
     deleteDevice(deviceId: string): Promise<void>;
     deleteItemImage(
         itemId: string,
@@ -156,7 +139,6 @@ export interface SessionOperations {
     ): Promise<BaseItemDtoQueryResult>;
     getRootFolder(userId: string): Promise<BaseItemDto>;
     getSeasons(itemId: string, options?: any): Promise<BaseItemDtoQueryResult>;
-    getServerTime(): Promise<UtcTimeResponse>;
     getSessions(options?: any): Promise<SessionInfoDto[]>;
     getSimilarItems(
         itemId: string,
@@ -164,7 +146,6 @@ export interface SessionOperations {
     ): Promise<BaseItemDtoQueryResult>;
     getSpecialFeatures(userId: string, itemId: string): Promise<BaseItemDto[]>;
     getStudios(userId: string, options?: any): Promise<BaseItemDtoQueryResult>;
-    getSyncPlayGroups(): Promise<GroupInfoDto[]>;
     getSystemInfo(): Promise<SystemInfo>;
     getThemeMedia(
         userId: string | undefined,
@@ -179,8 +160,6 @@ export interface SessionOperations {
         userId?: string
     ): Promise<BaseItemDtoQueryResult>;
     getVirtualFolders(): Promise<VirtualFolderInfo[]>;
-    joinSyncPlayGroup(options?: any): Promise<void>;
-    leaveSyncPlayGroup(): Promise<void>;
     markPlayed(
         userId: string,
         itemId: string,
@@ -207,33 +186,6 @@ export interface SessionOperations {
     reportPlaybackProgress(options: PlaybackProgressInfo): Promise<void>;
     reportPlaybackStart(options: PlaybackStartInfo): Promise<void>;
     reportPlaybackStopped(options: PlaybackStopInfo): Promise<void>;
-    requestSyncPlayBuffering(options?: BufferRequestDto): Promise<void>;
-    requestSyncPlayMovePlaylistItem(
-        options?: MovePlaylistItemRequestDto
-    ): Promise<void>;
-    requestSyncPlayNextItem(options?: NextItemRequestDto): Promise<void>;
-    requestSyncPlayPause(): Promise<void>;
-    requestSyncPlayPreviousItem(
-        options?: PreviousItemRequestDto
-    ): Promise<void>;
-    requestSyncPlayQueue(options?: QueueRequestDto): Promise<void>;
-    requestSyncPlayReady(options?: ReadyRequestDto): Promise<void>;
-    requestSyncPlayRemoveFromPlaylist(
-        options?: RemoveFromPlaylistRequestDto
-    ): Promise<void>;
-    requestSyncPlaySeek(options?: SeekRequestDto): Promise<void>;
-    requestSyncPlaySetIgnoreWait(options?: IgnoreWaitRequestDto): Promise<void>;
-    requestSyncPlaySetNewQueue(options?: NewGroupRequestDto): Promise<void>;
-    requestSyncPlaySetPlaylistItem(
-        options?: SetPlaylistItemRequestDto
-    ): Promise<void>;
-    requestSyncPlaySetRepeatMode(
-        options?: SetRepeatModeRequestDto
-    ): Promise<void>;
-    requestSyncPlaySetShuffleMode(
-        options?: SetShuffleModeRequestDto
-    ): Promise<void>;
-    requestSyncPlayUnpause(): Promise<void>;
     resetUserPassword(userId: string): Promise<void>;
     restartServer(): Promise<void>;
     sendCommand(sessionId: string, command: any): Promise<void>;
@@ -250,7 +202,6 @@ export interface SessionOperations {
         command: PlaystateCommand,
         options?: any
     ): Promise<void>;
-    sendSyncPlayPing(options?: PingRequestDto): Promise<void>;
     startScheduledTask(id: string): Promise<void>;
     updateDisplayPreferences(
         id: string,
@@ -344,9 +295,7 @@ const reads = {
     getNextUpEpisodes: '/Shows/NextUp',
     getParentalRatings: '/Localization/ParentalRatings',
     getPublicUsers: '/Users/Public',
-    getServerTime: '/GetUtcTime',
     getSessions: '/Sessions',
-    getSyncPlayGroups: '/SyncPlay/List',
     getSystemInfo: '/System/Info',
     getUpcomingEpisodes: '/Shows/Upcoming',
     getUsers: '/Users',
@@ -359,28 +308,6 @@ const userCollections = {
     getGenres: '/Genres',
     getPeople: '/Persons',
     getStudios: '/Studios'
-};
-
-const syncPlayCommands = {
-    createSyncPlayGroup: 'New',
-    joinSyncPlayGroup: 'Join',
-    leaveSyncPlayGroup: 'Leave',
-    requestSyncPlayBuffering: 'Buffering',
-    requestSyncPlayMovePlaylistItem: 'MovePlaylistItem',
-    requestSyncPlayNextItem: 'NextItem',
-    requestSyncPlayPause: 'Pause',
-    requestSyncPlayPreviousItem: 'PreviousItem',
-    requestSyncPlayQueue: 'Queue',
-    requestSyncPlayReady: 'Ready',
-    requestSyncPlayRemoveFromPlaylist: 'RemoveFromPlaylist',
-    requestSyncPlaySeek: 'Seek',
-    requestSyncPlaySetIgnoreWait: 'SetIgnoreWait',
-    requestSyncPlaySetNewQueue: 'SetNewQueue',
-    requestSyncPlaySetPlaylistItem: 'SetPlaylistItem',
-    requestSyncPlaySetRepeatMode: 'SetRepeatMode',
-    requestSyncPlaySetShuffleMode: 'SetShuffleMode',
-    requestSyncPlayUnpause: 'Unpause',
-    sendSyncPlayPing: 'Ping'
 };
 
 function imagePath(ownerPath: string, type: string, index?: number | null) {
@@ -455,9 +382,6 @@ export const requestOperations: Operations = {
             return this.request('GET', path, { ...query, userId });
         }
     ),
-    ...bindRoutes(syncPlayCommands, function (operation, body?: unknown) {
-        return this.request('POST', `/SyncPlay/${operation}`, undefined, body);
-    }),
 
     getItem(userId, itemId) {
         return this.request('GET', itemPath(itemId), { userId });

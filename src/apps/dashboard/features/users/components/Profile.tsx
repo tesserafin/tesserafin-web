@@ -1,7 +1,6 @@
 import {
     type BaseItemDto,
     type NameIdPair,
-    type SyncPlayUserAccessType,
     type UserDto
 } from 'lib/tesserafin-sdk';
 import escapeHTML from 'escape-html';
@@ -340,9 +339,6 @@ const Profile = ({ userDto }: ProfileProps) => {
         (
             page.querySelector('#txtMaxActiveSessions') as HTMLInputElement
         ).value = String(userDto.Policy?.MaxActiveSessions) || '0';
-        (
-            page.querySelector('#selectSyncPlayAccess') as HTMLSelectElement
-        ).value = String(userDto.Policy?.SyncPlayAccess);
         loading.hide();
     }, [userDto, libraryMenu]);
 
@@ -475,9 +471,6 @@ const Profile = ({ userDto }: ProfileProps) => {
                 .EnableContentDeletion
                 ? []
                 : getCheckedElementDataIds(page.querySelectorAll('.chkFolder'));
-            user.Policy.SyncPlayAccess = (
-                page.querySelector('#selectSyncPlayAccess') as HTMLSelectElement
-            ).value as SyncPlayUserAccessType;
 
             updateUser.mutate(
                 { userId: user.Id, userDto: user },
@@ -564,14 +557,6 @@ const Profile = ({ userDto }: ProfileProps) => {
             return `<option value="${provider.Id}"${selected}>${escapeHTML(provider.Name)}</option>`;
         }
     );
-
-    const optionSyncPlayAccess = () => {
-        let content = '';
-        content += `<option value='CreateAndJoinGroups'>${globalize.translate('LabelSyncPlayAccessCreateAndJoinGroups')}</option>`;
-        content += `<option value='JoinGroups'>${globalize.translate('LabelSyncPlayAccessJoinGroups')}</option>`;
-        content += `<option value='None'>${globalize.translate('LabelSyncPlayAccessNone')}</option>`;
-        return content;
-    };
 
     return (
         <div ref={element}>
@@ -734,19 +719,6 @@ const Profile = ({ userDto }: ProfileProps) => {
                             {globalize.translate(
                                 'LabelUserRemoteClientBitrateLimitHelp'
                             )}
-                        </div>
-                    </div>
-                </div>
-                <div className='verticalSection'>
-                    <div className='selectContainer fldSelectSyncPlayAccess'>
-                        <SelectElement
-                            id='selectSyncPlayAccess'
-                            label='LabelSyncPlayAccess'
-                        >
-                            {optionSyncPlayAccess()}
-                        </SelectElement>
-                        <div className='fieldDescription'>
-                            {globalize.translate('SyncPlayAccessHelp')}
                         </div>
                     </div>
                 </div>

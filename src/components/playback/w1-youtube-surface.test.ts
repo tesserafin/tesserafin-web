@@ -99,8 +99,7 @@ describe('W1 — inherited YouTube player surface', () => {
             'pdfPlayer/plugin',
             'logoScreensaver/plugin',
             'sessionPlayer/plugin',
-            'stillWatching/plugin',
-            'syncPlay/plugin'
+            'stillWatching/plugin'
         ]);
     });
 

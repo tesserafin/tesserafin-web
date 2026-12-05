@@ -65,12 +65,6 @@ export const loadSubtitleApi = loadApi(() =>
     )
 );
 
-export const loadSyncPlayApi = loadApi(() =>
-    import('./generated/api/sync-play-api').then(
-        ({ SyncPlayApi }) => SyncPlayApi
-    )
-);
-
 export const loadSystemApi = loadApi(() =>
     import('./generated/api/system-api').then(({ SystemApi }) => SystemApi)
 );

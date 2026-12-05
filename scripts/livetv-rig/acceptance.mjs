@@ -323,7 +323,7 @@ const ROUTE_CLASSES = [
     ['session', /\/Sessions/],
     ['web-asset', /^\/web\//],
     ['item', /\/Items|\/Users/],
-    ['system', /\/System|\/Branding|\/QuickConnect|\/SyncPlay/]
+    ['system', /\/System|\/Branding|\/QuickConnect/]
 ];
 
 const ERROR_CODES = ['NoCompatibleStream', 'NotAllowed', 'RateLimitExceeded'];
