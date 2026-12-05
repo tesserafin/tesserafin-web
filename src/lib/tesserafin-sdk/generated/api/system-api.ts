@@ -502,6 +502,7 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
          * 
          * @summary Gets the current UTC time.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getUtcTime: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -944,6 +945,7 @@ export const SystemApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the current UTC time.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getUtcTime(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UtcTimeResponse>> {
@@ -1157,6 +1159,7 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
          * 
          * @summary Gets the current UTC time.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getUtcTime(options?: RawAxiosRequestConfig): AxiosPromise<UtcTimeResponse> {
@@ -1344,6 +1347,7 @@ export interface SystemApiInterface {
      * 
      * @summary Gets the current UTC time.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SystemApiInterface
      */
@@ -1749,6 +1753,7 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      * 
      * @summary Gets the current UTC time.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SystemApi
      */
