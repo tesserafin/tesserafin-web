@@ -48,8 +48,6 @@ import type { SortOrder } from '../models';
 import type { SystemInfo } from '../models';
 // @ts-ignore
 import type { SystemStorageDto } from '../models';
-// @ts-ignore
-import type { UtcTimeResponse } from '../models';
 /**
  * SystemApi - axios parameter creator
  * @export
@@ -500,37 +498,6 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
         },
         /**
          * 
-         * @summary Gets the current UTC time.
-         * @param {*} [options] Override http request option.
-         * @deprecated
-         * @throws {RequiredError}
-         */
-        getUtcTime: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/GetUtcTime`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary Upload a document.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
@@ -943,19 +910,6 @@ export const SystemApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Gets the current UTC time.
-         * @param {*} [options] Override http request option.
-         * @deprecated
-         * @throws {RequiredError}
-         */
-        async getUtcTime(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UtcTimeResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getUtcTime(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SystemApi.getUtcTime']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Upload a document.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
@@ -1157,16 +1111,6 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
-         * @summary Gets the current UTC time.
-         * @param {*} [options] Override http request option.
-         * @deprecated
-         * @throws {RequiredError}
-         */
-        getUtcTime(options?: RawAxiosRequestConfig): AxiosPromise<UtcTimeResponse> {
-            return localVarFp.getUtcTime(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary Upload a document.
          * @param {SystemApiLogFileRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1342,16 +1286,6 @@ export interface SystemApiInterface {
      * @memberof SystemApiInterface
      */
     getSystemStorage(options?: RawAxiosRequestConfig): AxiosPromise<SystemStorageDto>;
-
-    /**
-     * 
-     * @summary Gets the current UTC time.
-     * @param {*} [options] Override http request option.
-     * @deprecated
-     * @throws {RequiredError}
-     * @memberof SystemApiInterface
-     */
-    getUtcTime(options?: RawAxiosRequestConfig): AxiosPromise<UtcTimeResponse>;
 
     /**
      * 
@@ -1747,18 +1681,6 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      */
     public getSystemStorage(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).getSystemStorage(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Gets the current UTC time.
-     * @param {*} [options] Override http request option.
-     * @deprecated
-     * @throws {RequiredError}
-     * @memberof SystemApi
-     */
-    public getUtcTime(options?: RawAxiosRequestConfig) {
-        return SystemApiFp(this.configuration).getUtcTime(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
