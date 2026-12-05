@@ -6,7 +6,6 @@ import RemotePlayButton from 'apps/modern/components/AppToolbar/RemotePlayButton
 import PlayerPanels from 'apps/modern/features/playerPanels/PlayerPanels';
 import TrackMenus from 'apps/modern/features/playerTracks/TrackMenus';
 import layoutManager from 'components/layoutManager';
-import SyncPlayButton from 'apps/modern/components/AppToolbar/SyncPlayButton';
 import AppToolbar from 'components/toolbar/AppToolbar';
 import ViewManagerPage from 'components/viewManager/ViewManagerPage';
 import { EventType } from 'constants/eventType';
@@ -67,12 +66,7 @@ const VideoPage: FC = () => {
                             isDrawerOpen={false}
                             isBackButtonAvailable
                             isUserMenuAvailable={false}
-                            buttons={
-                                <>
-                                    <SyncPlayButton />
-                                    <RemotePlayButton />
-                                </>
-                            }
+                            buttons={<RemotePlayButton />}
                             className='padded-left padded-right'
                         >
                             <Typography>{videoTitle}</Typography>

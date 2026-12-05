@@ -5,7 +5,6 @@ import escapeHtml from 'escape-html';
 
 import toast from 'components/toast/toast';
 import { EventType } from 'constants/eventType';
-import { PluginType } from 'constants/pluginType';
 import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/serverConnections';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
@@ -18,7 +17,6 @@ import dialogHelper from '../dialogHelper/dialogHelper';
 import loading from '../loading/loading';
 import layoutManager from '../layoutManager';
 import { playbackManager } from '../playback/playbackmanager';
-import { pluginManager } from '../pluginManager';
 import { appRouter } from '../router/appRouter';
 
 import 'elements/emby-button/emby-button';
@@ -237,7 +235,6 @@ function populatePlaylists(
 
     const api = ServerConnections.getTesserafinApi(currentServerId);
     const apiClient = ServerConnections.getApiClient(currentServerId);
-    const SyncPlay = pluginManager.firstOfType(PluginType.SyncPlay)?.instance;
 
     if (!api) return Promise.reject(new Error('No Api instance available'));
 
@@ -290,9 +287,8 @@ function populatePlaylists(
             let html = '';
 
             if (
-                (editorOptions.enableAddToPlayQueue !== false &&
-                    playbackManager.isPlaying()) ||
-                SyncPlay?.Manager.isSyncPlayEnabled()
+                editorOptions.enableAddToPlayQueue !== false &&
+                playbackManager.isPlaying()
             ) {
                 html += `<option value="queue">${globalize.translate('AddToPlayQueue')}</option>`;
             }

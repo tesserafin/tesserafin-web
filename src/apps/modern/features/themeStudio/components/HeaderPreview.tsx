@@ -1,5 +1,4 @@
 import CastConnected from '@mui/icons-material/CastConnected';
-import Groups from '@mui/icons-material/Groups';
 import HomeIcon from '@mui/icons-material/Home';
 import SearchIcon from '@mui/icons-material/Search';
 import AppBar from '@mui/material/AppBar';
@@ -92,13 +91,6 @@ export const HeaderPreview: FC<{ header: ResolvedHeader }> = ({ header }) => (
                                 justifyContent: 'flex-end'
                             }}
                         >
-                            <IconButton
-                                size='large'
-                                color='inherit'
-                                aria-label='SyncPlay'
-                            >
-                                <Groups />
-                            </IconButton>
                             <Button
                                 color='inherit'
                                 startIcon={<CastConnected />}

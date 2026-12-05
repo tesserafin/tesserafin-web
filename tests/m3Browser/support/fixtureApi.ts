@@ -428,7 +428,6 @@ export async function installFixtureApi(
                 StartIndex: 0
             });
         }
-        if (lower === '/syncplay/list') return json([]);
         /*
          * The home route's own reads. `Items/Latest` answers a BARE ARRAY, not a query result — the
          * first version of this fixture returned the query-result shape for everything under

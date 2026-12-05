@@ -3,7 +3,7 @@
  *
  * Its rows come from four places: the player's own `getStats()` (stream type, sizes, dropped
  * frames), the server's session for this device (play method, transcoding: asked at most every
- * 10 s), the media source and audio track in use, and SyncPlay's time sync when a group is active.
+ * 10 s), and the media source and audio track in use.
  * A reader is bound to one playback: an answer that arrives after that playback was stopped or
  * replaced is dropped, so the panel never shows film A's figures over film B.
  */
@@ -12,10 +12,8 @@ import { ServerConnections } from 'lib/serverConnections';
 import type { SessionInfoDto } from 'lib/tesserafin-sdk/generated/models/session-info-dto';
 import { getReadableSize } from 'utils/file';
 
-import { PluginType } from 'constants/pluginType';
 import { playbackManager } from 'components/playback/playbackmanager';
 import playMethodHelper from 'components/playback/playmethodhelper';
-import { pluginManager } from 'components/pluginManager';
 
 import {
     type PlaybackRef,
@@ -200,28 +198,6 @@ function audioRows(player: PlaybackRef['player']): StatRow[] {
     return rows;
 }
 
-function syncPlayRows(): StatRow[] {
-    const syncPlay = pluginManager.firstOfType(PluginType.SyncPlay)?.instance;
-    if (!syncPlay?.Manager.isSyncPlayEnabled()) return [];
-    const stats = syncPlay.Manager.getStats();
-    const ms = t('MillisecondsUnit');
-    return [
-        {
-            label: t('LabelSyncPlayTimeSyncDevice'),
-            value: String(stats.TimeSyncDevice)
-        },
-        {
-            label: t('LabelSyncPlayTimeSyncOffset'),
-            value: `${stats.TimeSyncOffset} ${ms}`
-        },
-        {
-            label: t('LabelSyncPlayPlaybackDiff'),
-            value: `${stats.PlaybackDiff} ${ms}`
-        },
-        { label: t('LabelSyncPlaySyncMethod'), value: String(stats.SyncMethod) }
-    ];
-}
-
 const METHOD_NAMES: Record<string, string> = {
     DirectPlay: 'DirectPlaying',
     Remux: 'Remuxing',
@@ -318,9 +294,6 @@ export function createStatsReader(ref: PlaybackRef): StatsReader {
                 name: t('LabelOriginalMediaInfo'),
                 rows: mediaSourceRows(player)
             });
-            const sync = syncPlayRows();
-            if (sync.length)
-                categories.push({ name: t('LabelSyncPlayInfo'), rows: sync });
             return categories;
         }
     };

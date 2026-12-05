@@ -25,7 +25,6 @@ const engine = vi.hoisted(() => {
         sessionAnswers: [] as Pending[],
         holdStats: false,
         holdSessions: false,
-        syncPlay: false,
         session: {
             NowPlayingItem: {},
             PlayState: { PlayMethod: 'Transcode' },
@@ -130,26 +129,6 @@ vi.mock('components/playback/playbackmanager', () => ({
 vi.mock('lib/serverConnections', () => ({
     ServerConnections: { getApiClient: () => engine.apiClient }
 }));
-vi.mock('components/pluginManager', () => ({
-    pluginManager: {
-        firstOfType: () =>
-            engine.state.syncPlay
-                ? {
-                      instance: {
-                          Manager: {
-                              isSyncPlayEnabled: () => true,
-                              getStats: () => ({
-                                  TimeSyncDevice: 'server',
-                                  TimeSyncOffset: '1.50',
-                                  PlaybackDiff: '12.00',
-                                  SyncMethod: 'SpeedToSync'
-                              })
-                          }
-                      }
-                  }
-                : null
-    }
-}));
 vi.mock('lib/globalize', () => ({
     default: {
         translateWithLocale(key: string, ...args: unknown[]) {
@@ -234,8 +213,7 @@ beforeEach(() => {
         statsAnswers: [],
         sessionAnswers: [],
         holdStats: false,
-        holdSessions: false,
-        syncPlay: false
+        holdSessions: false
     });
     startPlayback('A', 'film-a');
     offset.resetSubtitleOffset();
@@ -517,8 +495,7 @@ describe('the panels', () => {
     });
 
     describe('playback data', () => {
-        it('shows what the player, the session, the source and SyncPlay say', async () => {
-            state.syncPlay = true;
+        it('shows what the player, the session and the source say', async () => {
             act(() => stats.toggleStats());
             await flush();
             expect(rows()).toEqual([
@@ -535,12 +512,7 @@ describe('the panels', () => {
                 'LabelVideoAttributesHigh,  Lv 40,  1.5 Mbps,  24.00 fps',
                 'LabelVideoBitDepth8 Bit,  yuv420p,  SDR',
                 'LabelAudioCodecAAC  LC',
-                'LabelAudioAttributes2 Ch,  192 Kbps,  44100 Hz',
-                'LabelSyncPlayInfo',
-                'LabelSyncPlayTimeSyncDeviceserver',
-                'LabelSyncPlayTimeSyncOffset1.50 MillisecondsUnit',
-                'LabelSyncPlayPlaybackDiff12.00 MillisecondsUnit',
-                'LabelSyncPlaySyncMethodSpeedToSync'
+                'LabelAudioAttributes2 Ch,  192 Kbps,  44100 Hz'
             ]);
             // Server text is text: the reasons are lines, not markup.
             expect(panel('player-stats')!.innerHTML).not.toContain('<br');
