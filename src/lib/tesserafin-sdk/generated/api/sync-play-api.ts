@@ -67,6 +67,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Notify SyncPlay group that member is buffering.
          * @param {BufferRequestDto} bufferRequestDto The player status.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayBuffering: async (bufferRequestDto: BufferRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -106,6 +107,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Create a new SyncPlay group.
          * @param {NewGroupRequestDto} newGroupRequestDto The settings of the new group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayCreateGroup: async (newGroupRequestDto: NewGroupRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -145,6 +147,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Gets a SyncPlay group by id.
          * @param {string} id The id of the group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayGetGroup: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -181,6 +184,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Gets all SyncPlay groups.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayGetGroups: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -215,6 +219,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Join an existing SyncPlay group.
          * @param {JoinGroupRequestDto} joinGroupRequestDto The group to join.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayJoinGroup: async (joinGroupRequestDto: JoinGroupRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -253,6 +258,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Leave the joined SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayLeaveGroup: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -287,6 +293,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to move an item in the playlist in SyncPlay group.
          * @param {MovePlaylistItemRequestDto} movePlaylistItemRequestDto The new position for the item.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayMovePlaylistItem: async (movePlaylistItemRequestDto: MovePlaylistItemRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -326,6 +333,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request next item in SyncPlay group.
          * @param {NextItemRequestDto} nextItemRequestDto The current item information.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayNextItem: async (nextItemRequestDto: NextItemRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -364,6 +372,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Request pause in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayPause: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -398,6 +407,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Update session ping.
          * @param {PingRequestDto} pingRequestDto The new ping.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayPing: async (pingRequestDto: PingRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -437,6 +447,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request previous item in SyncPlay group.
          * @param {PreviousItemRequestDto} previousItemRequestDto The current item information.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayPreviousItem: async (previousItemRequestDto: PreviousItemRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -476,6 +487,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to queue items to the playlist of a SyncPlay group.
          * @param {QueueRequestDto} queueRequestDto The items to add.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayQueue: async (queueRequestDto: QueueRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -515,6 +527,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Notify SyncPlay group that member is ready for playback.
          * @param {ReadyRequestDto} readyRequestDto The player status.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayReady: async (readyRequestDto: ReadyRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -554,6 +567,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to remove items from the playlist in SyncPlay group.
          * @param {RemoveFromPlaylistRequestDto} removeFromPlaylistRequestDto The items to remove.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayRemoveFromPlaylist: async (removeFromPlaylistRequestDto: RemoveFromPlaylistRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -593,6 +607,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request seek in SyncPlay group.
          * @param {SeekRequestDto} seekRequestDto The new playback position.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySeek: async (seekRequestDto: SeekRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -632,6 +647,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request SyncPlay group to ignore member during group-wait.
          * @param {IgnoreWaitRequestDto} ignoreWaitRequestDto The settings to set.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetIgnoreWait: async (ignoreWaitRequestDto: IgnoreWaitRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -671,6 +687,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to set new playlist in SyncPlay group.
          * @param {PlayRequestDto} playRequestDto The new playlist to play in the group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetNewQueue: async (playRequestDto: PlayRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -710,6 +727,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to change playlist item in SyncPlay group.
          * @param {SetPlaylistItemRequestDto} setPlaylistItemRequestDto The new item to play.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetPlaylistItem: async (setPlaylistItemRequestDto: SetPlaylistItemRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -749,6 +767,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to set repeat mode in SyncPlay group.
          * @param {SetRepeatModeRequestDto} setRepeatModeRequestDto The new repeat mode.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetRepeatMode: async (setRepeatModeRequestDto: SetRepeatModeRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -788,6 +807,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Request to set shuffle mode in SyncPlay group.
          * @param {SetShuffleModeRequestDto} setShuffleModeRequestDto The new shuffle mode.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetShuffleMode: async (setShuffleModeRequestDto: SetShuffleModeRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -826,6 +846,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Request stop in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayStop: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -859,6 +880,7 @@ export const SyncPlayApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Request unpause in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayUnpause: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -903,6 +925,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Notify SyncPlay group that member is buffering.
          * @param {BufferRequestDto} bufferRequestDto The player status.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayBuffering(bufferRequestDto: BufferRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -916,6 +939,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Create a new SyncPlay group.
          * @param {NewGroupRequestDto} newGroupRequestDto The settings of the new group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayCreateGroup(newGroupRequestDto: NewGroupRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GroupInfoDto>> {
@@ -929,6 +953,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Gets a SyncPlay group by id.
          * @param {string} id The id of the group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayGetGroup(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GroupInfoDto>> {
@@ -941,6 +966,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets all SyncPlay groups.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayGetGroups(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<GroupInfoDto>>> {
@@ -954,6 +980,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Join an existing SyncPlay group.
          * @param {JoinGroupRequestDto} joinGroupRequestDto The group to join.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayJoinGroup(joinGroupRequestDto: JoinGroupRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -966,6 +993,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * 
          * @summary Leave the joined SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayLeaveGroup(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -979,6 +1007,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to move an item in the playlist in SyncPlay group.
          * @param {MovePlaylistItemRequestDto} movePlaylistItemRequestDto The new position for the item.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayMovePlaylistItem(movePlaylistItemRequestDto: MovePlaylistItemRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -992,6 +1021,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request next item in SyncPlay group.
          * @param {NextItemRequestDto} nextItemRequestDto The current item information.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayNextItem(nextItemRequestDto: NextItemRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1004,6 +1034,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * 
          * @summary Request pause in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayPause(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1017,6 +1048,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Update session ping.
          * @param {PingRequestDto} pingRequestDto The new ping.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayPing(pingRequestDto: PingRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1030,6 +1062,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request previous item in SyncPlay group.
          * @param {PreviousItemRequestDto} previousItemRequestDto The current item information.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayPreviousItem(previousItemRequestDto: PreviousItemRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1043,6 +1076,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to queue items to the playlist of a SyncPlay group.
          * @param {QueueRequestDto} queueRequestDto The items to add.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayQueue(queueRequestDto: QueueRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1056,6 +1090,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Notify SyncPlay group that member is ready for playback.
          * @param {ReadyRequestDto} readyRequestDto The player status.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayReady(readyRequestDto: ReadyRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1069,6 +1104,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to remove items from the playlist in SyncPlay group.
          * @param {RemoveFromPlaylistRequestDto} removeFromPlaylistRequestDto The items to remove.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayRemoveFromPlaylist(removeFromPlaylistRequestDto: RemoveFromPlaylistRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1082,6 +1118,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request seek in SyncPlay group.
          * @param {SeekRequestDto} seekRequestDto The new playback position.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlaySeek(seekRequestDto: SeekRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1095,6 +1132,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request SyncPlay group to ignore member during group-wait.
          * @param {IgnoreWaitRequestDto} ignoreWaitRequestDto The settings to set.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlaySetIgnoreWait(ignoreWaitRequestDto: IgnoreWaitRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1108,6 +1146,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to set new playlist in SyncPlay group.
          * @param {PlayRequestDto} playRequestDto The new playlist to play in the group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlaySetNewQueue(playRequestDto: PlayRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1121,6 +1160,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to change playlist item in SyncPlay group.
          * @param {SetPlaylistItemRequestDto} setPlaylistItemRequestDto The new item to play.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlaySetPlaylistItem(setPlaylistItemRequestDto: SetPlaylistItemRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1134,6 +1174,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to set repeat mode in SyncPlay group.
          * @param {SetRepeatModeRequestDto} setRepeatModeRequestDto The new repeat mode.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlaySetRepeatMode(setRepeatModeRequestDto: SetRepeatModeRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1147,6 +1188,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * @summary Request to set shuffle mode in SyncPlay group.
          * @param {SetShuffleModeRequestDto} setShuffleModeRequestDto The new shuffle mode.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlaySetShuffleMode(setShuffleModeRequestDto: SetShuffleModeRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1159,6 +1201,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * 
          * @summary Request stop in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayStop(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1171,6 +1214,7 @@ export const SyncPlayApiFp = function(configuration?: Configuration) {
          * 
          * @summary Request unpause in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async syncPlayUnpause(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -1194,6 +1238,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Notify SyncPlay group that member is buffering.
          * @param {SyncPlayApiSyncPlayBufferingRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayBuffering(requestParameters: SyncPlayApiSyncPlayBufferingRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1204,6 +1249,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Create a new SyncPlay group.
          * @param {SyncPlayApiSyncPlayCreateGroupRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayCreateGroup(requestParameters: SyncPlayApiSyncPlayCreateGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<GroupInfoDto> {
@@ -1214,6 +1260,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Gets a SyncPlay group by id.
          * @param {SyncPlayApiSyncPlayGetGroupRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayGetGroup(requestParameters: SyncPlayApiSyncPlayGetGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<GroupInfoDto> {
@@ -1223,6 +1270,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * 
          * @summary Gets all SyncPlay groups.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayGetGroups(options?: RawAxiosRequestConfig): AxiosPromise<Array<GroupInfoDto>> {
@@ -1233,6 +1281,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Join an existing SyncPlay group.
          * @param {SyncPlayApiSyncPlayJoinGroupRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayJoinGroup(requestParameters: SyncPlayApiSyncPlayJoinGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1242,6 +1291,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * 
          * @summary Leave the joined SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayLeaveGroup(options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1252,6 +1302,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to move an item in the playlist in SyncPlay group.
          * @param {SyncPlayApiSyncPlayMovePlaylistItemRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayMovePlaylistItem(requestParameters: SyncPlayApiSyncPlayMovePlaylistItemRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1262,6 +1313,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request next item in SyncPlay group.
          * @param {SyncPlayApiSyncPlayNextItemRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayNextItem(requestParameters: SyncPlayApiSyncPlayNextItemRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1271,6 +1323,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * 
          * @summary Request pause in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayPause(options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1281,6 +1334,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Update session ping.
          * @param {SyncPlayApiSyncPlayPingRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayPing(requestParameters: SyncPlayApiSyncPlayPingRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1291,6 +1345,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request previous item in SyncPlay group.
          * @param {SyncPlayApiSyncPlayPreviousItemRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayPreviousItem(requestParameters: SyncPlayApiSyncPlayPreviousItemRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1301,6 +1356,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to queue items to the playlist of a SyncPlay group.
          * @param {SyncPlayApiSyncPlayQueueRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayQueue(requestParameters: SyncPlayApiSyncPlayQueueRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1311,6 +1367,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Notify SyncPlay group that member is ready for playback.
          * @param {SyncPlayApiSyncPlayReadyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayReady(requestParameters: SyncPlayApiSyncPlayReadyRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1321,6 +1378,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to remove items from the playlist in SyncPlay group.
          * @param {SyncPlayApiSyncPlayRemoveFromPlaylistRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayRemoveFromPlaylist(requestParameters: SyncPlayApiSyncPlayRemoveFromPlaylistRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1331,6 +1389,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request seek in SyncPlay group.
          * @param {SyncPlayApiSyncPlaySeekRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySeek(requestParameters: SyncPlayApiSyncPlaySeekRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1341,6 +1400,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request SyncPlay group to ignore member during group-wait.
          * @param {SyncPlayApiSyncPlaySetIgnoreWaitRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetIgnoreWait(requestParameters: SyncPlayApiSyncPlaySetIgnoreWaitRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1351,6 +1411,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to set new playlist in SyncPlay group.
          * @param {SyncPlayApiSyncPlaySetNewQueueRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetNewQueue(requestParameters: SyncPlayApiSyncPlaySetNewQueueRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1361,6 +1422,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to change playlist item in SyncPlay group.
          * @param {SyncPlayApiSyncPlaySetPlaylistItemRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetPlaylistItem(requestParameters: SyncPlayApiSyncPlaySetPlaylistItemRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1371,6 +1433,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to set repeat mode in SyncPlay group.
          * @param {SyncPlayApiSyncPlaySetRepeatModeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetRepeatMode(requestParameters: SyncPlayApiSyncPlaySetRepeatModeRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1381,6 +1444,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * @summary Request to set shuffle mode in SyncPlay group.
          * @param {SyncPlayApiSyncPlaySetShuffleModeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlaySetShuffleMode(requestParameters: SyncPlayApiSyncPlaySetShuffleModeRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1390,6 +1454,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * 
          * @summary Request stop in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayStop(options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1399,6 +1464,7 @@ export const SyncPlayApiFactory = function (configuration?: Configuration, baseP
          * 
          * @summary Request unpause in SyncPlay group.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         syncPlayUnpause(options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1418,6 +1484,7 @@ export interface SyncPlayApiInterface {
      * @summary Notify SyncPlay group that member is buffering.
      * @param {SyncPlayApiSyncPlayBufferingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1428,6 +1495,7 @@ export interface SyncPlayApiInterface {
      * @summary Create a new SyncPlay group.
      * @param {SyncPlayApiSyncPlayCreateGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1438,6 +1506,7 @@ export interface SyncPlayApiInterface {
      * @summary Gets a SyncPlay group by id.
      * @param {SyncPlayApiSyncPlayGetGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1447,6 +1516,7 @@ export interface SyncPlayApiInterface {
      * 
      * @summary Gets all SyncPlay groups.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1457,6 +1527,7 @@ export interface SyncPlayApiInterface {
      * @summary Join an existing SyncPlay group.
      * @param {SyncPlayApiSyncPlayJoinGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1466,6 +1537,7 @@ export interface SyncPlayApiInterface {
      * 
      * @summary Leave the joined SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1476,6 +1548,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to move an item in the playlist in SyncPlay group.
      * @param {SyncPlayApiSyncPlayMovePlaylistItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1486,6 +1559,7 @@ export interface SyncPlayApiInterface {
      * @summary Request next item in SyncPlay group.
      * @param {SyncPlayApiSyncPlayNextItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1495,6 +1569,7 @@ export interface SyncPlayApiInterface {
      * 
      * @summary Request pause in SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1505,6 +1580,7 @@ export interface SyncPlayApiInterface {
      * @summary Update session ping.
      * @param {SyncPlayApiSyncPlayPingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1515,6 +1591,7 @@ export interface SyncPlayApiInterface {
      * @summary Request previous item in SyncPlay group.
      * @param {SyncPlayApiSyncPlayPreviousItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1525,6 +1602,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to queue items to the playlist of a SyncPlay group.
      * @param {SyncPlayApiSyncPlayQueueRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1535,6 +1613,7 @@ export interface SyncPlayApiInterface {
      * @summary Notify SyncPlay group that member is ready for playback.
      * @param {SyncPlayApiSyncPlayReadyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1545,6 +1624,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to remove items from the playlist in SyncPlay group.
      * @param {SyncPlayApiSyncPlayRemoveFromPlaylistRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1555,6 +1635,7 @@ export interface SyncPlayApiInterface {
      * @summary Request seek in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySeekRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1565,6 +1646,7 @@ export interface SyncPlayApiInterface {
      * @summary Request SyncPlay group to ignore member during group-wait.
      * @param {SyncPlayApiSyncPlaySetIgnoreWaitRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1575,6 +1657,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to set new playlist in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetNewQueueRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1585,6 +1668,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to change playlist item in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetPlaylistItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1595,6 +1679,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to set repeat mode in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetRepeatModeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1605,6 +1690,7 @@ export interface SyncPlayApiInterface {
      * @summary Request to set shuffle mode in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetShuffleModeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1614,6 +1700,7 @@ export interface SyncPlayApiInterface {
      * 
      * @summary Request stop in SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1623,6 +1710,7 @@ export interface SyncPlayApiInterface {
      * 
      * @summary Request unpause in SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApiInterface
      */
@@ -1880,6 +1968,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Notify SyncPlay group that member is buffering.
      * @param {SyncPlayApiSyncPlayBufferingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1892,6 +1981,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Create a new SyncPlay group.
      * @param {SyncPlayApiSyncPlayCreateGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1904,6 +1994,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Gets a SyncPlay group by id.
      * @param {SyncPlayApiSyncPlayGetGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1915,6 +2006,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * 
      * @summary Gets all SyncPlay groups.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1927,6 +2019,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Join an existing SyncPlay group.
      * @param {SyncPlayApiSyncPlayJoinGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1938,6 +2031,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * 
      * @summary Leave the joined SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1950,6 +2044,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to move an item in the playlist in SyncPlay group.
      * @param {SyncPlayApiSyncPlayMovePlaylistItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1962,6 +2057,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request next item in SyncPlay group.
      * @param {SyncPlayApiSyncPlayNextItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1973,6 +2069,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * 
      * @summary Request pause in SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1985,6 +2082,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Update session ping.
      * @param {SyncPlayApiSyncPlayPingRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -1997,6 +2095,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request previous item in SyncPlay group.
      * @param {SyncPlayApiSyncPlayPreviousItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2009,6 +2108,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to queue items to the playlist of a SyncPlay group.
      * @param {SyncPlayApiSyncPlayQueueRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2021,6 +2121,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Notify SyncPlay group that member is ready for playback.
      * @param {SyncPlayApiSyncPlayReadyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2033,6 +2134,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to remove items from the playlist in SyncPlay group.
      * @param {SyncPlayApiSyncPlayRemoveFromPlaylistRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2045,6 +2147,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request seek in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySeekRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2057,6 +2160,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request SyncPlay group to ignore member during group-wait.
      * @param {SyncPlayApiSyncPlaySetIgnoreWaitRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2069,6 +2173,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to set new playlist in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetNewQueueRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2081,6 +2186,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to change playlist item in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetPlaylistItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2093,6 +2199,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to set repeat mode in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetRepeatModeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2105,6 +2212,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * @summary Request to set shuffle mode in SyncPlay group.
      * @param {SyncPlayApiSyncPlaySetShuffleModeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2116,6 +2224,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * 
      * @summary Request stop in SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
@@ -2127,6 +2236,7 @@ export class SyncPlayApi extends BaseAPI implements SyncPlayApiInterface {
      * 
      * @summary Request unpause in SyncPlay group.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof SyncPlayApi
      */
