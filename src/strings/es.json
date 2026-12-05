@@ -1102,7 +1102,6 @@
     "DeinterlaceMethodHelp": "Seleccione el tipo de filtro que se aplicará para desentrelazar el contenido que esté entrelazado durante la conversión. Si la aceleración por hardware para el desentrelazado está activada, se usará en lugar de este filtro.",
     "LabelLibraryPageSize": "Tamaño de la página de la biblioteca",
     "LabelLibraryPageSizeHelp": "Establecer el número de ítems a mostrar en una página de biblioteca. El valor 0 desactiva la paginación. Ponerlo a 0 o a más de 100 puede propiciar errores y degradar el rendimiento.",
-    "UnsupportedPlayback": "Jellyfin no puede desencriptar contenido protegido por DRM aunque intentará reproducirlo de todas formas. Algunos archivos pueden aparecer completamente negros debido a encriptación u otras características no soportadas, como títulos interactivos.",
     "Yadif": "Otro filtro de desentrelazado YADIF",
     "ButtonTogglePlaylist": "Lista de reproducción",
     "Filter": "Filtro",

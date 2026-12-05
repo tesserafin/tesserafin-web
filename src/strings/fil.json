@@ -96,7 +96,6 @@
     "UseDoubleRateDeinterlacing": "Doblehin ang frame rate kapag nagde-deinterlace",
     "Upload": "Mag-upload",
     "Up": "Taas",
-    "UnsupportedPlayback": "Hindi ma-decrypt ng Jellyfin ang content na protektado ng DRM ngunit susubukan ang lahat ng content, kasama ang mga protektadong pamagat. Ang ilang mga file ay maaaring lumitaw na black dahil sa pag-encrypt o iba pang hindi suportadong mga tampok, tulad ng mga interactive na pamagat.",
     "Unrated": "Walang rating",
     "Unplayed": "Hindi na-play",
     "Unmute": "I-unmute",

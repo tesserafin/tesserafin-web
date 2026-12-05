@@ -1100,7 +1100,6 @@
     "Episode": "Episodio",
     "BoxSet": "Cofanetto",
     "AlbumArtist": "Artista dell'album",
-    "UnsupportedPlayback": "Jellyfin non è in grado di decifrare i contenuti protetti da DRM ma tutti i contenuti verranno tentati a prescindere, compresi quelli protetti. Alcuni file potrebbero apparire completamente neri a causa della cifratura o di altre funzionalità non supportate, come i titoli interattivi.",
     "ButtonTogglePlaylist": "Scaletta",
     "Filter": "Filtro",
     "New": "Nuovo",

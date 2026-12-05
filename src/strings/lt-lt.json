@@ -1736,7 +1736,6 @@
     "Clip": "Klipas",
     "LabelScanBehavior": "Skenavimo elgsena",
     "Upload": "Įkelti",
-    "UnsupportedPlayback": "„Jellyfin“ negali iššifruoti turinio, apsaugoto DRM, tačiau nepaisant to, bus bandomas visas turinys, įskaitant apsaugotus pavadinimus. Kai kurie failai dėl šifravimo ar kitų nepalaikomų funkcijų, pvz., interaktyvių pavadinimų, gali būti visiškai juodi.",
     "UseDoubleRateDeinterlacing": "Dvigubai padidinti kadrų dažnį, kai išlyginamas šakotasis vaizdas (deinterlacing)",
     "UseEpisodeImagesInNextUp": "Epizodų vaizdų naudojimas skyriuose „Toliau“ ir \"Tęsti žiūrėjimą\"",
     "WriteAccessRequired": "„Jellyfin“ reikalauja rašymo prieigos prie šio aplanko. Užtikrinkite rašymo prieigą ir bandykite dar kartą.",

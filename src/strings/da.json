@@ -1100,7 +1100,6 @@
     "Artist": "Artist",
     "EveryXHours": "Hver {0} time",
     "OnApplicationStartup": "Ved programstart",
-    "UnsupportedPlayback": "Jellyfin kan ikke dekryptere indhold, der er beskyttet af DRM, men alt indhold vil blive forsøgt afspillet uanset, inklusive beskyttede titler. Nogle filer kan eventuelt vises med sort skærm på grund af kryptering eller andre funktioner, der ikke understøttes, såsom interaktive titler.",
     "Filter": "Filtrér",
     "New": "Ny",
     "ButtonTogglePlaylist": "Playliste",

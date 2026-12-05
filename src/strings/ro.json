@@ -1098,7 +1098,6 @@
     "Yadif": "Filtru Yet Another DeInterlacing (YADIF)",
     "LabelDeinterlaceMethod": "Metoda de intercalare",
     "DeinterlaceMethodHelp": "Selectați metoda de intercalat pe care să o utilizați la transcodarea software a conținutului intercalat. Când este activată accelerarea hardware care acceptă dezintercalarea hardware, va fi utilizat deinterlacerul hardware în locul acestei setări.",
-    "UnsupportedPlayback": "Jellyfin nu poate decripta conținut protejat de DRM, dar tot conținutul va fi încercat indiferent de titlurile protejate. Unele fișiere pot părea complet negre din cauza criptării sau a altor funcții neacceptate, cum ar fi titluri interactive.",
     "LabelLibraryPageSizeHelp": "Setează numărul de elemente afișate pe o pagină din bibliotecă. Setarea valorii 0 va dezactiva paginarea. Reține că setarea acestei valori la 0 sau la orice număr mai mare de 100 poate provoca erori și performanță redusă.",
     "LabelLibraryPageSize": "Numărul de Titluri Afișate în Bibliotecă",
     "ButtonTogglePlaylist": "Listă de redare",

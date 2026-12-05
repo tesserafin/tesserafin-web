@@ -1367,7 +1367,6 @@
     "UseDoubleRateDeinterlacing": "Kahekordista kaadrisagedust ülerealaotuse eemaldamisel",
     "Upload": "Laadi üles",
     "Up": "Üles",
-    "UnsupportedPlayback": "Jellyfin ei saa DRM-iga kaitstud sisu dekrüptida, kuid kogu sisu, sealhulgas kaitstud, proovitakse esitada sellest hoolimata. Mõned failid võivad krüptimise või muude toetamata funktsioonide (nt. interaktiivne sisu) tõttu olla ilma pildita.",
     "Unrated": "Kategooriata",
     "Unplayed": "Esitamata",
     "Unmute": "Tühista vaigistus",

@@ -305,7 +305,6 @@
     "HeaderDeleteItem": "Eliminar elemento",
     "HeaderDeleteDevice": "Eliminar dispositivo",
     "HeaderDefaultRecordingSettings": "Ajustes de grabación por defecto",
-    "UnsupportedPlayback": "Jellyfin no puede descifrar contenido protegido por DRM, pero se va a intentar descifrar todo el contenido, incluidos los títulos protegidos. Algunos archivos pueden aparecer completamente negros debido al cifrado u otras funciones no soportadas, como los títulos interactivos.",
     "HeaderMediaFolders": "Carpetas de medios",
     "HeaderMedia": "Medios",
     "HeaderLoginFailure": "Error al iniciar sesión",

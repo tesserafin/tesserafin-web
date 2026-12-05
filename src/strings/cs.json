@@ -1100,7 +1100,6 @@
     "LabelLibraryPageSize": "Velikost stránky knihovny",
     "LabelDeinterlaceMethod": "Metoda odstranění prokládání",
     "DeinterlaceMethodHelp": "Vyberte způsob odstranění prokládání obrazu při softwarovém překódování obsahu. Pokud je povolena hardwarová akcelerace s podporou hardwarového odstranění prokládání, bude použita místo tohoto nastavení.",
-    "UnsupportedPlayback": "Jellyfin nedokáže dešifrovat obsah chráněný Správou digitálních práv (DRM), ale pokusí se zobrazit veškerý obsah, včetně toho chráněného. Některé soubory se nemusí vůbec zobrazit kvůli šifrování nebo jiným nepodporovaným funkcím, např.: interaktivním názvům.",
     "Filter": "Filtr",
     "New": "Nový",
     "ButtonTogglePlaylist": "Seznam skladeb",

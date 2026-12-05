@@ -1083,7 +1083,6 @@
     "ButtonTogglePlaylist": "Spilleliste",
     "EnableBlurHashHelp": "Bilder som fortsatt lastes inn vil vises med en unik plassholder.",
     "EnableBlurHash": "Aktiver tåkete plassholdere for bilder",
-    "UnsupportedPlayback": "Jellyfin kan ikke dekryptere innhold som er beskyttet med DRM, men vil alltid forsøke uansett. Dette inkludert beskyttede titler. Noen filer kan fremstå helt svarte grunnet kryptering eller andre funksjoner som ikke støttes, som interaktive titler.",
     "OnApplicationStartup": "Ved oppstart av applikasjonen",
     "EveryXHours": "Hver {0}. time",
     "EveryHour": "Hver time",

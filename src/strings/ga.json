@@ -1181,7 +1181,6 @@
     "Unmute": "UnmuteGeneric",
     "Unplayed": "Gan seoladh",
     "Unrated": "Gan rátáil",
-    "UnsupportedPlayback": "Ní féidir le Jellyfin ábhar atá cosanta ag DRM a dhíchriptiú ach déanfar gach ábhar a thriail beag beann ar, lena n-áirítear teidil chosanta. D'fhéadfadh roinnt comhad a bheith go hiomlán dubh mar gheall ar chriptiú nó gnéithe eile nach dtacaítear leo, mar shampla teidil idirghníomhacha.",
     "Up": "Suas",
     "Upload": "Uasluchtú",
     "UseCustomTagDelimiters": "Úsáid teormharcóir clibe saincheaptha",

@@ -1305,7 +1305,6 @@
     "PreferEmbeddedEpisodeInfosOverFileNames": "Preferiraj ugrađene informacije o epizodama umjesto imena datoteka",
     "TonemappingAlgorithmHelp": "Tonsko mapiranje se može fino podesiti. Ako niste upoznati s ovim opcijama, samo zadržite zadane. Preporučena vrijednost je 'BT.2390'.",
     "TV": "TV",
-    "UnsupportedPlayback": "Jellyfin ne može dešifrirati sadržaj zaštićen DRM-om, ali bez obzira na to će se isprobati sav sadržaj, uključujući zaštićene naslove. Neke datoteke mogu izgledati potpuno crne zbog šrifrianja ili drugih nepodržanih funkcija, poput interaktivnih naslova.",
     "UseEpisodeImagesInNextUp": "Koristite slike epizoda u odjeljcima \"Sljedeće na redu\" i \"Nastavi gledati\"",
     "UserAgentHelp": "Dostavite prilagođeno HTTP zaglavlje 'User-Agent'.",
     "Yadif": "Yet Another DeInterlacing Filter (YADIF)",

@@ -1103,7 +1103,6 @@
     "LabelLibraryPageSizeHelp": "Establece el número de elementos a mostrar por página de la biblioteca. Establece en 0 para deshabilitar el paginado. Tenga en cuenta que establecer este valor en 0 o en cualquier número más grande que 100 puede causar errores y disminuir el rendimiento.",
     "LabelLibraryPageSize": "Tamaño de las páginas de las bibliotecas",
     "ButtonTogglePlaylist": "Lista de reproducción",
-    "UnsupportedPlayback": "Jellyfin no puede desencriptar contenido protegido por DRM de todas formas todo el contenido será intentado, incluyendo los títulos protegidos. Algunos archivos pueden aparecer completamente en negro debido al encriptado o características no soportadas, como títulos interactivos.",
     "LabelRequireHttpsHelp": "Si se marca, el servidor redirigirá automáticamente todas las solicitudes a través de HTTP a HTTPS. Esto no tiene efecto si el servidor no está escuchando en HTTPS.",
     "LabelRequireHttps": "Requerir HTTPS",
     "LabelStable": "Estable",

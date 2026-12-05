@@ -593,7 +593,6 @@
     "HeaderSelectFallbackFontPath": "Dewiswch Llwybr Ffolder Ffontiau Fallback",
     "WelcomeToProject": "Croeso i Jellyfin!",
     "ValueSongCount": "{0} Caneuon",
-    "UnsupportedPlayback": "Ni all Jellyfin ddadgryptio cynnwys sydd wedi'i warchod gan DRM ond bydd yr holl gynnwys yn cael ei roi ar brawf beth bynnag, gan gynnwys teitlau gwarchodedig. Gall rhai ffeiliau ymddangos yn hollol ddu oherwydd amgryptio neu nodweddion eraill nad ydynt yn cael eu cefnogi, megis teitlau rhyngweithiol.",
     "TypeOptionPluralBoxSet": "Setiau Blwch",
     "TellUsAboutYourself": "Dywedwch wrthym amdanoch chi'ch hun",
     "SubtitleBlack": "Du",

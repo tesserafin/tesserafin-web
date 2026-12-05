@@ -1682,7 +1682,6 @@
     "LabelQsvDeviceHelp": "Spécifiez l'appareil pour Intel QSV sur un système multi-GPU. Sous Linux, il s'agit du nœud de rendu, par exemple, /dev/dri/renderD128. Sous Windows, il s'agit de l'indice de l'appareil commençant à 0. Laissez vide à moins que vous ne sachiez ce que vous faites.",
     "SelectPreferredTranscodeVideoAudioCodecHelp": "Sélectionnez le codec audio cible préféré pour le transcodage du contenu vidéo. Si le codec préféré n'est pas supporté, le serveur utilisera le meilleur codec disponible suivant.",
     "UseCustomTagDelimitersHelp": "Diviser les balises d'artiste/genre avec des caractères personnalisés.",
-    "UnsupportedPlayback": "Jellyfin ne peut pas décoder du contenu protégé par un système de gestion des droits numériques, mais une tentative de lecture sera effectuée sur tout le contenu, y compris les titres protégés. Certains fichiers peuvent apparaître complètement noir du fait de protections ou de fonctionnalités non supportées comme les titres interactifs.",
     "AllowVideoToolboxTonemappingHelp": "Tone-mapping via l'accélération matérielle par VideoToolbox. Fonctionne avec la majorité des formats HDR, incluant le HDR10, HDR10+, et HLG, mais ne fonctionne pas avec le Dolby Vision Profile 5. Cela a une priorité plus élevé comparé à une autre implémentation Metal.",
     "VideoCodecTagNotSupported": "La balise de codec vidéo n'est pas prise en charge",
     "VideoResolutionNotSupported": "La résolution de la vidéo n’est pas prise en charge",

@@ -1100,7 +1100,6 @@
     "AlbumArtist": "Interpret albumu",
     "LabelLibraryPageSizeHelp": "Nastavte počet položiek, ktoré sa majú zobraziť na stránke knižnice. Nastavením hodnoty 0 sa vypne stránkovanie. Upozorňujeme, že nastavenie tejto hodnoty na 0 alebo na akúkoľvek hodnotu väčšiu ako 100 môže viesť k chybám a zníženiu výkonu.",
     "LabelLibraryPageSize": "Veľkosť stránky knižnice",
-    "UnsupportedPlayback": "Jellyfin nemôže dešifrovať obsah chránený technológiou DRM, ale pokúsi sa o to, vrátane chránených titulov. Niektoré súbory sa môžu zobraziť ako kompletne čierne z dôvodu, že sú zašifrované alebo obsahujú nepodporované funckie, ako napríklad interaktívne funkcie.",
     "Filter": "Filter",
     "New": "Nové",
     "ButtonTogglePlaylist": "Playlist",

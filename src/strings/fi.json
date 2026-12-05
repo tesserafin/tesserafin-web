@@ -1301,7 +1301,6 @@
     "XmlTvKidsCategoriesHelp": "Näiden kategorioiden ohjelmat näytetään lastenohjelmina. Erota useita merkillä '|'.",
     "UserAgentHelp": "Ilmoita oma 'User-Agent' -HTTP-otsikkotieto.",
     "SubtitleVerticalPositionHelp": "Tekstin rivinumero. Positiiviset numerot osoittavat ylhäältä alaspäin ja negatiiviset alhaalta ylöspäin.",
-    "UnsupportedPlayback": "Jellyfin ei voi purkaa DRM-suojatun sisällön salausta, mutta kaiken sisällön toistoa yritetään, salatut nimikkeet mukaan lukien. Jotkin tiedostot saattavat näyttää salauksen vuoksi täysin mustilta tai saattaa ilmetä muita ei tuettuja ominaisuuksia, kuten vuorovaikutteisia valikoita.",
     "TabRepositories": "Tietovarastot",
     "SyncPlayAccessHelp": "SyncPlay-ominaisuus mahdollistaa toiston muiden laitteiden toiston kohdistuksen. Valitse käyttäjälle myönnettävä SyncPlay-taso.",
     "StoryArc": "Tarina",

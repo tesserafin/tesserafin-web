@@ -1131,7 +1131,6 @@
     "ButtonCast": "Transmitir para dispositivo",
     "EnableBlurHashHelp": "Imagens que ainda estão a ser descarregadas serão substituídas por um marcador de posição.",
     "EnableBlurHash": "Ativar marcadores de posição desfocados para imagens",
-    "UnsupportedPlayback": "O Jellyfin não consegue descodificar conteúdo protegido por DRM, mas tentará de mesmo assim, incluindo títulos protegidos. Alguns ficheiros reproduziram um ecrã preto devido à encriptação ou a outras funcionalidades não suportadas, como menus interativos.",
     "OnApplicationStartup": "No arranque da aplicação",
     "EveryXHours": "A cada {0} horas",
     "EveryHour": "A cada hora",

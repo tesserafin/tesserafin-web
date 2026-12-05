@@ -1,7 +1,5 @@
 /** App feature flags */
 export enum AppFeature {
-    /** The app supports changing the URL hash when the cast menu opens */
-    CastMenuHashChange = 'castmenuhashchange',
     /** The app supports showing client settings via a menu entry */
     ClientSettings = 'clientsettings',
     /** The app supports configuring the display language */
@@ -30,16 +28,8 @@ export enum AppFeature {
     HtmlVideoAutoplay = 'htmlvideoautoplay',
     /** The app supports switching servers */
     MultiServer = 'multiserver',
-    /** The app supports playback of BluRay folders */
-    NativeBluRayPlayback = 'nativeblurayplayback',
-    /** The app supports playback of DVD folders */
-    NativeDvdPlayback = 'nativedvdplayback',
-    /** The app supports playback of ISO files */
-    NativeIsoPlayback = 'nativeisoplayback',
     /** The app supports physical volume buttons */
     PhysicalVolumeControl = 'physicalvolumecontrol',
-    /** The app supports playing remote audio */
-    RemoteAudio = 'remoteaudio',
     /** The app supports the remote control (casting) feature */
     RemoteControl = 'remotecontrol',
     /** The app supports playing remote video */

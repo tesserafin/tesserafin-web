@@ -90,7 +90,6 @@ describe('W1 — inherited YouTube player surface', () => {
         // Guards against a broad edit masquerading as the W1 disable.
         expect(config.plugins).toEqual([
             'playAccessValidation/plugin',
-            'experimentalWarnings/plugin',
             'htmlAudioPlayer/plugin',
             'htmlVideoPlayer/plugin',
             'photoPlayer/plugin',

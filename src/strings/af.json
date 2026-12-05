@@ -42,7 +42,6 @@
     "TabLatest": "Nuutste",
     "TabDashboard": "Paneelbord",
     "Collections": "Versamelings",
-    "UnsupportedPlayback": "Jellyfin kan nie inhoud wat beskerm word deur DRM ontsuifer nie, maar daar sal 'n poging aangwend word inelkgeval, insluitend beskermde titels. Sommige leêrs mag geheel en al swart verksyn weens enkripsie of ander on-ondersteunde funksies, byvoorbeeld interaktiewe titels.",
     "OnApplicationStartup": "Op applikasie begin",
     "EveryXHours": "Elke {0} ure",
     "EveryHour": "Elke uur",

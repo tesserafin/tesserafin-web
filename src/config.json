@@ -5,7 +5,6 @@
   "servers": [],
   "plugins": [
     "playAccessValidation/plugin",
-    "experimentalWarnings/plugin",
     "htmlAudioPlayer/plugin",
     "htmlVideoPlayer/plugin",
     "photoPlayer/plugin",

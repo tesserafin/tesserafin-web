@@ -1099,7 +1099,6 @@
     "LabelLibraryPageSize": "Könyvtár oldalméret",
     "LabelDeinterlaceMethod": "Váltottsorosság-mentesítő mód",
     "DeinterlaceMethodHelp": "Válassza ki a a váltottsoros tartalom szoftveres átkódolásához használt váltottsorosság-mentesítési módot. Ha engedélyezi a hardveres váltottsorosság-mentesítést támogató hardveres gyorsítást, akkor az lesz használva ezen beállítás helyett.",
-    "UnsupportedPlayback": "A Jellyfin nem tudja feloldani a DRM-mel védett tartalmak titkosítását, de ettől függetlenül mindig megpróbálja a lejátszást, a védett címek esetén is. Néhány fájl emiatt teljesen feketeként jelenhet meg a titkosítás vagy a nem támogatott funkciók miatt, például az interaktív címeknél.",
     "Yadif": "Egy újabb váltottsorosságot megszüntető szűrő (YADIF)",
     "ButtonTogglePlaylist": "Lejátszási lista",
     "Filter": "Szűrés",
