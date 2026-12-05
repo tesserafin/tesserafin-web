@@ -1703,7 +1703,6 @@
     "UnknownError": "出咗啲未知嘅錯誤。",
     "Unplayed": "未完播",
     "Unrated": "尚未評分",
-    "UnsupportedPlayback": "Jellyfin 係唔會解密受 DRM 保護嘅內容，但無論點都會試播所有內容，包括嗰啲受保護嘅影片。有啲檔案可能會因為加密，或者因為有互動式選單呢類唔支援嘅功能，導致成個畫面變晒黑色。",
     "Up": "上",
     "UseCustomTagDelimiters": "用自訂嘅標籤分隔符",
     "UseCustomTagDelimitersHelp": "用自訂字元嚟分隔藝人或者風格標籤。",

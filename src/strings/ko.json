@@ -1187,7 +1187,6 @@
     "ButtonPlayer": "플레이어",
     "ButtonCast": "장치로 캐스트",
     "EnableBlurHash": "이미지에 흐린 자리 표시자 사용",
-    "UnsupportedPlayback": "Jellyfin은 DRM으로 보호되는 콘텐츠의 암호를 해독 할 수 없지만 보호 된 제목을 포함하여 모든 콘텐츠가 시도됩니다. 일부 파일은 암호화 또는 대화 형 제목과 같은 기타 지원되지 않는 기능으로 인해 완전히 검은 색으로 나타날 수 있습니다.",
     "OnApplicationStartup": "애플리케이션 시작시",
     "EveryXHours": "매 {0}시간",
     "EveryHour": "매 시간",

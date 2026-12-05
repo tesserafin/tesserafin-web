@@ -345,7 +345,6 @@
     "Smaller": "Жижигрүүлсэн",
     "SortByValue": "{0}-аар эрэмбэлэх",
     "TabPlugins": "Plugin",
-    "UnsupportedPlayback": "Jellyfin DRM хамгаалалттай контентыг тайлах боломжгүй боловч бүх контентыг оролдоно, зарим файл бүрэн харанхуй байж магадгүй.",
     "UserAgentHelp": "Өөрийн 'User-Agent' HTTP толгойг оруулна уу.",
     "UserProfilesIntro": "Jellyfin нь хэрэглэгчийн профайл, дэлгэцийн тохиргоо, тоглуулалтын төлөв, эцэг эхийн хяналтыг дэмждэг.",
     "ValueMusicVideoCount": "{0} хөгжим видео",

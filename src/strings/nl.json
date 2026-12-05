@@ -1084,7 +1084,6 @@
     "MessageConfirmAppExit": "Wil je afsluiten?",
     "LabelVideoResolution": "Beeldresolutie",
     "LabelStreamType": "Streamtype",
-    "UnsupportedPlayback": "Jellyfin kan DRM-beschermde inhoud niet ontsleutelen. Alle inhoud zal geprobeerd worden om te ontsleutelen inclusief beschermde titels. Sommige bestanden kunnen volledig zwart zijn vanwege de versleuteling of andere niet ondersteunde functies, zoals interactieve titels.",
     "OnApplicationStartup": "Bij opstarten applicatie",
     "EveryXHours": "Elke {0} uur",
     "EveryHour": "Elk uur",

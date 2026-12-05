@@ -1680,7 +1680,6 @@
     "Unmute": "Ukloni tišinu",
     "Unplayed": "Nezigran",
     "Unrated": "Bez ocjene",
-    "UnsupportedPlayback": "Jellyfin ne može dešifrirati sadržaj zaštićen DRM-om, ali će se bez obzira na to pokušati reproducirati sav sadržaj, uključujući zaštićene naslove. Neke datoteke mogu se prikazati potpuno crne zbog šifriranja ili drugih nepodržanih značajki, kao što su interaktivni naslovi.",
     "Unwatch": "Ne gledati",
     "Up": "Gore",
     "Upload": "Otpremi",

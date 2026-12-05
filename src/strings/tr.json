@@ -800,7 +800,6 @@
     "StopPlayback": "Oynatmayı durdur",
     "SyncPlayAccessHelp": "SyncPlay özelliği, oynatmayı diğer cihazlarla senkronize etmeyi sağlar. Bu kullanıcının SyncPlay sahip olduğu erişim düzeyini seçin.",
     "TitlePlayback": "Oynatma",
-    "UnsupportedPlayback": "Jellyfin, DRM ile korunan içeriğin şifresini çözemez, ancak korumalı başlıklar dahil tüm içerik yine de gösterilmeye çalışılacaktır. Şifreleme veya etkileşimli başlıklar gibi diğer desteklenmeyen özellikler nedeniyle bazı dosyalar tamamen siyah görünebilir.",
     "ViewPlaybackInfo": "Oynatma bilgilerini görüntüle",
     "LabelPlaybackInfo": "Oynatma Bilgileri",
     "LabelSyncPlayResumePlayback": "Yerel oynatmayı sürdür",

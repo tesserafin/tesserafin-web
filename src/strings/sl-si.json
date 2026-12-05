@@ -1068,7 +1068,6 @@
     "ButtonCast": "Predvajaj na napravi",
     "EnableBlurHashHelp": "Med nalaganjem bodo slike nadomeščene z edinstvenimi nadomestnimi sličicami.",
     "EnableBlurHash": "Omogoči zamegljene začasne sličice za slike",
-    "UnsupportedPlayback": "Jellyfin ne more dešifrirati vsebin zaščitenih z DRM, vendar bo kljub temu poskušal predvajati vse vsebine. Zaradi šifriranja ali drugih nepodprtih funkcij, na primer interaktivnih naslovov, bodo nekatere vsebine prikazane popolnoma črne.",
     "OnApplicationStartup": "Ob zagonu aplikacije",
     "EveryXHours": "Vsakih {0} ur",
     "EveryHour": "Vsako uro",

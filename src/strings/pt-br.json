@@ -1100,7 +1100,6 @@
     "Artist": "Artista",
     "AlbumArtist": "Artista do Álbum",
     "Album": "Álbum",
-    "UnsupportedPlayback": "O Jellyfin não pode descriptografar conteúdo protegido por DRM, mas todos os conteúdos serão tentados, incluindo mídias protegidas. Alguns arquivos podem aparecer com tela preta devido a encriptação ou outras funcionalidades não suportadas, como mídia interativa.",
     "ButtonTogglePlaylist": "Playlist",
     "Filter": "Filtro",
     "New": "Novo",

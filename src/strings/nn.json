@@ -1747,7 +1747,6 @@
     "TypeOptionPluralVideo": "Videoar",
     "Typewriter": "Skrivemaskin",
     "UnknownError": "Ein ukjend feil oppstod.",
-    "UnsupportedPlayback": "Jellyfin kan ikkje dekryptere innhald som er verna med DRM, men alt innhald vil verte prøvd uansett. Enkelte filer kan framstå som heilt svarte grunna kryptering eller andre funksjonar som ikkje er støtta, som t.d. interaktive titlar.",
     "UploadCustomImage": "Last opp tilpassa bilete",
     "UseCustomTagDelimiters": "Bruk tilpassa skiljeteikn for taggar",
     "UseCustomTagDelimitersHelp": "Skil artist- og sjanger-taggar med dine eigne teikn.",

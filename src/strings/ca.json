@@ -799,7 +799,6 @@
     "UseDoubleRateDeinterlacingHelp": "Aquesta configuració fa servir la velocitat de camp quan en desentrellaçar, sovint referit com el desentrellaçat bob, que duplica la taxa de fotogrames de vídeo per a proporcionar un moviment continu com el que es veu en mirar un vídeo entrellaçat en un televisor.",
     "UseDoubleRateDeinterlacing": "Duplica els fotogrames per segon en entrellaçar",
     "Upload": "Puja",
-    "UnsupportedPlayback": "Jellyfin no pot desxifrar el contingut protegit per DRM, però tot el contingut serà tractat independentment, incloent-hi títols protegits. Alguns fitxers poden aparèixer completament negres degut al xifratge o altres característiques no compatibles, com ara títols interactius.",
     "Unplayed": "No reproduït",
     "Uniform": "Uniforme",
     "TvLibraryHelp": "Revisa la {0}guia de noms de la programació de televisió{1}.",

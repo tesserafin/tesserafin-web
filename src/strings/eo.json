@@ -1386,7 +1386,6 @@
     "FFmpegSavePathNotFound": "Ni ne povas trovi FFmpeg per la serĉvojo, kiun vi entajpis. FFprobe ankaŭ estas bezonata kaj devas ekzisti en la sama dosierujo. Ĉi tiuj komponantoj estas kutime kunigitaj en la sama elŝuto. Kontroli laserĉvojon kaj provi denove.",
     "LabelNumberOfGuideDaysHelp": "Elŝuti pli da tagoj da gvidilaj datenoj ebligas plani plu anticipe kaj vidi pliajn listojn, sed ankaŭ daŭros pli longe por elŝuti. Aŭtomata elektos laŭ la nombro da kanaloj.",
     "BurnSubtitlesHelp": "Determini ĉu la servilo devus enbruligi subtekstojn dum transkodado de videoj. Eviti ĉi tion multe plibonigos rendimenton. Elekti Aŭtomate por enbruligi bildbazitajn formatojn (VobSub, PGS, SUB, IDX, ktp.) kaj iujn ASS aŭ SSA-subtekstojn.",
-    "UnsupportedPlayback": "Jellyfin ne povas malĉifri enhavon protektitan de DRM sed ĉiu enhavo estos provita sendepende, inkluzive de protektitaj titoloj. Iuj dosieroj povas aperi tute nigraj pro ĉifrado aŭ aliaj nesubtenataj rimedoj, kiel ekzemple dialogaj titoloj.",
     "MediaInfoTitle": "Titolo",
     "Casual": "Neformala",
     "Typewriter": "Tajpaĵa",
