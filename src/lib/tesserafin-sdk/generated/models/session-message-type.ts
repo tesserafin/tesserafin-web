@@ -25,8 +25,6 @@ export const SessionMessageType = {
     UserDataChanged: 'UserDataChanged',
     Sessions: 'Sessions',
     Play: 'Play',
-    SyncPlayCommand: 'SyncPlayCommand',
-    SyncPlayGroupUpdate: 'SyncPlayGroupUpdate',
     Playstate: 'Playstate',
     RestartRequired: 'RestartRequired',
     ServerShuttingDown: 'ServerShuttingDown',

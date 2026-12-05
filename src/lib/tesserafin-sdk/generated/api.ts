@@ -53,7 +53,6 @@ export * from './api/startup-api';
 export * from './api/studio-api';
 export * from './api/subtitle-api';
 export * from './api/suggestion-api';
-export * from './api/sync-play-api';
 export * from './api/system-api';
 export * from './api/trailer-api';
 export * from './api/trick-play-api';

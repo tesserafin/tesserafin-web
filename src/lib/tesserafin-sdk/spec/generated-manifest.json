@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 461,
+    "fileCount": 417,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "5682389d76cd99d078373cbfa073ba7cf1f17722be33cee9b0dc4e9cb7857d29"
+            "sha256": "ef9958c1425807f330eac01b58694149c67497c54a1afd21aedba811129da232"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,7 @@
         },
         {
             "path": "api.ts",
-            "sha256": "f1870daf4bed69dd959f2d64f1087d76229e2f890e482096cc4628b1fd56a809"
+            "sha256": "200e56557fe891b90368000f2e2be21fad7b7c7c18850f423ddf5dd6a6ffbfae"
         },
         {
             "path": "api/artist-api.ts",
@@ -177,12 +177,8 @@
             "sha256": "9296bdc01c11d8fc19968b382f79bd3fbd931137f0b8ebfeb731c4add6c0987f"
         },
         {
-            "path": "api/sync-play-api.ts",
-            "sha256": "ef8ed5c4670dc5bf518dfc43dd9813908150e237f1366cb16814f487aa643c07"
-        },
-        {
             "path": "api/system-api.ts",
-            "sha256": "a9c42bc40c62e91e12bffa521427ca7662dd0bff36cb05149d1ce9977ae008ee"
+            "sha256": "47464d5efb61e3bfc9122fb42842b78676dcf08119edea5abea2d2cc9d7dbe2e"
         },
         {
             "path": "api/trailer-api.ts",
@@ -359,10 +355,6 @@
         {
             "path": "models/branding-options-dto.ts",
             "sha256": "38fee64695c893a4c29bf74f7cff7d8a6c4319daadc334929e6f1018d3460372"
-        },
-        {
-            "path": "models/buffer-request-dto.ts",
-            "sha256": "d2bc3a1c826f5a6768bacf9ad6bded409b9f28d1e65000a7d835ec73e10c7257"
         },
         {
             "path": "models/channel-features.ts",
@@ -625,38 +617,6 @@
             "sha256": "58100c84609ca696b5d6ddad6e23842a8e2b601d713a752242ee4ad00f863080"
         },
         {
-            "path": "models/group-info-dto.ts",
-            "sha256": "1f6a7ae69e1d76dc31e81e37db311802c827a209f4f986af35d28050aa616d67"
-        },
-        {
-            "path": "models/group-queue-mode.ts",
-            "sha256": "108925ff690f4473f780d9ee058601b4c9b6584fbba0a795f8acd53c36393f5f"
-        },
-        {
-            "path": "models/group-repeat-mode.ts",
-            "sha256": "1260eaa1459df1be27b84389471d7154677a374db6e611ad35f7a1d8fb81968a"
-        },
-        {
-            "path": "models/group-shuffle-mode.ts",
-            "sha256": "91a750a7ca626b65baf3c0a5d3eee67ab322f40f83499e23962acb22a7fca461"
-        },
-        {
-            "path": "models/group-state-type.ts",
-            "sha256": "95a00c506442c279d7e7f5258e9fb296840a138dbb845209f8ce310edd638672"
-        },
-        {
-            "path": "models/group-state-update.ts",
-            "sha256": "3bcb9b9ad86d409ebccc39a3881b96847c2b9fb58741cf371fb251690fc8829d"
-        },
-        {
-            "path": "models/group-update-type.ts",
-            "sha256": "50d4ab7256f13fd170931881fbf6b1a6142526cad04d1196fa717b4af6d86ad5"
-        },
-        {
-            "path": "models/group-update.ts",
-            "sha256": "e724a2db0102eac097f5dd5c7e09fb53293a84be8459c576cb1899cabae8edc4"
-        },
-        {
             "path": "models/guide-info.ts",
             "sha256": "90c6dd86fd51d722589a98cb8ab0c41a90ac6a09e28d60622632db9eb4d5b065"
         },
@@ -667,10 +627,6 @@
         {
             "path": "models/hls-audio-seek-strategy.ts",
             "sha256": "b0d8acb24d2faebe003021715f6c6e58527122a85123ee43722c41b1679a3732"
-        },
-        {
-            "path": "models/ignore-wait-request-dto.ts",
-            "sha256": "72d5dfb99cff360435a0d9e80baf110f7b62830aaeeb605036dada08c2eaf6f6"
         },
         {
             "path": "models/image-format.ts",
@@ -714,7 +670,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "96bffbbad5106fe94a22496d456ea8d5e4dd0c7cb9844ec90ef45a3af44b5576"
+            "sha256": "c9825ffd1f011e31e087bba744149596c06e50fc438d669dc83dd5d36a7eec44"
         },
         {
             "path": "models/installation-info.ts",
@@ -743,10 +699,6 @@
         {
             "path": "models/item-sort-by.ts",
             "sha256": "b49174297efb51693019530fa2646bf1cc1ed34649d145bd490fd06f15e01b57"
-        },
-        {
-            "path": "models/join-group-request-dto.ts",
-            "sha256": "9a08d99d216ee70352465fe6ecf691c781a4f3dbd714e612ca7a920a1192024a"
         },
         {
             "path": "models/keep-until.ts",
@@ -921,10 +873,6 @@
             "sha256": "0aef4c772f64020f2ef5ad2b0b64967f82e98a00cd669c8d8e54d2af312739af"
         },
         {
-            "path": "models/move-playlist-item-request-dto.ts",
-            "sha256": "3eec3cc2cec07050f25fe95103ac72a7ddd89636f68a66996e5cb265924df14e"
-        },
-        {
             "path": "models/movie-info-remote-search-query.ts",
             "sha256": "86122239e03eb9540d4d636c9e7103a57f8e9fb4f9afa20794406db57864c836"
         },
@@ -957,20 +905,12 @@
             "sha256": "4c68fb6bbe41c78f1e3e1f89ecec7d3b22efc83b4f462c6dd99e835d5b1804c1"
         },
         {
-            "path": "models/new-group-request-dto.ts",
-            "sha256": "e4c87c11d76a4a8e2e82c9ba9456ed1e26e5bf4f95ad9a34f774f033ec8098fb"
-        },
-        {
-            "path": "models/next-item-request-dto.ts",
-            "sha256": "e10097cce3b99087e5d4f48cb26fccabab8647c3fa1867ad5b56f18deb7f143b"
-        },
-        {
             "path": "models/outbound-keep-alive-message.ts",
             "sha256": "5a5086ceebeeb76ed5d28fc17ad0d1d7a0439822e0dd04556c9fc0cec5b978ad"
         },
         {
             "path": "models/outbound-web-socket-message.ts",
-            "sha256": "5fda5819bb0e376306c3b615aba8c411bf73d7f600eedcdd9db4178226959d9d"
+            "sha256": "45cbe6f355891edae294e5a461ead1cc3d4ac7be2bee7b0a51e07797866d56c6"
         },
         {
             "path": "models/package-info.ts",
@@ -1005,10 +945,6 @@
             "sha256": "1b76018bd560c31f0939a99bc4f4626d4a325b7be61e3a113b208c63913204e6"
         },
         {
-            "path": "models/ping-request-dto.ts",
-            "sha256": "e6037d3c851ac73689206d1984ddbdd53273b11e5e12e8000eb36998e2580e0a"
-        },
-        {
             "path": "models/play-access.ts",
             "sha256": "3091dc175391cdb0550d8bfb05d701a5a587804ec1fa02eb0534422c7ec7f016"
         },
@@ -1023,18 +959,6 @@
         {
             "path": "models/play-method.ts",
             "sha256": "6384c03fd0c8621f1bb1c22393156abd55367c1926c3557522b699d471e9a97d"
-        },
-        {
-            "path": "models/play-queue-update-reason.ts",
-            "sha256": "3ddbf059d04055816c6dbf04988ea90fe5f22ce2e3290b9da5b4ba6987704d35"
-        },
-        {
-            "path": "models/play-queue-update.ts",
-            "sha256": "341a20a8467ddfc56ab3009b0be5d102ddf5495bac4d70651151e6a71411b001"
-        },
-        {
-            "path": "models/play-request-dto.ts",
-            "sha256": "2ef417ebe524e6251995aa3b422c8704d9dbf40f43f61797fbe711d4abe0e0df"
         },
         {
             "path": "models/play-request.ts",
@@ -1141,10 +1065,6 @@
             "sha256": "fac35b341341c79db088f3ca367cfecb901a527c51e64b1e440b6b3268287a7c"
         },
         {
-            "path": "models/playback-request-type.ts",
-            "sha256": "7d246ca2b871a463088e2781d3f073168fc5dcb5d2e55d3c5f6d81acc6ac638c"
-        },
-        {
             "path": "models/playback-session-response.ts",
             "sha256": "5ab29244199abaf9916ac8b0c4322599c988ec1ba718bfa27b982178bfd9698d"
         },
@@ -1217,10 +1137,6 @@
             "sha256": "8f0f0276158020b0037ef211d3bf9f84e2d9f41f542e8f6d0707f1577b0070f9"
         },
         {
-            "path": "models/previous-item-request-dto.ts",
-            "sha256": "e81dac8b8250c09aa3a4448941c02ee48418c79701e98f58aa0ab06f870cb354"
-        },
-        {
             "path": "models/problem-details.ts",
             "sha256": "bfa57830948ccb862f26c4d2742e1f1c5a8d519373971f63ebffd2ec81d02b84"
         },
@@ -1261,10 +1177,6 @@
             "sha256": "cb4c5fc5babb8b1cfe22d0249aa40016c1699422741f85014ce23c62255ebc8a"
         },
         {
-            "path": "models/queue-request-dto.ts",
-            "sha256": "981d031e2b27d013f30ed092a88af64cb986724c23875342fd365a73492b9abf"
-        },
-        {
             "path": "models/quick-connect-dto.ts",
             "sha256": "35da5db5b681540b5fdaa6921d259ba6c12d7381ac8dc37e2f97d75c63484bb9"
         },
@@ -1275,10 +1187,6 @@
         {
             "path": "models/rating-type.ts",
             "sha256": "349574468d42a92e33a3600387cc8766048a9337e095c53bf3845e635ab16925"
-        },
-        {
-            "path": "models/ready-request-dto.ts",
-            "sha256": "7ef0c2a45fbedbd554af4463f7e11e566592055cc0072814013400442a6624be"
         },
         {
             "path": "models/recommendation-dto.ts",
@@ -1381,10 +1289,6 @@
             "sha256": "79a11e87e6ad0efab731b51098e2a4528668daeddd13e2ba6afef0b579bc7b32"
         },
         {
-            "path": "models/remove-from-playlist-request-dto.ts",
-            "sha256": "093cf28991484b246197b844ca3001d1e2c46feed8817652ec2e7fc58854a5bf"
-        },
-        {
             "path": "models/reorder-content-packs-request.ts",
             "sha256": "4caea44693079049c27b11f941e27eba0a4794b4e32ef7863f3108bec4065b69"
         },
@@ -1431,18 +1335,6 @@
         {
             "path": "models/search-hint.ts",
             "sha256": "347689f17d7fd8227b14c0298ddc0673b6f8b28c78f83e24e015f67bf2888cdd"
-        },
-        {
-            "path": "models/seek-request-dto.ts",
-            "sha256": "92ff46cf4c59ede58907ec07f0bfcd960b225e86dff3886a1f85a13a2671cace"
-        },
-        {
-            "path": "models/send-command-type.ts",
-            "sha256": "259d4353afe74d0e07e089a51967400a699799063b7fde33fcbbdd564e4ca97d"
-        },
-        {
-            "path": "models/send-command.ts",
-            "sha256": "fd256dbcd5a06ff83f1b0f309d4a09fa3453f8c765d824560b98ea46e69e2764"
         },
         {
             "path": "models/series-info-remote-search-query.ts",
@@ -1494,7 +1386,7 @@
         },
         {
             "path": "models/session-message-type.ts",
-            "sha256": "e730666c7bd4c6bf41f51d0c843b1136addccbff184667e6941ef540077725bf"
+            "sha256": "1b1a98dd75ee9bcf6c2be7d4fa7c7c002ea91c7639f0a17608654ba1558c813b"
         },
         {
             "path": "models/session-user-info.ts",
@@ -1515,18 +1407,6 @@
         {
             "path": "models/set-channel-mapping-dto.ts",
             "sha256": "356b07ed0b7b8ba0e287fbc9a7956f73381b397ccde24517a8757a58e770a509"
-        },
-        {
-            "path": "models/set-playlist-item-request-dto.ts",
-            "sha256": "c0c6e4f78603cf7e1b653a76066baf2b27ab1c595fbf6963d4af41a5a6664800"
-        },
-        {
-            "path": "models/set-repeat-mode-request-dto.ts",
-            "sha256": "42b47be8a3ddab74bff9d7f3eb41305dd1ef9b88826ac894fb6d2febe6a63d43"
-        },
-        {
-            "path": "models/set-shuffle-mode-request-dto.ts",
-            "sha256": "71b5c2ac88bd72cc1fffe9d835fb8493cb40ca46fff44733b79502864a2ab3f9"
         },
         {
             "path": "models/song-info.ts",
@@ -1563,58 +1443,6 @@
         {
             "path": "models/subtitle-profile.ts",
             "sha256": "b318bfbe1cac298d500204ff04cd36ea22ef3955abfac8a093c368869f5c3022"
-        },
-        {
-            "path": "models/sync-play-command-message.ts",
-            "sha256": "c5c885f313d89fec42a8d5658f2054a02b6d61f91e12197a3e5e87ee35f659d1"
-        },
-        {
-            "path": "models/sync-play-group-does-not-exist-update.ts",
-            "sha256": "790901280bdea4e7c4ad27379b99a89e852eef16c9fe5ed316901363d6b8690b"
-        },
-        {
-            "path": "models/sync-play-group-joined-update.ts",
-            "sha256": "20325722a43bfb5257367e63a62b30ea88857bcb8054d2e690b1a9693dda7369"
-        },
-        {
-            "path": "models/sync-play-group-left-update.ts",
-            "sha256": "70eb9e7a6802f2389a03c02486f9a0d4a0ecf85faf69c1ef1f44ce1b730d1ee8"
-        },
-        {
-            "path": "models/sync-play-group-update-message.ts",
-            "sha256": "4a77032db3e49d57eedcf4dad595cf38708be5164aaf03913dac5c8da2f0f9af"
-        },
-        {
-            "path": "models/sync-play-library-access-denied-update.ts",
-            "sha256": "f6eeb9f23f6378b3ce737a94dbff0fcacbacffa0693f6e501644b331ace6045e"
-        },
-        {
-            "path": "models/sync-play-not-in-group-update.ts",
-            "sha256": "121f14b6362656955da47fc5c0fd35efe5c03c0a886cb32c4dbbbd6fdde3d921"
-        },
-        {
-            "path": "models/sync-play-play-queue-update.ts",
-            "sha256": "63f5cb90aba67b48c7ae676a24468eaa67e6d86f5a059a1f8f878c66c42b47c8"
-        },
-        {
-            "path": "models/sync-play-queue-item.ts",
-            "sha256": "a6c3e3b9628083870888e6e195052977a487fa7b889994f395ba354bb8d6dbb7"
-        },
-        {
-            "path": "models/sync-play-state-update.ts",
-            "sha256": "1f0c43a6db8629c3bf8be85090a84d196cda1a5c4851677056f2052652dc111d"
-        },
-        {
-            "path": "models/sync-play-user-access-type.ts",
-            "sha256": "2c923d5524a891eb419ce273e5824fd5010903fa5889fc661ae6dc1f1c603f73"
-        },
-        {
-            "path": "models/sync-play-user-joined-update.ts",
-            "sha256": "6c347072a7898f37c0ddb56af74c3339d61dc0e6c3a6318c5804320276c97dac"
-        },
-        {
-            "path": "models/sync-play-user-left-update.ts",
-            "sha256": "544adb5accd7d61e60fad2ebba502c968ef63518402d7e2d2d3c5d3ff9339711"
         },
         {
             "path": "models/system-info.ts",
@@ -1798,15 +1626,11 @@
         },
         {
             "path": "models/user-policy.ts",
-            "sha256": "887b4620f82d0dc401e103d0c067d5ae0e1f51b482613843a2b63ff4e485fa9c"
+            "sha256": "373cf42e341abcbc53a08788a332f6ff38b34571b7289af3872c25b7e2bdd486"
         },
         {
             "path": "models/user-updated-message.ts",
             "sha256": "1018ca380d8113ae8b728cafdf99a0b241da95f31cbd252e7693130de10b3502"
-        },
-        {
-            "path": "models/utc-time-response.ts",
-            "sha256": "b2426886d07b5f43767e4d6fd763314e32b57da87acdae4e68ce908594ba30c1"
         },
         {
             "path": "models/validate-path-dto.ts",
@@ -1838,7 +1662,7 @@
         },
         {
             "path": "models/web-socket-message.ts",
-            "sha256": "a420a8b961cd434e28cd0b31cb10ea41800ebbb9b1d859fd955ccc7fe43aa30d"
+            "sha256": "9eac8c8d3166e44229c0bf3291852b84f77cd106d2ab6a8ffd3e6a220091dcb9"
         },
         {
             "path": "models/web-socket-ticket-dto.ts",

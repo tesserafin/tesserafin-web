@@ -80,7 +80,7 @@ away the only thing on this side that can notice the next occurrence of this cla
 the whole lesson of #226 is that silent normalization is the hazard.
 
 Its predicate is deliberately narrow: a single property named exactly `Value`. This contract carries
-around thirty legitimate single-property DTOs (`PingRequestDto`, `SeekRequestDto`, `QuickConnectDto`,
+around twenty legitimate single-property DTOs (`ForgotPasswordPinDto`, `BackupRestoreRequestDto`, `QuickConnectDto`,
 …) whose sole property is named something else; none is an opaque identifier and none is affected.
 
 Current state against the pinned contract: **0 affected schemas**. Pinned by

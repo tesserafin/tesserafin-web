@@ -72,11 +72,11 @@ describe('ID-object contract detector', () => {
 
     it('does not mistake a legitimate single-property DTO for an identifier', () => {
         const spec = pinnedSpec();
-        // The pinned contract carries ~30 of these; their sole property is not named `Value`.
-        expect(spec.components.schemas.PingRequestDto).toBeDefined();
+        // The pinned contract carries ~20 of these; their sole property is not named `Value`.
+        expect(spec.components.schemas.ForgotPasswordPinDto).toBeDefined();
         expect(
-            Object.keys(spec.components.schemas.PingRequestDto.properties)
-        ).toEqual(['Ping']);
+            Object.keys(spec.components.schemas.ForgotPasswordPinDto.properties)
+        ).toEqual(['Pin']);
 
         expect(() => unwrapIdSchemas(spec)).not.toThrow();
     });

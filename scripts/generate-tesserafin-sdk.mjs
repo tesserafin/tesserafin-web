@@ -363,7 +363,7 @@ export function demoteMediaRanges(node) {
  * fix belongs in the server contract — not in a quiet rewrite here.
  *
  * Note the deliberately narrow predicate: a single property named exactly `Value`. This contract
- * carries around thirty legitimate single-property DTOs (`PingRequestDto`, `SeekRequestDto`,
+ * carries around twenty legitimate single-property DTOs (`ForgotPasswordPinDto`, `BackupRestoreRequestDto`,
  * `QuickConnectDto`, …) whose sole property is named something else; none of them is an opaque
  * identifier and none is affected.
  *
