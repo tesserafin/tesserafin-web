@@ -459,7 +459,7 @@ function updateLibraryMenu(user) {
         getUserViews(apiClient, userId).then(function (result) {
             const items = result;
             /*
-             * #139 gate 4, in the shell the legacy phone and television layouts actually use.
+             * #139 gate 4, in the shell the television layout actually uses.
              *
              * The nav drawer IS the legacy primary navigation — `apps/modern`'s `UserViewNav`
              * toolbar is never rendered here — so the arrangement has to reach it, or the choice
