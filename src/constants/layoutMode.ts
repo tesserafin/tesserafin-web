@@ -11,6 +11,3 @@ export const enum LayoutMode {
     /** The TV layout. */
     Tv = 'tv'
 }
-
-/** The layout modes that use the legacy app: only the TV layout is still served by `apps/legacy`. */
-export const LegacyLayoutModes = new Set([LayoutMode.Tv]);

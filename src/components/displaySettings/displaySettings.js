@@ -52,7 +52,7 @@ function fillThemes(select, selectedTheme) {
 }
 
 /**
- * The browsing arrangement (#139 gate 5), on the surface the legacy TV shell reaches.
+ * The browsing arrangement (#139 gate 5), on the legacy display settings page.
  *
  * `apps/modern`'s Display preferences page offers the same two outcomes through MUI. That page is
  * never rendered in the television layout, so without this the choice would exist

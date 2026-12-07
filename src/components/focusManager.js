@@ -90,10 +90,27 @@ function focusableParent(elem) {
     return normalizeFocusable(elem, originalElement);
 }
 
+/**
+ * Whether an element is painted and reachable: not `visibility: hidden` (a closed MUI menu stays
+ * mounted that way, with a real box) and not inside an `inert` subtree. `focus()` silently fails on
+ * such an element, so treating it as a candidate would strand a remote on its current element.
+ */
+function isShown(elem) {
+    if (elem.closest?.('[inert]')) {
+        return false;
+    }
+
+    if (typeof elem.checkVisibility === 'function') {
+        return elem.checkVisibility({ visibilityProperty: true });
+    }
+
+    return getComputedStyle(elem).visibility !== 'hidden';
+}
+
 // Determines if a focusable element can be focused at a given point in time
 function isCurrentlyFocusableInternal(elem) {
     // http://stackoverflow.com/questions/19669786/check-if-element-is-visible-in-dom
-    return elem.offsetParent !== null;
+    return elem.offsetParent !== null && isShown(elem);
 }
 
 // Determines if a focusable element can be focused at a given point in time
@@ -290,6 +307,10 @@ function nav(activeElement, direction, container, focusableElements) {
 
         // not currently visible
         if (!elementRect.width && !elementRect.height) {
+            continue;
+        }
+
+        if (!isShown(curr)) {
             continue;
         }
 
