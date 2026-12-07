@@ -122,9 +122,8 @@ export interface FixtureProfile {
     /**
      * The value written to the un-namespaced `layout` key `layoutManager` reads before boot.
      *
-     * `mobile` and `desktop` select the MODERN app — `LegacyLayoutModes` in
-     * `constants/layoutMode.ts` holds only `tv`, and `layoutManager.modern` is `!isLegacyLayout`.
-     * So `tv` is the one layout that boots the legacy shell here.
+     * Every layout boots the main (modern) app since #129; `tv` additionally turns on remote
+     * navigation in `keyboardNavigation`.
      */
     layout?: 'tv' | 'mobile' | 'desktop' | 'modern';
 }

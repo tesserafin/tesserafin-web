@@ -53,10 +53,11 @@ describe('layoutManager boot', () => {
         }
     );
 
-    it('keeps the TV layout on the legacy shell', async () => {
+    it('boots the main shell for the TV layout', async () => {
         const manager = await bootWith('tv');
 
-        expect(manager.modern).toBe(false);
+        expect(manager.modern).toBe(true);
         expect(manager.tv).toBe(true);
+        expect(document.documentElement.classList).toContain('layout-tv');
     });
 });

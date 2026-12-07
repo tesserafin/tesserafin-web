@@ -2,11 +2,10 @@
  * The layout reach matrix for the browsing arrangement (#139 gates 4 and 5).
  *
  * The first version of this branch proved the arrangement on the modern desktop toolbar and nowhere
- * else. That is one of the three shells the application actually ships: `layoutManager` boots
- * `apps/legacy` for `tv` (and, before #129, for `mobile-legacy` and `desktop-legacy`), and there the
- * modern MUI toolbar is never rendered at all. A household on a television would have been asked
- * a question in the wizard that it could not afterwards change, and would have seen no effect from
- * having answered it.
+ * else. At the time `layoutManager` also booted
+ * `apps/legacy` (for `tv`, `mobile-legacy` and `desktop-legacy`), where the modern MUI toolbar is
+ * never rendered at all. Since #129 every layout boots the main shell, so every row below is
+ * modern; the legacy branches go with `apps/legacy`.
  *
  * So the same three claims are made executable per layout, against whatever surface that layout
  * really has:
@@ -73,11 +72,11 @@ export const MODERN_MOBILE: LayoutCase = {
     documentClass: 'layout-mobile'
 };
 
-export const LEGACY_TV: LayoutCase = {
-    label: 'legacy TV shell',
+export const MODERN_TV: LayoutCase = {
+    label: 'modern TV',
     layout: 'tv',
-    shell: 'legacy',
-    nav: 'legacy-drawer',
+    shell: 'modern',
+    nav: 'modern-toolbar',
     documentClass: 'layout-tv'
 };
 
