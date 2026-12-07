@@ -97,10 +97,10 @@ export function DisplayPreferences({
                         <MenuItem value={LayoutMode.Auto}>
                             {globalize.translate('Auto')}
                         </MenuItem>
-                        <MenuItem value={LayoutMode.DesktopLegacy}>
+                        <MenuItem value={LayoutMode.Desktop}>
                             {globalize.translate('Desktop')}
                         </MenuItem>
-                        <MenuItem value={LayoutMode.MobileLegacy}>
+                        <MenuItem value={LayoutMode.Mobile}>
                             {globalize.translate('Mobile')}
                         </MenuItem>
                         <MenuItem value={LayoutMode.Tv}>

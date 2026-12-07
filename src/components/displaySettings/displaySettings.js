@@ -52,11 +52,11 @@ function fillThemes(select, selectedTheme) {
 }
 
 /**
- * The browsing arrangement (#139 gate 5), on the surface the legacy shells reach.
+ * The browsing arrangement (#139 gate 5), on the surface the legacy TV shell reaches.
  *
  * `apps/modern`'s Display preferences page offers the same two outcomes through MUI. That page is
- * never rendered in the legacy phone or television layout, so without this the choice would exist
- * for one of the three shells this branch ships — and the wizard would have asked a question the
+ * never rendered in the television layout, so without this the choice would exist
+ * for only one of the two shells the app ships — and the wizard would have asked a question the
  * household could not later change.
  *
  * The values come from the generated model rather than from string literals in the template: this
