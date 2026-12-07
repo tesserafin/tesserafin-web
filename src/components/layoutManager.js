@@ -28,18 +28,16 @@ class LayoutManager {
     setLayout(layout = '', save = true) {
         const layoutValue = !layout || layout === LayoutMode.Auto ? '' : layout;
         const isLegacyLayout = LegacyLayoutModes.has(layoutValue);
-        // Normalize layout mode to the base mode (e.g. 'mobile-legacy' -> 'mobile')
-        const normalizedLayout = layoutValue.split('-')[0];
 
         if (!layoutValue) {
             this.autoLayout();
         } else {
-            setLayout(this, LayoutMode.Mobile, normalizedLayout);
-            setLayout(this, LayoutMode.Tv, normalizedLayout);
-            setLayout(this, LayoutMode.Desktop, normalizedLayout);
+            setLayout(this, LayoutMode.Mobile, layoutValue);
+            setLayout(this, LayoutMode.Tv, layoutValue);
+            setLayout(this, LayoutMode.Desktop, layoutValue);
         }
 
-        debug('[LayoutManager] using layout mode', normalizedLayout);
+        debug('[LayoutManager] using layout mode', layoutValue);
         this.modern = !isLegacyLayout;
         if (layoutValue === LayoutMode.Modern) {
             const legacyLayoutMode = browser.mobile
@@ -56,7 +54,8 @@ class LayoutManager {
 
     getSavedLayout() {
         const saved = appSettings.get(SETTING_KEY);
-        // Validate that the saved layout is a supported layout mode
+        // Validate that the saved layout is a supported layout mode. A value no longer supported (such as the
+        // removed 'desktop-legacy' and 'mobile-legacy') is ignored, so the automatic layout picks the main shell.
         if (saved && Object.values(LayoutMode).includes(saved)) {
             return saved;
         }

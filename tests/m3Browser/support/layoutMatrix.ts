@@ -3,8 +3,8 @@
  *
  * The first version of this branch proved the arrangement on the modern desktop toolbar and nowhere
  * else. That is one of the three shells the application actually ships: `layoutManager` boots
- * `apps/legacy` for `mobile-legacy`, `desktop-legacy` and `tv`, and in those the modern MUI toolbar
- * is never rendered at all. A household on a legacy phone or on a television would have been asked
+ * `apps/legacy` for `tv` (and, before #129, for `mobile-legacy` and `desktop-legacy`), and there the
+ * modern MUI toolbar is never rendered at all. A household on a television would have been asked
  * a question in the wizard that it could not afterwards change, and would have seen no effect from
  * having answered it.
  *
@@ -70,14 +70,6 @@ export const MODERN_MOBILE: LayoutCase = {
     layout: 'mobile',
     shell: 'modern',
     nav: 'modern-drawer',
-    documentClass: 'layout-mobile'
-};
-
-export const LEGACY_PHONE: LayoutCase = {
-    label: 'legacy phone shell',
-    layout: 'mobile-legacy',
-    shell: 'legacy',
-    nav: 'legacy-drawer',
     documentClass: 'layout-mobile'
 };
 
