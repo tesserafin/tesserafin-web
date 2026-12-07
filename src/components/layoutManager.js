@@ -1,6 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { LayoutMode, LegacyLayoutModes } from 'constants/layoutMode';
+import { LayoutMode } from 'constants/layoutMode';
 
 import { appHost } from './apphost';
 import browser from '../scripts/browser';
@@ -27,7 +27,6 @@ class LayoutManager {
 
     setLayout(layout = '', save = true) {
         const layoutValue = !layout || layout === LayoutMode.Auto ? '' : layout;
-        const isLegacyLayout = LegacyLayoutModes.has(layoutValue);
 
         if (!layoutValue) {
             this.autoLayout();
@@ -38,7 +37,7 @@ class LayoutManager {
         }
 
         debug('[LayoutManager] using layout mode', layoutValue);
-        this.modern = !isLegacyLayout;
+        this.modern = true;
         if (layoutValue === LayoutMode.Modern) {
             const legacyLayoutMode = browser.mobile
                 ? LayoutMode.Mobile
