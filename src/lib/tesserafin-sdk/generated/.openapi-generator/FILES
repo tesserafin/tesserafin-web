@@ -28,6 +28,7 @@ api/media-segment-api.ts
 api/movie-api.ts
 api/music-genre-api.ts
 api/person-api.ts
+api/play-on-api.ts
 api/playback-api.ts
 api/playback-credentials-api.ts
 api/playlist-api.ts
@@ -239,6 +240,11 @@ models/play-access.ts
 models/play-command.ts
 models/play-message.ts
 models/play-method.ts
+models/play-on-command-kind.ts
+models/play-on-command-request.ts
+models/play-on-command.ts
+models/play-on-receiver-dto.ts
+models/play-on-receiver-state.ts
 models/play-request.ts
 models/playback-capability-dto.ts
 models/playback-capability-renewal-dto.ts
