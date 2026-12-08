@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 417,
+    "fileCount": 423,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "ef9958c1425807f330eac01b58694149c67497c54a1afd21aedba811129da232"
+            "sha256": "8acf6ade8a742a18a429b521c5eea02aaceddb78796840e53652f1976d988a8a"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,7 @@
         },
         {
             "path": "api.ts",
-            "sha256": "200e56557fe891b90368000f2e2be21fad7b7c7c18850f423ddf5dd6a6ffbfae"
+            "sha256": "385a844eb31d03bb73c1aed25b94f100512c031df1dfccb2732b1f7532895516"
         },
         {
             "path": "api/artist-api.ts",
@@ -119,6 +119,10 @@
         {
             "path": "api/person-api.ts",
             "sha256": "79568021c8567abd4512e8685d10ddaae6a791223a361a6353a663a264bd3056"
+        },
+        {
+            "path": "api/play-on-api.ts",
+            "sha256": "6049139091dfff1ec8ed1c5c08f00853f3519e749a8233b6b8d27d95756229d4"
         },
         {
             "path": "api/playback-api.ts",
@@ -670,7 +674,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "c9825ffd1f011e31e087bba744149596c06e50fc438d669dc83dd5d36a7eec44"
+            "sha256": "eec6fdcd0671b5a5c934adf16c29c96acce1987bb23bd3b5d4b16fbd934f3347"
         },
         {
             "path": "models/installation-info.ts",
@@ -959,6 +963,26 @@
         {
             "path": "models/play-method.ts",
             "sha256": "6384c03fd0c8621f1bb1c22393156abd55367c1926c3557522b699d471e9a97d"
+        },
+        {
+            "path": "models/play-on-command-kind.ts",
+            "sha256": "c110fb0aa0b1a246a0f6e4bcd0a64690450084987ad048fb704490b62d961f21"
+        },
+        {
+            "path": "models/play-on-command-request.ts",
+            "sha256": "db480ac01eac35fa4193ef2d4322fba758ddf7bc69003dc919d4cec1c49b9e35"
+        },
+        {
+            "path": "models/play-on-command.ts",
+            "sha256": "cd3d9ce409028169cc49f326fbd2da01e299bd966f4dffca1c91e9537cd1aa2a"
+        },
+        {
+            "path": "models/play-on-receiver-dto.ts",
+            "sha256": "6372fe88c58e5f268feac569a24ba6d9ba654468a810cedfde76be72b930fd65"
+        },
+        {
+            "path": "models/play-on-receiver-state.ts",
+            "sha256": "88150d2b4e442a04be5bec9f28a57bd8419d9eb740fcf2337c7a3990ed8a3689"
         },
         {
             "path": "models/play-request.ts",
