@@ -142,12 +142,12 @@ proof is a declared variant (§9) that selects the *alternate* source, whose id 
 
 | Class | Item type | Requests | Absent reads | Actions | Absent actions | LOCAL_ONLY | Disabled | Delegated | Variants |
 | --- | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| `movie` | `Movie` | 9 | 15 | 5 | 8 | 4 | 1 | 0 | 2 |
-| `movie-resumable` | `Movie` | 9 | 15 | 6 | 7 | 4 | 1 | 0 | 2 |
-| `movie-grouped-admin` | `Movie` | 11 | 15 | 6 | 7 | 4 | 1 | 0 | 2 |
-| `movie-grouped-regular` | `Movie` | 9 | 15 | 5 | 8 | 4 | 1 | 0 | 2 |
-| `minimal-video` | `Movie` | 6 | 17 | 4 | 9 | 3 | 1 | 0 | 0 |
-| `series` | `Series` | 9 | 14 | 5 | 8 | 1 | 0 | 0 | 0 |
+| `movie` | `Movie` | 9 | 15 | 6 | 8 | 4 | 1 | 0 | 2 |
+| `movie-resumable` | `Movie` | 9 | 15 | 7 | 7 | 4 | 1 | 0 | 2 |
+| `movie-grouped-admin` | `Movie` | 11 | 15 | 7 | 7 | 4 | 1 | 0 | 2 |
+| `movie-grouped-regular` | `Movie` | 9 | 15 | 6 | 8 | 4 | 1 | 0 | 2 |
+| `minimal-video` | `Movie` | 6 | 17 | 5 | 9 | 3 | 1 | 0 | 0 |
+| `series` | `Series` | 9 | 14 | 6 | 8 | 1 | 0 | 0 | 0 |
 | `season` | `Season` | 6 | 17 | 5 | 8 | 0 | 0 | 0 | 0 |
 | `episode` | `Episode` | 6 | 17 | 4 | 9 | 3 | 1 | 0 | 0 |
 | `music-album` | `MusicAlbum` | 9 | 14 | 5 | 8 | 0 | 0 | 0 | 0 |
@@ -166,9 +166,9 @@ proof is a declared variant (§9) that selects the *alternate* source, whose id 
 | `tv-channel` | `TvChannel` | 6 | 17 | 3 | 10 | 0 | 0 | 0 | 0 |
 | `genre` | `Genre` | 6 | 17 | 4 | 9 | 0 | 0 | 0 | 0 |
 | `music-genre` | `MusicGenre` | 6 | 17 | 5 | 8 | 0 | 0 | 0 | 0 |
-| **total** | | **172** | **391** | **93** | **219** | **30** | **8** | **1** | **9** |
+| **total** | | **172** | **391** | **99** | **219** | **30** | **8** | **1** | **9** |
 
-Unique request signatures: **38**. Unique action signatures: **15**.
+Unique request signatures: **38**. Unique action signatures: **16**.
 Declared navigation affordances: **56**.
 
 ### The #138 (M2) delta
@@ -1105,6 +1105,7 @@ real control — never by calling a handler directly.
 | `btnPlaystate` | activate the played control | visible, enabled | `itemHelper.canMarkPlayed(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useTogglePlayedMutation` | `markPlayedItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id — never a media-source id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnUserRating` | activate the favourite control | visible, enabled | `itemHelper.canRate(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useToggleFavoriteMutation` | `markFavoriteItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnMoreCommands` | activate the more-commands control | visible when components/itemContextMenu getCommands returns at least one command | `getCommands(contextMenuOptions(item, user)).length > 0` | `components/itemContextMenu` | `show` | `{"item":"$itemId","user":"$userId","open":false,"play":false,"playAllFromHere":false,"queueAllFromHere":false,"cancelTimer":false,"record":false,"deleteItem":true,"shuffle":false,"instantMix":false,"share":true,"positionTo":"<the action bar element>"}` | the ITEM — never the selected media-source id (SUSPECT #4, delta D4) | 1 | result.deleted -> appRouter.showItem(parent) or goHome(); result.updated -> refresh(); dismissal -> nothing |
+| `btnWatchlist` | add the current title to the watchlist | visible, enabled | The item is a movie or series. | `Tesserafin SDK user-data-api, through usePersonalLibraryUpdate` | `updateItemUserData` | `{"itemId":"$itemId","userId":"$userId","updateUserItemDataDto":{"IsInWatchlist":true}}` | the item and signed-in user | 1 | Invalidate item details and the user's watchlist. |
 
 <details><summary>Declared absences — controls this class must NOT offer</summary>
 
@@ -1130,6 +1131,7 @@ real control — never by calling a handler directly.
 | `btnPlaystate` | activate the played control | visible, enabled | `itemHelper.canMarkPlayed(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useTogglePlayedMutation` | `markPlayedItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id — never a media-source id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnUserRating` | activate the favourite control | visible, enabled | `itemHelper.canRate(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useToggleFavoriteMutation` | `markFavoriteItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnMoreCommands` | activate the more-commands control | visible when components/itemContextMenu getCommands returns at least one command | `getCommands(contextMenuOptions(item, user)).length > 0` | `components/itemContextMenu` | `show` | `{"item":"$itemId","user":"$userId","open":false,"play":false,"playAllFromHere":false,"queueAllFromHere":false,"cancelTimer":false,"record":false,"deleteItem":true,"shuffle":false,"instantMix":false,"share":true,"positionTo":"<the action bar element>"}` | the ITEM — never the selected media-source id (SUSPECT #4, delta D4) | 1 | result.deleted -> appRouter.showItem(parent) or goHome(); result.updated -> refresh(); dismissal -> nothing |
+| `btnWatchlist` | add the current title to the watchlist | visible, enabled | The item is a movie or series. | `Tesserafin SDK user-data-api, through usePersonalLibraryUpdate` | `updateItemUserData` | `{"itemId":"$itemId","userId":"$userId","updateUserItemDataDto":{"IsInWatchlist":true}}` | the item and signed-in user | 1 | Invalidate item details and the user's watchlist. |
 
 <details><summary>Declared absences — controls this class must NOT offer</summary>
 
@@ -1154,6 +1156,7 @@ real control — never by calling a handler directly.
 | `btnUserRating` | activate the favourite control | visible, enabled | `itemHelper.canRate(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useToggleFavoriteMutation` | `markFavoriteItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnSplitVersions` | activate the split-versions control, then confirm | visible, enabled | `user.Policy.IsAdministrator && a media source of Type "Grouping" exists` | `the legacy api client, through components/confirm/confirm` | `ajax` | `{"type":"DELETE","url":"@path:Videos/${itemId}/AlternateSources"}` | the ITEM id in the path — never a media-source id | 1 | refresh() + Events.trigger(document, "refreshneeded") |
 | `btnMoreCommands` | activate the more-commands control | visible when components/itemContextMenu getCommands returns at least one command | `getCommands(contextMenuOptions(item, user)).length > 0` | `components/itemContextMenu` | `show` | `{"item":"$itemId","user":"$userId","open":false,"play":false,"playAllFromHere":false,"queueAllFromHere":false,"cancelTimer":false,"record":false,"deleteItem":true,"shuffle":false,"instantMix":false,"share":true,"positionTo":"<the action bar element>"}` | the ITEM — never the selected media-source id (SUSPECT #4, delta D4) | 1 | result.deleted -> appRouter.showItem(parent) or goHome(); result.updated -> refresh(); dismissal -> nothing |
+| `btnWatchlist` | add the current title to the watchlist | visible, enabled | The item is a movie or series. | `Tesserafin SDK user-data-api, through usePersonalLibraryUpdate` | `updateItemUserData` | `{"itemId":"$itemId","userId":"$userId","updateUserItemDataDto":{"IsInWatchlist":true}}` | the item and signed-in user | 1 | Invalidate item details and the user's watchlist. |
 
 <details><summary>Declared absences — controls this class must NOT offer</summary>
 
@@ -1177,6 +1180,7 @@ real control — never by calling a handler directly.
 | `btnPlaystate` | activate the played control | visible, enabled | `itemHelper.canMarkPlayed(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useTogglePlayedMutation` | `markPlayedItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id — never a media-source id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnUserRating` | activate the favourite control | visible, enabled | `itemHelper.canRate(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useToggleFavoriteMutation` | `markFavoriteItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnMoreCommands` | activate the more-commands control | visible when components/itemContextMenu getCommands returns at least one command | `getCommands(contextMenuOptions(item, user)).length > 0` | `components/itemContextMenu` | `show` | `{"item":"$itemId","user":"$userId","open":false,"play":false,"playAllFromHere":false,"queueAllFromHere":false,"cancelTimer":false,"record":false,"deleteItem":true,"shuffle":false,"instantMix":false,"share":true,"positionTo":"<the action bar element>"}` | the ITEM — never the selected media-source id (SUSPECT #4, delta D4) | 1 | result.deleted -> appRouter.showItem(parent) or goHome(); result.updated -> refresh(); dismissal -> nothing |
+| `btnWatchlist` | add the current title to the watchlist | visible, enabled | The item is a movie or series. | `Tesserafin SDK user-data-api, through usePersonalLibraryUpdate` | `updateItemUserData` | `{"itemId":"$itemId","userId":"$userId","updateUserItemDataDto":{"IsInWatchlist":true}}` | the item and signed-in user | 1 | Invalidate item details and the user's watchlist. |
 
 <details><summary>Declared absences — controls this class must NOT offer</summary>
 
@@ -1200,6 +1204,7 @@ real control — never by calling a handler directly.
 | `btnPlaystate` | activate the played control | visible, enabled | `itemHelper.canMarkPlayed(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useTogglePlayedMutation` | `markPlayedItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id — never a media-source id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnUserRating` | activate the favourite control | visible, enabled | `itemHelper.canRate(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useToggleFavoriteMutation` | `markFavoriteItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnMoreCommands` | activate the more-commands control | visible when components/itemContextMenu getCommands returns at least one command | `getCommands(contextMenuOptions(item, user)).length > 0` | `components/itemContextMenu` | `show` | `{"item":"$itemId","user":"$userId","open":false,"play":false,"playAllFromHere":false,"queueAllFromHere":false,"cancelTimer":false,"record":false,"deleteItem":false,"shuffle":false,"instantMix":false,"share":true,"positionTo":"<the action bar element>"}` | the ITEM — never the selected media-source id (SUSPECT #4, delta D4) | 1 | result.deleted -> appRouter.showItem(parent) or goHome(); result.updated -> refresh(); dismissal -> nothing |
+| `btnWatchlist` | add the current title to the watchlist | visible, enabled | The item is a movie or series. | `Tesserafin SDK user-data-api, through usePersonalLibraryUpdate` | `updateItemUserData` | `{"itemId":"$itemId","userId":"$userId","updateUserItemDataDto":{"IsInWatchlist":true}}` | the item and signed-in user | 1 | Invalidate item details and the user's watchlist. |
 
 <details><summary>Declared absences — controls this class must NOT offer</summary>
 
@@ -1225,6 +1230,7 @@ real control — never by calling a handler directly.
 | `btnPlaystate` | activate the played control | visible, enabled | `itemHelper.canMarkPlayed(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useTogglePlayedMutation` | `markPlayedItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id — never a media-source id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnUserRating` | activate the favourite control | visible, enabled | `itemHelper.canRate(item)` | `Tesserafin SDK user-data-api, through hooks/useFetchItems useToggleFavoriteMutation` | `markFavoriteItem` | `{"userId":"$userId","itemId":"$itemId"}` | the ITEM id, with the acting user id | 1 | invalidateQueries({queryKey: undefined, type: "all", refetchType: "active"}) — the WHOLE active read set re-issues |
 | `btnMoreCommands` | activate the more-commands control | visible when components/itemContextMenu getCommands returns at least one command | `getCommands(contextMenuOptions(item, user)).length > 0` | `components/itemContextMenu` | `show` | `{"item":"$itemId","user":"$userId","open":false,"play":false,"playAllFromHere":false,"queueAllFromHere":false,"cancelTimer":false,"record":false,"deleteItem":false,"shuffle":false,"instantMix":false,"share":true,"positionTo":"<the action bar element>"}` | the ITEM — never the selected media-source id (SUSPECT #4, delta D4) | 1 | result.deleted -> appRouter.showItem(parent) or goHome(); result.updated -> refresh(); dismissal -> nothing |
+| `btnWatchlist` | add the current title to the watchlist | visible, enabled | The item is a movie or series. | `Tesserafin SDK user-data-api, through usePersonalLibraryUpdate` | `updateItemUserData` | `{"itemId":"$itemId","userId":"$userId","updateUserItemDataDto":{"IsInWatchlist":true}}` | the item and signed-in user | 1 | Invalidate item details and the user's watchlist. |
 
 <details><summary>Declared absences — controls this class must NOT offer</summary>
 
@@ -1898,6 +1904,7 @@ nothing imports any more.
 
 | Module | Classification | Surface | Note |
 | --- | --- | --- | --- |
+| `apps/modern/features/home/api/usePersonalLibrary` | `OUTWARD_MUTATION` | `sdk.userData` | #306. Explicit watchlist and Continue Watching updates through `updateItemUserData`. |
 | `lib/serverConnections` | `OUTWARD_API` | `legacy` | ServerConnections — the legacy apiClient and the SDK Api for this route |
 | `apps/modern/features/contentPacks/hooks/useContentPackManagement` | `CAPABILITY` | — | #138 M2. `UserPolicy.EnableContentPackManagement`, read from the session. A policy read; it issues no request. |
 | `apps/modern/features/contentPacks/components/ContentPackAssignment` | `OUTWARD_MUTATION` | `sdk.contentPacks` | #138 M2. The assignment dialog behind `btnContentPacks`. Dynamically imported at click time, so it is not in this route's chunk, and unreachable without the capability above. |

@@ -41,6 +41,8 @@ import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { RemoteSearchResult } from '../models';
 // @ts-ignore
+import type { SeriesIdentificationPreview } from '../models';
+// @ts-ignore
 import type { SeriesInfoRemoteSearchQuery } from '../models';
 // @ts-ignore
 import type { TrailerInfoRemoteSearchQuery } from '../models';
@@ -55,11 +57,13 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
          * @summary Applies search criteria to an item and refreshes metadata.
          * @param {string} itemId Item id.
          * @param {RemoteSearchResult} remoteSearchResult The remote search result.
-         * @param {boolean} [replaceAllImages] Optional. Whether or not to replace all images. Default: True.
+         * @param {boolean} [replaceAllImages] Whether to replace the item\&#39;s artwork.
+         * @param {boolean} [replaceExistingMetadata] Whether to replace existing metadata fields. Defaults to false for series.
+         * @param {string} [expectedRevision] The revision returned by the series match preview.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        applySearchCriteria: async (itemId: string, remoteSearchResult: RemoteSearchResult, replaceAllImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        applySearchCriteria: async (itemId: string, remoteSearchResult: RemoteSearchResult, replaceAllImages?: boolean, replaceExistingMetadata?: boolean, expectedRevision?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('applySearchCriteria', 'itemId', itemId)
             // verify required parameter 'remoteSearchResult' is not null or undefined
@@ -82,6 +86,16 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
 
             if (replaceAllImages !== undefined) {
                 localVarQueryParameter['replaceAllImages'] = replaceAllImages;
+            }
+
+            if (replaceExistingMetadata !== undefined) {
+                localVarQueryParameter['replaceExistingMetadata'] = replaceExistingMetadata;
+            }
+
+            if (expectedRevision !== undefined) {
+                localVarQueryParameter['expectedRevision'] = (expectedRevision as any instanceof Date) ?
+                    (expectedRevision as any).toISOString() :
+                    expectedRevision;
             }
 
 
@@ -486,6 +500,49 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Preview a proposed series match against a sample of local episodes.
+         * @param {string} itemId The series item identifier.
+         * @param {RemoteSearchResult} remoteSearchResult The proposed series identity from remote search.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        previewSeriesIdentification: async (itemId: string, remoteSearchResult: RemoteSearchResult, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'itemId' is not null or undefined
+            assertParamExists('previewSeriesIdentification', 'itemId', itemId)
+            // verify required parameter 'remoteSearchResult' is not null or undefined
+            assertParamExists('previewSeriesIdentification', 'remoteSearchResult', remoteSearchResult)
+            const localVarPath = `/Items/RemoteSearch/PreviewSeries/{itemId}`
+                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(remoteSearchResult, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -501,12 +558,14 @@ export const ItemLookupApiFp = function(configuration?: Configuration) {
          * @summary Applies search criteria to an item and refreshes metadata.
          * @param {string} itemId Item id.
          * @param {RemoteSearchResult} remoteSearchResult The remote search result.
-         * @param {boolean} [replaceAllImages] Optional. Whether or not to replace all images. Default: True.
+         * @param {boolean} [replaceAllImages] Whether to replace the item\&#39;s artwork.
+         * @param {boolean} [replaceExistingMetadata] Whether to replace existing metadata fields. Defaults to false for series.
+         * @param {string} [expectedRevision] The revision returned by the series match preview.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async applySearchCriteria(itemId: string, remoteSearchResult: RemoteSearchResult, replaceAllImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.applySearchCriteria(itemId, remoteSearchResult, replaceAllImages, options);
+        async applySearchCriteria(itemId: string, remoteSearchResult: RemoteSearchResult, replaceAllImages?: boolean, replaceExistingMetadata?: boolean, expectedRevision?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.applySearchCriteria(itemId, remoteSearchResult, replaceAllImages, replaceExistingMetadata, expectedRevision, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ItemLookupApi.applySearchCriteria']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -641,6 +700,20 @@ export const ItemLookupApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['ItemLookupApi.getTrailerRemoteSearchResults']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @summary Preview a proposed series match against a sample of local episodes.
+         * @param {string} itemId The series item identifier.
+         * @param {RemoteSearchResult} remoteSearchResult The proposed series identity from remote search.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async previewSeriesIdentification(itemId: string, remoteSearchResult: RemoteSearchResult, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SeriesIdentificationPreview>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.previewSeriesIdentification(itemId, remoteSearchResult, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ItemLookupApi.previewSeriesIdentification']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -659,7 +732,7 @@ export const ItemLookupApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         applySearchCriteria(requestParameters: ItemLookupApiApplySearchCriteriaRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.applySearchCriteria(requestParameters.itemId, requestParameters.remoteSearchResult, requestParameters.replaceAllImages, options).then((request) => request(axios, basePath));
+            return localVarFp.applySearchCriteria(requestParameters.itemId, requestParameters.remoteSearchResult, requestParameters.replaceAllImages, requestParameters.replaceExistingMetadata, requestParameters.expectedRevision, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -760,6 +833,16 @@ export const ItemLookupApiFactory = function (configuration?: Configuration, bas
          */
         getTrailerRemoteSearchResults(requestParameters: ItemLookupApiGetTrailerRemoteSearchResultsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<RemoteSearchResult>> {
             return localVarFp.getTrailerRemoteSearchResults(requestParameters.trailerInfoRemoteSearchQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Preview a proposed series match against a sample of local episodes.
+         * @param {ItemLookupApiPreviewSeriesIdentificationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        previewSeriesIdentification(requestParameters: ItemLookupApiPreviewSeriesIdentificationRequest, options?: RawAxiosRequestConfig): AxiosPromise<SeriesIdentificationPreview> {
+            return localVarFp.previewSeriesIdentification(requestParameters.itemId, requestParameters.remoteSearchResult, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -880,6 +963,16 @@ export interface ItemLookupApiInterface {
      */
     getTrailerRemoteSearchResults(requestParameters: ItemLookupApiGetTrailerRemoteSearchResultsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<RemoteSearchResult>>;
 
+    /**
+     * 
+     * @summary Preview a proposed series match against a sample of local episodes.
+     * @param {ItemLookupApiPreviewSeriesIdentificationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ItemLookupApiInterface
+     */
+    previewSeriesIdentification(requestParameters: ItemLookupApiPreviewSeriesIdentificationRequest, options?: RawAxiosRequestConfig): AxiosPromise<SeriesIdentificationPreview>;
+
 }
 
 /**
@@ -903,11 +996,25 @@ export interface ItemLookupApiApplySearchCriteriaRequest {
     readonly remoteSearchResult: RemoteSearchResult
 
     /**
-     * Optional. Whether or not to replace all images. Default: True.
+     * Whether to replace the item\&#39;s artwork.
      * @type {boolean}
      * @memberof ItemLookupApiApplySearchCriteria
      */
     readonly replaceAllImages?: boolean
+
+    /**
+     * Whether to replace existing metadata fields. Defaults to false for series.
+     * @type {boolean}
+     * @memberof ItemLookupApiApplySearchCriteria
+     */
+    readonly replaceExistingMetadata?: boolean
+
+    /**
+     * The revision returned by the series match preview.
+     * @type {string}
+     * @memberof ItemLookupApiApplySearchCriteria
+     */
+    readonly expectedRevision?: string
 }
 
 /**
@@ -1051,6 +1158,27 @@ export interface ItemLookupApiGetTrailerRemoteSearchResultsRequest {
 }
 
 /**
+ * Request parameters for previewSeriesIdentification operation in ItemLookupApi.
+ * @export
+ * @interface ItemLookupApiPreviewSeriesIdentificationRequest
+ */
+export interface ItemLookupApiPreviewSeriesIdentificationRequest {
+    /**
+     * The series item identifier.
+     * @type {string}
+     * @memberof ItemLookupApiPreviewSeriesIdentification
+     */
+    readonly itemId: string
+
+    /**
+     * The proposed series identity from remote search.
+     * @type {RemoteSearchResult}
+     * @memberof ItemLookupApiPreviewSeriesIdentification
+     */
+    readonly remoteSearchResult: RemoteSearchResult
+}
+
+/**
  * ItemLookupApi - object-oriented interface
  * @export
  * @class ItemLookupApi
@@ -1066,7 +1194,7 @@ export class ItemLookupApi extends BaseAPI implements ItemLookupApiInterface {
      * @memberof ItemLookupApi
      */
     public applySearchCriteria(requestParameters: ItemLookupApiApplySearchCriteriaRequest, options?: RawAxiosRequestConfig) {
-        return ItemLookupApiFp(this.configuration).applySearchCriteria(requestParameters.itemId, requestParameters.remoteSearchResult, requestParameters.replaceAllImages, options).then((request) => request(this.axios, this.basePath));
+        return ItemLookupApiFp(this.configuration).applySearchCriteria(requestParameters.itemId, requestParameters.remoteSearchResult, requestParameters.replaceAllImages, requestParameters.replaceExistingMetadata, requestParameters.expectedRevision, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1187,6 +1315,18 @@ export class ItemLookupApi extends BaseAPI implements ItemLookupApiInterface {
      */
     public getTrailerRemoteSearchResults(requestParameters: ItemLookupApiGetTrailerRemoteSearchResultsRequest, options?: RawAxiosRequestConfig) {
         return ItemLookupApiFp(this.configuration).getTrailerRemoteSearchResults(requestParameters.trailerInfoRemoteSearchQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Preview a proposed series match against a sample of local episodes.
+     * @param {ItemLookupApiPreviewSeriesIdentificationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ItemLookupApi
+     */
+    public previewSeriesIdentification(requestParameters: ItemLookupApiPreviewSeriesIdentificationRequest, options?: RawAxiosRequestConfig) {
+        return ItemLookupApiFp(this.configuration).previewSeriesIdentification(requestParameters.itemId, requestParameters.remoteSearchResult, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

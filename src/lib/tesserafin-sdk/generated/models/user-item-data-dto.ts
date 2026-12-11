@@ -26,6 +26,18 @@ export interface UserItemDataDto {
      */
     'IsFavorite'?: boolean;
     /**
+     * Gets or sets a value indicating whether the item is on the watchlist.
+     * @type {boolean}
+     * @memberof UserItemDataDto
+     */
+    'IsInWatchlist'?: boolean;
+    /**
+     * Gets or sets a value indicating whether the item is hidden from Continue Watching.
+     * @type {boolean}
+     * @memberof UserItemDataDto
+     */
+    'IsResumeDismissed'?: boolean;
+    /**
      * Gets or sets the item identifier.
      * @type {string}
      * @memberof UserItemDataDto

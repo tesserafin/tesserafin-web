@@ -9,6 +9,7 @@ import { Tabs, type TabItem } from 'ui';
 
 import FavoritesTab from '../features/home/components/FavoritesTab';
 import HomeTab from '../features/home/components/HomeTab';
+import WatchlistTab from '../features/home/components/WatchlistTab';
 import { useHomeReturnPosition } from '../features/home/hooks/useHomeReturnPosition';
 import {
     homeTabIndexToParam,
@@ -58,6 +59,11 @@ const Home = () => {
             id: tabId(1),
             label: globalize.translate('Favorites'),
             panelId: tabPanelId(1)
+        },
+        {
+            id: tabId(2),
+            label: globalize.translate('Watchlist'),
+            panelId: tabPanelId(2)
         }
     ];
 
@@ -100,6 +106,14 @@ const Home = () => {
                     hidden={activeTab !== 1}
                 >
                     {activeTab === 1 && <FavoritesTab />}
+                </div>
+                <div
+                    role='tabpanel'
+                    id={tabPanelId(2)}
+                    aria-labelledby={tabId(2)}
+                    hidden={activeTab !== 2}
+                >
+                    {activeTab === 2 && <WatchlistTab />}
                 </div>
             </div>
         </Page>

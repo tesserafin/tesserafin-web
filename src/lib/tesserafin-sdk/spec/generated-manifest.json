@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 417,
+    "fileCount": 420,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "ef9958c1425807f330eac01b58694149c67497c54a1afd21aedba811129da232"
+            "sha256": "67d07de26865aa976e7e2bb76062adb18f3af09fc15b44ebf6d1043783132b91"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -74,7 +74,7 @@
         },
         {
             "path": "api/item-lookup-api.ts",
-            "sha256": "4719d77927f006e5d601a08e175010e91d38805a600df7dc235ebd35a8128a43"
+            "sha256": "fde3a12744ad601840db3a73b27e9d3492775a77fefa919e587392f8be9ca605"
         },
         {
             "path": "api/item-update-api.ts",
@@ -670,7 +670,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "c9825ffd1f011e31e087bba744149596c06e50fc438d669dc83dd5d36a7eec44"
+            "sha256": "805309f9d22041510afbffa477abd40f77ce3c4edb48386ca2fd14861bdaa7e1"
         },
         {
             "path": "models/installation-info.ts",
@@ -694,7 +694,7 @@
         },
         {
             "path": "models/item-filter.ts",
-            "sha256": "7aba78135fcbfc8d66b92ab06f9f8062d856a2fe12b22a118ca740d7d60c37c2"
+            "sha256": "9dd4dd32ab6aaf9982386be5fd68b00602af0306f8552e23633bcebf97ec469d"
         },
         {
             "path": "models/item-sort-by.ts",
@@ -1337,6 +1337,18 @@
             "sha256": "347689f17d7fd8227b14c0298ddc0673b6f8b28c78f83e24e015f67bf2888cdd"
         },
         {
+            "path": "models/series-identification-episode-status.ts",
+            "sha256": "e933d4438cbda5f2c331b7fd539fadbea941ffdb34d2cd172adde76b826af9ea"
+        },
+        {
+            "path": "models/series-identification-episode.ts",
+            "sha256": "9ca390ba9d7742ee2e726ceaa22d201f8c5a1a03fb10aa4dd43e24f78fd31bd0"
+        },
+        {
+            "path": "models/series-identification-preview.ts",
+            "sha256": "d51b7839464042f87f8a441a15697d09f656e9654f6e11a07dec984569692bf5"
+        },
+        {
             "path": "models/series-info-remote-search-query.ts",
             "sha256": "5dfcab43342d8c61d846539790ef4d765c517dbde1b3fa0e3147cb7a722b519d"
         },
@@ -1590,7 +1602,7 @@
         },
         {
             "path": "models/update-user-item-data-dto.ts",
-            "sha256": "03138594890904c3106ca885ccfe9909ac84c8bfb36e6667e88cde4959868c37"
+            "sha256": "72d6103957509f9a0c8421d56f00db0db06fe51de960018321a4e6291b6a4ce0"
         },
         {
             "path": "models/update-user-password.ts",
@@ -1622,7 +1634,7 @@
         },
         {
             "path": "models/user-item-data-dto.ts",
-            "sha256": "d7f6cfdaf577aa6ba40c23dd40ce01c34b61f79d0c4c26ec5cc26f44ec8cc1ba"
+            "sha256": "c28d9507ef57331dd53589d3a784e5c44b95750dccc76bfb6f087e75973c3dc4"
         },
         {
             "path": "models/user-policy.ts",
