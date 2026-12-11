@@ -333,6 +333,9 @@ models/scheduled-tasks-info-stop-message.ts
 models/scroll-direction.ts
 models/search-hint-result.ts
 models/search-hint.ts
+models/series-identification-episode-status.ts
+models/series-identification-episode.ts
+models/series-identification-preview.ts
 models/series-info-remote-search-query.ts
 models/series-info.ts
 models/series-status.ts

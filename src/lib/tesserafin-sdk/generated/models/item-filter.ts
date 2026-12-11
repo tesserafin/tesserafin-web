@@ -28,7 +28,8 @@ export const ItemFilter = {
     IsResumable: 'IsResumable',
     Likes: 'Likes',
     Dislikes: 'Dislikes',
-    IsFavoriteOrLikes: 'IsFavoriteOrLikes'
+    IsFavoriteOrLikes: 'IsFavoriteOrLikes',
+    IsInWatchlist: 'IsInWatchlist'
 } as const;
 
 export type ItemFilter = typeof ItemFilter[keyof typeof ItemFilter];
