@@ -81,6 +81,8 @@ export const DETAIL_ACTIONS = [
     'btnDownload',
     'btnPlaystate',
     'btnUserRating',
+    'btnWatchlist',
+    'btnRestoreResume',
     'btnSplitVersions',
     /*
      * The one affordance #138 (M2) adds to this surface: "which content packs is this item in?".
