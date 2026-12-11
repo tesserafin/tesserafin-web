@@ -19,6 +19,7 @@ import {
 
 import { useLatestMedia } from '../api/useLatestMedia';
 import { useNextUp } from '../api/useNextUp';
+import { usePersonalLibraryUpdate } from '../api/usePersonalLibrary';
 import { useResumeItems } from '../api/useResumeItems';
 import { useUserViews } from '../api/useUserViews';
 import {
@@ -153,6 +154,7 @@ const HomeTab: FC = () => {
      */
     const userViewsQuery = useUserViews();
     const resumeQuery = useResumeItems();
+    const updatePersonalLibrary = usePersonalLibraryUpdate();
     const nextUpQuery = useNextUp();
 
     const homeRecipe = usePresentation().page.home;
@@ -261,16 +263,51 @@ const HomeTab: FC = () => {
                             titleLang={continueWatchingTitle.langAttribute}
                             density={density}
                         >
-                            {toMediaCardPropsArray(
-                                resumeQuery.data?.Items,
-                                client,
-                                CONTINUE_WATCHING_OPTIONS
-                            ).map((cardProps) => (
-                                <MediaCard
-                                    key={cardProps.href}
-                                    {...cardProps}
-                                />
-                            ))}
+                            {(resumeQuery.data?.Items ?? []).map((item) => {
+                                const card = toMediaCardProps(
+                                    item,
+                                    client,
+                                    CONTINUE_WATCHING_OPTIONS
+                                );
+                                const { Id: itemId } = item;
+                                if (!card || !itemId) return null;
+                                return (
+                                    <MediaCard
+                                        key={itemId}
+                                        {...card}
+                                        actions={[
+                                            ...(card.actions ?? []),
+                                            {
+                                                id: 'dismiss-resume',
+                                                label: globalize.translate(
+                                                    'DismissContinueWatching'
+                                                ),
+                                                icon: (
+                                                    <span
+                                                        className='material-icons'
+                                                        aria-hidden
+                                                    >
+                                                        close
+                                                    </span>
+                                                ),
+                                                onClick: () => {
+                                                    if (
+                                                        !updatePersonalLibrary.isPending
+                                                    )
+                                                        updatePersonalLibrary.mutate(
+                                                            {
+                                                                itemId,
+                                                                patch: {
+                                                                    IsResumeDismissed: true
+                                                                }
+                                                            }
+                                                        );
+                                                }
+                                            }
+                                        ]}
+                                    />
+                                );
+                            })}
                         </MediaShelf>
                     </HomeSection>
                 );

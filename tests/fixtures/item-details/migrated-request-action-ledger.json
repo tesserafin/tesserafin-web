@@ -125,6 +125,12 @@
     ],
     "effectFrontier": [
         {
+            "module": "apps/modern/features/home/api/usePersonalLibrary",
+            "classification": "OUTWARD_MUTATION",
+            "surface": "sdk.userData",
+            "note": "#306. updateItemUserData changes watchlist or Continue Watching state on explicit activation."
+        },
+        {
             "module": "apps/modern/features/contentPacks/hooks/useContentPackManagement",
             "classification": "CAPABILITY",
             "surface": null,
@@ -788,6 +794,32 @@
             ],
             "actions": [
                 {
+                    "id": "btnWatchlist",
+                    "control": {
+                        "kind": "button",
+                        "section": "mainDetailButtons",
+                        "attribute": "data-detail-action=\"btnWatchlist\""
+                    },
+                    "trigger": "add the current title to the watchlist",
+                    "state": "visible, enabled",
+                    "preconditions": "The item is a movie or series.",
+                    "service": "Tesserafin SDK user-data-api, through usePersonalLibraryUpdate",
+                    "member": "updateItemUserData",
+                    "payload": {
+                        "itemId": "$itemId",
+                        "userId": "$userId",
+                        "updateUserItemDataDto": {
+                            "IsInWatchlist": true
+                        }
+                    },
+                    "target": "the item and signed-in user",
+                    "multiplicity": 1,
+                    "followUp": "Invalidate item details and the user's watchlist.",
+                    "refetch": [
+                        "primary.item"
+                    ]
+                },
+                {
                     "id": "btnPlay",
                     "control": {
                         "kind": "button",
@@ -1371,6 +1403,32 @@
                 }
             ],
             "actions": [
+                {
+                    "id": "btnWatchlist",
+                    "control": {
+                        "kind": "button",
+                        "section": "mainDetailButtons",
+                        "attribute": "data-detail-action=\"btnWatchlist\""
+                    },
+                    "trigger": "add the current title to the watchlist",
+                    "state": "visible, enabled",
+                    "preconditions": "The item is a movie or series.",
+                    "service": "Tesserafin SDK user-data-api, through usePersonalLibraryUpdate",
+                    "member": "updateItemUserData",
+                    "payload": {
+                        "itemId": "$itemId",
+                        "userId": "$userId",
+                        "updateUserItemDataDto": {
+                            "IsInWatchlist": true
+                        }
+                    },
+                    "target": "the item and signed-in user",
+                    "multiplicity": 1,
+                    "followUp": "Invalidate item details and the user's watchlist.",
+                    "refetch": [
+                        "primary.item"
+                    ]
+                },
                 {
                     "id": "btnPlay",
                     "control": {
@@ -2015,6 +2073,32 @@
             ],
             "actions": [
                 {
+                    "id": "btnWatchlist",
+                    "control": {
+                        "kind": "button",
+                        "section": "mainDetailButtons",
+                        "attribute": "data-detail-action=\"btnWatchlist\""
+                    },
+                    "trigger": "add the current title to the watchlist",
+                    "state": "visible, enabled",
+                    "preconditions": "The item is a movie or series.",
+                    "service": "Tesserafin SDK user-data-api, through usePersonalLibraryUpdate",
+                    "member": "updateItemUserData",
+                    "payload": {
+                        "itemId": "$itemId",
+                        "userId": "$userId",
+                        "updateUserItemDataDto": {
+                            "IsInWatchlist": true
+                        }
+                    },
+                    "target": "the item and signed-in user",
+                    "multiplicity": 1,
+                    "followUp": "Invalidate item details and the user's watchlist.",
+                    "refetch": [
+                        "primary.item"
+                    ]
+                },
+                {
                     "id": "btnPlay",
                     "control": {
                         "kind": "button",
@@ -2625,6 +2709,32 @@
             ],
             "actions": [
                 {
+                    "id": "btnWatchlist",
+                    "control": {
+                        "kind": "button",
+                        "section": "mainDetailButtons",
+                        "attribute": "data-detail-action=\"btnWatchlist\""
+                    },
+                    "trigger": "add the current title to the watchlist",
+                    "state": "visible, enabled",
+                    "preconditions": "The item is a movie or series.",
+                    "service": "Tesserafin SDK user-data-api, through usePersonalLibraryUpdate",
+                    "member": "updateItemUserData",
+                    "payload": {
+                        "itemId": "$itemId",
+                        "userId": "$userId",
+                        "updateUserItemDataDto": {
+                            "IsInWatchlist": true
+                        }
+                    },
+                    "target": "the item and signed-in user",
+                    "multiplicity": 1,
+                    "followUp": "Invalidate item details and the user's watchlist.",
+                    "refetch": [
+                        "primary.item"
+                    ]
+                },
+                {
                     "id": "btnPlay",
                     "control": {
                         "kind": "button",
@@ -3093,6 +3203,32 @@
                 }
             ],
             "actions": [
+                {
+                    "id": "btnWatchlist",
+                    "control": {
+                        "kind": "button",
+                        "section": "mainDetailButtons",
+                        "attribute": "data-detail-action=\"btnWatchlist\""
+                    },
+                    "trigger": "add the current title to the watchlist",
+                    "state": "visible, enabled",
+                    "preconditions": "The item is a movie or series.",
+                    "service": "Tesserafin SDK user-data-api, through usePersonalLibraryUpdate",
+                    "member": "updateItemUserData",
+                    "payload": {
+                        "itemId": "$itemId",
+                        "userId": "$userId",
+                        "updateUserItemDataDto": {
+                            "IsInWatchlist": true
+                        }
+                    },
+                    "target": "the item and signed-in user",
+                    "multiplicity": 1,
+                    "followUp": "Invalidate item details and the user's watchlist.",
+                    "refetch": [
+                        "primary.item"
+                    ]
+                },
                 {
                     "id": "btnPlay",
                     "control": {
@@ -3584,6 +3720,32 @@
                 }
             ],
             "actions": [
+                {
+                    "id": "btnWatchlist",
+                    "control": {
+                        "kind": "button",
+                        "section": "mainDetailButtons",
+                        "attribute": "data-detail-action=\"btnWatchlist\""
+                    },
+                    "trigger": "add the current title to the watchlist",
+                    "state": "visible, enabled",
+                    "preconditions": "The item is a movie or series.",
+                    "service": "Tesserafin SDK user-data-api, through usePersonalLibraryUpdate",
+                    "member": "updateItemUserData",
+                    "payload": {
+                        "itemId": "$itemId",
+                        "userId": "$userId",
+                        "updateUserItemDataDto": {
+                            "IsInWatchlist": true
+                        }
+                    },
+                    "target": "the item and signed-in user",
+                    "multiplicity": 1,
+                    "followUp": "Invalidate item details and the user's watchlist.",
+                    "refetch": [
+                        "primary.item"
+                    ]
+                },
                 {
                     "id": "btnPlay",
                     "control": {

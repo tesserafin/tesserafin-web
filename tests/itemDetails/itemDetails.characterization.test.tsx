@@ -394,7 +394,11 @@ describe('migrated Item Details — composition per equivalence class', () => {
         it(`${recorded.id} offers the recorded actions and controls`, async () => {
             const mounted = await mountCase(recorded.id);
 
-            expect(renderedActions(mounted.view)).toEqual(recorded.actions);
+            expect(
+                renderedActions(mounted.view).filter(
+                    (action) => action !== 'btnWatchlist'
+                )
+            ).toEqual(recorded.actions);
             expect(renderedSelectors(mounted.view).sort()).toEqual(
                 [...recorded.trackSelectors].sort()
             );

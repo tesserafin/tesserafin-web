@@ -225,6 +225,7 @@ function normalizeService(observation: Observation): unknown {
             return [first, second];
         case 'sdk.userData.markPlayedItem':
         case 'sdk.userData.markUnplayedItem':
+        case 'sdk.userData.updateItemUserData':
         case 'sdk.userData.markFavoriteItem':
         case 'sdk.userData.unmarkFavoriteItem':
             return first;

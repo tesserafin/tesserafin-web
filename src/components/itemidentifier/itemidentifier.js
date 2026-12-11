@@ -174,6 +174,48 @@ function showSelection(panel, result, series) {
     }
 }
 
+function renderSeriesPreview(panel, preview) {
+    const current = document.createElement('p');
+    current.textContent = globalize.translate(
+        'IdentifyCurrentSeries',
+        preview.CurrentName
+    );
+    const identifiers = document.createElement('p');
+    identifiers.textContent = Object.entries(preview.CurrentProviderIds ?? {})
+        .map(([source, id]) => `${source} ${id}`)
+        .join(' · ');
+    panel.replaceChildren(current);
+    if (identifiers.textContent) panel.append(identifiers);
+
+    const heading = document.createElement('h4');
+    heading.textContent = globalize.translate('IdentifyEpisodeMappingSample');
+    panel.append(heading);
+    const episodes = preview.Episodes ?? [];
+    if (!episodes.length) {
+        const empty = document.createElement('p');
+        empty.textContent = globalize.translate('IdentifyNoLocalEpisodes');
+        panel.append(empty);
+        return;
+    }
+
+    const list = document.createElement('ul');
+    for (const episode of episodes) {
+        const row = document.createElement('li');
+        const status =
+            episode.Status === 'Ambiguous'
+                ? 'IdentifyEpisodeAmbiguous'
+                : 'IdentifyEpisodeUnresolved';
+        const destination = episode.ProposedName ?? globalize.translate(status);
+        const number =
+            episode.Season != null && episode.Episode != null
+                ? `S${episode.Season}E${episode.Episode} · `
+                : '';
+        row.textContent = `${number}${episode.Name} → ${destination}`;
+        list.append(row);
+    }
+    panel.append(list);
+}
+
 function addExternalIds(container, idList) {
     for (const { Key, Name, Type } of idList) {
         if (!Key || !Name) continue;
@@ -209,15 +251,56 @@ function initializeDialog(dialog, item, lookup, library) {
     const applyButton = confirm.querySelector('.btnSubmit');
     const applyStatus = confirm.querySelector('.identifyApplyStatus');
     const imageCheckbox = confirm.querySelector('#chkIdentifyReplaceImages');
+    const replaceMetadata = confirm.querySelector(
+        '#chkIdentifyReplaceMetadata'
+    );
+    const previewPanel = confirm.querySelector('.identifySeriesPreview');
+    const retryPreview = confirm.querySelector('.identifyRetryPreview');
 
     let currentPanel = form;
     let searchRequest;
     let selected;
+    let previewRequest;
+    let previewRevision;
     let lastResultButton;
     let application;
     let changed = false;
     let closed = false;
     let providerSelect;
+
+    function cancelPreview() {
+        previewRequest?.abort();
+        previewRequest = undefined;
+        previewRevision = undefined;
+    }
+
+    async function requestPreview() {
+        cancelPreview();
+        const controller = new AbortController();
+        previewRequest = controller;
+        previewPanel.replaceChildren();
+        retryPreview.classList.add('hide');
+        applyButton.disabled = true;
+        setStatus(applyStatus, 'IdentifyPreviewLoading');
+        try {
+            const { data } = await lookup.previewSeriesIdentification(
+                { itemId: item.Id, remoteSearchResult: selected },
+                { signal: controller.signal }
+            );
+            if (previewRequest !== controller || closed) return;
+            previewRevision = data.Revision;
+            renderSeriesPreview(previewPanel, data);
+            setStatus(applyStatus);
+            applyButton.disabled = !previewRevision;
+        } catch {
+            if (previewRequest !== controller || closed) return;
+            setStatus(applyStatus, 'IdentifyPreviewFailed');
+            retryPreview.classList.remove('hide');
+        }
+    }
+
+    retryPreview.addEventListener('click', () => void requestPreview());
+    replaceMetadata.closest('label').classList.toggle('hide', !series);
 
     if (item.Path) {
         dialog.querySelector('.fldPath').classList.remove('hide');
@@ -392,7 +475,17 @@ function initializeDialog(dialog, item, lookup, library) {
                             result,
                             series
                         );
-                        showPanel(confirm, applyButton);
+                        replaceMetadata.checked = false;
+                        if (series) {
+                            const heading = confirm.querySelector(
+                                '.selectedSearchResult h4'
+                            );
+                            heading.tabIndex = -1;
+                            showPanel(confirm, heading);
+                            void requestPreview();
+                        } else {
+                            showPanel(confirm, applyButton);
+                        }
                     });
                     return button;
                 })
@@ -425,6 +518,7 @@ function initializeDialog(dialog, item, lookup, library) {
     dialog.querySelector('.btnCancel').addEventListener('click', () => {
         if (application) return;
         if (currentPanel === confirm) {
+            cancelPreview();
             showPanel(resultsPanel, lastResultButton);
         } else if (currentPanel === resultsPanel) {
             editSearch();
@@ -435,7 +529,7 @@ function initializeDialog(dialog, item, lookup, library) {
 
     confirm.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (application || !selected) return;
+        if (application || !selected || (series && !previewRevision)) return;
 
         applyButton.disabled = true;
         setStatus(applyStatus);
@@ -443,25 +537,36 @@ function initializeDialog(dialog, item, lookup, library) {
             application = lookup.applySearchCriteria({
                 itemId: item.Id,
                 remoteSearchResult: selected,
-                replaceAllImages: imageCheckbox.checked
+                replaceAllImages: imageCheckbox.checked,
+                ...(series
+                    ? {
+                          replaceExistingMetadata: replaceMetadata.checked,
+                          expectedRevision: previewRevision
+                      }
+                    : {})
             });
             await application;
             changed = true;
             if (!closed) dialogHelper.close(dialog);
-        } catch {
-            if (!closed) {
+        } catch (error) {
+            if (!closed && series && error?.response?.status === 409) {
+                cancelPreview();
+                setStatus(applyStatus, 'IdentifyPreviewStale');
+                retryPreview.classList.remove('hide');
+                focusManager.focus(retryPreview);
+            } else if (!closed) {
                 setStatus(applyStatus, 'IdentifyApplyFailed');
-                focusManager.focus(applyButton);
             }
         } finally {
             application = undefined;
-            applyButton.disabled = false;
+            applyButton.disabled = series && !previewRevision;
         }
     });
 
     dialog.addEventListener('closing', () => {
         closed = true;
         cancelSearch();
+        cancelPreview();
     });
 
     return new Promise((resolve, reject) => {
