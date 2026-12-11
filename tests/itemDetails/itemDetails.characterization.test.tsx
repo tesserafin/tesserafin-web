@@ -295,7 +295,11 @@ interface MountResult {
 
 async function mountCase(
     caseId: string,
-    overrides: { legacyReads?: string[]; sdkReads?: string[] } = {}
+    overrides: {
+        legacyReads?: string[];
+        sdkReads?: string[];
+        lists?: Record<string, unknown[]>;
+    } = {}
 ): Promise<MountResult> {
     const testCase = ITEM_DETAILS_CASES.find((entry) => entry.id === caseId);
     if (!testCase) throw new Error(`no case fixture for "${caseId}"`);
@@ -313,7 +317,7 @@ async function mountCase(
     const responderOptions = {
         item: testCase.item,
         user: testCase.user,
-        lists: testCase.lists
+        lists: { ...testCase.lists, ...overrides.lists }
     };
     const api = createFailClosedApi({
         legacy: pick(
@@ -778,9 +782,22 @@ describe('migrated Item Details — what Play says it will do (WEB-UX-1)', () =>
         expect(playLabel(mounted.view)).toBe('Play');
     });
 
-    it('names the episode a series continues with', async () => {
-        const mounted = await mountCase('series');
-        expect(playLabel(mounted.view)).toMatch(/^(Resume|Play)Episode/);
+    it('names the episode and position a series resumes from', async () => {
+        const mounted = await mountCase('series', {
+            lists: {
+                getNextUpEpisodes: [
+                    {
+                        Id: 'episode-1',
+                        Name: 'An Episode',
+                        Type: 'Episode',
+                        ParentIndexNumber: 2,
+                        IndexNumber: 7,
+                        UserData: { PlaybackPositionTicks: 1_394 * 10_000_000 }
+                    }
+                ]
+            }
+        });
+        expect(playLabel(mounted.view)).toBe('ResumeEpisode S02E07 · 23:14');
     });
 });
 

@@ -105,13 +105,21 @@ function playLabel(
     nextEpisode: DetailItem | undefined
 ): string {
     if (nextEpisode) {
-        const code = `S${String(nextEpisode.ParentIndexNumber ?? '')}:E${String(
-            nextEpisode.IndexNumber ?? ''
-        )}`;
-        return globalize.translate(
-            positionOf(nextEpisode) > 0 ? 'ResumeEpisode' : 'PlayEpisode',
-            code
-        );
+        const season = nextEpisode.ParentIndexNumber;
+        const episode = nextEpisode.IndexNumber;
+        const position = positionOf(nextEpisode);
+        if (season != null && episode != null) {
+            const code = `S${String(season).padStart(2, '0')}E${String(episode).padStart(2, '0')}`;
+            return position > 0
+                ? `${globalize.translate('ResumeEpisode', code)} · ${datetime.getDisplayRunningTime(position)}`
+                : globalize.translate('PlayEpisode', code);
+        }
+        if (position > 0) {
+            return globalize.translate(
+                'ResumeAt',
+                datetime.getDisplayRunningTime(position)
+            );
+        }
     }
     if (isResumable) {
         return globalize.translate(
