@@ -1,12 +1,16 @@
 import Stack from '@mui/material/Stack';
+import { type Theme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import React, { type FC } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { appRouter, PUBLIC_PATHS } from 'components/router/appRouter';
 import BaseToolbar from 'components/toolbar/AppToolbar';
+import { HeaderActionTooltip } from 'components/toolbar/HeaderActionButton';
+import HeaderTooltip from 'components/toolbar/HeaderTooltip';
 import ServerButton from 'components/toolbar/ServerButton';
 import globalize from 'lib/globalize';
-import { resolveHeader } from 'themes/platform/headerRecipe';
+import { effectiveHeader, resolveHeader } from 'themes/platform/headerRecipe';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
 import RemotePlayButton from './RemotePlayButton';
@@ -39,6 +43,12 @@ const AppToolbar: FC<AppToolbarProps> = ({
         presentation.header,
         presentation.surface.variant
     );
+    const compact = !useMediaQuery((t: Theme) => t.breakpoints.up('md'));
+    const { layout, labels } = effectiveHeader(header, {
+        compact,
+        lead: false
+    });
+    const labelled = labels === 'iconsAndLabels';
 
     // The video osd does not show the standard toolbar
     if (location.pathname === '/video') return null;
@@ -50,14 +60,29 @@ const AppToolbar: FC<AppToolbarProps> = ({
     // Check if the current path is a public path to hide user content
     const isPublicPath = PUBLIC_PATHS.includes(location.pathname);
 
+    const destinations = !isPublicPath && isViewNavInBar && (
+        <nav
+            className='rf-app-topnav'
+            data-rf-slot='app-topnav'
+            data-rf-nav-style={header.nav.style}
+            aria-label={globalize.translate('HeaderNavigation')}
+        >
+            <UserViewNav />
+        </nav>
+    );
+    // `centered` centres the destinations; with none in the bar (a sidebar or rail shell, a public
+    // path) there is nothing to centre, and it is `start`.
+    const centered =
+        layout === 'centered' && !isDrawerAvailable && Boolean(destinations);
+
     return (
         <BaseToolbar
             buttons={
                 !isPublicPath && (
-                    <>
-                        <RemotePlayButton />
-                        <SearchButton />
-                    </>
+                    <HeaderActionTooltip.Provider value={HeaderTooltip}>
+                        <RemotePlayButton labelled={labelled} />
+                        <SearchButton labelled={labelled} />
+                    </HeaderActionTooltip.Provider>
                 )
             }
             isDrawerAvailable={isDrawerAvailable}
@@ -66,23 +91,18 @@ const AppToolbar: FC<AppToolbarProps> = ({
             isBackButtonAvailable={isBackButtonAvailable}
             isUserMenuAvailable={!isPublicPath}
             className='padded-left padded-right'
+            layout={centered ? 'centered' : undefined}
+            center={centered ? destinations : undefined}
         >
-            {!isDrawerAvailable && (
-                <Stack direction='row' spacing={0.5}>
+            {!isDrawerAvailable &&
+                (centered ? (
                     <ServerButton brand={header.brand} />
-
-                    {!isPublicPath && isViewNavInBar && (
-                        <nav
-                            className='rf-app-topnav'
-                            data-rf-slot='app-topnav'
-                            data-rf-nav-style={header.nav.style}
-                            aria-label={globalize.translate('HeaderNavigation')}
-                        >
-                            <UserViewNav />
-                        </nav>
-                    )}
-                </Stack>
-            )}
+                ) : (
+                    <Stack direction='row' spacing={0.5}>
+                        <ServerButton brand={header.brand} />
+                        {destinations}
+                    </Stack>
+                ))}
         </BaseToolbar>
     );
 };
