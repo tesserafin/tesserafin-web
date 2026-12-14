@@ -140,7 +140,7 @@ for (const { title, collection, kind, suffix } of PRESENTATIONS) {
                         view.CollectionType === collectionType
                 ).Id as string;
                 const ids: string[] = [];
-                for (;;) {
+                while (true) {
                     const query = new URLSearchParams({
                         userId: server.UserId,
                         parentId,
@@ -297,7 +297,7 @@ const expectedSequence = (
                     view.CollectionType === type
             ).Id as string;
             const ids: string[] = [];
-            for (;;) {
+            while (true) {
                 const query = new URLSearchParams({
                     userId: server.UserId,
                     parentId,
@@ -603,7 +603,7 @@ const api = <T>(page: Page, path: string, method = 'GET', body?: unknown) =>
 
 const moviesInOrder = async (page: Page, parentId: string, userId: string) => {
     const ids: string[] = [];
-    for (;;) {
+    while (true) {
         const query = new URLSearchParams({
             userId,
             parentId,
