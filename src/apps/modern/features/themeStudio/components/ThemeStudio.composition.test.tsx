@@ -554,6 +554,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         expect(resolved.presentation.page.itemDetails.hero).toBe('backdrop');
     });
 
+    // Re-renders the whole Studio once per family: about 2 s alone, over the default 5 s on a busy machine.
     it('refuses to empty the recipe, because the schema requires at least one family', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
@@ -568,7 +569,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
             selectedItemDetailsOrder()[0]
         ).querySelector('input') as HTMLInputElement;
         expect(last.disabled).toBe(true);
-    });
+    }, 20_000);
 
     it('round-trips the Item Details recipe through the exported document', () => {
         const source = requireSource('official.glass');
