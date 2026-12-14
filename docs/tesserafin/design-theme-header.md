@@ -146,8 +146,10 @@ While a remote session is active, Cast shows the device's name. Focus is never m
 | `overlap` | `none`, `hero` | `none` |
 
 `hero` lets the page start under a transparent bar, but only on pages that declare a compatible lead
-image: Home with its `hero` section, and Item Details with the `immersive` band. Every other page
-keeps the spacer. A scrim keeps the bar's text at WCAG AA contrast over any artwork.
+image: Item Details with the `immersive` band. Every other page keeps the spacer. Home keeps it too,
+even with its `hero` section (owner decision, 2026-12-15): Home opens on its Home/Favorites tabs, which
+would sit over artwork with no contrast guarantee. A scrim keeps the bar's text at WCAG AA contrast
+over any artwork.
 
 The offset the hero reads is the **real footprint of the whole fixed header**, not the main row's
 height. That covers:
