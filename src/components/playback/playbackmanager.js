@@ -573,7 +573,7 @@ export class PlaybackManager {
 
         this._playQueueManager = new PlayQueueManager();
 
-        self.currentItem = function (player) {
+        this.currentItem = function (player) {
             if (!player) {
                 throw new Error('player cannot be null');
             }
@@ -586,7 +586,7 @@ export class PlaybackManager {
             return data.streamInfo ? data.streamInfo.item : null;
         };
 
-        self.currentMediaSource = function (player) {
+        this.currentMediaSource = function (player) {
             if (!player) {
                 throw new Error('player cannot be null');
             }
@@ -599,7 +599,7 @@ export class PlaybackManager {
             return data.streamInfo ? data.streamInfo.mediaSource : null;
         };
 
-        self.playMethod = function (player) {
+        this.playMethod = function (player) {
             if (!player) {
                 throw new Error('player cannot be null');
             }
@@ -612,7 +612,7 @@ export class PlaybackManager {
             return data.streamInfo ? data.streamInfo.playMethod : null;
         };
 
-        self.playSessionId = function (player) {
+        this.playSessionId = function (player) {
             if (!player) {
                 throw new Error('player cannot be null');
             }
@@ -625,7 +625,7 @@ export class PlaybackManager {
             return data.streamInfo ? data.streamInfo.playSessionId : null;
         };
 
-        self.getPlayerInfo = function () {
+        this.getPlayerInfo = function () {
             const player = self._currentPlayer;
 
             if (!player) {
@@ -644,7 +644,7 @@ export class PlaybackManager {
             };
         };
 
-        self.setActivePlayer = function (player, targetInfo) {
+        this.setActivePlayer = function (player, targetInfo) {
             if (player === 'localplayer' || player.name === 'localplayer') {
                 if (self._currentPlayer?.isLocalPlayer) {
                     return;
@@ -666,7 +666,7 @@ export class PlaybackManager {
             setCurrentPlayerInternal(player, targetInfo);
         };
 
-        self.trySetActivePlayer = function (player, targetInfo) {
+        this.trySetActivePlayer = function (player, targetInfo) {
             if (player === 'localplayer' || player.name === 'localplayer') {
                 if (self._currentPlayer?.isLocalPlayer) {
                     return;
@@ -710,7 +710,7 @@ export class PlaybackManager {
             );
         };
 
-        self.getTargets = function (options) {
+        this.getTargets = function (options) {
             const promises = players
                 .filter(displayPlayerIndividually)
                 .map((player) => getPlayerTargets(player, options));
@@ -720,7 +720,7 @@ export class PlaybackManager {
             );
         };
 
-        self.playerHasSecondarySubtitleSupport = function (
+        this.playerHasSecondarySubtitleSupport = function (
             player = self._currentPlayer
         ) {
             if (!player) return false;
@@ -732,7 +732,7 @@ export class PlaybackManager {
          * - the track can be used directly as a secondary subtitle
          * - or if it can be paired with a secondary subtitle when used as a primary subtitle
          */
-        self.trackHasSecondarySubtitleSupport = function (
+        this.trackHasSecondarySubtitleSupport = function (
             track,
             player = self._currentPlayer
         ) {
@@ -748,7 +748,7 @@ export class PlaybackManager {
             );
         };
 
-        self.secondarySubtitleTracks = function (player = self._currentPlayer) {
+        this.secondarySubtitleTracks = function (player = self._currentPlayer) {
             const streams = self.subtitleTracks(player);
             return streams.filter((stream) =>
                 self.trackHasSecondarySubtitleSupport(stream, player)
@@ -771,13 +771,13 @@ export class PlaybackManager {
             return self.getSubtitleStream(player, index);
         }
 
-        self.getSubtitleStream = function (player, index) {
+        this.getSubtitleStream = function (player, index) {
             return self.subtitleTracks(player).filter(function (s) {
                 return s.Type === 'Subtitle' && s.Index === index;
             })[0];
         };
 
-        self.getPlaylist = function (player) {
+        this.getPlaylist = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 if (player.getPlaylistSync) {
@@ -790,7 +790,7 @@ export class PlaybackManager {
             return Promise.resolve(self._playQueueManager.getPlaylist());
         };
 
-        self.promptToSkip = function (mediaSegment, player) {
+        this.promptToSkip = function (mediaSegment, player) {
             player = player || self._currentPlayer;
 
             if (mediaSegment && this._skipSegment) {
@@ -843,7 +843,7 @@ export class PlaybackManager {
             );
         }
 
-        self.isPlaying = function (player) {
+        this.isPlaying = function (player) {
             player = player || self._currentPlayer;
 
             if (player?.isPlaying) {
@@ -853,7 +853,7 @@ export class PlaybackManager {
             return player?.currentSrc() != null;
         };
 
-        self.isPlayingMediaType = function (mediaType, player) {
+        this.isPlayingMediaType = function (mediaType, player) {
             player = player || self._currentPlayer;
 
             if (player?.isPlaying) {
@@ -869,7 +869,7 @@ export class PlaybackManager {
             return false;
         };
 
-        self.isPlayingLocally = function (mediaTypes, player) {
+        this.isPlayingLocally = function (mediaTypes, player) {
             player = player || self._currentPlayer;
 
             if (!player?.isLocalPlayer) {
@@ -883,15 +883,15 @@ export class PlaybackManager {
             );
         };
 
-        self.isPlayingVideo = function (player) {
+        this.isPlayingVideo = function (player) {
             return self.isPlayingMediaType('Video', player);
         };
 
-        self.isPlayingAudio = function (player) {
+        this.isPlayingAudio = function (player) {
             return self.isPlayingMediaType('Audio', player);
         };
 
-        self.getPlayers = function () {
+        this.getPlayers = function () {
             return players;
         };
 
@@ -901,7 +901,7 @@ export class PlaybackManager {
             };
         }
 
-        self.canPlay = function (item) {
+        this.canPlay = function (item) {
             const itemType = item.Type;
 
             if (
@@ -940,7 +940,7 @@ export class PlaybackManager {
             return getPlayer(item, getDefaultPlayOptions()) != null;
         };
 
-        self.toggleAspectRatio = function (player) {
+        this.toggleAspectRatio = function (player) {
             player = player || self._currentPlayer;
 
             if (player) {
@@ -965,7 +965,7 @@ export class PlaybackManager {
             }
         };
 
-        self.setAspectRatio = function (val, player) {
+        this.setAspectRatio = function (val, player) {
             player = player || self._currentPlayer;
 
             if (player?.setAspectRatio) {
@@ -973,7 +973,7 @@ export class PlaybackManager {
             }
         };
 
-        self.getSupportedAspectRatios = function (player) {
+        this.getSupportedAspectRatios = function (player) {
             player = player || self._currentPlayer;
 
             if (player?.getSupportedAspectRatios) {
@@ -983,7 +983,7 @@ export class PlaybackManager {
             return [];
         };
 
-        self.getAspectRatio = function (player) {
+        this.getAspectRatio = function (player) {
             player = player || self._currentPlayer;
 
             if (player?.getAspectRatio) {
@@ -991,7 +991,7 @@ export class PlaybackManager {
             }
         };
 
-        self.increasePlaybackRate = function (player) {
+        this.increasePlaybackRate = function (player) {
             player = player || self._currentPlayer;
             if (player) {
                 const current = self.getPlaybackRate(player);
@@ -1010,7 +1010,7 @@ export class PlaybackManager {
             }
         };
 
-        self.decreasePlaybackRate = function (player) {
+        this.decreasePlaybackRate = function (player) {
             player = player || self._currentPlayer;
             if (player) {
                 const current = self.getPlaybackRate(player);
@@ -1029,7 +1029,7 @@ export class PlaybackManager {
             }
         };
 
-        self.getSupportedPlaybackRates = function (player) {
+        this.getSupportedPlaybackRates = function (player) {
             player = player || self._currentPlayer;
             if (player?.getSupportedPlaybackRates) {
                 return player.getSupportedPlaybackRates();
@@ -1038,7 +1038,7 @@ export class PlaybackManager {
         };
 
         let brightnessOsdLoaded;
-        self.setBrightness = function (val, player) {
+        this.setBrightness = function (val, player) {
             player = player || self._currentPlayer;
 
             if (player) {
@@ -1051,7 +1051,7 @@ export class PlaybackManager {
             }
         };
 
-        self.getBrightness = function (player) {
+        this.getBrightness = function (player) {
             player = player || self._currentPlayer;
 
             if (player) {
@@ -1059,7 +1059,7 @@ export class PlaybackManager {
             }
         };
 
-        self.setVolume = function (val, player) {
+        this.setVolume = function (val, player) {
             player = player || self._currentPlayer;
 
             if (player && !supportsPhysicalVolumeControl(player)) {
@@ -1067,7 +1067,7 @@ export class PlaybackManager {
             }
         };
 
-        self.getVolume = function (player) {
+        this.getVolume = function (player) {
             player = player || self._currentPlayer;
 
             if (player && !supportsPhysicalVolumeControl(player)) {
@@ -1077,7 +1077,7 @@ export class PlaybackManager {
             return 1;
         };
 
-        self.volumeUp = function (player) {
+        this.volumeUp = function (player) {
             player = player || self._currentPlayer;
 
             if (player && !supportsPhysicalVolumeControl(player)) {
@@ -1085,7 +1085,7 @@ export class PlaybackManager {
             }
         };
 
-        self.volumeDown = function (player) {
+        this.volumeDown = function (player) {
             player = player || self._currentPlayer;
 
             if (player && !supportsPhysicalVolumeControl(player)) {
@@ -1093,7 +1093,7 @@ export class PlaybackManager {
             }
         };
 
-        self.changeAudioStream = function (player) {
+        this.changeAudioStream = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.changeAudioStream();
@@ -1139,7 +1139,7 @@ export class PlaybackManager {
             self.setAudioStreamIndex(nextIndex, player);
         };
 
-        self.changeSubtitleStream = function (player) {
+        this.changeSubtitleStream = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.changeSubtitleStream();
@@ -1185,7 +1185,7 @@ export class PlaybackManager {
             self.setSubtitleStreamIndex(nextIndex, player);
         };
 
-        self.getAudioStreamIndex = function (player) {
+        this.getAudioStreamIndex = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.getAudioStreamIndex();
@@ -1230,7 +1230,7 @@ export class PlaybackManager {
             });
         }
 
-        self.setAudioStreamIndex = function (index, player) {
+        this.setAudioStreamIndex = function (index, player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.setAudioStreamIndex(index);
@@ -1282,7 +1282,7 @@ export class PlaybackManager {
             );
         }
 
-        self.getMaxStreamingBitrate = function (player) {
+        this.getMaxStreamingBitrate = function (player) {
             player = player || self._currentPlayer;
             if (player?.getMaxStreamingBitrate) {
                 return player.getMaxStreamingBitrate();
@@ -1305,7 +1305,7 @@ export class PlaybackManager {
             return getSavedMaxStreamingBitrate(apiClient, mediaType);
         };
 
-        self.enableAutomaticBitrateDetection = function (player) {
+        this.enableAutomaticBitrateDetection = function (player) {
             player = player || self._currentPlayer;
             if (player?.enableAutomaticBitrateDetection) {
                 return player.enableAutomaticBitrateDetection();
@@ -1328,7 +1328,7 @@ export class PlaybackManager {
             );
         };
 
-        self.setMaxStreamingBitrate = function (options, player) {
+        this.setMaxStreamingBitrate = function (options, player) {
             player = player || self._currentPlayer;
             if (player?.setMaxStreamingBitrate) {
                 return player.setMaxStreamingBitrate(options);
@@ -1387,7 +1387,7 @@ export class PlaybackManager {
             });
         };
 
-        self.isFullscreen = function (player) {
+        this.isFullscreen = function (player) {
             player = player || self._currentPlayer;
             if (!player.isLocalPlayer || player.isFullscreen) {
                 return player.isFullscreen();
@@ -1401,7 +1401,7 @@ export class PlaybackManager {
             return Screenfull.isFullscreen;
         };
 
-        self.toggleFullscreen = function (player) {
+        this.toggleFullscreen = function (player) {
             player = player || self._currentPlayer;
             if (!player.isLocalPlayer || player.toggleFullscreen) {
                 return player.toggleFullscreen();
@@ -1423,17 +1423,17 @@ export class PlaybackManager {
             }
         };
 
-        self.togglePictureInPicture = function (player) {
+        this.togglePictureInPicture = function (player) {
             player = player || self._currentPlayer;
             return player.togglePictureInPicture();
         };
 
-        self.toggleAirPlay = function (player) {
+        this.toggleAirPlay = function (player) {
             player = player || self._currentPlayer;
             return player.toggleAirPlay();
         };
 
-        self.getSubtitleStreamIndex = function (player) {
+        this.getSubtitleStreamIndex = function (player) {
             player = player || self._currentPlayer;
 
             if (player && !enableLocalPlaylistManagement(player)) {
@@ -1447,7 +1447,7 @@ export class PlaybackManager {
             return getPlayerData(player).subtitleStreamIndex;
         };
 
-        self.getSecondarySubtitleStreamIndex = function (player) {
+        this.getSecondarySubtitleStreamIndex = function (player) {
             player = player || self._currentPlayer;
 
             if (!player) {
@@ -1477,7 +1477,7 @@ export class PlaybackManager {
             return subtitleStream.IsExternal ? 'External' : 'Embed';
         }
 
-        self.setSubtitleStreamIndex = function (index, player) {
+        this.setSubtitleStreamIndex = function (index, player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.setSubtitleStreamIndex(index);
@@ -1561,7 +1561,7 @@ export class PlaybackManager {
             getPlayerData(player).subtitleStreamIndex = index;
         };
 
-        self.setSecondarySubtitleStreamIndex = function (index, player) {
+        this.setSecondarySubtitleStreamIndex = function (index, player) {
             player = player || self._currentPlayer;
             if (!self.playerHasSecondarySubtitleSupport(player)) return;
             if (player && !enableLocalPlaylistManagement(player)) {
@@ -1603,53 +1603,53 @@ export class PlaybackManager {
             }
         };
 
-        self.supportSubtitleOffset = function (player) {
+        this.supportSubtitleOffset = function (player) {
             player = player || self._currentPlayer;
             return player && 'setSubtitleOffset' in player;
         };
 
-        self.enableShowingSubtitleOffset = function (player) {
+        this.enableShowingSubtitleOffset = function (player) {
             player = player || self._currentPlayer;
             player.enableShowingSubtitleOffset();
         };
 
-        self.disableShowingSubtitleOffset = function (player) {
+        this.disableShowingSubtitleOffset = function (player) {
             player = player || self._currentPlayer;
             if (player.disableShowingSubtitleOffset) {
                 player.disableShowingSubtitleOffset();
             }
         };
 
-        self.isShowingSubtitleOffsetEnabled = function (player) {
+        this.isShowingSubtitleOffsetEnabled = function (player) {
             player = player || self._currentPlayer;
             return player.isShowingSubtitleOffsetEnabled();
         };
 
-        self.isSubtitleStreamExternal = function (index, player) {
+        this.isSubtitleStreamExternal = function (index, player) {
             const stream = self.getSubtitleStream(player, index);
             return stream ? getDeliveryMethod(stream) === 'External' : false;
         };
 
-        self.setSubtitleOffset = function (value, player) {
+        this.setSubtitleOffset = function (value, player) {
             player = player || self._currentPlayer;
             if (player.setSubtitleOffset) {
                 player.setSubtitleOffset(value);
             }
         };
 
-        self.getPlayerSubtitleOffset = function (player) {
+        this.getPlayerSubtitleOffset = function (player) {
             player = player || self._currentPlayer;
             if (player.getSubtitleOffset) {
                 return player.getSubtitleOffset();
             }
         };
 
-        self.canHandleOffsetOnCurrentSubtitle = function (player) {
+        this.canHandleOffsetOnCurrentSubtitle = function (player) {
             const index = self.getSubtitleStreamIndex(player);
             return index !== -1 && self.isSubtitleStreamExternal(index, player);
         };
 
-        self.seek = function (ticks, player) {
+        this.seek = function (ticks, player) {
             ticks = Math.max(0, ticks);
 
             player = player || self._currentPlayer;
@@ -1660,7 +1660,7 @@ export class PlaybackManager {
             changeStream(player, ticks);
         };
 
-        self.seekRelative = function (offsetTicks, player) {
+        this.seekRelative = function (offsetTicks, player) {
             player = player || self._currentPlayer;
             if (
                 player &&
@@ -2312,10 +2312,10 @@ export class PlaybackManager {
             return episodesResult;
         }
 
-        self.translateItemsForPlayback = translateItemsForPlayback;
-        self.getItemsForPlayback = getItemsForPlayback;
+        this.translateItemsForPlayback = translateItemsForPlayback;
+        this.getItemsForPlayback = getItemsForPlayback;
 
-        self.play = async function (options) {
+        this.play = async function (options) {
             normalizePlayOptions(options);
 
             if (self._currentPlayer) {
@@ -2415,7 +2415,7 @@ export class PlaybackManager {
             return player;
         }
 
-        self.getPlayerState = function (player, item, mediaSource) {
+        this.getPlayerState = function (player, item, mediaSource) {
             player = player || self._currentPlayer;
 
             if (!player) {
@@ -2493,7 +2493,7 @@ export class PlaybackManager {
             return state;
         };
 
-        self.duration = function (player) {
+        this.duration = function (player) {
             player = player || self._currentPlayer;
 
             if (
@@ -2541,7 +2541,7 @@ export class PlaybackManager {
         }
 
         // Only used internally
-        self.getCurrentTicks = getCurrentTicks;
+        this.getCurrentTicks = getCurrentTicks;
 
         function playOther(items, options) {
             const playStartIndex = options.startIndex || 0;
@@ -3661,7 +3661,7 @@ export class PlaybackManager {
             )[0];
         }
 
-        self.getItemFromPlaylistItemId = function (playlistItemId) {
+        this.getItemFromPlaylistItemId = function (playlistItemId) {
             let item;
             let itemIndex;
             const playlist = self._playQueueManager.getPlaylist();
@@ -3680,7 +3680,7 @@ export class PlaybackManager {
             };
         };
 
-        self.setCurrentPlaylistItem = function (playlistItemId, player) {
+        this.setCurrentPlaylistItem = function (playlistItemId, player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.setCurrentPlaylistItem(playlistItemId);
@@ -3701,7 +3701,7 @@ export class PlaybackManager {
             }
         };
 
-        self.removeFromPlaylist = function (playlistItemIds, player) {
+        this.removeFromPlaylist = function (playlistItemIds, player) {
             if (!playlistItemIds) {
                 throw new Error('Invalid playlistItemIds');
             }
@@ -3736,7 +3736,7 @@ export class PlaybackManager {
             return Promise.resolve();
         };
 
-        self.movePlaylistItem = function (playlistItemId, newIndex, player) {
+        this.movePlaylistItem = function (playlistItemId, newIndex, player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.movePlaylistItem(playlistItemId, newIndex);
@@ -3759,7 +3759,7 @@ export class PlaybackManager {
             ]);
         };
 
-        self.getCurrentPlaylistIndex = function (player) {
+        this.getCurrentPlaylistIndex = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.getCurrentPlaylistIndex();
@@ -3768,7 +3768,7 @@ export class PlaybackManager {
             return self._playQueueManager.getCurrentPlaylistIndex();
         };
 
-        self.getCurrentPlaylistItemId = function (player) {
+        this.getCurrentPlaylistItemId = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.getCurrentPlaylistItemId();
@@ -3777,12 +3777,12 @@ export class PlaybackManager {
             return self._playQueueManager.getCurrentPlaylistItemId();
         };
 
-        self.channelUp = function (player) {
+        this.channelUp = function (player) {
             player = player || self._currentPlayer;
             return self.nextTrack(player);
         };
 
-        self.channelDown = function (player) {
+        this.channelDown = function (player) {
             player = player || self._currentPlayer;
             return self.previousTrack(player);
         };
@@ -3799,7 +3799,7 @@ export class PlaybackManager {
             };
         }
 
-        self.nextTrack = function (player) {
+        this.nextTrack = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.nextTrack();
@@ -3827,7 +3827,7 @@ export class PlaybackManager {
             }
         };
 
-        self.previousTrack = function (player) {
+        this.previousTrack = function (player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
                 return player.previousTrack();
@@ -3855,11 +3855,11 @@ export class PlaybackManager {
             }
         };
 
-        self.queue = function (options, player = this._currentPlayer) {
+        this.queue = function (options, player = this._currentPlayer) {
             return queue(options, '', player);
         };
 
-        self.queueNext = function (options, player = this._currentPlayer) {
+        this.queueNext = function (options, player = this._currentPlayer) {
             return queue(options, 'next', player);
         };
 
@@ -4778,7 +4778,7 @@ export class PlaybackManager {
             }
         }
 
-        self.onAppClose = function () {
+        this.onAppClose = function () {
             const player = this._currentPlayer;
 
             // Try to report playback stopped before the app closes
@@ -4788,7 +4788,7 @@ export class PlaybackManager {
             }
         };
 
-        self.playbackStartTime = function (player = this._currentPlayer) {
+        this.playbackStartTime = function (player = this._currentPlayer) {
             if (
                 player &&
                 !enableLocalPlaylistManagement(player) &&

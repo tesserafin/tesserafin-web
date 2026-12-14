@@ -97,7 +97,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
-import ts from 'typescript';
+import ts from 'typescript-api';
 
 const CONSOLE_METHODS = new Set([
     'debug',

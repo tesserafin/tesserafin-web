@@ -247,12 +247,17 @@ function translateKeyFromModule(key, module) {
     return key;
 }
 
-export function translate(key) {
+/**
+ * @param {string | null | undefined} key
+ * @param {...any} args The values of `{0}`, `{1}`, …
+ * @returns {string}
+ */
+export function translate(key, ...args) {
     let val = translateKey(key);
-    for (let i = 1; i < arguments.length; i++) {
+    for (let i = 0; i < args.length; i++) {
         val = val.replaceAll(
-            '{' + (i - 1) + '}',
-            arguments[i].toLocaleString(currentCulture)
+            '{' + i + '}',
+            args[i].toLocaleString(currentCulture)
         );
     }
     return val;
