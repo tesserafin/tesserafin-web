@@ -10,6 +10,7 @@
             "!.idea",
             "!.vscode",
             "!src/lib/tesserafin-sdk/generated",
+            "!src/lib/onedrop/onedrop_wasm*",
             "!tests/e2e/vendor",
             "!scripts/fixtures/delivery-budget/emitted",
             "!**/*.scss"
