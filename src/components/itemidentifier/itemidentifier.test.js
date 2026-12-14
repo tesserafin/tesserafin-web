@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const lookup = vi.hoisted(() => ({
     getExternalIdInfos: vi.fn(),
     getSeriesRemoteSearchResults: vi.fn(),
+    previewSeriesIdentification: vi.fn(),
     applySearchCriteria: vi.fn()
 }));
 
@@ -74,6 +75,22 @@ describe('identify series', () => {
     beforeEach(() => {
         vi.resetAllMocks();
         lookup.getExternalIdInfos.mockResolvedValue({ data: [] });
+        lookup.previewSeriesIdentification.mockResolvedValue({
+            data: {
+                Revision: '2026-12-11T12:15:00Z',
+                CurrentName: 'Unmatched Smoke',
+                CurrentProviderIds: { Tmdb: 'old-id' },
+                Episodes: [
+                    {
+                        Name: 'Pilot file',
+                        Season: 1,
+                        Episode: 1,
+                        ProposedName: 'Pilot'
+                    },
+                    { Name: 'Unnumbered file', Status: 'Ambiguous' }
+                ]
+            }
+        });
     });
 
     afterEach(() => document.body.replaceChildren());
@@ -133,13 +150,29 @@ describe('identify series', () => {
         expect(
             document.querySelector('#chkIdentifyReplaceImages').checked
         ).toBe(false);
+        expect(
+            document.querySelector('.identifyOptionsForm .btnSubmit').disabled
+        ).toBe(true);
+        await vi.waitFor(() =>
+            expect(
+                document.querySelector('.identifySeriesPreview').textContent
+            ).toContain('Pilot file → Pilot')
+        );
+        expect(
+            document.querySelector('.identifySeriesPreview').textContent
+        ).toContain('IdentifyEpisodeAmbiguous');
+        expect(
+            document.querySelector('#chkIdentifyReplaceMetadata').checked
+        ).toBe(false);
         submit('.identifyOptionsForm');
 
         await closed;
         expect(lookup.applySearchCriteria).toHaveBeenCalledWith({
             itemId: 'series-id',
             remoteSearchResult: lost,
-            replaceAllImages: false
+            replaceAllImages: false,
+            replaceExistingMetadata: false,
+            expectedRevision: '2026-12-11T12:15:00Z'
         });
     });
 

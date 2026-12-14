@@ -26,6 +26,18 @@ export interface UpdateUserItemDataDto {
      */
     'IsFavorite'?: boolean | null;
     /**
+     * Gets or sets whether to add the item to or remove it from the watchlist.
+     * @type {boolean}
+     * @memberof UpdateUserItemDataDto
+     */
+    'IsInWatchlist'?: boolean | null;
+    /**
+     * Gets or sets whether to hide or restore the item in Continue Watching.
+     * @type {boolean}
+     * @memberof UpdateUserItemDataDto
+     */
+    'IsResumeDismissed'?: boolean | null;
+    /**
      * Gets or sets the item identifier.
      * @type {string}
      * @memberof UpdateUserItemDataDto

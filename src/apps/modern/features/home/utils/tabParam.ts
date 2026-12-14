@@ -1,5 +1,5 @@
-/** Number of tabs rendered by `apps/modern/routes/home.tsx` (Accueil, Favoris). */
-export const HOME_TAB_COUNT = 2;
+/** Number of tabs rendered by `apps/modern/routes/home.tsx` (Home, Favorites, Watchlist). */
+export const HOME_TAB_COUNT = 3;
 
 /**
  * Parses the `?tab=` search param into a valid tab index, defaulting to `0` (Accueil) for

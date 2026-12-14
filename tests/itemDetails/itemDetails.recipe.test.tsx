@@ -562,9 +562,13 @@ describe('a hidden family is still fetched', () => {
             const actions = [
                 ...mounted.container.querySelectorAll('[data-detail-action]')
             ].map((element) => element.getAttribute('data-detail-action'));
-            expect(actions, recipe.id).toEqual(
-                preBindingClass('movie').actions
+            const expected = [...preBindingClass('movie').actions];
+            expected.splice(
+                expected.indexOf('btnUserRating') + 1,
+                0,
+                'btnWatchlist'
             );
+            expect(actions, recipe.id).toEqual(expected);
             unmountAll();
         }
     });
