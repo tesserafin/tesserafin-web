@@ -39,6 +39,7 @@ export * from './api/media-segment-api';
 export * from './api/movie-api';
 export * from './api/music-genre-api';
 export * from './api/person-api';
+export * from './api/play-on-api';
 export * from './api/playback-api';
 export * from './api/playback-credentials-api';
 export * from './api/playlist-api';
