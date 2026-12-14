@@ -1,12 +1,9 @@
 import isEqual from 'lodash-es/isEqual';
-import {
-    OutboundWebSocketMessageType,
-    PeriodicListenerInterval
-} from '@jellyfin/sdk/lib/websocket';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 import { playbackManager } from 'components/playback/playbackmanager';
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Events from 'utils/events';
 
 function getActivePlayerId() {
@@ -287,11 +284,10 @@ function subscribeToPlayerUpdates(instance) {
 
     const apiClient = getCurrentApiClient(instance);
     instance._unsubscribeSessions = apiClient.subscribe(
-        [OutboundWebSocketMessageType.Sessions],
+        [ServerMessageType.Sessions],
         ({ Data }) => processUpdatedSessions(instance, Data ?? [], apiClient),
         {
-            [OutboundWebSocketMessageType.Sessions]:
-                new PeriodicListenerInterval(100, 800)
+            [ServerMessageType.Sessions]: '100,800'
         }
     );
 }

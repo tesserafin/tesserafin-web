@@ -17,9 +17,12 @@ import {
     existsSync,
     mkdirSync,
     mkdtempSync,
+    readFileSync,
     rmSync,
     writeFileSync
 } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo, Socket } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -107,7 +110,7 @@ async function addLibrary(
 export async function mediaItemIdByName(
     a: Admin,
     name: string,
-    includeItemTypes: 'Video' | 'Audio'
+    includeItemTypes: 'Video' | 'Audio' | 'AudioBook'
 ): Promise<string> {
     const res = await a.api.get(`/Users/${a.userId}/Items`, {
         headers: authed(a),
@@ -179,7 +182,18 @@ async function waitForItems(
  */
 export async function seedAudioLibrary(
     a: Admin,
-    label = 'A1 Audio'
+    label = 'A1 Audio',
+    /**
+     * `mp3` is played as it is, from the session's file route. `wma` (WMA v2 in ASF) is decoded by
+     * no browser, so the server transcodes it to AAC on the session's HLS route. `mka` (AAC in
+     * Matroska) only needs its container changed: an audio remux on the same route.
+     */
+    format: 'mp3' | 'wma' | 'mka' = 'mp3',
+    /**
+     * `music` seeds an `Audio` track, which plays through `Playback/Sessions`. `books` seeds an
+     * `AudioBook`, which the session journey does not own: it still reaches `/Audio/{id}/universal`.
+     */
+    collectionType: 'music' | 'books' = 'music'
 ): Promise<SeededLibrary> {
     const root = mkdtempSync(join(tmpdir(), 'a1-audio-'));
     const name = `${label} Probe`;
@@ -191,14 +205,14 @@ export async function seedAudioLibrary(
         '-i',
         'sine=frequency=440:duration=8',
         '-c:a',
-        'libmp3lame',
+        { mp3: 'libmp3lame', wma: 'wmav2', mka: 'aac' }[format],
         '-b:a',
         '128k',
         '-metadata',
         `title=${name}`,
-        join(dir, `${name}.mp3`)
+        join(dir, `${name}.${format}`)
     ]);
-    await addLibrary(a, label, 'music', root);
+    await addLibrary(a, label, collectionType, root);
     await waitForItems(a, [name]);
     return {
         root,
@@ -463,6 +477,303 @@ export async function enableFallbackFont(
                 data: before
             });
             rmSync(fontDir, { recursive: true, force: true });
+        }
+    };
+}
+
+export interface SoftwareTuner {
+    /** The Live TV channel the tuner's playlist names, as the server indexed it. */
+    channelId: string;
+    /** Channel streams the server is reading from the tuner right now. */
+    openStreams: () => number;
+    /** Channel streams the server asked the tuner for so far. */
+    streamsOpened: () => number;
+    /**
+     * The XMLTV guide the tuner serves when started with `guideTitle`: one programme on its channel,
+     * airing from a few minutes ago to an hour from now.
+     */
+    guideUrl: string;
+    /** Unregister the tuner host, stop the tuner and remove its fixture. */
+    dispose: () => Promise<void>;
+}
+
+/**
+ * An M3U software tuner on loopback, registered with the rig's server. The channel body is paced
+ * at its own bitrate with no Content-Length, which is what a real tuner looks like: served at
+ * loopback speed, the server's shared stream reaches the end in milliseconds and deletes what it
+ * had just written (scripts/livetv-rig/tuner-server.py says why at length).
+ */
+export async function startSoftwareTuner(
+    a: Admin,
+    channelName = 'A1 Live One',
+    durationSeconds = 120,
+    guideTitle?: string
+): Promise<SoftwareTuner> {
+    const root = mkdtempSync(join(tmpdir(), 'a1-tuner-'));
+    const body = join(root, 'channel1.ts');
+    ffmpeg([
+        '-f',
+        'lavfi',
+        '-i',
+        `testsrc=size=640x360:rate=25:duration=${durationSeconds}`,
+        '-f',
+        'lavfi',
+        '-i',
+        `sine=frequency=440:duration=${durationSeconds}`,
+        '-c:v',
+        'libx264',
+        '-preset',
+        'ultrafast',
+        '-pix_fmt',
+        'yuv420p',
+        '-g',
+        '25',
+        '-c:a',
+        'aac',
+        '-shortest',
+        '-f',
+        'mpegts',
+        body
+    ]);
+    const bytes = readFileSync(body);
+    const perTick = Math.max(
+        188,
+        Math.floor(bytes.length / durationSeconds / 10 / 188) * 188
+    );
+    let open = 0;
+    let opened = 0;
+    const sockets = new Set<Socket>();
+    const server = createServer((req, res) => {
+        if (req.url === '/playlist.m3u') {
+            res.writeHead(200, { 'Content-Type': 'audio/x-mpegurl' });
+            res.end(
+                `#EXTM3U\n#EXTINF:-1 tvg-id="a1-live-1" tvg-name="${channelName}",${channelName}\nhttp://127.0.0.1:${port}/channel1.ts\n`
+            );
+            return;
+        }
+        if (req.url === '/guide.xml' && guideTitle) {
+            const at = (offsetMinutes: number) =>
+                `${new Date(Date.now() + offsetMinutes * 60_000)
+                    .toISOString()
+                    .replace(/[-:T]/g, '')
+                    .slice(0, 14)} +0000`;
+            res.writeHead(200, { 'Content-Type': 'application/xml' });
+            res.end(
+                `<?xml version="1.0" encoding="UTF-8"?>\n<tv>\n` +
+                    `<channel id="a1-live-1"><display-name>${channelName}</display-name></channel>\n` +
+                    `<programme start="${at(-5)}" stop="${at(60)}" channel="a1-live-1"><title>${guideTitle}</title></programme>\n` +
+                    `</tv>\n`
+            );
+            return;
+        }
+        if (req.url !== '/channel1.ts') {
+            res.writeHead(404).end();
+            return;
+        }
+        opened += 1;
+        open += 1;
+        res.writeHead(200, {
+            'Content-Type': 'video/mp2t',
+            Connection: 'close'
+        });
+        let offset = 0;
+        const timer = setInterval(() => {
+            if (offset >= bytes.length) {
+                clearInterval(timer);
+                res.end();
+                return;
+            }
+            res.write(bytes.subarray(offset, offset + perTick));
+            offset += perTick;
+        }, 100);
+        res.on('close', () => {
+            clearInterval(timer);
+            open -= 1;
+        });
+    });
+    server.on('connection', (socket) => {
+        sockets.add(socket);
+        socket.on('close', () => sockets.delete(socket));
+    });
+    await new Promise<void>((resolve) =>
+        server.listen(0, '127.0.0.1', resolve)
+    );
+    const port = (server.address() as AddressInfo).port;
+
+    const added = await a.api.post('/LiveTv/TunerHosts', {
+        headers: { ...authed(a), 'Content-Type': 'application/json' },
+        data: {
+            Url: `http://127.0.0.1:${port}/playlist.m3u`,
+            Type: 'm3u',
+            FriendlyName: `${channelName} Tuner`,
+            ImportFavoritesOnly: false,
+            AllowHWTranscoding: false,
+            AllowStreamSharing: true,
+            EnableStreamLooping: false,
+            TunerCount: 3,
+            IgnoreDts: true,
+            ReadAtNativeFramerate: false
+        }
+    });
+    expect(added.ok(), 'the software tuner must register').toBe(true);
+    const tunerHostId = String((await added.json()).Id);
+
+    let channelId = '';
+    await expect
+        .poll(
+            async () => {
+                const res = await a.api.get('/LiveTv/Channels', {
+                    headers: authed(a),
+                    params: { userId: a.userId }
+                });
+                const items = (await res.json()).Items as Array<{
+                    Id: string;
+                    Name: string;
+                }>;
+                channelId = items.find((i) => i.Name === channelName)?.Id ?? '';
+                return channelId;
+            },
+            {
+                timeout: 60_000,
+                message: `the channel "${channelName}" must be indexed`
+            }
+        )
+        .not.toBe('');
+
+    return {
+        channelId,
+        openStreams: () => open,
+        streamsOpened: () => opened,
+        guideUrl: `http://127.0.0.1:${port}/guide.xml`,
+        dispose: async () => {
+            await a.api
+                .delete('/LiveTv/TunerHosts', {
+                    headers: authed(a),
+                    params: { id: tunerHostId }
+                })
+                .catch(() => undefined);
+            for (const socket of sockets) socket.destroy();
+            await new Promise<void>((resolve) => server.close(() => resolve()));
+            rmSync(root, { recursive: true, force: true });
+        }
+    };
+}
+
+export interface StrmLibrary extends SeededLibrary {
+    /** A `.strm` naming an MP4 the server reads over HTTP: played from the session. */
+    playable: string;
+    /** A `.strm` naming an endless stream with no known length: refused by the server. */
+    unreadable: string;
+}
+
+/**
+ * A home-videos library of two `.strm` items, whose targets a loopback HTTP server serves
+ * (tesserafin#129 audit W1: keep a `.strm` case in the browser validation). One names a finished
+ * MP4 the server reads as a remote file; the other names an endless MPEG-TS body with no
+ * Content-Length, which no session provider reads - the server refuses it and says why.
+ */
+export async function seedStrmLibrary(
+    a: Admin,
+    label = 'W1 Strm'
+): Promise<StrmLibrary> {
+    const root = mkdtempSync(join(tmpdir(), 'w1-strm-'));
+    const media = join(root, 'media');
+    mkdirSync(media);
+    const film = join(media, 'film.mp4');
+    ffmpeg([
+        '-f',
+        'lavfi',
+        '-i',
+        'testsrc=size=640x360:rate=25:duration=30',
+        '-f',
+        'lavfi',
+        '-i',
+        'sine=frequency=440:duration=30',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'ultrafast',
+        '-pix_fmt',
+        'yuv420p',
+        '-c:a',
+        'aac',
+        '-movflags',
+        '+faststart',
+        '-shortest',
+        film
+    ]);
+    const bytes = readFileSync(film);
+    const sockets = new Set<Socket>();
+    const server = createServer((req, res) => {
+        if (req.url === '/film.mp4') {
+            const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? '');
+            if (range) {
+                const start = Number(range[1]);
+                const end = range[2] ? Number(range[2]) : bytes.length - 1;
+                res.writeHead(206, {
+                    'Content-Type': 'video/mp4',
+                    'Accept-Ranges': 'bytes',
+                    'Content-Range': `bytes ${start}-${end}/${bytes.length}`,
+                    'Content-Length': end - start + 1
+                });
+                res.end(bytes.subarray(start, end + 1));
+                return;
+            }
+            res.writeHead(200, {
+                'Content-Type': 'video/mp4',
+                'Accept-Ranges': 'bytes',
+                'Content-Length': bytes.length
+            });
+            res.end(bytes);
+            return;
+        }
+        if (req.url === '/endless.ts') {
+            // No Content-Length, never ends: a live body with no known length.
+            res.writeHead(200, { 'Content-Type': 'video/mp2t' });
+            const timer = setInterval(
+                () => res.write(Buffer.alloc(188 * 10)),
+                100
+            );
+            res.on('close', () => clearInterval(timer));
+            return;
+        }
+        res.writeHead(404).end();
+    });
+    server.on('connection', (socket) => {
+        sockets.add(socket);
+        socket.on('close', () => sockets.delete(socket));
+    });
+    await new Promise<void>((resolve) =>
+        server.listen(0, '127.0.0.1', resolve)
+    );
+    const port = (server.address() as AddressInfo).port;
+
+    const library = join(root, 'library');
+    const playable = `${label} Playable`;
+    const unreadable = `${label} Endless`;
+    for (const [name, target] of [
+        [playable, `http://127.0.0.1:${port}/film.mp4`],
+        [unreadable, `http://127.0.0.1:${port}/endless.ts`]
+    ]) {
+        mkdirSync(join(library, name), { recursive: true });
+        writeFileSync(join(library, name, `${name}.strm`), target + '\n');
+    }
+
+    const name = `${label} Library`;
+    await removeLibrary(a, name);
+    await addLibrary(a, name, 'homevideos', library);
+    await waitForItems(a, [playable, unreadable]);
+
+    return {
+        root,
+        itemNames: [playable, unreadable],
+        playable,
+        unreadable,
+        dispose: async () => {
+            await removeLibrary(a, name);
+            for (const socket of sockets) socket.destroy();
+            await new Promise<void>((resolve) => server.close(() => resolve()));
+            rmSync(root, { recursive: true, force: true });
         }
     };
 }

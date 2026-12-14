@@ -1,7 +1,7 @@
 import escapeHtml from 'escape-html';
 
 import { getUserViewsQuery } from 'hooks/api/useUserViews';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { queryClient } from 'utils/query/queryClient';
 
 import layoutManager from '../layoutManager';
@@ -414,10 +414,13 @@ function loadForm(context, user, userSettings, apiClient) {
     updateHomeSectionValues(context, userSettings);
 
     const promise1 = queryClient.fetchQuery(
-        getUserViewsQuery(ServerConnections.getApi(apiClient.serverId()), {
-            userId: user.Id,
-            includeHidden: true
-        })
+        getUserViewsQuery(
+            ServerConnections.getTesserafinApi(apiClient.serverId()),
+            {
+                userId: user.Id,
+                includeHidden: true
+            }
+        )
     );
     const promise2 = apiClient.getJSON(
         apiClient.getUrl(`Users/${user.Id}/GroupingOptions`)

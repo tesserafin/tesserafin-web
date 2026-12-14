@@ -4,7 +4,6 @@ import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 
 import { type ThemePresentation, WEB_RENDERER_CAPABILITIES } from './contract';
 import {
-    HEADER_ACTION_GROUPINGS,
     HEADER_ACTION_LABELS,
     HEADER_BRAND_LABELS,
     HEADER_BRAND_SHOWS,
@@ -46,7 +45,7 @@ describe('header recipe defaults (THEME-B1)', () => {
             layout: 'start',
             overlap: 'none',
             material: { rest: 'transparent', scrolled: 'surface' },
-            actions: { labels: 'icons', grouping: 'inline' },
+            actions: { labels: 'icons' },
             brand: { show: 'markAndName', size: 'medium', label: 'server' },
             nav: { style: 'plain' }
         });
@@ -155,9 +154,6 @@ describe('header recipe sanitising', () => {
         expect(def.properties.overlap.enum).toEqual([...HEADER_OVERLAPS]);
         expect(def.properties.actions.properties.labels.enum).toEqual([
             ...HEADER_ACTION_LABELS
-        ]);
-        expect(def.properties.actions.properties.grouping.enum).toEqual([
-            ...HEADER_ACTION_GROUPINGS
         ]);
         expect(def.properties.density.enum).toEqual([...HEADER_DENSITIES]);
         expect(def.properties.shape.enum).toEqual([...HEADER_SHAPES]);

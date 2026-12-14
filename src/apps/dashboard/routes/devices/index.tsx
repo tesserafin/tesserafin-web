@@ -1,4 +1,4 @@
-import type { DeviceInfoDto } from '@jellyfin/sdk/lib/generated-client/models/device-info-dto';
+import { type DeviceInfoDto } from 'lib/tesserafin-sdk';
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
 import Box from '@mui/material/Box/Box';
@@ -112,7 +112,7 @@ export const Component = () => {
         if (devices) {
             Promise.all(
                 devices.map((item) => {
-                    if (api && item.Id && api.deviceInfo.id === item.Id) {
+                    if (api && item.Id && api.deviceInfo.id !== item.Id) {
                         return deleteDevice.mutateAsync({ id: [item.Id] });
                     }
                     return Promise.resolve();

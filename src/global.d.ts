@@ -1,9 +1,10 @@
-export declare global {
-    import { ApiClient, Events } from 'jellyfin-apiclient';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
+import type events from 'utils/events';
 
+declare global {
     interface Window {
         ApiClient: ApiClient;
-        Events: Events;
+        Events: typeof events;
         NativeShell: any;
         Loading: {
             show();

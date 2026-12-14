@@ -1,5 +1,5 @@
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import * as userSettings from 'scripts/settings/userSettings';
 
 class BackdropScreensaver {

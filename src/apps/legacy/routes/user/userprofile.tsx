@@ -1,5 +1,5 @@
-import type { UserDto } from '@jellyfin/sdk/lib/generated-client';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 import React, {
     FunctionComponent,
     useEffect,

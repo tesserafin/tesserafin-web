@@ -2,7 +2,7 @@ import layoutManager from 'components/layoutManager';
 import { DEFAULT_SECTIONS, HomeSectionType } from 'constants/homeSectionType';
 import { getUserViewsQuery } from 'hooks/api/useUserViews';
 import globalize from 'lib/globalize';
-import ServerConnections from 'lib/jellyfin-apiclient/ServerConnections';
+import ServerConnections from 'lib/serverConnections/ServerConnections';
 import Dashboard from 'utils/dashboard';
 import { queryClient } from 'utils/query/queryClient';
 
@@ -54,7 +54,7 @@ function getAllSectionsToShow(userSettings) {
 }
 
 export function loadSections(elem, apiClient, user, userSettings) {
-    const api = ServerConnections.getApi(apiClient.serverId());
+    const api = ServerConnections.getTesserafinApi(apiClient.serverId());
     const userId = user.Id || apiClient.getCurrentUserId();
     return queryClient
         .fetchQuery(getUserViewsQuery(api, { userId }))

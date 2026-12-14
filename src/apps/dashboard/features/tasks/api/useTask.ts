@@ -1,14 +1,16 @@
-import type { ScheduledTaskApiGetTaskRequest } from '@jellyfin/sdk/lib/generated-client/api/scheduled-task-api';
+import {
+    getScheduledTaskApi,
+    type ScheduledTaskApiGetTaskRequest,
+    type TesserafinApi
+} from 'lib/tesserafin-sdk';
 import type { AxiosRequestConfig } from 'axios';
-import type { Api } from '@jellyfin/sdk';
-import { getScheduledTaskApi } from '@jellyfin/sdk/lib/utils/api/scheduled-task-api';
 import { useQuery } from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';
 import { QUERY_KEY } from './useTasks';
 
 const fetchTask = async (
-    api: Api,
+    api: TesserafinApi,
     params: ScheduledTaskApiGetTaskRequest,
     options?: AxiosRequestConfig
 ) => {

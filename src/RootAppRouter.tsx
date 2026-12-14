@@ -15,13 +15,12 @@ import {
     DASHBOARD_APP_PATHS,
     DASHBOARD_APP_ROUTES
 } from 'apps/dashboard/routes/routes';
-import { APP_ROUTES as MODERN_APP_ROUTES } from 'apps/modern/routes/routes';
-import { APP_ROUTES as LEGACY_APP_ROUTES } from 'apps/legacy/routes/routes';
 import { WIZARD_APP_ROUTES } from 'apps/wizard/routes/routes';
 import AppHeader from 'components/AppHeader';
 import Backdrop from 'components/Backdrop';
 import layoutManager from 'components/layoutManager';
 import BangRedirect from 'components/router/BangRedirect';
+import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
 import { createRouterHistory } from 'components/router/routerHistory';
 import { ThemeStorageManager } from 'themes/themeStorageManager';
 import { useAppTheme } from 'themes/useAppTheme';
@@ -31,7 +30,7 @@ const router = createHashRouter([
     {
         element: <RootAppLayout />,
         children: [
-            ...(layoutManager.modern ? MODERN_APP_ROUTES : LEGACY_APP_ROUTES),
+            VIEWER_ROUTE,
             ...DASHBOARD_APP_ROUTES,
             ...WIZARD_APP_ROUTES,
             {

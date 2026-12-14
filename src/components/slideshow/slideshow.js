@@ -2,11 +2,11 @@
  * Image viewer component
  * @module components/slideshow/slideshow
  */
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 import screenfull from 'screenfull';
 
 import { AppFeature } from 'constants/appFeature';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { randomInt } from 'utils/number';
 
 import dialogHelper from '../dialogHelper/dialogHelper';
@@ -102,7 +102,7 @@ function getBackdropImageUrl(item, options, apiClient) {
  * @returns {string} URL of the item's image.
  */
 function getImgUrl(item, user) {
-    const api = ServerConnections.getApi(item.ServerId);
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
     const apiClient = ServerConnections.getApiClient(item);
     const imageOptions = {};
 
@@ -114,7 +114,7 @@ function getImgUrl(item, user) {
             item.MediaType === 'Photo' &&
             user?.Policy.EnableContentDownloading
         ) {
-            return getLibraryApi(api).getDownloadUrl({ itemId: item.Id });
+            return getItemDownloadUrl(api, { itemId: item.Id });
         }
         imageOptions.type = 'Primary';
         return getImageUrl(item, imageOptions, apiClient);

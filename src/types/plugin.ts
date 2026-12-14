@@ -1,5 +1,5 @@
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
-import type { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
+import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
+import type { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 
 import { PluginType } from 'constants/pluginType';
 

@@ -1,12 +1,14 @@
 import type {
     BaseItemDto,
-    GroupShuffleMode,
     MediaSourceInfo,
     MediaType,
     PlayerStateInfo
-} from '@jellyfin/sdk/lib/generated-client';
+} from 'lib/tesserafin-sdk/generated/models';
 
 import type { ItemDto } from 'types/base/models/item-dto';
+
+/** The play queue order, as `playbackManager.getQueueShuffleMode()` reports it. */
+export type QueueShuffleMode = 'Sorted' | 'Shuffle';
 
 export interface BufferedRange {
     start?: number;
@@ -14,7 +16,7 @@ export interface BufferedRange {
 }
 
 export interface PlayState extends PlayerStateInfo {
-    ShuffleMode?: GroupShuffleMode;
+    ShuffleMode?: QueueShuffleMode;
     MaxStreamingBitrate?: number | null;
     PlaybackStartTimeTicks?: number | null;
     PlaybackRate?: number | null;

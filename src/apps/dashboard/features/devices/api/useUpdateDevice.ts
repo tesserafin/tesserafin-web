@@ -1,5 +1,7 @@
-import type { DeviceApiUpdateDeviceOptionsRequest } from '@jellyfin/sdk/lib/generated-client/api/device-api';
-import { getDeviceApi } from '@jellyfin/sdk/lib/utils/api/device-api';
+import {
+    type DeviceApiUpdateDeviceOptionsRequest,
+    getDeviceApi
+} from 'lib/tesserafin-sdk';
 import { useMutation } from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';

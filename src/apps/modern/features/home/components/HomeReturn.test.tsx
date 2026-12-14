@@ -31,7 +31,7 @@ const state = vi.hoisted(() => ({
 vi.mock('hooks/useApi', () => ({
     useApi: () => ({
         user: state.user,
-        __legacyApiClient__: {
+        client: {
             serverId: () => state.user.ServerId,
             getImageUrl: () => ''
         }

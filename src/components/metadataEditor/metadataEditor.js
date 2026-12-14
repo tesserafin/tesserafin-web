@@ -6,7 +6,7 @@ import datetime from '../../scripts/datetime';
 import loading from '../loading/loading';
 import focusManager from '../focusManager';
 import globalize from '../../lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import '../../elements/emby-checkbox/emby-checkbox';
 import '../../elements/emby-input/emby-input';
@@ -22,8 +22,8 @@ import './style.scss';
 import toast from '../toast/toast';
 import { appRouter } from '../router/appRouter';
 import template from './metadataEditor.template.html';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { SeriesStatus } from '@jellyfin/sdk/lib/generated-client/models/series-status';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { SeriesStatus } from 'lib/tesserafin-sdk/generated/models/series-status';
 
 let currentContext;
 let metadataEditorInfo;

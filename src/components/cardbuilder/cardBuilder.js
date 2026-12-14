@@ -3,8 +3,8 @@
  * @module components/cardBuilder/cardBuilder
  */
 
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { PersonKind } from '@jellyfin/sdk/lib/generated-client/models/person-kind';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { PersonKind } from 'lib/tesserafin-sdk/generated/models/person-kind';
 import escapeHtml from 'escape-html';
 
 import { ItemAction } from 'constants/itemAction';
@@ -12,7 +12,7 @@ import browser from 'scripts/browser';
 import datetime from 'scripts/datetime';
 import dom from 'utils/dom';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { getItemTypeIcon, getLibraryIcon } from 'utils/image';
 
 import focusManager from '../focusManager';
@@ -954,7 +954,7 @@ function buildCard(index, item, apiClient, options) {
     // TODO move card creation code to Card component
 
     const imgInfo = getCardImageUrl({
-        api: ServerConnections.getApi(apiClient.serverId()),
+        api: ServerConnections.getTesserafinApi(apiClient.serverId()),
         item,
         options,
         shape

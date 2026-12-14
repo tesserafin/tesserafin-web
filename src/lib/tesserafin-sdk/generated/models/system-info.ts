@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { CastReceiverApplication } from './cast-receiver-application';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { InstallationInfo } from './installation-info';
 
 /**
@@ -46,12 +43,6 @@ export interface SystemInfo {
      * @deprecated
      */
     'CanSelfRestart'?: boolean;
-    /**
-     * Gets or sets the list of cast receiver applications.
-     * @type {Array<CastReceiverApplication>}
-     * @memberof SystemInfo
-     */
-    'CastReceiverApplications'?: Array<CastReceiverApplication> | null;
     /**
      * Gets or sets the completed installations.
      * @type {Array<InstallationInfo>}

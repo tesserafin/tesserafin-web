@@ -11,7 +11,7 @@ import layoutManager from 'components/layoutManager';
 import loading from 'components/loading/loading';
 import toast from 'components/toast/toast';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { copy } from 'scripts/clipboard';
 import dom from 'utils/dom';
 import { getReadableSize } from 'utils/file';

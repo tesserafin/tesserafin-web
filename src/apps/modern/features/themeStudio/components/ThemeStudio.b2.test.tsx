@@ -10,8 +10,8 @@ import { resolvePresentation } from 'themes/platform/resolvePresentation';
 import { ThemeStudio } from './ThemeStudio';
 
 /**
- * THEME-B2 in the Studio: layout, action labels, grouping and overlap act on the preview's bar —
- * drawn by the same `HeaderRow`, action buttons and "More" menu as the product — and survive Apply.
+ * THEME-B2 in the Studio: layout, action labels and overlap act on the preview's bar —
+ * drawn by the same `HeaderRow` and action buttons as the product — and survive Apply.
  */
 
 /* The real module's import chain needs the app host; the English dictionary stands in. */
@@ -113,7 +113,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
     );
 
     it(
-        'labels and overflow: More holds SyncPlay and Cast; a live session stays in the bar',
+        'labels: each action shows its name; a live session keeps its device name',
         () => {
             act(() => root.render(<ThemeStudio />));
             clickButtonLabelled('Copy Tesserafin Glass');
@@ -121,13 +121,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
             expect(
                 bar('rest')?.querySelector('.rf-header-action--labelled')
                     ?.textContent
-            ).toBe('SyncPlay');
-            choose('presentation-secondary-actions', 'overflow');
-            expect(names('rest')).toContain('More');
-            expect(names('rest')).not.toContain('SyncPlay');
-            expect(names('rest')).not.toContain('Cast');
-            expect(names('rest')).toContain('Search');
-            // Scrolled preview: a remote session is active, so Cast is out of More.
+            ).toBe('Cast');
             expect(names('scrolled')).toContain('Cast: Living room TV');
         },
         FLOW_TIMEOUT
@@ -157,13 +151,12 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
             act(() => root.render(<ThemeStudio />));
             clickButtonLabelled('Copy Tesserafin Glass');
             choose('presentation-action-labels', 'iconsAndLabels');
-            choose('presentation-secondary-actions', 'overflow');
             choose('presentation-header-layout', 'centered');
             choose('presentation-page-under-the-bar', 'hero');
             clickButtonLabelled('Apply to Tesserafin');
             const applied = loadAppliedPresentation();
             expect(applied?.header).toEqual({
-                actions: { labels: 'iconsAndLabels', grouping: 'overflow' },
+                actions: { labels: 'iconsAndLabels' },
                 layout: 'centered',
                 overlap: 'hero'
             });
@@ -179,7 +172,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
             ).toMatchObject({
                 layout: 'centered',
                 overlap: 'hero',
-                actions: { labels: 'iconsAndLabels', grouping: 'overflow' }
+                actions: { labels: 'iconsAndLabels' }
             });
         },
         FLOW_TIMEOUT

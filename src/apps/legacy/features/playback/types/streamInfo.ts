@@ -1,7 +1,7 @@
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
-import type { MediaSourceInfo } from '@jellyfin/sdk/lib/generated-client/models/media-source-info';
-import type { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
-import type { PlayMethod } from '@jellyfin/sdk/lib/generated-client/models/play-method';
+import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
+import type { MediaSourceInfo } from 'lib/tesserafin-sdk/generated/models/media-source-info';
+import type { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
+import type { PlayMethod } from 'lib/tesserafin-sdk/generated/models/play-method';
 
 export interface StreamInfo {
     ended?: boolean;

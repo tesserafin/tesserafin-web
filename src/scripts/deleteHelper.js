@@ -1,10 +1,10 @@
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 
 import alert from 'components/alert';
 import confirm from 'components/confirm/confirm';
 import { appRouter } from 'components/router/appRouter';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 function alertText(options) {
     return alert(options);

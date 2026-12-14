@@ -8,7 +8,7 @@
  *
  * `ContentPackBrowsingPreference` is imported from its concrete generated model module rather than
  * from the `lib/tesserafin-sdk` barrel. The barrel is eagerly reachable from
- * `utils/jellyfin-apiclient/compat.ts` and therefore from `main.tesserafin.bundle.js`; the measured
+ * `utils/serverApi/compat.ts` and therefore from `main.tesserafin.bundle.js`; the measured
  * start-up headroom on `main` is 45 B gzip, so the import path is a delivery decision, not a style
  * one.
  */

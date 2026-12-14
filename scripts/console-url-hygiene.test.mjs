@@ -357,7 +357,7 @@ checkDist('the same sink in one of OUR assets is still fatal', 'refuse', {
         );
     if (!/1 first-party, 1 dependency|0 first-party, 1 dependency/.test(output))
         problems.push('the summary did not account for the hit by origin');
-    if (!output.includes('scripts/patch-jellyfin-apiclient.mjs'))
+    if (!output.includes('update or replace the package'))
         problems.push(
             'the diagnostic did not point a dependency hit at the patcher, which is its repair'
         );

@@ -35,9 +35,9 @@ export const getFavoriteItemsQuery = (
 
 /** Hook for fetching the current user's favorite items on the home page. */
 export const useFavoriteItems = (includeItemTypes?: BaseItemKind[]) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
-        getFavoriteItemsQuery(reefinApi, {
+        getFavoriteItemsQuery(api, {
             userId: user?.Id,
             filters: [ItemFilter.IsFavorite],
             recursive: true,

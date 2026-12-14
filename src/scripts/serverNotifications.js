@@ -1,15 +1,13 @@
 import { debug } from 'utils/debug';
 
-import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 import alert from 'components/alert';
 import focusManager from 'components/focusManager';
 import { playbackManager } from 'components/playback/playbackmanager';
-import { pluginManager } from 'components/pluginManager';
 import { appRouter } from 'components/router/appRouter';
 import toast from 'components/toast/toast';
-import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import inputManager from 'scripts/inputManager';
 import Events from 'utils/events';
 
@@ -194,42 +192,20 @@ function onPlaystate({ Data }) {
 }
 
 /**
- * Subscribes to server notifications for SyncPlay and Playstate
- * @param {import('jellyfin-apiclient').ApiClient} apiClient
+ * Subscribes to server notifications for remote play, playstate and general commands
+ * @param {import('lib/tesserafin-sdk/sessionClient').ApiClient} apiClient
  * @returns A cleanup function that will unsubscribe from the events
  */
 function subscribeToApiClient(apiClient) {
     const subscriptions = [
-        apiClient.subscribe([OutboundWebSocketMessageType.Play], (msg) =>
+        apiClient.subscribe([ServerMessageType.Play], (msg) =>
             onPlay(msg, apiClient)
         ),
-        apiClient.subscribe([OutboundWebSocketMessageType.Playstate], (msg) =>
+        apiClient.subscribe([ServerMessageType.Playstate], (msg) =>
             onPlaystate(msg)
         ),
-        apiClient.subscribe(
-            [OutboundWebSocketMessageType.GeneralCommand],
-            ({ Data }) => processGeneralCommand(Data, apiClient)
-        ),
-        apiClient.subscribe(
-            [OutboundWebSocketMessageType.SyncPlayCommand],
-            ({ Data }) => {
-                pluginManager
-                    .firstOfType(PluginType.SyncPlay)
-                    ?.instance.Manager.processCommand(Data, apiClient);
-            }
-        ),
-        apiClient.subscribe(
-            [OutboundWebSocketMessageType.SyncPlayGroupUpdate],
-            ({ Data }) => {
-                pluginManager
-                    .firstOfType(PluginType.SyncPlay)
-                    ?.instance.Manager.processGroupUpdate(Data, apiClient);
-                Events.trigger(
-                    serverNotifications,
-                    OutboundWebSocketMessageType.SyncPlayGroupUpdate,
-                    [apiClient, Data]
-                );
-            }
+        apiClient.subscribe([ServerMessageType.GeneralCommand], ({ Data }) =>
+            processGeneralCommand(Data, apiClient)
         )
     ];
 

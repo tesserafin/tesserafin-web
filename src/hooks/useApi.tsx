@@ -1,6 +1,6 @@
-import type { Api } from '@jellyfin/sdk';
-import type { UserDto } from '@jellyfin/sdk/lib/generated-client';
-import type { ApiClient, Event } from 'jellyfin-apiclient';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models';
+import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
+import type { Event } from 'utils/events';
 import React, {
     type FC,
     type PropsWithChildren,
@@ -11,21 +11,13 @@ import React, {
     useState
 } from 'react';
 
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import type { TesserafinApi } from 'lib/tesserafin-sdk';
 import events from 'utils/events';
 
 export interface TesserafinApiContext {
-    __legacyApiClient__?: ApiClient;
-    api?: Api;
-    /**
-     * Parallel `tesserafin-sdk` client for the same session/device as `api` (design doc §8 PR3) -
-     * additive, not a replacement: see `TesserafinApi`'s doc comment (`lib/tesserafin-sdk`) for why `api`
-     * (still the only field with WebSocket support via `.subscribe()`) isn't being swapped out
-     * wholesale. New call sites against Reefin-superset routes (generated `*Api` classes) should
-     * prefer this over `api`; existing `api` consumers are unaffected.
-     */
-    reefinApi?: TesserafinApi;
+    client?: ApiClient;
+    api?: TesserafinApi;
     user?: UserDto;
 }
 
@@ -33,19 +25,16 @@ export const ApiContext = createContext<TesserafinApiContext>({});
 export const useApi = () => useContext(ApiContext);
 
 export const ApiProvider: FC<PropsWithChildren<unknown>> = ({ children }) => {
-    const [legacyApiClient, setLegacyApiClient] = useState<ApiClient>();
-    const [api, setApi] = useState<Api>();
-    const [reefinApi, setTesserafinApi] = useState<TesserafinApi>();
+    const [client, setClient] = useState<ApiClient>();
     const [user, setUser] = useState<UserDto>();
 
     const context = useMemo(
         () => ({
-            __legacyApiClient__: legacyApiClient,
-            api,
-            reefinApi,
+            client: client,
+            api: client?.api,
             user
         }),
-        [api, legacyApiClient, reefinApi, user]
+        [client, user]
     );
 
     useEffect(() => {
@@ -60,14 +49,12 @@ export const ApiProvider: FC<PropsWithChildren<unknown>> = ({ children }) => {
             setUser(newUser);
 
             if (newUser.ServerId) {
-                setLegacyApiClient(
-                    ServerConnections.getApiClient(newUser.ServerId)
-                );
+                setClient(ServerConnections.getApiClient(newUser.ServerId));
             }
         };
 
         const resetApiUser = () => {
-            setLegacyApiClient(undefined);
+            setClient(undefined);
             setUser(undefined);
         };
 
@@ -78,20 +65,7 @@ export const ApiProvider: FC<PropsWithChildren<unknown>> = ({ children }) => {
             events.off(ServerConnections, 'localusersignedin', updateApiUser);
             events.off(ServerConnections, 'localusersignedout', resetApiUser);
         };
-    }, [setLegacyApiClient, setUser]);
-
-    useEffect(() => {
-        setApi(
-            legacyApiClient
-                ? ServerConnections.getApi(legacyApiClient.serverId())
-                : undefined
-        );
-        setTesserafinApi(
-            legacyApiClient
-                ? ServerConnections.getTesserafinApi(legacyApiClient.serverId())
-                : undefined
-        );
-    }, [legacyApiClient, setApi, setTesserafinApi]);
+    }, [setClient, setUser]);
 
     return (
         <ApiContext.Provider value={context}>{children}</ApiContext.Provider>

@@ -1,12 +1,14 @@
-import { Api } from '@jellyfin/sdk';
+import {
+    type ChannelApiGetChannelsRequest,
+    getChannelApi,
+    type TesserafinApi
+} from 'lib/tesserafin-sdk';
 import { useQuery } from '@tanstack/react-query';
 import { useApi } from 'hooks/useApi';
-import { getChannelApi } from '@jellyfin/sdk/lib/utils/api/channel-api';
-import { ChannelApiGetChannelsRequest } from '@jellyfin/sdk/lib/generated-client/api/channel-api';
 import type { AxiosRequestConfig } from 'axios';
 
 const fetchChannels = async (
-    api: Api,
+    api: TesserafinApi,
     params?: ChannelApiGetChannelsRequest,
     options?: AxiosRequestConfig
 ) => {

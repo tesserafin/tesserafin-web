@@ -22,7 +22,7 @@ module.exports = {
         ...captures.resolve,
         alias: {
             'components/playback/playbackmanager$': fixture('engine'),
-            'lib/jellyfin-apiclient$': fixture('services'),
+            'lib/serverConnections$': fixture('services'),
             'apps/modern/features/playerPanels/playerStats$':
                 fixture('services')
         }

@@ -1,4 +1,4 @@
-import type { UserDto } from '@jellyfin/sdk/lib/generated-client';
+import type { UserDto } from 'lib/tesserafin-sdk/generated/models';
 import React, { FunctionComponent } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { getLocaleWithSuffix } from '../../../utils/dateFnsLocale';

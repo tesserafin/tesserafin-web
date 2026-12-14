@@ -19,8 +19,7 @@ import { request, type Page } from '@playwright/test';
  *      and React requesting the lazily-imported /home chunk. The test then started asserting on a
  *      shell that had not begun mounting, with only 5 s of budget.
  *   2. The app deliberately keeps network activity going: `hooks/useApi` holds the
- *      jellyfin-apiclient WebSocket (`.subscribe()`), and `features/syncPlay`'s
- *      `useSyncPlayGroups` polls on a 60 s `refetchInterval`. `networkidle` is the wrong primitive
+ *      jellyfin-apiclient WebSocket (`.subscribe()`) open. `networkidle` is the wrong primitive
  *      for an app that is never idle by design, and Playwright discourages it outright.
  *
  * So `networkidle` is gone from this file. Every wait below is a state of the PRODUCT, and the five

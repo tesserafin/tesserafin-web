@@ -14,7 +14,6 @@
 
 
 export * from './api/artist-api';
-export * from './api/audio-api';
 export * from './api/authentication-api';
 export * from './api/backup-api';
 export * from './api/branding-api';
@@ -40,6 +39,7 @@ export * from './api/media-segment-api';
 export * from './api/movie-api';
 export * from './api/music-genre-api';
 export * from './api/person-api';
+export * from './api/play-on-api';
 export * from './api/playback-api';
 export * from './api/playback-credentials-api';
 export * from './api/playlist-api';
@@ -54,7 +54,6 @@ export * from './api/startup-api';
 export * from './api/studio-api';
 export * from './api/subtitle-api';
 export * from './api/suggestion-api';
-export * from './api/sync-play-api';
 export * from './api/system-api';
 export * from './api/trailer-api';
 export * from './api/trick-play-api';

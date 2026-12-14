@@ -346,7 +346,6 @@ export async function installFixtureApi(
         if (path.startsWith('/Branding')) return json({});
         if (path.startsWith('/QuickConnect')) return json(false);
         if (path === '/UserViews') return json(list([]));
-        if (path === '/SyncPlay/List') return json([]);
         if (path.startsWith('/Playback/BitrateTest'))
             return route.fulfill({ status: 200, body: 'x'.repeat(1024) });
 

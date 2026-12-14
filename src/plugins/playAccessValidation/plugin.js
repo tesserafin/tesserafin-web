@@ -1,7 +1,7 @@
 import alert from 'components/alert';
 import { PluginType } from 'constants/pluginType';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 function showErrorMessage() {
     return alert(globalize.translate('MessagePlayAccessRestricted'));

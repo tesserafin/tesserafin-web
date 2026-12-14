@@ -1,10 +1,10 @@
-import type { SessionInfoDto } from '@jellyfin/sdk/lib/generated-client/models/session-info-dto';
 import { useApi } from 'hooks/useApi';
+import type { SessionInfoDto } from 'lib/tesserafin-sdk';
 import { useCallback, useEffect } from 'react';
 import { QUERY_KEY, useSessions } from '../api/useSessions';
 import { queryClient } from 'utils/query/queryClient';
 import filterSessions from '../utils/filterSessions';
-import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 const QUERY_PARAMS = {
     activeWithinSeconds: 960
@@ -42,15 +42,12 @@ const useLiveSessions = () => {
 
     useEffect(() => {
         // Return function for unsubscribing
-        return api?.subscribe(
-            [OutboundWebSocketMessageType.Sessions],
-            ({ Data }) => {
-                queryClient.setQueryData(
-                    [QUERY_KEY, QUERY_PARAMS],
-                    updateSessions(Data ?? [])
-                );
-            }
-        );
+        return api?.subscribe([ServerMessageType.Sessions], ({ Data }) => {
+            queryClient.setQueryData(
+                [QUERY_KEY, QUERY_PARAMS],
+                updateSessions(Data ?? [])
+            );
+        });
     }, [api, updateSessions]);
 
     return sessionsQuery;

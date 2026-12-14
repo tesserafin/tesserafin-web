@@ -36,7 +36,7 @@ vi.mock('lib/globalize', () => ({
 }));
 
 vi.mock('hooks/useApi', () => ({
-    useApi: () => ({ reefinApi: {}, user: { Id: 'user-1' } })
+    useApi: () => ({ api: {}, user: { Id: 'user-1' } })
 }));
 
 const packsQuery = {

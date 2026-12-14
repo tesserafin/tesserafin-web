@@ -30,6 +30,6 @@ export const getUserViewsQuery = (
 
 /** Hook for fetching the current user's media library tiles ("Mes médias"). */
 export const useUserViews = () => {
-    const { reefinApi, user } = useApi();
-    return useQuery(getUserViewsQuery(reefinApi, { userId: user?.Id }));
+    const { api, user } = useApi();
+    return useQuery(getUserViewsQuery(api, { userId: user?.Id }));
 };

@@ -22,6 +22,7 @@ import FavoriteButton from 'elements/emby-ratingbutton/FavoriteButton';
  * invisible to the one gate that exists to catch exactly that. Spelled this way both modules are
  * seen, and the ledger's `effectFrontier` table is required to classify them.
  */
+import { usePersonalLibraryUpdate } from 'apps/modern/features/home/api/usePersonalLibrary';
 import { useContentPackManagement } from 'apps/modern/features/contentPacks/hooks/useContentPackManagement';
 
 import type { DetailItem, DetailUser } from '../adapters/itemDetailsApi';
@@ -105,13 +106,21 @@ function playLabel(
     nextEpisode: DetailItem | undefined
 ): string {
     if (nextEpisode) {
-        const code = `S${String(nextEpisode.ParentIndexNumber ?? '')}:E${String(
-            nextEpisode.IndexNumber ?? ''
-        )}`;
-        return globalize.translate(
-            positionOf(nextEpisode) > 0 ? 'ResumeEpisode' : 'PlayEpisode',
-            code
-        );
+        const season = nextEpisode.ParentIndexNumber;
+        const episode = nextEpisode.IndexNumber;
+        const position = positionOf(nextEpisode);
+        if (season != null && episode != null) {
+            const code = `S${String(season).padStart(2, '0')}E${String(episode).padStart(2, '0')}`;
+            return position > 0
+                ? `${globalize.translate('ResumeEpisode', code)} · ${datetime.getDisplayRunningTime(position)}`
+                : globalize.translate('PlayEpisode', code);
+        }
+        if (position > 0) {
+            return globalize.translate(
+                'ResumeAt',
+                datetime.getDisplayRunningTime(position)
+            );
+        }
     }
     if (isResumable) {
         return globalize.translate(
@@ -143,6 +152,7 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
     const [hasCommands, setHasCommands] = useState(false);
 
     const canManageContentPacks = useContentPackManagement();
+    const updatePersonalLibrary = usePersonalLibraryUpdate();
     const [isContentPacksOpen, setContentPacksOpen] = useState(false);
     /** The control focus returns to when the assignment dialog closes. */
     const contentPacksButtonRef = useRef<HTMLElement | null>(null);
@@ -171,6 +181,8 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
     const userData = (item.UserData ?? {}) as {
         Played?: boolean;
         IsFavorite?: boolean;
+        IsInWatchlist?: boolean;
+        IsResumeDismissed?: boolean;
     };
 
     const canDownload =
@@ -259,6 +271,42 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
                     />
                 </span>
             ) : null}
+            {item.Id && (item.Type === 'Movie' || item.Type === 'Series') && (
+                <button
+                    type='button'
+                    className='rf-item-details__action'
+                    data-detail-action='btnWatchlist'
+                    disabled={updatePersonalLibrary.isPending}
+                    onClick={() =>
+                        updatePersonalLibrary.mutate({
+                            itemId: item.Id!,
+                            patch: { IsInWatchlist: !userData.IsInWatchlist }
+                        })
+                    }
+                >
+                    {globalize.translate(
+                        userData.IsInWatchlist
+                            ? 'RemoveFromWatchlist'
+                            : 'AddToWatchlist'
+                    )}
+                </button>
+            )}
+            {item.Id && userData.IsResumeDismissed && (
+                <button
+                    type='button'
+                    className='rf-item-details__action'
+                    data-detail-action='btnRestoreResume'
+                    disabled={updatePersonalLibrary.isPending}
+                    onClick={() =>
+                        updatePersonalLibrary.mutate({
+                            itemId: item.Id!,
+                            patch: { IsResumeDismissed: false }
+                        })
+                    }
+                >
+                    {globalize.translate('RestoreContinueWatching')}
+                </button>
+            )}
             {canSplitVersions(item, user) ? (
                 <ActionButton
                     name='btnSplitVersions'

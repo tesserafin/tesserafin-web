@@ -1,5 +1,5 @@
 import isEqual from 'lodash-es/isEqual';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import browser from '../../scripts/browser';
 import { playbackManager } from '../playback/playbackmanager';
 import dom from '../../utils/dom';

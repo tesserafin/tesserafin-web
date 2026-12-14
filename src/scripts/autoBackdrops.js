@@ -11,7 +11,7 @@ import { pageClassOn } from '../utils/dashboard';
 import { queryClient } from 'utils/query/queryClient';
 import { getBrandingOptionsQuery } from 'apps/dashboard/features/branding/api/useBrandingOptions';
 import { SPLASHSCREEN_URL } from 'constants/branding';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 const cache = {};
 
@@ -79,7 +79,7 @@ function showBackdrop(type, parentId) {
 }
 
 async function showSplashScreen() {
-    const api = ServerConnections.getApi();
+    const api = ServerConnections.getTesserafinApi();
     const brandingOptions = await queryClient.fetchQuery(
         getBrandingOptionsQuery(api)
     );

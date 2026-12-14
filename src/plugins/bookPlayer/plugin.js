@@ -1,8 +1,8 @@
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 import Screenfull from 'screenfull';
 
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import browser from 'scripts/browser';
 import TouchHelper from 'scripts/touchHelper';
 
@@ -365,7 +365,7 @@ export class BookPlayer {
 
         return new Promise((resolve, reject) => {
             import('epubjs').then(({ default: epubjs }) => {
-                const api = ServerConnections.getApi(item.ServerId);
+                const api = ServerConnections.getTesserafinApi(item.ServerId);
                 if (!api) {
                     console.error(
                         '[BookPlayer] no Api instance available for server',
@@ -373,7 +373,7 @@ export class BookPlayer {
                     );
                     return;
                 }
-                const downloadHref = getLibraryApi(api).getDownloadUrl({
+                const downloadHref = getItemDownloadUrl(api, {
                     itemId: item.Id
                 });
                 const book = epubjs(downloadHref, { openAs: 'epub' });

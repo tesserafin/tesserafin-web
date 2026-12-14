@@ -1,4 +1,4 @@
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 
 import { PluginType } from 'constants/pluginType';
 
@@ -7,7 +7,7 @@ import keyboardnavigation from '../../scripts/keyboardNavigation';
 import dialogHelper from '../../components/dialogHelper/dialogHelper';
 import dom from '../../utils/dom';
 import { appRouter } from '../../components/router/appRouter';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Events from '../../utils/events.ts';
 
 import './style.scss';
@@ -230,7 +230,7 @@ export class PdfPlayer {
 
         return import('pdfjs-dist').then(
             ({ GlobalWorkerOptions, getDocument }) => {
-                const api = ServerConnections.getApi(item.ServerId);
+                const api = ServerConnections.getTesserafinApi(item.ServerId);
                 if (!api) {
                     console.error(
                         '[PdfPlayer] no Api instance available for server',
@@ -239,7 +239,7 @@ export class PdfPlayer {
                     return;
                 }
 
-                const downloadHref = getLibraryApi(api).getDownloadUrl({
+                const downloadHref = getItemDownloadUrl(api, {
                     itemId: item.Id
                 });
 

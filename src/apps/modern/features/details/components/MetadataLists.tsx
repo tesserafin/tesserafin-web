@@ -1,6 +1,6 @@
 import React, { type FC } from 'react';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { PersonKind } from '@jellyfin/sdk/lib/generated-client/models/person-kind';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { PersonKind } from 'lib/tesserafin-sdk/generated/models/person-kind';
 
 import {
     getMetadataItems,

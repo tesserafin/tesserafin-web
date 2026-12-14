@@ -15,7 +15,7 @@ import {
 } from './useLibraryItems';
 
 // `useLibraryItems.ts` also exports the `useLibraryItems` hook, which imports `hooks/useApi` ->
-// `lib/jellyfin-apiclient` -> `apphost.js` -> `scripts/settings/webSettings.js`, which reads
+// `lib/serverConnections` -> `apphost.js` -> `scripts/settings/webSettings.js`, which reads
 // `__WEBPACK_SERVE__` at module load time - a webpack `DefinePlugin` global that doesn't exist
 // under vitest (same constraint `apps/modern/features/home/api/useUserViews.test.ts` works around).
 // `fetchLibraryItems` itself never touches `useApi`, so stubbing it out here is enough to let the

@@ -34,17 +34,8 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const BROKER = 'src/lib/playbackCredentials/PlaybackCredentialBroker.ts';
 const IDENTITY = 'src/lib/playbackCredentials/identity.ts';
-/*
- * #153-A1-R2: the socket implementation moved. `TicketedWebSocketService.ts` and `boot.ts` are
- * deleted — the shipped `@jellyfin/sdk` service is patched instead — so the socket controls now
- * mutate the PATCHER's fragment table, which is the only place that code exists. Their assertion
- * is `scripts/jellyfin-sdk-socket.test.mjs`, which rebuilds the module from those fragments for
- * exactly this reason: a control that mutated the fragments while the test read `node_modules`
- * would be inert.
- */
-const SDK_PATCHER = 'scripts/patch-jellyfin-sdk.mjs';
+const SOCKET = 'src/lib/tesserafin-sdk/connectionSocket.ts';
 const PLAYBACK = 'src/components/playback/playbackmanager.js';
-const PATCHER = 'scripts/patch-jellyfin-apiclient.mjs';
 const GATE = 'ci/credential-transport-inventory.mjs';
 const ROSTER_GATE = 'ci/verify-a1-acceptance-roster.mjs';
 const CONTRACT = 'tests/playbackCredential/support/familyContract.ts';
@@ -67,12 +58,11 @@ const GATE_MIGRATED = [
     '--phase',
     'migrated'
 ];
-const PATCHER_TESTS = ['node', 'scripts/jellyfin-apiclient-patch.test.mjs'];
-const SOCKET_TEST = ['node', 'scripts/jellyfin-sdk-socket.test.mjs'];
-const PATCHER_VERIFY = [
-    'node',
-    'scripts/patch-jellyfin-apiclient.mjs',
-    '--verify'
+const SOCKET_TEST = [
+    'npm',
+    'test',
+    '--',
+    'src/lib/tesserafin-sdk/connectionSocket.test.ts'
 ];
 /** The WHOLE inventory, not one phase: the absence categories only run there. */
 const GATE_FULL = ['node', 'ci/credential-transport-inventory.mjs'];
@@ -130,26 +120,14 @@ const CONTROLS = [
     },
     {
         id: 'c02',
-        name: 'restore api_key on the WebSocket url',
-        // Aimed at the code that actually BUILDS the socket url, which since #153-A1-R2 is the
-        // patcher's fragment table. The socket test rebuilds the module from those fragments, so
-        // this reaches a real assertion rather than an unchanged `node_modules` copy.
-        file: SDK_PATCHER,
-        find: "        target.searchParams.set('webSocketTicket', ticket);",
-        replace: "        target.searchParams.set('api_key', ticket);",
+        name: 'put a different parameter on the WebSocket URL',
+        file: SOCKET,
+        find: "target.searchParams.set('webSocketTicket', data.Value);",
+        replace: "target.searchParams.set('api_key', data.Value);",
         assertion: SOCKET_TEST,
-        marker: 'the ticket reaches the socket url, and only the ticket'
+        marker: 'shares a ticket-only socket'
     },
-    {
-        id: 'c02b',
-        name: 'weaken the dependency patch pin',
-        file: PATCHER,
-        find: "    '68068867e336be4e97f345ec437afc30303e3ea306f059581837b5c94f885f60';",
-        replace:
-            "    '0000000000000000000000000000000000000000000000000000000000000000';",
-        assertion: PATCHER_VERIFY,
-        marker: 'matches neither the pinned pristine nor the pinned patched hash'
-    },
+
     {
         id: 'c03',
         name: 'bypass capability minting',
@@ -190,13 +168,12 @@ const CONTROLS = [
     },
     {
         id: 'c07',
-        name: 'reuse a consumed ticket during reconnect',
-        file: SDK_PATCHER,
-        find: '            ticket = this.ticketProvider ? await this.ticketProvider() : undefined;',
-        replace:
-            '            this.reused ??= this.ticketProvider ? await this.ticketProvider() : undefined;\n            ticket = this.reused;',
+        name: 'reuse one ticket after reconnect',
+        file: SOCKET,
+        find: "target.searchParams.set('webSocketTicket', data.Value);",
+        replace: "target.searchParams.set('webSocketTicket', 'ticket-1');",
         assertion: SOCKET_TEST,
-        marker: 'a reconnect mints a fresh ticket and never replays the first'
+        marker: 'mints a fresh ticket after a close'
     },
     ...[
         'serverId',
@@ -256,15 +233,12 @@ const CONTROLS = [
     },
     {
         id: 'c12',
-        name: 'connect without a ticket instead of failing closed',
-        // The old shape of this control removed the boot shim's seam. There is no seam any more,
-        // so the equivalent hostile edit is to remove the refusal: let a mintless attempt build a
-        // socket anyway. That is precisely the fallback the whole transport exists to forbid.
-        file: SDK_PATCHER,
-        find: '            this.retry();\n            return;',
-        replace: "            ticket = 'bypass';",
+        name: 'open a socket without a ticket',
+        file: SOCKET,
+        find: 'if (!data.Value) {',
+        replace: 'if (false) {',
         assertion: SOCKET_TEST,
-        marker: 'without a ticket provider it mints nothing and opens no socket'
+        marker: 'refuses empty tickets'
     },
     {
         id: 'c14',
@@ -361,18 +335,6 @@ const CONTROLS = [
             "    const capability = await (await brokerFor(apiClient)).mediaValue(\n        item.Id,\n        null,\n        ''\n    );",
         assertion: ACCEPT('audioRevocation'),
         marker: 'must be refused with 401/403'
-    },
-    {
-        id: 'c13',
-        name: 'weaken the production-bundle durable-token gate',
-        file: GATE,
-        // Turn a must-be-ABSENT site into a merely permitted one. The first attempt inserted
-        // a second `mustBeAbsent` key BEFORE the existing one and the later property won: the
-        // mutation applied and changed nothing, which is exactly why it read INERT.
-        find: "        mustBeAbsent: 'scripts/patch-jellyfin-apiclient.mjs',",
-        replace: '        mustBeAbsent: null,',
-        assertion: GATE_MIGRATED,
-        marker: 'the exemption naming it is stale'
     }
 ];
 

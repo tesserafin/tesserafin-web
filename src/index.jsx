@@ -4,7 +4,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 
 // NOTE: We need to import this first to initialize the connection
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import { appHost } from './components/apphost';
 import autoFocuser from './components/autoFocuser';
@@ -154,14 +154,7 @@ async function loadPlugins() {
     let list = await getPlugins();
     if (!appHost.supports(AppFeature.RemoteControl)) {
         // Disable remote player plugins if not supported
-        list = list.filter(
-            (plugin) =>
-                !plugin.startsWith('sessionPlayer') &&
-                !plugin.startsWith('chromecastPlayer')
-        );
-    } else if (!browser.chrome && !browser.edgeChromium && !browser.opera) {
-        // Disable chromecast player in unsupported browsers
-        list = list.filter((plugin) => !plugin.startsWith('chromecastPlayer'));
+        list = list.filter((plugin) => !plugin.startsWith('sessionPlayer'));
     }
 
     // add any native plugins

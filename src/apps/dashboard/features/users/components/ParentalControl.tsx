@@ -1,10 +1,10 @@
-import type {
-    AccessSchedule,
-    ParentalRating,
-    UserDto
-} from '@jellyfin/sdk/lib/generated-client';
-import { UnratedItem } from '@jellyfin/sdk/lib/generated-client/models/unrated-item';
-import { DynamicDayOfWeek } from '@jellyfin/sdk/lib/generated-client/models/dynamic-day-of-week';
+import {
+    type AccessSchedule,
+    DynamicDayOfWeek,
+    type ParentalRating,
+    UnratedItem,
+    type UserDto
+} from 'lib/tesserafin-sdk';
 import escapeHTML from 'escape-html';
 import React, {
     useCallback,
@@ -23,7 +23,7 @@ import loading from 'components/loading/loading';
 import CheckBoxElement from 'elements/CheckBoxElement';
 import SelectElement from 'elements/SelectElement';
 import prompt from 'components/prompt/prompt';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Toast from 'apps/dashboard/components/Toast';
 
 interface ParentalControlProps {

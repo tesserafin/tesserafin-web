@@ -1,7 +1,10 @@
-import { AuthenticationApiCreateKeyRequest } from '@jellyfin/sdk/lib/generated-client/api/authentication-api';
-import { getAuthenticationApi } from '@jellyfin/sdk/lib/utils/api/authentication-api';
 import { useMutation } from '@tanstack/react-query';
+
 import { useApi } from 'hooks/useApi';
+import {
+    type AuthenticationApiCreateKeyRequest,
+    getAuthenticationApi
+} from 'lib/tesserafin-sdk';
 import { queryClient } from 'utils/query/queryClient';
 import { QUERY_KEY } from './useApiKeys';
 

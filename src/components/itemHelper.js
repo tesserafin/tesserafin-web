@@ -1,14 +1,14 @@
-import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { LocationType } from '@jellyfin/sdk/lib/generated-client/models/location-type';
-import { RecordingStatus } from '@jellyfin/sdk/lib/generated-client/models/recording-status';
-import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
-import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
+import { loadPlaylistApi } from 'lib/tesserafin-sdk/httpApis';
+import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { LocationType } from 'lib/tesserafin-sdk/generated/models/location-type';
+import { RecordingStatus } from 'lib/tesserafin-sdk/generated/models/recording-status';
+import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 
 import { appHost } from './apphost';
 import { AppFeature } from 'constants/appFeature';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 export function getDisplayName(item, options = {}) {
     if (!item) {
@@ -207,15 +207,14 @@ export function canEditImages(user, item) {
 }
 
 export async function canEditPlaylist(user, item) {
-    const api = ServerConnections.getApi(item.ServerId);
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
 
     try {
-        const { data: permissions } = await getPlaylistApi(api).getPlaylistUser(
-            {
-                userId: user.Id,
-                playlistId: item.Id
-            }
-        );
+        const playlistApi = await loadPlaylistApi(api);
+        const { data: permissions } = await playlistApi.getPlaylistUser({
+            userId: user.Id,
+            playlistId: item.Id
+        });
 
         return !!permissions.CanEdit;
     } catch (err) {

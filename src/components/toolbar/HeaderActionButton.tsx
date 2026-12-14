@@ -26,7 +26,6 @@ export interface HeaderActionButtonProps {
     'aria-controls'?: string;
     'aria-haspopup'?: 'true';
     'aria-expanded'?: 'true';
-    'data-rf-header-more'?: string;
 }
 
 /**
@@ -41,7 +40,7 @@ export const HeaderActionTooltip = createContext<
 
 /**
  * One action of the header, as an icon or as an icon with its label. Shared by the bar's own
- * actions, the "More" button and the Theme Studio preview, so every one of them is drawn alike.
+ * actions and the Theme Studio preview, so every one of them is drawn alike.
  *
  * The label never replaces the accessible name: under `icons` it is the `aria-label`, under
  * `iconsAndLabels` it is the button's text, which is the same string.

@@ -1,5 +1,5 @@
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 
 import * as userSettings from 'scripts/settings/userSettings';
 import layoutManager from 'components/layoutManager';

@@ -35,7 +35,6 @@ import {
 import { PUBLISHED_FAMILIES } from 'apps/modern/features/details/utils/itemDetailsRecipe';
 import {
     GRID_CONTEXTS,
-    HEADER_ACTION_GROUPINGS,
     HEADER_ACTION_LABELS,
     HEADER_BRAND_LABELS,
     HEADER_BRAND_SHOWS,
@@ -797,7 +796,6 @@ const HEADER_FIELDS = [
     ['nav', 'style', 'Destinations in the bar', ['auto', ...HEADER_NAV_STYLES]],
     [null, 'layout', 'Header layout', HEADER_LAYOUTS],
     ['actions', 'labels', 'Action labels', HEADER_ACTION_LABELS],
-    ['actions', 'grouping', 'Secondary actions', HEADER_ACTION_GROUPINGS],
     [null, 'overlap', 'Page under the bar', HEADER_OVERLAPS]
 ] as const;
 
@@ -849,9 +847,7 @@ const HeaderEditor: FC<{
                 menus it holds. A floating bar falls back to a normal one on a
                 narrow window. Sign-in, setup and the administration keep their
                 own bar. A narrow window also draws the start layout and icons
-                only (labels stay as accessible names). Overflow moves SyncPlay
-                and Cast into a More menu; Search, the account and an active
-                remote session always stay in the bar. A page under the bar
+                only (labels stay as accessible names). A page under the bar
                 applies only on wide windows, to Item Details with the immersive
                 band; every other page keeps its space under the bar.
             </Scope>

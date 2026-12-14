@@ -48,7 +48,7 @@ import * as sass from 'sass';
  */
 const findRepoRoot = (): string => {
     let dir = process.cwd();
-    for (;;) {
+    while (true) {
         if (
             existsSync(
                 resolve(dir, 'tesserafin-design/web/backdrop-filter.mjs')

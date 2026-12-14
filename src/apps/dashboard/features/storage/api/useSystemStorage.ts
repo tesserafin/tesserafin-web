@@ -10,7 +10,7 @@ import { type TesserafinApi, getSystemApi } from 'lib/tesserafin-sdk';
  * stock Jellyfin (unchanged by Reefin), and this feature was already a thin, single-endpoint,
  * read-only consumer, which is exactly why it was picked as the first non-playback migration: the
  * only things that changed below are the import source (`lib/tesserafin-sdk` instead of `@jellyfin/sdk`)
- * and which `useApi()` field is read (`reefinApi` instead of `api`) - `getSystemApi(x).
+ * and which `useApi()` field is read (`api` instead of `api`) - `getSystemApi(x).
  * getSystemStorage(options)` is identical in both SDKs.
  */
 const fetchSystemStorage = async (
@@ -30,6 +30,6 @@ const getSystemStorageQuery = (api?: TesserafinApi) =>
     });
 
 export const useSystemStorage = () => {
-    const { reefinApi } = useApi();
-    return useQuery(getSystemStorageQuery(reefinApi));
+    const { api } = useApi();
+    return useQuery(getSystemStorageQuery(api));
 };

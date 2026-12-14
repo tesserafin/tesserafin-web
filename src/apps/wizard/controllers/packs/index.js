@@ -1,8 +1,7 @@
 import loading from 'components/loading/loading';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Dashboard from 'utils/dashboard';
-import { toTesserafinApi } from 'utils/jellyfin-apiclient/compat';
 
 import { createContentPack } from 'apps/modern/features/contentPacks/adapters/contentPacksApi';
 import { ContentPackBrowsingPreference } from 'apps/modern/features/contentPacks/adapters/browsingPreference';
@@ -200,7 +199,7 @@ async function submit(view) {
     loading.show();
 
     const apiClient = ServerConnections.currentApiClient();
-    const api = toTesserafinApi(apiClient);
+    const api = apiClient.api;
     const names = selectedNames(view);
 
     let failed = 0;

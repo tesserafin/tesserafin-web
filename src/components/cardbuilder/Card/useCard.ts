@@ -72,7 +72,7 @@ function useCard({ item, cardOptions }: UseCardProps) {
         itemPath: item.Path,
         itemStartDate: item.StartDate,
         itemEndDate: item.EndDate,
-        itemUserData: item.UserData,
+        itemUserData: item.UserData ?? undefined,
         prefix
     });
 

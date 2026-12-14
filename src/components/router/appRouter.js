@@ -1,6 +1,6 @@
 import { debug } from 'utils/debug';
 
-import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
+import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 
 import { setBackdropTransparency } from '../backdrop/backdrop';
 import globalize from '../../lib/globalize';
@@ -14,7 +14,7 @@ import {
     isCanonicalLibraryCollectionType
 } from 'constants/libraryRoute';
 import { getItemQuery } from 'hooks/useItem';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { queryClient } from 'utils/query/queryClient';
 import { history } from 'RootAppRouter';
 
@@ -146,7 +146,7 @@ class AppRouter {
     showItem(item, serverId, options) {
         // TODO: Refactor this so it only gets items, not strings.
         if (typeof item === 'string') {
-            const api = ServerConnections.getApi(serverId);
+            const api = ServerConnections.getTesserafinApi(serverId);
             const apiClient = serverId
                 ? ServerConnections.getApiClient(serverId)
                 : ServerConnections.currentApiClient();

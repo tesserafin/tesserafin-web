@@ -37,9 +37,9 @@ vi.mock('lib/globalize', () => ({
 }));
 
 const apiState: {
-    reefinApi?: unknown;
+    api?: unknown;
     user?: { Id?: string };
-    __legacyApiClient__?: {
+    client?: {
         getImageUrl: (id: string, options?: Record<string, unknown>) => string;
         serverId: () => string;
     };
@@ -122,9 +122,9 @@ const PACK: ContentPackDto = {
 };
 
 beforeEach(() => {
-    apiState.reefinApi = {};
+    apiState.api = {};
     apiState.user = { Id: 'user-1' };
-    apiState.__legacyApiClient__ = {
+    apiState.client = {
         getImageUrl: (id: string, options?: Record<string, unknown>) =>
             `https://example.com/Items/${id}/Images/${String(options?.type)}?tag=${String(options?.tag)}`,
         serverId: () => 'server-1'

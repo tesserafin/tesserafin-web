@@ -39,7 +39,7 @@ vi.mock('lib/globalize', () => ({
 }));
 
 const apiState: {
-    reefinApi?: unknown;
+    api?: unknown;
     user?: { Id?: string; Policy?: Record<string, unknown> };
 } = {};
 vi.mock('hooks/useApi', () => ({ useApi: () => apiState }));
@@ -107,7 +107,7 @@ const resetMutation = (mutation: ReturnType<typeof makeMutation>) => {
 };
 
 beforeEach(() => {
-    apiState.reefinApi = {};
+    apiState.api = {};
     apiState.user = {
         Id: 'user-1',
         Policy: { EnableContentPackManagement: true }

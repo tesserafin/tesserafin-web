@@ -3,7 +3,7 @@
  * @module components/libraryoptionseditor/libraryoptionseditor
  */
 
-import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
+import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import escapeHtml from 'escape-html';
 
 import globalize from '../../lib/globalize';

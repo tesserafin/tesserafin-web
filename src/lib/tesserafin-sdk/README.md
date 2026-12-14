@@ -1,15 +1,8 @@
 # `tesserafin-sdk`
 
-Typed API client generated from the `reefin` server's OpenAPI spec. Successor to `@jellyfin/sdk`
-(which is generated from **Jellyfin's** spec, not Reefin's - see
-`docs/tesserafin/design-tesserafin-api-layer.md` for why that matters and what this replaces).
-
-**Status: one real consumer.** `apps/dashboard/features/playback/api/` (the playback diagnostics
-feature) calls the generated `SystemApi` class directly - see "What's migrated" below. The
-connection layer (`useApi()`, `ServerConnections`, `utils/jellyfin-apiclient/compat.ts`) still hands
-out a `@jellyfin/sdk` `Api` instance; see "What's not done here". Its one migrated piece is the
-minimum-server-version boundary: `connectionManager.js` imports `MINIMUM_VERSION` from `versions.ts`
-below rather than from `@jellyfin/sdk/lib/versions` (tesserafin-web#65).
+Web uses the Tesserafin API generated from the server OpenAPI contract. `useApi()` exposes the
+SDK instance for the active connection. The same instance configures the HTTP requests and the
+WebSocket that carries server events.
 
 ## Layout
 
@@ -21,9 +14,11 @@ src/lib/tesserafin-sdk/
                        # PLUS the provenance record - see "Provenance (schema 2)" below
     generated-manifest.json  # path + sha256 of every file under generated/ (committed, generated)
   generated/            # openapi-generator-cli output (typescript-axios). Committed. Do not hand-edit.
-  versions.ts           # MINIMUM_VERSION derived from the pinned spec, NOT from @jellyfin/sdk's
+  versions.ts           # MINIMUM_VERSION derived from the pinned server contract
   index.ts              # barrel re-export of generated/, PLUS the TesserafinSdk/TesserafinApi/createTesserafinApi
                          # construction wrapper and the TESSERAFIN_CLIENT_IDENTITY constant (see below)
+  sessionClient.ts      # active server connection and session state
+  connectionSocket.ts   # ticket-authenticated server messages
   README.md             # this file
 ```
 
@@ -85,38 +80,12 @@ away the only thing on this side that can notice the next occurrence of this cla
 the whole lesson of #226 is that silent normalization is the hazard.
 
 Its predicate is deliberately narrow: a single property named exactly `Value`. This contract carries
-around thirty legitimate single-property DTOs (`PingRequestDto`, `SeekRequestDto`, `QuickConnectDto`,
+around twenty legitimate single-property DTOs (`ForgotPasswordPinDto`, `BackupRestoreRequestDto`, `QuickConnectDto`,
 …) whose sole property is named something else; none is an opaque identifier and none is affected.
 
 Current state against the pinned contract: **0 affected schemas**. Pinned by
 `src/lib/tesserafin-sdk/idObjectContract.test.ts`, which asserts both that it is a no-op today and
 that it fails loudly - rather than silently correcting - if the shape returns.
-
-### deepObject query serialization (`scripts/openapi-templates/`)
-
-The corrected contract declares `explode: true` on the eight `streamOptions` parameters, naming
-`?streamOptions[key]=value`. openapi-generator's stock `typescript-axios` template expands an
-exploded object *without* the parameter name, emitting `?key=value`. This server's model binder
-accepts that too, but acceptance by one binder is not permission for a generated client to ignore
-the contract it was generated from.
-
-Generation therefore passes `--template-dir scripts/openapi-templates/typescript-axios`, which
-overrides exactly one template (`apiInner.mustache`); openapi-generator falls back to its built-in
-copy for every other file. The corrected branch is the generator's own
-exploded/non-primitive/non-array branch - i.e. precisely deepObject semantics - so it names no
-route, parameter or operation, and scalar and array serialization are untouched.
-
-Because a vendored template is a fork, `npm run verify:openapi-templates` fails if the vendored copy
-differs from the pinned generator's built-in template by anything other than the single declared
-hunk. A generator bump that touches this template fails loudly instead of silently reverting the
-correction or discarding an upstream fix. The resulting URLs are pinned by
-`src/lib/tesserafin-sdk/deepObjectSerialization.test.ts`, which drives the real client through a stub
-axios and asserts the query string actually produced.
-
-Finally, the script strips the `/* eslint-disable */` line the `typescript-axios` template
-unconditionally emits in every generated file's header (`stripEslintDisableHeaders()`) - dead
-weight since this repo has had no ESLint since RFC-0002 step 5 (Biome doesn't read that pragma).
-Without this the regenerated tree would never match what's committed, even with zero spec changes.
 
 ## Freshness check (`verify:tesserafin-sdk-fresh`)
 
@@ -237,66 +206,10 @@ See server issue #246 for the full protocol, and `ci/verify-web-provenance.sh` p
 `ci/tests/web-provenance-fixtures.test.sh` in the server repository for the implementation and its
 35 synthetic-history controls.
 
-## Client construction wrapper (`index.ts`)
+## Using the client
 
-`TesserafinSdk`/`TesserafinApi`/`createTesserafinApi()` mirror `@jellyfin/sdk`'s `Jellyfin`/`Api`/`createApi`
-shape exactly (same constructor parameters, same `basePath`/`clientInfo`/`deviceInfo`/`accessToken`/
-`axiosInstance`/`authorizationHeader`/`configuration` surface), deliberately narrower - no
-WebSocket, no deprecated auth convenience methods, those are connection-layer concerns.
-
-**`TESSERAFIN_CLIENT_IDENTITY`** is the single named constant for the protocol-level client identity
-(`Client="..."` in the `Authorization` header). It is still `'Tesserafin Web'`
-(`docs/tesserafin/branding-audit.md` categorie 1 - renaming it needs a coordinated server-side session
-migration, not just a client-side edit) - what changes here is that there is now exactly **one**
-place that value lives on the `tesserafin-sdk` side, instead of the two currently-coupled call sites
-(`src/components/apphost.js:11` and `src/utils/image.ts:84`) the legacy stack still has.
-
-**Not wired into `useApi()`/the connection layer yet.** `TesserafinApi`/`createTesserafinApi()` exist as the
-construction-point target for a future PR (design doc §8 PR3: swap `compat.ts`'s `toApi()` over).
-Building a second, independent client identity into a feature *before* that swap would risk the
-server seeing two different `DeviceId`s for what is really one browser session - see
-`playbackDiagnosticsApi.ts`'s `systemApiFor()` for how the migrated playback feature avoids that
-today (reuses the existing `@jellyfin/sdk` session's `basePath`/`axiosInstance`/
-`authorizationHeader` to configure the generated `SystemApi` class, rather than constructing a
-`TesserafinApi` from scratch).
-
-## Why generation, not hand-written types
-
-See `docs/tesserafin/design-tesserafin-api-layer.md` in full, short version: the `reefin` OpenAPI spec is a
-verified superset of the Jellyfin API (inherited routes like `/Users`, `/Items` **and** Reefin-only
-routes like `/System/PlaybackDiagnostics/Sessions` live in the same spec), so the realistic target
-is replacing `@jellyfin/sdk` wholesale rather than adding a second client next to it. Generating with
-the same tool/template `@jellyfin/sdk` itself uses keeps the call-site shape identical
-(`getUserApi(api).getCurrentUser()`-style classes), which is what makes migrating the ~325 current
-`@jellyfin/sdk` import sites a mechanical swap of the construction point rather than a rewrite of
-every call site.
-
-## What's migrated
-
-- **`apps/dashboard/features/playback/api/`** (design doc §8 PR2): `playbackDiagnosticsApi.ts` calls
-  the generated `SystemApi` class (`getPlaybackSessions`/`getPlaybackSession`/`exportFixture`)
-  instead of raw `axiosInstance.get()` calls against hand-mirrored routes. `types.ts` derives its
-  exported types from the generated models (`DeepRequired<T>`, see that file's header comment) rather
-  than retyping the C# DTOs by hand - the one exception is `DiagnosticTimelineEntry.Stage`, generated
-  as a plain `string` (not modeled as an OpenAPI enum server-side), kept as a hand-maintained literal
-  union. No component (`DiagnosticDrawer`, `ReasonTree`, etc.) or hook
-  (`usePlaybackSessions`/`usePlaybackSessionDetail`/`useExportFixture`) changed - the exported type/
-  function names and shapes are unchanged, only what backs them.
-
-## What's not done here (see design doc §7/§8 for the follow-up PRs)
-
-- **Connection layer not migrated.** `useApi()`, `ServerConnections`/`connectionManager.js`,
-  `utils/jellyfin-apiclient/compat.ts` (`toApi()`) still hand out a `@jellyfin/sdk` `Api`. The single
-  exception is `connectionManager.js`'s default minimum server version, which now comes from
-  `versions.ts` (tesserafin-web#65) - the `Api` construction path itself is unchanged.
-- **CI contract-check job (design doc §6) not added.** The script and pinned `spec/version.json`
-  give it what it needs (a version to diff against), but the `openapi-diff` GitHub Actions job that
-  would consume it isn't part of this change.
-- **Spec source is a local file snapshot, not a live `reefin` server.** No `reefin` dev server was
-  running when this was generated; the spec came from priority (2) above (the sibling `reefin`
-  checkout's test artifact, still reporting server version `12.0.0` while `tesserafin-web`'s own
-  `package.json` is at `13.0.0` - a live drift the design doc's §6 contract-check would have caught
-  automatically; noted, not blocking). Re-run against a live server before relying on this for
-  anything beyond review.
-- **Other `@jellyfin/sdk` call sites (~325 files) and the rest of `jellyfin-apiclient` (~136 files)
-  untouched**, as intended for this PR - design doc §7 migrates by vertical slice, not in bulk.
+- Use `useApi().api` in React and `ServerConnections.getTesserafinApi(serverId)` in code that runs outside React.
+- `sessionClient.ts` owns the connection, authentication state and operations used by existing screens.
+- `httpApis.ts` loads generated API classes on demand. Each class receives its connection's base URL, authorization and HTTP instance.
+- `connectionSocket.ts` mints a single-use ticket through the generated SDK for each WebSocket connection attempt.
+- `downloadUrl.ts` builds the authenticated item download URL for the browser and document readers.

@@ -1,9 +1,9 @@
-import type { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter';
-import type { VideoType } from '@jellyfin/sdk/lib/generated-client/models/video-type';
-import type { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order';
-import type { SeriesStatus } from '@jellyfin/sdk/lib/generated-client/models/series-status';
-import type { ImageType } from '@jellyfin/sdk/lib/generated-client';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
+import type { ItemFilter } from 'lib/tesserafin-sdk/generated/models/item-filter';
+import type { VideoType } from 'lib/tesserafin-sdk/generated/models/video-type';
+import type { SortOrder } from 'lib/tesserafin-sdk/generated/models/sort-order';
+import type { SeriesStatus } from 'lib/tesserafin-sdk/generated/models/series-status';
+import type { ImageType } from 'lib/tesserafin-sdk/generated/models';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
 
 export type ParentId = string | null | undefined;
 

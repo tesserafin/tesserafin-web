@@ -1,4 +1,4 @@
-import { getBackupApi } from '@jellyfin/sdk/lib/utils/api/backup-api';
+import { getBackupApi } from 'lib/tesserafin-sdk';
 import { useMutation } from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';

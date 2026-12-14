@@ -14,7 +14,7 @@
  * | claim | modern | legacy |
  * | --- | --- | --- |
  * | ordinary setting reachable | the MUI `Select` on Display preferences | the `emby-select` on the same route, rendered by `components/displaySettings` |
- * | preference persists server-side | `POST /Users/{id}/Configuration` | the same endpoint, from the same page |
+ * | preference persists server-side | `POST /Users/Configuration` | the same endpoint, from the same page |
  * | primary navigation changes | `AppToolbar`'s `UserViewNav` | the nav drawer `libraryMenu` builds |
  *
  * The legacy half deliberately does NOT import the modern toolbar, and no layout is forced into

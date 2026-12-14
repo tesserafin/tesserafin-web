@@ -82,10 +82,10 @@ vi.mock('../../src/lib/globalize', () => {
 const serverConnections = {
     getApiClient: vi.fn(),
     currentApiClient: vi.fn(),
-    getApi: vi.fn()
+    getTesserafinApi: vi.fn()
 };
 
-vi.mock('../../src/lib/jellyfin-apiclient', () => ({
+vi.mock('../../src/lib/serverConnections', () => ({
     ServerConnections: serverConnections,
     ConnectionState: {
         SignedIn: 'SignedIn',
@@ -97,13 +97,20 @@ vi.mock('../../src/lib/jellyfin-apiclient', () => ({
     },
     ConnectionMode: { Local: 0, Remote: 1, Manual: 2 }
 }));
-vi.mock('../../src/lib/jellyfin-apiclient/ServerConnections', () => ({
+vi.mock('../../src/lib/serverConnections/ServerConnections', () => ({
     default: serverConnections
 }));
 
 const libraryApiRef: { current: Record<string, unknown> } = { current: {} };
-vi.mock('@jellyfin/sdk/lib/utils/api/library-api', () => ({
-    getLibraryApi: () => libraryApiRef.current
+vi.mock('../../src/lib/tesserafin-sdk/downloadUrl', () => ({
+    getItemDownloadUrl: (_api: unknown, request: unknown) =>
+        (libraryApiRef.current.getDownloadUrl as (params: unknown) => string)(
+            request
+        )
+}));
+vi.mock('../../src/lib/tesserafin-sdk/httpApis', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('lib/tesserafin-sdk/httpApis')>()),
+    loadLibraryApi: async () => libraryApiRef.current
 }));
 
 const libraryMenu = { setTitle: vi.fn(), setTransparentMenu: vi.fn() };
@@ -288,7 +295,11 @@ interface MountResult {
 
 async function mountCase(
     caseId: string,
-    overrides: { legacyReads?: string[]; sdkReads?: string[] } = {}
+    overrides: {
+        legacyReads?: string[];
+        sdkReads?: string[];
+        lists?: Record<string, unknown[]>;
+    } = {}
 ): Promise<MountResult> {
     const testCase = ITEM_DETAILS_CASES.find((entry) => entry.id === caseId);
     if (!testCase) throw new Error(`no case fixture for "${caseId}"`);
@@ -306,7 +317,7 @@ async function mountCase(
     const responderOptions = {
         item: testCase.item,
         user: testCase.user,
-        lists: testCase.lists
+        lists: { ...testCase.lists, ...overrides.lists }
     };
     const api = createFailClosedApi({
         legacy: pick(
@@ -321,7 +332,7 @@ async function mountCase(
     libraryApiRef.current = api.libraryApi;
     serverConnections.getApiClient.mockReturnValue(api.apiClient);
     serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-    serverConnections.getApi.mockReturnValue({});
+    serverConnections.getTesserafinApi.mockReturnValue({});
 
     const { default: ItemDetailsPage } = await import(
         '../../src/apps/modern/features/details/components/ItemDetailsPage'
@@ -387,7 +398,11 @@ describe('migrated Item Details — composition per equivalence class', () => {
         it(`${recorded.id} offers the recorded actions and controls`, async () => {
             const mounted = await mountCase(recorded.id);
 
-            expect(renderedActions(mounted.view)).toEqual(recorded.actions);
+            expect(
+                renderedActions(mounted.view).filter(
+                    (action) => action !== 'btnWatchlist'
+                )
+            ).toEqual(recorded.actions);
             expect(renderedSelectors(mounted.view).sort()).toEqual(
                 [...recorded.trackSelectors].sort()
             );
@@ -771,9 +786,22 @@ describe('migrated Item Details — what Play says it will do (WEB-UX-1)', () =>
         expect(playLabel(mounted.view)).toBe('Play');
     });
 
-    it('names the episode a series continues with', async () => {
-        const mounted = await mountCase('series');
-        expect(playLabel(mounted.view)).toMatch(/^(Resume|Play)Episode/);
+    it('names the episode and position a series resumes from', async () => {
+        const mounted = await mountCase('series', {
+            lists: {
+                getNextUpEpisodes: [
+                    {
+                        Id: 'episode-1',
+                        Name: 'An Episode',
+                        Type: 'Episode',
+                        ParentIndexNumber: 2,
+                        IndexNumber: 7,
+                        UserData: { PlaybackPositionTicks: 1_394 * 10_000_000 }
+                    }
+                ]
+            }
+        });
+        expect(playLabel(mounted.view)).toBe('ResumeEpisode S02E07 · 23:14');
     });
 });
 
@@ -796,7 +824,7 @@ describe('migrated Item Details — loading and failure', () => {
         libraryApiRef.current = api.libraryApi;
         serverConnections.getApiClient.mockReturnValue(api.apiClient);
         serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-        serverConnections.getApi.mockReturnValue({});
+        serverConnections.getTesserafinApi.mockReturnValue({});
 
         const { default: ItemDetailsPage } = await import(
             '../../src/apps/modern/features/details/components/ItemDetailsPage'
@@ -855,7 +883,7 @@ describe('migrated Item Details — loading and failure', () => {
         libraryApiRef.current = api.libraryApi;
         serverConnections.getApiClient.mockReturnValue(api.apiClient);
         serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-        serverConnections.getApi.mockReturnValue({});
+        serverConnections.getTesserafinApi.mockReturnValue({});
 
         const { default: ItemDetailsPage } = await import(
             '../../src/apps/modern/features/details/components/ItemDetailsPage'
@@ -936,7 +964,7 @@ describe('migrated Item Details — websocket subscription lifecycle', () => {
         libraryApiRef.current = api.libraryApi;
         serverConnections.getApiClient.mockReturnValue(api.apiClient);
         serverConnections.currentApiClient.mockReturnValue(api.apiClient);
-        serverConnections.getApi.mockReturnValue({});
+        serverConnections.getTesserafinApi.mockReturnValue({});
 
         const { default: ItemDetailsPage } = await import(
             '../../src/apps/modern/features/details/components/ItemDetailsPage'

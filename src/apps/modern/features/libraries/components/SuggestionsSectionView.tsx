@@ -1,6 +1,8 @@
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
-import type { RecommendationDto } from '@jellyfin/sdk/lib/generated-client/models/recommendation-dto';
-import { RecommendationType } from '@jellyfin/sdk/lib/generated-client/models/recommendation-type';
+import {
+    ItemFields,
+    RecommendationType,
+    type RecommendationDto
+} from 'lib/tesserafin-sdk';
 import React, { type FC } from 'react';
 
 import { CardShape } from 'components/cardbuilder/utils/shape';
@@ -28,7 +30,7 @@ const SuggestionsSectionView: FC<SuggestionsSectionViewProps> = ({
     sectionType,
     isMovieRecommendationEnabled = false
 }) => {
-    const { __legacyApiClient__ } = useApi();
+    const { client } = useApi();
     const { isLoading, data: sectionsWithItems } =
         useGetSuggestionSectionsWithItems(parentId, sectionType);
 
@@ -121,7 +123,7 @@ const SuggestionsSectionView: FC<SuggestionsSectionViewProps> = ({
                         centerText: true,
                         cardLayout: false,
                         overlayText: false,
-                        serverId: __legacyApiClient__?.serverId()
+                        serverId: client?.serverId()
                     }}
                 />
             ))}
@@ -145,7 +147,7 @@ const SuggestionsSectionView: FC<SuggestionsSectionViewProps> = ({
                         showTitle: true,
                         centerText: true,
                         cardLayout: false,
-                        serverId: __legacyApiClient__?.serverId()
+                        serverId: client?.serverId()
                     }}
                 />
             ))}

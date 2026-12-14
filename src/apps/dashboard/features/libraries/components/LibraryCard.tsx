@@ -1,5 +1,9 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import type { VirtualFolderInfo } from '@jellyfin/sdk/lib/generated-client/models/virtual-folder-info';
+import {
+    getItemImageUrl,
+    ImageType,
+    type VirtualFolderInfo
+} from 'lib/tesserafin-sdk';
 import BaseCard from 'apps/dashboard/components/BaseCard';
 import getCollectionTypeOptions from '../utils/collectionTypeOptions';
 import globalize from 'lib/globalize';
@@ -16,15 +20,13 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListItemText from '@mui/material/ListItemText';
 import imageeditor from 'components/imageeditor/imageeditor';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import InputDialog from 'components/InputDialog';
 import { useRenameVirtualFolder } from '../api/useRenameVirtualFolder';
 import RefreshDialog from 'components/refreshdialog/refreshdialog';
 import ConfirmDialog from 'components/ConfirmDialog';
 import { useRemoveVirtualFolder } from '../api/useRemoveVirtualFolder';
-import { getImageApi } from '@jellyfin/sdk/lib/utils/api/image-api';
 import { useApi } from 'hooks/useApi';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
 import dom from 'utils/dom';
 import { invalidateVirtualFolders } from '../api/invalidateVirtualFolders';
 
@@ -47,7 +49,8 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
     const imageUrl = useMemo(() => {
         if (virtualFolder.PrimaryImageItemId && virtualFolder.ItemId && api) {
             const dpr = window?.devicePixelRatio || 1;
-            return getImageApi(api).getItemImageUrlById(
+            return getItemImageUrl(
+                api,
                 virtualFolder.ItemId,
                 ImageType.Primary,
                 {

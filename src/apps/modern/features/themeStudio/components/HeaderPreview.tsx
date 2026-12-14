@@ -1,6 +1,5 @@
 import Cast from '@mui/icons-material/Cast';
 import CastConnected from '@mui/icons-material/CastConnected';
-import Groups from '@mui/icons-material/Groups';
 import HomeIcon from '@mui/icons-material/Home';
 import SearchIcon from '@mui/icons-material/Search';
 import AppBar from '@mui/material/AppBar';
@@ -9,17 +8,14 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
-import React, { type FC, type ReactNode } from 'react';
+import React, { type FC } from 'react';
 
 import { headerBarProps } from 'components/OffsetAppBar';
 import HeaderActionButton from 'components/toolbar/HeaderActionButton';
 import { HeaderBrand } from 'components/toolbar/HeaderBrand';
-import HeaderMoreMenu from 'components/toolbar/HeaderMoreMenu';
 import HeaderRow from 'components/toolbar/HeaderRow';
 import {
-    arrangeHeaderActions,
     effectiveHeader,
-    type HeaderActionId,
     type ResolvedHeader
 } from 'themes/platform/headerRecipe';
 
@@ -27,7 +23,6 @@ import {
 const SAMPLE_SERVER = 'Médiathèque du salon de Marguerite';
 const SAMPLE_DESTINATIONS = ['Films', 'Séries', 'Musique'];
 const SAMPLE_REMOTE_DEVICE = 'Living room TV';
-const AVAILABLE: HeaderActionId[] = ['syncPlay', 'cast', 'search'];
 
 const noop = () => undefined;
 
@@ -40,21 +35,8 @@ const PreviewBar: FC<{
     overlap: boolean;
 }> = ({ header, state, labelled, centered, overlap }) => {
     const remoteActive = state === 'scrolled';
-    const { bar, more } = arrangeHeaderActions(
-        AVAILABLE,
-        header.actions.grouping,
-        remoteActive
-    );
-    const slot: Record<string, ReactNode> = {
-        syncPlay: (
-            <HeaderActionButton
-                key='syncPlay'
-                label='SyncPlay'
-                labelled={labelled}
-                icon={<Groups />}
-            />
-        ),
-        cast: remoteActive ? (
+    const actions = [
+        remoteActive ? (
             <Button
                 key='cast'
                 color='inherit'
@@ -72,27 +54,13 @@ const PreviewBar: FC<{
                 icon={<Cast />}
             />
         ),
-        search: (
-            <HeaderActionButton
-                key='search'
-                label='Search'
-                labelled={labelled}
-                icon={<SearchIcon />}
-            />
-        ),
-        more: (
-            <HeaderMoreMenu
-                key='more'
-                labelled={labelled}
-                items={more.map((id) => ({
-                    id,
-                    label: id === 'syncPlay' ? 'SyncPlay' : 'Cast',
-                    icon: id === 'syncPlay' ? <Groups /> : <Cast />,
-                    onSelect: noop
-                }))}
-            />
-        )
-    };
+        <HeaderActionButton
+            key='search'
+            label='Search'
+            labelled={labelled}
+            icon={<SearchIcon />}
+        />
+    ];
     const destinations = (
         <nav
             className='rf-app-topnav'
@@ -158,7 +126,7 @@ const PreviewBar: FC<{
                         alwaysWrap
                         layout={centered ? 'centered' : 'start'}
                         center={centered ? destinations : undefined}
-                        actions={bar.map((id) => slot[id])}
+                        actions={actions}
                         account={
                             <IconButton
                                 size='large'
@@ -195,12 +163,11 @@ const PreviewBar: FC<{
 /**
  * The application header, drawn by the Theme Studio from the product's own pieces (THEME-B1/B2
  * §8): the same `HeaderRow` arranging it, the same `headerBarProps` material, `HeaderBrand`,
- * `rf-app-topnav` destinations, `HeaderActionButton`s and "More" menu, and the same
- * `arrangeHeaderActions` / `effectiveHeader` rules — fed with sample data instead of the session.
+ * `rf-app-topnav` destinations, `HeaderActionButton`s, and the same
+ * `effectiveHeader` rules — fed with sample data instead of the session.
  *
- * Drawn at rest and scrolled, as a wide window. The resting bar shows no remote session, so
- * `overflow` gathers SyncPlay and Cast; the scrolled one shows an active session, which stays in the
- * bar. Under `overlap: hero` the resting bar stands over a sample artwork with the renderer's scrim.
+ * Drawn at rest and scrolled, as a wide window. The resting bar shows no remote session; the
+ * scrolled one shows an active session. Under `overlap: hero` the resting bar stands over a sample artwork with the renderer's scrim.
  */
 export const HeaderPreview: FC<{ header: ResolvedHeader }> = ({ header }) => {
     const { layout, labels, overlap } = effectiveHeader(header, {

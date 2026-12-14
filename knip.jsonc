@@ -1,0 +1,43 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    // Diagnostic inventory only (`npm run inventory:knip`); not a CI gate.
+    // Webpack loads whole directories through template-literal imports, which knip
+    // cannot follow: those directories are declared as entries below. A file inside
+    // them is therefore never reported, even when no route or loader names it.
+    "entry": [
+        "src/index.jsx",
+        // components/viewManager/ViewManagerPage.tsx
+        "src/apps/{dashboard,wizard,legacy}/controllers/**/*.{js,ts,tsx}",
+        // components/router/AsyncRoute.tsx
+        "src/apps/{dashboard,modern,legacy}/routes/**/*.{js,ts,tsx}",
+        // components/pluginManager.js
+        "src/plugins/*/plugin.{js,ts}",
+        // apps/dashboard/controllers/livetvguideprovider.js
+        "src/components/tvproviders/*.js",
+        "scripts/**/*.{js,mjs,ts}",
+        "ci/**/*.mjs",
+        "tesserafin-design/scripts/**/*.mjs",
+        "tests/**/*.{js,mjs,ts,tsx}"
+    ],
+    "project": [
+        "src/**/*.{js,jsx,ts,tsx,mjs}",
+        "scripts/**/*.{js,mjs,ts}",
+        "ci/**/*.mjs",
+        "tests/**/*.{js,mjs,ts,tsx}"
+    ],
+    "ignoreDependencies": [
+        // Imported from SCSS (src/styles/noto-sans/*.scss, fonts.figtree.scss), which knip does not parse.
+        "@fontsource/.+",
+        // Pinned directly so browserslist data stays fresh; consumed by browserslist, not imported.
+        "caniuse-lite"
+    ],
+    "webpack": {
+        "config": ["webpack.*.js"]
+    },
+    "playwright": {
+        "config": ["playwright.config.ts", "playwright.*.config.ts"]
+    },
+    "vitest": {
+        "config": ["vite.config.ts"]
+    }
+}

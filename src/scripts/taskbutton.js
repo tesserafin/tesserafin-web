@@ -1,6 +1,6 @@
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
-import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
+import { ServerConnections } from 'lib/serverConnections';
+import { ServerMessageType } from 'lib/tesserafin-sdk/serverMessages';
 
 import 'elements/emby-button/emby-button';
 
@@ -90,9 +90,9 @@ function taskbutton(options) {
     const serverId = ServerConnections.currentApiClient()?.serverId() || '';
 
     function subscribe() {
-        const api = ServerConnections.getApi(serverId);
+        const api = ServerConnections.getTesserafinApi(serverId);
         return api.subscribe(
-            [OutboundWebSocketMessageType.ScheduledTasksInfo],
+            [ServerMessageType.ScheduledTasksInfo],
             onScheduledTasksUpdate
         );
     }

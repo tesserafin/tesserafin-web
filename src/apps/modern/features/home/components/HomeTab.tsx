@@ -19,6 +19,7 @@ import {
 
 import { useLatestMedia } from '../api/useLatestMedia';
 import { useNextUp } from '../api/useNextUp';
+import { usePersonalLibraryUpdate } from '../api/usePersonalLibrary';
 import { useResumeItems } from '../api/useResumeItems';
 import { useUserViews } from '../api/useUserViews';
 import {
@@ -71,7 +72,7 @@ const LatestMediaSection: FC<LatestMediaSectionProps> = ({
     density,
     hidden
 }) => {
-    const { __legacyApiClient__ } = useApi();
+    const { client } = useApi();
     const query = useLatestMedia(view.Id ?? undefined);
     const cardOptions = useMemo(
         () => getLatestMediaCardOptions(view.CollectionType),
@@ -99,13 +100,11 @@ const LatestMediaSection: FC<LatestMediaSectionProps> = ({
                 titleLang={title.langAttribute}
                 density={density}
             >
-                {toMediaCardPropsArray(
-                    query.data,
-                    __legacyApiClient__,
-                    cardOptions
-                ).map((cardProps) => (
-                    <MediaCard key={cardProps.href} {...cardProps} />
-                ))}
+                {toMediaCardPropsArray(query.data, client, cardOptions).map(
+                    (cardProps) => (
+                        <MediaCard key={cardProps.href} {...cardProps} />
+                    )
+                )}
             </MediaShelf>
         </HomeSection>
     );
@@ -146,7 +145,7 @@ const openLibrarySettings = () => {
  * Theme Studio must not offer a control that only moves in its preview.
  */
 const HomeTab: FC = () => {
-    const { __legacyApiClient__, user } = useApi();
+    const { client, user } = useApi();
     const isAdministrator = !!user?.Policy?.IsAdministrator;
 
     /*
@@ -155,6 +154,7 @@ const HomeTab: FC = () => {
      */
     const userViewsQuery = useUserViews();
     const resumeQuery = useResumeItems();
+    const updatePersonalLibrary = usePersonalLibraryUpdate();
     const nextUpQuery = useNextUp();
 
     const homeRecipe = usePresentation().page.home;
@@ -186,7 +186,7 @@ const HomeTab: FC = () => {
                         key='hero'
                         resumeItems={resumeQuery.data?.Items}
                         nextUpItems={nextUpQuery.data?.Items}
-                        apiClient={__legacyApiClient__}
+                        apiClient={client}
                         ambient={homeRecipe.backdrop === 'ambient'}
                     />
                 );
@@ -225,7 +225,7 @@ const HomeTab: FC = () => {
                             {(userViews ?? []).map((view) => {
                                 const cardProps = toMediaCardProps(
                                     view,
-                                    __legacyApiClient__,
+                                    client,
                                     MY_MEDIA_OPTIONS
                                 );
                                 // A library with no artwork drew an empty tile: show what it
@@ -263,16 +263,51 @@ const HomeTab: FC = () => {
                             titleLang={continueWatchingTitle.langAttribute}
                             density={density}
                         >
-                            {toMediaCardPropsArray(
-                                resumeQuery.data?.Items,
-                                __legacyApiClient__,
-                                CONTINUE_WATCHING_OPTIONS
-                            ).map((cardProps) => (
-                                <MediaCard
-                                    key={cardProps.href}
-                                    {...cardProps}
-                                />
-                            ))}
+                            {(resumeQuery.data?.Items ?? []).map((item) => {
+                                const card = toMediaCardProps(
+                                    item,
+                                    client,
+                                    CONTINUE_WATCHING_OPTIONS
+                                );
+                                const { Id: itemId } = item;
+                                if (!card || !itemId) return null;
+                                return (
+                                    <MediaCard
+                                        key={itemId}
+                                        {...card}
+                                        actions={[
+                                            ...(card.actions ?? []),
+                                            {
+                                                id: 'dismiss-resume',
+                                                label: globalize.translate(
+                                                    'DismissContinueWatching'
+                                                ),
+                                                icon: (
+                                                    <span
+                                                        className='material-icons'
+                                                        aria-hidden
+                                                    >
+                                                        close
+                                                    </span>
+                                                ),
+                                                onClick: () => {
+                                                    if (
+                                                        !updatePersonalLibrary.isPending
+                                                    )
+                                                        updatePersonalLibrary.mutate(
+                                                            {
+                                                                itemId,
+                                                                patch: {
+                                                                    IsResumeDismissed: true
+                                                                }
+                                                            }
+                                                        );
+                                                }
+                                            }
+                                        ]}
+                                    />
+                                );
+                            })}
                         </MediaShelf>
                     </HomeSection>
                 );
@@ -296,7 +331,7 @@ const HomeTab: FC = () => {
                         >
                             {toMediaCardPropsArray(
                                 nextUpQuery.data?.Items,
-                                __legacyApiClient__,
+                                client,
                                 NEXT_UP_OPTIONS
                             ).map((cardProps) => (
                                 <MediaCard

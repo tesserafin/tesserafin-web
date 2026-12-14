@@ -1,23 +1,25 @@
+import {
+    loadArtistApi,
+    loadFilterApi,
+    loadGenreApi,
+    loadLibraryApi,
+    loadLiveTvApi,
+    loadPersonApi,
+    loadPlaylistApi,
+    loadShowApi,
+    loadStudioApi,
+    loadUserDataApi
+} from 'lib/tesserafin-sdk/httpApis';
 import type { AxiosRequestConfig } from 'axios';
-import type { LibraryApiGetItemsRequest } from '@jellyfin/sdk/lib/generated-client/api/library-api';
-import type { PlaylistApiMoveItemRequest } from '@jellyfin/sdk/lib/generated-client/api/playlist-api';
-import type { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
-import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter';
-import { PersonKind } from '@jellyfin/sdk/lib/generated-client/models/person-kind';
-import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
-import { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order';
-import { getArtistApi } from '@jellyfin/sdk/lib/utils/api/artist-api';
-import { getFilterApi } from '@jellyfin/sdk/lib/utils/api/filter-api';
-import { getGenreApi } from '@jellyfin/sdk/lib/utils/api/genre-api';
-import { getPersonApi } from '@jellyfin/sdk/lib/utils/api/person-api';
-import { getStudioApi } from '@jellyfin/sdk/lib/utils/api/studio-api';
-import { getShowApi } from '@jellyfin/sdk/lib/utils/api/show-api';
-import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
-import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
-import { getLiveTvApi } from '@jellyfin/sdk/lib/utils/api/live-tv-api';
-import { getUserDataApi } from '@jellyfin/sdk/lib/utils/api/user-data-api';
+import type { LibraryApiGetItemsRequest } from 'lib/tesserafin-sdk/generated/api/library-api';
+import type { PlaylistApiMoveItemRequest } from 'lib/tesserafin-sdk/generated/api/playlist-api';
+import type { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
+import { ItemFilter } from 'lib/tesserafin-sdk/generated/models/item-filter';
+import { PersonKind } from 'lib/tesserafin-sdk/generated/models/person-kind';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import { SortOrder } from 'lib/tesserafin-sdk/generated/models/sort-order';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import datetime from 'scripts/datetime';
 import globalize from 'lib/globalize';
@@ -49,7 +51,8 @@ const fetchGetItems = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
-        const response = await getLibraryApi(api).getItems(
+        const libraryApi = await loadLibraryApi(api);
+        const response = await libraryApi.getItems(
             {
                 userId: user.Id,
                 ...parametersOptions
@@ -92,7 +95,8 @@ const fetchGetGenres = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
-        const response = await getGenreApi(api).getGenres(
+        const genreApi = await loadGenreApi(api);
+        const response = await genreApi.getGenres(
             {
                 userId: user.Id,
                 sortBy: [ItemSortBy.SortName],
@@ -127,7 +131,8 @@ const fetchGetStudios = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
-        const response = await getStudioApi(api).getStudios(
+        const studioApi = await loadStudioApi(api);
+        const response = await studioApi.getStudios(
             {
                 userId: user.Id,
                 includeItemTypes: itemType,
@@ -167,7 +172,8 @@ const fetchGetQueryFiltersLegacy = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
-        const response = await getFilterApi(api).getQueryFiltersLegacy(
+        const filterApi = await loadFilterApi(api);
+        const response = await filterApi.getQueryFiltersLegacy(
             {
                 userId: user.Id,
                 parentId: parentId ?? undefined,
@@ -215,7 +221,8 @@ const fetchGetItemsViewByType = async (
         let response;
         switch (viewType) {
             case LibraryTab.AlbumArtists: {
-                response = await getArtistApi(api).getAlbumArtists(
+                const artistApi = await loadArtistApi(api);
+                response = await artistApi.getAlbumArtists(
                     {
                         userId: user.Id,
                         parentId: parentId ?? undefined,
@@ -239,7 +246,8 @@ const fetchGetItemsViewByType = async (
                 break;
             }
             case LibraryTab.Artists: {
-                response = await getArtistApi(api).getArtists(
+                const artistApi = await loadArtistApi(api);
+                response = await artistApi.getArtists(
                     {
                         userId: user.Id,
                         parentId: parentId ?? undefined,
@@ -263,7 +271,8 @@ const fetchGetItemsViewByType = async (
                 break;
             }
             case LibraryTab.Authors: {
-                response = await getPersonApi(api).getPersons(
+                const personApi = await loadPersonApi(api);
+                response = await personApi.getPersons(
                     {
                         userId: user.Id,
                         parentId: parentId ?? undefined,
@@ -284,8 +293,9 @@ const fetchGetItemsViewByType = async (
                 );
                 break;
             }
-            case LibraryTab.Studios:
-                response = await getStudioApi(api).getStudios(
+            case LibraryTab.Studios: {
+                const studioApi = await loadStudioApi(api);
+                response = await studioApi.getStudios(
                     {
                         userId: user.Id,
                         parentId: parentId ?? undefined,
@@ -302,8 +312,10 @@ const fetchGetItemsViewByType = async (
                     }
                 );
                 break;
+            }
             case LibraryTab.Channels: {
-                response = await getLiveTvApi(api).getLiveTvChannels(
+                const liveTvApi = await loadLiveTvApi(api);
+                response = await liveTvApi.getLiveTvChannels(
                     {
                         userId: user.Id,
                         fields: [ItemFields.PrimaryImageAspectRatio],
@@ -318,7 +330,8 @@ const fetchGetItemsViewByType = async (
                 break;
             }
             case LibraryTab.Folders: {
-                response = await getLibraryApi(api).getItems(
+                const libraryApi = await loadLibraryApi(api);
+                response = await libraryApi.getItems(
                     {
                         userId: user.Id,
                         recursive: false,
@@ -346,8 +359,9 @@ const fetchGetItemsViewByType = async (
                 );
                 break;
             }
-            case LibraryTab.SeriesTimers:
-                response = await getLiveTvApi(api).getSeriesTimers(
+            case LibraryTab.SeriesTimers: {
+                const liveTvApi = await loadLiveTvApi(api);
+                response = await liveTvApi.getSeriesTimers(
                     {
                         sortBy: 'SortName',
                         sortOrder: SortOrder.Ascending
@@ -357,8 +371,10 @@ const fetchGetItemsViewByType = async (
                     }
                 );
                 break;
+            }
             default: {
-                response = await getLibraryApi(api).getItems(
+                const libraryApi = await loadLibraryApi(api);
+                response = await libraryApi.getItems(
                     {
                         userId: user.Id,
                         recursive: true,
@@ -458,7 +474,8 @@ const fetchPlaylistsMoveItem = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
-        const response = await getPlaylistApi(api).moveItem({
+        const playlistApi = await loadPlaylistApi(api);
+        const response = await playlistApi.moveItem({
             ...requestParameters
         });
         return response.data;
@@ -528,7 +545,8 @@ const fetchGetGroupsUpcomingEpisodes = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
-        const response = await getShowApi(api).getUpcomingEpisodes(
+        const showApi = await loadShowApi(api);
+        const response = await showApi.getUpcomingEpisodes(
             {
                 userId: user.Id,
                 limit: 25,
@@ -573,14 +591,15 @@ const fetchUpdateFavoriteStatus = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
+        const userDataApi = await loadUserDataApi(api);
         if (isFavorite) {
-            const response = await getUserDataApi(api).unmarkFavoriteItem({
+            const response = await userDataApi.unmarkFavoriteItem({
                 userId: user.Id,
                 itemId: itemId
             });
             return response.data.IsFavorite;
         } else {
-            const response = await getUserDataApi(api).markFavoriteItem({
+            const response = await userDataApi.markFavoriteItem({
                 userId: user.Id,
                 itemId: itemId
             });
@@ -609,14 +628,15 @@ const fetchUpdatePlayedState = async (
 ) => {
     const { api, user } = currentApi;
     if (api && user?.Id) {
+        const userDataApi = await loadUserDataApi(api);
         if (isPlayed) {
-            const response = await getUserDataApi(api).markUnplayedItem({
+            const response = await userDataApi.markUnplayedItem({
                 userId: user.Id,
                 itemId: itemId
             });
             return response.data.Played;
         } else {
-            const response = await getUserDataApi(api).markPlayedItem({
+            const response = await userDataApi.markPlayedItem({
                 userId: user.Id,
                 itemId: itemId
             });
@@ -702,7 +722,8 @@ const fetchGetTimers = async (
 ) => {
     const { api } = currentApi;
     if (api) {
-        const response = await getLiveTvApi(api).getTimers(
+        const liveTvApi = await loadLiveTvApi(api);
+        const response = await liveTvApi.getTimers(
             {
                 isActive: false,
                 isScheduled: true
@@ -745,8 +766,9 @@ const fetchGetSectionItems = async (
         let response;
         switch (section.apiMethod) {
             case SectionApiMethod.RecommendedPrograms: {
+                const liveTvApi = await loadLiveTvApi(api);
                 response = (
-                    await getLiveTvApi(api).getRecommendedPrograms(
+                    await liveTvApi.getRecommendedPrograms(
                         {
                             userId: user.Id,
                             limit: 12,
@@ -772,8 +794,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             case SectionApiMethod.LiveTvPrograms: {
+                const liveTvApi = await loadLiveTvApi(api);
                 response = (
-                    await getLiveTvApi(api).getLiveTvPrograms(
+                    await liveTvApi.getLiveTvPrograms(
                         {
                             userId: user.Id,
                             limit: 12,
@@ -798,8 +821,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             case SectionApiMethod.Recordings: {
+                const liveTvApi = await loadLiveTvApi(api);
                 response = (
-                    await getLiveTvApi(api).getRecordings(
+                    await liveTvApi.getRecordings(
                         {
                             userId: user.Id,
                             enableImageTypes: [
@@ -822,8 +846,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             case SectionApiMethod.RecordingFolders: {
+                const liveTvApi = await loadLiveTvApi(api);
                 response = (
-                    await getLiveTvApi(api).getRecordingFolders(
+                    await liveTvApi.getRecordingFolders(
                         {
                             userId: user.Id
                         },
@@ -835,8 +860,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             case SectionApiMethod.NextUp: {
+                const showApi = await loadShowApi(api);
                 response = (
-                    await getShowApi(api).getNextUp(
+                    await showApi.getNextUp(
                         {
                             userId: user.Id,
                             limit: 25,
@@ -862,8 +888,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             case SectionApiMethod.ResumeItems: {
+                const libraryApi = await loadLibraryApi(api);
                 response = (
-                    await getLibraryApi(api).getResumeItems(
+                    await libraryApi.getResumeItems(
                         {
                             userId: user.Id,
                             parentId: parentId ?? undefined,
@@ -888,8 +915,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             case SectionApiMethod.LatestMedia: {
+                const libraryApi = await loadLibraryApi(api);
                 response = (
-                    await getLibraryApi(api).getLatestMedia(
+                    await libraryApi.getLatestMedia(
                         {
                             userId: user.Id,
                             fields: [
@@ -912,8 +940,9 @@ const fetchGetSectionItems = async (
                 break;
             }
             default: {
+                const libraryApi = await loadLibraryApi(api);
                 response = (
-                    await getLibraryApi(api).getItems(
+                    await libraryApi.getItems(
                         {
                             userId: user.Id,
                             parentId: parentId ?? undefined,

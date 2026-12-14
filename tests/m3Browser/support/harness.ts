@@ -39,7 +39,11 @@ export async function openUserStep(page: Page): Promise<void> {
 }
 
 export async function openPacksStep(page: Page): Promise<void> {
-    await page.goto('/#/wizard/packs');
+    if (new URL(page.url()).hash === '#/wizard/library') {
+        await page.locator('#wizardLibraryPage .button-submit').click();
+    } else {
+        await page.goto('/#/wizard/packs');
+    }
     await page.waitForSelector(`${PACKS_PAGE} .wizardPackRow`, {
         timeout: 45_000
     });

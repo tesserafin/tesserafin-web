@@ -1,9 +1,10 @@
 /**
  * #153-A1 — a direct-play VIDEO capability must die with its play session too.
  *
- * `audioRevocation.spec.ts` proves the contract for `/Audio/{id}/universal`. This file asks the
- * same question of the family the rest of the suite already exercises, `/Videos/{id}/stream`,
- * because the two are built by different code with different play-session plumbing:
+ * `audioRevocation.spec.ts` proved the contract for `/Audio/{id}/universal` until every local audio
+ * item moved onto Playback/Sessions (consolidation step 1). This file asks the same question of
+ * the video family, `/Videos/{id}/stream`, because the two were built by different code with
+ * different play-session plumbing:
  *
  *   * the audio url is built by `getAudioStreamUrl`, which invents the play session and puts it in
  *     the url as `PlaySessionId`;
@@ -73,14 +74,24 @@ test.describe('#153-A1 direct-play video revocation', () => {
 
         page.on('response', async (response) => {
             const url = response.url();
-            if (!/\/videos\/[^/]+\/stream/i.test(url)) return;
+            // A film's direct play is served by its Playback/Sessions file route since consolidation
+            // step 1 (tesserafin#129); other direct plays still use /Videos/{id}/stream.
+            if (
+                !/\/videos\/[^/]+\/stream|\/playback\/sessions\/[^/]+\/file/i.test(
+                    url
+                )
+            )
+                return;
             if (firstUrl === null) {
                 firstUrl = url;
                 redactedFirst = redact(url);
                 try {
-                    urlPlaySessionId = new URL(url).searchParams.get(
-                        'PlaySessionId'
-                    );
+                    // `/Videos/{id}/stream` names it `PlaySessionId`; the session file route,
+                    // `playSessionId` (its query binding). Same value either way.
+                    const params = new URL(url).searchParams;
+                    urlPlaySessionId =
+                        params.get('PlaySessionId') ??
+                        params.get('playSessionId');
                 } catch {
                     urlPlaySessionId = null;
                 }

@@ -32,9 +32,9 @@ export const getNextUpQuery = (
 
 /** Hook for fetching "à suivre" episodes on the home page. */
 export const useNextUp = () => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     return useQuery(
-        getNextUpQuery(reefinApi, {
+        getNextUpQuery(api, {
             userId: user?.Id,
             limit: NEXT_UP_LIMIT,
             // A part-watched episode is already in Continue Watching. Listing it again here put

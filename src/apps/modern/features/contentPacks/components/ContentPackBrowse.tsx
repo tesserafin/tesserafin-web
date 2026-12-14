@@ -157,7 +157,7 @@ const ContentPackItems: FC<ContentPackItemsProps> = ({
 const ContentPackBrowse: FC = () => {
     const { packId } = useParams<{ packId: string }>();
     const [searchParams, setSearchParams] = useSearchParams();
-    const { __legacyApiClient__: apiClient } = useApi();
+    const { client: apiClient } = useApi();
     const presentation = usePresentation();
 
     const page = parsePage(searchParams.get('page'));

@@ -19,7 +19,7 @@ import 'elements/emby-button/emby-button';
 import Dashboard from 'utils/dashboard';
 import alert from 'components/alert';
 import { getDefaultBackgroundClass } from 'components/cardbuilder/utils/builder';
-import { ConnectionState, ServerConnections } from 'lib/jellyfin-apiclient';
+import { ConnectionState, ServerConnections } from 'lib/serverConnections';
 
 const enableFocusTransform = !browser.slow && !browser.edge;
 

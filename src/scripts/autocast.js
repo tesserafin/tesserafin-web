@@ -1,7 +1,7 @@
 import { debug } from 'utils/debug';
 
 import { playbackManager } from 'components/playback/playbackmanager';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Events from 'utils/events.ts';
 
 export function enable(enabled) {
@@ -34,7 +34,7 @@ function onOpen() {
     debug('[autocast] initializing cast player', playerId);
 
     playbackManager
-        .getTargets({ enableDiscovery: playerId === 'Google Cast' })
+        .getTargets({ enableDiscovery: false })
         .then(function (targets) {
             debug('[autocast] playback target count', targets.length);
 

@@ -1,4 +1,4 @@
-import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
+import { MediaType } from 'lib/tesserafin-sdk/generated/models/media-type';
 
 import type { ItemDto } from 'types/base/models/item-dto';
 

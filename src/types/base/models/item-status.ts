@@ -1,5 +1,5 @@
-import { RecordingStatus } from '@jellyfin/sdk/lib/generated-client/models/recording-status';
-import { SeriesStatus } from '@jellyfin/sdk/lib/generated-client/models/series-status';
+import { RecordingStatus } from 'lib/tesserafin-sdk/generated/models/recording-status';
+import { SeriesStatus } from 'lib/tesserafin-sdk/generated/models/series-status';
 
 export const ItemStatus = {
     ...RecordingStatus,

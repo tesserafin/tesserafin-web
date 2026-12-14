@@ -33,7 +33,6 @@ const getUrlParams = (
     return params;
 };
 
-/** Search is never moved into "More" (THEME-B2 §3.5); only its label is the recipe's. */
 const SearchButton: FC<{ labelled?: boolean }> = ({ labelled }) => {
     const location = useLocation();
     const [searchParams] = useSearchParams();

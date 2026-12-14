@@ -1,4 +1,4 @@
-import type { MediaSourceInfo } from '@jellyfin/sdk/lib/generated-client';
+import type { MediaSourceInfo } from 'lib/tesserafin-sdk/generated/models';
 
 /**
  * Checks if the media source is an HLS stream.

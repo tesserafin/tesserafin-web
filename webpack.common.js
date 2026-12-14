@@ -206,7 +206,6 @@ const config = {
                         __dirname,
                         'node_modules/@jellyfin/libass-wasm'
                     ),
-                    path.resolve(__dirname, 'node_modules/@jellyfin/sdk'),
                     path.resolve(__dirname, 'node_modules/@mui/base'),
                     path.resolve(__dirname, 'node_modules/@mui/lab'),
                     path.resolve(__dirname, 'node_modules/@mui/material'),

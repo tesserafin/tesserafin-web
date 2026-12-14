@@ -1,5 +1,5 @@
 import loading from 'components/loading/loading';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import Dashboard from 'utils/dashboard';
 import dom from 'utils/dom';
 import { deriveMetadataCountry } from 'apps/wizard/utils/metadataCountry';

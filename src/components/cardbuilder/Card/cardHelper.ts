@@ -1,8 +1,8 @@
-import { Api } from '@jellyfin/sdk';
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
-import type { BaseItemPerson } from '@jellyfin/sdk/lib/generated-client/models/base-item-person';
-import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
-import { getImageApi } from '@jellyfin/sdk/lib/utils/api/image-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
+import type { BaseItemPerson } from 'lib/tesserafin-sdk/generated/models/base-item-person';
+import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
+import { getItemImageUrl } from 'lib/tesserafin-sdk/imageUrl';
 
 import { appRouter } from 'components/router/appRouter';
 import layoutManager from 'components/layoutManager';
@@ -26,7 +26,7 @@ import type { DataAttributes } from 'types/dataAttributes';
 
 export function getCardLogoUrl(
     item: ItemDto,
-    api: Api | undefined,
+    api: TesserafinApi | undefined,
     cardOptions: CardOptions
 ) {
     let imgType;
@@ -50,7 +50,7 @@ export function getCardLogoUrl(
     }
 
     if (api && imgTag && imgType && itemId) {
-        const response = getImageApi(api).getItemImageUrlById(itemId, imgType, {
+        const response = getItemImageUrl(api, itemId, imgType, {
             height: logoHeight,
             tag: imgTag
         });

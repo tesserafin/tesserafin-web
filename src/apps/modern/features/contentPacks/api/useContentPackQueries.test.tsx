@@ -21,7 +21,7 @@ import {
 
 vi.stubGlobal('__WEBPACK_SERVE__', false);
 
-const apiState: { reefinApi?: unknown; user?: { Id?: string } } = {};
+const apiState: { api?: unknown; user?: { Id?: string } } = {};
 vi.mock('hooks/useApi', () => ({ useApi: () => apiState }));
 
 const adapter = {
@@ -54,7 +54,7 @@ const SERVER_ORDER: ContentPackDto[] = [
 ];
 
 beforeEach(() => {
-    apiState.reefinApi = {};
+    apiState.api = {};
     apiState.user = { Id: 'user-1' };
     adapter.fetchContentPacks.mockResolvedValue(SERVER_ORDER);
     adapter.fetchContentPack.mockResolvedValue({
@@ -89,11 +89,11 @@ const observe = async <T,>(useHook: () => T): Promise<{ latest: () => T }> => {
 
 describe('nothing is requested before the state it needs exists', () => {
     it('holds the pack list until there is an api client and a user', async () => {
-        apiState.reefinApi = undefined;
+        apiState.api = undefined;
         await observe(() => queries.useContentPacks());
         expect(adapter.fetchContentPacks).not.toHaveBeenCalled();
 
-        apiState.reefinApi = {};
+        apiState.api = {};
         apiState.user = {};
         await observe(() => queries.useContentPacks());
         expect(adapter.fetchContentPacks).not.toHaveBeenCalled();

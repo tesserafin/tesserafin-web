@@ -104,9 +104,9 @@ vi.mock('hooks/useFetchItems', () => ({
 
 vi.mock('hooks/useApi', () => ({
     useApi: () => ({
-        reefinApi: { axiosInstance: {} },
+        api: { axiosInstance: {} },
         user: { Id: 'user-1' },
-        __legacyApiClient__: {
+        client: {
             getImageUrl: (itemId: string) => `/image/${itemId}`,
             serverId: () => 'server-1'
         }

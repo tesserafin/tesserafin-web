@@ -3,7 +3,7 @@ import escapeHtml from 'escape-html';
 import { AppFeature } from 'constants/appFeature';
 import { PluginType } from 'constants/pluginType';
 import { getUserQuery, QUERY_KEY as USER_QUERY_KEY } from 'hooks/api/useUser';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import { queryClient } from 'utils/query/queryClient';
 
@@ -460,7 +460,7 @@ class DisplaySettings {
         loading.show();
 
         const userId = self.options.userId;
-        const api = ServerConnections.getApi(self.options.serverId);
+        const api = ServerConnections.getTesserafinApi(self.options.serverId);
         const apiClient = ServerConnections.getApiClient(self.options.serverId);
         const userSettings = self.options.userSettings;
 

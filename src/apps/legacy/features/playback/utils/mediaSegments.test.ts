@@ -1,5 +1,5 @@
-import type { MediaSegmentDto } from '@jellyfin/sdk/lib/generated-client/models/media-segment-dto';
-import { MediaSegmentType } from '@jellyfin/sdk/lib/generated-client/models/media-segment-type';
+import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
+import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
 import { describe, expect, it } from 'vitest';
 
 import { findCurrentSegment } from './mediaSegments';

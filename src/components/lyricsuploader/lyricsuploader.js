@@ -1,5 +1,4 @@
 import escapeHtml from 'escape-html';
-import { getLyricApi } from '@jellyfin/sdk/lib/utils/api/lyric-api';
 
 import dialogHelper from '../../components/dialogHelper/dialogHelper';
 import dom from '../../utils/dom';
@@ -7,7 +6,7 @@ import loading from '../../components/loading/loading';
 import scrollHelper from '../../scripts/scrollHelper';
 import layoutManager from '../layoutManager';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 import template from './lyricsuploader.template.html';
 import toast from '../toast/toast';
 import '../../elements/emby-button/emby-button';
@@ -15,6 +14,7 @@ import '../../elements/emby-select/emby-select';
 import '../formdialog.scss';
 import './lyricsuploader.scss';
 import { readFileAsText } from 'utils/file';
+import { getLyricApi } from 'utils/lyricApi';
 
 let currentItemId;
 let currentServerId;
@@ -91,7 +91,7 @@ async function onSubmit(e) {
     loading.show();
     const dlg = dom.parentWithClass(this, 'dialog');
 
-    const api = ServerConnections.getApi(currentServerId);
+    const api = ServerConnections.getTesserafinApi(currentServerId);
     const data = await readFileAsText(file);
 
     getLyricApi(api)

@@ -1,4 +1,4 @@
-import { getAuthenticationApi } from '@jellyfin/sdk/lib/utils/api/authentication-api';
+import { loadAuthenticationApi } from 'lib/tesserafin-sdk/httpApis';
 import React, { FC, FormEvent, useCallback, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
@@ -51,11 +51,13 @@ const QuickConnectPage: FC = () => {
                 userId
             );
 
-            getAuthenticationApi(api)
-                .authorizeQuickConnect({
-                    code: normalizedCode,
-                    userId
-                })
+            loadAuthenticationApi(api)
+                .then((client) =>
+                    client.authorizeQuickConnect({
+                        code: normalizedCode,
+                        userId
+                    })
+                )
                 .then(() => {
                     setSuccess(true);
                 })

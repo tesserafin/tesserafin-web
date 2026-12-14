@@ -1,4 +1,4 @@
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
+import { type BaseItemDto } from 'lib/tesserafin-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('lib/globalize', () => ({
@@ -21,7 +21,7 @@ vi.mock('lib/globalize', () => ({
     }
 }));
 vi.mock('components/apphost', () => ({ appHost: { supports: () => true } }));
-vi.mock('lib/jellyfin-apiclient', () => ({ ServerConnections: {} }));
+vi.mock('lib/serverConnections', () => ({ ServerConnections: {} }));
 vi.mock('components/router/appRouter', () => ({
     appRouter: {
         getRouteUrl: (item: { Id?: string; Type?: string }) =>

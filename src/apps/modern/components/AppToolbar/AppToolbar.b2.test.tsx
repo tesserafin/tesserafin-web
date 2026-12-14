@@ -7,8 +7,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /*
- * THEME-B2 §3.2 / §3.5 on the real modern toolbar: the session, the plugins and the menus are
- * stubbed, the arrangement, the "More" menu and the focus behaviour are the product's.
+ * THEME-B2 §3.2 / §3.5 on the real modern toolbar: the session and the menus are stubbed, the
+ * arrangement is the product's.
  */
 
 const state = vi.hoisted(() => ({
@@ -22,25 +22,9 @@ vi.mock('lib/globalize', () => ({
     default: { translate: (key: string) => key }
 }));
 vi.mock('hooks/useApi', () => ({
-    useApi: () => ({
-        user: { Policy: { SyncPlayAccess: 'CreateAndJoinGroups' } },
-        __legacyApiClient__: {}
-    })
+    useApi: () => ({ user: {}, __legacyApiClient__: {} })
 }));
 vi.mock('hooks/useItem', () => ({ useItem: () => ({ data: undefined }) }));
-vi.mock('components/pluginManager', () => ({
-    pluginManager: { ofType: () => [{}] }
-}));
-vi.mock('apps/modern/features/syncPlay/hooks/useSyncPlay', () => ({
-    useSyncPlay: () => ({ isActive: false })
-}));
-vi.mock('apps/modern/features/syncPlay/hooks/api/useSyncPlayGroups', () => ({
-    QUERY_KEY: ['syncPlay'],
-    useSyncPlayGroups: () => ({ data: [] })
-}));
-vi.mock('utils/query/queryClient', () => ({
-    queryClient: { invalidateQueries: () => Promise.resolve() }
-}));
 vi.mock('components/playback/playbackmanager', () => ({
     playbackManager: { getPlayerInfo: () => state.playerInfo }
 }));
@@ -94,7 +78,6 @@ const { stubMenu } = vi.hoisted(() => ({
         };
     }
 }));
-vi.mock('./menus/SyncPlayMenu', () => stubMenu('SyncPlay'));
 vi.mock('./menus/RemotePlayMenu', () => stubMenu('RemotePlay'));
 vi.mock('./menus/RemotePlayActiveMenu', () => stubMenu('RemotePlayActive'));
 
@@ -134,11 +117,6 @@ const byName = (name: string) =>
         (el) =>
             (el.getAttribute('aria-label') ?? el.textContent?.trim()) === name
     );
-const flush = () =>
-    act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-
 beforeEach(() => {
     state.header = {};
     state.wide = true;
@@ -165,12 +143,11 @@ afterEach(() => {
 });
 
 describe('modern header arrangement (THEME-B2)', () => {
-    it('default: brand, destinations, SyncPlay, Cast, Search, account — the bar as it was', () => {
+    it('default: brand, destinations, Cast, Search, account — the bar as it was', () => {
         render();
         expect(barOrder()).toEqual([
             'Brand',
             'Films',
-            'ButtonSyncPlay',
             'ButtonCast',
             'Search',
             'UserMenu'
@@ -187,7 +164,6 @@ describe('modern header arrangement (THEME-B2)', () => {
         expect(barOrder()).toEqual([
             'Brand',
             'Films',
-            'ButtonSyncPlay',
             'ButtonCast',
             'Search',
             'UserMenu'
@@ -223,41 +199,10 @@ describe('modern header arrangement (THEME-B2)', () => {
         expect(byName('Search')?.textContent).toBe('');
     });
 
-    it('overflow gathers SyncPlay and Cast in More; Search and the account stay', () => {
-        state.header = { actions: { grouping: 'overflow' } };
+    it('a remote session that starts shows its device in place of Cast, moving no focus', () => {
         render();
-        expect(barOrder()).toEqual([
-            'Brand',
-            'Films',
-            'ButtonMore',
-            'Search',
-            'UserMenu'
-        ]);
-    });
-
-    it('an action chosen in More opens its own menu, and focus returns to More on close', async () => {
-        state.header = { actions: { grouping: 'overflow' } };
-        render();
-        const more = byName('ButtonMore') as HTMLElement;
-        act(() => more.click());
-        const syncItem = byName('ButtonSyncPlay') as HTMLElement;
-        expect(syncItem.getAttribute('role')).toBe('menuitem');
-        act(() => syncItem.click());
-        await flush();
-        const own = byName('SyncPlay item') as HTMLElement;
-        expect(own).toBeTruthy();
-        act(() => own.click());
-        await flush();
-        expect(document.activeElement).toBe(byName('ButtonMore'));
-    });
-
-    it('a remote session that starts surfaces its indicator in the bar at once, moving no focus', () => {
-        state.header = { actions: { grouping: 'overflow' } };
-        render();
-        const more = byName('ButtonMore') as HTMLElement;
-        more.focus();
-        expect(document.activeElement).toBe(more);
-
+        const search = byName('Search') as HTMLElement;
+        search.focus();
         state.playerInfo = {
             isLocalPlayer: false,
             deviceName: 'Living room TV'
@@ -265,38 +210,14 @@ describe('modern header arrangement (THEME-B2)', () => {
         act(() => {
             for (const fn of state.playerChange) fn();
         });
-
         expect(barOrder()).toEqual([
             'Brand',
             'Films',
-            'ButtonMore',
             'ButtonCast',
             'Search',
             'UserMenu'
         ]);
         expect(host.textContent).toContain('Living room TV');
-        expect(document.activeElement).toBe(more);
-
-        // More now holds SyncPlay only; the session's Cast is not offered twice.
-        act(() => more.click());
-        expect(
-            [
-                ...document.querySelectorAll(
-                    '#app-header-more-menu [role=menuitem]'
-                )
-            ].map((el) => el.textContent)
-        ).toEqual(['ButtonSyncPlay']);
-    });
-
-    it('the session ending puts Cast back into More', () => {
-        state.header = { actions: { grouping: 'overflow' } };
-        state.playerInfo = { isLocalPlayer: false, deviceName: 'TV' };
-        render();
-        expect(barOrder()).toContain('ButtonCast');
-        state.playerInfo = null;
-        act(() => {
-            for (const fn of state.playerChange) fn();
-        });
-        expect(barOrder()).not.toContain('ButtonCast');
+        expect(document.activeElement).toBe(search);
     });
 });

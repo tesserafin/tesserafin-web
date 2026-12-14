@@ -1,5 +1,7 @@
-import { ScheduledTaskApiStartTaskRequest } from '@jellyfin/sdk/lib/generated-client/api/scheduled-task-api';
-import { getScheduledTaskApi } from '@jellyfin/sdk/lib/utils/api/scheduled-task-api';
+import {
+    getScheduledTaskApi,
+    type ScheduledTaskApiStartTaskRequest
+} from 'lib/tesserafin-sdk';
 import { useMutation } from '@tanstack/react-query';
 import { useApi } from 'hooks/useApi';
 import { queryClient } from 'utils/query/queryClient';

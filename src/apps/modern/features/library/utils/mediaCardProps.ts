@@ -15,7 +15,7 @@ import type { MediaCardProps } from 'ui';
  * `getItems` response to `ItemDtoQueryResult`. Rather than force a
  * generic cross-realm shared module (more coupling than the ~20 lines below are worth), this
  * re-implements only what a movies/tvshows grid card needs: `ImageApiClient` is re-imported
- * (type-only, no behavior duplicated) since `useApi().__legacyApiClient__` has the same shape either
+ * (type-only, no behavior duplicated) since `useApi().client` has the same shape either
  * way; the image-selection and href logic below are deliberately smaller than `/home`'s - no
  * series-inherited image or folder/library-tile href branches, since every item in this grid is a
  * leaf `Movie`/`Series` with its own artwork and its own details page.

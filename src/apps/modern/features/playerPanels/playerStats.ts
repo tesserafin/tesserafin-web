@@ -3,18 +3,17 @@
  *
  * Its rows come from four places: the player's own `getStats()` (stream type, sizes, dropped
  * frames), the server's session for this device (play method, transcoding: asked at most every
- * 10 s), the media source and audio track in use, and SyncPlay's time sync when a group is active.
+ * 10 s), and the media source and audio track in use.
  * A reader is bound to one playback: an answer that arrives after that playback was stopped or
  * replaced is dropped, so the panel never shows film A's figures over film B.
  */
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
+import type { SessionInfoDto } from 'lib/tesserafin-sdk/generated/models/session-info-dto';
 import { getReadableSize } from 'utils/file';
 
-import { PluginType } from 'constants/pluginType';
 import { playbackManager } from 'components/playback/playbackmanager';
 import playMethodHelper from 'components/playback/playmethodhelper';
-import { pluginManager } from 'components/pluginManager';
 
 import {
     type PlaybackRef,
@@ -53,22 +52,6 @@ interface Stream {
     ColorTransfer?: string;
     Channels?: number;
     SampleRate?: number;
-}
-
-interface Session {
-    NowPlayingItem?: unknown;
-    PlayState?: { PlayMethod?: string };
-    TranscodingInfo?: {
-        VideoCodec?: string;
-        AudioCodec?: string;
-        Bitrate?: number;
-        AudioChannels?: number;
-        IsVideoDirect?: boolean;
-        IsAudioDirect?: boolean;
-        CompletionPercentage?: number;
-        Framerate?: number;
-        TranscodeReasons?: string[];
-    };
 }
 
 interface PlayerStatsResult {
@@ -110,7 +93,7 @@ function videoStream(player: PlaybackRef['player']): Stream {
 }
 
 function transcodingRows(
-    session: Session,
+    session: SessionInfoDto,
     player: PlaybackRef['player'],
     method: string | null | undefined
 ): StatRow[] {
@@ -215,28 +198,6 @@ function audioRows(player: PlaybackRef['player']): StatRow[] {
     return rows;
 }
 
-function syncPlayRows(): StatRow[] {
-    const syncPlay = pluginManager.firstOfType(PluginType.SyncPlay)?.instance;
-    if (!syncPlay?.Manager.isSyncPlayEnabled()) return [];
-    const stats = syncPlay.Manager.getStats();
-    const ms = t('MillisecondsUnit');
-    return [
-        {
-            label: t('LabelSyncPlayTimeSyncDevice'),
-            value: String(stats.TimeSyncDevice)
-        },
-        {
-            label: t('LabelSyncPlayTimeSyncOffset'),
-            value: `${stats.TimeSyncOffset} ${ms}`
-        },
-        {
-            label: t('LabelSyncPlayPlaybackDiff'),
-            value: `${stats.PlaybackDiff} ${ms}`
-        },
-        { label: t('LabelSyncPlaySyncMethod'), value: String(stats.SyncMethod) }
-    ];
-}
-
 const METHOD_NAMES: Record<string, string> = {
     DirectPlay: 'DirectPlaying',
     Remux: 'Remuxing',
@@ -268,17 +229,17 @@ export interface StatsReader {
 
 /** A reader for one playback, with its own 10 s session cache. */
 export function createStatsReader(ref: PlaybackRef): StatsReader {
-    let session: Session = {};
+    let session: SessionInfoDto = {};
     let sessionAt = 0;
 
-    const getSession = async (): Promise<Session> => {
+    const getSession = async (): Promise<SessionInfoDto> => {
         if (Date.now() - sessionAt < SESSION_MAX_AGE_MS) return session;
         const apiClient = ServerConnections.getApiClient(
             playbackManager.currentItem(ref.player)?.ServerId
         );
         if (!apiClient) return {};
         try {
-            const sessions: Session[] = await apiClient.getSessions({
+            const sessions: SessionInfoDto[] = await apiClient.getSessions({
                 deviceId: apiClient.deviceId()
             });
             session = sessions[0] || {};
@@ -333,9 +294,6 @@ export function createStatsReader(ref: PlaybackRef): StatsReader {
                 name: t('LabelOriginalMediaInfo'),
                 rows: mediaSourceRows(player)
             });
-            const sync = syncPlayRows();
-            if (sync.length)
-                categories.push({ name: t('LabelSyncPlayInfo'), rows: sync });
             return categories;
         }
     };

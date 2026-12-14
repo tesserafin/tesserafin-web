@@ -1,8 +1,8 @@
+import { loadSystemApi } from 'lib/tesserafin-sdk/httpApis';
 import { debug } from 'utils/debug';
 
-import { Api } from '@jellyfin/sdk';
-import type { EndPointInfo } from '@jellyfin/sdk/lib/generated-client/models/end-point-info';
-import { getSystemApi } from '@jellyfin/sdk/lib/utils/api/system-api';
+import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+import type { EndPointInfo } from 'lib/tesserafin-sdk/generated/models/end-point-info';
 
 /** Maximum bitrate (Int32) */
 const MAX_BITRATE = 2147483647;
@@ -46,7 +46,7 @@ const getMaxBandwidth = () => {
  * @param {number} bytes The bytes to download
  * @returns {number} Download speed in bits per second
  */
-const getDownloadSpeed = (api: Api, bytes: number) => {
+const getDownloadSpeed = (api: TesserafinApi, bytes: number) => {
     return new Promise<number>((resolve, reject) => {
         const url =
             api.basePath +
@@ -150,7 +150,7 @@ const normalizeReturnBitrate = (bitrate: number) => {
  * @returns {number} Normalized bitrate
  */
 const detectBitrateInternal = (
-    api: Api,
+    api: TesserafinApi,
     tests: BitrateTest[],
     index: number,
     currentBitrate: number | undefined
@@ -180,7 +180,7 @@ const detectBitrateInternal = (
  * @returns {number} Normalized bitrate
  */
 const detectBitrateWithEndpointInfo = (
-    api: Api,
+    api: TesserafinApi,
     endpointInfo: EndPointInfo
 ) => {
     return detectBitrateInternal(
@@ -220,7 +220,7 @@ const detectBitrateWithEndpointInfo = (
  * @param {boolean} force Ignore the cached bitrate and force a re-detection
  * @returns {number} The detected bitrate
  */
-export const detectBitrate = (api: Api, force: boolean) => {
+export const detectBitrate = (api: TesserafinApi, force: boolean) => {
     if (
         !force &&
         lastDetectedBitrate &&
@@ -233,8 +233,8 @@ export const detectBitrate = (api: Api, force: boolean) => {
         return pendingBitrateDetection;
     }
 
-    pendingBitrateDetection = getSystemApi(api)
-        .getEndpointInfo()
+    pendingBitrateDetection = loadSystemApi(api)
+        .then((client) => client.getEndpointInfo())
         .then(
             (response) => detectBitrateWithEndpointInfo(api, response.data),
             () => detectBitrateWithEndpointInfo(api, {})

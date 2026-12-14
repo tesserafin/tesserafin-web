@@ -1,13 +1,15 @@
-import type { Api } from '@jellyfin/sdk/lib/api';
-import type { MovieApiGetMovieRecommendationsRequest } from '@jellyfin/sdk/lib/generated-client/api/movie-api';
-import { getMovieApi } from '@jellyfin/sdk/lib/utils/api/movie-api';
+import {
+    getMovieApi,
+    type MovieApiGetMovieRecommendationsRequest,
+    type TesserafinApi
+} from 'lib/tesserafin-sdk';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from 'hooks/useApi';
 
 const fetchGetMovieRecommendations = async (
-    api: Api,
+    api: TesserafinApi,
     params: MovieApiGetMovieRecommendationsRequest,
     options?: AxiosRequestConfig
 ) => {
@@ -20,7 +22,7 @@ const fetchGetMovieRecommendations = async (
 
 /** Query options for fetching movie recommendations. */
 export const getMovieRecommendationsQuery = (
-    api?: Api,
+    api?: TesserafinApi,
     params: MovieApiGetMovieRecommendationsRequest = {},
     enabled = true
 ) =>

@@ -1,5 +1,7 @@
-import { UserApiUpdateUserPolicyRequest } from '@jellyfin/sdk/lib/generated-client/api/user-api';
-import { getUserApi } from '@jellyfin/sdk/lib/utils/api/user-api';
+import {
+    getUserApi,
+    type UserApiUpdateUserPolicyRequest
+} from 'lib/tesserafin-sdk';
 import { useMutation } from '@tanstack/react-query';
 import { useApi } from 'hooks/useApi';
 import { queryClient } from 'utils/query/queryClient';

@@ -32,12 +32,6 @@ export interface UserConfiguration {
      */
     'AudioLanguagePreference'?: string | null;
     /**
-     * Gets or sets the id of the selected cast receiver.
-     * @type {string}
-     * @memberof UserConfiguration
-     */
-    'CastReceiverId'?: string | null;
-    /**
      * Gets or sets how the user prefers the top level of the library to be arranged.
      * @type {ContentPackBrowsingPreference}
      * @memberof UserConfiguration

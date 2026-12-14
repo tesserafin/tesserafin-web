@@ -1,13 +1,15 @@
-import type { SystemApiGetLogEntriesRequest } from '@jellyfin/sdk/lib/generated-client/api/system-api';
-import type { AxiosRequestConfig } from 'axios';
-import type { Api } from '@jellyfin/sdk';
-import { getSystemApi } from '@jellyfin/sdk/lib/utils/api/system-api';
 import { useQuery } from '@tanstack/react-query';
+import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from 'hooks/useApi';
+import {
+    getSystemApi,
+    type SystemApiGetLogEntriesRequest,
+    type TesserafinApi
+} from 'lib/tesserafin-sdk';
 
 const fetchLogEntries = async (
-    api: Api,
+    api: TesserafinApi,
     requestParams?: SystemApiGetLogEntriesRequest,
     options?: AxiosRequestConfig
 ) => {

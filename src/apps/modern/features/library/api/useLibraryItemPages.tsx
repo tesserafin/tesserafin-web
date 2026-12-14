@@ -40,7 +40,7 @@ const PageObserver: FC<{
     start: number;
     report: (start: number, page: LibraryPage | undefined) => void;
 }> = ({ params, limit, start, report }) => {
-    const { reefinApi, user } = useApi();
+    const { api, user } = useApi();
     const client = useQueryClient();
     const page = { ...params, startIndex: start, limit, stableOrder: true };
     const queryKey = getLibraryItemsQueryKey(user?.Id, page);
@@ -48,8 +48,8 @@ const PageObserver: FC<{
     const result = useQuery({
         queryKey,
         queryFn: ({ signal }) =>
-            fetchLibraryItems(reefinApi!, user!.Id!, page, { signal }),
-        enabled: !!reefinApi && !!user?.Id,
+            fetchLibraryItems(api!, user!.Id!, page, { signal }),
+        enabled: !!api && !!user?.Id,
         gcTime: CONTINUOUS_PAGE_GC_TIME,
         notifyOnChangeProps: 'all'
     });

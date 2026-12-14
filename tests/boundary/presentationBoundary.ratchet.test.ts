@@ -29,7 +29,7 @@ import { describe, expect, it } from 'vitest';
  * The first version of this test walked the full transitive import graph. Every route failed, on
  * the same chain:
  *
- *   HomeSection → lib/globalize → scripts/settings/userSettings → lib/jellyfin-apiclient
+ *   HomeSection → lib/globalize → scripts/settings/userSettings → lib/serverConnections
  *   → utils/dashboard → components/router/appRouter → RootAppRouter → routes → AppLayout
  *   → … → utils/sections → components/cardbuilder/utils/shape
  *

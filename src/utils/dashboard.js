@@ -3,7 +3,7 @@ import { debug } from 'utils/debug';
 import { appHost } from 'components/apphost';
 import viewContainer from 'components/viewContainer';
 import { AppFeature } from 'constants/appFeature';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/serverConnections';
 
 import toast from '../components/toast/toast';
 import loading from '../components/loading/loading';
@@ -16,7 +16,6 @@ import datetime from '../scripts/datetime';
 import { setBackdropTransparency } from '../components/backdrop/backdrop';
 import DirectoryBrowser from '../components/directorybrowser/directorybrowser';
 import dialogHelper from '../components/dialogHelper/dialogHelper';
-import itemIdentifier from '../components/itemidentifier/itemidentifier';
 import { getLocationSearch } from './url.ts';
 import { queryClient } from './query/queryClient';
 
@@ -121,16 +120,6 @@ export function logout() {
     });
 }
 
-export function getPluginUrl(name) {
-    return 'configurationpage?name=' + encodeURIComponent(name);
-}
-
-export function getConfigurationResourceUrl(name) {
-    return ApiClient.getUrl('web/ConfigurationPage', {
-        name: name
-    });
-}
-
 /**
  * Navigate to a url.
  * @param {string} url - The url to navigate to.
@@ -149,11 +138,6 @@ export function navigate(url, preserveQueryString) {
     }
 
     return appRouter.show(url);
-}
-
-export function processPluginConfigurationUpdateResult() {
-    loading.hide();
-    toast(globalize.translate('SettingsSaved'));
 }
 
 export function processServerConfigurationUpdateResult() {
@@ -296,8 +280,6 @@ const Dashboard = {
     alert,
     capabilities,
     confirm,
-    getPluginUrl,
-    getConfigurationResourceUrl,
     getCurrentUser,
     getCurrentUserId,
     hideLoadingMsg,
@@ -305,7 +287,6 @@ const Dashboard = {
     navigate,
     onServerChanged,
     processErrorResponse,
-    processPluginConfigurationUpdateResult,
     processServerConfigurationUpdateResult,
     selectServer,
     serverAddress,
@@ -313,12 +294,7 @@ const Dashboard = {
     datetime,
     DirectoryBrowser,
     dialogHelper,
-    itemIdentifier,
     setBackdropTransparency
 };
-
-// This is used in plugins and templates, so keep it defined for now.
-// TODO: Remove once plugins don't need it
-window.Dashboard = Dashboard;
 
 export default Dashboard;

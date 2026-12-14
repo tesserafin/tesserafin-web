@@ -119,9 +119,9 @@ const legacyApiClient = {
 
 vi.mock('hooks/useApi', () => ({
     useApi: () => ({
-        reefinApi: { axiosInstance: {} },
+        api: { axiosInstance: {} },
         user: { Id: 'user-1' },
-        __legacyApiClient__: legacyApiClient
+        client: legacyApiClient
     })
 }));
 

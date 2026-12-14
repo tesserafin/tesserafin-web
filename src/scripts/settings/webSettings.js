@@ -64,12 +64,7 @@ export function getServers() {
         });
 }
 
-// NOTE(RFC-0005 §7.4): the theme catalog used to come from `config.json`'s `themes` array (and
-// needed the `checkDefaultTheme`/async dance below since that file is fetched at runtime). It now
-// comes from `themes/registry.ts`, the single source of truth also used by `hooks/useThemes.ts` —
-// `config.json`'s own `themes` field is no longer read (kept on disk only for backward
-// compatibility, see the note on `WebConfig.themes` in `types/webConfig.ts`). Deriving from the
-// registry is synchronous, so both functions below no longer need to wait on `getConfig()`.
+// The shared theme registry is the catalog for both display-settings interfaces.
 const toLegacyTheme = (entry) => ({
     name: entry.name,
     id: entry.id,

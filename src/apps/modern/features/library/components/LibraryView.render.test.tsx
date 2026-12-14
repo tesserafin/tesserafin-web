@@ -151,9 +151,9 @@ beforeEach(() => {
     root = createRoot(container);
 
     mockUseApi.mockReturnValue({
-        reefinApi: {},
+        api: {},
         user: { Id: 'user-1' },
-        __legacyApiClient__: {
+        client: {
             getImageUrl: () => 'https://example.com/image.jpg',
             serverId: () => 'server-1'
         }

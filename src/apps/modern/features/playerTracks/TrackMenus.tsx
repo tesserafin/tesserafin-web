@@ -10,7 +10,7 @@ import React, {
     useSyncExternalStore
 } from 'react';
 import { createPortal } from 'react-dom';
-import type { RepeatMode } from '@jellyfin/sdk/lib/generated-client/models/repeat-mode';
+import type { RepeatMode } from 'lib/tesserafin-sdk/generated/models/repeat-mode';
 
 import focusManager from 'components/focusManager';
 import layoutManager from 'components/layoutManager';
