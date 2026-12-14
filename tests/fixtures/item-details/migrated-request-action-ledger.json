@@ -815,9 +815,7 @@
                     "target": "the item and signed-in user",
                     "multiplicity": 1,
                     "followUp": "Invalidate item details and the user's watchlist.",
-                    "refetch": [
-                        "primary.item"
-                    ]
+                    "refetch": ["primary.item"]
                 },
                 {
                     "id": "btnPlay",
@@ -1425,9 +1423,7 @@
                     "target": "the item and signed-in user",
                     "multiplicity": 1,
                     "followUp": "Invalidate item details and the user's watchlist.",
-                    "refetch": [
-                        "primary.item"
-                    ]
+                    "refetch": ["primary.item"]
                 },
                 {
                     "id": "btnPlay",
@@ -2094,9 +2090,7 @@
                     "target": "the item and signed-in user",
                     "multiplicity": 1,
                     "followUp": "Invalidate item details and the user's watchlist.",
-                    "refetch": [
-                        "primary.item"
-                    ]
+                    "refetch": ["primary.item"]
                 },
                 {
                     "id": "btnPlay",
@@ -2730,9 +2724,7 @@
                     "target": "the item and signed-in user",
                     "multiplicity": 1,
                     "followUp": "Invalidate item details and the user's watchlist.",
-                    "refetch": [
-                        "primary.item"
-                    ]
+                    "refetch": ["primary.item"]
                 },
                 {
                     "id": "btnPlay",
@@ -3225,9 +3217,7 @@
                     "target": "the item and signed-in user",
                     "multiplicity": 1,
                     "followUp": "Invalidate item details and the user's watchlist.",
-                    "refetch": [
-                        "primary.item"
-                    ]
+                    "refetch": ["primary.item"]
                 },
                 {
                     "id": "btnPlay",
@@ -3742,9 +3732,7 @@
                     "target": "the item and signed-in user",
                     "multiplicity": 1,
                     "followUp": "Invalidate item details and the user's watchlist.",
-                    "refetch": [
-                        "primary.item"
-                    ]
+                    "refetch": ["primary.item"]
                 },
                 {
                     "id": "btnPlay",
