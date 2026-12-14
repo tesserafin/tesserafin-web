@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { type FC, useCallback, useEffect, useState } from 'react';
 import CastConnected from '@mui/icons-material/CastConnected';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Cast from '@mui/icons-material/Cast';
-import IconButton from '@mui/material/IconButton';
 import type {} from '@mui/material/themeCssVarsAugmentation';
 import Tooltip from '@mui/material/Tooltip';
 
 import { playbackManager } from 'components/playback/playbackmanager';
+import HeaderActionButton from 'components/toolbar/HeaderActionButton';
 import globalize from 'lib/globalize';
 import Events from 'utils/events';
 
@@ -16,7 +16,7 @@ import RemotePlayActiveMenu, {
     ID as ACTIVE_ID
 } from './menus/RemotePlayActiveMenu';
 
-const RemotePlayButton = () => {
+const usePlayerInfo = () => {
     const [playerInfo, setPlayerInfo] = useState(
         playbackManager.getPlayerInfo()
     );
@@ -32,6 +32,16 @@ const RemotePlayButton = () => {
             Events.off(playbackManager, 'playerchange', updatePlayerInfo);
         };
     }, [updatePlayerInfo]);
+
+    return playerInfo;
+};
+
+/**
+ * Cast. While a remote session is active it is the session's indicator, the device's name in the
+ * bar, whatever `labelled` says.
+ */
+const RemotePlayButton: FC<{ labelled?: boolean }> = ({ labelled }) => {
+    const playerInfo = usePlayerInfo();
 
     const [remotePlayMenuAnchorEl, setRemotePlayMenuAnchorEl] =
         useState<null | HTMLElement>(null);
@@ -78,6 +88,7 @@ const RemotePlayButton = () => {
                         <Button
                             variant='text'
                             size='large'
+                            className='rf-header-remote-session'
                             startIcon={<CastConnected />}
                             aria-label={globalize.translate('ButtonCast')}
                             aria-controls={ACTIVE_ID}
@@ -93,21 +104,14 @@ const RemotePlayButton = () => {
                     </Tooltip>
                 </Box>
             ) : (
-                <Tooltip
-                    slotProps={{ popper: { disablePortal: true } }}
-                    title={globalize.translate('ButtonCast')}
-                >
-                    <IconButton
-                        size='large'
-                        aria-label={globalize.translate('ButtonCast')}
-                        aria-controls={ID}
-                        aria-haspopup='true'
-                        onClick={onRemotePlayButtonClick}
-                        color='inherit'
-                    >
-                        <Cast />
-                    </IconButton>
-                </Tooltip>
+                <HeaderActionButton
+                    label={globalize.translate('ButtonCast')}
+                    labelled={labelled}
+                    aria-controls={ID}
+                    aria-haspopup='true'
+                    onClick={onRemotePlayButtonClick}
+                    icon={<Cast />}
+                />
             )}
 
             <RemotePlayMenu
