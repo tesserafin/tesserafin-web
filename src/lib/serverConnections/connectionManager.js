@@ -75,31 +75,31 @@ export default class ConnectionManager {
         this._apiClients = [];
 
         // Set the minimum version to match the pinned Tesserafin contract, not the Jellyfin SDK
-        self._minServerVersion = MINIMUM_VERSION;
+        this._minServerVersion = MINIMUM_VERSION;
 
-        self.appVersion = () =>
+        this.appVersion = () =>
             typeof appVersion === 'function' ? appVersion() : appVersion;
 
-        self.appName = () =>
+        this.appName = () =>
             typeof appName === 'function' ? appName() : appName;
 
-        self.capabilities = () => capabilities;
+        this.capabilities = () => capabilities;
 
-        self.deviceName = () =>
+        this.deviceName = () =>
             typeof deviceName === 'function' ? deviceName() : deviceName;
 
-        self.deviceId = () =>
+        this.deviceId = () =>
             typeof deviceId === 'function' ? deviceId() : deviceId;
 
-        self.credentialProvider = () => credentialProvider;
+        this.credentialProvider = () => credentialProvider;
 
-        self.getServerInfo = (id) => {
+        this.getServerInfo = (id) => {
             const servers = credentialProvider.credentials().Servers;
 
             return servers.filter((s) => s.Id === id)[0];
         };
 
-        self.getLastUsedServer = () => {
+        this.getLastUsedServer = () => {
             const servers = credentialProvider.credentials().Servers;
 
             servers.sort(sortByAccess);
@@ -111,7 +111,7 @@ export default class ConnectionManager {
             return servers[0];
         };
 
-        self.addApiClient = (apiClient) => {
+        this.addApiClient = (apiClient) => {
             self._apiClients.push(apiClient);
 
             const existingServers = credentialProvider
@@ -157,7 +157,7 @@ export default class ConnectionManager {
             events.trigger(self, 'apiclientcreated', [apiClient]);
         };
 
-        self.clearData = () => {
+        this.clearData = () => {
             debug('connection manager clearing data');
 
             const credentials = credentialProvider.credentials();
@@ -165,7 +165,7 @@ export default class ConnectionManager {
             credentialProvider.credentials(credentials);
         };
 
-        self._getOrAddApiClient = (server, serverUrl) => {
+        this._getOrAddApiClient = (server, serverUrl) => {
             let apiClient = self.getApiClient(server.Id);
 
             if (!apiClient) {
@@ -187,7 +187,7 @@ export default class ConnectionManager {
             return apiClient;
         };
 
-        self.getOrCreateApiClient = (serverId) => {
+        this.getOrCreateApiClient = (serverId) => {
             const credentials = credentialProvider.credentials();
             const servers = credentials.Servers.filter((s) =>
                 equalsIgnoreCase(s.Id, serverId)
@@ -309,7 +309,7 @@ export default class ConnectionManager {
             };
         }
 
-        self.user = (apiClient) =>
+        this.user = (apiClient) =>
             new Promise((resolve) => {
                 let localUser;
 
@@ -334,7 +334,7 @@ export default class ConnectionManager {
                 }
             });
 
-        self.logout = () => {
+        this.logout = () => {
             const promises = [];
 
             for (let i = 0, length = self._apiClients.length; i < length; i++) {
@@ -380,7 +380,7 @@ export default class ConnectionManager {
             return apiClient.logout().then(onLogout, onLogout);
         }
 
-        self.getSavedServers = () => {
+        this.getSavedServers = () => {
             const credentials = credentialProvider.credentials();
 
             const servers = credentials.Servers.slice(0);
@@ -390,7 +390,7 @@ export default class ConnectionManager {
             return servers;
         };
 
-        self.getAvailableServers = () => {
+        this.getAvailableServers = () => {
             debug('[ConnectionManager] Begin getAvailableServers');
 
             // Clone the array
@@ -467,7 +467,7 @@ export default class ConnectionManager {
             return null;
         }
 
-        self.connectToServers = (servers, options) => {
+        this.connectToServers = (servers, options) => {
             debug(`Begin connectToServers, with ${servers.length} servers`);
 
             const firstServer = servers.length ? servers[0] : null;
@@ -599,7 +599,7 @@ export default class ConnectionManager {
             });
         }
 
-        self.connectToServer = (server, options) => {
+        this.connectToServer = (server, options) => {
             debug('[ConnectionManager] begin connectToServer');
 
             return new Promise((resolve) => {
@@ -738,7 +738,7 @@ export default class ConnectionManager {
             }
         }
 
-        self.updateSavedServerId = async (server) => {
+        this.updateSavedServerId = async (server) => {
             const { data: serverResponse } = await tryReconnect(server);
             // Update the server ID to match the new value
             server.Id = serverResponse.Id;
@@ -767,7 +767,7 @@ export default class ConnectionManager {
             });
         }
 
-        self.connectToAddress = function (address, options) {
+        this.connectToAddress = function (address, options) {
             if (!address) {
                 return Promise.reject();
             }
@@ -801,7 +801,7 @@ export default class ConnectionManager {
             return tryConnectToAddress(urls[i], options).catch(onFail);
         };
 
-        self.deleteServer = (serverId) => {
+        this.deleteServer = (serverId) => {
             if (!serverId) {
                 throw new Error('null serverId');
             }
