@@ -25,7 +25,7 @@ Every fact below was checked on #271's head (`e4d9dae65b`).
 | Height | MUI `Toolbar variant="dense"` (48 px), always | `components/toolbar/AppToolbar.tsx` |
 | Order | Drawer button, back button (native shell only), brand + destinations, then actions pushed to the end, then the account menu | `components/toolbar/AppToolbar.tsx`, `apps/modern/components/AppToolbar/index.tsx` |
 | Brand | `ServerButton`: the embedded mark at 1.25 em plus the server name, falling back to "Tesserafin". It links to `/` | `components/toolbar/ServerButton.tsx` |
-| Actions | SyncPlay (only with the user policy and the plugin), Cast (shows the remote device's name while a remote session is active), Search (a link to the search page) | `apps/modern/components/AppToolbar/*Button.tsx` |
+| Actions | Cast (shows the remote device's name while a remote session is active), Search (a link to the search page) | `apps/modern/components/AppToolbar/*Button.tsx` |
 | Destinations in the bar | `UserViewNav` inside `<nav aria-label="HeaderNavigation">`, when `navigation.shell` is `topbar` and the screen is wide | `AppToolbar/index.tsx` |
 | Destination shape | Plain links under an opaque surface. A floating frosted **pill group with pill links** whenever `surface.variant` is `glass` | `AppToolbar/AppTopNav.scss` |
 | Narrow screens | The destinations go to the drawer; the toolbar may wrap (`flexWrap: xs wrap`) | `AppToolbar.tsx`, `AppLayout.tsx` |
@@ -40,8 +40,7 @@ Two couplings are what lot B exists to remove:
 ## 2. What lot B is not
 
 The header recipe changes how the header **looks and is arranged**. It never decides:
-- which actions exist: SyncPlay follows the user's policy and the plugin, Cast and Search are always
-  offered on signed-in pages;
+- which actions exist: Cast and Search are always offered on signed-in pages;
 - which destinations exist: authorisation and library state, RFC-0007 §6.1;
 - whether the account menu, the back button (native shell) or the drawer button (narrow screens) are
   present;
@@ -71,7 +70,7 @@ as usable.
 | Lot | Keys |
 | --- | --- |
 | B1 | `density`, `shape`, `material.rest`, `material.scrolled`, `separator`, `brand.*`, `nav.style` |
-| B2 | `layout`, `actions.labels`, `actions.grouping`, `overlap` |
+| B2 | `layout`, `actions.labels`, `overlap` |
 | B3 | `anchor` (`sticky`, `static`), an embedded search field |
 
 ### 3.1 Bar
@@ -133,15 +132,12 @@ The active destination keeps `aria-current="page"` and a visible state under eve
 | Key | Values | Default |
 | --- | --- | --- |
 | `actions.labels` | `icons`, `iconsAndLabels` | `icons` |
-| `actions.grouping` | `inline`, `overflow` | `inline` |
 
-`overflow` may move **secondary** actions into one "More" menu. Search, the account menu and the
-remote-session indicator are never moved.
+Every action stays in the bar. A "More" menu (`actions.grouping: overflow`) was planned for SyncPlay
+and Cast; SyncPlay has left the product, and a menu holding Cast alone saves no room, so the key does
+not exist.
 
-When a remote session **becomes** active while Cast is grouped in "More", the indicator and the
-device name come out of the menu into the bar at once. They go back only when the session ends.
-Focus is never moved by that change. SyncPlay and Cast under `overflow` keep their own menus, opened from the "More"
-menu, with focus returned to "More" on close.
+While a remote session is active, Cast shows the device's name. Focus is never moved by that change.
 
 ### 3.6 Relation to the page
 
@@ -150,8 +146,10 @@ menu, with focus returned to "More" on close.
 | `overlap` | `none`, `hero` | `none` |
 
 `hero` lets the page start under a transparent bar, but only on pages that declare a compatible lead
-image: Home with its `hero` section, and Item Details with the `immersive` band. Every other page
-keeps the spacer. A scrim keeps the bar's text at WCAG AA contrast over any artwork.
+image: Item Details with the `immersive` band. Every other page keeps the spacer. Home keeps it too,
+even with its `hero` section (owner decision, 2026-12-15): Home opens on its Home/Favorites tabs, which
+would sit over artwork with no contrast guarantee. A scrim keeps the bar's text at WCAG AA contrast
+over any artwork.
 
 The offset the hero reads is the **real footprint of the whole fixed header**, not the main row's
 height. That covers:
