@@ -928,7 +928,12 @@ const GRID_LABELS = {
 
 /** Where a group of settings applies, stated next to them rather than discovered after Apply. */
 const Scope: FC<{ children: React.ReactNode }> = ({ children }) => (
-    <Typography variant='body2' color='text.secondary'>
+    <Typography
+        variant='body2'
+        sx={{
+            color: 'text.secondary'
+        }}
+    >
         {children}
     </Typography>
 );

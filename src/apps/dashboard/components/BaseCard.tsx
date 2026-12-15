@@ -88,8 +88,18 @@ const BaseCard = ({
                     }
                 }}
             >
-                <Stack flexGrow={1} direction='row'>
-                    <Stack flexGrow={1} sx={{ overflow: 'hidden' }}>
+                <Stack
+                    direction='row'
+                    sx={{
+                        flexGrow: 1
+                    }}
+                >
+                    <Stack
+                        sx={{
+                            flexGrow: 1,
+                            overflow: 'hidden'
+                        }}
+                    >
                         <Typography
                             gutterBottom
                             sx={{
@@ -103,8 +113,8 @@ const BaseCard = ({
                         {text && (
                             <Typography
                                 variant='body2'
-                                color='text.secondary'
                                 sx={{
+                                    color: 'text.secondary',
                                     lineBreak: 'anywhere'
                                 }}
                             >

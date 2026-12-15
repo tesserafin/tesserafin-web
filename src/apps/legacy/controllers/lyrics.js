@@ -132,10 +132,7 @@ export default function (view) {
     function updateLyrics(lyrics) {
         savedLyrics = lyrics;
 
-        isDynamicLyric = Object.prototype.hasOwnProperty.call(
-            lyrics[0],
-            'Start'
-        );
+        isDynamicLyric = Object.hasOwn(lyrics[0], 'Start');
 
         renderLyrics(savedLyrics);
 

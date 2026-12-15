@@ -92,10 +92,11 @@ const ItemCountsWidget = () => {
                         key={card.metrics
                             .map((metric) => metric.label)
                             .join('-')}
-                        item
-                        xs={12}
-                        sm={6}
-                        lg={4}
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 4
+                        }}
                     >
                         <MetricCard {...card} />
                     </Grid>

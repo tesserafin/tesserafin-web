@@ -1,5 +1,5 @@
-import Box from '@mui/material/Box/Box';
-import Fade from '@mui/material/Fade/Fade';
+import Box from '@mui/material/Box';
+import Fade from '@mui/material/Fade';
 import React, { useRef, type FC, useEffect, useState } from 'react';
 
 import RemotePlayButton from 'apps/modern/components/AppToolbar/RemotePlayButton';

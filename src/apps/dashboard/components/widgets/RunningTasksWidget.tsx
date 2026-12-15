@@ -25,7 +25,12 @@ const RunningTasksWidget = ({ tasks }: RunningTasksWidgetProps) => {
             href='/dashboard/tasks'
         >
             <Paper sx={{ padding: 2 }}>
-                <Stack spacing={2} maxWidth={'330px'}>
+                <Stack
+                    spacing={2}
+                    sx={{
+                        maxWidth: '330px'
+                    }}
+                >
                     {runningTasks.map((task) => (
                         <Box key={task.Id}>
                             <Typography>{task.Name}</Typography>

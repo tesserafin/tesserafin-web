@@ -42,7 +42,12 @@ const MetricCard: FC<MetricCardProps> = ({ metrics, Icon }) => {
             >
                 {metrics.map(({ label, value }) => (
                     <Box key={label}>
-                        <Typography variant='body2' color='text.secondary'>
+                        <Typography
+                            variant='body2'
+                            sx={{
+                                color: 'text.secondary'
+                            }}
+                        >
                             {label}
                         </Typography>
                         <Typography variant='h5' component='div'>

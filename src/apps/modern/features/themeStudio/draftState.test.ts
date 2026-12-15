@@ -99,7 +99,11 @@ describe('editing does not mutate the official theme', () => {
 
 describe('undo / redo / reset', () => {
     const edit = (path: string, value: string) =>
-        ({ type: 'set-token', path, value }) as const;
+        ({
+            type: 'set-token',
+            path,
+            value
+        }) as const;
 
     it('undoes and redoes a single edit', () => {
         let history = initHistory(newDraft());

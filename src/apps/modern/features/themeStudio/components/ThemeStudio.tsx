@@ -108,7 +108,12 @@ export const ThemeStudio: FC = () => {
         <Stack spacing={3} className='rf-theme-studio'>
             <Stack spacing={1}>
                 <Typography variant='h2'>Theme Studio</Typography>
-                <Typography variant='body2' color='text.secondary'>
+                <Typography
+                    variant='body2'
+                    sx={{
+                        color: 'text.secondary'
+                    }}
+                >
                     Create a local theme from Tesserafin Classic or Tesserafin
                     Glass. Nothing here needs an account or a server connection,
                     and your active theme does not change until you press Apply.
@@ -151,7 +156,13 @@ export const ThemeStudio: FC = () => {
                         value={newName}
                         onChange={(event) => setNewName(event.target.value)}
                     />
-                    <Stack direction='row' spacing={2} flexWrap='wrap'>
+                    <Stack
+                        direction='row'
+                        spacing={2}
+                        sx={{
+                            flexWrap: 'wrap'
+                        }}
+                    >
                         {sources.map((source) => (
                             <Button
                                 key={source.id}
@@ -170,7 +181,12 @@ export const ThemeStudio: FC = () => {
                             Import a draft
                         </Button>
                     </Stack>
-                    <Typography variant='body2' color='text.secondary'>
+                    <Typography
+                        variant='body2'
+                        sx={{
+                            color: 'text.secondary'
+                        }}
+                    >
                         The official theme is copied, never modified.
                     </Typography>
                 </Stack>
@@ -181,7 +197,13 @@ export const ThemeStudio: FC = () => {
                         aria-label='Theme editor'
                     >
                         <Stack spacing={2}>
-                            <Stack direction='row' spacing={1} flexWrap='wrap'>
+                            <Stack
+                                direction='row'
+                                spacing={1}
+                                sx={{
+                                    flexWrap: 'wrap'
+                                }}
+                            >
                                 <Button
                                     onClick={() => dispatch({ type: 'undo' })}
                                     disabled={!state.canUndo}
@@ -211,7 +233,12 @@ export const ThemeStudio: FC = () => {
                                 </Button>
                             </Stack>
 
-                            <Typography variant='body2' color='text.secondary'>
+                            <Typography
+                                variant='body2'
+                                sx={{
+                                    color: 'text.secondary'
+                                }}
+                            >
                                 Based on {state.draft.basedOn.name}{' '}
                                 {state.draft.basedOn.version} · id{' '}
                                 <code>{state.draft.manifest.id}</code>
@@ -332,7 +359,13 @@ export const ThemeStudio: FC = () => {
                         aria-label='Theme preview'
                     >
                         <Stack spacing={2}>
-                            <Stack direction='row' spacing={2} flexWrap='wrap'>
+                            <Stack
+                                direction='row'
+                                spacing={2}
+                                sx={{
+                                    flexWrap: 'wrap'
+                                }}
+                            >
                                 <FormControl
                                     size='small'
                                     sx={{ minWidth: 180 }}
@@ -416,7 +449,13 @@ export const ThemeStudio: FC = () => {
                                 </FormControl>
                             </Stack>
 
-                            <Stack direction='row' spacing={2} flexWrap='wrap'>
+                            <Stack
+                                direction='row'
+                                spacing={2}
+                                sx={{
+                                    flexWrap: 'wrap'
+                                }}
+                            >
                                 <FormControlLabel
                                     control={
                                         <Switch
@@ -460,7 +499,9 @@ export const ThemeStudio: FC = () => {
                             <Stack
                                 direction='row'
                                 spacing={2}
-                                alignItems='center'
+                                sx={{
+                                    alignItems: 'center'
+                                }}
                             >
                                 <Button
                                     variant='contained'
@@ -480,7 +521,9 @@ export const ThemeStudio: FC = () => {
                                 )}
                                 <Typography
                                     variant='body2'
-                                    color='text.secondary'
+                                    sx={{
+                                        color: 'text.secondary'
+                                    }}
                                 >
                                     {state.appliedThemeId
                                         ? `Applied: ${state.appliedThemeId}`

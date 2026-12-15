@@ -97,7 +97,13 @@ const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
     };
 
     return (
-        <Stack direction='row' spacing={1} alignItems='flex-start'>
+        <Stack
+            direction='row'
+            spacing={1}
+            sx={{
+                alignItems: 'flex-start'
+            }}
+        >
             {field.kind === 'color' && (
                 <input
                     type='color'

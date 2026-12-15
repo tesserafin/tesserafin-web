@@ -1,4 +1,4 @@
-import Skeleton, { type SkeletonProps } from '@mui/material/Skeleton/Skeleton';
+import Skeleton, { type SkeletonProps } from '@mui/material/Skeleton';
 import React, { FC } from 'react';
 
 interface LoadingSkeletonProps extends SkeletonProps {

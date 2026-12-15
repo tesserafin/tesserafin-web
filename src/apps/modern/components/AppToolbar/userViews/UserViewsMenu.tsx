@@ -1,9 +1,9 @@
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
 import Icon from '@mui/material/Icon';
-import ListItemIcon from '@mui/material/ListItemIcon/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText/ListItemText';
-import Menu, { type MenuProps } from '@mui/material/Menu/Menu';
-import MenuItem from '@mui/material/MenuItem/MenuItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Menu, { type MenuProps } from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 

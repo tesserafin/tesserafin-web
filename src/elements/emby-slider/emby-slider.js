@@ -165,7 +165,7 @@ function snapValue(range, value) {
  * @param {boolean} [isValueSet] update by 'valueset' event or by timer
  */
 function updateValues(isValueSet) {
-    if (!!isValueSet && !supportsValueAutoSnap) {
+    if (isValueSet && !supportsValueAutoSnap) {
         const value = snapValue(this, parseFloat(this.value)).toString();
 
         if (this.value !== value) {
@@ -176,7 +176,7 @@ function updateValues(isValueSet) {
     }
 
     // Do not update values by 'valueset' in case of soft-implemented dragging
-    if (!!isValueSet && (!!this.keyboardDragging || !!this.touched)) {
+    if (isValueSet && (!!this.keyboardDragging || !!this.touched)) {
         return;
     }
 

@@ -1,5 +1,5 @@
 import icon from 'assets/branding/mark.svg';
-import Button from '@mui/material/Button/Button';
+import Button from '@mui/material/Button';
 import React, { FC } from 'react';
 import visuallyHidden from '@mui/utils/visuallyHidden';
 import { Link } from 'react-router-dom';
