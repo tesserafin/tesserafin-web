@@ -175,16 +175,24 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
                 image={nowPlayingImage || undefined}
             >
                 <Stack
-                    justifyContent={'space-between'}
-                    flexGrow={1}
                     sx={{
+                        justifyContent: 'space-between',
+                        flexGrow: 1,
+
                         backgroundColor: nowPlayingImage
                             ? 'rgba(0, 0, 0, 0.7)'
                             : null,
+
                         padding: 2
                     }}
                 >
-                    <Stack direction='row' alignItems='center' spacing={1}>
+                    <Stack
+                        direction='row'
+                        spacing={1}
+                        sx={{
+                            alignItems: 'center'
+                        }}
+                    >
                         <img
                             src={deviceIcon}
                             style={{
@@ -202,8 +210,17 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
                             </Typography>
                         </Stack>
                     </Stack>
-                    <Stack direction='row' alignItems={'end'}>
-                        <Stack flexGrow={1}>
+                    <Stack
+                        direction='row'
+                        sx={{
+                            alignItems: 'end'
+                        }}
+                    >
+                        <Stack
+                            sx={{
+                                flexGrow: 1
+                            }}
+                        >
                             {nowPlayingName.image ? (
                                 <img
                                     src={nowPlayingName.image}
@@ -254,7 +271,13 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
                     />
                 )}
             <CardActions disableSpacing>
-                <Stack direction='row' flexGrow={1} justifyContent='center'>
+                <Stack
+                    direction='row'
+                    sx={{
+                        flexGrow: 1,
+                        justifyContent: 'center'
+                    }}
+                >
                     {canControl && isPlayingMedia && (
                         <>
                             <IconButton onClick={onPlayPauseSession}>
@@ -284,9 +307,11 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
             {device.UserName && (
                 <Stack
                     direction='row'
-                    flexGrow={1}
-                    justifyContent='center'
-                    sx={{ paddingBottom: 2 }}
+                    sx={{
+                        flexGrow: 1,
+                        justifyContent: 'center',
+                        paddingBottom: 2
+                    }}
                 >
                     <Typography>{device.UserName}</Typography>
                 </Stack>

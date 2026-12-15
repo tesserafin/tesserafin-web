@@ -4,7 +4,7 @@ import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import Favorite from '@mui/icons-material/Favorite';
 import HomeIcon from '@mui/icons-material/Home';
-import Button from '@mui/material/Button/Button';
+import Button from '@mui/material/Button';
 import Icon from '@mui/material/Icon';
 import { Theme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';

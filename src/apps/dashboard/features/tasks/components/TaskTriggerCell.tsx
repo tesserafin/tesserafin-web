@@ -25,7 +25,12 @@ const TaskTriggerCell: FC<CellProps> = ({ cell }) => {
                 {getTriggerFriendlyName(trigger, dateFnsLocale)}
             </Typography>
             {timeLimitHours && (
-                <Typography variant='body2' color={'text.secondary'}>
+                <Typography
+                    variant='body2'
+                    sx={{
+                        color: 'text.secondary'
+                    }}
+                >
                     {timeLimitHours == 1
                         ? globalize.translate('ValueTimeLimitSingleHour')
                         : globalize.translate(

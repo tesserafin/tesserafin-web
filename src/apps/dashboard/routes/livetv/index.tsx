@@ -107,11 +107,12 @@ export const Component = () => {
                                 {config.TunerHosts?.map((tunerHost) => (
                                     <Grid
                                         key={tunerHost.Id}
-                                        item
-                                        xs={12}
-                                        sm={6}
-                                        md={3}
-                                        lg={2.4}
+                                        size={{
+                                            xs: 12,
+                                            sm: 6,
+                                            md: 3,
+                                            lg: 2.4
+                                        }}
                                     >
                                         <TunerDeviceCard
                                             key={tunerHost.Id}

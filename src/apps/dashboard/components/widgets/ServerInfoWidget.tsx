@@ -42,21 +42,47 @@ const ServerInfoWidget = ({
                     }}
                 >
                     <Stack direction='row'>
-                        <Stack flexGrow={1} spacing={1}>
-                            <Typography fontWeight='bold'>
+                        <Stack
+                            spacing={1}
+                            sx={{
+                                flexGrow: 1
+                            }}
+                        >
+                            <Typography
+                                sx={{
+                                    fontWeight: 'bold'
+                                }}
+                            >
                                 {globalize.translate('LabelServerName')}
                             </Typography>
-                            <Typography fontWeight='bold'>
+                            <Typography
+                                sx={{
+                                    fontWeight: 'bold'
+                                }}
+                            >
                                 {globalize.translate('LabelServerVersion')}
                             </Typography>
-                            <Typography fontWeight='bold'>
+                            <Typography
+                                sx={{
+                                    fontWeight: 'bold'
+                                }}
+                            >
                                 {globalize.translate('LabelWebVersion')}
                             </Typography>
-                            <Typography fontWeight='bold'>
+                            <Typography
+                                sx={{
+                                    fontWeight: 'bold'
+                                }}
+                            >
                                 {globalize.translate('LabelBuildVersion')}
                             </Typography>
                         </Stack>
-                        <Stack flexGrow={5} spacing={1}>
+                        <Stack
+                            spacing={1}
+                            sx={{
+                                flexGrow: 5
+                            }}
+                        >
                             <>
                                 {isPending ? (
                                     <>

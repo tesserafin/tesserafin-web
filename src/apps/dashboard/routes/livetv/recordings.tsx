@@ -387,7 +387,9 @@ export const Component = () => {
                                             <InputAdornment position='end'>
                                                 <Typography
                                                     variant='body1'
-                                                    color='text.secondary'
+                                                    sx={{
+                                                        color: 'text.secondary'
+                                                    }}
                                                 >
                                                     {globalize.translate(
                                                         'MinutesBefore'
@@ -412,7 +414,9 @@ export const Component = () => {
                                             <InputAdornment position='end'>
                                                 <Typography
                                                     variant='body1'
-                                                    color='text.secondary'
+                                                    sx={{
+                                                        color: 'text.secondary'
+                                                    }}
                                                 >
                                                     {globalize.translate(
                                                         'MinutesAfter'

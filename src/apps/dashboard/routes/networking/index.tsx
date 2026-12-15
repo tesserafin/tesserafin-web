@@ -12,7 +12,7 @@ import {
 } from 'react-router-dom';
 import { useNamedConfiguration } from 'hooks/useNamedConfiguration';
 import { getSystemApi, type NetworkConfiguration } from 'lib/tesserafin-sdk';
-import TextField from '@mui/material/TextField/TextField';
+import TextField from '@mui/material/TextField';
 import Loading from 'components/loading/LoadingComponent';
 import Alert from '@mui/material/Alert';
 import FormControl from '@mui/material/FormControl';
@@ -552,7 +552,12 @@ export const Component = () => {
                                         defaultValue={publishedUris?.all}
                                     />
                                 ) : (
-                                    <Stack direction='row' gap={1}>
+                                    <Stack
+                                        direction='row'
+                                        sx={{
+                                            gap: 1
+                                        }}
+                                    >
                                         <TextField
                                             sx={{ flexGrow: 1 }}
                                             name='InternalPublishedServerUri'

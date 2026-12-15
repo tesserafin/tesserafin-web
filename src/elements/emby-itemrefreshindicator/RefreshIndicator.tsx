@@ -37,7 +37,9 @@ function CircularProgressWithLabel(
                 <Typography
                     variant='caption'
                     component='div'
-                    color='text.secondary'
+                    sx={{
+                        color: 'text.secondary'
+                    }}
                 >
                     {toPercentString(
                         props.value / 100,

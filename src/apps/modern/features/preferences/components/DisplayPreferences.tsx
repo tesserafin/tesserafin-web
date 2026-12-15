@@ -49,8 +49,10 @@ function renderThemeOption({ id, name, experimental }: Theme) {
             <Stack
                 direction='row'
                 spacing={1}
-                alignItems='center'
                 component='span'
+                sx={{
+                    alignItems: 'center'
+                }}
             >
                 <span>{name}</span>
                 {experimental && (

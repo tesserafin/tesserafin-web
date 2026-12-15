@@ -58,23 +58,23 @@ const ActivityListItem = ({
                     secondary={
                         <Stack>
                             <Typography
+                                variant='body1'
                                 sx={{
+                                    color: 'text.secondary',
                                     textOverflow: 'ellipsis',
                                     overflow: 'hidden'
                                 }}
-                                variant='body1'
-                                color='text.secondary'
                             >
                                 {relativeDate}
                             </Typography>
                             {displayShortOverview && (
                                 <Typography
+                                    variant='body1'
                                     sx={{
+                                        color: 'text.secondary',
                                         textOverflow: 'ellipsis',
                                         overflow: 'hidden'
                                     }}
-                                    variant='body1'
-                                    color='text.secondary'
                                 >
                                     {item.ShortOverview}
                                 </Typography>

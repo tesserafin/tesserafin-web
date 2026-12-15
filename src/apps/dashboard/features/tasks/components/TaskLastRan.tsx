@@ -47,20 +47,26 @@ const TaskLastRan: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
 
                     {lastResultStatus == 'Failed' && (
                         <Typography
-                            display='inline'
                             color='error'
+                            sx={{
+                                display: 'inline'
+                            }}
                         >{` (${globalize.translate('LabelFailed')})`}</Typography>
                     )}
                     {lastResultStatus == 'Cancelled' && (
                         <Typography
-                            display='inline'
                             color='blue'
+                            sx={{
+                                display: 'inline'
+                            }}
                         >{` (${globalize.translate('LabelCancelled')})`}</Typography>
                     )}
                     {lastResultStatus == 'Aborted' && (
                         <Typography
-                            display='inline'
                             color='error'
+                            sx={{
+                                display: 'inline'
+                            }}
                         >{` (${globalize.translate('LabelAbortedByServerShutdown')})`}</Typography>
                     )}
                 </Typography>

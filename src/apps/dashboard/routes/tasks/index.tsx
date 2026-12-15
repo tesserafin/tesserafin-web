@@ -28,7 +28,12 @@ export const Component = () => {
         >
             <Box className='content-primary'>
                 <Box className='readOnlyContent'>
-                    <Stack spacing={3} mt={2}>
+                    <Stack
+                        spacing={3}
+                        sx={{
+                            mt: 2
+                        }}
+                    >
                         {categories.map((category) => {
                             return (
                                 <Tasks

@@ -70,11 +70,18 @@ export const Component = () => {
                         {globalize.translate('LibrariesLoadError')}
                     </Alert>
                 ) : (
-                    <Stack spacing={3} mt={2}>
+                    <Stack
+                        spacing={3}
+                        sx={{
+                            mt: 2
+                        }}
+                    >
                         <Stack
                             direction='row'
-                            alignItems={'center'}
                             spacing={1.5}
+                            sx={{
+                                alignItems: 'center'
+                            }}
                         >
                             <Button
                                 startIcon={<Add />}
@@ -105,11 +112,12 @@ export const Component = () => {
                                 {virtualFolders?.map((virtualFolder) => (
                                     <Grid
                                         key={virtualFolder?.ItemId}
-                                        item
-                                        xs={12}
-                                        sm={6}
-                                        md={3}
-                                        lg={2.4}
+                                        size={{
+                                            xs: 12,
+                                            sm: 6,
+                                            md: 3,
+                                            lg: 2.4
+                                        }}
                                     >
                                         <LibraryCard
                                             virtualFolder={virtualFolder}

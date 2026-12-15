@@ -1,7 +1,7 @@
-import Box from '@mui/material/Box/Box';
-import Stack from '@mui/material/Stack/Stack';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import type {} from '@mui/material/themeCssVarsAugmentation';
-import Typography from '@mui/material/Typography/Typography';
+import Typography from '@mui/material/Typography';
 import {
     type MRT_RowData,
     type MRT_TableInstance,

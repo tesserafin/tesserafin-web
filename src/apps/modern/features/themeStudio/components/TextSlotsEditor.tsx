@@ -122,7 +122,12 @@ const TextSlotsEditorFields: FC<TextSlotsEditorProps> = ({
 
     return (
         <Stack spacing={2} data-testid='theme-studio-text-editor'>
-            <Typography variant='body2' color='text.secondary'>
+            <Typography
+                variant='body2'
+                sx={{
+                    color: 'text.secondary'
+                }}
+            >
                 The words of a few titles and labels, per language. Names of
                 films, libraries and people are data and never change here. A
                 text set for one language is never shown in another.
@@ -145,7 +150,12 @@ const TextSlotsEditorFields: FC<TextSlotsEditorProps> = ({
                 </Select>
             </FormControl>
 
-            <Typography variant='body2' color='text.secondary'>
+            <Typography
+                variant='body2'
+                sx={{
+                    color: 'text.secondary'
+                }}
+            >
                 {languagesWithText.length
                     ? `Texts set for: ${languagesWithText.join(', ')}. Other languages use the application's wording.`
                     : "No text set yet: every language uses the application's wording."}
@@ -258,7 +268,14 @@ const SlotField: FC<SlotFieldProps> = ({
                 helperText={helper}
                 onChange={(event) => onChange(event.target.value)}
             />
-            <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap>
+            <Stack
+                direction='row'
+                spacing={1}
+                useFlexGap
+                sx={{
+                    flexWrap: 'wrap'
+                }}
+            >
                 {(definition.variables ?? []).map((name) => (
                     <Button
                         key={name}
