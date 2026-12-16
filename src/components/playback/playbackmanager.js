@@ -19,6 +19,7 @@ import {
     episodePlaybackFields,
     seriesEpisodePageSize
 } from './episodecontinuation.ts';
+import { nextTrackIndex } from './trackContinuation.ts';
 import * as userSettings from '../../scripts/settings/userSettings';
 import globalize from '../../lib/globalize';
 import loading from '../loading/loading';
@@ -2843,167 +2844,6 @@ export class PlaybackManager {
             });
         }
 
-        function rankStreamType(
-            prevIndex,
-            prevSource,
-            mediaStreams,
-            trackOptions,
-            streamType,
-            isSecondarySubtitle
-        ) {
-            if (prevIndex == -1) {
-                debug(`AutoSet ${streamType} - No Stream Set`);
-                if (streamType == 'Subtitle') {
-                    if (isSecondarySubtitle) {
-                        trackOptions.DefaultSecondarySubtitleStreamIndex = -1;
-                    } else {
-                        trackOptions.DefaultSubtitleStreamIndex = -1;
-                    }
-                }
-                return;
-            }
-
-            if (!prevSource.MediaStreams || !mediaStreams) {
-                debug(`AutoSet ${streamType} - No MediaStreams`);
-                return;
-            }
-
-            let bestStreamIndex = null;
-            let bestStreamScore = 0;
-            const prevStream = prevSource.MediaStreams[prevIndex];
-
-            if (!prevStream) {
-                debug(`AutoSet ${streamType} - No prevStream`);
-                return;
-            }
-
-            debug(
-                `AutoSet ${streamType} - Previous was ${prevStream.Index} - ${prevStream.DisplayTitle}`
-            );
-
-            let prevRelIndex = 0;
-            for (const stream of prevSource.MediaStreams) {
-                if (stream.Type != streamType) continue;
-
-                if (stream.Index == prevIndex) break;
-
-                prevRelIndex += 1;
-            }
-
-            let newRelIndex = 0;
-            for (const stream of mediaStreams) {
-                if (stream.Type != streamType) continue;
-
-                let score = 0;
-
-                if (prevStream.Codec == stream.Codec) score += 1;
-                if (prevRelIndex == newRelIndex) score += 1;
-                if (
-                    prevStream.DisplayTitle &&
-                    prevStream.DisplayTitle == stream.DisplayTitle
-                )
-                    score += 2;
-                if (
-                    prevStream.Language &&
-                    prevStream.Language != 'und' &&
-                    prevStream.Language == stream.Language
-                )
-                    score += 2;
-
-                debug(
-                    `AutoSet ${streamType} - Score ${score} for ${stream.Index} - ${stream.DisplayTitle}`
-                );
-                if (score > bestStreamScore && score >= 3) {
-                    bestStreamScore = score;
-                    bestStreamIndex = stream.Index;
-                }
-
-                newRelIndex += 1;
-            }
-
-            if (bestStreamIndex != null) {
-                debug(
-                    `AutoSet ${streamType} - Using ${bestStreamIndex} score ${bestStreamScore}.`
-                );
-                if (streamType == 'Subtitle') {
-                    if (isSecondarySubtitle) {
-                        trackOptions.DefaultSecondarySubtitleStreamIndex =
-                            bestStreamIndex;
-                    } else {
-                        trackOptions.DefaultSubtitleStreamIndex =
-                            bestStreamIndex;
-                    }
-                }
-                if (streamType == 'Audio') {
-                    trackOptions.DefaultAudioStreamIndex = bestStreamIndex;
-                }
-            } else {
-                debug(
-                    `AutoSet ${streamType} - Threshold not met. Using default.`
-                );
-            }
-        }
-
-        function autoSetNextTracks(
-            prevSource,
-            mediaStreams,
-            trackOptions,
-            audio,
-            subtitle
-        ) {
-            try {
-                if (!prevSource) return;
-
-                if (!mediaStreams) {
-                    console.warn('AutoSet - No mediaStreams');
-                    return;
-                }
-
-                if (
-                    audio &&
-                    typeof prevSource.DefaultAudioStreamIndex == 'number'
-                ) {
-                    rankStreamType(
-                        prevSource.DefaultAudioStreamIndex,
-                        prevSource,
-                        mediaStreams,
-                        trackOptions,
-                        'Audio'
-                    );
-                }
-
-                if (
-                    subtitle &&
-                    typeof prevSource.DefaultSubtitleStreamIndex == 'number'
-                ) {
-                    rankStreamType(
-                        prevSource.DefaultSubtitleStreamIndex,
-                        prevSource,
-                        mediaStreams,
-                        trackOptions,
-                        'Subtitle'
-                    );
-                }
-
-                if (
-                    subtitle &&
-                    typeof prevSource.DefaultSecondarySubtitleStreamIndex ==
-                        'number'
-                ) {
-                    rankStreamType(
-                        prevSource.DefaultSecondarySubtitleStreamIndex,
-                        prevSource,
-                        mediaStreams,
-                        trackOptions,
-                        'Subtitle',
-                        true
-                    );
-                }
-            } catch (e) {
-                console.error(`AutoSet - Caught unexpected error: ${e}`);
-            }
-        }
-
         function detectBitrate(item, mediaType) {
             const api = ServerConnections.getTesserafinApi(item.ServerId);
             const apiClient = ServerConnections.getApiClient(item.ServerId);
@@ -3573,29 +3413,30 @@ export class PlaybackManager {
                 // this reference was only needed by sendPlaybackListToPlayer
                 playOptions.items = null;
 
-                const trackOptions = {};
-                let isIdFallbackNeeded = false;
-
-                autoSetNextTracks(
-                    prevSource,
-                    mediaStreams,
-                    trackOptions,
-                    user.Configuration.RememberAudioSelections,
-                    user.Configuration.RememberSubtitleSelections
-                );
-                if (trackOptions.DefaultAudioStreamIndex != null) {
-                    options.audioStreamIndex =
-                        trackOptions.DefaultAudioStreamIndex;
-                    isIdFallbackNeeded = true;
-                }
-                if (trackOptions.DefaultSubtitleStreamIndex != null) {
-                    options.subtitleStreamIndex =
-                        trackOptions.DefaultSubtitleStreamIndex;
-                    isIdFallbackNeeded = true;
-                }
-
-                if (isIdFallbackNeeded) {
-                    mediaSourceId ||= item.Id;
+                if (prevSource) {
+                    const config = user.Configuration;
+                    if (config.RememberAudioSelections) {
+                        options.audioStreamIndex ??= nextTrackIndex(
+                            'Audio',
+                            prevSource.DefaultAudioStreamIndex,
+                            prevSource.MediaStreams,
+                            mediaStreams
+                        );
+                    }
+                    if (config.RememberSubtitleSelections) {
+                        options.subtitleStreamIndex ??= nextTrackIndex(
+                            'Subtitle',
+                            prevSource.DefaultSubtitleStreamIndex,
+                            prevSource.MediaStreams,
+                            mediaStreams
+                        );
+                    }
+                    if (
+                        options.audioStreamIndex != null ||
+                        options.subtitleStreamIndex != null
+                    ) {
+                        mediaSourceId ||= item.Id;
+                    }
                 }
 
                 // Consolidation step 1: a server item on a local player is planned through
@@ -3793,9 +3634,7 @@ export class PlaybackManager {
             return {
                 ...prevSource,
                 DefaultAudioStreamIndex: prevPlayerData.audioStreamIndex,
-                DefaultSubtitleStreamIndex: prevPlayerData.subtitleStreamIndex,
-                DefaultSecondarySubtitleStreamIndex:
-                    prevPlayerData.secondarySubtitleStreamIndex
+                DefaultSubtitleStreamIndex: prevPlayerData.subtitleStreamIndex
             };
         }
 
