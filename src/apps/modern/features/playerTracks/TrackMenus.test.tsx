@@ -28,8 +28,12 @@ const engine = vi.hoisted(() => {
         IsExternal: true
     });
     const state = {
-        player: null as { name: string; playback?: object | null } | null,
-        item: null as { Id: string; ServerId?: string } | null,
+        player: null as {
+            name: string;
+            isLocalPlayer?: boolean;
+            playback?: object | null;
+        } | null,
+        item: null as { Id: string; Type?: string; ServerId?: string } | null,
         audio: [
             { Index: 1, Language: 'fra', Codec: 'aac', Channels: 2 },
             { Index: 2, Language: 'eng', Codec: 'aac', Channels: 2 }
@@ -167,8 +171,16 @@ vi.mock('apps/modern/features/playerPanels/subtitleOffset', () => ({
     syncSubtitleOffset: panels.syncSubtitleOffset
 }));
 
+const saveTrack = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+vi.mock('lib/tesserafin-sdk/generated/api/playback-api', () => ({
+    PlaybackApi: class {
+        setSeriesTrackPreference = saveTrack;
+    }
+}));
+
 vi.mock('lib/serverConnections', () => ({
     ServerConnections: {
+        getTesserafinApi: () => ({}),
         getApiClient: () => ({ getCurrentUser: server.getCurrentUser })
     }
 }));
@@ -221,7 +233,7 @@ const {
 const { default: TrackMenus } = await import('./TrackMenus');
 
 const { state } = engine;
-let player: { name: string; playback?: object | null };
+let player: { name: string; isLocalPlayer?: boolean; playback?: object | null };
 
 function startPlayback(name: string, itemId: string) {
     player = { name, playback: { stopped: false } };
@@ -272,6 +284,23 @@ describe('the track adapter', () => {
             tracks: [state.subs[0], state.subs[1]],
             index: -1
         });
+    });
+
+    it('remembers explicit local episode choices only for the current playback', () => {
+        saveTrack.mockClear();
+        state.item = { Id: 'episode', Type: 'Episode', ServerId: 'server' };
+        const ref = readTracks()!.ref;
+        ref.player.isLocalPlayer = false;
+        setAudio(ref, 1);
+        ref.player.isLocalPlayer = true;
+        setAudio(ref, 2);
+        setSubtitles(ref, -1);
+        state.item = { Id: 'another' };
+        setAudio(ref, 1);
+        expect(saveTrack.mock.calls).toEqual([
+            [{ episodeId: 'episode', type: 'Audio', index: 2 }],
+            [{ episodeId: 'episode', type: 'Subtitle', index: -1 }]
+        ]);
     });
 
     it('sends a command to the playback it was chosen for', () => {

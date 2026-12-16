@@ -12,10 +12,13 @@ import { PlaybackManagerEvent } from 'apps/legacy/features/playback/constants/pl
 import { PlayerEvent } from 'apps/legacy/features/playback/constants/playerEvent';
 import { playbackManager } from 'components/playback/playbackmanager';
 import type { TrackStream } from 'components/playback/trackMenuItem';
+import { ServerConnections } from 'lib/serverConnections';
+import { PlaybackApi } from 'lib/tesserafin-sdk/generated/api/playback-api';
 import Events from 'utils/events';
 
 /** The engine's player object, as far as this module reads it. */
 interface Player {
+    isLocalPlayer?: boolean;
     playback?: object | null;
 }
 
@@ -143,6 +146,30 @@ export function subscribeTracks(onChange: () => void): () => void {
     };
 }
 
+// Only menu actions express a lasting choice. Progress, automatic fallbacks and
+// commands sent to a different viewer's player must never teach a preference.
+function rememberTrack(
+    ref: PlaybackRef,
+    type: 'Audio' | 'Subtitle',
+    index: number
+) {
+    if (!ref.player.isLocalPlayer || !ref.itemId) return;
+    const item = playbackManager.currentItem(ref.player);
+    if (item?.Type !== 'Episode' || !item.ServerId) return;
+    const api = ServerConnections.getTesserafinApi(item.ServerId);
+    if (!api) return;
+    const playback = new PlaybackApi(
+        api.configuration,
+        undefined,
+        api.axiosInstance
+    );
+    void playback
+        .setSeriesTrackPreference({ episodeId: ref.itemId, type, index })
+        .catch(() =>
+            console.warn('Could not save the series track preference.')
+        );
+}
+
 /*
  * Commands. Each returns whether it was sent: false means the playback it was chosen for has
  * ended or been replaced, and nothing was changed.
@@ -150,12 +177,14 @@ export function subscribeTracks(onChange: () => void): () => void {
 
 export function setAudio(ref: PlaybackRef, index: number): boolean {
     if (!isCurrent(ref)) return false;
+    rememberTrack(ref, 'Audio', index);
     playbackManager.setAudioStreamIndex(index, ref.player);
     return true;
 }
 
 export function setSubtitles(ref: PlaybackRef, index: number): boolean {
     if (!isCurrent(ref)) return false;
+    rememberTrack(ref, 'Subtitle', index);
     playbackManager.setSubtitleStreamIndex(index, ref.player);
     return true;
 }
