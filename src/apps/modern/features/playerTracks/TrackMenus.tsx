@@ -37,6 +37,7 @@ import {
     getTrackMenuHost,
     isCurrent,
     readTracks,
+    rememberTrack,
     setAudio,
     setSecondarySubtitles,
     setSubtitles,
@@ -424,13 +425,26 @@ function rowsFor(
     tracks: PlayerTracks,
     choose: (value: number | string) => void,
     open: (kind: MenuKind) => void,
-    act: (action: 'suboffset' | 'stats') => void
+    act: (action: 'suboffset' | 'stats') => void,
+    resetPreference: () => void
 ): Row[] {
+    const reset: Row[] = tracks.canResetSeriesTracks
+        ? [
+              {
+                  key: 'reset-series',
+                  name: globalize.translate('ResetSeriesTrack'),
+                  onSelect: resetPreference
+              }
+          ]
+        : [];
     switch (menu.kind) {
         case 'audio':
-            return tracks.audio.map((s) =>
-                trackRow(s, tracks.audioIndex, choose)
-            );
+            return [
+                ...tracks.audio.map((s) =>
+                    trackRow(s, tracks.audioIndex, choose)
+                ),
+                ...reset
+            ];
         case 'subtitles':
             return [
                 ...(tracks.secondary
@@ -446,7 +460,8 @@ function rowsFor(
                 offRow(tracks.subtitleIndex, choose),
                 ...tracks.subtitles.map((s) =>
                     trackRow(s, tracks.subtitleIndex, choose)
-                )
+                ),
+                ...reset
             ];
         case 'secondary': {
             const index = tracks.secondary?.index ?? OFF;
@@ -572,13 +587,10 @@ const TrackMenus: FC = () => {
         const { kind, ref, settings } = menu;
         switch (kind) {
             case 'audio':
-                if (value !== tracks.audioIndex) setAudio(ref, value as number);
+                setAudio(ref, value as number);
                 break;
             case 'subtitles':
-                if (
-                    value !== tracks.subtitleIndex &&
-                    setSubtitles(ref, value as number)
-                ) {
+                if (setSubtitles(ref, value as number)) {
                     syncSubtitleOffset(true);
                 }
                 break;
@@ -669,7 +681,14 @@ const TrackMenus: FC = () => {
                             choose,
                             (kind) =>
                                 setMenu({ ...menu, kind, focus: undefined }),
-                            act
+                            act,
+                            () => {
+                                rememberTrack(
+                                    menu.ref,
+                                    menu.kind === 'audio' ? 'Audio' : 'Subtitle'
+                                );
+                                close(true);
+                            }
                         )}
                         opener={menu.opener}
                         focus={menu.focus}
