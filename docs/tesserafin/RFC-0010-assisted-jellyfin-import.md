@@ -1,6 +1,6 @@
 # RFC-0010 — Assisted Jellyfin import (P0)
 
-- **Status**: Proposed.
+- **Status**: Accepted 2026-12-18, with the maintainer's decisions recorded in §9.
 - **Date**: 2026-12-18
 - **Author**: Tesserafin Project
 - **Repository**: `tesserafin-web` (contract and wizard). The importer itself lives in `tesserafin`.
@@ -34,8 +34,8 @@ maintainer chose this scope on 2026-12-18:
 | Data | Moves | Notes |
 | --- | --- | --- |
 | Watched, play count, favourite, resume position | **Yes** | Same four fields as #331 |
-| Last played date | **Yes (proposed, decision 1)** | It orders *Continue Watching*. The CLI could not write it through the API. The server can. |
-| Accounts | **Created when missing** | Name only. Initial password set by the admin. Default new-user policy. |
+| Last played date | **Yes** (§9.1) | It orders *Continue Watching*. The CLI could not write it through the API. The server can. |
+| Accounts | **Created when missing** | Name only, one password per account set by the admin. **No library access** unless the admin grants it in the wizard. **Never administrator** (§9.3). |
 | Passwords, permissions, parental ratings, library access | No | Security boundary: the admin decides on the Tesserafin side |
 | Media files, library definitions, metadata, images | No | Both servers must already see the same files, and Tesserafin must have finished its scan |
 | Likes, ratings, playlists, collections | No | Later; recorded in #142 |
@@ -56,6 +56,12 @@ key:
   by the API, never logged and never part of a plan;
 - is sent to Jellyfin in the `Authorization: MediaBrowser Token="…"` header. Jellyfin 12.0 disables
   legacy auth (`X-Emby-Token`, `api_key` query) by default.
+
+**Secrets rule.** Neither the Jellyfin API key nor any new-account password is ever written to a
+persisted capture, plan, journal, report, log line or API response. Passwords are sent with the
+apply request only, hashed by `IUserManager` and dropped. The plan digest covers the plan, not the
+passwords. A test asserts that the session rows, the report and the captured server log of a full
+rehearsal contain neither the key nor any password.
 
 The outbound client is a dedicated named `HttpClient`: `http`/`https` only, no redirects,
 30 s per request, response bodies capped, and no proxying of anything to the browser. The endpoint
@@ -95,7 +101,9 @@ wizard shows:
 - the statuses that are **reported and never written**, carried over from #331 unchanged:
   `ambiguous-source-path`, `target-state-conflict`, `nonempty-target-not-supported`,
   `item-unmatched`, `provider-review`, `resume-runtime-conflict`;
-- accounts to create, each with a required initial-password field.
+- accounts to create, each with a required initial-password field and a library-access picker
+  that starts empty. Two created accounts may not share a password: the server refuses the apply
+  if they do. A created account is never an administrator, whatever its Jellyfin policy says.
 
 The plan is immutable once built and has a SHA-256 digest. **Apply** sends that digest back. If the
 plan was rebuilt in between, the server refuses it. This is the #331 review-digest rule, kept.
@@ -104,28 +112,39 @@ plan was rebuilt in between, the server refuses it. This is the #331 review-dige
 
 Apply runs **in process**. This removes the CLI's main weakness:
 
-- writes go through `IUserDataManager` with `UserDataSaveReason.Import`, in batches, each batch in
-  one database transaction;
-- in the same transaction, each row is **compared with the plan's "before" value**. If a user played
-  something since review, that row becomes `target-state-conflict` and is not written. **The target no
-  longer has to be quiet.**
-- accounts are created first, through `IUserManager.CreateUserAsync`, with the admin's password.
-  Account creation happens in the same import session but is not rolled back (§3.7);
-- a journal (import session, account, item, before, after) is stored in the database. Re-running
-  apply on the same session changes nothing. A server restart mid-import resumes from the
-  journal.
+- **Atomic compare-and-write.** Each field write is a single conditional statement: an `UPDATE`
+  whose `WHERE` clause matches the plan's "before" values, or an `INSERT` that fails if a row now
+  exists. The affected-row count decides the outcome. There is no read-then-write window. A row
+  that a user changed since review matches nothing, becomes `target-state-conflict` and is kept.
+  **The target no longer has to be quiet.** After each batch, the user-data cache of the touched
+  items is invalidated, so nothing writes from a stale copy.
+- **Journal in the same transaction.** Each write and its journal entry (session, account, item,
+  before, after) commit in one database transaction, so neither can exist without the other.
+- **Idempotence.** A journalled row is never written again. Re-running apply on the same session,
+  including after a crash or a server restart mid-batch, writes only rows without an entry and
+  overwrites nothing. An account is created once: the session records the created user id, and a
+  re-run reuses it.
+- Accounts are created first, through `IUserManager.CreateUserAsync`. Account creation belongs to
+  the import session but is not rolled back (§3.7).
 
 Progress is exposed as a polled status (`queued / running / done / failed`, counts). There is no
 WebSocket dependency.
 
-### 3.6 Check
+### 3.6 Report and check
+
+When apply finishes, the server produces a **migration report**, stored with the session and
+served by the API. Per account and in total, it counts and lists items **imported**, **ignored**
+(the source held no state, or the status is reported-only), **in conflict** (`target-state-conflict`,
+including conflicts found at write time) and **unmatched** (`item-unmatched`, `ambiguous-source-path`,
+`provider-review`). It also lists created accounts. Web renders the report; it does not compute it.
 
 The final wizard step lists, per imported account, three items with a resume position and a link to
 each. This is the human version of the #403 player-resume proof.
 
 ### 3.7 Rollback
 
-Rollback is available for an import session until any of its rows is changed by playback. It is
+The journal is in the database, so rollback works after any number of server restarts. Rollback
+is available for an import session until any of its rows is changed by playback. It is
 **conditional**, as in #331: a field is restored to its journalled "before" value only if it still
 holds the imported value. Rows changed since then are reported and kept. Rollback does not delete
 created accounts. The wizard lists them so the admin can delete them by hand, because deleting an
@@ -150,12 +169,17 @@ The wizard is a dashboard page **Administration → Import from Jellyfin**, in t
 generated SDK and TanStack Query. It has no legacy controller. Each step is one route segment, so
 reload and back keep the session (the session id is in the URL; the token is not).
 
+Web holds **no import logic**. Suggestions, matching, plan statuses, the report and every refusal
+come from the server. The wizard only collects the admin's choices and renders the server's
+answers, so a native client can drive the same import through the same contract.
+
 ## 6. Evidence
 
 Every slice is proven by an artifact-based run, as #144 requires:
 
 - **Rehearsal**: the #403 harness is ported to drive the **server API** instead of the CLI. It runs
-  against the official `jellyfin/jellyfin` images **10.11.11** and **12.4**, pinned by digest, with
+  against the official `jellyfin/jellyfin` images **10.11.0, 10.11.11, 12.0 and 12.4**, the two
+  ends of each supported line, pinned by digest, with
   the same fixtures: two accounts, an ambiguous duplicate, a conflicting position, a pre-filled
   favourite, and burnt-in timecodes.
 - **New assertions**: a missing account is created and can sign in with the admin's password;
@@ -164,36 +188,46 @@ Every slice is proven by an artifact-based run, as #144 requires:
 - **Player**: the wizard path is driven end to end in Playwright. Imported positions start within
   ±5 s, as in #403.
 - **CI**: one workflow, on draft-gated PRs that touch `Tesserafin.Adoption` or the wizard, with a
-  two-version matrix. It adds no required check on master.
+  four-version matrix. It adds no required check on master.
 
 ## 7. Delivery slices
 
 | # | Slice | Repos | Proves |
 | --- | --- | --- | --- |
 | S1 | This RFC | web | Decisions in §9 |
-| S2 | Connect + capture + path/account suggestion + plan, **read-only** API | server | Plans on 10.11.11 and 12.4 equal the CLI's plan on the same fixtures |
+| S2 | Connect + capture + path/account suggestion + plan, **read-only** API | server | The CLI's planning rules, ported as unit tests over its fixtures; rehearsal plans on all four versions (§6) |
 | S3 | Wizard Connect → Map → Review, read-only | web (+ server SDK pin) | Review shows the S2 plan |
 | S4 | Apply, journal, restart, conditional rollback, account creation | server + web | §6 assertions |
-| S5 | Player-resume rehearsal on the wizard; delete `tools/adoption`, `docs/adoption/*`, `adoption-state-apply.yml`; rewrite the operator guide | server + web | #403 parity on both versions |
+| S5 | Player-resume rehearsal on the wizard; delete `tools/adoption`, `docs/adoption/*`, `adoption-state-apply.yml`; rewrite the operator guide | server + web | #403 parity on all four versions; only then is the CLI deleted |
 
 S5 deletes the CLI. There are no users of the CLI to keep, per the no-legacy rule.
 
 ## 8. Explicitly later
 
-Permissions, parental ratings and per-library access. Playlists and collections, which Jellyfin
+Importing Jellyfin permissions, parental ratings or library access (the admin grants access in the wizard instead). A forced password change at first sign-in ([#606](https://github.com/tesserafin/tesserafin/issues/606)). Playlists and collections, which Jellyfin
 12.0 made relational. Likes and ratings. Other sources: Plex, Emby, Kodi. Importing from a Jellyfin
 database file instead of the API. A non-admin "import my own history" flow.
 
-## 9. Decisions requested from the maintainer
+## 9. Maintainer decisions (2026-12-18)
 
-1. Move **LastPlayedDate** as a fifth field (§2).
-2. Created accounts: the admin sets the initial password (as chosen), with **no** forced change at
-   first sign-in in this slice. Tesserafin has no forced-change flow today. Adding one is a separate
-   change.
-3. Created accounts get the **default new-user policy**, which includes access to all libraries, and
-   the wizard says so before apply. The alternative is no library access until the admin grants it.
-4. Delete the CLI tools and their workflow in S5 (§7).
-5. Rehearse on **10.11.11 and 12.4** only, as the latest of each line. Other patch versions are
-   accepted by the gate on the strength of these two.
+The maintainer accepted the architecture and the **10.11.x + 12.x** scope, with no 10.10 support.
 
-Record the disposition in #144.
+| # | Subject | Decision |
+| --- | --- | --- |
+| 1 | Last played date | **Imported** as a fifth field, to preserve the *Continue Watching* order. |
+| 2 | Password change at first sign-in | **Acceptable for now.** No default or shared password. The feature is tracked in [#606](https://github.com/tesserafin/tesserafin/issues/606). |
+| 3 | New-account policy | **No library access by default.** The admin grants access in the wizard. Administrator rights are **never** imported. |
+| 4 | Python tools | **Deleted entirely** in S5, after functional parity is shown. One official migration implementation. |
+| 5 | Test matrix | **Four versions**: 10.11.0, 10.11.11, 12.0, 12.4, the two ends of each supported line. |
+
+Additional conditions, all in this document:
+
+- **Concurrency**: compare and write are one atomic statement (§3.5).
+- **Idempotence**: a re-run after interruption neither duplicates nor overwrites (§3.5).
+- **Secrets**: no API key or password in persisted plans, journals, reports or logs (§3.1).
+- **Rollback**: persistent journal; rollback survives restarts (§3.7).
+- **Diagnostics**: a final report of imported, ignored, conflicting and unmatched items (§3.6).
+- **Architecture**: all business logic is in the server. Web and future native clients consume the
+  API contract only (§§4–5).
+
+GO for S2, then S3–S5 in order. Disposition recorded in #144.
