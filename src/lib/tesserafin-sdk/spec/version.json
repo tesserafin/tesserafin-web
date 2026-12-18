@@ -11,7 +11,7 @@
     "schemaCount": 384,
     "source": "~/Repos/tesserafin/openapi/openapi.json",
     "sourceRepository": "tesserafin/tesserafin",
-    "sourceCommit": "f489ea23ac853446a001a4e17984010540f57159",
+    "sourceCommit": "4783063e93fc0dab8e0b762b426044ed6a665635",
     "sourceRef": "origin/feat/adoption-s2-jellyfin-plan",
     "canonicalSpecSha256": "dd7619e8cba1cf87f3b7103e1a232aaf9d59a7c74695906092239e10fc8bf6f0",
     "specSha256": "7d38874b9aa28ce9bb0238b137ccac348ff9e0cdd1cea02fd76126d92faf77ef",
@@ -23,5 +23,5 @@
     },
     "generatedManifestSha256": "89e328dc896d773e4e19b432c350af1e382a2b9d834589945f2923214dd3a8b2",
     "generatedFileCount": 445,
-    "generatedAt": "2026-12-18T12:02:22.842Z"
+    "generatedAt": "2026-12-18T15:58:15.368Z"
 }
