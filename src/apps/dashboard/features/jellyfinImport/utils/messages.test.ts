@@ -1,0 +1,77 @@
+import { AxiosError, AxiosHeaders } from 'axios';
+import {
+    AdoptionSessionState,
+    AdoptionUserAction
+} from 'lib/tesserafin-sdk';
+import { describe, expect, it } from 'vitest';
+
+import strings from '../../../../../strings/en-us.json';
+import { startingMapping } from './mapping';
+import {
+    ALL_CATEGORIES,
+    ALL_FAILURES,
+    ALL_STATUSES,
+    categoryKey,
+    failureKey,
+    refusalCode,
+    refusalKey,
+    statusKey
+} from './messages';
+
+const english = strings as Record<string, string>;
+
+const problem = (detail: unknown) =>
+    new AxiosError('refused', '400', undefined, undefined, {
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config: { headers: new AxiosHeaders() },
+        data: { status: 400, detail }
+    });
+
+describe('Jellyfin import messages', () => {
+    it('has an English string for every server status, category, failure, state and action', () => {
+        const keys = [
+            ...ALL_STATUSES.map(statusKey),
+            ...ALL_CATEGORIES.map(categoryKey),
+            ...ALL_FAILURES.map(failureKey),
+            ...Object.values(AdoptionSessionState).map((s) => `JellyfinImportState${s}`),
+            ...Object.values(AdoptionUserAction).map((a) => `JellyfinImportAction${a}`)
+        ];
+        expect(keys.filter((k) => !english[k])).toEqual([]);
+    });
+
+    it('translates every refusal code the server documents', () => {
+        const codes = [
+            'source-url-invalid', 'source-url-https-required', 'source-key-invalid',
+            'capture-already-running', 'session-not-captured',
+            'mapping-user-unknown-or-repeated', 'mapping-user-missing',
+            'mapping-user-target-invalid', 'mapping-user-duplicate-target',
+            'mapping-user-name-invalid', 'mapping-user-name-taken',
+            'mapping-user-skip-invalid', 'mapping-user-action-invalid',
+            'mapping-path-invalid', 'mapping-path-duplicate-source', 'mapping-path-limit'
+        ];
+        for (const code of codes) {
+            const key = refusalKey(code);
+            expect(key, code).not.toBe('JellyfinImportRefusalUnknown');
+            expect(english[key], key).toBeTruthy();
+        }
+        expect(english[refusalKey('something-new')]).toBeTruthy();
+    });
+
+    it('reads the code from a problem document, and nothing else', () => {
+        expect(refusalCode(problem('mapping-user-name-taken'))).toBe('mapping-user-name-taken');
+        expect(refusalCode(problem('Some sentence with spaces'))).toBeUndefined();
+        expect(refusalCode(problem(undefined))).toBeUndefined();
+        expect(refusalCode(new Error('x'))).toBeUndefined();
+    });
+
+    it('starts from the planned mapping, else the suggestion, as copies', () => {
+        const suggested = { Users: [{ SourceUserId: 'a', Action: AdoptionUserAction.Create, NewAccountName: 'a' }], Paths: [{ Source: '/s', Target: '/t' }] };
+        const planned = { Users: [{ SourceUserId: 'a', Action: AdoptionUserAction.Skip }], Paths: [] };
+        const fromSuggestion = startingMapping({ SourceUrl: 'http://x', SuggestedMapping: suggested });
+        expect(fromSuggestion).toEqual(suggested);
+        expect(fromSuggestion.Users?.[0]).not.toBe(suggested.Users[0]);
+        expect(startingMapping({ SourceUrl: 'http://x', SuggestedMapping: suggested, Mapping: planned })).toEqual(planned);
+    });
+});
