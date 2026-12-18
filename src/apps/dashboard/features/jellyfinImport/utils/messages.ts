@@ -11,7 +11,9 @@ import {
  */
 export const refusalCode = (error: unknown): string | undefined => {
     if (!isAxiosError(error)) return undefined;
-    const detail: unknown = (error.response?.data as { detail?: unknown } | undefined)?.detail;
+    const detail: unknown = (
+        error.response?.data as { detail?: unknown } | undefined
+    )?.detail;
     return typeof detail === 'string' && /^[a-z0-9-]+$/.test(detail)
         ? detail
         : undefined;
@@ -23,16 +25,19 @@ const REFUSAL_KEYS: Record<string, string> = {
     'source-key-invalid': 'JellyfinImportRefusalApiKeyInvalid',
     'capture-already-running': 'JellyfinImportRefusalCaptureRunning',
     'session-not-captured': 'JellyfinImportRefusalNotCaptured',
-    'mapping-user-unknown-or-repeated': 'JellyfinImportRefusalMappingUserUnknown',
+    'mapping-user-unknown-or-repeated':
+        'JellyfinImportRefusalMappingUserUnknown',
     'mapping-user-missing': 'JellyfinImportRefusalMappingUserMissing',
     'mapping-user-target-invalid': 'JellyfinImportRefusalMappingUserTarget',
-    'mapping-user-duplicate-target': 'JellyfinImportRefusalMappingUserDuplicate',
+    'mapping-user-duplicate-target':
+        'JellyfinImportRefusalMappingUserDuplicate',
     'mapping-user-name-invalid': 'JellyfinImportRefusalMappingNameInvalid',
     'mapping-user-name-taken': 'JellyfinImportRefusalMappingNameTaken',
     'mapping-user-skip-invalid': 'JellyfinImportRefusalMappingSkip',
     'mapping-user-action-invalid': 'JellyfinImportRefusalMappingAction',
     'mapping-path-invalid': 'JellyfinImportRefusalMappingPathInvalid',
-    'mapping-path-duplicate-source': 'JellyfinImportRefusalMappingPathDuplicate',
+    'mapping-path-duplicate-source':
+        'JellyfinImportRefusalMappingPathDuplicate',
     'mapping-path-limit': 'JellyfinImportRefusalMappingPathLimit'
 };
 
@@ -40,8 +45,12 @@ const REFUSAL_KEYS: Record<string, string> = {
 export const refusalKey = (code: string | undefined): string =>
     (code && REFUSAL_KEYS[code]) || 'JellyfinImportRefusalUnknown';
 
-export const failureKey = (reason: AdoptionFailureReason | null | undefined): string =>
-    reason ? `JellyfinImportFailure${reason}` : 'JellyfinImportFailureInterrupted';
+export const failureKey = (
+    reason: AdoptionFailureReason | null | undefined
+): string =>
+    reason
+        ? `JellyfinImportFailure${reason}`
+        : 'JellyfinImportFailureInterrupted';
 
 export const categoryKey = (category: AdoptionRecordCategory): string =>
     `JellyfinImportCategory${category}`;

@@ -1,8 +1,5 @@
 import { AxiosError, AxiosHeaders } from 'axios';
-import {
-    AdoptionSessionState,
-    AdoptionUserAction
-} from 'lib/tesserafin-sdk';
+import { AdoptionSessionState, AdoptionUserAction } from 'lib/tesserafin-sdk';
 import { describe, expect, it } from 'vitest';
 
 import strings from '../../../../../strings/en-us.json';
@@ -35,21 +32,34 @@ describe('Jellyfin import messages', () => {
             ...ALL_STATUSES.map(statusKey),
             ...ALL_CATEGORIES.map(categoryKey),
             ...ALL_FAILURES.map(failureKey),
-            ...Object.values(AdoptionSessionState).map((s) => `JellyfinImportState${s}`),
-            ...Object.values(AdoptionUserAction).map((a) => `JellyfinImportAction${a}`)
+            ...Object.values(AdoptionSessionState).map(
+                (s) => `JellyfinImportState${s}`
+            ),
+            ...Object.values(AdoptionUserAction).map(
+                (a) => `JellyfinImportAction${a}`
+            )
         ];
         expect(keys.filter((k) => !english[k])).toEqual([]);
     });
 
     it('translates every refusal code the server documents', () => {
         const codes = [
-            'source-url-invalid', 'source-url-https-required', 'source-key-invalid',
-            'capture-already-running', 'session-not-captured',
-            'mapping-user-unknown-or-repeated', 'mapping-user-missing',
-            'mapping-user-target-invalid', 'mapping-user-duplicate-target',
-            'mapping-user-name-invalid', 'mapping-user-name-taken',
-            'mapping-user-skip-invalid', 'mapping-user-action-invalid',
-            'mapping-path-invalid', 'mapping-path-duplicate-source', 'mapping-path-limit'
+            'source-url-invalid',
+            'source-url-https-required',
+            'source-key-invalid',
+            'capture-already-running',
+            'session-not-captured',
+            'mapping-user-unknown-or-repeated',
+            'mapping-user-missing',
+            'mapping-user-target-invalid',
+            'mapping-user-duplicate-target',
+            'mapping-user-name-invalid',
+            'mapping-user-name-taken',
+            'mapping-user-skip-invalid',
+            'mapping-user-action-invalid',
+            'mapping-path-invalid',
+            'mapping-path-duplicate-source',
+            'mapping-path-limit'
         ];
         for (const code of codes) {
             const key = refusalKey(code);
@@ -60,18 +70,43 @@ describe('Jellyfin import messages', () => {
     });
 
     it('reads the code from a problem document, and nothing else', () => {
-        expect(refusalCode(problem('mapping-user-name-taken'))).toBe('mapping-user-name-taken');
-        expect(refusalCode(problem('Some sentence with spaces'))).toBeUndefined();
+        expect(refusalCode(problem('mapping-user-name-taken'))).toBe(
+            'mapping-user-name-taken'
+        );
+        expect(
+            refusalCode(problem('Some sentence with spaces'))
+        ).toBeUndefined();
         expect(refusalCode(problem(undefined))).toBeUndefined();
         expect(refusalCode(new Error('x'))).toBeUndefined();
     });
 
     it('starts from the planned mapping, else the suggestion, as copies', () => {
-        const suggested = { Users: [{ SourceUserId: 'a', Action: AdoptionUserAction.Create, NewAccountName: 'a' }], Paths: [{ Source: '/s', Target: '/t' }] };
-        const planned = { Users: [{ SourceUserId: 'a', Action: AdoptionUserAction.Skip }], Paths: [] };
-        const fromSuggestion = startingMapping({ SourceUrl: 'http://x', SuggestedMapping: suggested });
+        const suggested = {
+            Users: [
+                {
+                    SourceUserId: 'a',
+                    Action: AdoptionUserAction.Create,
+                    NewAccountName: 'a'
+                }
+            ],
+            Paths: [{ Source: '/s', Target: '/t' }]
+        };
+        const planned = {
+            Users: [{ SourceUserId: 'a', Action: AdoptionUserAction.Skip }],
+            Paths: []
+        };
+        const fromSuggestion = startingMapping({
+            SourceUrl: 'http://x',
+            SuggestedMapping: suggested
+        });
         expect(fromSuggestion).toEqual(suggested);
         expect(fromSuggestion.Users?.[0]).not.toBe(suggested.Users[0]);
-        expect(startingMapping({ SourceUrl: 'http://x', SuggestedMapping: suggested, Mapping: planned })).toEqual(planned);
+        expect(
+            startingMapping({
+                SourceUrl: 'http://x',
+                SuggestedMapping: suggested,
+                Mapping: planned
+            })
+        ).toEqual(planned);
     });
 });

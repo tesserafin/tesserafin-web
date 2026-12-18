@@ -19,8 +19,12 @@ export const useBuildPlan = (sessionId: string) => {
             ).data,
         onSuccess: (plan) => {
             queryClient.setQueryData(planKey(sessionId), plan);
-            void queryClient.invalidateQueries({ queryKey: recordsKey(sessionId) });
-            void queryClient.invalidateQueries({ queryKey: sessionKey(sessionId) });
+            void queryClient.invalidateQueries({
+                queryKey: recordsKey(sessionId)
+            });
+            void queryClient.invalidateQueries({
+                queryKey: sessionKey(sessionId)
+            });
             void queryClient.invalidateQueries({ queryKey: sessionsKey() });
         }
     });

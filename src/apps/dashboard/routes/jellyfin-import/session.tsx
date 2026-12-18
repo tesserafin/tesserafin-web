@@ -25,7 +25,10 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useBuildPlan } from 'apps/dashboard/features/jellyfinImport/api/useBuildPlan';
 import { useImportSession } from 'apps/dashboard/features/jellyfinImport/api/useImportSession';
 import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/RefusalAlert';
-import { replaceUser, startingMapping } from 'apps/dashboard/features/jellyfinImport/utils/mapping';
+import {
+    replaceUser,
+    startingMapping
+} from 'apps/dashboard/features/jellyfinImport/utils/mapping';
 import { failureKey } from 'apps/dashboard/features/jellyfinImport/utils/messages';
 import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
@@ -59,13 +62,14 @@ export const Component = () => {
 
     const setPath = useCallback(
         (index: number, field: 'Source' | 'Target', value: string) =>
-            setMapping((m) =>
-                m && {
-                    ...m,
-                    Paths: (m.Paths ?? []).map((p, i) =>
-                        i === index ? { ...p, [field]: value } : p
-                    )
-                }
+            setMapping(
+                (m) =>
+                    m && {
+                        ...m,
+                        Paths: (m.Paths ?? []).map((p, i) =>
+                            i === index ? { ...p, [field]: value } : p
+                        )
+                    }
             ),
         []
     );
@@ -81,30 +85,45 @@ export const Component = () => {
             <Box className='content-primary'>
                 <Stack spacing={3}>
                     <Typography variant='h1'>
-                        {session?.SourceServerName || session?.SourceUrl
-                            || globalize.translate('HeaderJellyfinImport')}
+                        {session?.SourceServerName ||
+                            session?.SourceUrl ||
+                            globalize.translate('HeaderJellyfinImport')}
                     </Typography>
                     {isError && (
-                        <Alert severity='error'>{globalize.translate('UnknownError')}</Alert>
+                        <Alert severity='error'>
+                            {globalize.translate('UnknownError')}
+                        </Alert>
                     )}
                     {session?.SourceVersion && (
                         <Typography color='text.secondary'>
-                            {globalize.translate('JellyfinImportSourceSummary',
+                            {globalize.translate(
+                                'JellyfinImportSourceSummary',
                                 session.SourceVersion,
                                 session.SourceUsers?.length ?? 0,
-                                session.ItemCount ?? 0)}
+                                session.ItemCount ?? 0
+                            )}
                         </Typography>
                     )}
 
                     {session?.State === AdoptionSessionState.Capturing && (
-                        <Stack direction='row' spacing={2} sx={{ alignItems: 'center' }} role='status'>
+                        <Stack
+                            direction='row'
+                            spacing={2}
+                            sx={{ alignItems: 'center' }}
+                            role='status'
+                        >
                             <CircularProgress size={24} />
-                            <Typography>{globalize.translate('JellyfinImportCapturing')}</Typography>
+                            <Typography>
+                                {globalize.translate('JellyfinImportCapturing')}
+                            </Typography>
                         </Stack>
                     )}
 
                     {session?.State === AdoptionSessionState.Failed && (
-                        <Alert severity='error' data-failure={session.Failure ?? ''}>
+                        <Alert
+                            severity='error'
+                            data-failure={session.Failure ?? ''}
+                        >
                             {globalize.translate(failureKey(session.Failure))}
                         </Alert>
                     )}
@@ -113,134 +132,354 @@ export const Component = () => {
                         <>
                             <Box>
                                 <Typography variant='h2'>
-                                    {globalize.translate('HeaderJellyfinImportAccounts')}
+                                    {globalize.translate(
+                                        'HeaderJellyfinImportAccounts'
+                                    )}
                                 </Typography>
                                 <Typography color='text.secondary'>
-                                    {globalize.translate('JellyfinImportAccountsHelp')}
+                                    {globalize.translate(
+                                        'JellyfinImportAccountsHelp'
+                                    )}
                                 </Typography>
-                                <Table size='small' aria-label={globalize.translate('HeaderJellyfinImportAccounts')}>
+                                <Table
+                                    size='small'
+                                    aria-label={globalize.translate(
+                                        'HeaderJellyfinImportAccounts'
+                                    )}
+                                >
                                     <TableHead>
                                         <TableRow>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportSourceAccount')}</TableCell>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportAction')}</TableCell>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportTargetAccount')}</TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportSourceAccount'
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportAction'
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportTargetAccount'
+                                                )}
+                                            </TableCell>
                                         </TableRow>
                                     </TableHead>
                                     <TableBody>
-                                        {(session.SourceUsers ?? []).map((source) => {
-                                            const entry = mapping.Users?.find((u) => u.SourceUserId === source.Id)
-                                                ?? { SourceUserId: source.Id, Action: AdoptionUserAction.Skip };
-                                            return (
-                                                <TableRow key={source.Id} data-source-user={source.Name}>
-                                                    <TableCell>
-                                                        {source.Name}
-                                                        <Typography variant='body2' color='text.secondary'>
-                                                            {globalize.translate('JellyfinImportStateCount', source.StateCount ?? 0)}
-                                                        </Typography>
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        <TextField
-                                                            select
-                                                            size='small'
-                                                            label={globalize.translate('LabelJellyfinImportAction')}
-                                                            value={entry.Action ?? AdoptionUserAction.Skip}
-                                                            onChange={(e) => setMapping((m) => m && replaceUser(m, {
-                                                                SourceUserId: source.Id,
-                                                                Action: e.target.value as AdoptionUserAction,
-                                                                TargetUserId: e.target.value === AdoptionUserAction.Map ? entry.TargetUserId : null,
-                                                                NewAccountName: e.target.value === AdoptionUserAction.Create ? (entry.NewAccountName ?? source.Name) : null
-                                                            }))}
-                                                        >
-                                                            {Object.values(AdoptionUserAction).map((action) => (
-                                                                <MenuItem key={action} value={action}>
-                                                                    {globalize.translate(`JellyfinImportAction${action}`)}
-                                                                </MenuItem>
-                                                            ))}
-                                                        </TextField>
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        {entry.Action === AdoptionUserAction.Map && (
+                                        {(session.SourceUsers ?? []).map(
+                                            (source) => {
+                                                const entry =
+                                                    mapping.Users?.find(
+                                                        (u) =>
+                                                            u.SourceUserId ===
+                                                            source.Id
+                                                    ) ?? {
+                                                        SourceUserId: source.Id,
+                                                        Action: AdoptionUserAction.Skip
+                                                    };
+                                                return (
+                                                    <TableRow
+                                                        key={source.Id}
+                                                        data-source-user={
+                                                            source.Name
+                                                        }
+                                                    >
+                                                        <TableCell>
+                                                            {source.Name}
+                                                            <Typography
+                                                                variant='body2'
+                                                                color='text.secondary'
+                                                            >
+                                                                {globalize.translate(
+                                                                    'JellyfinImportStateCount',
+                                                                    source.StateCount ??
+                                                                        0
+                                                                )}
+                                                            </Typography>
+                                                        </TableCell>
+                                                        <TableCell>
                                                             <TextField
                                                                 select
                                                                 size='small'
-                                                                fullWidth
-                                                                label={globalize.translate('LabelJellyfinImportTargetAccount')}
-                                                                value={entry.TargetUserId ?? ''}
-                                                                onChange={(e) => setMapping((m) => m && replaceUser(m, { ...entry, TargetUserId: e.target.value }))}
+                                                                label={globalize.translate(
+                                                                    'LabelJellyfinImportAction'
+                                                                )}
+                                                                value={
+                                                                    entry.Action ??
+                                                                    AdoptionUserAction.Skip
+                                                                }
+                                                                onChange={(e) =>
+                                                                    setMapping(
+                                                                        (m) =>
+                                                                            m &&
+                                                                            replaceUser(
+                                                                                m,
+                                                                                {
+                                                                                    SourceUserId:
+                                                                                        source.Id,
+                                                                                    Action: e
+                                                                                        .target
+                                                                                        .value as AdoptionUserAction,
+                                                                                    TargetUserId:
+                                                                                        e
+                                                                                            .target
+                                                                                            .value ===
+                                                                                        AdoptionUserAction.Map
+                                                                                            ? entry.TargetUserId
+                                                                                            : null,
+                                                                                    NewAccountName:
+                                                                                        e
+                                                                                            .target
+                                                                                            .value ===
+                                                                                        AdoptionUserAction.Create
+                                                                                            ? (entry.NewAccountName ??
+                                                                                              source.Name)
+                                                                                            : null
+                                                                                }
+                                                                            )
+                                                                    )
+                                                                }
                                                             >
-                                                                {(users ?? []).map((user) => (
-                                                                    <MenuItem key={user.Id} value={user.Id}>{user.Name}</MenuItem>
-                                                                ))}
+                                                                {Object.values(
+                                                                    AdoptionUserAction
+                                                                ).map(
+                                                                    (
+                                                                        action
+                                                                    ) => (
+                                                                        <MenuItem
+                                                                            key={
+                                                                                action
+                                                                            }
+                                                                            value={
+                                                                                action
+                                                                            }
+                                                                        >
+                                                                            {globalize.translate(
+                                                                                `JellyfinImportAction${action}`
+                                                                            )}
+                                                                        </MenuItem>
+                                                                    )
+                                                                )}
                                                             </TextField>
-                                                        )}
-                                                        {entry.Action === AdoptionUserAction.Create && (
-                                                            <TextField
-                                                                size='small'
-                                                                fullWidth
-                                                                label={globalize.translate('LabelJellyfinImportNewAccountName')}
-                                                                value={entry.NewAccountName ?? ''}
-                                                                onChange={(e) => setMapping((m) => m && replaceUser(m, { ...entry, NewAccountName: e.target.value }))}
-                                                            />
-                                                        )}
-                                                    </TableCell>
-                                                </TableRow>
-                                            );
-                                        })}
+                                                        </TableCell>
+                                                        <TableCell>
+                                                            {entry.Action ===
+                                                                AdoptionUserAction.Map && (
+                                                                <TextField
+                                                                    select
+                                                                    size='small'
+                                                                    fullWidth
+                                                                    label={globalize.translate(
+                                                                        'LabelJellyfinImportTargetAccount'
+                                                                    )}
+                                                                    value={
+                                                                        entry.TargetUserId ??
+                                                                        ''
+                                                                    }
+                                                                    onChange={(
+                                                                        e
+                                                                    ) =>
+                                                                        setMapping(
+                                                                            (
+                                                                                m
+                                                                            ) =>
+                                                                                m &&
+                                                                                replaceUser(
+                                                                                    m,
+                                                                                    {
+                                                                                        ...entry,
+                                                                                        TargetUserId:
+                                                                                            e
+                                                                                                .target
+                                                                                                .value
+                                                                                    }
+                                                                                )
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    {(
+                                                                        users ??
+                                                                        []
+                                                                    ).map(
+                                                                        (
+                                                                            user
+                                                                        ) => (
+                                                                            <MenuItem
+                                                                                key={
+                                                                                    user.Id
+                                                                                }
+                                                                                value={
+                                                                                    user.Id
+                                                                                }
+                                                                            >
+                                                                                {
+                                                                                    user.Name
+                                                                                }
+                                                                            </MenuItem>
+                                                                        )
+                                                                    )}
+                                                                </TextField>
+                                                            )}
+                                                            {entry.Action ===
+                                                                AdoptionUserAction.Create && (
+                                                                <TextField
+                                                                    size='small'
+                                                                    fullWidth
+                                                                    label={globalize.translate(
+                                                                        'LabelJellyfinImportNewAccountName'
+                                                                    )}
+                                                                    value={
+                                                                        entry.NewAccountName ??
+                                                                        ''
+                                                                    }
+                                                                    onChange={(
+                                                                        e
+                                                                    ) =>
+                                                                        setMapping(
+                                                                            (
+                                                                                m
+                                                                            ) =>
+                                                                                m &&
+                                                                                replaceUser(
+                                                                                    m,
+                                                                                    {
+                                                                                        ...entry,
+                                                                                        NewAccountName:
+                                                                                            e
+                                                                                                .target
+                                                                                                .value
+                                                                                    }
+                                                                                )
+                                                                        )
+                                                                    }
+                                                                />
+                                                            )}
+                                                        </TableCell>
+                                                    </TableRow>
+                                                );
+                                            }
+                                        )}
                                     </TableBody>
                                 </Table>
                             </Box>
 
                             <Box>
                                 <Typography variant='h2'>
-                                    {globalize.translate('HeaderJellyfinImportFolders')}
+                                    {globalize.translate(
+                                        'HeaderJellyfinImportFolders'
+                                    )}
                                 </Typography>
                                 <Typography color='text.secondary'>
-                                    {globalize.translate('JellyfinImportFoldersHelp')}
+                                    {globalize.translate(
+                                        'JellyfinImportFoldersHelp'
+                                    )}
                                 </Typography>
                                 {!!session.SourceLibraries?.length && (
-                                    <Typography variant='body2' color='text.secondary' sx={{ mt: 1 }}>
-                                        {session.SourceLibraries.map((l) =>
-                                            `${l.Name}: ${(l.Locations ?? []).join(', ')}`).join(' · ')}
+                                    <Typography
+                                        variant='body2'
+                                        color='text.secondary'
+                                        sx={{ mt: 1 }}
+                                    >
+                                        {session.SourceLibraries.map(
+                                            (l) =>
+                                                `${l.Name}: ${(l.Locations ?? []).join(', ')}`
+                                        ).join(' · ')}
                                     </Typography>
                                 )}
                                 <Stack spacing={1} sx={{ mt: 2 }}>
-                                    {(mapping.Paths ?? []).map((path, index) => (
-                                        <Stack key={index} direction='row' spacing={1} sx={{ alignItems: 'center' }} data-path-row>
-                                            <TextField
-                                                size='small'
-                                                fullWidth
-                                                label={globalize.translate('LabelJellyfinImportSourceFolder')}
-                                                value={path.Source}
-                                                onChange={(e) => setPath(index, 'Source', e.target.value)}
-                                            />
-                                            <TextField
-                                                size='small'
-                                                fullWidth
-                                                label={globalize.translate('LabelJellyfinImportTargetFolder')}
-                                                value={path.Target}
-                                                onChange={(e) => setPath(index, 'Target', e.target.value)}
-                                            />
-                                            <IconButton
-                                                aria-label={globalize.translate('Delete')}
-                                                onClick={() => setMapping((m) => m && {
-                                                    ...m,
-                                                    Paths: (m.Paths ?? []).filter((_, i) => i !== index)
-                                                })}
+                                    {(mapping.Paths ?? []).map(
+                                        (path, index) => (
+                                            <Stack
+                                                key={index}
+                                                direction='row'
+                                                spacing={1}
+                                                sx={{ alignItems: 'center' }}
+                                                data-path-row
                                             >
-                                                <DeleteIcon />
-                                            </IconButton>
-                                        </Stack>
-                                    ))}
+                                                <TextField
+                                                    size='small'
+                                                    fullWidth
+                                                    label={globalize.translate(
+                                                        'LabelJellyfinImportSourceFolder'
+                                                    )}
+                                                    value={path.Source}
+                                                    onChange={(e) =>
+                                                        setPath(
+                                                            index,
+                                                            'Source',
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                />
+                                                <TextField
+                                                    size='small'
+                                                    fullWidth
+                                                    label={globalize.translate(
+                                                        'LabelJellyfinImportTargetFolder'
+                                                    )}
+                                                    value={path.Target}
+                                                    onChange={(e) =>
+                                                        setPath(
+                                                            index,
+                                                            'Target',
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                />
+                                                <IconButton
+                                                    aria-label={globalize.translate(
+                                                        'Delete'
+                                                    )}
+                                                    onClick={() =>
+                                                        setMapping(
+                                                            (m) =>
+                                                                m && {
+                                                                    ...m,
+                                                                    Paths: (
+                                                                        m.Paths ??
+                                                                        []
+                                                                    ).filter(
+                                                                        (
+                                                                            _,
+                                                                            i
+                                                                        ) =>
+                                                                            i !==
+                                                                            index
+                                                                    )
+                                                                }
+                                                        )
+                                                    }
+                                                >
+                                                    <DeleteIcon />
+                                                </IconButton>
+                                            </Stack>
+                                        )
+                                    )}
                                     <Box>
                                         <Button
                                             startIcon={<AddIcon />}
                                             variant='text'
-                                            onClick={() => setMapping((m) => m && {
-                                                ...m,
-                                                Paths: [...(m.Paths ?? []), { Source: '', Target: '' }]
-                                            })}
+                                            onClick={() =>
+                                                setMapping(
+                                                    (m) =>
+                                                        m && {
+                                                            ...m,
+                                                            Paths: [
+                                                                ...(m.Paths ??
+                                                                    []),
+                                                                {
+                                                                    Source: '',
+                                                                    Target: ''
+                                                                }
+                                                            ]
+                                                        }
+                                                )
+                                            }
                                         >
-                                            {globalize.translate('ButtonJellyfinImportAddFolder')}
+                                            {globalize.translate(
+                                                'ButtonJellyfinImportAddFolder'
+                                            )}
                                         </Button>
                                     </Box>
                                 </Stack>
@@ -248,12 +487,27 @@ export const Component = () => {
 
                             <RefusalAlert error={buildPlan.error} />
                             <Stack direction='row' spacing={2}>
-                                <Button onClick={onBuild} disabled={buildPlan.isPending}>
-                                    {globalize.translate('ButtonJellyfinImportBuildPlan')}
+                                <Button
+                                    onClick={onBuild}
+                                    disabled={buildPlan.isPending}
+                                >
+                                    {globalize.translate(
+                                        'ButtonJellyfinImportBuildPlan'
+                                    )}
                                 </Button>
-                                {session.State === AdoptionSessionState.Planned && (
-                                    <Button variant='outlined' onClick={() => navigate(`${BACK}/${sessionId}/review`)}>
-                                        {globalize.translate('ButtonJellyfinImportReview')}
+                                {session.State ===
+                                    AdoptionSessionState.Planned && (
+                                    <Button
+                                        variant='outlined'
+                                        onClick={() =>
+                                            navigate(
+                                                `${BACK}/${sessionId}/review`
+                                            )
+                                        }
+                                    >
+                                        {globalize.translate(
+                                            'ButtonJellyfinImportReview'
+                                        )}
                                     </Button>
                                 )}
                             </Stack>

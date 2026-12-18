@@ -1,4 +1,7 @@
-import { getAdoptionApi, type StartJellyfinAdoptionRequest } from 'lib/tesserafin-sdk';
+import {
+    getAdoptionApi,
+    type StartJellyfinAdoptionRequest
+} from 'lib/tesserafin-sdk';
 import { useMutation } from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';

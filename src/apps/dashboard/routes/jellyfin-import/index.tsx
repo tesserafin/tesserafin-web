@@ -39,7 +39,10 @@ export const Component = () => {
                     onSuccess: (session) => {
                         // The key is not kept anywhere in the page once the server has it.
                         setApiKey('');
-                        if (session.Id) navigate(`/dashboard/jellyfin-import/${session.Id}`);
+                        if (session.Id)
+                            navigate(
+                                `/dashboard/jellyfin-import/${session.Id}`
+                            );
                     }
                 }
             );
@@ -67,8 +70,12 @@ export const Component = () => {
                         <Stack spacing={2}>
                             <TextField
                                 id='jellyfinImportServerUrl'
-                                label={globalize.translate('LabelJellyfinImportServerUrl')}
-                                helperText={globalize.translate('JellyfinImportServerUrlHelp')}
+                                label={globalize.translate(
+                                    'LabelJellyfinImportServerUrl'
+                                )}
+                                helperText={globalize.translate(
+                                    'JellyfinImportServerUrlHelp'
+                                )}
                                 value={serverUrl}
                                 onChange={(e) => setServerUrl(e.target.value)}
                                 required
@@ -77,8 +84,12 @@ export const Component = () => {
                             />
                             <TextField
                                 id='jellyfinImportApiKey'
-                                label={globalize.translate('LabelJellyfinImportApiKey')}
-                                helperText={globalize.translate('JellyfinImportApiKeyHelp')}
+                                label={globalize.translate(
+                                    'LabelJellyfinImportApiKey'
+                                )}
+                                helperText={globalize.translate(
+                                    'JellyfinImportApiKeyHelp'
+                                )}
                                 value={apiKey}
                                 onChange={(e) => setApiKey(e.target.value)}
                                 required
@@ -91,7 +102,9 @@ export const Component = () => {
                                     type='submit'
                                     disabled={startImport.isPending}
                                 >
-                                    {globalize.translate('ButtonJellyfinImportConnect')}
+                                    {globalize.translate(
+                                        'ButtonJellyfinImportConnect'
+                                    )}
                                 </Button>
                             </Box>
                         </Stack>
@@ -105,7 +118,9 @@ export const Component = () => {
                     {!!sessions?.length && (
                         <Box>
                             <Typography variant='h2'>
-                                {globalize.translate('HeaderJellyfinImportSessions')}
+                                {globalize.translate(
+                                    'HeaderJellyfinImportSessions'
+                                )}
                             </Typography>
                             <List>
                                 {sessions.map((session) => (
@@ -113,13 +128,26 @@ export const Component = () => {
                                         key={session.Id}
                                         disablePadding
                                         secondaryAction={
-                                            <Tooltip title={globalize.translate('Delete')}>
+                                            <Tooltip
+                                                title={globalize.translate(
+                                                    'Delete'
+                                                )}
+                                            >
                                                 <IconButton
                                                     edge='end'
                                                     color='error'
-                                                    aria-label={globalize.translate('Delete')}
-                                                    disabled={deleteSession.isPending}
-                                                    onClick={() => session.Id && deleteSession.mutate(session.Id)}
+                                                    aria-label={globalize.translate(
+                                                        'Delete'
+                                                    )}
+                                                    disabled={
+                                                        deleteSession.isPending
+                                                    }
+                                                    onClick={() =>
+                                                        session.Id &&
+                                                        deleteSession.mutate(
+                                                            session.Id
+                                                        )
+                                                    }
                                                 >
                                                     <DeleteIcon />
                                                 </IconButton>
@@ -127,15 +155,30 @@ export const Component = () => {
                                         }
                                     >
                                         <ListItemButton
-                                            onClick={() => navigate(`/dashboard/jellyfin-import/${session.Id}`)}
+                                            onClick={() =>
+                                                navigate(
+                                                    `/dashboard/jellyfin-import/${session.Id}`
+                                                )
+                                            }
                                         >
                                             <ListItemText
-                                                primary={session.SourceServerName || session.SourceUrl}
+                                                primary={
+                                                    session.SourceServerName ||
+                                                    session.SourceUrl
+                                                }
                                                 secondary={[
                                                     session.SourceVersion,
-                                                    session.State && globalize.translate(`JellyfinImportState${session.State}`),
-                                                    session.CreatedAt && new Date(session.CreatedAt).toLocaleString()
-                                                ].filter(Boolean).join(' · ')}
+                                                    session.State &&
+                                                        globalize.translate(
+                                                            `JellyfinImportState${session.State}`
+                                                        ),
+                                                    session.CreatedAt &&
+                                                        new Date(
+                                                            session.CreatedAt
+                                                        ).toLocaleString()
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(' · ')}
                                             />
                                         </ListItemButton>
                                     </ListItem>

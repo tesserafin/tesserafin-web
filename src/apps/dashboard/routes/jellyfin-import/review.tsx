@@ -19,10 +19,17 @@ import {
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { useImportPlan, usePlanRecords } from 'apps/dashboard/features/jellyfinImport/api/useImportPlan';
+import {
+    useImportPlan,
+    usePlanRecords
+} from 'apps/dashboard/features/jellyfinImport/api/useImportPlan';
 import { useImportSession } from 'apps/dashboard/features/jellyfinImport/api/useImportSession';
 import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/RefusalAlert';
-import { ALL_CATEGORIES, categoryKey, statusKey } from 'apps/dashboard/features/jellyfinImport/utils/messages';
+import {
+    ALL_CATEGORIES,
+    categoryKey,
+    statusKey
+} from 'apps/dashboard/features/jellyfinImport/utils/messages';
 import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
 import { useUsers } from 'hooks/useUsers';
@@ -31,18 +38,26 @@ import globalize from 'lib/globalize';
 const PAGE_SIZE = 100;
 const TICKS_PER_SECOND = 10_000_000;
 
-const describeState = (state: AdoptionUserStateDto | null | undefined): string => {
+const describeState = (
+    state: AdoptionUserStateDto | null | undefined
+): string => {
     if (!state) return '';
     const parts: string[] = [];
-    if (state.Played) parts.push(globalize.translate('JellyfinImportFieldPlayed'));
-    if (state.PlayCount) parts.push(globalize.translate('JellyfinImportFieldPlayCount', state.PlayCount));
-    if (state.IsFavorite) parts.push(globalize.translate('JellyfinImportFieldFavorite'));
+    if (state.Played)
+        parts.push(globalize.translate('JellyfinImportFieldPlayed'));
+    if (state.PlayCount)
+        parts.push(
+            globalize.translate('JellyfinImportFieldPlayCount', state.PlayCount)
+        );
+    if (state.IsFavorite)
+        parts.push(globalize.translate('JellyfinImportFieldFavorite'));
     if (state.PlaybackPositionTicks) {
         const s = Math.floor(state.PlaybackPositionTicks / TICKS_PER_SECOND);
         const time = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
         parts.push(globalize.translate('JellyfinImportFieldPosition', time));
     }
-    if (state.LastPlayedDate) parts.push(new Date(state.LastPlayedDate).toLocaleString());
+    if (state.LastPlayedDate)
+        parts.push(new Date(state.LastPlayedDate).toLocaleString());
     return parts.join(' · ');
 };
 
@@ -50,10 +65,16 @@ export const Component = () => {
     const { sessionId } = useParams();
     const navigate = useNavigate();
     const { data: session } = useImportSession(sessionId);
-    const { data: plan, isPending, error: planError } = useImportPlan(sessionId);
+    const {
+        data: plan,
+        isPending,
+        error: planError
+    } = useImportPlan(sessionId);
     const { data: users } = useUsers();
     const [sourceUserId, setSourceUserId] = useState('');
-    const [category, setCategory] = useState<AdoptionRecordCategory | ''>(AdoptionRecordCategory.Import);
+    const [category, setCategory] = useState<AdoptionRecordCategory | ''>(
+        AdoptionRecordCategory.Import
+    );
     const [page, setPage] = useState(0);
     const records = usePlanRecords(sessionId, {
         sourceUserId: sourceUserId || undefined,
@@ -65,8 +86,12 @@ export const Component = () => {
     if (isPending) return <Loading />;
 
     const accounts = plan?.Accounts ?? [];
-    const totals = Object.fromEntries(ALL_CATEGORIES.map((c) => [c,
-        accounts.reduce((sum, a) => sum + (a[c] ?? 0), 0)]));
+    const totals = Object.fromEntries(
+        ALL_CATEGORIES.map((c) => [
+            c,
+            accounts.reduce((sum, a) => sum + (a[c] ?? 0), 0)
+        ])
+    );
     const targetName = (id: string | null | undefined) =>
         users?.find((u) => u.Id === id)?.Name ?? '';
 
@@ -85,45 +110,93 @@ export const Component = () => {
                     {plan && (
                         <>
                             <Typography color='text.secondary'>
-                                {session?.SourceServerName || session?.SourceUrl}
-                                {plan.BuiltAt && ` · ${new Date(plan.BuiltAt).toLocaleString()}`}
-                                {plan.Sha256 && ` · ${globalize.translate('JellyfinImportPlanDigest', plan.Sha256.slice(0, 12))}`}
+                                {session?.SourceServerName ||
+                                    session?.SourceUrl}
+                                {plan.BuiltAt &&
+                                    ` · ${new Date(plan.BuiltAt).toLocaleString()}`}
+                                {plan.Sha256 &&
+                                    ` · ${globalize.translate('JellyfinImportPlanDigest', plan.Sha256.slice(0, 12))}`}
                             </Typography>
                             <Alert severity='info'>
-                                {globalize.translate('JellyfinImportReadOnlyNotice')}
+                                {globalize.translate(
+                                    'JellyfinImportReadOnlyNotice'
+                                )}
                             </Alert>
 
                             <Stack direction='row' spacing={4} data-plan-totals>
                                 {ALL_CATEGORIES.map((c) => (
                                     <Box key={c} data-category={c}>
-                                        <Typography variant='h3' component='p'>{totals[c]}</Typography>
-                                        <Typography color='text.secondary'>{globalize.translate(categoryKey(c))}</Typography>
+                                        <Typography variant='h3' component='p'>
+                                            {totals[c]}
+                                        </Typography>
+                                        <Typography color='text.secondary'>
+                                            {globalize.translate(
+                                                categoryKey(c)
+                                            )}
+                                        </Typography>
                                     </Box>
                                 ))}
                             </Stack>
 
-                            <Table size='small' aria-label={globalize.translate('HeaderJellyfinImportAccounts')}>
+                            <Table
+                                size='small'
+                                aria-label={globalize.translate(
+                                    'HeaderJellyfinImportAccounts'
+                                )}
+                            >
                                 <TableHead>
                                     <TableRow>
-                                        <TableCell>{globalize.translate('LabelJellyfinImportSourceAccount')}</TableCell>
-                                        <TableCell>{globalize.translate('LabelJellyfinImportTargetAccount')}</TableCell>
+                                        <TableCell>
+                                            {globalize.translate(
+                                                'LabelJellyfinImportSourceAccount'
+                                            )}
+                                        </TableCell>
+                                        <TableCell>
+                                            {globalize.translate(
+                                                'LabelJellyfinImportTargetAccount'
+                                            )}
+                                        </TableCell>
                                         {ALL_CATEGORIES.map((c) => (
-                                            <TableCell key={c} align='right'>{globalize.translate(categoryKey(c))}</TableCell>
+                                            <TableCell key={c} align='right'>
+                                                {globalize.translate(
+                                                    categoryKey(c)
+                                                )}
+                                            </TableCell>
                                         ))}
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
                                     {accounts.map((a) => (
-                                        <TableRow key={a.SourceUserId} data-plan-account={a.SourceName}>
-                                            <TableCell>{a.SourceName}</TableCell>
+                                        <TableRow
+                                            key={a.SourceUserId}
+                                            data-plan-account={a.SourceName}
+                                        >
                                             <TableCell>
-                                                {a.Action === AdoptionUserAction.Map && targetName(a.TargetUserId)}
-                                                {a.Action === AdoptionUserAction.Create
-                                                    && globalize.translate('JellyfinImportNewAccount', a.NewAccountName ?? '')}
-                                                {a.Action === AdoptionUserAction.Skip && globalize.translate('JellyfinImportActionSkip')}
+                                                {a.SourceName}
+                                            </TableCell>
+                                            <TableCell>
+                                                {a.Action ===
+                                                    AdoptionUserAction.Map &&
+                                                    targetName(a.TargetUserId)}
+                                                {a.Action ===
+                                                    AdoptionUserAction.Create &&
+                                                    globalize.translate(
+                                                        'JellyfinImportNewAccount',
+                                                        a.NewAccountName ?? ''
+                                                    )}
+                                                {a.Action ===
+                                                    AdoptionUserAction.Skip &&
+                                                    globalize.translate(
+                                                        'JellyfinImportActionSkip'
+                                                    )}
                                             </TableCell>
                                             {ALL_CATEGORIES.map((c) => (
-                                                <TableCell key={c} align='right'>{a[c] ?? 0}</TableCell>
+                                                <TableCell
+                                                    key={c}
+                                                    align='right'
+                                                >
+                                                    {a[c] ?? 0}
+                                                </TableCell>
                                             ))}
                                         </TableRow>
                                     ))}
@@ -132,63 +205,158 @@ export const Component = () => {
 
                             <Box>
                                 <Typography variant='h2'>
-                                    {globalize.translate('HeaderJellyfinImportRecords')}
+                                    {globalize.translate(
+                                        'HeaderJellyfinImportRecords'
+                                    )}
                                 </Typography>
-                                <Stack direction='row' spacing={2} sx={{ my: 2 }}>
+                                <Stack
+                                    direction='row'
+                                    spacing={2}
+                                    sx={{ my: 2 }}
+                                >
                                     <TextField
                                         select
                                         size='small'
                                         sx={{ minWidth: 200 }}
-                                        label={globalize.translate('LabelJellyfinImportSourceAccount')}
+                                        label={globalize.translate(
+                                            'LabelJellyfinImportSourceAccount'
+                                        )}
                                         value={sourceUserId}
-                                        onChange={(e) => { setSourceUserId(e.target.value); setPage(0); }}
+                                        onChange={(e) => {
+                                            setSourceUserId(e.target.value);
+                                            setPage(0);
+                                        }}
                                     >
-                                        <MenuItem value=''>{globalize.translate('All')}</MenuItem>
+                                        <MenuItem value=''>
+                                            {globalize.translate('All')}
+                                        </MenuItem>
                                         {accounts.map((a) => (
-                                            <MenuItem key={a.SourceUserId} value={a.SourceUserId}>{a.SourceName}</MenuItem>
+                                            <MenuItem
+                                                key={a.SourceUserId}
+                                                value={a.SourceUserId}
+                                            >
+                                                {a.SourceName}
+                                            </MenuItem>
                                         ))}
                                     </TextField>
                                     <TextField
                                         select
                                         size='small'
                                         sx={{ minWidth: 200 }}
-                                        label={globalize.translate('LabelJellyfinImportCategory')}
+                                        label={globalize.translate(
+                                            'LabelJellyfinImportCategory'
+                                        )}
                                         value={category}
-                                        onChange={(e) => { setCategory(e.target.value as AdoptionRecordCategory | ''); setPage(0); }}
+                                        onChange={(e) => {
+                                            setCategory(
+                                                e.target.value as
+                                                    | AdoptionRecordCategory
+                                                    | ''
+                                            );
+                                            setPage(0);
+                                        }}
                                     >
-                                        <MenuItem value=''>{globalize.translate('All')}</MenuItem>
+                                        <MenuItem value=''>
+                                            {globalize.translate('All')}
+                                        </MenuItem>
                                         {ALL_CATEGORIES.map((c) => (
-                                            <MenuItem key={c} value={c}>{globalize.translate(categoryKey(c))}</MenuItem>
+                                            <MenuItem key={c} value={c}>
+                                                {globalize.translate(
+                                                    categoryKey(c)
+                                                )}
+                                            </MenuItem>
                                         ))}
                                     </TextField>
                                 </Stack>
-                                <Table size='small' aria-label={globalize.translate('HeaderJellyfinImportRecords')}>
+                                <Table
+                                    size='small'
+                                    aria-label={globalize.translate(
+                                        'HeaderJellyfinImportRecords'
+                                    )}
+                                >
                                     <TableHead>
                                         <TableRow>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportItem')}</TableCell>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportSourceAccount')}</TableCell>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportStatus')}</TableCell>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportJellyfinState')}</TableCell>
-                                            <TableCell>{globalize.translate('LabelJellyfinImportTesserafinState')}</TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportItem'
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportSourceAccount'
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportStatus'
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportJellyfinState'
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                {globalize.translate(
+                                                    'LabelJellyfinImportTesserafinState'
+                                                )}
+                                            </TableCell>
                                         </TableRow>
                                     </TableHead>
                                     <TableBody>
-                                        {(records.data?.Items ?? []).map((r) => (
-                                            <TableRow key={`${r.SourceUserId}/${r.SourceItemId}`} data-record-status={r.Status}>
-                                                <TableCell>
-                                                    {r.SourceItemName}
-                                                    {r.MappedPath && (
-                                                        <Typography variant='body2' color='text.secondary' sx={{ wordBreak: 'break-all' }}>
-                                                            {r.MappedPath}
-                                                        </Typography>
-                                                    )}
-                                                </TableCell>
-                                                <TableCell>{accounts.find((a) => a.SourceUserId === r.SourceUserId)?.SourceName}</TableCell>
-                                                <TableCell>{r.Status && globalize.translate(statusKey(r.Status))}</TableCell>
-                                                <TableCell>{describeState(r.SourceState)}</TableCell>
-                                                <TableCell>{describeState(r.TargetState)}</TableCell>
-                                            </TableRow>
-                                        ))}
+                                        {(records.data?.Items ?? []).map(
+                                            (r) => (
+                                                <TableRow
+                                                    key={`${r.SourceUserId}/${r.SourceItemId}`}
+                                                    data-record-status={
+                                                        r.Status
+                                                    }
+                                                >
+                                                    <TableCell>
+                                                        {r.SourceItemName}
+                                                        {r.MappedPath && (
+                                                            <Typography
+                                                                variant='body2'
+                                                                color='text.secondary'
+                                                                sx={{
+                                                                    wordBreak:
+                                                                        'break-all'
+                                                                }}
+                                                            >
+                                                                {r.MappedPath}
+                                                            </Typography>
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        {
+                                                            accounts.find(
+                                                                (a) =>
+                                                                    a.SourceUserId ===
+                                                                    r.SourceUserId
+                                                            )?.SourceName
+                                                        }
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        {r.Status &&
+                                                            globalize.translate(
+                                                                statusKey(
+                                                                    r.Status
+                                                                )
+                                                            )}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        {describeState(
+                                                            r.SourceState
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        {describeState(
+                                                            r.TargetState
+                                                        )}
+                                                    </TableCell>
+                                                </TableRow>
+                                            )
+                                        )}
                                     </TableBody>
                                 </Table>
                                 <TablePagination
@@ -203,8 +371,17 @@ export const Component = () => {
                         </>
                     )}
                     <Box>
-                        <Button variant='text' onClick={() => navigate(`/dashboard/jellyfin-import/${sessionId}`)}>
-                            {globalize.translate('ButtonJellyfinImportEditMapping')}
+                        <Button
+                            variant='text'
+                            onClick={() =>
+                                navigate(
+                                    `/dashboard/jellyfin-import/${sessionId}`
+                                )
+                            }
+                        >
+                            {globalize.translate(
+                                'ButtonJellyfinImportEditMapping'
+                            )}
                         </Button>
                     </Box>
                 </Stack>
