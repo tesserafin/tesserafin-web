@@ -7,3 +7,5 @@ export const planKey = (sessionId: string) =>
     [QUERY_KEY, 'plan', sessionId] as const;
 export const recordsKey = (sessionId: string) =>
     [QUERY_KEY, 'records', sessionId] as const;
+export const reportKey = (sessionId: string) =>
+    [QUERY_KEY, 'report', sessionId] as const;

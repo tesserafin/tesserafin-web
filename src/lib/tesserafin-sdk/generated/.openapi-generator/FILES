@@ -66,8 +66,11 @@ models/activity-log-entry-stop-message.ts
 models/activity-log-entry.ts
 models/activity-log-sort-by.ts
 models/add-virtual-folder-dto.ts
+models/adoption-apply-dto.ts
+models/adoption-apply-outcome.ts
 models/adoption-failure-reason.ts
 models/adoption-mapping-dto.ts
+models/adoption-new-account-dto.ts
 models/adoption-path-mapping-dto.ts
 models/adoption-plan-account-dto.ts
 models/adoption-plan-dto-status-counts.ts
@@ -76,6 +79,9 @@ models/adoption-plan-record-dto-query-result.ts
 models/adoption-plan-record-dto.ts
 models/adoption-record-category.ts
 models/adoption-record-status.ts
+models/adoption-report-account-dto.ts
+models/adoption-report-dto.ts
+models/adoption-rollback-outcome.ts
 models/adoption-session-dto.ts
 models/adoption-session-state.ts
 models/adoption-source-library-dto.ts

@@ -14,10 +14,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { AdoptionApplyOutcome } from './adoption-apply-outcome';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { AdoptionRecordCategory } from './adoption-record-category';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AdoptionRecordStatus } from './adoption-record-status';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AdoptionRollbackOutcome } from './adoption-rollback-outcome';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AdoptionUserStateDto } from './adoption-user-state-dto';
@@ -28,6 +34,12 @@ import type { AdoptionUserStateDto } from './adoption-user-state-dto';
  * @interface AdoptionPlanRecordDto
  */
 export interface AdoptionPlanRecordDto {
+    /**
+     * Gets or sets what the apply did with this record; `null` before it reached it.
+     * @type {AdoptionApplyOutcome}
+     * @memberof AdoptionPlanRecordDto
+     */
+    'ApplyOutcome'?: AdoptionApplyOutcome | null;
     /**
      * Gets or sets the Tesserafin items sharing a provider identity, with Tesserafin.Model.Adoption.AdoptionRecordStatus.ProviderReview.
      * @type {Array<string>}
@@ -46,6 +58,12 @@ export interface AdoptionPlanRecordDto {
      * @memberof AdoptionPlanRecordDto
      */
     'MappedPath'?: string | null;
+    /**
+     * Gets or sets what the rollback did with this record; `null` before it reached it.
+     * @type {AdoptionRollbackOutcome}
+     * @memberof AdoptionPlanRecordDto
+     */
+    'RollbackOutcome'?: AdoptionRollbackOutcome | null;
     /**
      * Gets or sets the Jellyfin item id.
      * @type {string}

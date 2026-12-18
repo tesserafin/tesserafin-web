@@ -7,8 +7,13 @@ import { startingMapping } from './mapping';
 import {
     ALL_CATEGORIES,
     ALL_FAILURES,
+    ALL_APPLY_OUTCOMES,
+    ALL_ROLLBACK_OUTCOMES,
     ALL_STATUSES,
+    applyOutcomeKey,
     categoryKey,
+    REPORT_COLUMNS,
+    rollbackOutcomeKey,
     failureKey,
     refusalCode,
     refusalKey,
@@ -37,7 +42,13 @@ describe('Jellyfin import messages', () => {
             ),
             ...Object.values(AdoptionUserAction).map(
                 (a) => `JellyfinImportAction${a}`
-            )
+            ),
+            ...ALL_APPLY_OUTCOMES.map(applyOutcomeKey),
+            ...ALL_ROLLBACK_OUTCOMES.map(rollbackOutcomeKey),
+            ...ALL_ROLLBACK_OUTCOMES.map(
+                (o) => `JellyfinImportAccountRollback${o}`
+            ),
+            ...REPORT_COLUMNS.map((c) => `JellyfinImportReport${c}`)
         ];
         expect(keys.filter((k) => !english[k])).toEqual([]);
     });
@@ -47,8 +58,17 @@ describe('Jellyfin import messages', () => {
             'source-url-invalid',
             'source-url-https-required',
             'source-key-invalid',
-            'capture-already-running',
+            'import-busy',
             'session-not-captured',
+            'plan-changed',
+            'session-not-planned',
+            'session-not-applied',
+            'session-has-changes',
+            'new-account-missing',
+            'new-account-unexpected',
+            'new-account-password-weak',
+            'new-account-password-shared',
+            'new-account-library-unknown',
             'mapping-user-unknown-or-repeated',
             'mapping-user-missing',
             'mapping-user-target-invalid',

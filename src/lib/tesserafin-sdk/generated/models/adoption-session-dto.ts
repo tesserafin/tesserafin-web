@@ -71,6 +71,12 @@ export interface AdoptionSessionDto {
      */
     'PlanSha256'?: string | null;
     /**
+     * Gets or sets how many importable records the running or last apply or rollback has handled.
+     * @type {number}
+     * @memberof AdoptionSessionDto
+     */
+    'Progress'?: number;
+    /**
      * Gets or sets the captured libraries.
      * @type {Array<AdoptionSourceLibraryDto>}
      * @memberof AdoptionSessionDto

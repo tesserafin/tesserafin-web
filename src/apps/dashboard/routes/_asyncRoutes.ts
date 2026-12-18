@@ -20,6 +20,11 @@ export const ASYNC_ADMIN_ROUTES: AsyncRoute[] = [
         page: 'jellyfin-import/review',
         type: AppType.Dashboard
     },
+    {
+        path: 'jellyfin-import/:sessionId/report',
+        page: 'jellyfin-import/report',
+        type: AppType.Dashboard
+    },
     { path: 'libraries', type: AppType.Dashboard },
     { path: 'libraries/display', type: AppType.Dashboard },
     { path: 'libraries/metadata', type: AppType.Dashboard },

@@ -23,7 +23,13 @@ export const AdoptionSessionState = {
     Capturing: 'Capturing',
     Captured: 'Captured',
     Planned: 'Planned',
-    Failed: 'Failed'
+    Failed: 'Failed',
+    Applying: 'Applying',
+    Applied: 'Applied',
+    ApplyInterrupted: 'ApplyInterrupted',
+    RollingBack: 'RollingBack',
+    RolledBack: 'RolledBack',
+    RollbackInterrupted: 'RollbackInterrupted'
 } as const;
 
 export type AdoptionSessionState = typeof AdoptionSessionState[keyof typeof AdoptionSessionState];

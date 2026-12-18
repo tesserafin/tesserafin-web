@@ -21,6 +21,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AdoptionApplyDto } from '../models';
+// @ts-ignore
 import type { AdoptionMappingDto } from '../models';
 // @ts-ignore
 import type { AdoptionPlanDto } from '../models';
@@ -28,6 +30,8 @@ import type { AdoptionPlanDto } from '../models';
 import type { AdoptionPlanRecordDtoQueryResult } from '../models';
 // @ts-ignore
 import type { AdoptionRecordCategory } from '../models';
+// @ts-ignore
+import type { AdoptionReportDto } from '../models';
 // @ts-ignore
 import type { AdoptionSessionDto } from '../models';
 // @ts-ignore
@@ -40,6 +44,49 @@ import type { StartJellyfinAdoptionRequest } from '../models';
  */
 export const AdoptionApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @summary Applies the reviewed plan in the background.
+         * @param {string} sessionId The session id.
+         * @param {AdoptionApplyDto} adoptionApplyDto The reviewed plan digest, and the password and libraries of each account to create.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        applyJellyfinImport: async (sessionId: string, adoptionApplyDto: AdoptionApplyDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('applyJellyfinImport', 'sessionId', sessionId)
+            // verify required parameter 'adoptionApplyDto' is not null or undefined
+            assertParamExists('applyJellyfinImport', 'adoptionApplyDto', adoptionApplyDto)
+            const localVarPath = `/Adoption/Jellyfin/Sessions/{sessionId}/Apply`
+                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adoptionApplyDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @summary Builds the plan from a confirmed mapping, replacing any earlier plan.
@@ -216,6 +263,43 @@ export const AdoptionApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
+         * @summary Gets the final report of an applied import.
+         * @param {string} sessionId The session id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getJellyfinImportReport: async (sessionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('getJellyfinImportReport', 'sessionId', sessionId)
+            const localVarPath = `/Adoption/Jellyfin/Sessions/{sessionId}/Report`
+                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Gets one import session.
          * @param {string} sessionId The session id.
          * @param {*} [options] Override http request option.
@@ -286,6 +370,43 @@ export const AdoptionApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
+         * @summary Undoes an applied import in the background, from its journal.
+         * @param {string} sessionId The session id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        rollbackJellyfinImport: async (sessionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sessionId' is not null or undefined
+            assertParamExists('rollbackJellyfinImport', 'sessionId', sessionId)
+            const localVarPath = `/Adoption/Jellyfin/Sessions/{sessionId}/Rollback`
+                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Starts capturing a Jellyfin server.
          * @param {StartJellyfinAdoptionRequest} startJellyfinAdoptionRequest The server address and API key.
          * @param {*} [options] Override http request option.
@@ -333,6 +454,20 @@ export const AdoptionApiAxiosParamCreator = function (configuration?: Configurat
 export const AdoptionApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AdoptionApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @summary Applies the reviewed plan in the background.
+         * @param {string} sessionId The session id.
+         * @param {AdoptionApplyDto} adoptionApplyDto The reviewed plan digest, and the password and libraries of each account to create.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async applyJellyfinImport(sessionId: string, adoptionApplyDto: AdoptionApplyDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdoptionSessionDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.applyJellyfinImport(sessionId, adoptionApplyDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdoptionApi.applyJellyfinImport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @summary Builds the plan from a confirmed mapping, replacing any earlier plan.
@@ -392,6 +527,19 @@ export const AdoptionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Gets the final report of an applied import.
+         * @param {string} sessionId The session id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getJellyfinImportReport(sessionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdoptionReportDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getJellyfinImportReport(sessionId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdoptionApi.getJellyfinImportReport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Gets one import session.
          * @param {string} sessionId The session id.
          * @param {*} [options] Override http request option.
@@ -417,6 +565,19 @@ export const AdoptionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Undoes an applied import in the background, from its journal.
+         * @param {string} sessionId The session id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async rollbackJellyfinImport(sessionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdoptionSessionDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.rollbackJellyfinImport(sessionId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdoptionApi.rollbackJellyfinImport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Starts capturing a Jellyfin server.
          * @param {StartJellyfinAdoptionRequest} startJellyfinAdoptionRequest The server address and API key.
          * @param {*} [options] Override http request option.
@@ -438,6 +599,16 @@ export const AdoptionApiFp = function(configuration?: Configuration) {
 export const AdoptionApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = AdoptionApiFp(configuration)
     return {
+        /**
+         * 
+         * @summary Applies the reviewed plan in the background.
+         * @param {AdoptionApiApplyJellyfinImportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        applyJellyfinImport(requestParameters: AdoptionApiApplyJellyfinImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionSessionDto> {
+            return localVarFp.applyJellyfinImport(requestParameters.sessionId, requestParameters.adoptionApplyDto, options).then((request) => request(axios, basePath));
+        },
         /**
          * 
          * @summary Builds the plan from a confirmed mapping, replacing any earlier plan.
@@ -480,6 +651,16 @@ export const AdoptionApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
+         * @summary Gets the final report of an applied import.
+         * @param {AdoptionApiGetJellyfinImportReportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getJellyfinImportReport(requestParameters: AdoptionApiGetJellyfinImportReportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionReportDto> {
+            return localVarFp.getJellyfinImportReport(requestParameters.sessionId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Gets one import session.
          * @param {AdoptionApiGetJellyfinImportSessionRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -496,6 +677,16 @@ export const AdoptionApiFactory = function (configuration?: Configuration, baseP
          */
         getJellyfinImportSessions(options?: RawAxiosRequestConfig): AxiosPromise<Array<AdoptionSessionDto>> {
             return localVarFp.getJellyfinImportSessions(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Undoes an applied import in the background, from its journal.
+         * @param {AdoptionApiRollbackJellyfinImportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        rollbackJellyfinImport(requestParameters: AdoptionApiRollbackJellyfinImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionSessionDto> {
+            return localVarFp.rollbackJellyfinImport(requestParameters.sessionId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -516,6 +707,16 @@ export const AdoptionApiFactory = function (configuration?: Configuration, baseP
  * @interface AdoptionApi
  */
 export interface AdoptionApiInterface {
+    /**
+     * 
+     * @summary Applies the reviewed plan in the background.
+     * @param {AdoptionApiApplyJellyfinImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdoptionApiInterface
+     */
+    applyJellyfinImport(requestParameters: AdoptionApiApplyJellyfinImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionSessionDto>;
+
     /**
      * 
      * @summary Builds the plan from a confirmed mapping, replacing any earlier plan.
@@ -558,6 +759,16 @@ export interface AdoptionApiInterface {
 
     /**
      * 
+     * @summary Gets the final report of an applied import.
+     * @param {AdoptionApiGetJellyfinImportReportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdoptionApiInterface
+     */
+    getJellyfinImportReport(requestParameters: AdoptionApiGetJellyfinImportReportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionReportDto>;
+
+    /**
+     * 
      * @summary Gets one import session.
      * @param {AdoptionApiGetJellyfinImportSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -577,6 +788,16 @@ export interface AdoptionApiInterface {
 
     /**
      * 
+     * @summary Undoes an applied import in the background, from its journal.
+     * @param {AdoptionApiRollbackJellyfinImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdoptionApiInterface
+     */
+    rollbackJellyfinImport(requestParameters: AdoptionApiRollbackJellyfinImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionSessionDto>;
+
+    /**
+     * 
      * @summary Starts capturing a Jellyfin server.
      * @param {AdoptionApiStartJellyfinImportRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -585,6 +806,27 @@ export interface AdoptionApiInterface {
      */
     startJellyfinImport(requestParameters: AdoptionApiStartJellyfinImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdoptionSessionDto>;
 
+}
+
+/**
+ * Request parameters for applyJellyfinImport operation in AdoptionApi.
+ * @export
+ * @interface AdoptionApiApplyJellyfinImportRequest
+ */
+export interface AdoptionApiApplyJellyfinImportRequest {
+    /**
+     * The session id.
+     * @type {string}
+     * @memberof AdoptionApiApplyJellyfinImport
+     */
+    readonly sessionId: string
+
+    /**
+     * The reviewed plan digest, and the password and libraries of each account to create.
+     * @type {AdoptionApplyDto}
+     * @memberof AdoptionApiApplyJellyfinImport
+     */
+    readonly adoptionApplyDto: AdoptionApplyDto
 }
 
 /**
@@ -679,6 +921,20 @@ export interface AdoptionApiGetJellyfinImportPlanRecordsRequest {
 }
 
 /**
+ * Request parameters for getJellyfinImportReport operation in AdoptionApi.
+ * @export
+ * @interface AdoptionApiGetJellyfinImportReportRequest
+ */
+export interface AdoptionApiGetJellyfinImportReportRequest {
+    /**
+     * The session id.
+     * @type {string}
+     * @memberof AdoptionApiGetJellyfinImportReport
+     */
+    readonly sessionId: string
+}
+
+/**
  * Request parameters for getJellyfinImportSession operation in AdoptionApi.
  * @export
  * @interface AdoptionApiGetJellyfinImportSessionRequest
@@ -688,6 +944,20 @@ export interface AdoptionApiGetJellyfinImportSessionRequest {
      * The session id.
      * @type {string}
      * @memberof AdoptionApiGetJellyfinImportSession
+     */
+    readonly sessionId: string
+}
+
+/**
+ * Request parameters for rollbackJellyfinImport operation in AdoptionApi.
+ * @export
+ * @interface AdoptionApiRollbackJellyfinImportRequest
+ */
+export interface AdoptionApiRollbackJellyfinImportRequest {
+    /**
+     * The session id.
+     * @type {string}
+     * @memberof AdoptionApiRollbackJellyfinImport
      */
     readonly sessionId: string
 }
@@ -713,6 +983,18 @@ export interface AdoptionApiStartJellyfinImportRequest {
  * @extends {BaseAPI}
  */
 export class AdoptionApi extends BaseAPI implements AdoptionApiInterface {
+    /**
+     * 
+     * @summary Applies the reviewed plan in the background.
+     * @param {AdoptionApiApplyJellyfinImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdoptionApi
+     */
+    public applyJellyfinImport(requestParameters: AdoptionApiApplyJellyfinImportRequest, options?: RawAxiosRequestConfig) {
+        return AdoptionApiFp(this.configuration).applyJellyfinImport(requestParameters.sessionId, requestParameters.adoptionApplyDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Builds the plan from a confirmed mapping, replacing any earlier plan.
@@ -763,6 +1045,18 @@ export class AdoptionApi extends BaseAPI implements AdoptionApiInterface {
 
     /**
      * 
+     * @summary Gets the final report of an applied import.
+     * @param {AdoptionApiGetJellyfinImportReportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdoptionApi
+     */
+    public getJellyfinImportReport(requestParameters: AdoptionApiGetJellyfinImportReportRequest, options?: RawAxiosRequestConfig) {
+        return AdoptionApiFp(this.configuration).getJellyfinImportReport(requestParameters.sessionId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Gets one import session.
      * @param {AdoptionApiGetJellyfinImportSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -782,6 +1076,18 @@ export class AdoptionApi extends BaseAPI implements AdoptionApiInterface {
      */
     public getJellyfinImportSessions(options?: RawAxiosRequestConfig) {
         return AdoptionApiFp(this.configuration).getJellyfinImportSessions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Undoes an applied import in the background, from its journal.
+     * @param {AdoptionApiRollbackJellyfinImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdoptionApi
+     */
+    public rollbackJellyfinImport(requestParameters: AdoptionApiRollbackJellyfinImportRequest, options?: RawAxiosRequestConfig) {
+        return AdoptionApiFp(this.configuration).rollbackJellyfinImport(requestParameters.sessionId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

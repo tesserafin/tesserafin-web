@@ -13,21 +13,26 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import {
     AdoptionRecordCategory,
+    AdoptionSessionState,
     type AdoptionUserStateDto,
     AdoptionUserAction
 } from 'lib/tesserafin-sdk';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
+import { useImportReport } from 'apps/dashboard/features/jellyfinImport/api/useImportReport';
 import {
     useImportPlan,
     usePlanRecords
 } from 'apps/dashboard/features/jellyfinImport/api/useImportPlan';
 import { useImportSession } from 'apps/dashboard/features/jellyfinImport/api/useImportSession';
+import ApplyPanel from 'apps/dashboard/features/jellyfinImport/components/ApplyPanel';
 import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/RefusalAlert';
 import {
     ALL_CATEGORIES,
+    applyOutcomeKey,
     categoryKey,
+    rollbackOutcomeKey,
     statusKey
 } from 'apps/dashboard/features/jellyfinImport/utils/messages';
 import Page from 'components/Page';
@@ -71,6 +76,27 @@ export const Component = () => {
         error: planError
     } = useImportPlan(sessionId);
     const { data: users } = useUsers();
+    const canApply =
+        session?.State === AdoptionSessionState.Planned ||
+        session?.State === AdoptionSessionState.ApplyInterrupted;
+    const changed =
+        !!session?.State &&
+        !canApply &&
+        session.State !== AdoptionSessionState.Capturing;
+    // After an interruption the accounts already created need no password again.
+    const { data: report } = useImportReport(
+        sessionId,
+        session?.State === AdoptionSessionState.ApplyInterrupted
+    );
+    const alreadyCreated = useMemo(
+        () =>
+            new Set(
+                (report?.Accounts ?? [])
+                    .filter((a) => a.AccountCreated)
+                    .map((a) => a.SourceUserId)
+            ),
+        [report]
+    );
     const [sourceUserId, setSourceUserId] = useState('');
     const [category, setCategory] = useState<AdoptionRecordCategory | ''>(
         AdoptionRecordCategory.Import
@@ -117,11 +143,29 @@ export const Component = () => {
                                 {plan.Sha256 &&
                                     ` · ${globalize.translate('JellyfinImportPlanDigest', plan.Sha256.slice(0, 12))}`}
                             </Typography>
-                            <Alert severity='info'>
-                                {globalize.translate(
-                                    'JellyfinImportReadOnlyNotice'
-                                )}
-                            </Alert>
+                            {changed && (
+                                <Alert
+                                    severity='info'
+                                    action={
+                                        <Button
+                                            color='inherit'
+                                            onClick={() =>
+                                                navigate(
+                                                    `/dashboard/jellyfin-import/${sessionId}/report`
+                                                )
+                                            }
+                                        >
+                                            {globalize.translate(
+                                                'HeaderJellyfinImportReport'
+                                            )}
+                                        </Button>
+                                    }
+                                >
+                                    {globalize.translate(
+                                        'JellyfinImportAppliedNotice'
+                                    )}
+                                </Alert>
+                            )}
 
                             <Stack direction='row' spacing={4} data-plan-totals>
                                 {ALL_CATEGORIES.map((c) => (
@@ -336,13 +380,32 @@ export const Component = () => {
                                                             )?.SourceName
                                                         }
                                                     </TableCell>
-                                                    <TableCell>
+                                                    <TableCell
+                                                        data-apply-outcome={
+                                                            r.ApplyOutcome ??
+                                                            undefined
+                                                        }
+                                                    >
                                                         {r.Status &&
                                                             globalize.translate(
                                                                 statusKey(
                                                                     r.Status
                                                                 )
                                                             )}
+                                                        {r.ApplyOutcome && (
+                                                            <Typography
+                                                                variant='body2'
+                                                                color='text.secondary'
+                                                            >
+                                                                {globalize.translate(
+                                                                    applyOutcomeKey(
+                                                                        r.ApplyOutcome
+                                                                    )
+                                                                )}
+                                                                {r.RollbackOutcome &&
+                                                                    ` · ${globalize.translate(rollbackOutcomeKey(r.RollbackOutcome))}`}
+                                                            </Typography>
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
                                                         {describeState(
@@ -370,20 +433,34 @@ export const Component = () => {
                             </Box>
                         </>
                     )}
-                    <Box>
-                        <Button
-                            variant='text'
-                            onClick={() =>
+                    {plan && sessionId && canApply && (
+                        <ApplyPanel
+                            sessionId={sessionId}
+                            plan={plan}
+                            alreadyCreated={alreadyCreated}
+                            onStarted={() =>
                                 navigate(
-                                    `/dashboard/jellyfin-import/${sessionId}`
+                                    `/dashboard/jellyfin-import/${sessionId}/report`
                                 )
                             }
-                        >
-                            {globalize.translate(
-                                'ButtonJellyfinImportEditMapping'
-                            )}
-                        </Button>
-                    </Box>
+                        />
+                    )}
+                    {session?.State === AdoptionSessionState.Planned && (
+                        <Box>
+                            <Button
+                                variant='text'
+                                onClick={() =>
+                                    navigate(
+                                        `/dashboard/jellyfin-import/${sessionId}`
+                                    )
+                                }
+                            >
+                                {globalize.translate(
+                                    'ButtonJellyfinImportEditMapping'
+                                )}
+                            </Button>
+                        </Box>
+                    )}
                 </Stack>
             </Box>
         </Page>

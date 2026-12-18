@@ -1,8 +1,10 @@
 import { isAxiosError } from 'axios';
 import {
+    AdoptionApplyOutcome,
     AdoptionFailureReason,
     AdoptionRecordCategory,
-    AdoptionRecordStatus
+    AdoptionRecordStatus,
+    AdoptionRollbackOutcome
 } from 'lib/tesserafin-sdk';
 
 /**
@@ -23,7 +25,16 @@ const REFUSAL_KEYS: Record<string, string> = {
     'source-url-invalid': 'JellyfinImportRefusalSourceUrlInvalid',
     'source-url-https-required': 'JellyfinImportRefusalHttpsRequired',
     'source-key-invalid': 'JellyfinImportRefusalApiKeyInvalid',
-    'capture-already-running': 'JellyfinImportRefusalCaptureRunning',
+    'import-busy': 'JellyfinImportRefusalBusy',
+    'plan-changed': 'JellyfinImportRefusalPlanChanged',
+    'session-not-planned': 'JellyfinImportRefusalNotPlanned',
+    'session-not-applied': 'JellyfinImportRefusalNotApplied',
+    'session-has-changes': 'JellyfinImportRefusalHasChanges',
+    'new-account-missing': 'JellyfinImportRefusalNewAccountMissing',
+    'new-account-unexpected': 'JellyfinImportRefusalNewAccountUnexpected',
+    'new-account-password-weak': 'JellyfinImportRefusalPasswordWeak',
+    'new-account-password-shared': 'JellyfinImportRefusalPasswordShared',
+    'new-account-library-unknown': 'JellyfinImportRefusalLibraryUnknown',
     'session-not-captured': 'JellyfinImportRefusalNotCaptured',
     'mapping-user-unknown-or-repeated':
         'JellyfinImportRefusalMappingUserUnknown',
@@ -61,3 +72,22 @@ export const statusKey = (status: AdoptionRecordStatus): string =>
 export const ALL_FAILURES = Object.values(AdoptionFailureReason);
 export const ALL_CATEGORIES = Object.values(AdoptionRecordCategory);
 export const ALL_STATUSES = Object.values(AdoptionRecordStatus);
+
+/** The report's columns, in the order the owner asked for: imported, ignored, conflict, unmatched; then the rollback. */
+export const REPORT_COLUMNS = [
+    'Imported',
+    'Ignored',
+    'Conflict',
+    'Unmatched',
+    'RolledBack',
+    'ChangedSinceImport'
+] as const;
+
+export const applyOutcomeKey = (outcome: AdoptionApplyOutcome): string =>
+    `JellyfinImportApplyOutcome${outcome}`;
+
+export const rollbackOutcomeKey = (outcome: AdoptionRollbackOutcome): string =>
+    `JellyfinImportRollbackOutcome${outcome}`;
+
+export const ALL_APPLY_OUTCOMES = Object.values(AdoptionApplyOutcome);
+export const ALL_ROLLBACK_OUTCOMES = Object.values(AdoptionRollbackOutcome);

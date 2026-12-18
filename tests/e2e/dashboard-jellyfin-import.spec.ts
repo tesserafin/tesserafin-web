@@ -1,5 +1,6 @@
 /**
- * RFC-0010 S3: the Jellyfin import wizard, Connect → Map → Review, against a real Tesserafin
+ * RFC-0010 S3 + S4: the Jellyfin import wizard, Connect → Map → Review → Import → Roll back,
+ * against a real Tesserafin
  * (server ci/serve-e2e.sh) and a real Jellyfin that indexes the same films under another folder.
  * Run through scripts/jellyfin-import-e2e.sh, which starts Jellyfin and sets the variables below;
  * skipped anywhere else.
@@ -8,13 +9,14 @@ import { readFileSync } from 'node:fs';
 
 import { expect, type Page, type Response, test } from '@playwright/test';
 
-import { signIn, USER } from './support/b2';
+import { AUTH_HEADER, BASE_URL, signIn, USER } from './support/b2';
 
 const JELLYFIN_URL = process.env.JELLYFIN_IMPORT_E2E_URL ?? '';
 const KEY_FILE = process.env.JELLYFIN_IMPORT_E2E_KEY_FILE ?? '';
 const SOURCE_FOLDER = process.env.JELLYFIN_IMPORT_E2E_SOURCE_FOLDER ?? '';
 const TARGET_FOLDER = process.env.JELLYFIN_IMPORT_E2E_TARGET_FOLDER ?? '';
 const MEMBER = process.env.JELLYFIN_IMPORT_E2E_MEMBER ?? '';
+const MEMBER_PASSWORD = 'e2e-member-password-7f3a';
 
 test.skip(!JELLYFIN_URL || !KEY_FILE, 'needs scripts/jellyfin-import-e2e.sh');
 
@@ -23,9 +25,11 @@ const openRoute = (page: Page, route: string) =>
         window.location.hash = hash;
     }, `#/dashboard/${route}`);
 
-test('Connect, map and review a real Jellyfin import, without the key ever coming back', async ({
-    page
+test('Import a real Jellyfin and roll it back, without the key or a password ever coming back', async ({
+    page,
+    request
 }) => {
+    test.setTimeout(300_000);
     const apiKey = readFileSync(KEY_FILE, 'utf8').trim();
     const adoptionBodies: Promise<string>[] = [];
     page.on('response', (response: Response) => {
@@ -96,11 +100,7 @@ test('Connect, map and review a real Jellyfin import, without the key ever comin
         Accounts: Record<string, number | string>[];
     };
     await expect(page).toHaveURL(/\/review$/);
-    await expect(
-        page.getByText(
-            'This is a preview. Nothing has been written to Tesserafin.'
-        )
-    ).toBeVisible();
+    await expect(page.locator('[data-apply-panel]')).toBeVisible();
 
     const sum = (category: string) =>
         plan.Accounts.reduce((n, a) => n + Number(a[category] ?? 0), 0);
@@ -117,14 +117,84 @@ test('Connect, map and review a real Jellyfin import, without the key ever comin
     await expect(records).toContainText('Smoke Test Movie');
     await expect(records).toContainText('Resume at 0:00:01');
 
-    // The key went to the server once and never came back in any adoption response.
-    const bodies = await Promise.all(adoptionBodies);
-    expect(bodies.length).toBeGreaterThan(3);
-    expect(bodies.filter((b) => b.includes(apiKey))).toEqual([]);
-    await expect(page.getByLabel('Jellyfin API key')).toHaveCount(0);
-
     await page.screenshot({
         path: 'test-results/jellyfin-import-review.png',
         fullPage: true
     });
+
+    // Import: the member's account needs a password and gets one library.
+    const newAccount = page.locator(`[data-new-account="${MEMBER}"]`);
+    await newAccount
+        .getByLabel('Password', { exact: true })
+        .fill(MEMBER_PASSWORD);
+    await newAccount.getByLabel('Confirm password').fill(MEMBER_PASSWORD);
+    await newAccount.getByRole('checkbox').first().check();
+    await page.getByRole('button', { name: 'Import', exact: true }).click();
+    const applied = page.waitForResponse(
+        (r) =>
+            /\/Apply$/i.test(new URL(r.url()).pathname) &&
+            r.request().method() === 'POST'
+    );
+    await page
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Import', exact: true })
+        .click();
+    expect((await applied).status()).toBe(202);
+    await expect(page).toHaveURL(/\/report$/);
+    await expect(page.locator('[data-session-state="Applied"]')).toBeVisible({
+        timeout: 120_000
+    });
+    await expect(page.locator('[data-total="Imported"] p').first()).toHaveText(
+        '3'
+    );
+    for (const column of ['Conflict', 'Unmatched']) {
+        await expect(
+            page.locator(`[data-total="${column}"] p`).first()
+        ).toHaveText('0');
+    }
+
+    // The member signs in with the password the administrator chose, and is no administrator.
+    const memberSignIn = await request.post(
+        `${BASE_URL}/Users/AuthenticateByName`,
+        {
+            headers: { Authorization: AUTH_HEADER },
+            data: { Username: MEMBER, Pw: MEMBER_PASSWORD }
+        }
+    );
+    expect(memberSignIn.ok()).toBe(true);
+    const policy = (await memberSignIn.json()).User.Policy as {
+        IsAdministrator: boolean;
+        EnableAllFolders: boolean;
+        EnabledFolders: string[];
+    };
+    expect(policy.IsAdministrator).toBe(false);
+    expect(policy.EnableAllFolders).toBe(false);
+    expect(policy.EnabledFolders).toHaveLength(1);
+    await page.screenshot({
+        path: 'test-results/jellyfin-import-report.png',
+        fullPage: true
+    });
+
+    // Roll back: every record still holds what the import wrote; the member's account was used, so it stays.
+    await page.getByRole('button', { name: 'Roll back' }).click();
+    await page
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Roll back' })
+        .click();
+    await expect(page.locator('[data-session-state="RolledBack"]')).toBeVisible(
+        { timeout: 120_000 }
+    );
+    await expect(
+        page.locator('[data-total="RolledBack"] p').first()
+    ).toHaveText('3');
+    await expect(
+        page.locator(`[data-report-account="${MEMBER}"]`)
+    ).toContainText('Account kept: it was used since the import');
+
+    // The key and the password went to the server once and never came back in any adoption response.
+    const bodies = await Promise.all(adoptionBodies);
+    expect(bodies.length).toBeGreaterThan(3);
+    expect(bodies.filter((b) => b.includes(apiKey))).toEqual([]);
+    expect(bodies.filter((b) => b.includes(MEMBER_PASSWORD))).toEqual([]);
+    await expect(page.getByLabel('Jellyfin API key')).toHaveCount(0);
 });
