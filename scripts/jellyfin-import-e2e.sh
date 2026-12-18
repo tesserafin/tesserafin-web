@@ -28,7 +28,9 @@ jellyfin() {
 }
 
 TT="$(tesserafin POST /Users/AuthenticateByName "$(jq -n --arg u "$TESSERAFIN_E2E_USER" --arg p "$TESSERAFIN_E2E_PASSWORD" '{Username:$u,Pw:$p}')" | jq -r .AccessToken)"
-TARGET_FOLDER="$(tesserafin GET /Library/VirtualFolders | jq -r '[.[] | select(.CollectionType == "movies")][0].Locations[0]')"
+MOVIES="$(tesserafin GET /Library/VirtualFolders | jq -c '[.[] | select(.CollectionType == "movies")][0]')"
+TARGET_FOLDER="$(jq -r '.Locations[0]' <<<"$MOVIES")"
+MOVIES_LIBRARY="$(jq -r '.Name' <<<"$MOVIES")"
 [ -d "$TARGET_FOLDER" ] || { echo "no Tesserafin movies folder" >&2; exit 1; }
 echo "Tesserafin movies folder: $TARGET_FOLDER"
 
@@ -84,5 +86,6 @@ JELLYFIN_IMPORT_E2E_URL="http://127.0.0.1:$JF_PORT" \
 JELLYFIN_IMPORT_E2E_KEY_FILE="$WORK/key" \
 JELLYFIN_IMPORT_E2E_SOURCE_FOLDER=/srv/films \
 JELLYFIN_IMPORT_E2E_TARGET_FOLDER="$TARGET_FOLDER" \
+JELLYFIN_IMPORT_E2E_LIBRARY="$MOVIES_LIBRARY" \
 JELLYFIN_IMPORT_E2E_MEMBER="$MEMBER" \
     npx playwright test tests/e2e/dashboard-jellyfin-import.spec.ts --reporter=list

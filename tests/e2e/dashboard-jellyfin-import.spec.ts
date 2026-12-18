@@ -17,6 +17,26 @@ const SOURCE_FOLDER = process.env.JELLYFIN_IMPORT_E2E_SOURCE_FOLDER ?? '';
 const TARGET_FOLDER = process.env.JELLYFIN_IMPORT_E2E_TARGET_FOLDER ?? '';
 const MEMBER = process.env.JELLYFIN_IMPORT_E2E_MEMBER ?? '';
 const MEMBER_PASSWORD = 'e2e-member-password-7f3a';
+const LIBRARY = process.env.JELLYFIN_IMPORT_E2E_LIBRARY ?? '';
+const RESUME_TICKS = 10_000_000; // the script seeds the member at 1 s on Jellyfin
+const TICKS_PER_SECOND = 10_000_000;
+
+/** The member signs in through the login form, as a person would. */
+const signInAs = async (page: Page, user: string, password: string) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const loginName = page.locator('#txtManualName:visible');
+    const manual = page.locator('.btnManual:visible');
+    await expect(loginName.or(manual).first()).toBeVisible({ timeout: 25_000 });
+    if (!(await loginName.isVisible())) await manual.click();
+    await loginName.fill(user);
+    await page.locator('#txtManualPassword:visible').fill(password);
+    const accepted = page.waitForResponse(
+        (r) => /\/users\/authenticatebyname/i.test(r.url()) && r.status() < 400
+    );
+    await page.locator('button[type="submit"]:visible').first().click();
+    await accepted;
+    await page.waitForURL('**/#/home**', { timeout: 25_000 });
+};
 
 test.skip(!JELLYFIN_URL || !KEY_FILE, 'needs scripts/jellyfin-import-e2e.sh');
 
@@ -27,7 +47,8 @@ const openRoute = (page: Page, route: string) =>
 
 test('Import a real Jellyfin and roll it back, without the key or a password ever coming back', async ({
     page,
-    request
+    request,
+    browser
 }) => {
     test.setTimeout(300_000);
     const apiKey = readFileSync(KEY_FILE, 'utf8').trim();
@@ -128,7 +149,7 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
         .getByLabel('Password', { exact: true })
         .fill(MEMBER_PASSWORD);
     await newAccount.getByLabel('Confirm password').fill(MEMBER_PASSWORD);
-    await newAccount.getByRole('checkbox').first().check();
+    await newAccount.getByLabel(LIBRARY, { exact: true }).check();
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     const applied = page.waitForResponse(
         (r) =>
@@ -170,12 +191,89 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     expect(policy.IsAdministrator).toBe(false);
     expect(policy.EnableAllFolders).toBe(false);
     expect(policy.EnabledFolders).toHaveLength(1);
+
+    // Player resume: Tesserafin offers the member the imported position, and the real player starts there.
+    const memberAuth = `${AUTH_HEADER}, Token="${(await memberSignIn.json()).AccessToken as string}"`;
+    const resumeList = await request.get(`${BASE_URL}/UserItems/Resume`, {
+        headers: { Authorization: memberAuth }
+    });
+    expect(resumeList.ok()).toBe(true);
+    const resumable = (
+        (await resumeList.json()).Items as {
+            Id: string;
+            Name: string;
+            UserData: { PlaybackPositionTicks: number };
+        }[]
+    ).filter((i) => i.Name.startsWith('Smoke Test Movie'));
+    expect(resumable).toHaveLength(1);
+    expect(resumable[0].UserData.PlaybackPositionTicks).toBe(RESUME_TICKS);
+    const itemId = resumable[0].Id;
+
+    const memberContext = await browser.newContext({ baseURL: BASE_URL });
+    const player = await memberContext.newPage();
+    await player.addInitScript(() => {
+        document.addEventListener(
+            'playing',
+            (event) => {
+                const w = window as unknown as { __firstPlayingAt?: number };
+                w.__firstPlayingAt ??= (
+                    event.target as HTMLMediaElement
+                ).currentTime;
+            },
+            true
+        );
+    });
+    await signInAs(player, MEMBER, MEMBER_PASSWORD);
+    await player.evaluate((id) => {
+        window.location.hash = `#/details?id=${id}`;
+    }, itemId);
+    const resume = player
+        .locator('[data-detail-section="mainDetailButtons"]')
+        .getByRole('button', { name: /^Resume\b/ });
+    await expect(
+        resume,
+        'the imported position surfaces a Resume control'
+    ).toBeVisible({ timeout: 25_000 });
+    await resume.focus();
+    await player.keyboard.press('Enter');
+    await expect
+        .poll(
+            () =>
+                player.evaluate(
+                    () =>
+                        (window as unknown as { __firstPlayingAt?: number })
+                            .__firstPlayingAt ?? null
+                ),
+            {
+                timeout: 30_000,
+                message: 'the player must start at the imported position'
+            }
+        )
+        .toBeGreaterThanOrEqual(RESUME_TICKS / TICKS_PER_SECOND - 0.1);
+
+    // Watching to the end changes the member's state: that record is theirs now, and rollback must keep it.
+    await expect
+        .poll(
+            async () => {
+                const data = await request.get(
+                    `${BASE_URL}/UserItems/${itemId}/UserData`,
+                    {
+                        headers: { Authorization: memberAuth }
+                    }
+                );
+                return (await data.json()).PlaybackPositionTicks as number;
+            },
+            { timeout: 60_000, message: 'the player reports its progress' }
+        )
+        .not.toBe(RESUME_TICKS);
+    await memberContext.close();
     await page.screenshot({
         path: 'test-results/jellyfin-import-report.png',
         fullPage: true
     });
 
-    // Roll back: every record still holds what the import wrote; the member's account was used, so it stays.
+    // Roll back: the admin's two records still hold what the import wrote and are restored; the member's
+    // record changed in the player and is kept, and so is the account they used.
     await page.getByRole('button', { name: 'Roll back' }).click();
     await page
         .getByRole('dialog')
@@ -186,7 +284,10 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     );
     await expect(
         page.locator('[data-total="RolledBack"] p').first()
-    ).toHaveText('3');
+    ).toHaveText('2');
+    await expect(
+        page.locator('[data-total="ChangedSinceImport"] p').first()
+    ).toHaveText('1');
     await expect(
         page.locator(`[data-report-account="${MEMBER}"]`)
     ).toContainText('Account kept: it was used since the import');
