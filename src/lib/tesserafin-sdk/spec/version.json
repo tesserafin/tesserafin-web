@@ -11,7 +11,7 @@
     "schemaCount": 390,
     "source": "~/Repos/tesserafin/openapi/openapi.json",
     "sourceRepository": "tesserafin/tesserafin",
-    "sourceCommit": "930a34663a91e1aaa6ad5737f78a2e72d1cfd233",
+    "sourceCommit": "6ae862687bd63d0f7fd393f4428b9b5141447c92",
     "sourceRef": "origin/feat/adoption-s4-apply",
     "canonicalSpecSha256": "590ae93e902804525fcb3d0768fa3640a9dccdd83d7910e44f3a376692262768",
     "specSha256": "7b285fc82b42a8360deede2aac1d2c0590073422cef34ac05b94f11e0916a9d5",
@@ -23,5 +23,5 @@
     },
     "generatedManifestSha256": "2e4d5f42f980b8710e782df7a901c47af9e718067a948c19e9aca0f47c1b5be7",
     "generatedFileCount": 451,
-    "generatedAt": "2026-12-18T12:45:56.701Z"
+    "generatedAt": "2026-12-18T16:22:21.705Z"
 }
