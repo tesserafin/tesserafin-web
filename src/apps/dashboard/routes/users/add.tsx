@@ -135,6 +135,11 @@ const UserNew = () => {
             const userInput: CreateUserByName = {
                 Name: (page.querySelector('#txtUsername') as HTMLInputElement)
                     .value,
+                MustUpdatePassword: (
+                    page.querySelector(
+                        '#mustUpdatePassword'
+                    ) as HTMLInputElement
+                ).checked,
                 Password: (
                     page.querySelector('#txtPassword') as HTMLInputElement
                 ).value
@@ -304,6 +309,10 @@ const UserNew = () => {
                             label={globalize.translate('LabelPassword')}
                         />
                     </div>
+                    <label className='temporaryPassword'>
+                        <input type='checkbox' id='mustUpdatePassword' />
+                        {globalize.translate('RequirePasswordChange')}
+                    </label>
                     <AccessContainer
                         containerClassName='folderAccessContainer'
                         headerTitle='HeaderLibraryAccess'

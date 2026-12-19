@@ -49,6 +49,14 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
             page.querySelector('#fldCurrentPassword') as HTMLDivElement
         ).classList.toggle('hide', !user.HasConfiguredPassword);
 
+        const temporary = page.querySelector(
+            '#mustUpdatePassword'
+        ) as HTMLInputElement;
+        temporary.checked = false;
+        temporary.parentElement!.hidden =
+            !loggedInUser?.Policy?.IsAdministrator ||
+            loggedInUser.Id === user.Id;
+
         const canChangePassword =
             loggedInUser?.Policy?.IsAdministrator ||
             user.Policy.EnableUserPreferenceAccess;
@@ -141,7 +149,9 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
             window.ApiClient.updateUserPassword(
                 user.Id,
                 currentPassword,
-                newPassword
+                newPassword,
+                (page.querySelector('#mustUpdatePassword') as HTMLInputElement)
+                    .checked
             ).then(
                 function () {
                     loading.hide();
@@ -252,6 +262,10 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
                             autoComplete='off'
                         />
                     </div>
+                    <label className='temporaryPassword'>
+                        <input type='checkbox' id='mustUpdatePassword' />
+                        {globalize.translate('RequirePasswordChange')}
+                    </label>
                     <br />
                     <div>
                         <Button

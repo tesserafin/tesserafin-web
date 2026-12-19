@@ -232,7 +232,8 @@ export interface SessionOperations {
     updateUserPassword(
         userId: string,
         currentPassword: string,
-        newPassword: string
+        newPassword: string,
+        mustUpdatePassword?: boolean
     ): Promise<void>;
     updateUserPolicy(userId: string, policy: UserPolicy): Promise<void>;
     updateUser(user: UserDto): Promise<void>;
@@ -602,12 +603,21 @@ export const requestOperations: Operations = {
             { ResetPassword: true }
         );
     },
-    updateUserPassword(userId, currentPassword, newPassword) {
+    updateUserPassword(
+        userId,
+        currentPassword,
+        newPassword,
+        mustUpdatePassword = false
+    ) {
         return this.request(
             'POST',
             '/Users/Password',
             { userId },
-            { CurrentPw: currentPassword || '', NewPw: newPassword }
+            {
+                CurrentPw: currentPassword || '',
+                NewPw: newPassword,
+                MustUpdatePassword: mustUpdatePassword
+            }
         );
     },
     markPlayed(userId, itemId, datePlayed) {

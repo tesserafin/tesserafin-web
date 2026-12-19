@@ -20,6 +20,12 @@
  */
 export interface CreateUserByName {
     /**
+     * Gets or sets a value indicating whether the user must change their password at sign-in.
+     * @type {boolean}
+     * @memberof CreateUserByName
+     */
+    'MustUpdatePassword'?: boolean;
+    /**
      * Gets or sets the username.
      * @type {string}
      * @memberof CreateUserByName

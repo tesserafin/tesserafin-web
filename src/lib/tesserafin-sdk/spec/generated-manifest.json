@@ -554,7 +554,7 @@
         },
         {
             "path": "models/create-user-by-name.ts",
-            "sha256": "6d3bce235ea3c6d44d4ad99cfa41c6e1993408606ad365397cd9e0392bfc8622"
+            "sha256": "3e57ef2d72ff901a7934aab5696419b6f73056e5421b450871a4429bcdda63f8"
         },
         {
             "path": "models/culture-dto.ts",
@@ -1730,7 +1730,7 @@
         },
         {
             "path": "models/update-user-password.ts",
-            "sha256": "d9f7aee0f80fd63f70dabce2a83909cbbc5dd6575c9bbe1b32110e738b5c1247"
+            "sha256": "86b511582ed33bcf74e4f7f9691aca7c986310fd52d903e94b9dd382da640053"
         },
         {
             "path": "models/upload-subtitle-dto.ts",
@@ -1754,7 +1754,7 @@
         },
         {
             "path": "models/user-dto.ts",
-            "sha256": "cc613727a082a2afbef00c16eedf938ed4edc992b7369c05b3ad11469de47ec3"
+            "sha256": "a25e75f1408bdc4944baa9224525c6ec8ab24da998c7cca60459b68b15b22269"
         },
         {
             "path": "models/user-item-data-dto.ts",
