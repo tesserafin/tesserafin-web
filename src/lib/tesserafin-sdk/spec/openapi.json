@@ -3536,6 +3536,10 @@
         "additionalProperties": false,
         "description": "The create user by name request body.",
         "properties": {
+          "MustUpdatePassword": {
+            "description": "Gets or sets a value indicating whether the user must change their password at sign-in.",
+            "type": "boolean"
+          },
           "Name": {
             "description": "Gets or sets the username.",
             "minLength": 1,
@@ -14296,6 +14300,10 @@
             "nullable": true,
             "type": "string"
           },
+          "MustUpdatePassword": {
+            "description": "Gets or sets a value indicating whether the user must change their password at sign-in.",
+            "type": "boolean"
+          },
           "NewPw": {
             "description": "Gets or sets the new plain text password.",
             "nullable": true,
@@ -14563,6 +14571,10 @@
             "format": "date-time",
             "nullable": true,
             "type": "string"
+          },
+          "MustUpdatePassword": {
+            "description": "Gets or sets a value indicating whether the user must change their password at sign-in.",
+            "type": "boolean"
           },
           "Name": {
             "description": "Gets or sets the name.",

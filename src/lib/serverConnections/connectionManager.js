@@ -205,7 +205,34 @@ export default class ConnectionManager {
             );
         };
 
-        function onAuthenticated(apiClient, result, options, saveCredentials) {
+        async function onAuthenticated(
+            apiClient,
+            result,
+            options,
+            saveCredentials
+        ) {
+            if (result.User.MustUpdatePassword) {
+                const { changeTemporaryPassword } = await import(
+                    './temporaryPassword'
+                );
+                // Keep the restricted session out of the saved server and the active client.
+                const restricted = createApiClient(
+                    apiClient.serverAddress(),
+                    self.appName(),
+                    self.appVersion(),
+                    self.deviceName(),
+                    self.deviceId()
+                );
+                restricted.setAuthenticationInfo(
+                    result.AccessToken,
+                    result.User.Id
+                );
+                await changeTemporaryPassword((current, next) =>
+                    restricted.updateUserPassword(result.User.Id, current, next)
+                );
+                result.User.MustUpdatePassword = false;
+            }
+
             const credentials = credentialProvider.credentials();
             const servers = credentials.Servers.filter(
                 (s) => s.Id === result.ServerId

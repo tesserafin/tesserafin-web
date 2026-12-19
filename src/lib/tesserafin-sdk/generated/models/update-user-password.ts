@@ -32,6 +32,12 @@ export interface UpdateUserPassword {
      */
     'CurrentPw'?: string | null;
     /**
+     * Gets or sets a value indicating whether the user must change their password at sign-in.
+     * @type {boolean}
+     * @memberof UpdateUserPassword
+     */
+    'MustUpdatePassword'?: boolean;
+    /**
      * Gets or sets the new plain text password.
      * @type {string}
      * @memberof UpdateUserPassword

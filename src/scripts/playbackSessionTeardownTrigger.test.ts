@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
     PlaybackSessionTracker,
@@ -15,6 +15,19 @@ const api = {
     basePath: 'https://server.example',
     authorizationHeader: 'MediaBrowser Token="t"'
 };
+
+// Trigger tests create a real tracker. Its fire-and-forget DELETE must finish locally
+// before Vitest tears down the worker, even when the test only checks tracker state.
+beforeEach(() => {
+    vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue(new Response(null, { status: 204 }))
+    );
+});
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+});
 
 function fakeTarget() {
     const handlers: Record<string, Array<() => void>> = {};

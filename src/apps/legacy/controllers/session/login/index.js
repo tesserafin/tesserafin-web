@@ -37,6 +37,8 @@ function authenticateUserByName(page, apiClient, url, username, password) {
             page.querySelector('#txtManualPassword').value = '';
             loading.hide();
 
+            if (response?.name === 'AbortError') return;
+
             const UnauthorizedOrForbidden = [401, 403];
             if (UnauthorizedOrForbidden.includes(response.status)) {
                 const messageKey =
@@ -102,9 +104,14 @@ function authenticateQuickConnect(apiClient, targetUrl) {
                                     dialogHelper.close(dlg);
                                 }
 
-                                const result = await apiClient.quickConnect(
-                                    data.Secret
-                                );
+                                const result = await apiClient
+                                    .quickConnect(data.Secret)
+                                    .catch((error) => {
+                                        if (error?.name === 'AbortError')
+                                            return null;
+                                        throw error;
+                                    });
+                                if (!result) return;
                                 onLoginSuccessful(
                                     result.User.Id,
                                     result.AccessToken,

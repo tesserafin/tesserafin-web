@@ -77,6 +77,12 @@ export interface UserDto {
      */
     'LastLoginDate'?: string | null;
     /**
+     * Gets or sets a value indicating whether the user must change their password at sign-in.
+     * @type {boolean}
+     * @memberof UserDto
+     */
+    'MustUpdatePassword'?: boolean;
+    /**
      * Gets or sets the name.
      * @type {string}
      * @memberof UserDto
