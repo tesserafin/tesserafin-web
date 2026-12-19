@@ -23,6 +23,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { CreatePlaybackSessionRequest } from '../models';
 // @ts-ignore
+import type { MediaStreamType } from '../models';
+// @ts-ignore
 import type { PlaybackSessionResponse } from '../models';
 // @ts-ignore
 import type { PlaybackSessionStreamDescriptor } from '../models';
@@ -309,6 +311,52 @@ export const PlaybackApiAxiosParamCreator = function (configuration?: Configurat
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Saves an explicit track choice for the current viewer across a series.
+         * @param {string} episodeId The episode whose streams the viewer selected from.
+         * @param {MediaStreamType} type Audio or Subtitle.
+         * @param {number} [index] The stream index, -1 for subtitles off, or omitted to clear the choice.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setSeriesTrackPreference: async (episodeId: string, type: MediaStreamType, index?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'episodeId' is not null or undefined
+            assertParamExists('setSeriesTrackPreference', 'episodeId', episodeId)
+            // verify required parameter 'type' is not null or undefined
+            assertParamExists('setSeriesTrackPreference', 'type', type)
+            const localVarPath = `/Playback/SeriesTrackPreferences/{episodeId}/{type}`
+                .replace(`{${"episodeId"}}`, encodeURIComponent(String(episodeId)))
+                .replace(`{${"type"}}`, encodeURIComponent(String(type)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (index !== undefined) {
+                localVarQueryParameter['index'] = index;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -405,6 +453,21 @@ export const PlaybackApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['PlaybackApi.replacePlaybackSession']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @summary Saves an explicit track choice for the current viewer across a series.
+         * @param {string} episodeId The episode whose streams the viewer selected from.
+         * @param {MediaStreamType} type Audio or Subtitle.
+         * @param {number} [index] The stream index, -1 for subtitles off, or omitted to clear the choice.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async setSeriesTrackPreference(episodeId: string, type: MediaStreamType, index?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.setSeriesTrackPreference(episodeId, type, index, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PlaybackApi.setSeriesTrackPreference']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -475,6 +538,16 @@ export const PlaybackApiFactory = function (configuration?: Configuration, baseP
         replacePlaybackSession(requestParameters: PlaybackApiReplacePlaybackSessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<PlaybackSessionResponse> {
             return localVarFp.replacePlaybackSession(requestParameters.id, requestParameters.replacePlaybackSessionRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @summary Saves an explicit track choice for the current viewer across a series.
+         * @param {PlaybackApiSetSeriesTrackPreferenceRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setSeriesTrackPreference(requestParameters: PlaybackApiSetSeriesTrackPreferenceRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.setSeriesTrackPreference(requestParameters.episodeId, requestParameters.type, requestParameters.index, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -543,6 +616,16 @@ export interface PlaybackApiInterface {
      * @memberof PlaybackApiInterface
      */
     replacePlaybackSession(requestParameters: PlaybackApiReplacePlaybackSessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<PlaybackSessionResponse>;
+
+    /**
+     * 
+     * @summary Saves an explicit track choice for the current viewer across a series.
+     * @param {PlaybackApiSetSeriesTrackPreferenceRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlaybackApiInterface
+     */
+    setSeriesTrackPreference(requestParameters: PlaybackApiSetSeriesTrackPreferenceRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
 }
 
@@ -687,6 +770,34 @@ export interface PlaybackApiReplacePlaybackSessionRequest {
 }
 
 /**
+ * Request parameters for setSeriesTrackPreference operation in PlaybackApi.
+ * @export
+ * @interface PlaybackApiSetSeriesTrackPreferenceRequest
+ */
+export interface PlaybackApiSetSeriesTrackPreferenceRequest {
+    /**
+     * The episode whose streams the viewer selected from.
+     * @type {string}
+     * @memberof PlaybackApiSetSeriesTrackPreference
+     */
+    readonly episodeId: string
+
+    /**
+     * Audio or Subtitle.
+     * @type {MediaStreamType}
+     * @memberof PlaybackApiSetSeriesTrackPreference
+     */
+    readonly type: MediaStreamType
+
+    /**
+     * The stream index, -1 for subtitles off, or omitted to clear the choice.
+     * @type {number}
+     * @memberof PlaybackApiSetSeriesTrackPreference
+     */
+    readonly index?: number
+}
+
+/**
  * PlaybackApi - object-oriented interface
  * @export
  * @class PlaybackApi
@@ -763,6 +874,18 @@ export class PlaybackApi extends BaseAPI implements PlaybackApiInterface {
      */
     public replacePlaybackSession(requestParameters: PlaybackApiReplacePlaybackSessionRequest, options?: RawAxiosRequestConfig) {
         return PlaybackApiFp(this.configuration).replacePlaybackSession(requestParameters.id, requestParameters.replacePlaybackSessionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Saves an explicit track choice for the current viewer across a series.
+     * @param {PlaybackApiSetSeriesTrackPreferenceRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlaybackApi
+     */
+    public setSeriesTrackPreference(requestParameters: PlaybackApiSetSeriesTrackPreferenceRequest, options?: RawAxiosRequestConfig) {
+        return PlaybackApiFp(this.configuration).setSeriesTrackPreference(requestParameters.episodeId, requestParameters.type, requestParameters.index, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

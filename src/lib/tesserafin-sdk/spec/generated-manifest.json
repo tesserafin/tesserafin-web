@@ -130,7 +130,7 @@
         },
         {
             "path": "api/playback-api.ts",
-            "sha256": "4d847927a42c2339501a57619f76a2ef9b2eba56fd6999f6c214f9e407e7b527"
+            "sha256": "0179f3876dfba62238a5e645bb00dfd1db027fac1f280eeeba2dba978e193e0c"
         },
         {
             "path": "api/playback-credentials-api.ts",

@@ -3360,7 +3360,11 @@ export class PlaybackManager {
 
             const apiClient = ServerConnections.getApiClient(item.ServerId);
             const isLiveTv = isLiveTvChannelItem(item);
-            const getMediaStreams = isLiveTv
+            // The server resolves episode preferences. Forwarding a fallback
+            // from the last episode would override a preferred track on its return.
+            const carryTracks =
+                prevSource && item.Type !== 'Episode' && !isLiveTv;
+            const getMediaStreams = !carryTracks
                 ? Promise.resolve([])
                 : apiClient
                       .getItem(
@@ -3413,7 +3417,7 @@ export class PlaybackManager {
                 // this reference was only needed by sendPlaybackListToPlayer
                 playOptions.items = null;
 
-                if (prevSource) {
+                if (carryTracks) {
                     const config = user.Configuration;
                     if (config.RememberAudioSelections) {
                         options.audioStreamIndex ??= nextTrackIndex(
