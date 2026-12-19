@@ -11,6 +11,7 @@ export * from './client';
 export * from './imageUrl';
 
 import type { TesserafinApi } from './client';
+import { AdoptionApi } from './generated/api/adoption-api';
 import { ArtistApi } from './generated/api/artist-api';
 import { AuthenticationApi } from './generated/api/authentication-api';
 import { DeviceApi } from './generated/api/device-api';
@@ -132,6 +133,10 @@ export const getLibraryStructureApi = (
  * Added for the dashboard configuration pages (backups, branding; consolidation step 3). Reached
  * only through the dashboard's async route chunks.
  */
+/** The Jellyfin import wizard (RFC-0010), reached only through its dashboard route chunks. */
+export const getAdoptionApi = (api: TesserafinApi): AdoptionApi =>
+    new AdoptionApi(api.configuration, undefined, api.axiosInstance);
+
 export const getBackupApi = (api: TesserafinApi): BackupApi =>
     new BackupApi(api.configuration, undefined, api.axiosInstance);
 

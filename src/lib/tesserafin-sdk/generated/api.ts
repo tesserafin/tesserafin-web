@@ -13,6 +13,7 @@
 
 
 
+export * from './api/adoption-api';
 export * from './api/artist-api';
 export * from './api/authentication-api';
 export * from './api/backup-api';

@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 426,
+    "fileCount": 451,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "94b7e8b0b2fd40ce26a183c4cf02f35f3169c56a3a6b990f0923a2776fd20f61"
+            "sha256": "635fae3f974d8722ffb542f99929ede9afe9319a3f9de0bdf6b2665ab6b5c1a2"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,11 @@
         },
         {
             "path": "api.ts",
-            "sha256": "385a844eb31d03bb73c1aed25b94f100512c031df1dfccb2732b1f7532895516"
+            "sha256": "8d6850cb0094d3b2170ed21a8acb98d3b72db2d4a451d9420c499f9109e63e4c"
+        },
+        {
+            "path": "api/adoption-api.ts",
+            "sha256": "7fe3bcaa3a6088a113bb15532523950829c170c381ccbd17cc47e095c82b9a2f"
         },
         {
             "path": "api/artist-api.ts",
@@ -263,6 +267,98 @@
         {
             "path": "models/add-virtual-folder-dto.ts",
             "sha256": "610202d1a44605c629b41c90fa4afa5fbf100f7dacc25ec5445b4f54d9b4d5ef"
+        },
+        {
+            "path": "models/adoption-apply-dto.ts",
+            "sha256": "ed85f08d2a25073f8c37258956eb8b755a9e0735ccfc096c0140809a43879d7f"
+        },
+        {
+            "path": "models/adoption-apply-outcome.ts",
+            "sha256": "ef84eacc24101c2bacb506b0e46fcc2a02993da36a890b3987fa97a981ff7402"
+        },
+        {
+            "path": "models/adoption-failure-reason.ts",
+            "sha256": "8b0829c00a1cc5522ad135a0d028775f1f0844e706af0ed08d66dceab93bc615"
+        },
+        {
+            "path": "models/adoption-mapping-dto.ts",
+            "sha256": "87bb121b4819067258ffcc1b13dcda2700663824d3abde34a687294bb2e7277a"
+        },
+        {
+            "path": "models/adoption-new-account-dto.ts",
+            "sha256": "f87506dbdc530b61b8c1b706381aa1e4d9aed56fc5b205ff9f5928af14258623"
+        },
+        {
+            "path": "models/adoption-path-mapping-dto.ts",
+            "sha256": "923f550e9af338d4247984b715ab32eddc75a9b554a323133b32b97de8057882"
+        },
+        {
+            "path": "models/adoption-plan-account-dto.ts",
+            "sha256": "a8e81c38d7d87027824f8dd31a102539631e4268fe63775dc95c3195b6961a79"
+        },
+        {
+            "path": "models/adoption-plan-dto-status-counts.ts",
+            "sha256": "82c36cfd0f7c428a911acc0724d4437444c93f8bf89e3e4a2d349c56abbdbcb6"
+        },
+        {
+            "path": "models/adoption-plan-dto.ts",
+            "sha256": "efa43731778704f97451ccf457ed923c8ca14292b4c9bbf2f1c24db8b6dcd094"
+        },
+        {
+            "path": "models/adoption-plan-record-dto-query-result.ts",
+            "sha256": "12140d3be622320fb620bca84ccb3ba4fcc8be08ca6c95589e359aa4e331d576"
+        },
+        {
+            "path": "models/adoption-plan-record-dto.ts",
+            "sha256": "383f06903738f66824f48f9ccdaf23f70de3a6a85105371264ea40974145429e"
+        },
+        {
+            "path": "models/adoption-record-category.ts",
+            "sha256": "8f136a6905522ab1f0884ce769d9d646f26dcc15615828e8e1f2bb5e1a141d92"
+        },
+        {
+            "path": "models/adoption-record-status.ts",
+            "sha256": "7fca01617394fa6389d4a00f35a48b7aae9d2ddeafb1291036367a6d7611f730"
+        },
+        {
+            "path": "models/adoption-report-account-dto.ts",
+            "sha256": "98484e8a5e8e8761861e6417425951d2b81a1ba42e6510b5d140ac36e24e68e2"
+        },
+        {
+            "path": "models/adoption-report-dto.ts",
+            "sha256": "d24ec0a6ce203e1a0119d8b2ff65715874dfe32d0362844ac3a6253757937b03"
+        },
+        {
+            "path": "models/adoption-rollback-outcome.ts",
+            "sha256": "290979338696e8273bc7d2d9a812b91ad457c4b08a735a50a2ec2a12bb6fa56f"
+        },
+        {
+            "path": "models/adoption-session-dto.ts",
+            "sha256": "8ce229292a945297bd9825a26cc42486be6ba971fbfd4db7e0e37a875a8f96fe"
+        },
+        {
+            "path": "models/adoption-session-state.ts",
+            "sha256": "4c6dc3422aa69c0d3aac35bce46e69300cb2e7cba69cac96e13cf9f37ad316c5"
+        },
+        {
+            "path": "models/adoption-source-library-dto.ts",
+            "sha256": "081e38d216dec12d67c08d6e04245ef1e21f36ae85c05c3a35c06db01fcedb16"
+        },
+        {
+            "path": "models/adoption-source-user-dto.ts",
+            "sha256": "cef6155b37d467bcd75f0cec9f812d3124976897c764618928ea4cf7e1d7438c"
+        },
+        {
+            "path": "models/adoption-user-action.ts",
+            "sha256": "9738e8ddb569c2d24bcd22651501e0af02fdd24ec5d7975f81741efe430ff15f"
+        },
+        {
+            "path": "models/adoption-user-mapping-dto.ts",
+            "sha256": "ea302ba98218396c63ebb9b9e860fee08a40f0298f05cb3a50968b61b678107e"
+        },
+        {
+            "path": "models/adoption-user-state-dto.ts",
+            "sha256": "d1a4e9991e8a690fb90a5a4230f38db4773427507be6d40a0c093bbd333dfbdd"
         },
         {
             "path": "models/album-info-remote-search-query.ts",
@@ -674,7 +770,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "5e784f8004ef9895d6ac35c057013ca3329ed3385a809638201471e41ff341d4"
+            "sha256": "e996aaa27617ea919f0f41390106b4b71ff6f9bf268d42262a6b07ebbe884ebf"
         },
         {
             "path": "models/installation-info.ts",
@@ -1455,6 +1551,10 @@
         {
             "path": "models/special-view-option-dto.ts",
             "sha256": "86d0c50660d57f5baf886ca7055b45948c59811eecbb97fccd2693b46ac7a02e"
+        },
+        {
+            "path": "models/start-jellyfin-adoption-request.ts",
+            "sha256": "64b97998044c84e8162a2d038aec7b2aedfdb11a728c03ab8f74f6366c3cca73"
         },
         {
             "path": "models/startup-configuration-dto.ts",
