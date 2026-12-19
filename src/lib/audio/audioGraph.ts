@@ -5,6 +5,9 @@
  *   <audio> ─► MediaElementAudioSourceNode ─┬─► (processor, later) ─┐
  *                                           └──── bypass route ─────┴─► GainNode ─► destination
  *
+ * Taps (`addTap`) hang off the source as dead-end branches: they observe the
+ * audio and cannot alter it.
+ *
  * `createMediaElementSource` is irreversible: once an element is captured, its
  * audio only reaches the speakers through this context, and a resource that is
  * not CORS-same-origin comes out of the source node as zeros. So nothing captures
@@ -115,6 +118,7 @@ export class AudioGraph {
     private processor: AudioNode | null = null;
     private currentRoute: Route = 'bypass';
     private released = false;
+    private readonly taps = new Set<AudioNode>();
 
     constructor(
         element: HTMLMediaElement,
@@ -193,6 +197,7 @@ export class AudioGraph {
             throw new Error('oneamp route needs a processor node');
         }
         source.disconnect();
+        for (const tap of this.taps) source.connect(tap);
         if (this.processor) {
             this.processor.disconnect();
             this.processor = null;
@@ -206,6 +211,22 @@ export class AudioGraph {
         }
         this.currentRoute = route;
         gainNode.gain.value = gain;
+    }
+
+    /**
+     * Feed `node`, which must belong to this context and not reach its
+     * destination, from the source. It survives route changes.
+     */
+    addTap(node: AudioNode): void {
+        if (!this.source || this.released) return;
+        this.taps.add(node);
+        this.source.connect(node);
+    }
+
+    removeTap(node: AudioNode): void {
+        if (this.taps.delete(node) && !this.released) {
+            this.source?.disconnect(node);
+        }
     }
 
     /** Resume a context left suspended by autoplay policy (call on play). */
@@ -228,6 +249,7 @@ export class AudioGraph {
         } catch {
             // Already disconnected.
         }
+        this.taps.clear();
         this.ctx?.close().catch(() => undefined);
         this.ctx = null;
         this.gainNode = null;

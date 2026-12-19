@@ -18,6 +18,7 @@ import layoutManager from '../layoutManager';
 import * as userSettings from '../../scripts/settings/userSettings';
 import itemContextMenu from '../itemContextMenu';
 import toast from '../toast/toast';
+import { canVisualize } from '../visualizer/support';
 import { appRouter } from '../router/appRouter';
 import { getDefaultBackgroundClass } from '../cardbuilder/utils/builder';
 
@@ -385,6 +386,10 @@ export default function () {
                 .classList.add('hide');
         }
 
+        buttonVisible(
+            context.querySelector('.btnVisualizer'),
+            item?.MediaType === 'Audio' && canVisualize(player)
+        );
         buttonVisible(
             context.querySelector('.btnLyrics'),
             item?.Type === 'Audio' && !layoutManager.mobile
@@ -983,6 +988,18 @@ export default function () {
                 if (currentPlayer) {
                     playbackManager.fastForward(currentPlayer);
                 }
+            });
+        context
+            .querySelector('.btnVisualizer')
+            .addEventListener('click', function () {
+                const player = currentPlayer;
+                // Within the user gesture: capturing the audio needs one.
+                if (!canVisualize(player) || !player.captureAudio()) return;
+                import('../visualizer/visualizer')
+                    .then(({ openVisualizer }) => openVisualizer(player))
+                    .catch(() =>
+                        toast(globalize.translate('VisualizerFailed'))
+                    );
             });
         context
             .querySelector('.btnLyrics')
