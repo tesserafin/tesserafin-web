@@ -81,6 +81,7 @@ const RESUME_ITEMS = [
 
 const NEXT_UP_ITEMS = [{ Id: 'next-1', Name: 'Northern Lights' }];
 
+let freshAccount = false;
 const LATEST_ITEMS = [{ Id: 'latest-1', Name: 'Salt and Stone' }];
 
 vi.mock('lib/tesserafin-sdk', async (importOriginal) => {
@@ -96,17 +97,38 @@ vi.mock('lib/tesserafin-sdk', async (importOriginal) => {
         getLibraryApi: () => ({
             getResumeItems: () => {
                 apiCalls.push('getResumeItems');
-                return Promise.resolve({ data: { Items: RESUME_ITEMS } });
+                return Promise.resolve({
+                    data: { Items: freshAccount ? [] : RESUME_ITEMS }
+                });
             },
             getLatestMedia: (params: { parentId?: string }) => {
                 apiCalls.push(`getLatestMedia:${params.parentId}`);
-                return Promise.resolve({ data: LATEST_ITEMS });
+                return Promise.resolve({
+                    data: freshAccount
+                        ? [
+                              {
+                                  Id: 'audio',
+                                  Type: 'Audio',
+                                  Name: 'Song',
+                                  ImageTags: { Primary: 'cover' }
+                              },
+                              {
+                                  Id: 'movie',
+                                  Type: 'Movie',
+                                  Name: 'First Movie',
+                                  ImageTags: { Primary: 'poster' }
+                              }
+                          ]
+                        : LATEST_ITEMS
+                });
             }
         }),
         getShowApi: () => ({
             getNextUp: () => {
                 apiCalls.push('getNextUp');
-                return Promise.resolve({ data: { Items: NEXT_UP_ITEMS } });
+                return Promise.resolve({
+                    data: { Items: freshAccount ? [] : NEXT_UP_ITEMS }
+                });
             }
         })
     };
@@ -178,6 +200,7 @@ function headings(): string[] {
 }
 
 beforeEach(() => {
+    freshAccount = false;
     apiCalls.length = 0;
     localStorage.clear();
     container = document.createElement('div');
@@ -272,6 +295,29 @@ describe('Home composition — two shipped themes, two compositions', () => {
             container.querySelector('[data-rf-slot="home-hero"]')
         ).not.toBeNull();
         expect(lead).toBe(false);
+    });
+
+    it('opens Cinéma on a recent film for a new viewer without another library request', async () => {
+        freshAccount = true;
+        await render(
+            <PresentationProvider themeId='official.cinema'>
+                <HomeTab />
+            </PresentationProvider>
+        );
+        expect(
+            container.querySelector('.rf-home-hero__title')?.textContent
+        ).toBe('First Movie');
+        expect(
+            apiCalls.filter((call) => call.startsWith('getLatestMedia:')).sort()
+        ).toEqual(['getLatestMedia:lib-movies', 'getLatestMedia:lib-shows']);
+        const action = container.querySelector<HTMLButtonElement>(
+            '.rf-home-hero__action'
+        );
+        await act(async () => action?.click());
+        expect(play).toHaveBeenLastCalledWith({
+            items: [expect.objectContaining({ Id: 'movie' })],
+            startPositionTicks: 0
+        });
     });
 
     it('plays the Glass hero from its saved position, and says so', async () => {

@@ -35,6 +35,8 @@ interface OffsetAppBarProps extends AppBarProps {
      * `--rf-header-footprint` on `<html>`, with `data-rf-header-overlap`, for that page to clear.
      */
     overlap?: boolean;
+    /** Reset nested scroll state when the active route changes. */
+    pageKey?: string;
 }
 
 /**
@@ -68,7 +70,7 @@ export function headerBarProps(
 }
 
 /**
- * AppBar wrapper with a fixed position and a spacer to prevent content from rendering underneath.
+ * Only a fixed bar needs a spacer. In-flow bars reserve their own room.
  */
 const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
     children,
@@ -77,9 +79,14 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
     onHeightChange,
     recipe,
     overlap = false,
+    pageKey,
     ...props
 }) => {
-    const appBarRef = useRef<HTMLHtmlElement>(null);
+    const anchor = recipe?.anchor ?? 'fixed';
+    const themed = Boolean(recipe);
+    const inFlow = anchor !== 'fixed';
+    const [pageScrolled, setPageScrolled] = useState(false);
+    const appBarRef = useRef<HTMLElement>(null);
     const [height, setHeight] = useState(
         dense ? DENSE_APP_BAR_HEIGHT : DEFAULT_APP_BAR_HEIGHT
     );
@@ -97,36 +104,44 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
         const el = appBarRef.current;
         if (!el) return;
 
-        // The bar's BOTTOM edge, not its height: a floating bar (THEME-B1) is inset from the top,
-        // and the spacer must clear the whole of it. For a bar at the top the two are equal.
+        // Flow positions move relative to the viewport. Measure their intrinsic height plus
+        // the floating inset, never their bottom edge after a scroll.
         const updateHeight = () => {
-            setHeight(Math.ceil(el.getBoundingClientRect().bottom || 0));
+            const rect = el.getBoundingClientRect();
+            const inset = parseFloat(getComputedStyle(el).marginTop) || 0;
+            setHeight(Math.ceil(inFlow ? rect.height + inset : rect.bottom));
         };
-
         updateHeight();
-
-        // Use ResizeObserver for dynamic changes
-        const observer = new ResizeObserver((entries) => {
-            // Use requestAnimationFrame to batch DOM writes
-            window.requestAnimationFrame(() => {
-                for (const entry of entries) {
-                    setHeight(
-                        Math.ceil(
-                            entry.target.getBoundingClientRect().bottom || 0
-                        )
-                    );
-                }
-            });
-        });
+        const observer = new ResizeObserver(updateHeight);
         observer.observe(el);
-        // Update on window resize as a fallback
         window.addEventListener('resize', updateHeight);
-
         return () => {
             observer.disconnect();
             window.removeEventListener('resize', updateHeight);
         };
-    }, []);
+    }, [inFlow, recipe?.shape]);
+
+    useLayoutEffect(() => {
+        setPageScrolled(false);
+        if (!themed) return;
+        // Scroll does not bubble. Capture page-level scrollers, ignoring shelves, drawers
+        // and small panels that scroll independently of the current page.
+        const shell = appBarRef.current?.parentElement;
+        if (!shell) return;
+        const onScroll = (event: Event) => {
+            const target = event.target;
+            if (!(target instanceof HTMLElement) || !target.closest('main'))
+                return;
+            if (
+                target.tagName === 'MAIN' ||
+                target.clientHeight >= window.innerHeight - height - 1
+            ) {
+                setPageScrolled(target.scrollTop > 0);
+            }
+        };
+        shell.addEventListener('scroll', onScroll, true);
+        return () => shell.removeEventListener('scroll', onScroll, true);
+    }, [pageKey, height, themed]);
 
     /*
      * The footprint is the measured bottom edge of the outermost fixed element: the main row, any
@@ -149,8 +164,18 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
             <AppBar
                 {...props}
                 ref={appBarRef}
-                position='fixed'
-                {...headerBarProps(recipe, scrollTrigger, elevation)}
+                position={anchor}
+                data-rf-header-anchor={recipe?.anchor}
+                style={
+                    inFlow && overlap
+                        ? { ...props.style, marginBottom: -height }
+                        : props.style
+                }
+                {...headerBarProps(
+                    recipe,
+                    scrollTrigger || pageScrolled,
+                    elevation
+                )}
                 data-rf-header-overlap={overlap ? 'hero' : undefined}
             >
                 {children}
@@ -159,7 +184,7 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
             <div
                 aria-hidden='true'
                 style={{
-                    height: overlap ? 0 : height,
+                    height: overlap || inFlow ? 0 : height,
                     width: '100%',
                     flexShrink: 0
                 }}

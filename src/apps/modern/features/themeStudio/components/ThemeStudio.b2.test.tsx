@@ -153,9 +153,16 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
             choose('presentation-action-labels', 'iconsAndLabels');
             choose('presentation-header-layout', 'centered');
             choose('presentation-page-under-the-bar', 'hero');
+            choose('presentation-header-position', 'sticky');
+            choose('presentation-search-control', 'field');
+            expect(
+                bar('rest')?.querySelector('input[type="search"]')
+            ).not.toBeNull();
             clickButtonLabelled('Apply to Tesserafin');
             const applied = loadAppliedPresentation();
             expect(applied?.header).toEqual({
+                anchor: 'sticky',
+                search: 'field',
                 actions: { labels: 'iconsAndLabels' },
                 layout: 'centered',
                 overlap: 'hero'

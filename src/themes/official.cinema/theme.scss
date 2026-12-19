@@ -1,0 +1,14 @@
+@use '../_base/theme';
+
+[data-rf-theme='official.cinema'] {
+    .defaultCardBackground1,
+    .defaultCardBackground3,
+    .defaultCardBackground5 {
+        background-color: #292929;
+    }
+
+    .defaultCardBackground2,
+    .defaultCardBackground4 {
+        background-color: #370e12;
+    }
+}

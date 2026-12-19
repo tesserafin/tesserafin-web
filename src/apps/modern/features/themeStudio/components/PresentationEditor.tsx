@@ -40,6 +40,8 @@ import {
     HEADER_BRAND_SHOWS,
     HEADER_BRAND_SIZES,
     HEADER_DENSITIES,
+    HEADER_ANCHORS,
+    HEADER_SEARCH_MODES,
     HEADER_LAYOUTS,
     HEADER_NAV_STYLES,
     HEADER_OVERLAPS,
@@ -62,6 +64,7 @@ import {
     NAVIGATION_TABS,
     PAGE_BACKDROPS,
     PLATFORM_DEFAULT_PRESENTATION,
+    SECTION_TITLE_FAMILIES,
     SECTION_TITLE_ALIGNS,
     SECTION_TITLE_CASES,
     SECTION_TITLE_SIZES,
@@ -780,6 +783,8 @@ const ItemDetailsCompositionEditor: FC<ItemDetailsCompositionEditorProps> = ({
 };
 
 const HEADER_FIELDS = [
+    [null, 'anchor', 'Header position', HEADER_ANCHORS],
+    [null, 'search', 'Search control', HEADER_SEARCH_MODES],
     [null, 'density', 'Header density', HEADER_DENSITIES],
     [null, 'shape', 'Header shape', HEADER_SHAPES],
     ['material', 'rest', 'Header material at rest', HEADER_REST_MATERIALS],
@@ -856,6 +861,7 @@ const HeaderEditor: FC<{
 };
 
 const TITLE_FIELDS = [
+    ['family', 'Title typeface', SECTION_TITLE_FAMILIES],
     ['size', 'Title size', SECTION_TITLE_SIZES],
     ['weight', 'Title weight', SECTION_TITLE_WEIGHTS],
     ['align', 'Title alignment', SECTION_TITLE_ALIGNS],

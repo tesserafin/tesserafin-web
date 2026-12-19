@@ -375,6 +375,7 @@
             "additionalProperties": false,
             "description": "One recipe for every section heading of Home, Library and Item Details, in every state. It changes how a heading looks, never its level, its text or whether it exists. `auto` keeps the page's own scale, including the Item Details hero's.",
             "properties": {
+                "family": { "enum": ["inherit", "serif", "sans"] },
                 "size": { "enum": ["auto", "small", "medium", "large"] },
                 "weight": { "enum": ["auto", "regular", "medium", "bold"] },
                 "align": { "enum": ["start", "center"] },
@@ -385,7 +386,7 @@
         "headerVariant": {
             "type": "object",
             "additionalProperties": false,
-            "description": "The application header (THEME-B1, B2). How the bar looks and is arranged, never which actions, destinations or menus it holds. `layout` keeps DOM, visual and keyboard order identical; `overlap: hero` applies only on pages with a compatible lead image. Absent `nav.style` is derived from `surface.variant` (glass: floating, else plain).",
+            "description": "The application header (THEME-B1, B2, B3). How the bar looks and is arranged, never which actions, destinations or menus it holds. `layout` keeps DOM, visual and keyboard order identical; `overlap: hero` applies only on pages with a compatible lead image. Absent `nav.style` is derived from `surface.variant` (glass: floating, else plain).",
             "properties": {
                 "density": { "enum": ["compact", "comfortable", "spacious"] },
                 "shape": { "enum": ["bar", "floating"] },
@@ -429,6 +430,8 @@
                         "labels": { "enum": ["icons", "iconsAndLabels"] }
                     }
                 },
+                "anchor": { "enum": ["fixed", "sticky", "static"] },
+                "search": { "enum": ["button", "field"] },
                 "overlap": { "enum": ["none", "hero"] }
             }
         },

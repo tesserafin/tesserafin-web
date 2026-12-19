@@ -15,6 +15,7 @@ export interface HomeHeroProps {
     resumeItems: BaseItemDto[] | null | undefined;
     /** Already-fetched Next Up items. Never fetched here. */
     nextUpItems: BaseItemDto[] | null | undefined;
+    featuredMovie?: BaseItemDto;
     apiClient: ImageApiClient | undefined;
     /** The recipe's `backdrop: 'ambient'`: the artwork also stands, blurred, behind the page. */
     ambient?: boolean;
@@ -23,39 +24,18 @@ export interface HomeHeroProps {
 /**
  * The `hero` section of the Home recipe (RFC-0007 §4.7).
  *
- * ## It re-presents; it does not select
- *
- * The hero is composed ENTIRELY from data `HomeTab` has already fetched for Continue Watching and
- * Next Up. It issues no query of its own, and it must never grow one: a section that appears only
- * in some recipes and triggers a request would make the active theme decide what the client asks
- * the server for, which RFC-0007 §6.1 forbids.
- *
- * The item shown is the first resumable item, or the first Next Up item when there is nothing to
- * resume — the same "most immediately continuable thing" the shelves already lead with. That order
- * is fixed here, not in the recipe: a theme choosing WHICH item is featured would be media
- * selection, not presentation.
- *
- * ## The featured item is deliberately NOT removed from its shelf
- *
- * Continue Watching still shows it. De-duplicating would mean the presence of `hero` in a recipe
- * changed the contents of another section — a theme quietly filtering a list. Showing it twice is
- * the honest, boring behaviour: the hero is a second view of the same item, not a promotion of it.
- *
- * Renders nothing when neither list has an item, exactly like an empty shelf: a hero with no media
- * is not a composition anyone chose.
- *
- * ## Play plays
- *
- * The action starts playback at the saved position and says so, like the details Play button
- * (WEB-UX-1-R1); it used to be a link that only opened the details page. The title is that link.
+ * Reuse the resume, next-up and latest shelves, in that order. The viewer can still
+ * reach every item in its original shelf. The hero never starts a separate library query.
+ * The title opens the details page. Play uses the saved position when one exists.
  */
 export const HomeHero: FC<HomeHeroProps> = ({
     resumeItems,
     nextUpItems,
+    featuredMovie,
     apiClient,
     ambient
 }) => {
-    const item = resumeItems?.[0] ?? nextUpItems?.[0];
+    const item = resumeItems?.[0] ?? nextUpItems?.[0] ?? featuredMovie;
     if (!item) return null;
 
     const position = item.UserData?.PlaybackPositionTicks ?? 0;

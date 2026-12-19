@@ -14,8 +14,7 @@ import type { SurfacePresentation } from './contract';
  * The vocabulary (§3). How the
  * bar looks, never what it holds: which actions, destinations and menus exist stays the product's.
  * B1 published the bar's look; B2 adds its arrangement (`layout`), how actions are presented
- * (`actions.labels`) and its relation to the page (`overlap`). `anchor` (B3) is
- * not in this vocabulary until a renderer binds it.
+ * (`actions.labels`) and its relation to the page (`overlap`). B3 adds positioning and the search control.
  *
  * Every default reproduces the bar as drawn before the key existed. `nav.style` has no fixed
  * default: absent, it is DERIVED from the resolved `surface.variant` (glass → `floating`, else
@@ -46,7 +45,12 @@ export const HEADER_ACTION_LABELS = ['icons', 'iconsAndLabels'] as const;
 /** `hero`: the page starts under the bar, only on a page that declares a compatible lead image. */
 export const HEADER_OVERLAPS = ['none', 'hero'] as const;
 
+export const HEADER_ANCHORS = ['fixed', 'sticky', 'static'] as const;
+export const HEADER_SEARCH_MODES = ['button', 'field'] as const;
+
 export interface HeaderPresentation {
+    anchor?: (typeof HEADER_ANCHORS)[number];
+    search?: (typeof HEADER_SEARCH_MODES)[number];
     density?: (typeof HEADER_DENSITIES)[number];
     shape?: (typeof HEADER_SHAPES)[number];
     material?: {
@@ -68,6 +72,8 @@ export interface HeaderPresentation {
 }
 
 export interface ResolvedHeader {
+    anchor: NonNullable<HeaderPresentation['anchor']>;
+    search: NonNullable<HeaderPresentation['search']>;
     density: NonNullable<HeaderPresentation['density']>;
     shape: NonNullable<HeaderPresentation['shape']>;
     separator: NonNullable<HeaderPresentation['separator']>;
@@ -87,6 +93,8 @@ export interface ResolvedHeader {
  * here is only the opaque-surface value: {@link resolveHeader} derives it.
  */
 export const PLATFORM_DEFAULT_HEADER: ResolvedHeader = {
+    anchor: 'fixed',
+    search: 'button',
     density: 'compact',
     shape: 'bar',
     separator: 'shadow',
@@ -99,6 +107,8 @@ export const PLATFORM_DEFAULT_HEADER: ResolvedHeader = {
 };
 
 const TABLES = {
+    anchor: HEADER_ANCHORS,
+    search: HEADER_SEARCH_MODES,
     density: HEADER_DENSITIES,
     shape: HEADER_SHAPES,
     separator: HEADER_SEPARATORS,

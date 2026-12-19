@@ -81,7 +81,10 @@ const AppToolbar: FC<AppToolbarProps> = ({
                 !isPublicPath && (
                     <HeaderActionTooltip.Provider value={HeaderTooltip}>
                         <RemotePlayButton labelled={labelled} />
-                        <SearchButton labelled={labelled} />
+                        <SearchButton
+                            labelled={labelled}
+                            embedded={!compact && header.search === 'field'}
+                        />
                     </HeaderActionTooltip.Provider>
                 )
             }

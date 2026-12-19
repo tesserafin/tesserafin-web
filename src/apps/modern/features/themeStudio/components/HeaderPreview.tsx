@@ -11,6 +11,7 @@ import Stack from '@mui/material/Stack';
 import React, { type FC } from 'react';
 
 import { headerBarProps } from 'components/OffsetAppBar';
+import HeaderSearch from 'components/toolbar/HeaderSearch';
 import HeaderActionButton from 'components/toolbar/HeaderActionButton';
 import { HeaderBrand } from 'components/toolbar/HeaderBrand';
 import HeaderRow from 'components/toolbar/HeaderRow';
@@ -33,7 +34,8 @@ const PreviewBar: FC<{
     labelled: boolean;
     centered: boolean;
     overlap: boolean;
-}> = ({ header, state, labelled, centered, overlap }) => {
+    compact: boolean;
+}> = ({ header, state, labelled, centered, overlap, compact }) => {
     const remoteActive = state === 'scrolled';
     const actions = [
         remoteActive ? (
@@ -54,12 +56,16 @@ const PreviewBar: FC<{
                 icon={<Cast />}
             />
         ),
-        <HeaderActionButton
-            key='search'
-            label='Search'
-            labelled={labelled}
-            icon={<SearchIcon />}
-        />
+        !compact && header.search === 'field' ? (
+            <HeaderSearch key='search' label='Search' />
+        ) : (
+            <HeaderActionButton
+                key='search'
+                label='Search'
+                labelled={labelled}
+                icon={<SearchIcon />}
+            />
+        )
     ];
     const destinations = (
         <nav
@@ -97,6 +103,7 @@ const PreviewBar: FC<{
     return (
         <Box>
             <Box component='span' sx={{ fontSize: '0.75rem', opacity: 0.7 }}>
+                {header.anchor} ·{' '}
                 {state === 'rest'
                     ? `At rest${overlapping ? ', over a lead image' : ''}`
                     : 'Scrolled, remote session active'}
@@ -169,9 +176,12 @@ const PreviewBar: FC<{
  * Drawn at rest and scrolled, as a wide window. The resting bar shows no remote session; the
  * scrolled one shows an active session. Under `overlap: hero` the resting bar stands over a sample artwork with the renderer's scrim.
  */
-export const HeaderPreview: FC<{ header: ResolvedHeader }> = ({ header }) => {
+export const HeaderPreview: FC<{
+    header: ResolvedHeader;
+    compact?: boolean;
+}> = ({ header, compact = false }) => {
     const { layout, labels, overlap } = effectiveHeader(header, {
-        compact: false,
+        compact,
         lead: true
     });
     return (
@@ -183,6 +193,7 @@ export const HeaderPreview: FC<{ header: ResolvedHeader }> = ({ header }) => {
                     state={state}
                     labelled={labels === 'iconsAndLabels'}
                     centered={layout === 'centered'}
+                    compact={compact}
                     overlap={overlap}
                 />
             ))}

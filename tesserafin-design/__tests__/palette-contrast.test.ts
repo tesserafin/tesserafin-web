@@ -32,7 +32,7 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const THEMES_DIR = join(__dirname, '..', 'themes');
-const THEME_SLUGS = ['classic', 'glass'] as const;
+const THEME_SLUGS = ['classic', 'glass', 'edition', 'cinema'] as const;
 
 /**
  * Pairs that do not meet their WCAG threshold today, each with the reason and the work that

@@ -4,10 +4,12 @@ import {
     URLSearchParamsInit,
     createSearchParams,
     useLocation,
+    useNavigate,
     useSearchParams
 } from 'react-router-dom';
 import SearchIcon from '@mui/icons-material/Search';
 import HeaderActionButton from 'components/toolbar/HeaderActionButton';
+import HeaderSearch from 'components/toolbar/HeaderSearch';
 import { useItem } from 'hooks/useItem';
 import globalize from 'lib/globalize';
 
@@ -33,7 +35,11 @@ const getUrlParams = (
     return params;
 };
 
-const SearchButton: FC<{ labelled?: boolean }> = ({ labelled }) => {
+const SearchButton: FC<{ labelled?: boolean; embedded?: boolean }> = ({
+    labelled,
+    embedded
+}) => {
+    const navigate = useNavigate();
     const location = useLocation();
     const [searchParams] = useSearchParams();
     // `/library/:libraryId` names its library in the path, not the query: without this the button
@@ -52,6 +58,22 @@ const SearchButton: FC<{ labelled?: boolean }> = ({ labelled }) => {
                 : undefined
         )
     );
+    // The search route already has its own live editor. Keep a single input there.
+    if (embedded && !isSearchPath) {
+        return (
+            <HeaderSearch
+                key={location.key}
+                label={globalize.translate('Search')}
+                onSearch={(query) => {
+                    if (query) search.set('query', query);
+                    navigate({
+                        pathname: '/search',
+                        search: search.toString()
+                    });
+                }}
+            />
+        );
+    }
     const createSearchLink = {
         pathname: '/search',
         search: search ? `?${search}` : undefined

@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
-
 import {
     effectiveHeader,
     PLATFORM_DEFAULT_HEADER,
@@ -44,14 +42,13 @@ describe('header recipe B2 keys (THEME-B2)', () => {
         }
     });
 
-    it('has no B3 key in the schema yet', () => {
-        const props = (
-            themeSchema.$defs as unknown as Record<
-                string,
-                { properties: object }
-            >
-        ).headerVariant.properties;
-        expect(Object.keys(props)).not.toContain('anchor');
+    it('validates positioning and search independently', () => {
+        expect(
+            resolveHeader({ anchor: 'sticky', search: 'invalid' }, 'opaque')
+        ).toMatchObject({ anchor: 'sticky', search: 'button' });
+        expect(
+            resolveHeader({ anchor: 'absolute', search: 'field' }, 'glass')
+        ).toMatchObject({ anchor: 'fixed', search: 'field' });
     });
 });
 

@@ -9,6 +9,8 @@ import {
     HEADER_BRAND_SHOWS,
     HEADER_BRAND_SIZES,
     HEADER_DENSITIES,
+    HEADER_ANCHORS,
+    HEADER_SEARCH_MODES,
     HEADER_LAYOUTS,
     HEADER_NAV_STYLES,
     HEADER_OVERLAPS,
@@ -39,6 +41,8 @@ const officialHeader = (themeId: string) => {
 describe('header recipe defaults (THEME-B1)', () => {
     it('reproduces the bar as it was: dense, transparent then surface with a shadow, mark and name', () => {
         expect(resolve({}).header).toEqual({
+            anchor: 'fixed',
+            search: 'button',
             density: 'compact',
             shape: 'bar',
             separator: 'shadow',
@@ -133,13 +137,15 @@ describe('header recipe sanitising', () => {
         ]);
     });
 
-    it('publishes the B1 and B2 keys (no B3 anchor), and the same lists as the schema', () => {
+    it('publishes the header keys, and the same lists as the schema', () => {
         type Node = { enum?: string[]; properties: Record<string, Node> };
         const def = (themeSchema.$defs as unknown as Record<string, Node>)
             .headerVariant;
         expect(Object.keys(def.properties).sort()).toEqual(
             [
                 'actions',
+                'anchor',
+                'search',
                 'brand',
                 'density',
                 'layout',
@@ -150,6 +156,8 @@ describe('header recipe sanitising', () => {
                 'shape'
             ].sort()
         );
+        expect(def.properties.anchor.enum).toEqual([...HEADER_ANCHORS]);
+        expect(def.properties.search.enum).toEqual([...HEADER_SEARCH_MODES]);
         expect(def.properties.layout.enum).toEqual([...HEADER_LAYOUTS]);
         expect(def.properties.overlap.enum).toEqual([...HEADER_OVERLAPS]);
         expect(def.properties.actions.properties.labels.enum).toEqual([

@@ -13,6 +13,9 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useCallback, useRef, useState } from 'react';
 
+import { ContrastReport } from './ContrastReport';
+import { deleteCopy, saveCopy, savedCopies } from '../draftStorage';
+import { serialiseDraft } from '../draftFormat';
 import { useThemeStudio } from '../useThemeStudio';
 
 import { PresentationEditor } from './PresentationEditor';
@@ -59,6 +62,8 @@ export const ThemeStudio: FC = () => {
     const [reducedTransparency, setReducedTransparency] = useState(false);
     const [newName, setNewName] = useState('My theme');
 
+    const [copies, setCopies] = useState(savedCopies);
+    const [copyError, setCopyError] = useState(false);
     const fileInput = useRef<HTMLInputElement>(null);
 
     const {
@@ -114,11 +119,18 @@ export const ThemeStudio: FC = () => {
                         color: 'text.secondary'
                     }}
                 >
-                    Create a local theme from Tesserafin Classic or Tesserafin
-                    Glass. Nothing here needs an account or a server connection,
-                    and your active theme does not change until you press Apply.
+                    Start with any built-in theme. Nothing here needs an account
+                    or a server connection, and your active theme does not
+                    change until you press Apply.
                 </Typography>
             </Stack>
+
+            {copyError && (
+                <Alert severity='warning'>
+                    The saved copies could not be updated. Check browser storage
+                    or export your draft.
+                </Alert>
+            )}
 
             {state.persistenceFailed && (
                 <Alert severity='warning'>
@@ -149,6 +161,49 @@ export const ThemeStudio: FC = () => {
 
             {!state.draft ? (
                 <Stack spacing={2} className='rf-theme-studio__start'>
+                    {copies.length > 0 && (
+                        <>
+                            <Typography variant='h3'>Saved copies</Typography>
+                            {copies.map(({ key, draft, savedAt }) => (
+                                <Stack
+                                    key={key}
+                                    direction='row'
+                                    spacing={1}
+                                    sx={{
+                                        alignItems: 'center',
+                                        flexWrap: 'wrap'
+                                    }}
+                                >
+                                    <Button
+                                        onClick={() =>
+                                            importDraft(serialiseDraft(draft))
+                                        }
+                                    >
+                                        Open {draft.manifest.name}
+                                    </Button>
+                                    <Typography variant='body2'>
+                                        {draft.basedOn.name} ·{' '}
+                                        {new Date(savedAt).toLocaleString()}
+                                    </Typography>
+                                    <Button
+                                        color='error'
+                                        onClick={() => {
+                                            if (
+                                                !window.confirm(
+                                                    'Delete this saved copy?'
+                                                )
+                                            )
+                                                return;
+                                            setCopyError(!deleteCopy(key));
+                                            setCopies(savedCopies());
+                                        }}
+                                    >
+                                        Delete copy
+                                    </Button>
+                                </Stack>
+                            ))}
+                        </>
+                    )}
                     <Typography variant='h3'>Start a new theme</Typography>
                     <TextField
                         label='Theme name'
@@ -171,6 +226,21 @@ export const ThemeStudio: FC = () => {
                                     start(source.id, newName, 'Local author')
                                 }
                             >
+                                <span
+                                    aria-hidden='true'
+                                    className='rf-theme-studio__swatches'
+                                >
+                                    {[
+                                        source.tokens.color.dark.background,
+                                        source.tokens.color.dark.primary,
+                                        source.tokens.color.dark.text
+                                    ].map((color, index) => (
+                                        <span
+                                            key={index}
+                                            style={{ backgroundColor: color }}
+                                        />
+                                    ))}
+                                </span>
                                 Copy {source.name}
                             </Button>
                         ))}
@@ -221,6 +291,23 @@ export const ThemeStudio: FC = () => {
                                     disabled={!state.dirty}
                                 >
                                     Reset
+                                </Button>
+                                <Button
+                                    disabled={state.issues.length > 0}
+                                    onClick={() => {
+                                        if (
+                                            !state.draft ||
+                                            !saveCopy(state.draft)
+                                        ) {
+                                            setCopyError(true);
+                                            return;
+                                        }
+                                        setCopies(savedCopies());
+                                        setCopyError(false);
+                                        discard();
+                                    }}
+                                >
+                                    Save a copy and close
                                 </Button>
                                 <Button onClick={handleExport}>Export</Button>
                                 <Button
@@ -484,6 +571,12 @@ export const ThemeStudio: FC = () => {
                                 />
                             </Stack>
 
+                            <ContrastReport
+                                colors={
+                                    state.draft.tokens.color[mode] ??
+                                    state.draft.tokens.color.dark
+                                }
+                            />
                             {state.resolution && (
                                 <PreviewCanvas
                                     draft={state.draft}
