@@ -1,5 +1,6 @@
 import Article from '@mui/icons-material/Article';
 import Backup from '@mui/icons-material/Backup';
+import MoveDown from '@mui/icons-material/MoveDown';
 import Lan from '@mui/icons-material/Lan';
 import Schedule from '@mui/icons-material/Schedule';
 import VpnKey from '@mui/icons-material/VpnKey';
@@ -50,6 +51,16 @@ const AdvancedDrawerSection = () => {
                     </ListItemIcon>
                     <ListItemText
                         primary={globalize.translate('HeaderBackups')}
+                    />
+                </ListItemLink>
+            </ListItem>
+            <ListItem disablePadding>
+                <ListItemLink to='/dashboard/jellyfin-import'>
+                    <ListItemIcon>
+                        <MoveDown />
+                    </ListItemIcon>
+                    <ListItemText
+                        primary={globalize.translate('HeaderJellyfinImport')}
                     />
                 </ListItemLink>
             </ListItem>
