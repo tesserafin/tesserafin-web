@@ -25,7 +25,7 @@ import '../../elements/emby-checkbox/emby-checkbox';
 import '../../elements/emby-button/emby-button';
 import '../../elements/emby-textarea/emby-textarea';
 
-function fillThemes(select, selectedTheme) {
+function fillThemes(select, selectedTheme, local = false) {
     // What a picker may offer, per `themes/registry.ts#getSelectableThemeEntries` — not
     // `skinManager.getThemes()`, which is the wider catalog `setTheme()` resolves a stored id
     // through.
@@ -47,7 +47,13 @@ function fillThemes(select, selectedTheme) {
         const defaultTheme = themes.find((theme) => theme.default);
 
         // set the current theme
-        select.value = selectedTheme || defaultTheme.id;
+        if (local)
+            select.prepend(
+                new Option(globalize.translate('FollowAccountTheme'), '')
+            );
+        if (selectedTheme === 'studio')
+            select.prepend(new Option('Theme Studio', 'studio'));
+        select.value = selectedTheme || (local ? '' : defaultTheme.id);
     });
 }
 
@@ -195,7 +201,15 @@ function loadForm(context, user, userSettings) {
         context.querySelector('.fldDateTimeLocale').classList.add('hide');
     }
 
-    fillThemes(context.querySelector('#selectTheme'), userSettings.theme());
+    fillThemes(
+        context.querySelector('#selectTheme'),
+        userSettings.themes.beginEdit()
+    );
+    fillThemes(
+        context.querySelector('#selectLocalTheme'),
+        userSettings.themes.local,
+        true
+    );
     fillThemes(
         context.querySelector('#selectDashboardTheme'),
         userSettings.dashboardTheme()
@@ -260,7 +274,7 @@ function loadForm(context, user, userSettings) {
     loading.hide();
 }
 
-function saveUser(context, user, userSettingsInstance, apiClient) {
+async function saveUser(context, user, userSettingsInstance, apiClient) {
     user.Configuration.DisplayMissingEpisodes = context.querySelector(
         '.chkDisplayMissingEpisodes'
     ).checked;
@@ -293,7 +307,10 @@ function saveUser(context, user, userSettingsInstance, apiClient) {
     userSettingsInstance.enableThemeVideos(
         context.querySelector('#chkThemeVideo').checked
     );
-    userSettingsInstance.theme(context.querySelector('#selectTheme').value);
+    await userSettingsInstance.saveThemes(
+        context.querySelector('#selectTheme').value,
+        context.querySelector('#selectLocalTheme').value
+    );
     userSettingsInstance.dashboardTheme(
         context.querySelector('#selectDashboardTheme').value
     );

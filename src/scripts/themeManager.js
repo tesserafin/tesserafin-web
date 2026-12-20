@@ -40,30 +40,14 @@ function getThemeStylesheetInfo(id) {
     });
 }
 
-function setTheme(id) {
-    return new Promise(function (resolve) {
-        if (currentThemeId && currentThemeId === id) {
-            resolve();
-            return;
-        }
-
-        getThemeStylesheetInfo(id).then(function (info) {
-            if (currentThemeId && currentThemeId === info.id) {
-                resolve();
-                return;
-            }
-
-            currentThemeId = info.id;
-
-            // set the theme attribute for mui
-            document.documentElement.setAttribute('data-theme', info.id);
-
-            // set the meta theme color
-            document.getElementById('themeColor').content = info.color;
-
-            Events.trigger(document, EventType.THEME_CHANGE, [info.id]);
-        });
-    });
+async function setTheme(id) {
+    if (currentThemeId && currentThemeId === id) return;
+    const info = await getThemeStylesheetInfo(id);
+    if (currentThemeId === info.id) return;
+    currentThemeId = info.id;
+    document.documentElement.setAttribute('data-theme', info.id);
+    document.getElementById('themeColor').content = info.color;
+    Events.trigger(document, EventType.THEME_CHANGE, [info.id]);
 }
 
 export default {

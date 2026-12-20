@@ -24,3 +24,16 @@ pageClassOn('viewbeforeshow', 'page', function () {
         skinManager.setTheme(userSettings.theme());
     }
 });
+
+// A different device may have changed the account while this tab was hidden.
+document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible') return;
+    const before = userSettings.theme();
+    await userSettings.currentSettings.refreshTheme();
+    if (
+        before !== userSettings.theme() &&
+        !document.querySelector('.page.type-interior:not(.hide)')
+    ) {
+        await skinManager.setTheme(userSettings.theme());
+    }
+});

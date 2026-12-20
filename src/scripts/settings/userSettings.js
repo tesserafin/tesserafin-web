@@ -8,6 +8,7 @@ import { queryClient } from 'utils/query/queryClient';
 import { toBoolean } from 'utils/string';
 
 import browser from '../browser';
+import { AccountTheme } from './accountTheme';
 import appSettings from './appSettings';
 
 const DISPLAY_PREFERENCES_ID = 'usersettings';
@@ -88,29 +89,34 @@ export class UserSettings {
             clearTimeout(this.saveTimeout);
         }
 
+        this.clearStudio?.();
+        this.clearStudio = undefined;
         this.currentUserId = userId;
         this.currentApiClient = apiClient;
+        this.themes = userId ? new AccountTheme(apiClient, userId) : null;
 
         if (!userId) {
             this.displayPrefs = null;
             return Promise.resolve();
         }
 
-        const self = this;
-
         const api = ServerConnections.getTesserafinApi(apiClient.serverId());
-        return queryClient
-            .fetchQuery(
-                getDisplayPreferencesQuery(api, {
-                    displayPreferencesId: DISPLAY_PREFERENCES_ID,
-                    client: CLIENT_ID,
-                    userId
-                })
+        const prefs = queryClient.fetchQuery(
+            getDisplayPreferencesQuery(api, {
+                displayPreferencesId: DISPLAY_PREFERENCES_ID,
+                client: CLIENT_ID,
+                userId
+            })
+        );
+        return Promise.all([prefs, this.refreshTheme()]).then(([result]) => {
+            if (
+                this.currentUserId !== userId ||
+                this.currentApiClient !== apiClient
             )
-            .then((result) => {
-                result.CustomPrefs = result.CustomPrefs || {};
-                self.displayPrefs = result;
-            });
+                return;
+            result.CustomPrefs = result.CustomPrefs || {};
+            this.displayPrefs = result;
+        });
     }
 
     // FIXME: 'appSettings.set' doesn't return any value
@@ -478,15 +484,55 @@ export class UserSettings {
 
     /**
      * Get or set main theme.
-     * @param {string|undefined} [val] - Main theme.
-     * @return {string} Main theme.
+     * @return {string | undefined} Main theme.
      */
-    theme(val) {
-        if (val !== undefined) {
-            return this.set('appTheme', val, false);
-        }
+    theme() {
+        return this.themes?.effective;
+    }
 
-        return this.get('appTheme', false);
+    async refreshTheme() {
+        const themes = this.themes;
+        if (!themes) return;
+        const before = themes.effective;
+        try {
+            await themes.refresh();
+        } catch {
+            // A theme read must never prevent sign-in. Keep the last known account theme.
+        }
+        // The optional renderer may be unavailable offline. Do not block sign-in.
+        await this.renderStudio(themes).catch(() => this.clearStudio?.());
+        if (themes === this.themes && before !== themes.effective)
+            Events.trigger(this, 'change', ['appTheme']);
+    }
+
+    async renderStudio(themes) {
+        if (this !== currentSettings || themes !== this.themes) return;
+        const studio =
+            themes.studio && !themes.local
+                ? await import('apps/modern/features/themeStudio/accountStudio')
+                : null;
+        if (themes !== this.themes) return;
+        this.clearStudio?.();
+        this.clearStudio =
+            studio && !themes.local
+                ? studio.showStudio(themes.studio)
+                : undefined;
+    }
+
+    async publishTheme(base, raw) {
+        const themes = this.themes;
+        await themes.publish(base, raw);
+        await this.renderStudio(themes);
+        if (themes === this.themes)
+            Events.trigger(this, 'change', ['appTheme']);
+    }
+
+    async saveThemes(account, local) {
+        const themes = this.themes;
+        await themes.saveForm(account, local);
+        await this.renderStudio(themes);
+        if (themes === this.themes)
+            Events.trigger(this, 'change', ['appTheme']);
     }
 
     /**

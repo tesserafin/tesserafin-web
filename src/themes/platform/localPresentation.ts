@@ -18,7 +18,7 @@
  * hand and a malformed record must degrade to "no local presentation" rather than throw on boot.
  */
 
-import type { ThemePresentation } from './contract';
+import type { ThemePresentation, ThemeTextSlots } from './contract';
 
 /** Exported for the writer (`localPresentationWrite.ts`), which only the Theme Studio loads. */
 export const KEY = 'tesserafin.themeStudio.appliedPresentation';
@@ -58,6 +58,18 @@ export { notify as notifyAppliedPresentation };
  * directly as the snapshot would re-render on every check forever. The cache is invalidated by
  * {@link notify}'s callers instead.
  */
+let accountPresentation: ThemePresentation | null = null;
+export let accountText: ThemeTextSlots | null = null;
+
+export function setAccountPresentation(
+    presentation: ThemePresentation | null,
+    text: ThemeTextSlots | null
+) {
+    accountPresentation = presentation;
+    accountText = text;
+    notify();
+}
+
 let cachedRaw: string | null | undefined;
 let cachedValue: ThemePresentation | null = null;
 
@@ -78,6 +90,7 @@ function storage(): Storage | null {
  */
 export function loadAppliedPresentation(): ThemePresentation | null {
     const raw = storage()?.getItem(KEY) ?? null;
+    if (!raw) return accountPresentation;
     if (raw === cachedRaw) return cachedValue;
     cachedRaw = raw;
     cachedValue = parse(raw);

@@ -8,7 +8,7 @@
  */
 
 import type { ThemeTextSlots } from './contract';
-import { notifyAppliedPresentation } from './localPresentation';
+import { accountText, notifyAppliedPresentation } from './localPresentation';
 
 const KEY = 'tesserafin.themeStudio.appliedText';
 
@@ -45,6 +45,7 @@ export function clearAppliedText(): void {
 /** The applied text slots, or `null`. Stable identity between changes, for `useSyncExternalStore`. */
 export function loadAppliedText(): ThemeTextSlots | null {
     const raw = storage()?.getItem(KEY) ?? null;
+    if (!raw) return accountText;
     if (raw === cachedRaw) return cachedValue;
     cachedRaw = raw;
     try {

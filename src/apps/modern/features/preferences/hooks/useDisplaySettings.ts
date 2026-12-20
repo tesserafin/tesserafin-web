@@ -137,7 +137,11 @@ async function loadDisplaySettings({
         screensaverTime: settings.screensaverTime(),
         backdropScreensaverInterval: settings.backdropScreensaverInterval(),
         slideshowInterval: settings.slideshowInterval(),
-        theme: settings.theme() || defaultTheme?.id || FALLBACK_THEME_ID
+        localTheme: settings.themes?.local || '',
+        theme:
+            settings.themes?.beginEdit() ||
+            defaultTheme?.id ||
+            FALLBACK_THEME_ID
     };
 
     return {
@@ -190,7 +194,12 @@ async function saveDisplaySettings({
         newDisplaySettings.backdropScreensaverInterval
     );
     userSettings.slideshowInterval(newDisplaySettings.slideshowInterval);
-    userSettings.theme(newDisplaySettings.theme);
+    await userSettings.saveThemes(
+        newDisplaySettings.theme,
+        newDisplaySettings.localTheme === 'account'
+            ? ''
+            : newDisplaySettings.localTheme
+    );
 
     layoutManager.setLayout(normalizeValue(newDisplaySettings.layout));
 

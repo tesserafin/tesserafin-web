@@ -13,6 +13,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useCallback, useRef, useState } from 'react';
 
+import { packageStudio } from '../accountStudio';
 import { ContrastReport } from './ContrastReport';
 import { deleteCopy, saveCopy, savedCopies } from '../draftStorage';
 import { serialiseDraft } from '../draftFormat';
@@ -49,12 +50,12 @@ const SURFACES: { id: PreviewSurface; label: string }[] = [
  * three interaction profiles and four accessibility states → validate → export or import → apply
  * explicitly.
  *
- * Two things it deliberately does not do. It does not write to the server or require an account:
- * everything here is `localStorage` and a file the browser hands you. And it does not change the
- * active theme as a side effect of editing — Apply is a button, pressed on purpose, disabled while
- * the draft has a validation issue.
+ * Drafts stay on this device. Apply activates the local overlay. Publishing explicitly
+ * shares a validated snapshot with other devices on this account.
  */
-export const ThemeStudio: FC = () => {
+export const ThemeStudio: FC<{
+    onPublish?: (base: string, snapshot: string) => Promise<void>;
+}> = ({ onPublish }) => {
     const [mode, setMode] = useState<'light' | 'dark'>('dark');
     const [profile, setProfile] = useState<PreviewProfile>('pointer');
     const [surface, setSurface] = useState<PreviewSurface>('home');
@@ -83,6 +84,32 @@ export const ThemeStudio: FC = () => {
         (slots: ThemeTextSlots) => dispatch({ type: 'set-text', slots }),
         [dispatch]
     );
+
+    const [publication, setPublication] = useState<
+        'saving' | 'done' | 'failed'
+    >();
+    const publish = async () => {
+        if (!onPublish) return;
+        if (
+            !state.draft ||
+            state.issues.length ||
+            !state.resolution?.activatable
+        )
+            return;
+        setPublication('saving');
+        try {
+            const base = state.draft.basedOn.id;
+            await onPublish(
+                base === 'official.glass' && mode === 'light'
+                    ? 'official.glass.light'
+                    : base,
+                packageStudio(state.draft, mode)
+            );
+            setPublication('done');
+        } catch {
+            setPublication('failed');
+        }
+    };
 
     const handleExport = useCallback(() => {
         const text = exportDraft();
@@ -119,9 +146,8 @@ export const ThemeStudio: FC = () => {
                         color: 'text.secondary'
                     }}
                 >
-                    Start with any built-in theme. Nothing here needs an account
-                    or a server connection, and your active theme does not
-                    change until you press Apply.
+                    Start with a built-in theme. Edit offline, apply changes in
+                    this browser or publish a snapshot to your account.
                 </Typography>
             </Stack>
 
@@ -577,6 +603,43 @@ export const ThemeStudio: FC = () => {
                                     state.draft.tokens.color.dark
                                 }
                             />
+                            {onPublish && (
+                                <Stack spacing={1}>
+                                    <Typography variant='body2'>
+                                        Share this theme’s colours, text and
+                                        page layouts with your account. Device
+                                        overrides still take priority. Other
+                                        drafts stay here.
+                                    </Typography>
+                                    <Button
+                                        variant='outlined'
+                                        disabled={
+                                            publication === 'saving' ||
+                                            state.issues.length > 0 ||
+                                            !state.resolution?.activatable
+                                        }
+                                        onClick={publish}
+                                    >
+                                        Publish to my account
+                                    </Button>
+                                    {publication === 'done' && (
+                                        <Alert
+                                            severity='success'
+                                            onClose={() =>
+                                                setPublication(undefined)
+                                            }
+                                        >
+                                            Account theme saved.
+                                        </Alert>
+                                    )}
+                                    {publication === 'failed' && (
+                                        <Alert severity='error'>
+                                            Could not publish this theme. Check
+                                            your connection and theme package.
+                                        </Alert>
+                                    )}
+                                </Stack>
+                            )}
                             {state.resolution && (
                                 <PreviewCanvas
                                     draft={state.draft}
@@ -620,7 +683,7 @@ export const ThemeStudio: FC = () => {
                                 >
                                     {state.appliedThemeId
                                         ? `Applied: ${state.appliedThemeId}`
-                                        : 'Not applied — the preview above is the only place this draft is visible.'}
+                                        : 'No local overlay applied.'}
                                 </Typography>
                             </Stack>
                         </Stack>

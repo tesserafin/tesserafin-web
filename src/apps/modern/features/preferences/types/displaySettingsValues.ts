@@ -27,4 +27,5 @@ export interface DisplaySettingsValues {
     backdropScreensaverInterval: number;
     slideshowInterval: number;
     theme: string;
+    localTheme: string;
 }
