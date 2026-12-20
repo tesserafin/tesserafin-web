@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import React, { type FC, useCallback, useRef, useState } from 'react';
 
 import { packageStudio } from '../accountStudio';
+import { ComponentPicker, StudioLayout } from './ComponentPicker';
 import { ContrastReport } from './ContrastReport';
 import { deleteCopy, saveCopy, savedCopies } from '../draftStorage';
 import { serialiseDraft } from '../draftFormat';
@@ -287,7 +288,7 @@ export const ThemeStudio: FC<{
                     </Typography>
                 </Stack>
             ) : (
-                <div className='rf-theme-studio__layout'>
+                <StudioLayout>
                     <section
                         className='rf-theme-studio__editor'
                         aria-label='Theme editor'
@@ -641,15 +642,24 @@ export const ThemeStudio: FC<{
                                 </Stack>
                             )}
                             {state.resolution && (
-                                <PreviewCanvas
-                                    draft={state.draft}
-                                    presentation={state.resolution.presentation}
-                                    profile={profile}
-                                    mode={mode}
-                                    reducedMotion={reducedMotion}
-                                    reducedTransparency={reducedTransparency}
+                                <ComponentPicker
+                                    key={surface}
                                     surface={surface}
-                                />
+                                >
+                                    <PreviewCanvas
+                                        draft={state.draft}
+                                        presentation={
+                                            state.resolution.presentation
+                                        }
+                                        profile={profile}
+                                        mode={mode}
+                                        reducedMotion={reducedMotion}
+                                        reducedTransparency={
+                                            reducedTransparency
+                                        }
+                                        surface={surface}
+                                    />
+                                </ComponentPicker>
                             )}
 
                             <Stack
@@ -688,7 +698,7 @@ export const ThemeStudio: FC<{
                             </Stack>
                         </Stack>
                     </section>
-                </div>
+                </StudioLayout>
             )}
 
             <input

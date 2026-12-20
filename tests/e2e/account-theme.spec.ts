@@ -48,6 +48,11 @@ test('a second device follows the account until it chooses a local theme', async
         await page
             .getByRole('button', { name: 'Copy Tesserafin Classic' })
             .click();
+        await page.getByRole('button', { name: 'Pick component' }).click();
+        await page.locator('[data-rf-preview-header=rest]').click();
+        await expect(
+            page.locator('[data-studio-settings=Header]')
+        ).toBeFocused();
         await page
             .locator(
                 '[aria-labelledby~="presentation-header-position"][role="combobox"]'
