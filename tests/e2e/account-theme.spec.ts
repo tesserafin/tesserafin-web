@@ -48,6 +48,9 @@ test('a second device follows the account until it chooses a local theme', async
         await page
             .getByRole('button', { name: 'Copy Tesserafin Classic' })
             .click();
+        await page
+            .locator('[data-token-path="color.dark.primary"]')
+            .fill('#65dac5');
         await page.getByRole('button', { name: 'Pick component' }).click();
         await page.locator('[data-rf-preview-header=rest]').click();
         await expect(
@@ -72,11 +75,26 @@ test('a second device follows the account until it chooses a local theme', async
         await expect(
             other.locator('[data-rf-header-anchor="static"]')
         ).toBeVisible();
+        const palette = () =>
+            other.evaluate(() => {
+                const style = getComputedStyle(document.documentElement);
+                return [
+                    '--rf-color-primary',
+                    '--jf-palette-primary-main',
+                    '--jf-palette-primary-mainChannel'
+                ].map((name) => style.getPropertyValue(name).trim());
+            });
+        await expect
+            .poll(palette)
+            .toEqual(['#65dac5', '#65dac5', '101 218 197']);
         await set(other, 'localTheme', 'official.edition');
         await expect(other.locator('html')).not.toHaveAttribute(
             'data-rf-account-theme',
             /.+/
         );
+        await expect
+            .poll(async () => (await palette()).slice(0, 2))
+            .toEqual(['#ffc46b', '#ffc46b']);
         await set(other, 'localTheme', 'account');
         await expect(other.locator('html')).toHaveAttribute(
             'data-rf-account-theme',

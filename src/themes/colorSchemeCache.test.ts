@@ -5,6 +5,10 @@ import {
     ensureColorSchemeLoaded,
     getColorSchemes
 } from './colorSchemeCache';
+import classic from 'ui/tokens/official.classic';
+import glassTokens from 'ui/tokens/official.glass';
+import cinema from 'ui/tokens/official.cinema';
+import edition from 'ui/tokens/official.edition';
 import { getThemeEntry } from './registry';
 
 afterEach(() => {
@@ -21,10 +25,30 @@ describe('getColorSchemes()', () => {
         );
     });
 
-    it('resolves official.classic to the same object as the legacy dark preset', () => {
-        const schemes = getColorSchemes();
-        expect(schemes['official.classic']).toBe(schemes.dark);
-    });
+    it.each([
+        ['official.classic', classic.color.dark],
+        ['official.cinema', cinema.color.dark],
+        ['official.edition', edition.color.dark],
+        ['official.glass', glassTokens.color.dark],
+        ['official.glass.light', glassTokens.color.light!]
+    ] as const)(
+        'uses the shared palette for %s controls',
+        async (id, colors) => {
+            const entry = getThemeEntry(id);
+            expect(entry?.color).toBe(colors.background);
+            const scheme = await entry?.loadColorScheme();
+            expect(scheme?.palette).toMatchObject({
+                background: { default: colors.background },
+                primary: {
+                    main: colors.primary,
+                    contrastText: colors.onPrimary
+                },
+                secondary: { main: colors.accent },
+                text: { primary: colors.text, secondary: colors.textMuted },
+                error: { main: colors.error }
+            });
+        }
+    );
 });
 
 describe('ensureColorSchemeLoaded()', () => {
