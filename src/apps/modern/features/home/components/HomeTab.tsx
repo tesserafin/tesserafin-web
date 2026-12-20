@@ -49,41 +49,25 @@ const NEXT_UP_OPTIONS = { imageAspect: 'backdrop' as const, preferThumb: true };
 interface LatestMediaSectionProps {
     view: BaseItemDto;
     density: MediaShelfDensity;
-    /**
-     * Fetch, render nothing. Set when the active Home recipe leaves `latestMedia` out.
-     *
-     * The section is still MOUNTED in that case, on purpose: `useLatestMedia` is one query per
-     * library view, and simply not mounting the component would have meant a recipe deciding
-     * whether those requests happen at all — a theme controlling API queries, which RFC-0007 §6.1
-     * forbids outright and which `HomeTab.recipe.test.tsx` asserts against with a recipe that omits
-     * the section.
-     */
-    hidden?: boolean;
+    query: ReturnType<typeof useLatestMedia>[number];
 }
 
-/**
- * One "ajouts récents" section for a single library view. Extracted so `useLatestMedia` (one query
- * per view) is called at this component's own top level - the number of user views is only known
- * at runtime, so it can't be called in a loop inside `HomeTab` itself (biome
- * `correctness/useHookAtTopLevel`).
- */
 const LatestMediaSection: FC<LatestMediaSectionProps> = ({
     view,
     density,
-    hidden
+    query
 }) => {
     const { client } = useApi();
-    const query = useLatestMedia(view.Id ?? undefined);
-    const cardOptions = useMemo(
-        () => getLatestMediaCardOptions(view.CollectionType),
-        [view.CollectionType]
-    );
+    const aspect = usePresentation().mediaCard.imageAspect;
+    const cardOptions = useMemo(() => {
+        const options = getLatestMediaCardOptions(view.CollectionType);
+        return aspect === 'backdrop' && view.CollectionType === 'movies'
+            ? { ...options, imageAspect: aspect }
+            : options;
+    }, [aspect, view.CollectionType]);
     const title = useSlotText('home.latestMedia.title', 'LatestFromLibrary', {
         libraryName: view.Name ?? ''
     });
-
-    // After every hook, never before: the early return must not change hook order.
-    if (hidden) return null;
 
     return (
         <HomeSection
@@ -125,9 +109,9 @@ const openLibrarySettings = () => {
  *
  *  1. **Every query is unconditional.** `useUserViews`, `useResumeItems` and `useNextUp` are called
  *     before the recipe is consulted and regardless of what it says. `useLatestMedia` is one query
- *     per library view and so has to live in a child component; that child is mounted either way,
- *     `hidden` when the recipe omits `latestMedia`, precisely so the recipe cannot decide whether
- *     those requests happen. The set of requests Home issues is therefore identical under every
+ *     per eligible library view, even when the recipe omits the latest shelves.
+ *     The same responses supply the hero when the viewer has no viewing history.
+ *     The set of requests Home issues is therefore identical under every
  *     recipe: a theme cannot change what the client asks the server for, cannot reach data the user
  *     is not entitled to, and cannot use "hide a section" as a covert way to stop a fetch
  *     (RFC-0007 §6.1). `HomeTab.recipe.test.tsx` asserts this with a recipe that omits a section,
@@ -157,6 +141,13 @@ const HomeTab: FC = () => {
     const updatePersonalLibrary = usePersonalLibraryUpdate();
     const nextUpQuery = useNextUp();
 
+    const userViews = userViewsQuery.data?.Items;
+    const latestMediaViews = useMemo(
+        () => getLatestMediaViews(userViews),
+        [userViews]
+    );
+
+    const latest = useLatestMedia(latestMediaViews);
     const homeRecipe = usePresentation().page.home;
     const sections = useMemo(
         () => toRenderedHomeSections(homeRecipe.sections),
@@ -164,11 +155,26 @@ const HomeTab: FC = () => {
     );
     const density = homeRecipe.shelfDensity;
 
-    const userViews = userViewsQuery.data?.Items;
-    const latestMediaViews = useMemo(
-        () => getLatestMediaViews(userViews),
-        [userViews]
-    );
+    // Preserve library order and avoid briefly promoting a film while resume data loads.
+    const featuredMovie =
+        sections.includes('hero') &&
+        sections.includes('latestMedia') &&
+        !resumeQuery.isPending &&
+        !nextUpQuery.isPending &&
+        !resumeQuery.data?.Items?.length &&
+        !nextUpQuery.data?.Items?.length
+            ? latest
+                  .flatMap((result) => result.data ?? [])
+                  .find(
+                      (item) =>
+                          item.Type === 'Movie' &&
+                          item.Id &&
+                          item.Name &&
+                          (item.ImageTags?.Thumb ||
+                              item.BackdropImageTags?.length ||
+                              item.ImageTags?.Primary)
+                  )
+            : undefined;
 
     // THEME-A2 text slots: the theme's wording, or the application's, with its language.
     const myMediaTitle = useSlotText('home.libraries.title', 'HeaderMyMedia');
@@ -186,6 +192,7 @@ const HomeTab: FC = () => {
                         key='hero'
                         resumeItems={resumeQuery.data?.Items}
                         nextUpItems={nextUpQuery.data?.Items}
+                        featuredMovie={featuredMovie}
                         apiClient={client}
                         ambient={homeRecipe.backdrop === 'ambient'}
                     />
@@ -348,10 +355,11 @@ const HomeTab: FC = () => {
                 // an individual library — which libraries exist is authorization state.
                 return (
                     <React.Fragment key='latestMedia'>
-                        {latestMediaViews.map((view) => (
+                        {latestMediaViews.map((view, index) => (
                             <LatestMediaSection
                                 key={view.Id}
                                 view={view}
+                                query={latest[index]}
                                 density={density}
                             />
                         ))}
@@ -363,23 +371,6 @@ const HomeTab: FC = () => {
     return (
         <div className='rf-home-composition' data-rf-slot='home-composition'>
             {sections.map(renderSection)}
-
-            {/*
-             * `latestMedia` left out of the recipe: mount the per-view sections anyway, hidden, so
-             * their queries still fire. Exactly one instance per view exists either way — the
-             * branch above renders them or this one does, never both — so hiding costs no extra
-             * request and omitting the section costs none either. See `LatestMediaSectionProps
-             * .hidden`.
-             */}
-            {!sections.includes('latestMedia') &&
-                latestMediaViews.map((view) => (
-                    <LatestMediaSection
-                        key={view.Id}
-                        view={view}
-                        density={density}
-                        hidden
-                    />
-                ))}
         </div>
     );
 };

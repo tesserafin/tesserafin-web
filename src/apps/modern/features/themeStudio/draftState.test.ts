@@ -26,10 +26,12 @@ function newDraft() {
 }
 
 describe('official sources', () => {
-    it('offers exactly the two official themes', () => {
+    it('offers all official themes', () => {
         expect(OFFICIAL_SOURCES.map((s) => s.id)).toEqual([
             'official.classic',
-            'official.glass'
+            'official.glass',
+            'official.edition',
+            'official.cinema'
         ]);
     });
 
@@ -41,7 +43,9 @@ describe('official sources', () => {
     it('carries the Tesserafin display names', () => {
         expect(OFFICIAL_SOURCES.map((s) => s.name)).toEqual([
             'Tesserafin Classic',
-            'Tesserafin Glass'
+            'Tesserafin Glass',
+            'Tesserafin Édition',
+            'Cinéma'
         ]);
     });
 });

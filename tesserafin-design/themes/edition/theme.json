@@ -1,0 +1,129 @@
+{
+    "contractVersion": 2,
+    "id": "official.edition",
+    "version": "1.0.0",
+    "name": "Tesserafin Édition",
+    "description": "A film journal in warm ink and amber, with generous stills, serif headings and a slim navigation rail.",
+    "author": "Tesserafin Project",
+    "license": "GPL-2.0-or-later",
+    "compatibility": {
+        "web": ">=13.0"
+    },
+    "modes": ["dark"],
+    "presentation": {
+        "surface": {
+            "variant": "opaque",
+            "border": "hairline",
+            "elevation": "level0"
+        },
+        "mediaCard": {
+            "imageAspect": "backdrop",
+            "titlePlacement": "below",
+            "hoverEffect": "none",
+            "progressStyle": "bar"
+        },
+        "navigation": {
+            "shell": "rail",
+            "labels": "active",
+            "position": "start"
+        },
+        "page": {
+            "home": {
+                "sections": [
+                    "hero",
+                    "continueWatching",
+                    "latestMedia",
+                    "nextUp",
+                    "libraries"
+                ],
+                "shelfDensity": "spacious"
+            },
+            "library": {
+                "layout": "grid",
+                "cardAspect": "backdrop",
+                "filters": "inline"
+            },
+            "itemDetails": {
+                "hero": "poster",
+                "facts": "inline",
+                "controls": "form",
+                "people": "cards",
+                "sections": [
+                    "overview",
+                    "mediaInfo",
+                    "nextUp",
+                    "episodes",
+                    "lyrics",
+                    "moreFrom",
+                    "cast",
+                    "schedule",
+                    "extras",
+                    "chapters",
+                    "related"
+                ]
+            }
+        },
+        "header": {
+            "anchor": "sticky",
+            "search": "field",
+            "brand": {
+                "show": "name",
+                "label": "product"
+            },
+            "density": "comfortable",
+            "material": {
+                "rest": "surface",
+                "scrolled": "surface"
+            },
+            "separator": "hairline"
+        },
+        "grid": {
+            "library": "large",
+            "episodes": "large"
+        },
+        "sectionTitle": {
+            "family": "serif",
+            "size": "large",
+            "weight": "medium",
+            "spacing": "loose"
+        }
+    },
+    "capabilities": {
+        "required": ["tokens.core"],
+        "optional": [
+            "presentation.surface",
+            "presentation.mediaCard",
+            "presentation.navigation",
+            "presentation.page.home",
+            "presentation.page.library",
+            "presentation.page.itemDetails",
+            "presentation.header",
+            "presentation.sectionTitle",
+            "presentation.grid"
+        ]
+    },
+    "renderers": {
+        "web": {
+            "supports": [
+                "tokens.core",
+                "tokens.profiles",
+                "presentation.surface",
+                "presentation.mediaCard",
+                "presentation.navigation",
+                "presentation.page.home",
+                "presentation.page.library",
+                "presentation.page.itemDetails",
+                "presentation.header",
+                "presentation.sectionTitle",
+                "presentation.grid"
+            ],
+            "source": {
+                "kind": "none"
+            }
+        }
+    },
+    "lineage": {
+        "remixable": true,
+        "attribution": "Based on Tesserafin Édition by the Tesserafin Project."
+    }
+}

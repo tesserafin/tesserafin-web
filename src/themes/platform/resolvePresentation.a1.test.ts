@@ -28,6 +28,7 @@ describe('THEME-A1 defaults reproduce the product as it was', () => {
 
     it('leaves every section heading to its page', () => {
         expect(resolve({}).sectionTitle).toEqual({
+            family: 'inherit',
             size: 'auto',
             weight: 'auto',
             align: 'start',

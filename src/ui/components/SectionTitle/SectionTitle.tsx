@@ -26,6 +26,7 @@ export const SectionTitle: FC<SectionTitleProps> = ({
     ...rest
 }) => {
     const {
+        family,
         size,
         weight,
         align,
@@ -40,6 +41,7 @@ export const SectionTitle: FC<SectionTitleProps> = ({
             className={
                 className ? `rf-section-title ${className}` : 'rf-section-title'
             }
+            data-rf-title-family={family === 'inherit' ? undefined : family}
             data-rf-title-size={size}
             data-rf-title-weight={weight}
             data-rf-title-align={align}

@@ -1,6 +1,6 @@
-# Theme header recipe (THEME-B) — contract proposal
+# Theme header recipe (THEME-B)
 
-- **Status**: Accepted for implementation in three lots, B1 / B2 / B3 (decisions of 2026-11-11, §9)
+- **Status**: B1, B2 and B3 implemented. See the [Web theme audit](theme-audit.md).
 - **Date**: 2026-11-11
 - **Scope**: lot B of the 2026-11-11 component and text customisation review: the application
   header and how navigation is drawn in it
@@ -8,13 +8,11 @@
   `navigation.shell: topbar`), THEME-A1 (#273)
 - **Language**: English, like RFC-0007 and every contract text for theme authors
 
-The header is the only large surface of the modern shell that a theme cannot shape today. This
-document fixes what a theme may decide about it, what stays the product's, and how the work is cut,
-before anything is implemented.
+The recipe controls how the modern Web header looks and moves. The application owns the actions, their order and the destination of every link.
 
 ---
 
-## 1. The header today
+## 1. Baseline before B1
 
 Every fact below was checked on #271's head (`e4d9dae65b`).
 
@@ -71,13 +69,14 @@ as usable.
 | --- | --- |
 | B1 | `density`, `shape`, `material.rest`, `material.scrolled`, `separator`, `brand.*`, `nav.style` |
 | B2 | `layout`, `actions.labels`, `overlap` |
-| B3 | `anchor` (`sticky`, `static`), an embedded search field |
+| B3 | `anchor`, `search` |
 
 ### 3.1 Bar
 
 | Key | Values | Default (today) | Notes |
 | --- | --- | --- | --- |
-| `anchor` *(B3)* | `fixed`, `sticky`, `static` | `fixed` | Absent until B3; the bar is `fixed` until then. `sticky` and `static` ship only once proven against the real scroll container: today's material change listens to window scroll, and a page that scrolls inside its own container must not leave the bar stuck in its resting material. |
+| `anchor` | `fixed`, `sticky`, `static` | `fixed` | Fixed bars use a measured spacer. Sticky bars stay in the document flow and pin at the top. Static bars scroll away with the page. The material follows window and page-level scrolling. |
+| `search` | `button`, `field` | `button` | On a wide screen the field submits a trimmed query in the current library. Compact screens keep the button. The search page owns its own editor. |
 | `density` | `compact`, `comfortable`, `spacious` | `compact` (48 px) | 48 / 56 / 64 px minimum heights for the **main row**, expressed in `rem`, so the bar grows with zoom and never clips. `spacious` is optional; `compact` stays the default. Every interactive target is at least 44 × 44 px. The library toolbar row keeps its own height (§3.7). |
 | `shape` | `bar`, `floating` | `bar` | `floating` insets the bar from the window edges, with radius and margin. |
 | `material.rest` | `transparent`, `surface`, `glass` | `transparent` | |

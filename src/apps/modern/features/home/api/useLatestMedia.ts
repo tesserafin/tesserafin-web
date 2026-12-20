@@ -1,9 +1,10 @@
-import { queryOptions, useQuery } from '@tanstack/react-query';
+import { queryOptions, useQueries } from '@tanstack/react-query';
 import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from 'hooks/useApi';
 import { getLibraryApi } from 'lib/tesserafin-sdk';
 import type {
+    BaseItemDto,
     LibraryApiGetLatestMediaRequest,
     TesserafinApi
 } from 'lib/tesserafin-sdk';
@@ -36,14 +37,16 @@ export const getLatestMediaQuery = (
         enabled: !!api && !!params.parentId
     });
 
-/** Hook for fetching one library view's "ajouts récents" on the home page. */
-export const useLatestMedia = (parentId?: string) => {
+/** One query per eligible view, independent of the visible shelves and hero. */
+export const useLatestMedia = (views: BaseItemDto[]) => {
     const { api, user } = useApi();
-    return useQuery(
-        getLatestMediaQuery(api, {
-            userId: user?.Id,
-            parentId,
-            limit: LATEST_MEDIA_LIMIT
-        })
-    );
+    return useQueries({
+        queries: views.map((view) =>
+            getLatestMediaQuery(api, {
+                userId: user?.Id,
+                parentId: view.Id,
+                limit: LATEST_MEDIA_LIMIT
+            })
+        )
+    });
 };

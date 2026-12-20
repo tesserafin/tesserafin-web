@@ -1,0 +1,133 @@
+{
+    "contractVersion": 2,
+    "id": "official.cinema",
+    "version": "1.0.0",
+    "name": "Cinéma",
+    "description": "A Tesserafin theme with a black canvas, red accents, wide rows and cinematic artwork.",
+    "author": "Tesserafin Project",
+    "license": "GPL-2.0-or-later",
+    "compatibility": {
+        "web": ">=13.0"
+    },
+    "modes": ["dark"],
+    "presentation": {
+        "surface": {
+            "variant": "opaque",
+            "border": "none",
+            "elevation": "level0"
+        },
+        "mediaCard": {
+            "imageAspect": "backdrop",
+            "titlePlacement": "overlay",
+            "hoverEffect": "zoom",
+            "progressStyle": "bar"
+        },
+        "navigation": {
+            "shell": "topbar",
+            "labels": "always",
+            "position": "start"
+        },
+        "page": {
+            "home": {
+                "sections": [
+                    "hero",
+                    "continueWatching",
+                    "nextUp",
+                    "latestMedia",
+                    "libraries"
+                ],
+                "shelfDensity": "comfortable"
+            },
+            "library": {
+                "layout": "shelf",
+                "cardAspect": "backdrop",
+                "filters": "drawer"
+            },
+            "itemDetails": {
+                "hero": "immersive",
+                "facts": "inline",
+                "controls": "pill",
+                "people": "cards",
+                "sections": [
+                    "overview",
+                    "mediaInfo",
+                    "nextUp",
+                    "episodes",
+                    "lyrics",
+                    "moreFrom",
+                    "cast",
+                    "schedule",
+                    "extras",
+                    "chapters",
+                    "related"
+                ]
+            }
+        },
+        "header": {
+            "anchor": "fixed",
+            "search": "field",
+            "brand": {
+                "show": "markAndName",
+                "label": "product"
+            },
+            "density": "spacious",
+            "material": {
+                "rest": "transparent",
+                "scrolled": "surface"
+            },
+            "separator": "none",
+            "overlap": "hero",
+            "nav": {
+                "style": "plain"
+            }
+        },
+        "grid": {
+            "library": "medium",
+            "episodes": "large"
+        },
+        "sectionTitle": {
+            "family": "sans",
+            "size": "large",
+            "weight": "bold",
+            "spacing": "normal"
+        }
+    },
+    "capabilities": {
+        "required": ["tokens.core"],
+        "optional": [
+            "presentation.surface",
+            "presentation.mediaCard",
+            "presentation.navigation",
+            "presentation.page.home",
+            "presentation.page.library",
+            "presentation.page.itemDetails",
+            "presentation.header",
+            "presentation.sectionTitle",
+            "presentation.grid"
+        ]
+    },
+    "renderers": {
+        "web": {
+            "supports": [
+                "tokens.core",
+                "tokens.profiles",
+                "presentation.surface",
+                "presentation.mediaCard",
+                "presentation.navigation",
+                "presentation.page.home",
+                "presentation.page.library",
+                "presentation.page.itemDetails",
+                "presentation.header",
+                "presentation.sectionTitle",
+                "presentation.grid"
+            ],
+            "source": {
+                "kind": "none"
+            }
+        }
+    },
+    "lineage": {
+        "remixable": true,
+        "attribution": "Based on the Cinéma theme by the Tesserafin Project."
+    }
+}

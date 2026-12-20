@@ -180,6 +180,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                 </nav>
 
                 <HeaderPreview
+                    compact={profile === 'touch'}
                     header={resolveHeader(
                         presentation.header,
                         presentation.surface.variant

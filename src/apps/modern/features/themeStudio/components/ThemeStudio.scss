@@ -65,3 +65,25 @@
         flex: 1 1 14rem;
     }
 }
+
+.rf-theme-studio__swatches {
+    display: inline-flex;
+    margin-inline-end: 0.6em;
+
+    > span {
+        width: 1em;
+        height: 1em;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        margin-inline-end: -0.15em;
+    }
+}
+
+.rf-theme-studio__contrast {
+    font-size: 0.9rem;
+    line-height: 1.6;
+
+    summary {
+        cursor: pointer;
+    }
+}

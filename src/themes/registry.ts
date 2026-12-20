@@ -89,6 +89,32 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
         loadColorScheme: () => Promise.resolve(officialClassicColorScheme)
     },
     {
+        id: 'official.edition',
+        name: 'Tesserafin Édition',
+        color: '#171613',
+        defaultMode: 'dark',
+        builtin: true,
+        loadColorScheme: async () =>
+            (
+                await import(
+                    /* webpackChunkName: "theme-colorscheme-official-edition" */ './official.edition'
+                )
+            ).default
+    },
+    {
+        id: 'official.cinema',
+        name: 'Cinéma',
+        color: '#141414',
+        defaultMode: 'dark',
+        builtin: true,
+        loadColorScheme: async () =>
+            (
+                await import(
+                    /* webpackChunkName: "theme-colorscheme-official-cinema" */ './official.cinema'
+                )
+            ).default
+    },
+    {
         id: 'official.glass',
         name: 'Tesserafin Glass',
         color: '#0b0e14',

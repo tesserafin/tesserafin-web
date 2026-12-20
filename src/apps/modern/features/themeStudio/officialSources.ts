@@ -18,6 +18,10 @@
  * rest — name, author, licence, lineage — and gets it from this copy, in its own lazy chunk.
  */
 import classicManifest from '../../../../../tesserafin-design/themes/classic/theme.json?document';
+import editionManifest from '../../../../../tesserafin-design/themes/edition/theme.json?document';
+import cinemaManifest from '../../../../../tesserafin-design/themes/cinema/theme.json?document';
+import editionTokens from 'ui/tokens/official.edition';
+import cinemaTokens from 'ui/tokens/official.cinema';
 import glassManifest from '../../../../../tesserafin-design/themes/glass/theme.json?document';
 import type { ThemeManifest } from 'themes/platform';
 import classicTokens from 'ui/tokens/official.classic';
@@ -51,6 +55,18 @@ export const OFFICIAL_SOURCES: readonly OfficialThemeSource[] = deepFreeze([
         name: (glassManifest as ThemeManifest).name,
         manifest: glassManifest as ThemeManifest,
         tokens: glassTokens
+    },
+    {
+        id: (editionManifest as ThemeManifest).id,
+        name: (editionManifest as ThemeManifest).name,
+        manifest: editionManifest as ThemeManifest,
+        tokens: editionTokens
+    },
+    {
+        id: (cinemaManifest as ThemeManifest).id,
+        name: (cinemaManifest as ThemeManifest).name,
+        manifest: cinemaManifest as ThemeManifest,
+        tokens: cinemaTokens
     }
 ]);
 

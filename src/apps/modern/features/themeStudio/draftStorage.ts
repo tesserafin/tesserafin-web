@@ -71,3 +71,42 @@ export const saveAppliedDraft = (draft: ThemeDraft) =>
 export function clearAppliedDraft(): void {
     safeStorage()?.removeItem(APPLIED_KEY);
 }
+
+// One record per copy so tabs saving different themes never replace each other's collection.
+const COPY_PREFIX = 'tesserafin.themeStudio.copy.';
+
+export function saveCopy(draft: ThemeDraft) {
+    if (!parseDraft(serialiseDraft(draft)).valid) return false;
+    const key =
+        COPY_PREFIX + Date.now() + '.' + Math.random().toString(36).slice(2);
+    return write(key, draft);
+}
+
+export function savedCopies() {
+    const copies: Array<{ key: string; draft: ThemeDraft; savedAt: number }> =
+        [];
+    try {
+        const storage = window.localStorage;
+        for (let i = 0; i < storage.length; i++) {
+            const key = storage.key(i);
+            if (!key?.startsWith(COPY_PREFIX)) continue;
+            const result = parseDraft(storage.getItem(key) ?? '');
+            const savedAt = Number(key.slice(COPY_PREFIX.length).split('.')[0]);
+            if (result.valid && Number.isFinite(savedAt))
+                copies.push({ key, draft: result.draft, savedAt });
+        }
+    } catch {
+        // Storage can be disabled or revoked at any time.
+    }
+    return copies.sort((a, b) => b.savedAt - a.savedAt);
+}
+
+export function deleteCopy(key: string) {
+    if (!key.startsWith(COPY_PREFIX)) return false;
+    try {
+        window.localStorage.removeItem(key);
+        return true;
+    } catch {
+        return false;
+    }
+}

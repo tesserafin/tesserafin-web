@@ -94,6 +94,23 @@ describe('Theme Studio — the whole path', () => {
         ).toBeNull();
     });
 
+    it('opens a saved Cinéma copy without changing the active theme', () => {
+        render();
+        clickButtonLabelled('Copy Cinéma');
+        expect(container.textContent).toContain('palette contrast checks pass');
+        clickButtonLabelled('Save a copy and close');
+        expect(findButton('Copy Tesserafin Édition')).toBeDefined();
+        clickButtonLabelled('Open My theme');
+        expect(
+            container
+                .querySelector('[data-testid="theme-studio-preview"]')
+                ?.getAttribute('data-rf-theme')
+        ).toBe('official.cinema');
+        expect(
+            document.documentElement.hasAttribute('data-rf-local-theme')
+        ).toBe(false);
+    }, 15000);
+
     it('creates a draft, previews it, and does not touch the live document', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');

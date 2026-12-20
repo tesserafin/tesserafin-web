@@ -51,6 +51,7 @@ import {
     NAVIGATION_SHELLS,
     NAVIGATION_TABS,
     type NavigationPresentation,
+    SECTION_TITLE_FAMILIES,
     SECTION_TITLE_ALIGNS,
     SECTION_TITLE_CASES,
     SECTION_TITLE_SIZES,
@@ -140,6 +141,7 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
      * `auto` keeps the Item Details hero's own heading scale.
      */
     sectionTitle: {
+        family: 'inherit',
         size: 'auto',
         weight: 'auto',
         align: 'start',
@@ -448,6 +450,7 @@ const GROUP_ENUMS: Partial<
         tabs: new Set<string>(NAVIGATION_TABS)
     },
     sectionTitle: {
+        family: new Set<string>(SECTION_TITLE_FAMILIES),
         size: new Set<string>(SECTION_TITLE_SIZES),
         weight: new Set<string>(SECTION_TITLE_WEIGHTS),
         align: new Set<string>(SECTION_TITLE_ALIGNS),

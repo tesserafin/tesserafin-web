@@ -171,11 +171,13 @@ export const SECTION_TITLE_WEIGHTS = [
     'medium',
     'bold'
 ] as const;
+export const SECTION_TITLE_FAMILIES = ['inherit', 'serif', 'sans'] as const;
 export const SECTION_TITLE_ALIGNS = ['start', 'center'] as const;
 export const SECTION_TITLE_CASES = ['none', 'uppercase'] as const;
 export const SECTION_TITLE_SPACINGS = ['normal', 'loose'] as const;
 
 export interface SectionTitlePresentation {
+    family?: (typeof SECTION_TITLE_FAMILIES)[number];
     size?: (typeof SECTION_TITLE_SIZES)[number];
     weight?: (typeof SECTION_TITLE_WEIGHTS)[number];
     align?: (typeof SECTION_TITLE_ALIGNS)[number];

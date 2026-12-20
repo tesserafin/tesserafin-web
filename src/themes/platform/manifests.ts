@@ -31,6 +31,8 @@
  */
 
 import classicManifest from '../../../tesserafin-design/themes/classic/theme.json';
+import editionManifest from '../../../tesserafin-design/themes/edition/theme.json';
+import cinemaManifest from '../../../tesserafin-design/themes/cinema/theme.json';
 import glassManifest from '../../../tesserafin-design/themes/glass/theme.json';
 
 import { getThemeEntry } from '../registry';
@@ -52,6 +54,22 @@ const MANIFESTS: Readonly<Record<string, RuntimeManifest>> = {
         // lets webpack drop the `optional` list from the start-up bundle too.
         capabilities: {
             required: classicManifest.capabilities.required as ThemeCapability[]
+        }
+    },
+    [editionManifest.id]: {
+        id: editionManifest.id,
+        presentation:
+            editionManifest.presentation as ThemeManifest['presentation'],
+        capabilities: {
+            required: editionManifest.capabilities.required as ThemeCapability[]
+        }
+    },
+    [cinemaManifest.id]: {
+        id: cinemaManifest.id,
+        presentation:
+            cinemaManifest.presentation as ThemeManifest['presentation'],
+        capabilities: {
+            required: cinemaManifest.capabilities.required as ThemeCapability[]
         }
     },
     [glassManifest.id]: {

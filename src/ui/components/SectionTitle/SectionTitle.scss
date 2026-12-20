@@ -52,3 +52,12 @@
 .rf-section-title[data-rf-title-spacing='loose'] {
     margin-block: var(--rf-spacing-md, 16px) var(--rf-spacing-xs, 4px);
 }
+
+.rf-section-title[data-rf-title-family='serif'] {
+    font-family: Georgia, 'Noto Serif', serif;
+    letter-spacing: -0.02em;
+}
+
+.rf-section-title[data-rf-title-family='sans'] {
+    font-family: var(--rf-typography-font-family-base, sans-serif);
+}

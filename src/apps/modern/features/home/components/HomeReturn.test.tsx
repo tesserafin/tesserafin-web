@@ -86,7 +86,7 @@ vi.mock('../api/useNextUp', () => ({
     })
 }));
 vi.mock('../api/useLatestMedia', () => ({
-    useLatestMedia: () =>
+    useLatestMedia: () => [
         useQuery({
             queryKey: ['Home', state.user.Id, 'ReturnFixture'],
             queryFn: async () => {
@@ -95,6 +95,7 @@ vi.mock('../api/useLatestMedia', () => ({
             },
             retry: false
         })
+    ]
 }));
 
 vi.mock('../api/useFavoriteItems', () => ({

@@ -71,7 +71,9 @@ export const Component = () => {
                     position: 'relative',
                     display: 'flex',
                     flexDirection: 'column',
-                    height: '100%'
+                    ...(header.anchor === 'fixed'
+                        ? { height: '100%' }
+                        : { minHeight: '100%' })
                 }}
             >
                 <StrictMode>
@@ -80,6 +82,7 @@ export const Component = () => {
                         elevation={4}
                         onHeightChange={setAppBarHeight}
                         recipe={header}
+                        pageKey={location.key}
                         overlap={overlap}
                     >
                         <AppToolbar
@@ -103,7 +106,13 @@ export const Component = () => {
                 </StrictMode>
 
                 <Box sx={{ display: 'flex', flexGrow: 1, minHeight: 0 }}>
-                    {sideNav && <AppSideNav offsetTop={appBarHeight} />}
+                    {sideNav && (
+                        <AppSideNav
+                            offsetTop={
+                                header.anchor === 'static' ? 0 : appBarHeight
+                            }
+                        />
+                    )}
                     <Box
                         component='main'
                         sx={{
