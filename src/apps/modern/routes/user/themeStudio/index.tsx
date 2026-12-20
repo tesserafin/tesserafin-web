@@ -2,6 +2,13 @@ import React from 'react';
 
 import { ThemeStudio } from 'apps/modern/features/themeStudio/components/ThemeStudio';
 import Page from 'components/Page';
+import { currentSettings } from 'scripts/settings/userSettings';
+import themeManager from 'scripts/themeManager';
+
+async function publish(base: string, snapshot: string) {
+    await currentSettings.publishTheme(base, snapshot);
+    await themeManager.setTheme(currentSettings.theme());
+}
 
 /**
  * `/themestudio` — the Theme Studio's own route (RFC-0007).
@@ -22,7 +29,7 @@ export default function ThemeStudioPage() {
             title='Theme Studio'
         >
             <div className='settingsContainer padded-left padded-right padded-bottom-page'>
-                <ThemeStudio />
+                <ThemeStudio onPublish={publish} />
             </div>
         </Page>
     );

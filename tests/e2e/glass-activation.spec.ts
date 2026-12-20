@@ -193,9 +193,7 @@ test.describe('Tesserafin Glass: activation', () => {
         await save(page);
         await expectBlurToken(page, /^16px$/);
 
-        // Persistence is the app's existing user-scoped `"<userId>-appTheme"` mechanism; what this
-        // asserts is that Glass travels through it like any other theme, and that the lazy chunk is
-        // re-fetched on a cold boot rather than only on the transition that selected it.
+        // A fresh boot must resolve the account theme without a local override.
         await page.goto('/#/home');
         await page.reload();
         await page.waitForLoadState('networkidle');
@@ -211,7 +209,7 @@ test.describe('Tesserafin Glass: activation', () => {
             (key) => window.localStorage.getItem(key),
             `${userId}-appTheme`
         );
-        expect(persisted).toBe('official.glass');
+        expect(persisted).toBeFalsy();
     });
 
     test('selecting Glass Light applies the light tier of the same stylesheet', async ({

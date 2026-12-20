@@ -60,10 +60,11 @@ const THEME_SELECT = '#mui-component-select-theme';
  * the browser's locale (the rig it was written against shows "Sauvegarder"), so matching on "Save"
  * would make the spec pass or fail on an unrelated language setting.
  */
-const SAVE_BUTTON = 'button[type="submit"]';
+const SAVE_BUTTON = 'main button[type="submit"]';
 
 test.describe('theme: selecting Tesserafin Glass', () => {
     let userId = '';
+    let token = '';
 
     test.beforeAll(async () => {
         const api = await request.newContext({ baseURL: BASE_URL });
@@ -72,7 +73,9 @@ test.describe('theme: selecting Tesserafin Glass', () => {
             data: { Username: USER, Pw: PASSWORD }
         });
         expect(authResponse.ok()).toBeTruthy();
-        userId = (await authResponse.json()).User.Id;
+        const auth = await authResponse.json();
+        userId = auth.User.Id;
+        token = auth.AccessToken;
         await api.dispose();
     });
 
@@ -128,17 +131,18 @@ test.describe('theme: selecting Tesserafin Glass', () => {
      * inheriting one from a fresh browser context or a freshly provisioned server — so it holds on
      * a rig already dirtied by its own previous runs, in any order.
      *
-     * Clearing one key is the entire reset, and that is a property of the product, not a shortcut:
-     * `userSettings.theme()` persists via `set('appTheme', value, false)`, and that third argument
-     * suppresses the server write, so the main theme lives solely under the user-scoped
-     * `<userId>-appTheme` key `appSettings` owns. There is no server-side main-theme state to
-     * clear. (`dashboardTheme` *is* server-persisted, but it is per-user and only drives dashboard
-     * routes, so it cannot move anything these assertions read.)
-     *
-     * The reload is what makes this effective rather than decorative: the theme is resolved from
-     * storage at boot, so the assertion must run against a boot that saw no saved preference.
      */
     const establishUnsetThemePreference = async (page: Page) => {
+        const response = await page.request.post(
+            '/DisplayPreferences/theme?client=tesserafin',
+            {
+                headers: {
+                    Authorization: AUTH_HEADER + ', Token="' + token + '"'
+                },
+                data: { CustomPrefs: {} }
+            }
+        );
+        expect(response.ok()).toBeTruthy();
         await page.evaluate(
             ([key]) => window.localStorage.removeItem(key),
             [`${userId}-appTheme`]

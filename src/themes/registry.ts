@@ -82,7 +82,7 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
     {
         id: 'official.classic',
         name: 'Tesserafin Classic',
-        color: '#101010',
+        color: '#050e22',
         defaultMode: 'dark',
         builtin: true,
         default: true,

@@ -122,7 +122,7 @@ export function DisplayPreferences({
             {themes.length > 0 && (
                 <FormControl fullWidth>
                     <InputLabel id='display-settings-theme-label'>
-                        {globalize.translate('LabelTheme')}
+                        {globalize.translate('LabelAccountTheme')}
                     </InputLabel>
                     <Select
                         inputProps={{
@@ -132,11 +132,32 @@ export function DisplayPreferences({
                         onChange={onChange}
                         value={values.theme}
                     >
+                        {values.theme === 'studio' && (
+                            <MenuItem value='studio'>Theme Studio</MenuItem>
+                        )}
                         {...themes.map(renderThemeOption)}
                     </Select>
                 </FormControl>
             )}
 
+            {themes.length > 0 && (
+                <FormControl fullWidth>
+                    <InputLabel id='display-settings-local-theme-label'>
+                        {globalize.translate('LabelLocalTheme')}
+                    </InputLabel>
+                    <Select
+                        inputProps={{ name: 'localTheme' }}
+                        labelId='display-settings-local-theme-label'
+                        onChange={onChange}
+                        value={values.localTheme || 'account'}
+                    >
+                        <MenuItem value='account'>
+                            {globalize.translate('FollowAccountTheme')}
+                        </MenuItem>
+                        {themes.map(renderThemeOption)}
+                    </Select>
+                </FormControl>
+            )}
             {/*
              * The Theme Studio's entry point (RFC-0007). A link rather than an embedded editor:
              * the Studio is a two-pane authoring surface with a live preview and needs the width,

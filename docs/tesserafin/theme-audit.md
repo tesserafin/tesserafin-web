@@ -40,7 +40,42 @@ to another device.
 | Details | Hero, sections, facts, people, action and selector styling | Preview all combinations of long titles, missing artwork and permissions |
 | Search, login and setup | Shared palette and component styles | Dedicated design controls for each screen |
 | Video and music players | Shared colours, typography and focus styles | Player-specific transport and overlay previews |
-| Local authoring | Undo, redo, saved copies, export, import, palette checks and device profiles | Select components directly from the preview and compare revisions side by side |
+| Local authoring | Undo, redo, saved copies, export, import, palette checks, device profiles and direct component selection | Compare revisions side by side |
 
 The admin toolbar uses its own defaults. The profile previews simulate layout and interaction
 settings. They cannot establish remote-control behaviour on a physical Android TV.
+
+## Account and device choices
+
+In Display, **Account theme** selects the theme shared with other Web, Android
+and Android TV clients. **Theme on this device** takes priority until **Use account
+theme** is selected again. Signing in, reopening Display or returning to the tab
+refreshes the saved account selection. There is no live push between open clients.
+
+**Publish to my account** sends one validated Studio snapshot, including its
+manifest, text slots, colours, typography, mode and page composition. Applying
+a draft locally and publishing it are separate actions. Local overrides take
+priority. Stop using a local Studio overlay to see the account design. Choosing
+a new account theme replaces the snapshot. Save a copy or export the editable
+draft before replacing it. Unpublished copies remain in this browser.
+
+The authenticated display preferences item `theme` uses client `tesserafin`.
+`CustomPrefs.themeId` identifies the built-in base. Optional `CustomPrefs.studio`
+contains a JSON string of up to 65,536 characters with `version` 1, `draft`,
+`mode` and an opaque `rgb` palette for devices without a CSS renderer.
+Web validates the draft and renderer capabilities before activation. Android
+projects the supported choices, including library visibility on Home and the
+order and visibility of Overview and Media Info on Details. Navigation, playback
+actions and focus remain under each client's control.
+
+## Editing from the preview
+
+Choose **Pick component**, then select a header, navigation item, section title, card,
+grid gap or page area. The nearest component wins. For example, selecting a card in
+a grid opens **Media cards**. Selecting the space between cards opens **Grids**.
+The settings apply to the component type across the draft. They do not change a single
+film or the active theme. Use **Back to preview** to return or **Escape** to cancel picking.
+
+**Go to settings** offers keyboard access to the same groups and the composition of
+the current page, including settings for components hidden by the current layout.
+Selection itself adds no undo step. Apply, save and export work as before.
