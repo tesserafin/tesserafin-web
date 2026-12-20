@@ -40,7 +40,19 @@ to another device.
 | Details | Hero, sections, facts, people, action and selector styling | Preview all combinations of long titles, missing artwork and permissions |
 | Search, login and setup | Shared palette and component styles | Dedicated design controls for each screen |
 | Video and music players | Shared colours, typography and focus styles | Player-specific transport and overlay previews |
-| Local authoring | Undo, redo, saved copies, export, import, palette checks and device profiles | Select components directly from the preview and compare revisions side by side |
+| Local authoring | Undo, redo, saved copies, export, import, palette checks, device profiles and direct component selection | Compare revisions side by side |
 
 The admin toolbar uses its own defaults. The profile previews simulate layout and interaction
 settings. They cannot establish remote-control behaviour on a physical Android TV.
+
+## Editing from the preview
+
+Choose **Pick component**, then select a header, navigation item, section title, card,
+grid gap or page area. The nearest component wins. For example, selecting a card in
+a grid opens **Media cards**. Selecting the space between cards opens **Grids**.
+The settings apply to the component type across the draft. They do not change a single
+film or the active theme. Use **Back to preview** to return or **Escape** to cancel picking.
+
+**Go to settings** offers keyboard access to the same groups and the composition of
+the current page, including settings for components hidden by the current layout.
+Selection itself adds no undo step. Apply, save and export work as before.

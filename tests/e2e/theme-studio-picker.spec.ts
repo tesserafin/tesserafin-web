@@ -1,0 +1,43 @@
+import { expect, test } from '@playwright/test';
+import { signIn } from './support/b2';
+
+test('pick a preview component, edit, return and undo without applying', async ({
+    page
+}) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await signIn(page);
+    await page.goto('/web/index.html#/themestudio');
+    const button = (name: string) =>
+        page.getByRole('button', { name, exact: true });
+    await button('Copy Tesserafin Classic').click();
+    const picker = button('Pick component');
+    const preview = page.getByTestId('theme-studio-preview');
+    const card = preview.locator('[data-rf-slot="media-card"]').first();
+    await picker.click();
+    await card.hover();
+    await expect(card).toHaveAttribute('data-studio-highlight', '');
+    await card.click();
+    await expect(
+        page.locator('[data-studio-settings="Media cards"]')
+    ).toBeFocused();
+    await expect(button('Undo')).toBeDisabled();
+    await page
+        .locator(
+            '[role="combobox"][aria-labelledby~="presentation-title-placement"]'
+        )
+        .click();
+    await page.locator('[role="option"][data-value="overlay"]').click();
+    await expect(card).toHaveAttribute('data-rf-title-placement', 'overlay');
+    await button('Back to preview').click();
+    await expect(picker).toBeFocused();
+    await button('Undo').click();
+    await expect(card).toHaveAttribute('data-rf-title-placement', 'below');
+    await page.setViewportSize({ width: 390, height: 850 });
+    await picker.click();
+    await page.keyboard.press('Escape');
+    await expect(picker).toBeFocused();
+    await page.getByLabel('Go to settings').selectOption({ label: 'Header' });
+    await expect(page.locator('[data-studio-settings="Header"]')).toBeFocused();
+    await button('Back to preview').click();
+    await expect(picker).toBeInViewport();
+});

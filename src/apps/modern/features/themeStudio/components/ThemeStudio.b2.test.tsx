@@ -185,3 +185,41 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
         FLOW_TIMEOUT
     );
 });
+
+describe('Theme Studio component selection', () => {
+    it(
+        'opens the nearest settings across pages without changing the draft',
+        () => {
+            act(() => root.render(<ThemeStudio />));
+            clickButtonLabelled('Copy Tesserafin Classic');
+            const pick = (selector: string, group: string) => {
+                clickButtonLabelled('Pick component');
+                const element = container.querySelector<HTMLElement>(
+                    `[data-testid="theme-studio-preview"] ${selector}`
+                );
+                if (!element) throw new Error(selector);
+                act(() => element.click());
+                expect(
+                    document.activeElement?.getAttribute('data-studio-settings')
+                ).toBe(group);
+                clickButtonLabelled('Back to preview');
+                expect(document.activeElement?.textContent).toContain(
+                    'Pick component'
+                );
+            };
+            pick('[data-rf-preview-header] button', 'Header');
+            pick('.rf-studio-preview__nav-item', 'Navigation');
+            pick('.rf-section-title', 'Section titles');
+            pick('.rf-studio-preview__home', 'Home composition');
+            choose('studio-surface', 'library');
+            pick('.rf-studio-preview__library-filters', 'Library composition');
+            pick('[data-rf-slot="media-grid"]', 'Grids');
+            pick('[data-rf-slot="media-card"]', 'Media cards');
+            choose('studio-surface', 'itemDetails');
+            pick('.rf-studio-preview__facts', 'Item Details composition');
+            pick('.rf-studio-preview__hero', 'Surfaces');
+            expect(loadAppliedPresentation()).toBeFalsy();
+        },
+        FLOW_TIMEOUT
+    );
+});

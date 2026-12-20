@@ -83,6 +83,8 @@ import {
 } from 'themes/platform';
 import { isBoundByWebRenderer } from 'themes/platform/resolvePresentation';
 
+import { SettingsTitle } from './ComponentPicker';
+
 export interface PresentationEditorProps {
     presentation: ThemePresentation;
     onChange: (presentation: ThemePresentation) => void;
@@ -944,14 +946,12 @@ const Scope: FC<{ children: React.ReactNode }> = ({ children }) => (
     </Typography>
 );
 
-const Section: FC<{ title: string; children: React.ReactNode }> = ({
-    title,
-    children
-}) => (
+const Section: FC<{
+    title: React.ComponentProps<typeof SettingsTitle>['title'];
+    children: React.ReactNode;
+}> = ({ title, children }) => (
     <Stack spacing={2}>
-        <Typography variant='h3' component='h3'>
-            {title}
-        </Typography>
+        <SettingsTitle title={title} />
         {children}
     </Stack>
 );

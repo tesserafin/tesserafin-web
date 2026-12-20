@@ -189,7 +189,10 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
 
                 <div className='rf-studio-preview__body'>
                     {surface === 'home' && (
-                        <div data-testid='theme-studio-preview-home'>
+                        <div
+                            data-testid='theme-studio-preview-home'
+                            className='rf-studio-preview__home'
+                        >
                             {homeSections.map((section) => {
                                 if (section === 'hero') {
                                     return (
