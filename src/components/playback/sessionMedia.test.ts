@@ -525,6 +525,149 @@ describe('planSessionMedia', () => {
         );
     });
 
+    describe('progressive route (a client that declares no HLS output, tesserafin#621)', () => {
+        const progressive = `/Playback/Sessions/${SESSION}/Progressive.aac?itemId=${ITEM}&mediaSourceId=${SOURCE}&playSessionId=ps`;
+        const audioItem = () => ({
+            Id: ITEM,
+            Name: 'Track',
+            Type: 'Audio',
+            MediaType: 'Audio',
+            MediaSources: [
+                {
+                    Id: SOURCE,
+                    Container: 'mka',
+                    RunTimeTicks: 1_200_000_000,
+                    MediaStreams: [{ Index: 0, Type: 'Audio', Codec: 'ac3' }]
+                }
+            ]
+        });
+        const progressiveApi = (descriptor: Record<string, unknown> = {}) =>
+            fakeApi({
+                create: () => ({
+                    Id: SESSION,
+                    Method: 'Transcode',
+                    SelectedStreams: { Audio: 0 }
+                }),
+                stream: () => ({
+                    Url: progressive,
+                    MimeType: 'audio/aac',
+                    Container: 'aac',
+                    Protocol: 'Http',
+                    ...descriptor
+                }),
+                item: audioItem
+            });
+        const deps = () => ({
+            mintMediaCapability: vi.fn(async () => 'CAP'),
+            authorizeSubtitle: subtitle,
+            logger: quiet
+        });
+
+        it('plans a transcode from the session progressive route, from the start', async () => {
+            const { api, calls } = progressiveApi();
+            const outcome = await planSessionMedia(params(api), deps());
+
+            expect(outcome.kind).toBe('planned');
+            if (outcome.kind !== 'planned') return;
+            const { streamInfo } = outcome;
+            expect(streamInfo.url).toBe(
+                `http://server:8096${progressive}&playbackCapability=CAP`
+            );
+            expect(streamInfo.playMethod).toBe('Transcode');
+            expect(streamInfo.mediaType).toBe('Audio');
+            expect(streamInfo.transcodingOffsetTicks).toBe(0);
+            expect(streamInfo.playerStartPositionTicks).toBe(0);
+            expect(streamInfo.mediaSource).toMatchObject({
+                TranscodingSubProtocol: 'http',
+                TranscodingContainer: 'aac',
+                DefaultAudioStreamIndex: 0
+            });
+            expect(streamInfo.executionDecision).toMatchObject({
+                sessionOwned: true,
+                method: 'Transcode',
+                playMethod: 'Transcode',
+                protocol: 'Http',
+                transcodingOffsetTicks: 0
+            });
+            expect(calls.filter((c) => c.method === 'DELETE')).toHaveLength(0);
+        });
+
+        it('starts the stream at the start position: the server cuts it there, the element starts at 0', async () => {
+            const { api } = progressiveApi();
+            const outcome = await planSessionMedia(
+                { ...params(api), startPositionTicks: 600_000_000 },
+                deps()
+            );
+
+            expect(outcome.kind).toBe('planned');
+            if (outcome.kind !== 'planned') return;
+            const { streamInfo } = outcome;
+            expect(streamInfo.url).toBe(
+                `http://server:8096${progressive}&startTimeTicks=600000000&playbackCapability=CAP`
+            );
+            expect(streamInfo.transcodingOffsetTicks).toBe(600_000_000);
+            expect(streamInfo.executionDecision.transcodingOffsetTicks).toBe(
+                600_000_000
+            );
+            expect(streamInfo.playerStartPositionTicks).toBe(0);
+        });
+
+        it('keeps a file or HLS stream at offset 0 and lets the element seek to the start', async () => {
+            const { api } = fakeApi({});
+            const outcome = await planSessionMedia(
+                { ...params(api), startPositionTicks: 600_000_000 },
+                deps()
+            );
+
+            expect(outcome.kind).toBe('planned');
+            if (outcome.kind !== 'planned') return;
+            expect(outcome.streamInfo.url).not.toMatch(/startTimeTicks/);
+            expect(outcome.streamInfo.transcodingOffsetTicks).toBe(0);
+            expect(outcome.streamInfo.playerStartPositionTicks).toBe(
+                600_000_000
+            );
+        });
+
+        it.each([
+            ['another container', { Container: 'mp3' }],
+            ['the HLS protocol', { Protocol: 'Hls' }],
+            [
+                'another session',
+                {
+                    Url: `/Playback/Sessions/cccccccccccccccccccccccccccccccc/Progressive.aac?itemId=${ITEM}&mediaSourceId=${SOURCE}&playSessionId=ps`
+                }
+            ]
+        ])(
+            'ends with a contract error, releasing the session, for a progressive url with %s',
+            async (_label, descriptor) => {
+                const { api, calls } = progressiveApi(descriptor);
+                await expect(
+                    planSessionMedia(params(api), deps())
+                ).rejects.toMatchObject({
+                    name: 'SessionMediaError',
+                    failure: 'failed'
+                });
+                expect(calls.filter((c) => c.method === 'DELETE')).toHaveLength(
+                    1
+                );
+            }
+        );
+
+        it('refuses a progressive url for a direct play', async () => {
+            const { api, calls } = fakeApi({
+                stream: () => ({
+                    Url: progressive,
+                    Container: 'aac',
+                    Protocol: 'Http'
+                })
+            });
+            await expect(
+                planSessionMedia(params(api), deps())
+            ).rejects.toMatchObject({ failure: 'failed' });
+            expect(calls.filter((c) => c.method === 'DELETE')).toHaveLength(1);
+        });
+    });
+
     it('plays a Live TV channel from the session live playlist', async () => {
         const live = `/Playback/Sessions/${SESSION}/Hls/live.m3u8?itemId=${ITEM}&mediaSourceId=${SOURCE}&playSessionId=ps`;
         const { api, calls } = fakeApi({

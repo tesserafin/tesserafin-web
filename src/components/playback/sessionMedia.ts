@@ -3,10 +3,12 @@
  * library video (film, episode, home video, music video, trailer) read from a local file plays
  * through `Playback/Sessions` alone, as a direct play, a remux or an SDR transcode; a library audio
  * track plays the same way, as a direct play or as a remux or an AAC transcode on the session's
- * HLS route.
+ * HLS route. A client that declares no HLS output (no MediaSource, no native HLS) is served a remux
+ * or a transcode on the session's progressive route instead: one HTTP stream that starts where the
+ * playback starts, so a seek re-plans the session at the new position.
  *
  * The chain is `POST Playback/Sessions` → `GET .../Stream` → a route the session owns (its file
- * route for a direct play, its HLS route for a remux or a transcode), through the generated Tesserafin SDK
+ * route for a direct play, its HLS or progressive route for a remux or a transcode), through the generated Tesserafin SDK
  * configured from a `TesserafinApi` - never the `@jellyfin/sdk` `Api` object, never `PlaybackInfo`,
  * never the legacy `createStreamInfo`. The server decides with the v2 engine alone and executes
  * from the plan it retained; this module only plays what the descriptor names. A descriptor that
@@ -109,7 +111,9 @@ export type SessionMediaPlayerMethod = 'DirectPlay' | 'Transcode';
 export interface SessionMediaStreamInfo {
     url: string;
     mimeType: string | undefined;
-    transcodingOffsetTicks: 0;
+    /** Where in the item the stream's time 0 is: non-zero only for a progressive stream that
+     * starts past the beginning (the server cuts it there), 0 for a file or an HLS playlist. */
+    transcodingOffsetTicks: number;
     playMethod: SessionMediaPlayerMethod;
     playerStartPositionTicks: number;
     item: BaseItemDto;
@@ -128,7 +132,7 @@ export interface SessionMediaStreamInfo {
         url: string;
         playMethod: SessionMediaPlayerMethod;
         mimeType: string | undefined;
-        transcodingOffsetTicks: 0;
+        transcodingOffsetTicks: number;
         playSessionId: string;
         playbackSessionId: string;
         protocol: string | undefined;
@@ -289,13 +293,15 @@ function mediaSourceIdOf(descriptorUrl: string): string | null {
 
 /**
  * Which of the session's own routes a descriptor names: its file route (direct play), its HLS
- * media playlist (remux, transcode; live for a Live TV channel), or neither - a url of the existing chain, which this journey never plays.
+ * media playlist (remux, transcode; live for a Live TV channel), its progressive output (remux,
+ * transcode, for a client that declares no HLS output), or none - a url of the existing chain,
+ * which this journey never plays.
  */
 function sessionRouteOf(
     sessionId: string,
     method: string | undefined,
     descriptor: PlaybackSessionStreamDescriptor
-): 'file' | 'hls' | null {
+): 'file' | 'hls' | 'progressive' | null {
     const path = (descriptor.Url ?? '').split('?')[0];
     const own = `/Playback/Sessions/${sessionId}/`;
     if (method === 'DirectPlay' && path === `${own}File`) return 'file';
@@ -307,7 +313,25 @@ function sessionRouteOf(
     ) {
         return 'hls';
     }
+    if (
+        (method === 'Remux' || method === 'Transcode') &&
+        descriptor.Protocol === 'Http' &&
+        !!descriptor.Container &&
+        path === `${own}Progressive.${encodeURIComponent(descriptor.Container)}`
+    ) {
+        return 'progressive';
+    }
     return null;
+}
+
+/**
+ * A progressive stream starts where the playback starts: the server cuts it at `startTimeTicks`,
+ * so the element's time 0 is that position (the stream's transcoding offset).
+ */
+function progressiveUrlFrom(relative: string, startTicks: number): string {
+    if (startTicks <= 0) return relative;
+    const separator = relative.includes('?') ? '&' : '?';
+    return `${relative}${separator}startTimeTicks=${Math.floor(startTicks)}`;
 }
 
 /**
@@ -444,7 +468,7 @@ export async function planSessionMedia(
     }
 
     let stream: PlaybackSessionStreamDescriptor;
-    let route: 'file' | 'hls' | null;
+    let route: 'file' | 'hls' | 'progressive' | null;
     try {
         throwIfCancelled(signal, 'decision');
         const { data: descriptor } = await playback.getPlaybackSessionStream(
@@ -466,7 +490,10 @@ export async function planSessionMedia(
             );
         }
         const playMethod: SessionMediaPlayerMethod =
-            route === 'hls' ? 'Transcode' : 'DirectPlay';
+            route === 'file' ? 'DirectPlay' : 'Transcode';
+        const startTicks = Math.max(0, params.startPositionTicks ?? 0);
+        const offsetTicks =
+            route === 'progressive' ? Math.floor(startTicks) : 0;
 
         const library = new LibraryApi(
             api.configuration,
@@ -505,7 +532,13 @@ export async function planSessionMedia(
         );
         throwIfCancelled(signal, 'capability');
 
-        const url = absoluteMediaUrl(api, stream.Url, capability);
+        const url = absoluteMediaUrl(
+            api,
+            route === 'progressive'
+                ? progressiveUrlFrom(stream.Url, offsetTicks)
+                : stream.Url,
+            capability
+        );
         const textTracks: SessionMediaTextTrack[] = [];
         const trackPaths = new Map<number, string>();
         for (const track of directPlayTextTracks(
@@ -533,27 +566,32 @@ export async function planSessionMedia(
             streamInfo: {
                 url,
                 mimeType: stream.MimeType ?? undefined,
-                transcodingOffsetTicks: 0,
+                transcodingOffsetTicks: offsetTicks,
                 playMethod,
-                playerStartPositionTicks: params.startPositionTicks ?? 0,
+                // A progressive stream already starts there: the element starts at its own 0.
+                playerStartPositionTicks:
+                    route === 'progressive' ? 0 : startTicks,
                 item,
                 // The server's selected subtitle is the source's default (-1: none).
                 mediaSource: {
                     ...mediaSource,
-                    // A remux or a transcode is an HLS output of the one audio track the server
-                    // selected: the
-                    // player reads both facts off the media source, as PlaybackInfo used to set
-                    // them. The playlist always describes the whole item, so a seek and a resume
-                    // are the player's own.
-                    ...(route === 'hls'
-                        ? {
-                              TranscodingSubProtocol: 'hls' as const,
+                    // A remux or a transcode is an output of the one audio track the server
+                    // selected, as an HLS playlist or one progressive HTTP stream: the player
+                    // reads both facts off the media source, as PlaybackInfo used to set them. A
+                    // playlist always describes the whole item, so a seek and a resume are the
+                    // player's own; a progressive stream is re-planned for a seek.
+                    ...(route === 'file'
+                        ? {}
+                        : {
+                              TranscodingSubProtocol:
+                                  route === 'hls'
+                                      ? ('hls' as const)
+                                      : ('http' as const),
                               TranscodingContainer: stream.Container ?? null,
                               DefaultAudioStreamIndex:
                                   selectedAudio ??
                                   mediaSource.DefaultAudioStreamIndex
-                          }
-                        : {}),
+                          }),
                     DefaultSubtitleStreamIndex:
                         selectedSubtitle ??
                         params.preferredSubtitleStreamIndex ??
@@ -596,7 +634,7 @@ export async function planSessionMedia(
                     url,
                     playMethod,
                     mimeType: stream.MimeType ?? undefined,
-                    transcodingOffsetTicks: 0,
+                    transcodingOffsetTicks: offsetTicks,
                     playSessionId: playSessionId,
                     playbackSessionId: sessionId,
                     protocol: stream.Protocol ?? undefined,
