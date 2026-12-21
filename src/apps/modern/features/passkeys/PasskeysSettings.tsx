@@ -10,6 +10,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import React, { type FormEvent, useCallback, useState } from 'react';
 
 import globalize from 'lib/globalize';
+import { describePasskey } from 'lib/passkeys/describe';
 import {
     createPasskey,
     isPasskeyCancel,
@@ -22,26 +23,6 @@ import { loadPasskeysApi } from 'lib/tesserafin-sdk/httpApis';
 import './PasskeysSettings.scss';
 
 const MY_PASSKEYS_KEY = ['Passkeys', 'Me'] as const;
-
-function formatDate(value: string | null | undefined) {
-    return value
-        ? new Date(value).toLocaleDateString(undefined, { dateStyle: 'medium' })
-        : '';
-}
-
-function lastUse(passkey: PasskeyDto) {
-    if (!passkey.LastUsedAt) return globalize.translate('PasskeyNeverUsed');
-    return passkey.LastUsedDeviceName
-        ? globalize.translate(
-              'PasskeyLastUsed',
-              formatDate(passkey.LastUsedAt),
-              passkey.LastUsedDeviceName
-          )
-        : globalize.translate(
-              'PasskeyLastUsedDate',
-              formatDate(passkey.LastUsedAt)
-          );
-}
 
 function SupportNotice({ support }: { support: PasskeySupport }) {
     switch (support.kind) {
@@ -97,7 +78,10 @@ export function PasskeysSettings({
     const { data: passkeys, isPending } = useQuery({
         queryKey: [...MY_PASSKEYS_KEY, api.basePath],
         queryFn: async ({ signal }) =>
-            (await (await loadPasskeysApi(api)).getMyPasskeys({ signal })).data
+            (await (await loadPasskeysApi(api)).getMyPasskeys({ signal })).data,
+        // Always current, and not kept (the query cache is persisted) once the page is left.
+        staleTime: 0,
+        gcTime: 0
     });
     const refresh = useCallback(
         () => queryClient.invalidateQueries({ queryKey: MY_PASSKEYS_KEY }),
@@ -131,12 +115,17 @@ export function PasskeysSettings({
             void refresh();
         },
         onError: (error) => {
-            if (!isPasskeyCancel(error)) {
-                setStatus({
-                    severity: 'error',
-                    text: globalize.translate('PasskeyAddFailed')
-                });
-            }
+            if (isPasskeyCancel(error)) return;
+            // The browser refuses a second passkey for the same account on one authenticator.
+            const already =
+                error instanceof DOMException &&
+                error.name === 'InvalidStateError';
+            setStatus({
+                severity: 'error',
+                text: globalize.translate(
+                    already ? 'PasskeyAlreadyOnDevice' : 'PasskeyAddFailed'
+                )
+            });
         }
     });
 
@@ -228,16 +217,7 @@ export function PasskeysSettings({
                                 )}
                             </div>
                             <div className='rf-passkeys__meta'>
-                                {[
-                                    p.Model,
-                                    globalize.translate(
-                                        'PasskeyCreatedOn',
-                                        formatDate(p.CreatedAt)
-                                    ),
-                                    lastUse(p)
-                                ]
-                                    .filter(Boolean)
-                                    .join(' · ')}
+                                {describePasskey(p)}
                             </div>
                             <div className='rf-passkeys__actions'>
                                 <Button

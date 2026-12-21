@@ -145,6 +145,15 @@ describe('PasskeysSettings', () => {
         expect(container.querySelector('[role="alert"]')?.textContent).toBe(
             'PasskeyAddFailed'
         );
+
+        createPasskey.mockRejectedValueOnce(
+            new DOMException('excluded', 'InvalidStateError')
+        );
+        await act(async () => button('PasskeyAdd').click());
+        await flush();
+        expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+            'PasskeyAlreadyOnDevice'
+        );
     });
 
     it('explains the right address instead of offering Add on another host, and still lets people delete', async () => {

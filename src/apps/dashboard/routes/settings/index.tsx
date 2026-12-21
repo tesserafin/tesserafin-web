@@ -33,6 +33,9 @@ import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
 import { getSystemApi } from 'lib/tesserafin-sdk';
 import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
+import { isAxiosError } from 'axios';
+import { PasskeySettings } from 'apps/dashboard/features/settings/components/PasskeySettings';
+import { parseOriginList } from 'lib/passkeys/relyingParty';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
@@ -47,6 +50,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     config.MetadataPath = formData.get('MetadataPath')?.toString();
     config.QuickConnectAvailable =
         formData.get('QuickConnectAvailable')?.toString() === 'on';
+    config.PasskeysEnabled =
+        formData.get('PasskeysEnabled')?.toString() === 'on';
+    config.PasskeyRelyingPartyId =
+        formData.get('PasskeyRelyingPartyId')?.toString().trim() || null;
+    config.PasskeyAllowedOrigins = parseOriginList(
+        formData.get('PasskeyAllowedOrigins')?.toString() ?? ''
+    );
     config.LibraryScanFanoutConcurrency = parseInt(
         formData.get('LibraryScanFanoutConcurrency')?.toString() || '0',
         10
@@ -56,9 +66,17 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         10
     );
 
-    await getSystemApi(api).updateConfiguration({
-        serverConfiguration: config
-    });
+    try {
+        await getSystemApi(api).updateConfiguration({
+            serverConfiguration: config
+        });
+    } catch (error) {
+        // The page checks the passkey settings first; the server's own check is the backstop.
+        if (isAxiosError(error) && error.response?.status === 400) {
+            return { isSaved: false, error: 'PasskeysSettingsRefused' };
+        }
+        throw error;
+    }
 
     void queryClient.invalidateQueries({
         queryKey: [CONFIGURATION_QUERY_KEY]
@@ -85,7 +103,10 @@ export const Component = () => {
     } = useLocalizationOptions();
 
     const navigation = useNavigation();
-    const actionData = useActionData() as ActionData | undefined;
+    const actionData = useActionData() as
+        | (ActionData & { error?: string })
+        | undefined;
+    const [passkeysValid, setPasskeysValid] = useState(true);
     const isSubmitting = navigation.state === 'submitting';
     const [cachePath, setCachePath] = useState<string | null | undefined>('');
     const [metadataPath, setMetadataPath] = useState<string | null | undefined>(
@@ -164,11 +185,22 @@ export const Component = () => {
                         {globalize.translate('SettingsPageLoadError')}
                     </Alert>
                 ) : (
-                    <Form method='POST'>
+                    <Form
+                        method='POST'
+                        onSubmit={(event) => {
+                            if (!passkeysValid) event.preventDefault();
+                        }}
+                    >
                         <Stack spacing={3}>
                             <Typography variant='h1'>
                                 {globalize.translate('Settings')}
                             </Typography>
+
+                            {!isSubmitting && actionData?.error && (
+                                <Alert severity='error'>
+                                    {globalize.translate(actionData.error)}
+                                </Alert>
+                            )}
 
                             {!isSubmitting && actionData?.isSaved && (
                                 <Alert severity='success'>
@@ -299,6 +331,13 @@ export const Component = () => {
                                 />
                             </FormControl>
 
+                            <PasskeySettings
+                                enabled={config.PasskeysEnabled === true}
+                                rpId={config.PasskeyRelyingPartyId ?? ''}
+                                origins={config.PasskeyAllowedOrigins ?? []}
+                                onValidityChange={setPasskeysValid}
+                            />
+
                             <Typography variant='h2'>
                                 {globalize.translate('HeaderPerformance')}
                             </Typography>
@@ -343,7 +382,11 @@ export const Component = () => {
                                 }}
                             />
 
-                            <Button type='submit' size='large'>
+                            <Button
+                                type='submit'
+                                size='large'
+                                disabled={!passkeysValid}
+                            >
                                 {globalize.translate('Save')}
                             </Button>
                         </Stack>
