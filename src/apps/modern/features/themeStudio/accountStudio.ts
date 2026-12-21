@@ -35,7 +35,20 @@ function portablePalette(draft: ThemeDraft, mode: Mode) {
     );
 }
 
-export function packageStudio(draft: ThemeDraft, mode: Mode) {
+/**
+ * What of a draft travels with the account. Its package does not: display preferences hold 64 KB,
+ * a package up to 4 MB. The account copy keeps tokens, recipes, texts and CSS; its asset roles and
+ * fonts are dropped, so other devices fall back to the next family of each font stack and to no
+ * image, exactly as a renderer without packages does.
+ */
+export function accountCopy(draft: ThemeDraft): ThemeDraft {
+    const { files: _files, ...rest } = draft;
+    const { assets: _assets, fonts: _fonts, ...manifest } = draft.manifest;
+    return { ...rest, manifest };
+}
+
+export function packageStudio(local: ThemeDraft, mode: Mode) {
+    const draft = accountCopy(local);
     const rgb = portablePalette(draft, mode);
     const raw = JSON.stringify({ version: 1, draft, mode, rgb });
     if (!readStudio(raw)) throw new Error('Invalid theme');

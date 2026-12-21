@@ -18,6 +18,14 @@ import {
     assertNoExecutableSurface,
     validateManifest
 } from 'themes/platform';
+import {
+    type ThemePackageFile,
+    type ThemePackageFiles,
+    decodeBase64,
+    encodeBase64,
+    toPackageFile,
+    validatePackage
+} from 'themes/platform/themePackage';
 import { validateTokens } from 'themes/platform/validateTokens';
 import type { TesserafinTokens } from 'ui/tokens/types';
 
@@ -39,6 +47,12 @@ export interface ThemeDraft {
     };
     manifest: ThemeManifest;
     tokens: TesserafinTokens;
+    /**
+     * The files the manifest names (RFC-0007 §7.3): images for asset roles, WOFF2 for fonts.
+     * `undefined` while they have not been loaded from storage, so validation does not report
+     * files as missing before it has looked for them; `{}` once loaded and empty.
+     */
+    files?: ThemePackageFiles;
 }
 
 export type DraftValidation =
@@ -46,14 +60,29 @@ export type DraftValidation =
     | { valid: false; draft: null; issues: readonly ThemeValidationIssue[] };
 
 /** Serialises a draft for export. Stable key order, so re-exporting an unchanged draft is a no-op diff. */
-export function serialiseDraft(draft: ThemeDraft): string {
+export function serialiseDraft(
+    draft: ThemeDraft,
+    { files = true }: { files?: boolean } = {}
+): string {
+    // Exported, the files travel inside the draft as base64, so one file is the whole theme.
+    // Stored, they go to IndexedDB instead (`draftStorage.ts`): localStorage could not hold them.
+    const packed =
+        files && draft.files && Object.keys(draft.files).length > 0
+            ? Object.fromEntries(
+                  Object.entries(draft.files).map(([path, file]) => [
+                      path,
+                      encodeBase64(file.bytes)
+                  ])
+              )
+            : undefined;
     return `${JSON.stringify(
         {
             formatVersion: draft.formatVersion,
             kind: draft.kind,
             basedOn: draft.basedOn,
             manifest: draft.manifest,
-            tokens: draft.tokens
+            tokens: draft.tokens,
+            ...(packed ? { files: packed } : {})
         },
         null,
         4
@@ -66,7 +95,10 @@ export function serialiseDraft(draft: ThemeDraft): string {
  * Every failure mode of an untrusted file returns an issue list; nothing throws, and nothing is
  * partially accepted. The caller keeps whatever draft it already had.
  */
-export function parseDraft(rawText: string): DraftValidation {
+export function parseDraft(
+    rawText: string,
+    { deferFiles = false }: { deferFiles?: boolean } = {}
+): DraftValidation {
     const executableIssues = assertNoExecutableSurface(rawText);
     if (executableIssues.length > 0) {
         return { valid: false, draft: null, issues: executableIssues };
@@ -147,13 +179,40 @@ export function parseDraft(rawText: string): DraftValidation {
 
     issues.push(...validateTokens(envelope.tokens));
 
+    // The package: files carried in the draft, checked against what its manifest names. A stored
+    // draft defers this (`deferFiles`): its files live in IndexedDB and are checked when attached.
+    const files = unpackFiles(envelope.files);
+    if (typeof files === 'string') {
+        issues.push({
+            code: 'invalid-package',
+            path: '$.files',
+            message: files
+        });
+    } else if (
+        manifestResult.valid &&
+        !(deferFiles && envelope.files === undefined)
+    ) {
+        issues.push(
+            ...validatePackage(manifestResult.manifest, files).map((issue) => ({
+                code: 'invalid-package' as const,
+                ...issue
+            }))
+        );
+    }
+
     if (issues.length > 0) {
         return { valid: false, draft: null, issues };
     }
 
+    const { files: _packed, ...rest } = envelope;
     return {
         valid: true,
-        draft: envelope as unknown as ThemeDraft,
+        draft: {
+            ...(rest as unknown as ThemeDraft),
+            ...(deferFiles && envelope.files === undefined
+                ? {}
+                : { files: files as ThemePackageFiles })
+        },
         issues: []
     };
 }
@@ -179,4 +238,22 @@ function validateBasedOn(value: unknown): ThemeValidationIssue | null {
         };
     }
     return null;
+}
+
+/** Decodes an exported draft's `files` map, re-sniffing every file. A message when it cannot. */
+function unpackFiles(value: unknown): ThemePackageFiles | string {
+    if (value === undefined) return {};
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+        return '`files` must map package paths to base64 file contents.';
+    }
+    const files: Record<string, ThemePackageFile> = {};
+    for (const [path, encoded] of Object.entries(value)) {
+        const bytes =
+            typeof encoded === 'string' ? decodeBase64(encoded) : null;
+        if (!bytes) return `"${path}" is not base64 file content.`;
+        const file = toPackageFile(path, bytes);
+        if ('message' in file) return file.message;
+        files[path] = file;
+    }
+    return files;
 }

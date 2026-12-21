@@ -16,7 +16,12 @@ import React, { type FC, useCallback, useRef, useState } from 'react';
 import { packageStudio } from '../accountStudio';
 import { ComponentPicker, StudioLayout } from './ComponentPicker';
 import { ContrastReport } from './ContrastReport';
-import { deleteCopy, saveCopy, savedCopies } from '../draftStorage';
+import {
+    attachCopyFiles,
+    deleteCopy,
+    saveCopy,
+    savedCopies
+} from '../draftStorage';
 import { serialiseDraft } from '../draftFormat';
 import { useThemeStudio } from '../useThemeStudio';
 
@@ -29,6 +34,7 @@ import {
     type PreviewSurface
 } from './PreviewCanvas';
 import { TokenEditor, TokenEditorLegend } from './TokenEditor';
+import { PackageEditor } from './PackageEditor';
 import { WebSourceEditor } from './WebSourceEditor';
 import { useProtectedSurface } from 'themes/platform/protectedSurface';
 
@@ -208,7 +214,15 @@ export const ThemeStudio: FC<{
                                 >
                                     <Button
                                         onClick={() =>
-                                            importDraft(serialiseDraft(draft))
+                                            // A copy's files are in IndexedDB under its own key.
+                                            void attachCopyFiles(
+                                                key,
+                                                draft
+                                            ).then((withFiles) =>
+                                                importDraft(
+                                                    serialiseDraft(withFiles)
+                                                )
+                                            )
                                         }
                                     >
                                         Open {draft.manifest.name}
@@ -478,6 +492,19 @@ export const ThemeStudio: FC<{
                                 }
                                 onChange={(css) =>
                                     dispatch({ type: 'set-source-css', css })
+                                }
+                            />
+                            <Divider />
+                            <PackageEditor
+                                manifest={state.draft.manifest}
+                                onAsset={(role, file) =>
+                                    dispatch({ type: 'set-asset', role, file })
+                                }
+                                onAddFont={(font, file) =>
+                                    dispatch({ type: 'add-font', font, file })
+                                }
+                                onRemoveFont={(index) =>
+                                    dispatch({ type: 'remove-font', index })
                                 }
                             />
                         </Stack>

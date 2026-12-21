@@ -14,6 +14,11 @@ import {
 } from './draftFormat';
 import type { OfficialThemeSource } from './officialSources';
 import { setTokenValue } from './tokenModel';
+import {
+    EXTENSION,
+    type ThemePackageFile,
+    type ThemePackageFiles
+} from 'themes/platform/themePackage';
 
 import type {
     ThemeCapability,
@@ -21,6 +26,7 @@ import type {
     ThemePresentation,
     ThemeTextSlots
 } from 'themes/platform';
+import type { ThemeAssetRole, ThemeFont } from 'themes/platform/contract';
 
 /** Namespace every locally-authored theme lives in. Never `official.*`. */
 export const LOCAL_THEME_NAMESPACE = 'local';
@@ -76,7 +82,8 @@ export function createDraft(
         manifest,
         // Structural copy of the frozen official tokens. Every later edit replaces a branch rather
         // than writing into one, so the frozen source is never reached by an assignment.
-        tokens: { ...source.tokens }
+        tokens: { ...source.tokens },
+        files: {}
     };
 }
 
@@ -94,6 +101,15 @@ export type DraftAction =
     | { type: 'set-text'; slots: ThemeTextSlots }
     | { type: 'set-source-css'; css: string }
     | { type: 'set-name'; name: string }
+    | { type: 'set-asset'; role: ThemeAssetRole; file: ThemePackageFile | null }
+    | {
+          type: 'add-font';
+          font: Omit<ThemeFont, 'file'>;
+          file: ThemePackageFile;
+      }
+    | { type: 'remove-font'; index: number }
+    /** Files loaded from storage after the draft: not an edit, so not in the history. */
+    | { type: 'attach-files'; files: ThemePackageFiles }
     | { type: 'undo' }
     | { type: 'redo' }
     | { type: 'reset' }
@@ -164,6 +180,32 @@ export function draftReducer(
                 ...history.present,
                 manifest: { ...history.present.manifest, name: action.name }
             });
+
+        case 'set-asset':
+            return commit(
+                history,
+                withAsset(history.present, action.role, action.file)
+            );
+
+        case 'add-font':
+            return commit(
+                history,
+                withFont(history.present, action.font, action.file)
+            );
+
+        case 'remove-font':
+            return commit(history, withoutFont(history.present, action.index));
+
+        case 'attach-files': {
+            const attach = (draft: ThemeDraft) =>
+                draft.files ? draft : { ...draft, files: action.files };
+            return {
+                past: history.past.map(attach),
+                present: attach(history.present),
+                future: history.future.map(attach),
+                origin: attach(history.origin)
+            };
+        }
 
         case 'undo': {
             if (history.past.length === 0) return history;
@@ -271,5 +313,119 @@ export function withSourceCss(
         ...(Object.keys(nextCapabilities).length > 0
             ? { capabilities: nextCapabilities }
             : {})
+    };
+}
+
+/** Where an uploaded file goes in the package. Named by its use, so a replacement overwrites. */
+export const assetFilePath = (role: ThemeAssetRole, file: ThemePackageFile) =>
+    `assets/${role}.${EXTENSION[file.mime]}`;
+
+export const fontFilePath = (font: Omit<ThemeFont, 'file'>) =>
+    `fonts/${font.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${font.weight ?? 400}${font.style === 'italic' ? '-italic' : ''}.woff2`;
+
+/** Keeps a package capability declared (as optional) exactly while the manifest uses it. */
+function withPackageCapability(
+    manifest: ThemeManifest,
+    capability: 'assets.roles' | 'assets.fonts',
+    used: boolean
+): ThemeManifest {
+    const optional = manifest.capabilities?.optional ?? [];
+    const required = manifest.capabilities?.required ?? [];
+    const has = optional.includes(capability) || required.includes(capability);
+    if (used === has) return manifest;
+    const nextOptional = used
+        ? [...optional, capability]
+        : optional.filter((c) => c !== capability);
+    return {
+        ...manifest,
+        capabilities: {
+            ...manifest.capabilities,
+            optional: nextOptional,
+            required: used ? required : required.filter((c) => c !== capability)
+        }
+    };
+}
+
+/** Only the files the manifest still names: a package never carries an unused file. */
+function pruneFiles(
+    manifest: ThemeManifest,
+    files: ThemePackageFiles
+): ThemePackageFiles {
+    const named = new Set<string>([
+        ...Object.values(manifest.assets ?? {}).filter((p): p is string =>
+            Boolean(p)
+        ),
+        ...(manifest.fonts ?? []).map((font) => font.file)
+    ]);
+    return Object.fromEntries(
+        Object.entries(files).filter(([path]) => named.has(path))
+    );
+}
+
+function withAsset(
+    draft: ThemeDraft,
+    role: ThemeAssetRole,
+    file: ThemePackageFile | null
+): ThemeDraft {
+    const { [role]: _previous, ...rest0 } = draft.manifest.assets ?? {};
+    const assets: Partial<Record<ThemeAssetRole, string>> = rest0;
+    const files: Record<string, ThemePackageFile> = { ...draft.files };
+    if (file) {
+        const path = assetFilePath(role, file);
+        assets[role] = path;
+        files[path] = { ...file, path };
+    }
+    const hasAssets = Object.keys(assets).length > 0;
+    const { assets: _assets, ...rest } = draft.manifest;
+    const manifest = withPackageCapability(
+        hasAssets ? { ...rest, assets } : rest,
+        'assets.roles',
+        hasAssets
+    );
+    return { ...draft, manifest, files: pruneFiles(manifest, files) };
+}
+
+function withFont(
+    draft: ThemeDraft,
+    font: Omit<ThemeFont, 'file'>,
+    file: ThemePackageFile
+): ThemeDraft {
+    const path = fontFilePath(font);
+    const declared: ThemeFont = { ...font, file: path };
+    const same = (other: ThemeFont) =>
+        other.family === font.family &&
+        (other.weight ?? 400) === (font.weight ?? 400) &&
+        (other.style ?? 'normal') === (font.style ?? 'normal');
+    const fonts = [
+        ...(draft.manifest.fonts ?? []).filter((f) => !same(f)),
+        declared
+    ];
+    const manifest = withPackageCapability(
+        { ...draft.manifest, fonts },
+        'assets.fonts',
+        true
+    );
+    return {
+        ...draft,
+        manifest,
+        files: pruneFiles(manifest, {
+            ...draft.files,
+            [path]: { ...file, path }
+        })
+    };
+}
+
+function withoutFont(draft: ThemeDraft, index: number): ThemeDraft {
+    const fonts = (draft.manifest.fonts ?? []).filter((_, i) => i !== index);
+    const { fonts: _fonts, ...rest } = draft.manifest;
+    const manifest = withPackageCapability(
+        fonts.length > 0 ? { ...rest, fonts } : rest,
+        'assets.fonts',
+        fonts.length > 0
+    );
+    return {
+        ...draft,
+        manifest,
+        files: pruneFiles(manifest, draft.files ?? {})
     };
 }

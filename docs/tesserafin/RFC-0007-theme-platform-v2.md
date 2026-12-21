@@ -269,7 +269,8 @@ The capability vocabulary is **closed**:
 |---|---|---|
 | `tokens.core` | The eight token groups | **implemented** |
 | `tokens.profiles` | Per-profile token overrides | **implemented** |
-| `assets.roles` | Asset roles (§4.5) | defined, not yet bound |
+| `assets.roles` | Asset roles (§4.5) | bound (2026-12-21, §7.3) |
+| `assets.fonts` | Theme fonts (§7.3) | bound (2026-12-21) |
 | `presentation.surface` | Surface variants | **implemented** |
 | `presentation.mediaCard` | Media-card variants | **implemented** |
 | `presentation.navigation` | Navigation presentation | **implemented** |
@@ -305,9 +306,10 @@ ships no asset files and a local draft is one JSON document with nothing attache
 any loader could resolve. Binding it needs the package format (§9, deferred), not a loader, so the
 row was corrected rather than a loader written against nothing. `presentation.surface`,
 `.mediaCard` and `.navigation` moved the other way at the same time: declared before they were read,
-and now genuinely read by `Surface`, `MediaCard` and `FloatingSidebar`.
+and now genuinely read by `Surface`, `MediaCard` and `FloatingSidebar`. **Amended 2026-12-21:**
+the package format now exists (§7.3), and `assets.roles` is bound through it.
 
-The five "defined, not yet bound" rows above are the honest half of this design. The alternative —
+The "defined, not yet bound" rows this table once held (none remain) were the honest half of this design. The alternative —
 leaving page composition and the source layer out of the contract until they are implemented —
 would make the vocabulary look complete when it is not, and would force a breaking contract change
 later. Declaring them and letting them fall back says the true thing, and
@@ -441,29 +443,40 @@ applies anywhere in the document — not on the screen and not on an ancestor th
 it. Tokens and recipes still apply there. The Studio is protected for recovery as much as for
 trust: a theme whose CSS breaks the app can always be removed from a Studio its CSS cannot reach.
 
-### 7.3 What comes next: theme packages, asset roles and fonts
+### 7.3 Theme packages, asset roles and fonts
 
-The CSS layer deliberately accepts no images and no fonts. Both arrive with **theme packages**, the
-container #117 anticipated, in this order:
+**Shipped 2026-12-21** for local themes (`themes/platform/themePackage.ts`, `packageRuntime.ts`).
+The CSS layer still accepts no image and no font; both arrive with the **theme package**.
 
-1. **Package format.** A theme becomes `theme.json` plus files under package-relative paths (the
-   §4.5 pattern already makes `https:`, `data:` and traversal unrepresentable). Official themes keep
-   their files in `tesserafin-design/themes/<id>/`, bundled at build time; a local or account theme
-   keeps its files in IndexedDB and exports as one archive. Limits per file and per package, by
-   type: raster images and WOFF2 only, no SVG until a sanitising boundary exists for it.
-2. **Asset roles bound.** `assets.roles` joins the Web renderer: each role is exposed to CSS as a
-   custom property (`--rf-asset-backdrop`, `--rf-asset-login-backdrop`, …) holding a `blob:` or
-   bundled URL the renderer created, never one the theme wrote. A theme uses
-   `background-image: var(--rf-asset-backdrop)`; `url()` stays refused.
-3. **Fonts.** A package may ship WOFF2 files and declare them in the manifest (family, weight,
-   style, file). The renderer loads them with the `FontFace` API from the package, lazily, only for
-   the active theme, and only those families become usable in `typography.fontFamily` and in CSS.
-   The app's own bundle never grows with a theme's fonts. Official themes use the same path.
-4. **Signing and distribution** (#117, #118) stay separate: they never gate local creation, import
-   or export.
-
-The visual controls (tokens, recipes, text slots, and now CSS) are still not the final creative
-boundary; each step above widens it without changing the universal layer.
+1. **Package format.** A theme is its manifest plus the files it names under package-relative
+   paths (the §4.5 pattern makes `https:`, `data:` and traversal unrepresentable). Files are
+   identified by their bytes, never by name or declared type: PNG, JPEG, WebP, AVIF and WOFF2 only;
+   SVG is refused until a sanitising boundary exists for it. A package holds only files its manifest
+   names. Limits: 1 MB an image, 512 KB a font, 24 files, 8 fonts, 4 MB in all. A local draft keeps
+   its files in IndexedDB (re-sniffed on every load) and exports as **one JSON file** with the files
+   inside as base64; an import is refused unless its files and manifest match exactly.
+2. **Asset roles.** Each bound role is exposed as a custom property holding a `blob:` URL the
+   renderer created from validated bytes: `--rf-asset-logo`, `-wordmark`, `-monogram`, `-backdrop`,
+   `-placeholder-poster`, `-placeholder-backdrop`. A theme writes
+   `background-image: var(--rf-asset-backdrop)`; `url()` stays refused. The app reads `backdrop`
+   behind every page and the two placeholders in `MediaCard`. `favicon` (browser chrome) and
+   `loginBackdrop` (a protected surface) are refused by the Web renderer.
+3. **Fonts.** The manifest's universal `fonts` array declares family, weight, style and a WOFF2
+   file. The renderer registers each with the `FontFace` API straight from its bytes (no URL, no
+   request) under a name of the theme's own (`rft-<theme>-<family>`), and rewrites the declared
+   family to it wherever the theme's typography tokens or CSS name it. Nothing is loaded for an
+   inactive theme, and the app's own bundle never grows with a theme's fonts.
+4. **Protected surfaces.** The asset properties and the rewritten font tokens are declared under
+   `:not([data-rf-protected])`. On sign-in, passkeys, the Studio and the dashboard they are unset:
+   no theme image appears and a declared family resolves to nothing, so the stack falls through to
+   its next family. A theme font can never draw the words of a protected screen.
+5. **Account themes** carry no package: display preferences hold 64 KB. The account copy keeps
+   tokens, recipes, texts and CSS, and drops `assets` and `fonts`, so other devices degrade exactly
+   as a renderer without packages does.
+6. **Next.** Official themes move their fonts from the app bundle into their own package under
+   `tesserafin-design/themes/<id>/`, bundled at build time and mounted through the same runtime.
+   Signing and distribution (#117, #118) stay separate and never gate local creation, import or
+   export.
 
 ---
 

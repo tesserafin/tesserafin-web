@@ -38,6 +38,7 @@ export const THEME_CAPABILITIES = [
     'tokens.core',
     'tokens.profiles',
     'assets.roles',
+    'assets.fonts',
     'presentation.surface',
     'presentation.mediaCard',
     'presentation.navigation',
@@ -57,17 +58,15 @@ export type ThemeCapability = (typeof THEME_CAPABILITIES)[number];
 /**
  * What the WEB renderer implements today.
  *
- * Deliberately narrower than {@link THEME_CAPABILITIES}. The capability absent here is
- * DEFINED by the contract and NOT YET BOUND by this renderer, and the honest way to say that is to
- * leave it out of this list and let the resolver fall back, rather than to omit them from the
+ * Allowed to be narrower than {@link THEME_CAPABILITIES}: a capability DEFINED by the contract
+ * and NOT YET BOUND by this renderer is left out of this list (none is, today), and the honest way
+ * to say that is to leave it out of this list and let the resolver fall back, rather than to omit them from the
  * contract and pretend the vocabulary is smaller than the product direction requires.
  *
- * `assets.roles` was on this list until it was checked. Nothing read it: a theme's `assets` block
- * maps a role to a PACKAGE-RELATIVE path, and there is no theme package — an official theme ships
- * no asset files and a local draft is one JSON document with nothing attached to it. There was
- * therefore no file any loader could have resolved. Binding it needs the package format from
- * #117, not a loader, so it moved from "declared" to "declared and not yet bound" — the same
- * correction #122 made in the other direction for `presentation.*`.
+ * `assets.roles` and `assets.fonts` joined it with theme packages (`themePackage.ts`,
+ * `packageRuntime.ts`, RFC-0007 §7.3): a role's image is exposed as `--rf-asset-<role>` and read
+ * by the app shell and `MediaCard`, and a declared font is registered from the package and mapped
+ * wherever the theme's tokens or CSS name it.
  *
  * `presentation.page.home` joined this list once the modern Home route actually read the resolved
  * recipe (`apps/modern/features/home`), and not before. `presentation.page.library` joined it on the
@@ -87,6 +86,8 @@ export type ThemeCapability = (typeof THEME_CAPABILITIES)[number];
 export const WEB_RENDERER_CAPABILITIES: readonly ThemeCapability[] = [
     'tokens.core',
     'tokens.profiles',
+    'assets.roles',
+    'assets.fonts',
     'presentation.surface',
     'presentation.mediaCard',
     'presentation.navigation',
@@ -592,6 +593,15 @@ export interface ThemeText {
     slots?: ThemeTextSlots;
 }
 
+/** A font file the theme ships (RFC-0007 §7.3). */
+export interface ThemeFont {
+    family: string;
+    weight?: number;
+    style?: 'normal' | 'italic';
+    /** Package-relative path to a WOFF2 file. */
+    file: string;
+}
+
 export interface ThemeRendererDeclaration {
     supports?: readonly ThemeCapability[];
 }
@@ -633,6 +643,7 @@ export interface ThemeManifest {
     modes: readonly ThemeMode[];
     profiles?: Partial<Record<ThemeProfileName, ThemeTokensPartial>>;
     assets?: Partial<Record<ThemeAssetRole, string>>;
+    fonts?: readonly ThemeFont[];
     presentation?: ThemePresentation;
     text?: ThemeText;
     capabilities?: {

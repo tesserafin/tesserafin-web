@@ -49,31 +49,15 @@ describe('contract.ts <-> theme.schema.json', () => {
         }
     });
 
-    it.each([
-        // Removed once it was checked: a theme's `assets` block names a package-relative path, and
-        // there is no theme package, so nothing could have resolved one. Binding it needs the
-        // package format (#117), not a loader.
-        'assets.roles'
-        // `presentation.page.home` was on this list until the modern Home route actually read a
-        // resolved recipe, `presentation.page.library` until `apps/modern/features/library` did,
-        // and `presentation.page.itemDetails` until `apps/modern/features/details` did (#129
-        // Step 2). All three are off it because there is code reading them, which is the only
-        // thing that ever justified moving a name from one list to the other. `source.web.css`
-        // left it with `themes/platform/webSource.ts` and the overlays that insert its output.
-    ])(
-        'leaves the not-yet-bound capability %s out of the Web renderer list',
-        (capability) => {
-            // The point of the capability mechanism is that "defined" and "implemented" are
-            // different statements. If one of these appears here, the renderer must really
-            // implement it — and there must be code reading it, not just a name in a list.
-            expect(WEB_RENDERER_CAPABILITIES).not.toContain(capability);
-        }
-    );
+    // The not-yet-bound list is empty since theme packages bound `assets.roles` and `assets.fonts`
+    // (RFC-0007 §7.3). Each name left it only when code read it: the Home, Library and Item Details
+    // routes for their recipes (#129 Step 2), `webSource.ts` and the overlays for `source.web.css`,
+    // `packageRuntime.ts`, the app shell and `MediaCard` for the asset roles and fonts.
 
     it('names every capability as either implemented or not-yet-bound, with none unaccounted for', () => {
         // A new capability added to the vocabulary and to neither list would be invisible: no
         // renderer support, no record that it is pending. This forces the choice to be made.
-        const notYetBound = ['assets.roles'];
+        const notYetBound: string[] = [];
         expect([...WEB_RENDERER_CAPABILITIES, ...notYetBound].sort()).toEqual(
             [...THEME_CAPABILITIES].sort()
         );

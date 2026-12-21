@@ -11,6 +11,13 @@
  * corrupt storage must never be able to stop the Studio from opening.
  */
 
+import { del as idbDel, get as idbGet, set as idbSet } from 'idb-keyval';
+
+import {
+    type ThemePackageFiles,
+    toPackageFile
+} from 'themes/platform/themePackage';
+
 import { parseDraft, serialiseDraft, type ThemeDraft } from './draftFormat';
 
 const DRAFT_KEY = 'tesserafin.themeStudio.draft';
@@ -34,7 +41,7 @@ function read(key: string): ThemeDraft | null {
     if (!storage) return null;
     const raw = storage.getItem(key);
     if (!raw) return null;
-    const result = parseDraft(raw);
+    const result = parseDraft(raw, { deferFiles: true });
     if (!result.valid) {
         // Drop it rather than leaving a file that fails on every load. The user loses an
         // unrecoverable draft either way; keeping it would only make the failure permanent.
@@ -48,7 +55,10 @@ function write(key: string, draft: ThemeDraft): boolean {
     const storage = safeStorage();
     if (!storage) return false;
     try {
-        storage.setItem(key, serialiseDraft(draft));
+        storage.setItem(key, serialiseDraft(draft, { files: false }));
+        // Files go to IndexedDB under the same key: localStorage could not hold them. `undefined`
+        // means they were never loaded, so there is nothing to write over what is stored.
+        if (draft.files) void writeFiles(key, draft.files);
         return true;
     } catch {
         // Quota exceeded. Reported to the caller so the UI can say persistence failed instead of
@@ -57,11 +67,65 @@ function write(key: string, draft: ThemeDraft): boolean {
     }
 }
 
+const FILES_PREFIX = 'tesserafin.themeStudio.files:';
+
+async function writeFiles(
+    key: string,
+    files: ThemePackageFiles
+): Promise<void> {
+    try {
+        if (Object.keys(files).length === 0) await idbDel(FILES_PREFIX + key);
+        else await idbSet(FILES_PREFIX + key, files);
+    } catch {
+        // IndexedDB can be unavailable (private modes, revoked storage): the draft is kept, its
+        // files are not, and validation will say which files are missing.
+    }
+}
+
+/**
+ * Loads the files stored for a draft and attaches them. Every file is re-sniffed: what comes back
+ * from storage is treated as untrusted as an import, and a file that no longer checks out is left
+ * out, for validation to report as missing.
+ */
+async function attachFiles(
+    key: string,
+    draft: ThemeDraft
+): Promise<ThemeDraft> {
+    let stored: unknown;
+    try {
+        stored = await idbGet(FILES_PREFIX + key);
+    } catch {
+        stored = undefined;
+    }
+    const files: Record<string, ReturnType<typeof toPackageFile>> = {};
+    if (stored && typeof stored === 'object') {
+        for (const [path, file] of Object.entries(
+            stored as Record<string, { bytes?: unknown }>
+        )) {
+            if (file?.bytes instanceof Uint8Array)
+                files[path] = toPackageFile(path, file.bytes);
+        }
+    }
+    return {
+        ...draft,
+        files: Object.fromEntries(
+            Object.entries(files).filter(([, file]) => !('message' in file))
+        ) as ThemePackageFiles
+    };
+}
+
 export const loadDraft = () => read(DRAFT_KEY);
+export const attachDraftFiles = (draft: ThemeDraft) =>
+    attachFiles(DRAFT_KEY, draft);
+export const attachAppliedFiles = (draft: ThemeDraft) =>
+    attachFiles(APPLIED_KEY, draft);
+export const attachCopyFiles = (key: string, draft: ThemeDraft) =>
+    attachFiles(key, draft);
 export const saveDraft = (draft: ThemeDraft) => write(DRAFT_KEY, draft);
 
 export function clearDraft(): void {
     safeStorage()?.removeItem(DRAFT_KEY);
+    void writeFiles(DRAFT_KEY, {});
 }
 
 export const loadAppliedDraft = () => read(APPLIED_KEY);
@@ -70,6 +134,7 @@ export const saveAppliedDraft = (draft: ThemeDraft) =>
 
 export function clearAppliedDraft(): void {
     safeStorage()?.removeItem(APPLIED_KEY);
+    void writeFiles(APPLIED_KEY, {});
 }
 
 // One record per copy so tabs saving different themes never replace each other's collection.
@@ -90,7 +155,9 @@ export function savedCopies() {
         for (let i = 0; i < storage.length; i++) {
             const key = storage.key(i);
             if (!key?.startsWith(COPY_PREFIX)) continue;
-            const result = parseDraft(storage.getItem(key) ?? '');
+            const result = parseDraft(storage.getItem(key) ?? '', {
+                deferFiles: true
+            });
             const savedAt = Number(key.slice(COPY_PREFIX.length).split('.')[0]);
             if (result.valid && Number.isFinite(savedAt))
                 copies.push({ key, draft: result.draft, savedAt });
@@ -105,6 +172,7 @@ export function deleteCopy(key: string) {
     if (!key.startsWith(COPY_PREFIX)) return false;
     try {
         window.localStorage.removeItem(key);
+        void writeFiles(key, {});
         return true;
     } catch {
         return false;

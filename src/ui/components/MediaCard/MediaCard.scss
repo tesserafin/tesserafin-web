@@ -86,6 +86,10 @@ button.rf-media-card:hover {
 }
 
 .rf-media-card__placeholder {
+    // The theme's placeholder artwork (RFC-0007 §7.3), when it ships one; the icon stays on top.
+    background-image: var(--rf-asset-placeholder-poster, none);
+    background-position: center;
+    background-size: cover;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -540,4 +544,9 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 // Hidden visually only: the card's accessible name already carries "Watched" / the count.
 .rf-media-card[data-rf-badges='hidden'] :is(.rf-media-card__played, .rf-media-card__count) {
     display: none;
+}
+
+// A landscape card takes the theme's landscape placeholder, then its poster one.
+.rf-media-card--backdrop .rf-media-card__placeholder {
+    background-image: var(--rf-asset-placeholder-backdrop, var(--rf-asset-placeholder-poster, none));
 }

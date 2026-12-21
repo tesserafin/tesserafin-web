@@ -141,14 +141,14 @@ describe('resolvePresentation — capability fallback', () => {
 describe('resolvePresentation — required capabilities', () => {
     it('refuses to activate a theme requiring an unimplemented capability', () => {
         const theme: PresentationInput = {
-            capabilities: { required: ['assets.roles'] }
+            capabilities: { required: ['assets.fonts'] }
         };
         const { activatable, missingRequired } = resolvePresentation(
             theme,
-            WEB_RENDERER_CAPABILITIES
+            WEB_RENDERER_CAPABILITIES.filter((c) => c !== 'assets.fonts')
         );
         expect(activatable).toBe(false);
-        expect(missingRequired).toEqual(['assets.roles']);
+        expect(missingRequired).toEqual(['assets.fonts']);
     });
 
     it('activates a theme whose required capabilities are all implemented', () => {
@@ -168,12 +168,12 @@ describe('resolvePresentation — required capabilities', () => {
 
     it('an optional capability the renderer lacks never blocks activation', () => {
         const theme: PresentationInput = {
-            capabilities: { optional: ['assets.roles'] },
+            capabilities: { optional: ['assets.fonts'] },
             presentation: { page: { library: { layout: 'shelf' } } }
         };
         const { activatable } = resolvePresentation(
             theme,
-            WEB_RENDERER_CAPABILITIES
+            WEB_RENDERER_CAPABILITIES.filter((c) => c !== 'assets.fonts')
         );
         expect(activatable).toBe(true);
     });

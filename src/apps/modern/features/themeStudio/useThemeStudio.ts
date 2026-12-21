@@ -13,6 +13,7 @@ import {
     type ThemeValidationIssue
 } from 'themes/platform';
 import { validateManifest } from 'themes/platform';
+import { validatePackage } from 'themes/platform/themePackage';
 import { validateTokens } from 'themes/platform/validateTokens';
 
 import { parseDraft, serialiseDraft, type ThemeDraft } from './draftFormat';
@@ -26,6 +27,8 @@ import {
     type DraftHistory
 } from './draftState';
 import {
+    attachAppliedFiles,
+    attachDraftFiles,
     clearAppliedDraft,
     clearDraft,
     loadAppliedDraft,
@@ -77,15 +80,36 @@ export function useThemeStudio(mode: 'light' | 'dark') {
 
     // Re-apply a previously applied draft on mount, so Apply survives a reload the way a theme
     // preference does. Explicit at the time it was chosen; restoring it is not a second decision.
+    // Its files come from IndexedDB, so the overlay goes on once they are back.
     useEffect(() => {
         const applied = loadAppliedDraft();
-        if (!applied) return;
-        applyLocalThemeOverlay(applied, mode);
-        setAppliedThemeId(applied.manifest.id);
+        if (!applied) return undefined;
+        let cancelled = false;
+        void attachAppliedFiles(applied).then((withFiles) => {
+            if (cancelled) return;
+            applyLocalThemeOverlay(withFiles, mode);
+            setAppliedThemeId(withFiles.manifest.id);
+        });
+        return () => {
+            cancelled = true;
+        };
     }, [mode]);
 
+    // The restored draft's files, likewise: attached once, outside the edit history.
+    const needsFiles = Boolean(draft && !draft.files);
     useEffect(() => {
-        if (!draft) return;
+        if (!needsFiles || !draft) return;
+        void attachDraftFiles(draft).then((withFiles) =>
+            dispatch({ type: 'attach-files', files: withFiles.files ?? {} })
+        );
+        // Once per restored draft: `needsFiles` turns false as soon as the files are attached.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [needsFiles]);
+
+    useEffect(() => {
+        // Not before its files are back: saving then would not lose them (`undefined` writes no
+        // files), but there is nothing new to save either.
+        if (!draft?.files) return;
         setPersistenceFailed(!saveDraft(draft));
     }, [draft]);
 
@@ -94,7 +118,15 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         const manifestResult = validateManifest(draft.manifest);
         return [
             ...(manifestResult.valid ? [] : manifestResult.issues),
-            ...validateTokens(draft.tokens)
+            ...validateTokens(draft.tokens),
+            ...(manifestResult.valid && draft.files
+                ? validatePackage(manifestResult.manifest, draft.files).map(
+                      (issue) => ({
+                          code: 'invalid-package' as const,
+                          ...issue
+                      })
+                  )
+                : [])
         ];
     }, [draft]);
 

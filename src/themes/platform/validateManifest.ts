@@ -34,7 +34,8 @@ export type ThemeValidationCode =
     | 'executable-surface'
     | 'incompatible-web-version'
     | 'invalid-text-slot'
-    | 'invalid-web-source';
+    | 'invalid-web-source'
+    | 'invalid-package';
 
 export interface ThemeValidationIssue {
     code: ThemeValidationCode;

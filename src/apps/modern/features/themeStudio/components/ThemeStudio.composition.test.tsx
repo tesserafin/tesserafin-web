@@ -17,6 +17,35 @@ import { ThemeStudio } from './ThemeStudio';
  * chain needs the app host, so it is replaced by the shipped English dictionary, interpolated the
  * way `translate` does.
  */
+/*
+ * The Web renderer binds every capability the contract defines, so "a required capability this
+ * renderer lacks" needs a renderer that lacks one: here, one without `assets.fonts`. Only the
+ * default renderer set changes; explicit sets pass through untouched.
+ */
+vi.mock('themes/platform/resolvePresentation', async (importOriginal) => {
+    const actual =
+        await importOriginal<
+            typeof import('themes/platform/resolvePresentation')
+        >();
+    const { WEB_RENDERER_CAPABILITIES } = await import(
+        'themes/platform/contract'
+    );
+    const withoutFonts = WEB_RENDERER_CAPABILITIES.filter(
+        (capability) => capability !== 'assets.fonts'
+    );
+    return {
+        ...actual,
+        isBoundByWebRenderer: (capability: string) =>
+            capability !== 'assets.fonts' &&
+            actual.isBoundByWebRenderer(capability as never),
+        resolvePresentation: (
+            ...[manifest, capabilities]: Parameters<
+                typeof actual.resolvePresentation
+            >
+        ) => actual.resolvePresentation(manifest, capabilities ?? withoutFonts)
+    };
+});
+
 vi.mock('lib/globalize', async () => {
     const dictionary = (await import('../../../../../strings/en-us.json'))
         .default as Record<string, string>;
@@ -282,7 +311,7 @@ describe('Theme Studio — a required capability this renderer lacks', () => {
         draft.manifest.capabilities = {
             required: [
                 ...(draft.manifest.capabilities?.required ?? []),
-                capability as 'assets.roles'
+                capability as 'assets.fonts'
             ]
         };
         window.localStorage.setItem(
@@ -298,16 +327,16 @@ describe('Theme Studio — a required capability this renderer lacks', () => {
          * `presentation.page.itemDetails` until #129 Step 2 bound that one; using a bound
          * capability here would make this test assert nothing.
          *
-         * `assets.roles` is the honest remaining choice: a theme's `assets` block names a
-         * package-relative path and there is no theme package, so nothing can resolve one.
+         * Theme packages then bound `assets.roles` and `assets.fonts`, leaving none: the mock at
+         * the top of this file stands in a renderer without `assets.fonts`.
          */
-        startDraftRequiring('assets.roles');
+        startDraftRequiring('assets.fonts');
         render();
 
         const alert = container.querySelector(
             '[data-testid="theme-studio-required-unsupported"]'
         );
-        expect(alert?.textContent).toContain('assets.roles');
+        expect(alert?.textContent).toContain('assets.fonts');
         expect(alert?.textContent).toContain('capabilities.optional');
 
         const apply = [...container.querySelectorAll('button')].find((button) =>

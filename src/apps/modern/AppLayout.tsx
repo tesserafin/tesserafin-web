@@ -74,6 +74,13 @@ export const Component = () => {
                     position: 'relative',
                     display: 'flex',
                     flexDirection: 'column',
+                    // The active theme's `backdrop` image (RFC-0007 §7.3), behind every page.
+                    // Unset without one, and on protected surfaces, where the renderer never
+                    // declares it.
+                    backgroundImage: 'var(--rf-asset-backdrop, none)',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundAttachment: 'fixed',
                     ...(header.anchor === 'fixed'
                         ? { height: '100%' }
                         : { minHeight: '100%' })

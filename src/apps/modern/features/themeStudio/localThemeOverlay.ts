@@ -32,12 +32,22 @@ import {
     saveAppliedPresentation
 } from 'themes/platform/localPresentationWrite';
 import { clearAppliedText, saveAppliedText } from 'themes/platform/localText';
+import {
+    EMPTY_PACKAGE,
+    type MountedPackage,
+    familiesOf,
+    fontTokensOf,
+    mountPackage
+} from 'themes/platform/packageRuntime';
 import { compileWebSource, localThemeScope } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
 import type { ThemeDraft } from './draftFormat';
 
 const STYLE_ELEMENT_ID = 'tesserafin-local-theme-overlay';
+
+/** The applied draft's package. One at a time, like the overlay itself. */
+let mountedPackage: MountedPackage = EMPTY_PACKAGE;
 const ROOT_ATTRIBUTE = 'data-rf-local-theme';
 
 /**
@@ -67,7 +77,9 @@ export function buildSourceCss(draft: ThemeDraft): string {
     const source = draft.manifest.renderers?.web?.source;
     const scope = localThemeScope(draft.manifest.id);
     if (source?.kind !== 'css' || !scope) return '';
-    const result = compileWebSource(source.css, scope);
+    const result = compileWebSource(source.css, scope, {
+        families: familiesOf(draft.manifest.id, draft.manifest, draft.files)
+    });
     return result.ok ? result.css : '';
 }
 
@@ -83,7 +95,20 @@ export function applyLocalThemeOverlay(
         (doc.getElementById(STYLE_ELEMENT_ID) as HTMLStyleElement | null) ??
         doc.createElement('style');
     style.id = STYLE_ELEMENT_ID;
-    style.textContent = buildOverlayCss(draft, mode);
+    // The package (images, fonts) is remounted with the overlay, and the previous one released.
+    mountedPackage.dispose();
+    const scope = localThemeScope(draft.manifest.id);
+    mountedPackage = scope
+        ? mountPackage(
+              draft.manifest.id,
+              draft.manifest,
+              draft.files,
+              scope,
+              fontTokensOf(toCustomProperties(draft.tokens, mode)),
+              doc
+          )
+        : EMPTY_PACKAGE;
+    style.textContent = buildOverlayCss(draft, mode) + mountedPackage.css;
     // Appended last so it wins over the generated theme stylesheet at equal specificity, and
     // re-appended on every apply so a later-loaded theme chunk cannot end up after it.
     doc.head.appendChild(style);
@@ -99,6 +124,8 @@ export function applyLocalThemeOverlay(
 /** Removes the overlay completely. The base theme is left exactly as it was. */
 export function clearLocalThemeOverlay(doc: Document = document): void {
     doc.getElementById(STYLE_ELEMENT_ID)?.remove();
+    mountedPackage.dispose();
+    mountedPackage = EMPTY_PACKAGE;
     doc.documentElement.removeAttribute(ROOT_ATTRIBUTE);
     // Cleared together with the stylesheet, so the tokens and the presentation can never describe
     // different themes.

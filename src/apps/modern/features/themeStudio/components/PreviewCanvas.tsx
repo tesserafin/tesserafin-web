@@ -1,4 +1,10 @@
-import React, { type FC, useCallback, useMemo, useState } from 'react';
+import React, {
+    type FC,
+    useCallback,
+    useEffect,
+    useMemo,
+    useState
+} from 'react';
 
 import { useSlotText } from 'hooks/useSlotText';
 
@@ -21,6 +27,12 @@ import {
     getProfileAttribute,
     resolveTokensForProfiles
 } from 'ui/tokens/profiles';
+import {
+    familiesOf,
+    fontTokensOf,
+    mountPackage,
+    rewriteFontStack
+} from 'themes/platform/packageRuntime';
 import { compileWebSource } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
@@ -101,10 +113,41 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
         [profile, reducedTransparency, reducedMotion]
     );
 
+    // The draft's fonts, under their registered names. None on the sign-in surface, which is
+    // protected in the real app: there the declared names resolve to nothing, as they do here.
+    const families = useMemo(
+        () =>
+            surface === 'login'
+                ? new Map<string, string>()
+                : familiesOf(draft.manifest.id, draft.manifest, draft.files),
+        [draft.manifest, draft.files, surface]
+    );
+
     const style = useMemo(() => {
         const resolved = resolveTokensForProfiles(draft.tokens, activeProfiles);
-        return toCustomProperties(resolved, mode) as React.CSSProperties;
-    }, [draft.tokens, activeProfiles, mode]);
+        const properties = toCustomProperties(resolved, mode);
+        for (const [name, stack] of Object.entries(fontTokensOf(properties))) {
+            properties[name] = rewriteFontStack(stack, families);
+        }
+        return properties as React.CSSProperties;
+    }, [draft.tokens, activeProfiles, mode, families]);
+
+    // The draft's images and fonts, mounted for the preview and released with it.
+    const [packageCss, setPackageCss] = useState('');
+    useEffect(() => {
+        if (surface === 'login') {
+            setPackageCss('');
+            return undefined;
+        }
+        const mounted = mountPackage(
+            draft.manifest.id,
+            draft.manifest,
+            draft.files,
+            PREVIEW_SCOPE
+        );
+        setPackageCss(mounted.css);
+        return () => mounted.dispose();
+    }, [draft.manifest, draft.files, surface]);
 
     /*
      * The recipe's own density, not a two-value approximation of it: `MediaShelf` speaks the full
@@ -150,9 +193,11 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
     const source = draft.manifest.renderers?.web?.source;
     const sourceCss = useMemo(() => {
         if (source?.kind !== 'css' || surface === 'login') return '';
-        const result = compileWebSource(source.css, PREVIEW_SCOPE);
+        const result = compileWebSource(source.css, PREVIEW_SCOPE, {
+            families
+        });
         return result.ok ? result.css : '';
-    }, [source, surface]);
+    }, [source, surface, families]);
 
     const libraryCards = PREVIEW_LIBRARY_ITEMS.map((item) => (
         <MediaCard
@@ -178,7 +223,9 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                 data-rf-studio-preview=''
                 data-testid='theme-studio-preview'
             >
-                {sourceCss && <style>{sourceCss}</style>}
+                {(sourceCss || packageCss) && (
+                    <style>{packageCss + sourceCss}</style>
+                )}
                 <nav
                     className={`rf-studio-preview__nav rf-studio-preview__nav--${presentation.navigation.shell}`}
                     aria-label='Preview navigation'

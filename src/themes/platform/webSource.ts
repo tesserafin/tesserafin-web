@@ -38,6 +38,7 @@
  */
 
 import { PROTECTED_ATTRIBUTE } from './protectedSurface';
+import { rewriteFontStack } from './themePackage';
 
 export { PROTECTED_ATTRIBUTE };
 
@@ -310,9 +311,10 @@ interface CompiledSelectors {
  */
 export function compileWebSource(
     source: string,
-    scope: string
+    scope: string,
+    { families = new Map() }: { families?: ReadonlyMap<string, string> } = {}
 ): WebSourceCompilation {
-    return new Compiler(source, scope).run();
+    return new Compiler(source, scope, families).run();
 }
 
 /** The scope of an applied local draft. `null` when the id could not be a manifest id. */
@@ -371,7 +373,8 @@ class Compiler {
 
     constructor(
         private readonly source: string,
-        private readonly scope: string
+        private readonly scope: string,
+        private readonly families: ReadonlyMap<string, string>
     ) {
         this.motionScope = `${scope}:not([data-rf-reduced-motion])`;
     }
@@ -718,6 +721,10 @@ class Compiler {
             }
             if (name.startsWith('animation'))
                 value = this.renameKeyframes(value);
+            // A theme font is named by its declared family and registered under the theme's own
+            // name (`packageRuntime.ts`): the compiler points the one at the other.
+            if (name === 'font-family')
+                value = rewriteFontStack(value, this.families);
             (name.startsWith('animation') || name.startsWith('transition')
                 ? motion
                 : main

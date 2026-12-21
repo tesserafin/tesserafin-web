@@ -94,13 +94,17 @@ describe('Theme Studio — the whole path', () => {
         ).toBeNull();
     });
 
-    it('opens a saved Cinéma copy without changing the active theme', () => {
+    it('opens a saved Cinéma copy without changing the active theme', async () => {
         render();
         clickButtonLabelled('Copy Cinéma');
         expect(container.textContent).toContain('palette contrast checks pass');
         clickButtonLabelled('Save a copy and close');
         expect(findButton('Copy Tesserafin Édition')).toBeDefined();
         clickButtonLabelled('Open My theme');
+        // Opening reads the copy's files from IndexedDB first.
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
         expect(
             container
                 .querySelector('[data-testid="theme-studio-preview"]')

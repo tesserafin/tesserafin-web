@@ -85,6 +85,25 @@
                 "lowPower": { "$ref": "#/$defs/tokensPartial" }
             }
         },
+        "fonts": {
+            "type": "array",
+            "description": "Font files the theme ships (RFC-0007 §7.3). Each entry names a WOFF2 file in the package by its package-relative path, like an asset role. A renderer registers them under a name of its own, only for the active theme and never on a protected surface, and maps the declared family to it wherever the theme's typography tokens or CSS name it. At most eight entries; the package validator enforces the count and the file types.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["family", "file"],
+                "properties": {
+                    "family": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9 -]{0,39}$",
+                        "description": "The family name the theme's tokens and CSS use, e.g. \"Newsreader\"."
+                    },
+                    "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+                    "style": { "enum": ["normal", "italic"] },
+                    "file": { "$ref": "#/$defs/assetPath" }
+                }
+            }
+        },
         "assets": {
             "type": "object",
             "description": "Asset ROLES (RFC-0007 §4.5). A role maps to a package-relative path, never to a URL: the pattern forbids ':' and '//', so 'https://…', 'data:…' and 'javascript:…' are all unrepresentable. A renderer that has no asset for a role falls back to the built-in asset for that role.",
@@ -311,6 +330,7 @@
                 "tokens.core",
                 "tokens.profiles",
                 "assets.roles",
+                "assets.fonts",
                 "presentation.surface",
                 "presentation.mediaCard",
                 "presentation.navigation",

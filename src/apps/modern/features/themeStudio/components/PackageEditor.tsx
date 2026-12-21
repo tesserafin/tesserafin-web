@@ -1,0 +1,247 @@
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import React, { type FC, useState } from 'react';
+
+import type {
+    ThemeAssetRole,
+    ThemeFont,
+    ThemeManifest
+} from 'themes/platform/contract';
+import {
+    BOUND_ASSET_ROLES,
+    PACKAGE_LIMITS,
+    type ThemePackageFile,
+    assetProperty,
+    describeFont,
+    toPackageFile
+} from 'themes/platform/themePackage';
+
+const ROLE_LABELS: Record<ThemeAssetRole, string> = {
+    logo: 'Logo',
+    wordmark: 'Wordmark',
+    monogram: 'Monogram',
+    favicon: 'Favicon',
+    backdrop: 'Page backdrop',
+    loginBackdrop: 'Sign-in backdrop',
+    placeholderPoster: 'Placeholder poster',
+    placeholderBackdrop: 'Placeholder backdrop'
+};
+
+const FAMILY_PATTERN = /^[A-Za-z][A-Za-z0-9 -]{0,39}$/;
+const WEIGHTS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+
+/** Reads a picked file into a checked package file. Its type comes from its bytes, never its name. */
+async function readPicked(
+    input: HTMLInputElement,
+    path: string
+): Promise<ThemePackageFile | string> {
+    const picked = input.files?.[0];
+    input.value = '';
+    if (!picked) return 'No file was picked.';
+    const checked = toPackageFile(
+        path,
+        new Uint8Array(await picked.arrayBuffer())
+    );
+    return 'message' in checked ? checked.message : checked;
+}
+
+/**
+ * The theme package's files (RFC-0007 §7.3): an image per asset role, a WOFF2 per font. Each file
+ * is checked on the way in by the same validator the importer and the renderer use.
+ */
+export const PackageEditor: FC<{
+    manifest: ThemeManifest;
+    onAsset: (role: ThemeAssetRole, file: ThemePackageFile | null) => void;
+    onAddFont: (font: Omit<ThemeFont, 'file'>, file: ThemePackageFile) => void;
+    onRemoveFont: (index: number) => void;
+}> = ({ manifest, onAsset, onAddFont, onRemoveFont }) => {
+    const [error, setError] = useState<string | null>(null);
+    const [family, setFamily] = useState('');
+    const [weight, setWeight] = useState(400);
+    const [style, setStyle] = useState<'normal' | 'italic'>('normal');
+    const fonts = manifest.fonts ?? [];
+    const familyValid = FAMILY_PATTERN.test(family);
+
+    return (
+        <Stack spacing={2} data-testid='theme-studio-package'>
+            <Typography variant='h6' component='h3'>
+                Images and fonts
+            </Typography>
+            <Typography variant='body2' color='text.secondary'>
+                PNG, JPEG, WebP or AVIF images up to{' '}
+                {PACKAGE_LIMITS.imageBytes / 1024 / 1024} MB, WOFF2 fonts up to{' '}
+                {PACKAGE_LIMITS.fontBytes / 1024} KB. They stay on this device
+                and travel inside an exported draft; the copy saved to your
+                account keeps neither. They never appear on sign-in, passkeys,
+                the dashboard or the Studio itself.
+            </Typography>
+            {error && (
+                <Alert severity='error' onClose={() => setError(null)}>
+                    {error}
+                </Alert>
+            )}
+
+            {BOUND_ASSET_ROLES.map((role) => {
+                const path = manifest.assets?.[role];
+                return (
+                    <Stack
+                        key={role}
+                        direction='row'
+                        spacing={1}
+                        sx={{ alignItems: 'center' }}
+                        data-testid={`theme-studio-asset-${role}`}
+                    >
+                        <Typography sx={{ minWidth: '12rem' }}>
+                            {ROLE_LABELS[role]}
+                        </Typography>
+                        <Typography
+                            variant='body2'
+                            color='text.secondary'
+                            sx={{ flex: 1, fontFamily: 'monospace' }}
+                        >
+                            {path ? `var(${assetProperty(role)})` : 'None'}
+                        </Typography>
+                        <Button
+                            component='label'
+                            size='small'
+                            variant='outlined'
+                        >
+                            {path ? 'Replace' : 'Choose'}
+                            <input
+                                hidden
+                                type='file'
+                                accept='image/png,image/jpeg,image/webp,image/avif'
+                                onChange={async (event) => {
+                                    const file = await readPicked(
+                                        event.currentTarget,
+                                        `assets/${role}`
+                                    );
+                                    if (typeof file === 'string')
+                                        return setError(file);
+                                    if (!file.mime.startsWith('image/')) {
+                                        return setError(
+                                            'This role takes an image, not a font.'
+                                        );
+                                    }
+                                    setError(null);
+                                    onAsset(role, file);
+                                }}
+                            />
+                        </Button>
+                        {path && (
+                            <Button
+                                size='small'
+                                onClick={() => onAsset(role, null)}
+                            >
+                                Remove
+                            </Button>
+                        )}
+                    </Stack>
+                );
+            })}
+
+            <Typography variant='subtitle1' component='h4'>
+                Fonts
+            </Typography>
+            <Typography variant='body2' color='text.secondary'>
+                Name a family here, then use that name in a typography token or
+                in the theme CSS. Keep a fallback after it: where the theme font
+                does not apply, the next family in the stack does.
+            </Typography>
+            {fonts.map((font, index) => (
+                <Stack
+                    key={font.file}
+                    direction='row'
+                    spacing={1}
+                    sx={{ alignItems: 'center' }}
+                >
+                    <Typography sx={{ flex: 1 }}>
+                        {describeFont(font)}
+                    </Typography>
+                    <Button size='small' onClick={() => onRemoveFont(index)}>
+                        Remove
+                    </Button>
+                </Stack>
+            ))}
+            {fonts.length < PACKAGE_LIMITS.fonts && (
+                <Stack
+                    direction='row'
+                    spacing={1}
+                    sx={{ alignItems: 'flex-start' }}
+                >
+                    <TextField
+                        size='small'
+                        label='Family'
+                        value={family}
+                        error={family !== '' && !familyValid}
+                        helperText={
+                            family !== '' && !familyValid
+                                ? 'Letters, digits, spaces and hyphens, starting with a letter.'
+                                : ' '
+                        }
+                        onChange={(event) => setFamily(event.target.value)}
+                    />
+                    <TextField
+                        select
+                        size='small'
+                        label='Weight'
+                        value={weight}
+                        onChange={(event) =>
+                            setWeight(Number(event.target.value))
+                        }
+                    >
+                        {WEIGHTS.map((w) => (
+                            <MenuItem key={w} value={w}>
+                                {w}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+                    <TextField
+                        select
+                        size='small'
+                        label='Style'
+                        value={style}
+                        onChange={(event) =>
+                            setStyle(event.target.value as 'normal' | 'italic')
+                        }
+                    >
+                        <MenuItem value='normal'>Normal</MenuItem>
+                        <MenuItem value='italic'>Italic</MenuItem>
+                    </TextField>
+                    <Button
+                        component='label'
+                        variant='outlined'
+                        disabled={!familyValid}
+                    >
+                        Add WOFF2
+                        <input
+                            hidden
+                            type='file'
+                            accept='.woff2,font/woff2'
+                            onChange={async (event) => {
+                                const file = await readPicked(
+                                    event.currentTarget,
+                                    'fonts/font'
+                                );
+                                if (typeof file === 'string')
+                                    return setError(file);
+                                if (file.mime !== 'font/woff2') {
+                                    return setError(
+                                        'A font must be a WOFF2 file.'
+                                    );
+                                }
+                                setError(null);
+                                onAddFont({ family, weight, style }, file);
+                                setFamily('');
+                            }}
+                        />
+                    </Button>
+                </Stack>
+            )}
+        </Stack>
+    );
+};
