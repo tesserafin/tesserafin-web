@@ -27,8 +27,8 @@
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
 
     &:focus-visible {
-        outline: 2px solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: 2px;
+        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
+        outline-offset: var(--rf-focus-offset, 2px);
     }
 
     &:disabled {

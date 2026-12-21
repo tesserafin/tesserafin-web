@@ -53,7 +53,16 @@ const COLOR_KEYS = [
     'warning',
     'success',
     'focus',
-    'divider'
+    'divider',
+    'info',
+    'onAccent',
+    'scrim',
+    'progressTrack',
+    'progressFill',
+    'scrollbarThumb',
+    'scrollbarTrack',
+    'osdBackground',
+    'osdText'
 ];
 const FONT_SIZE_KEYS = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'];
 const FONT_WEIGHT_KEYS = ['regular', 'medium', 'bold'];
@@ -63,6 +72,16 @@ const ELEVATION_KEYS = ['level0', 'level1', 'level2', 'level3'];
 const DURATION_KEYS = ['fast', 'normal', 'slow'];
 const EASING_KEYS = ['standard', 'decelerate', 'accelerate'];
 const BLUR_KEYS = ['sm', 'md', 'lg'];
+const LINE_HEIGHT_KEYS = ['tight', 'normal', 'loose'];
+const FOCUS_KEYS = ['width', 'offset'];
+const SIZE_KEYS = [
+    'shelfItemWidth',
+    'gridItemMinWidth',
+    'progressBar',
+    'heroMaxHeight',
+    'heroViewportHeight'
+];
+const EFFECT_KEYS = ['ambientBrightness', 'ambientSaturation'];
 
 function readJson(path) {
     return JSON.parse(readFileSync(path, 'utf8'));
@@ -142,6 +161,12 @@ function sharedVarLines(tokens) {
             )
         );
     }
+    lines.push(
+        cssVarLine(
+            'typography-font-family-serif',
+            tokens.typography.fontFamily.serif
+        )
+    );
     for (const key of FONT_SIZE_KEYS) {
         lines.push(
             cssVarLine(
@@ -155,6 +180,14 @@ function sharedVarLines(tokens) {
             cssVarLine(
                 `typography-font-weight-${key}`,
                 tokens.typography.fontWeight[key]
+            )
+        );
+    }
+    for (const key of LINE_HEIGHT_KEYS) {
+        lines.push(
+            cssVarLine(
+                `typography-line-height-${key}`,
+                tokens.typography.lineHeight[key]
             )
         );
     }
@@ -175,6 +208,17 @@ function sharedVarLines(tokens) {
     for (const key of EASING_KEYS) {
         lines.push(
             cssVarLine(`motion-easing-${key}`, tokens.motion.easing[key])
+        );
+    }
+    for (const key of FOCUS_KEYS) {
+        lines.push(cssVarLine(`focus-${toKebabCase(key)}`, tokens.focus[key]));
+    }
+    for (const key of SIZE_KEYS) {
+        lines.push(cssVarLine(`size-${toKebabCase(key)}`, tokens.size[key]));
+    }
+    for (const key of EFFECT_KEYS) {
+        lines.push(
+            cssVarLine(`effect-${toKebabCase(key)}`, tokens.effect[key])
         );
     }
     lines.push(cssVarLine('density', tokens.density));

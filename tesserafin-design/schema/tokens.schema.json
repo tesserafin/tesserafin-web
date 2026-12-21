@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "urn:tesserafin-design:schema:tokens",
     "title": "Tesserafin design tokens",
-    "description": "Universal design tokens (RFC-0007 §4.4): color (per mode), typography, shape, spacing, elevation, motion, density, blur. One tokens.json per theme directory under tesserafin-design/themes/<id>/, generated per platform — src/ui/tokens/<id>.css and .ts are the Web renderer's output. Theme Platform v2 did not change the token vocabulary — no group, key or leaf constraint moved — so Classic and Glass migrate without losing a single token. The only token VALUES that changed are the three `focus` colours, which failed WCAG 2.2 SC 1.4.11 as focus indicators; see RFC-0007 §6.4.",
+    "description": "Universal design tokens (RFC-0007 §4.4): color (per mode), typography, shape, spacing, elevation, motion, density, blur, focus, size, effect. One tokens.json per theme directory under tesserafin-design/themes/<id>/, generated per platform — src/ui/tokens/<id>.css and .ts are the Web renderer's output. Theme Platform v2 did not change the token vocabulary — no group, key or leaf constraint moved — so Classic and Glass migrate without losing a single token. The only token VALUES that changed are the three `focus` colours, which failed WCAG 2.2 SC 1.4.11 as focus indicators; see RFC-0007 §6.4.",
     "type": "object",
     "additionalProperties": false,
     "required": [
@@ -13,7 +13,10 @@
         "elevation",
         "motion",
         "density",
-        "blur"
+        "blur",
+        "focus",
+        "size",
+        "effect"
     ],
     "properties": {
         "color": {
@@ -29,15 +32,16 @@
         "typography": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["fontFamily", "fontSize", "fontWeight"],
+            "required": ["fontFamily", "fontSize", "fontWeight", "lineHeight"],
             "properties": {
                 "fontFamily": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["base"],
+                    "required": ["base", "serif"],
                     "properties": {
                         "base": { "type": "string", "minLength": 1 },
-                        "mono": { "type": "string", "minLength": 1 }
+                        "mono": { "type": "string", "minLength": 1 },
+                        "serif": { "type": "string", "minLength": 1 }
                     }
                 },
                 "fontSize": {
@@ -53,6 +57,16 @@
                         "maximum": 900
                     },
                     "required": ["regular", "medium", "bold"]
+                },
+                "lineHeight": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["tight", "normal", "loose"],
+                    "properties": {
+                        "tight": { "$ref": "#/$defs/cssNumber" },
+                        "normal": { "$ref": "#/$defs/cssNumber" },
+                        "loose": { "$ref": "#/$defs/cssNumber" }
+                    }
                 }
             }
         },
@@ -107,6 +121,54 @@
             "type": "object",
             "additionalProperties": { "$ref": "#/$defs/cssLength" },
             "required": ["sm", "md", "lg"]
+        },
+        "focus": {
+            "type": "object",
+            "description": "The keyboard and remote focus ring: `outline: <width> solid var(--rf-color-focus)` at `outline-offset: <offset>`. Inset rings (negative offsets) keep their own geometry.",
+            "additionalProperties": false,
+            "required": ["width", "offset"],
+            "properties": {
+                "width": { "$ref": "#/$defs/cssLength" },
+                "offset": { "$ref": "#/$defs/cssLength" }
+            }
+        },
+        "size": {
+            "type": "object",
+            "description": "Component dimensions that used to be hard-coded in the Web stylesheets. Compact densities scale shelf and grid widths from these.",
+            "additionalProperties": false,
+            "required": [
+                "shelfItemWidth",
+                "gridItemMinWidth",
+                "progressBar",
+                "heroMaxHeight",
+                "heroViewportHeight"
+            ],
+            "properties": {
+                "shelfItemWidth": { "$ref": "#/$defs/cssLength" },
+                "gridItemMinWidth": { "$ref": "#/$defs/cssLength" },
+                "progressBar": { "$ref": "#/$defs/cssLength" },
+                "heroMaxHeight": { "$ref": "#/$defs/cssLength" },
+                "heroViewportHeight": {
+                    "type": "integer",
+                    "description": "Share of the viewport height the Home hero may take, in percent; heroMaxHeight caps it.",
+                    "minimum": 20,
+                    "maximum": 100
+                }
+            }
+        },
+        "effect": {
+            "type": "object",
+            "description": "Ambient backdrop treatment: CSS filter factors where 1 leaves the artwork unchanged.",
+            "additionalProperties": false,
+            "required": ["ambientBrightness", "ambientSaturation"],
+            "properties": {
+                "ambientBrightness": { "$ref": "#/$defs/ratio" },
+                "ambientSaturation": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 2
+                }
+            }
         }
     },
     "$defs": {
@@ -126,7 +188,16 @@
                 "warning",
                 "success",
                 "focus",
-                "divider"
+                "divider",
+                "info",
+                "onAccent",
+                "scrim",
+                "progressTrack",
+                "progressFill",
+                "scrollbarThumb",
+                "scrollbarTrack",
+                "osdBackground",
+                "osdText"
             ],
             "properties": {
                 "background": { "$ref": "#/$defs/colorValue" },
@@ -141,7 +212,16 @@
                 "warning": { "$ref": "#/$defs/colorValue" },
                 "success": { "$ref": "#/$defs/colorValue" },
                 "focus": { "$ref": "#/$defs/colorValue" },
-                "divider": { "$ref": "#/$defs/colorValue" }
+                "divider": { "$ref": "#/$defs/colorValue" },
+                "info": { "$ref": "#/$defs/colorValue" },
+                "onAccent": { "$ref": "#/$defs/colorValue" },
+                "scrim": { "$ref": "#/$defs/colorValue" },
+                "progressTrack": { "$ref": "#/$defs/colorValue" },
+                "progressFill": { "$ref": "#/$defs/colorValue" },
+                "scrollbarThumb": { "$ref": "#/$defs/colorValue" },
+                "scrollbarTrack": { "$ref": "#/$defs/colorValue" },
+                "osdBackground": { "$ref": "#/$defs/colorValue" },
+                "osdText": { "$ref": "#/$defs/colorValue" }
             }
         },
         "colorValue": {
@@ -152,6 +232,16 @@
             "type": "string",
             "description": "A CSS length with a unit, or the bare unitless zero (\"0\") that stylelint's length-zero-no-unit rule requires.",
             "pattern": "^0$|^-?\\d*\\.?\\d+(px|em|rem|%)$"
+        },
+        "cssNumber": {
+            "type": "string",
+            "description": "A unitless CSS number, e.g. a line height.",
+            "pattern": "^\\d*\\.?\\d+$"
+        },
+        "ratio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
         },
         "cssDuration": {
             "type": "string",

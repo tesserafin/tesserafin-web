@@ -6,7 +6,7 @@
 .rf-media-grid {
     display: grid;
     align-items: start;
-    grid-template-columns: repeat(auto-fill, minmax(var(--rf-media-grid-min-item-width, 160px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--rf-media-grid-min-item-width, var(--rf-size-grid-item-min-width, 160px)), 1fr));
 }
 
 /*
@@ -31,7 +31,7 @@
     grid-template-columns:
         repeat(
             auto-fill,
-            minmax(min(calc(var(--rf-media-grid-min-item-width, 160px) * var(--rf-media-grid-scale, 1)), 100%), 1fr)
+            minmax(min(calc(var(--rf-media-grid-min-item-width, var(--rf-size-grid-item-min-width, 160px)) * var(--rf-media-grid-scale, 1)), 100%), 1fr)
         );
 }
 
@@ -48,13 +48,13 @@
  */
 .rf-media-grid--compact {
     gap: var(--rf-spacing-sm, 8px);
-    grid-template-columns: repeat(auto-fill, minmax(var(--rf-media-grid-min-item-width, 120px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--rf-media-grid-min-item-width, calc(var(--rf-size-grid-item-min-width, 160px) * 0.75)), 1fr));
 }
 
 .rf-media-grid--compact[data-rf-grid-size] {
     grid-template-columns:
         repeat(
             auto-fill,
-            minmax(min(calc(var(--rf-media-grid-min-item-width, 120px) * var(--rf-media-grid-scale, 1)), 100%), 1fr)
+            minmax(min(calc(var(--rf-media-grid-min-item-width, calc(var(--rf-size-grid-item-min-width, 160px) * 0.75)) * var(--rf-media-grid-scale, 1)), 100%), 1fr)
         );
 }

@@ -581,8 +581,12 @@
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
-                        "light": { "$ref": "#/$defs/colorGroupPartial" },
-                        "dark": { "$ref": "#/$defs/colorGroupPartial" }
+                        "light": {
+                            "$ref": "#/$defs/colorGroupPartial"
+                        },
+                        "dark": {
+                            "$ref": "#/$defs/colorGroupPartial"
+                        }
                     }
                 },
                 "typography": {
@@ -593,8 +597,18 @@
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
-                                "base": { "type": "string", "minLength": 1 },
-                                "mono": { "type": "string", "minLength": 1 }
+                                "base": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "mono": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "serif": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
                             }
                         },
                         "fontSize": {
@@ -609,6 +623,21 @@
                                 "type": "integer",
                                 "minimum": 100,
                                 "maximum": 900
+                            }
+                        },
+                        "lineHeight": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "tight": {
+                                    "$ref": "#/$defs/cssNumber"
+                                },
+                                "normal": {
+                                    "$ref": "#/$defs/cssNumber"
+                                },
+                                "loose": {
+                                    "$ref": "#/$defs/cssNumber"
+                                }
                             }
                         }
                     }
@@ -627,11 +656,16 @@
                 },
                 "spacing": {
                     "type": "object",
-                    "additionalProperties": { "$ref": "#/$defs/cssLength" }
+                    "additionalProperties": {
+                        "$ref": "#/$defs/cssLength"
+                    }
                 },
                 "elevation": {
                     "type": "object",
-                    "additionalProperties": { "type": "string", "minLength": 1 }
+                    "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                    }
                 },
                 "motion": {
                     "type": "object",
@@ -658,7 +692,58 @@
                 },
                 "blur": {
                     "type": "object",
-                    "additionalProperties": { "$ref": "#/$defs/cssLength" }
+                    "additionalProperties": {
+                        "$ref": "#/$defs/cssLength"
+                    }
+                },
+                "focus": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "width": {
+                            "$ref": "#/$defs/cssLength"
+                        },
+                        "offset": {
+                            "$ref": "#/$defs/cssLength"
+                        }
+                    }
+                },
+                "size": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "shelfItemWidth": {
+                            "$ref": "#/$defs/cssLength"
+                        },
+                        "gridItemMinWidth": {
+                            "$ref": "#/$defs/cssLength"
+                        },
+                        "progressBar": {
+                            "$ref": "#/$defs/cssLength"
+                        },
+                        "heroMaxHeight": {
+                            "$ref": "#/$defs/cssLength"
+                        },
+                        "heroViewportHeight": {
+                            "type": "integer",
+                            "minimum": 20,
+                            "maximum": 100
+                        }
+                    }
+                },
+                "effect": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "ambientBrightness": {
+                            "$ref": "#/$defs/ratio"
+                        },
+                        "ambientSaturation": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 2
+                        }
+                    }
                 }
             }
         },
@@ -666,20 +751,83 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "background": { "$ref": "#/$defs/colorValue" },
-                "surface": { "$ref": "#/$defs/colorValue" },
-                "surfaceVariant": { "$ref": "#/$defs/colorValue" },
-                "text": { "$ref": "#/$defs/colorValue" },
-                "textMuted": { "$ref": "#/$defs/colorValue" },
-                "primary": { "$ref": "#/$defs/colorValue" },
-                "onPrimary": { "$ref": "#/$defs/colorValue" },
-                "accent": { "$ref": "#/$defs/colorValue" },
-                "error": { "$ref": "#/$defs/colorValue" },
-                "warning": { "$ref": "#/$defs/colorValue" },
-                "success": { "$ref": "#/$defs/colorValue" },
-                "focus": { "$ref": "#/$defs/colorValue" },
-                "divider": { "$ref": "#/$defs/colorValue" }
+                "background": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "surface": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "surfaceVariant": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "text": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "textMuted": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "primary": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "onPrimary": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "accent": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "error": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "warning": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "success": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "focus": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "divider": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "info": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "onAccent": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "scrim": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "progressTrack": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "progressFill": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "scrollbarThumb": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "scrollbarTrack": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "osdBackground": {
+                    "$ref": "#/$defs/colorValue"
+                },
+                "osdText": {
+                    "$ref": "#/$defs/colorValue"
+                }
             }
+        },
+        "cssNumber": {
+            "type": "string",
+            "description": "A unitless CSS number, e.g. a line height.",
+            "pattern": "^\\d*\\.?\\d+$"
+        },
+        "ratio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
         },
         "colorValue": {
             "type": "string",

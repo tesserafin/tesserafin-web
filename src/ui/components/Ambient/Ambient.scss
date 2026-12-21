@@ -19,7 +19,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: blur(var(--rf-blur-lg, 28px)) brightness(0.3);
+    filter: blur(var(--rf-blur-lg, 28px)) brightness(var(--rf-effect-ambient-brightness, 0.3)) saturate(var(--rf-effect-ambient-saturation, 1));
     transform: scale(1.1);
     pointer-events: none;
 

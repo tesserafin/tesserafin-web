@@ -49,7 +49,7 @@ $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
 
 * {
     scrollbar-width: thin;
-    scrollbar-color: #3b3b3b #202020;
+    scrollbar-color: var(--rf-color-scrollbar-thumb, #3b3b3b) var(--rf-color-scrollbar-track, #202020);
 }
 
 .skinHeader,
@@ -503,7 +503,7 @@ a[data-role="button"],
 }
 
 ::-webkit-scrollbar-track-piece {
-    background-color: #3b3b3b;
+    background-color: var(--rf-color-scrollbar-track, #3b3b3b);
 }
 
 .layout-desktop ::-webkit-scrollbar,
@@ -515,7 +515,7 @@ a[data-role="button"],
 ::-webkit-scrollbar-thumb:horizontal,
 ::-webkit-scrollbar-thumb:vertical {
     border-radius: 2px;
-    background: center no-repeat #888;
+    background: center no-repeat var(--rf-color-scrollbar-thumb, #888);
 }
 
 .timeslotHeaders-desktop::-webkit-scrollbar {

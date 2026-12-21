@@ -23,6 +23,17 @@ export interface TesserafinColorGroup {
     success: string;
     focus: string;
     divider: string;
+    info: string;
+    onAccent: string;
+    /** Darkening layer laid over artwork so text stays legible; carries its own alpha. */
+    scrim: string;
+    progressTrack: string;
+    progressFill: string;
+    scrollbarThumb: string;
+    scrollbarTrack: string;
+    /** Player overlay gradient colour; its alpha is the gradient's strength. */
+    osdBackground: string;
+    osdText: string;
 }
 
 export interface TesserafinColorTokens {
@@ -39,6 +50,7 @@ export interface TesserafinTypographyTokens {
     fontFamily: {
         base: string;
         mono?: string;
+        serif: string;
     };
     fontSize: {
         xs: string;
@@ -52,6 +64,12 @@ export interface TesserafinTypographyTokens {
         regular: number;
         medium: number;
         bold: number;
+    };
+    /** Unitless CSS line heights, as strings (`"1.5"`). */
+    lineHeight: {
+        tight: string;
+        normal: string;
+        loose: string;
     };
 }
 
@@ -101,6 +119,27 @@ export interface TesserafinBlurTokens {
     lg: string;
 }
 
+/** The focus ring every focusable surface draws. */
+export interface TesserafinFocusTokens {
+    width: string;
+    offset: string;
+}
+
+export interface TesserafinSizeTokens {
+    shelfItemWidth: string;
+    gridItemMinWidth: string;
+    progressBar: string;
+    heroMaxHeight: string;
+    /** Percent of the viewport height the Home hero may take (20–100). */
+    heroViewportHeight: number;
+}
+
+/** CSS filter factors applied to the ambient backdrop; 1 leaves the artwork unchanged. */
+export interface TesserafinEffectTokens {
+    ambientBrightness: number;
+    ambientSaturation: number;
+}
+
 /** Full token set for one theme, matching `tesserafin-design/schema/tokens.schema.json`. */
 export interface TesserafinTokens {
     color: TesserafinColorTokens;
@@ -111,4 +150,7 @@ export interface TesserafinTokens {
     motion: TesserafinMotionTokens;
     density: TesserafinDensity;
     blur: TesserafinBlurTokens;
+    focus: TesserafinFocusTokens;
+    size: TesserafinSizeTokens;
+    effect: TesserafinEffectTokens;
 }

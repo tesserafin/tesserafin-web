@@ -67,6 +67,29 @@ describe('generate-web-tokens.mjs', () => {
             `--rf-motion-duration-fast: ${tokens.motion.duration.fast};`
         );
         expect(css).toContain(`--rf-density: ${tokens.density};`);
+        // The groups added for the hard-coded visuals (focus ring, component sizes, backdrop
+        // effects, serif family, line heights and the overlay colour roles).
+        expect(css).toContain(`--rf-focus-width: ${tokens.focus.width};`);
+        expect(css).toContain(`--rf-focus-offset: ${tokens.focus.offset};`);
+        expect(css).toContain(
+            `--rf-size-shelf-item-width: ${tokens.size.shelfItemWidth};`
+        );
+        expect(css).toContain(
+            `--rf-size-hero-viewport-height: ${tokens.size.heroViewportHeight};`
+        );
+        expect(css).toContain(
+            `--rf-effect-ambient-brightness: ${tokens.effect.ambientBrightness};`
+        );
+        expect(css).toContain(
+            `--rf-typography-line-height-normal: ${tokens.typography.lineHeight.normal};`
+        );
+        expect(css).toContain('--rf-typography-font-family-serif: ');
+        expect(css).toContain(
+            `--rf-color-osd-background: ${tokens.color.dark.osdBackground};`
+        );
+        expect(css).toContain(
+            `--rf-color-scrollbar-thumb: ${tokens.color.dark.scrollbarThumb};`
+        );
         // Light-mode override block only redeclares the color group, not shared tokens.
         expect(css).toContain(
             `--rf-color-background: ${tokens.color.light.background};`

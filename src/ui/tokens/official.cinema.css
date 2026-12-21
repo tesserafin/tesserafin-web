@@ -13,6 +13,7 @@
 [data-rf-theme="official.cinema"] {
     --rf-typography-font-family-base: "Helvetica Neue", Arial, sans-serif;
     --rf-typography-font-family-mono: ui-monospace, monospace;
+    --rf-typography-font-family-serif: Georgia, "Noto Serif", serif;
     --rf-typography-font-size-xs: 0.72rem;
     --rf-typography-font-size-sm: 0.82rem;
     --rf-typography-font-size-md: 1rem;
@@ -22,6 +23,9 @@
     --rf-typography-font-weight-regular: 400;
     --rf-typography-font-weight-medium: 500;
     --rf-typography-font-weight-bold: 700;
+    --rf-typography-line-height-tight: 1.2;
+    --rf-typography-line-height-normal: 1.5;
+    --rf-typography-line-height-loose: 1.75;
     --rf-shape-radius-sm: 3px;
     --rf-shape-radius-md: 4px;
     --rf-shape-radius-lg: 6px;
@@ -41,6 +45,15 @@
     --rf-motion-easing-standard: cubic-bezier(0.87, 0, 0.13, 1);
     --rf-motion-easing-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
     --rf-motion-easing-accelerate: cubic-bezier(0.7, 0, 0.84, 0);
+    --rf-focus-width: 2px;
+    --rf-focus-offset: 2px;
+    --rf-size-shelf-item-width: 260px;
+    --rf-size-grid-item-min-width: 160px;
+    --rf-size-progress-bar: 4px;
+    --rf-size-hero-max-height: 34rem;
+    --rf-size-hero-viewport-height: 55;
+    --rf-effect-ambient-brightness: 0.3;
+    --rf-effect-ambient-saturation: 1;
     --rf-density: comfortable;
     --rf-blur-sm: 0;
     --rf-backdrop-filter-sm: none;
@@ -61,4 +74,13 @@
     --rf-color-success: #69dc96;
     --rf-color-focus: #fff;
     --rf-color-divider: rgba(255, 255, 255, 0.22);
+    --rf-color-info: #6cb4ff;
+    --rf-color-on-accent: #fff;
+    --rf-color-scrim: rgba(0, 0, 0, 0.85);
+    --rf-color-progress-track: rgba(0, 0, 0, 0.4);
+    --rf-color-progress-fill: #d81f3c;
+    --rf-color-scrollbar-thumb: rgba(255, 255, 255, 0.24);
+    --rf-color-scrollbar-track: #141414;
+    --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    --rf-color-osd-text: #fff;
 }

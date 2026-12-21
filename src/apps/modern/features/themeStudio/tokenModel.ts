@@ -28,6 +28,7 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
     'typography.fontSize': 'length',
     'typography.fontWeight': 'weight',
     'typography.fontFamily': 'free',
+    'typography.lineHeight': 'unitless',
     'shape.radius': 'length',
     spacing: 'length',
     // Elevation values are CSS box-shadows on Web and a level on other renderers, so the only
@@ -36,7 +37,12 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
     'motion.duration': 'duration',
     'motion.easing': 'free',
     density: 'free',
-    blur: 'length'
+    blur: 'length',
+    focus: 'length',
+    size: 'length',
+    'size.heroViewportHeight': 'viewportPercent',
+    'effect.ambientBrightness': 'fraction',
+    'effect.ambientSaturation': 'factor'
 };
 
 const GROUP_LABEL: Record<string, string> = {
@@ -45,13 +51,17 @@ const GROUP_LABEL: Record<string, string> = {
     'typography.fontFamily': 'Typography — families',
     'typography.fontSize': 'Typography — sizes',
     'typography.fontWeight': 'Typography — weights',
+    'typography.lineHeight': 'Typography — line heights',
     'shape.radius': 'Shape — radii',
     spacing: 'Spacing',
     elevation: 'Elevation',
     'motion.duration': 'Motion — durations',
     'motion.easing': 'Motion — easings',
     density: 'Density',
-    blur: 'Blur'
+    blur: 'Blur',
+    focus: 'Focus ring',
+    size: 'Sizes',
+    effect: 'Backdrop effects'
 };
 
 function kindForPath(path: string): TokenLeafKind {

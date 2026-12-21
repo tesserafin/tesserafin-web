@@ -17,12 +17,41 @@ import type { ThemeValidationIssue } from './validateManifest';
 
 const defs = tokensSchema.$defs as Record<string, { pattern?: string }>;
 
-/** The three leaf value types the token vocabulary is built from. */
-export type TokenLeafKind = 'color' | 'length' | 'duration' | 'weight' | 'free';
+/** The leaf value types the token vocabulary is built from. */
+export type TokenLeafKind =
+    | 'color'
+    | 'length'
+    | 'duration'
+    | 'weight'
+    | 'unitless'
+    | 'fraction'
+    | 'factor'
+    | 'viewportPercent'
+    | 'free';
+
+/** Kinds whose leaf is a JSON number rather than a string. */
+export const NUMERIC_TOKEN_KINDS: ReadonlySet<TokenLeafKind> = new Set([
+    'weight',
+    'fraction',
+    'factor',
+    'viewportPercent'
+]);
+
+function inRange(
+    value: string | number,
+    min: number,
+    max: number,
+    integer = false
+): boolean {
+    if (typeof value !== 'number') return false;
+    if (integer && !Number.isInteger(value)) return false;
+    return Number.isFinite(value) && value >= min && value <= max;
+}
 
 const COLOR_PATTERN = new RegExp(defs.colorValue.pattern as string);
 const LENGTH_PATTERN = new RegExp(defs.cssLength.pattern as string);
 const DURATION_PATTERN = new RegExp(defs.cssDuration.pattern as string);
+const NUMBER_PATTERN = new RegExp(defs.cssNumber.pattern as string);
 
 /**
  * Validates one leaf value against the constraint its kind carries, returning a message a person
@@ -47,12 +76,26 @@ export function explainTokenValue(
             return DURATION_PATTERN.test(String(value))
                 ? null
                 : 'Use a duration with a unit, e.g. "150ms" or "0.3s".';
-        case 'weight': {
-            const weight = Number(value);
-            return Number.isInteger(weight) && weight >= 100 && weight <= 900
+        case 'weight':
+            return inRange(value, 100, 900, true)
                 ? null
                 : 'Use a font weight between 100 and 900.';
-        }
+        case 'unitless':
+            return NUMBER_PATTERN.test(String(value))
+                ? null
+                : 'Use a number without a unit, e.g. "1.5".';
+        case 'fraction':
+            return inRange(value, 0, 1)
+                ? null
+                : 'Use a number between 0 and 1.';
+        case 'factor':
+            return inRange(value, 0, 2)
+                ? null
+                : 'Use a number between 0 and 2 (1 leaves the artwork unchanged).';
+        case 'viewportPercent':
+            return inRange(value, 20, 100, true)
+                ? null
+                : 'Use a whole percentage between 20 and 100.';
         default:
             return String(value).length > 0 ? null : 'This cannot be empty.';
     }

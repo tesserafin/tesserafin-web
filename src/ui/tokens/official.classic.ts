@@ -20,7 +20,16 @@ export const officialClassicTokens: TesserafinTokens = {
             warning: '#f5b82e',
             success: '#18b8b2',
             focus: '#18b8b2',
-            divider: 'rgba(247, 248, 255, 0.16)'
+            divider: 'rgba(247, 248, 255, 0.16)',
+            info: '#5ab0ff',
+            onAccent: '#fff',
+            scrim: 'rgba(0, 0, 0, 0.85)',
+            progressTrack: 'rgba(0, 0, 0, 0.4)',
+            progressFill: '#18b8b2',
+            scrollbarThumb: 'rgba(247, 248, 255, 0.24)',
+            scrollbarTrack: '#050e22',
+            osdBackground: 'rgba(8, 8, 8, 0.85)',
+            osdText: '#fff'
         },
         light: {
             background: '#f7f8ff',
@@ -35,13 +44,23 @@ export const officialClassicTokens: TesserafinTokens = {
             warning: '#8a5a00',
             success: '#0d7a76',
             focus: '#0d7a76',
-            divider: 'rgba(5, 14, 34, 0.16)'
+            divider: 'rgba(5, 14, 34, 0.16)',
+            info: '#0b5cad',
+            onAccent: '#fff',
+            scrim: 'rgba(0, 0, 0, 0.85)',
+            progressTrack: 'rgba(0, 0, 0, 0.25)',
+            progressFill: '#0d7a76',
+            scrollbarThumb: 'rgba(5, 14, 34, 0.24)',
+            scrollbarTrack: '#f7f8ff',
+            osdBackground: 'rgba(8, 8, 8, 0.85)',
+            osdText: '#fff'
         }
     },
     typography: {
         fontFamily: {
             base: '"Figtree", "Noto Sans", sans-serif',
-            mono: 'ui-monospace, monospace'
+            mono: 'ui-monospace, monospace',
+            serif: 'Georgia, "Noto Serif", serif'
         },
         fontSize: {
             xs: '0.72rem',
@@ -55,6 +74,11 @@ export const officialClassicTokens: TesserafinTokens = {
             regular: 400,
             medium: 500,
             bold: 700
+        },
+        lineHeight: {
+            tight: '1.2',
+            normal: '1.5',
+            loose: '1.75'
         }
     },
     shape: {
@@ -95,6 +119,21 @@ export const officialClassicTokens: TesserafinTokens = {
         sm: '0',
         md: '0',
         lg: '0'
+    },
+    focus: {
+        width: '2px',
+        offset: '2px'
+    },
+    size: {
+        shelfItemWidth: '260px',
+        gridItemMinWidth: '160px',
+        progressBar: '4px',
+        heroMaxHeight: '34rem',
+        heroViewportHeight: 55
+    },
+    effect: {
+        ambientBrightness: 0.3,
+        ambientSaturation: 1
     }
 };
 

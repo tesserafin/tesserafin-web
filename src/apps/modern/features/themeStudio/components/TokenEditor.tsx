@@ -7,7 +7,10 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useMemo } from 'react';
 
-import { explainTokenValue } from 'themes/platform/validateTokens';
+import {
+    explainTokenValue,
+    NUMERIC_TOKEN_KINDS
+} from 'themes/platform/validateTokens';
 import type { TesserafinTokens } from 'ui/tokens/types';
 
 import { toTokenFields, type TokenField } from '../tokenModel';
@@ -85,10 +88,10 @@ const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const raw = event.target.value;
-        // An out-of-range or non-numeric weight is kept as typed rather than coerced, so the field
+        // An out-of-range or non-numeric number is kept as typed rather than coerced, so the field
         // can explain the constraint instead of silently substituting a value nobody asked for.
         const next =
-            field.kind === 'weight' &&
+            NUMERIC_TOKEN_KINDS.has(field.kind) &&
             raw.trim() !== '' &&
             !Number.isNaN(Number(raw))
                 ? Number(raw)

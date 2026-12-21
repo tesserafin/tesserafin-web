@@ -26,8 +26,8 @@
 
     a:focus-visible,
     button:focus-visible {
-        outline: 2px solid var(--rf-color-focus, #4dabf7);
-        outline-offset: 2px;
+        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
+        outline-offset: var(--rf-focus-offset, 2px);
     }
 }
 

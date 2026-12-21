@@ -18,7 +18,7 @@
      * 14% of a 900px viewport. 55vh makes it the page's entrance and leaves the first shelf's
      * titles above the fold; the rem cap stops it swallowing a tall monitor.
      */
-    min-height: min(55vh, 34rem);
+    min-height: min(calc(var(--rf-size-hero-viewport-height, 55) * 1vh), var(--rf-size-hero-max-height, 34rem));
     border-radius: var(--rf-shape-radius-lg, 12px);
     background-color: var(--rf-color-surface, #202020);
     box-shadow: var(--rf-elevation-level1, none);
@@ -49,9 +49,9 @@
     background-image:
         linear-gradient(
             to top,
-            rgba(0, 0, 0, 0.85) 0%,
-            rgba(0, 0, 0, 0.55) 55%,
-            rgba(0, 0, 0, 0) 100%
+            var(--rf-color-scrim, rgba(0, 0, 0, 0.85)) 0%,
+            70%,
+            transparent 100%
         );
 }
 
@@ -103,8 +103,8 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: 2px;
+        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
+        outline-offset: var(--rf-focus-offset, 2px);
     }
 }
 

@@ -54,7 +54,7 @@
 }
 
 .rf-section-title[data-rf-title-family='serif'] {
-    font-family: Georgia, 'Noto Serif', serif;
+    font-family: var(--rf-typography-font-family-serif, Georgia, 'Noto Serif', serif);
     letter-spacing: -0.02em;
 }
 
