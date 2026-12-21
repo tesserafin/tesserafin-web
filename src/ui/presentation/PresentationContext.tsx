@@ -175,20 +175,6 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
         });
     }, [value, variant, border, elevation, scrollbar, buttons]);
 
-    /*
-     * The sign-in page is a legacy view, so its recipe reaches it the way the surface reaches the
-     * first-run wizard: as attributes on `<html>` its stylesheet reads.
-     */
-    const { layout: loginLayout, users: loginUsers } =
-        resolved.presentation.page.login;
-    useEffect(() => {
-        if (value) return;
-        return applyRecipeToRoot('login', {
-            layout: loginLayout,
-            users: loginUsers
-        });
-    }, [value, loginLayout, loginUsers]);
-
     return (
         <PresentationContext.Provider value={resolved}>
             {children}

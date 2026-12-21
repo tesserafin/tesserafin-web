@@ -1,0 +1,52 @@
+.rf-passkeys {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+.rf-passkeys__title {
+    margin: 0;
+}
+
+.rf-passkeys__help,
+.rf-passkeys__empty {
+    margin: 0;
+}
+
+.rf-passkeys__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rf-color-divider);
+}
+
+.rf-passkeys__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rf-color-divider);
+}
+
+.rf-passkeys__name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: var(--rf-typography-font-weight-medium);
+}
+
+.rf-passkeys__meta {
+    grid-column: 1;
+    font-size: var(--rf-typography-font-size-sm);
+    opacity: 0.8;
+}
+
+.rf-passkeys__actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    display: flex;
+    gap: 0.25rem;
+}

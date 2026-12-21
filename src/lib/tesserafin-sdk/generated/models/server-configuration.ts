@@ -275,6 +275,24 @@ export interface ServerConfiguration {
      */
     'ParallelImageEncodingLimit'?: number;
     /**
+     * Gets or sets the origins allowed to use passkeys, each on the passkey domain or a subdomain. Empty means `https://` on the passkey domain, default port.
+     * @type {Array<string>}
+     * @memberof ServerConfiguration
+     */
+    'PasskeyAllowedOrigins'?: Array<string>;
+    /**
+     * Gets or sets the domain name passkeys are bound to, for example `media.example.org`. Never an IP address.
+     * @type {string}
+     * @memberof ServerConfiguration
+     */
+    'PasskeyRelyingPartyId'?: string | null;
+    /**
+     * Gets or sets a value indicating whether people may register and use passkeys (RFC-0012). Requires Tesserafin.Model.Configuration.ServerConfiguration.PasskeyRelyingPartyId.
+     * @type {boolean}
+     * @memberof ServerConfiguration
+     */
+    'PasskeysEnabled'?: boolean;
+    /**
      * 
      * @type {Array<PathSubstitution>}
      * @memberof ServerConfiguration

@@ -139,6 +139,14 @@ const harness = {
         return sum / n;
     },
 
+    /** The graph's context and gain node, for a test that adds its own side branch. */
+    graphNodes(): { context: AudioContext; gainNode: GainNode } | null {
+        const g = graph();
+        return g?.context && g.gainNode
+            ? { context: g.context, gainNode: g.gainNode }
+            : null;
+    },
+
     contextState() {
         return graph()?.context?.state ?? null;
     }

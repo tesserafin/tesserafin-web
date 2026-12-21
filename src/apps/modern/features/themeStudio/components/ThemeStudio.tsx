@@ -41,7 +41,8 @@ const PROFILES: { id: PreviewProfile; label: string }[] = [
 const SURFACES: { id: PreviewSurface; label: string }[] = [
     { id: 'home', label: 'Home' },
     { id: 'library', label: 'Library' },
-    { id: 'itemDetails', label: 'Item details' }
+    { id: 'itemDetails', label: 'Item details' },
+    { id: 'login', label: 'Sign in' }
 ];
 
 /**

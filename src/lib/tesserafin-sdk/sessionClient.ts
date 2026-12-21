@@ -180,6 +180,32 @@ export class ApiClient {
         return data;
     }
 
+    /** Starts a passkey sign-in (RFC-0012): a ceremony id and the WebAuthn request options. */
+    async getPasskeySignInOptions() {
+        const api = await loadAuthenticationApi(this.api);
+        const { data } = await api.getPasskeySignInOptions().catch((error) => {
+            throw requestError(error);
+        });
+        return data;
+    }
+
+    /** Finishes a passkey sign-in with the browser's assertion, opening a session like a password would. */
+    async authenticateWithPasskey(ceremonyId: string, credential: unknown) {
+        const api = await loadAuthenticationApi(this.api);
+        const { data } = await api
+            .authenticateWithPasskey({
+                authenticateWithPasskeyRequest: {
+                    CeremonyId: ceremonyId,
+                    Credential: credential
+                }
+            })
+            .catch((error) => {
+                throw requestError(error);
+            });
+        await this.onAuthenticated?.(this, data);
+        return data;
+    }
+
     async logout() {
         try {
             if (this.accessToken())

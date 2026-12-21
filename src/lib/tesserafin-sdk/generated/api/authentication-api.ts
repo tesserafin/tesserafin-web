@@ -23,6 +23,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthenticateUserByName } from '../models';
 // @ts-ignore
+import type { AuthenticateWithPasskeyRequest } from '../models';
+// @ts-ignore
 import type { AuthenticationInfoQueryResult } from '../models';
 // @ts-ignore
 import type { AuthenticationResult } from '../models';
@@ -35,11 +37,15 @@ import type { ForgotPasswordResult } from '../models';
 // @ts-ignore
 import type { NameIdPair } from '../models';
 // @ts-ignore
+import type { PasskeyCeremony } from '../models';
+// @ts-ignore
 import type { PinRedeemResult } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { QuickConnectDto } from '../models';
+// @ts-ignore
+import type { QuickConnectPendingRequest } from '../models';
 // @ts-ignore
 import type { QuickConnectResult } from '../models';
 /**
@@ -78,6 +84,42 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(authenticateUserByName, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+         * @param {AuthenticateWithPasskeyRequest} authenticateWithPasskeyRequest The browser\&#39;s assertion.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authenticateWithPasskey: async (authenticateWithPasskeyRequest: AuthenticateWithPasskeyRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'authenticateWithPasskeyRequest' is not null or undefined
+            assertParamExists('authenticateWithPasskey', 'authenticateWithPasskeyRequest', authenticateWithPasskeyRequest)
+            const localVarPath = `/Users/AuthenticateWithPasskey`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(authenticateWithPasskeyRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -345,6 +387,36 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
         },
         /**
          * 
+         * @summary Starts a passkey sign-in. Takes no username and reveals none.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPasskeySignInOptions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/Users/AuthenticateWithPasskey/Options`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Get all password reset providers.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -394,6 +466,46 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+         * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+         * @param {string} code Quick connect code to look up.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getQuickConnectPendingRequest: async (code: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'code' is not null or undefined
+            assertParamExists('getQuickConnectPendingRequest', 'code', code)
+            const localVarPath = `/QuickConnect/Pending`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (code !== undefined) {
+                localVarQueryParameter['code'] = code;
+            }
 
 
     
@@ -535,6 +647,19 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+         * @param {AuthenticateWithPasskeyRequest} authenticateWithPasskeyRequest The browser\&#39;s assertion.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authenticateWithPasskey(authenticateWithPasskeyRequest: AuthenticateWithPasskeyRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthenticationResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authenticateWithPasskey(authenticateWithPasskeyRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.authenticateWithPasskey']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Authenticates a user with quick connect.
          * @param {QuickConnectDto} quickConnectDto The Tesserafin.Api.Models.UserDtos.QuickConnectDto request.
          * @param {*} [options] Override http request option.
@@ -625,6 +750,18 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Starts a passkey sign-in. Takes no username and reveals none.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPasskeySignInOptions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PasskeyCeremony>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPasskeySignInOptions(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getPasskeySignInOptions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Get all password reset providers.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -645,6 +782,19 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getQuickConnectEnabled(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getQuickConnectEnabled']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+         * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+         * @param {string} code Quick connect code to look up.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getQuickConnectPendingRequest(code: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<QuickConnectPendingRequest>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getQuickConnectPendingRequest(code, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getQuickConnectPendingRequest']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -704,6 +854,16 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
          */
         authenticateUserByName(requestParameters: AuthenticationApiAuthenticateUserByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationResult> {
             return localVarFp.authenticateUserByName(requestParameters.authenticateUserByName, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+         * @param {AuthenticationApiAuthenticateWithPasskeyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authenticateWithPasskey(requestParameters: AuthenticationApiAuthenticateWithPasskeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationResult> {
+            return localVarFp.authenticateWithPasskey(requestParameters.authenticateWithPasskeyRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -775,6 +935,15 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
         },
         /**
          * 
+         * @summary Starts a passkey sign-in. Takes no username and reveals none.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPasskeySignInOptions(options?: RawAxiosRequestConfig): AxiosPromise<PasskeyCeremony> {
+            return localVarFp.getPasskeySignInOptions(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Get all password reset providers.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -790,6 +959,16 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
          */
         getQuickConnectEnabled(options?: RawAxiosRequestConfig): AxiosPromise<boolean> {
             return localVarFp.getQuickConnectEnabled(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+         * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+         * @param {AuthenticationApiGetQuickConnectPendingRequestRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getQuickConnectPendingRequest(requestParameters: AuthenticationApiGetQuickConnectPendingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<QuickConnectPendingRequest> {
+            return localVarFp.getQuickConnectPendingRequest(requestParameters.code, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -838,6 +1017,16 @@ export interface AuthenticationApiInterface {
      * @memberof AuthenticationApiInterface
      */
     authenticateUserByName(requestParameters: AuthenticationApiAuthenticateUserByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationResult>;
+
+    /**
+     * 
+     * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+     * @param {AuthenticationApiAuthenticateWithPasskeyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApiInterface
+     */
+    authenticateWithPasskey(requestParameters: AuthenticationApiAuthenticateWithPasskeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationResult>;
 
     /**
      * 
@@ -909,6 +1098,15 @@ export interface AuthenticationApiInterface {
 
     /**
      * 
+     * @summary Starts a passkey sign-in. Takes no username and reveals none.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApiInterface
+     */
+    getPasskeySignInOptions(options?: RawAxiosRequestConfig): AxiosPromise<PasskeyCeremony>;
+
+    /**
+     * 
      * @summary Get all password reset providers.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -924,6 +1122,16 @@ export interface AuthenticationApiInterface {
      * @memberof AuthenticationApiInterface
      */
     getQuickConnectEnabled(options?: RawAxiosRequestConfig): AxiosPromise<boolean>;
+
+    /**
+     * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+     * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+     * @param {AuthenticationApiGetQuickConnectPendingRequestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApiInterface
+     */
+    getQuickConnectPendingRequest(requestParameters: AuthenticationApiGetQuickConnectPendingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<QuickConnectPendingRequest>;
 
     /**
      * 
@@ -968,6 +1176,20 @@ export interface AuthenticationApiAuthenticateUserByNameRequest {
      * @memberof AuthenticationApiAuthenticateUserByName
      */
     readonly authenticateUserByName: AuthenticateUserByName
+}
+
+/**
+ * Request parameters for authenticateWithPasskey operation in AuthenticationApi.
+ * @export
+ * @interface AuthenticationApiAuthenticateWithPasskeyRequest
+ */
+export interface AuthenticationApiAuthenticateWithPasskeyRequest {
+    /**
+     * The browser\&#39;s assertion.
+     * @type {AuthenticateWithPasskeyRequest}
+     * @memberof AuthenticationApiAuthenticateWithPasskey
+     */
+    readonly authenticateWithPasskeyRequest: AuthenticateWithPasskeyRequest
 }
 
 /**
@@ -1048,6 +1270,20 @@ export interface AuthenticationApiForgotPasswordPinRequest {
 }
 
 /**
+ * Request parameters for getQuickConnectPendingRequest operation in AuthenticationApi.
+ * @export
+ * @interface AuthenticationApiGetQuickConnectPendingRequestRequest
+ */
+export interface AuthenticationApiGetQuickConnectPendingRequestRequest {
+    /**
+     * Quick connect code to look up.
+     * @type {string}
+     * @memberof AuthenticationApiGetQuickConnectPendingRequest
+     */
+    readonly code: string
+}
+
+/**
  * Request parameters for getQuickConnectState operation in AuthenticationApi.
  * @export
  * @interface AuthenticationApiGetQuickConnectStateRequest
@@ -1092,6 +1328,18 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
      */
     public authenticateUserByName(requestParameters: AuthenticationApiAuthenticateUserByNameRequest, options?: RawAxiosRequestConfig) {
         return AuthenticationApiFp(this.configuration).authenticateUserByName(requestParameters.authenticateUserByName, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+     * @param {AuthenticationApiAuthenticateWithPasskeyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApi
+     */
+    public authenticateWithPasskey(requestParameters: AuthenticationApiAuthenticateWithPasskeyRequest, options?: RawAxiosRequestConfig) {
+        return AuthenticationApiFp(this.configuration).authenticateWithPasskey(requestParameters.authenticateWithPasskeyRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1178,6 +1426,17 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
 
     /**
      * 
+     * @summary Starts a passkey sign-in. Takes no username and reveals none.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApi
+     */
+    public getPasskeySignInOptions(options?: RawAxiosRequestConfig) {
+        return AuthenticationApiFp(this.configuration).getPasskeySignInOptions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Get all password reset providers.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1196,6 +1455,18 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
      */
     public getQuickConnectEnabled(options?: RawAxiosRequestConfig) {
         return AuthenticationApiFp(this.configuration).getQuickConnectEnabled(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+     * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+     * @param {AuthenticationApiGetQuickConnectPendingRequestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApi
+     */
+    public getQuickConnectPendingRequest(requestParameters: AuthenticationApiGetQuickConnectPendingRequestRequest, options?: RawAxiosRequestConfig) {
+        return AuthenticationApiFp(this.configuration).getQuickConnectPendingRequest(requestParameters.code, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

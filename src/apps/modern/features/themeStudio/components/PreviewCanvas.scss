@@ -70,6 +70,16 @@
     padding: var(--rf-spacing-lg);
 }
 
+.rf-studio-preview__login {
+    // The page's own min-height is the viewport's; in the canvas it is the preview's height.
+    min-height: 28rem;
+    display: flex;
+
+    > .rf-login {
+        flex: 1;
+    }
+}
+
 .rf-studio-preview__detail {
     display: flex;
     flex-direction: column;

@@ -14,6 +14,7 @@ import Profile from 'apps/dashboard/features/users/components/Profile';
 import Access from 'apps/dashboard/features/users/components/Access';
 import ParentalControl from 'apps/dashboard/features/users/components/ParentalControl';
 import Password from 'apps/dashboard/features/users/components/Password';
+import Passkeys from 'apps/dashboard/features/users/components/Passkeys';
 import Alert from '@mui/material/Alert';
 
 export const Component = () => {
@@ -59,6 +60,10 @@ export const Component = () => {
                                 label={globalize.translate('HeaderPassword')}
                                 value={UserTab.Password}
                             />
+                            <Tab
+                                label={globalize.translate('Passkeys')}
+                                value={UserTab.Passkeys}
+                            />
                         </Tabs>
 
                         {tab == UserTab.Profile && <Profile userDto={user} />}
@@ -69,6 +74,12 @@ export const Component = () => {
                             <ParentalControl userId={user.Id || ''} />
                         )}
                         {tab == UserTab.Password && <Password user={user} />}
+                        {tab == UserTab.Passkeys && (
+                            <Passkeys
+                                userId={user.Id || ''}
+                                userName={user.Name || ''}
+                            />
+                        )}
                     </Stack>
                 )}
             </Box>

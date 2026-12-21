@@ -28,6 +28,7 @@ api/media-info-api.ts
 api/media-segment-api.ts
 api/movie-api.ts
 api/music-genre-api.ts
+api/passkeys-api.ts
 api/person-api.ts
 api/play-on-api.ts
 api/playback-api.ts
@@ -96,6 +97,7 @@ models/artist-info-remote-search-query.ts
 models/artist-info.ts
 models/audio-spatial-format.ts
 models/authenticate-user-by-name.ts
+models/authenticate-with-passkey-request.ts
 models/authentication-info-query-result.ts
 models/authentication-info.ts
 models/authentication-result.ts
@@ -255,6 +257,8 @@ models/outbound-web-socket-message.ts
 models/package-info.ts
 models/parental-rating-score.ts
 models/parental-rating.ts
+models/passkey-ceremony.ts
+models/passkey-dto.ts
 models/path-substitution.ts
 models/person-kind.ts
 models/person-lookup-info-remote-search-query.ts
@@ -324,12 +328,14 @@ models/query-filters-legacy.ts
 models/query-filters.ts
 models/queue-item.ts
 models/quick-connect-dto.ts
+models/quick-connect-pending-request.ts
 models/quick-connect-result.ts
 models/rating-type.ts
 models/recommendation-dto.ts
 models/recommendation-type.ts
 models/recording-status.ts
 models/refresh-progress-message.ts
+models/register-passkey-request.ts
 models/remote-access-backend-bind-posture.ts
 models/remote-access-backend-observation-dto.ts
 models/remote-access-diagnostics-report-dto.ts
@@ -351,6 +357,7 @@ models/remote-image-result.ts
 models/remote-lyric-info-dto.ts
 models/remote-search-result.ts
 models/remote-subtitle-info.ts
+models/rename-passkey-request.ts
 models/reorder-content-packs-request.ts
 models/repeat-mode.ts
 models/replace-playback-session-request.ts

@@ -276,12 +276,12 @@ for (const layout of ['grid', 'shelf'] as const) {
         await page.getByRole('menuitem', { name: 'Sign Out' }).click();
 
         const manual = page.locator('#txtManualName');
-        await expect(page.locator('.manualLoginForm')).toBeVisible({
+        await expect(page.locator('form.rf-login__form')).toBeVisible({
             timeout: 15_000
         });
         await manual.fill('account-b');
         await page.locator('#txtManualPassword').fill('b-password');
-        await page.locator('.manualLoginForm button[type="submit"]').click();
+        await page.locator('form.rf-login__form button[type="submit"]').click();
         await expect
             .poll(() =>
                 page.evaluate(
@@ -292,7 +292,7 @@ for (const layout of ['grid', 'shelf'] as const) {
                 )
             )
             .toBe(USER_B);
-        await expect(page.locator('.manualLoginForm')).toBeHidden();
+        await expect(page.locator('form.rf-login__form')).toBeHidden();
 
         // B at the same URL, while A's late answer lands.
         await page.evaluate((id) => {

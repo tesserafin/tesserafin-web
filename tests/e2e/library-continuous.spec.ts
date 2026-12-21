@@ -522,7 +522,7 @@ test('real sign-out, real sign-in: the restricted account gets nothing of the fi
     await page.getByRole('button', { name: /user menu/i }).click();
     await page.getByRole('menuitem', { name: 'Sign Out' }).click();
 
-    await expect(page.locator('.manualLoginForm')).toBeVisible({
+    await expect(page.locator('form.rf-login__form')).toBeVisible({
         timeout: 20_000
     });
     await page
@@ -534,8 +534,8 @@ test('real sign-out, real sign-in: the restricted account gets nothing of the fi
             process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ??
                 'restrictedpass123'
         );
-    await page.locator('.manualLoginForm button[type="submit"]').click();
-    await expect(page.locator('.manualLoginForm')).toBeHidden({
+    await page.locator('form.rf-login__form button[type="submit"]').click();
+    await expect(page.locator('form.rf-login__form')).toBeHidden({
         timeout: 20_000
     });
 
@@ -758,7 +758,7 @@ for (const layout of ['shelf', 'grid'] as const) {
         await page.getByRole('button', { name: /user menu/i }).click();
         await page.getByRole('menuitem', { name: 'Sign Out' }).click();
 
-        await expect(page.locator('.manualLoginForm')).toBeVisible({
+        await expect(page.locator('form.rf-login__form')).toBeVisible({
             timeout: 20_000
         });
         await page.locator('#txtManualName').fill(restrictedName);
@@ -768,8 +768,8 @@ for (const layout of ['shelf', 'grid'] as const) {
                 process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ??
                     'restrictedpass123'
             );
-        await page.locator('.manualLoginForm button[type="submit"]').click();
-        await expect(page.locator('.manualLoginForm')).toBeHidden({
+        await page.locator('form.rf-login__form button[type="submit"]').click();
+        await expect(page.locator('form.rf-login__form')).toBeHidden({
             timeout: 20_000
         });
 
