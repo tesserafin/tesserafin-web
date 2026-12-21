@@ -15,8 +15,8 @@ const SECONDS = 30;
 const HZ = 1000;
 const AMP = 0.5;
 
-function wav(channels, signalChannels) {
-    const frames = RATE * SECONDS;
+function wav(channels, signalChannels, seconds = SECONDS) {
+    const frames = RATE * seconds;
     const extensible = channels > 2;
     const fmtSize = extensible ? 40 : 16;
     const dataSize = frames * channels * 2;
@@ -61,4 +61,12 @@ export function writeFixtures(dir) {
     writeFileSync(join(dir, 'stereo.wav'), wav(2, [0, 1]));
     writeFileSync(join(dir, 'mono.wav'), wav(1, [0]));
     writeFileSync(join(dir, 'centre51.wav'), wav(6, [2]));
+    // The opt-in glitch run (glitch.spec.ts) needs one long stereo file: written only then.
+    const minutes = Number(process.env.ONEAMP_GLITCH_MINUTES || 0);
+    if (minutes > 0) {
+        writeFileSync(
+            join(dir, 'long.wav'),
+            wav(2, [0, 1], Math.ceil(minutes * 60) + 30)
+        );
+    }
 }
