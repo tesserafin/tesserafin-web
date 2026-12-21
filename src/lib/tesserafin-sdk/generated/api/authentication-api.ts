@@ -41,6 +41,8 @@ import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { QuickConnectDto } from '../models';
 // @ts-ignore
+import type { QuickConnectPendingRequest } from '../models';
+// @ts-ignore
 import type { QuickConnectResult } from '../models';
 /**
  * AuthenticationApi - axios parameter creator
@@ -407,6 +409,46 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             };
         },
         /**
+         * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+         * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+         * @param {string} code Quick connect code to look up.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getQuickConnectPendingRequest: async (code: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'code' is not null or undefined
+            assertParamExists('getQuickConnectPendingRequest', 'code', code)
+            const localVarPath = `/QuickConnect/Pending`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (code !== undefined) {
+                localVarQueryParameter['code'] = code;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * 
          * @summary Attempts to retrieve authentication information.
          * @param {string} secret Secret previously returned from the Initiate endpoint.
@@ -648,6 +690,19 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+         * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+         * @param {string} code Quick connect code to look up.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getQuickConnectPendingRequest(code: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<QuickConnectPendingRequest>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getQuickConnectPendingRequest(code, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getQuickConnectPendingRequest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 
          * @summary Attempts to retrieve authentication information.
          * @param {string} secret Secret previously returned from the Initiate endpoint.
@@ -792,6 +847,16 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
             return localVarFp.getQuickConnectEnabled(options).then((request) => request(axios, basePath));
         },
         /**
+         * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+         * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+         * @param {AuthenticationApiGetQuickConnectPendingRequestRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getQuickConnectPendingRequest(requestParameters: AuthenticationApiGetQuickConnectPendingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<QuickConnectPendingRequest> {
+            return localVarFp.getQuickConnectPendingRequest(requestParameters.code, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 
          * @summary Attempts to retrieve authentication information.
          * @param {AuthenticationApiGetQuickConnectStateRequest} requestParameters Request parameters.
@@ -926,6 +991,16 @@ export interface AuthenticationApiInterface {
     getQuickConnectEnabled(options?: RawAxiosRequestConfig): AxiosPromise<boolean>;
 
     /**
+     * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+     * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+     * @param {AuthenticationApiGetQuickConnectPendingRequestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApiInterface
+     */
+    getQuickConnectPendingRequest(requestParameters: AuthenticationApiGetQuickConnectPendingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<QuickConnectPendingRequest>;
+
+    /**
      * 
      * @summary Attempts to retrieve authentication information.
      * @param {AuthenticationApiGetQuickConnectStateRequest} requestParameters Request parameters.
@@ -1045,6 +1120,20 @@ export interface AuthenticationApiForgotPasswordPinRequest {
      * @memberof AuthenticationApiForgotPasswordPin
      */
     readonly forgotPasswordPinDto: ForgotPasswordPinDto
+}
+
+/**
+ * Request parameters for getQuickConnectPendingRequest operation in AuthenticationApi.
+ * @export
+ * @interface AuthenticationApiGetQuickConnectPendingRequestRequest
+ */
+export interface AuthenticationApiGetQuickConnectPendingRequestRequest {
+    /**
+     * Quick connect code to look up.
+     * @type {string}
+     * @memberof AuthenticationApiGetQuickConnectPendingRequest
+     */
+    readonly code: string
 }
 
 /**
@@ -1196,6 +1285,18 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
      */
     public getQuickConnectEnabled(options?: RawAxiosRequestConfig) {
         return AuthenticationApiFp(this.configuration).getQuickConnectEnabled(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lets the person approving a code — typed, or opened from the QR code a device shows — see which device and app will be signed in before calling `Authorize`. The secret is never returned.
+     * @summary Gets the device behind a Quick Connect code that is waiting for approval.
+     * @param {AuthenticationApiGetQuickConnectPendingRequestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AuthenticationApi
+     */
+    public getQuickConnectPendingRequest(requestParameters: AuthenticationApiGetQuickConnectPendingRequestRequest, options?: RawAxiosRequestConfig) {
+        return AuthenticationApiFp(this.configuration).getQuickConnectPendingRequest(requestParameters.code, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

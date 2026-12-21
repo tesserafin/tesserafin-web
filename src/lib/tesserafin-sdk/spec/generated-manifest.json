@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 451,
+    "fileCount": 452,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "635fae3f974d8722ffb542f99929ede9afe9319a3f9de0bdf6b2665ab6b5c1a2"
+            "sha256": "922c953fa8320561c35e89efaa0a89d1ffde3c28530a68158f22cbb3571fcf22"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -26,7 +26,7 @@
         },
         {
             "path": "api/authentication-api.ts",
-            "sha256": "25bed66f66539a3d2d2ffd1159e075ba0a0f70863f73665c02336976b9d9e11e"
+            "sha256": "d99b0120a13112e4709dc7f2b0330f7907c0df5a6f30ce8042da527d79f3efe4"
         },
         {
             "path": "api/backup-api.ts",
@@ -770,7 +770,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "e996aaa27617ea919f0f41390106b4b71ff6f9bf268d42262a6b07ebbe884ebf"
+            "sha256": "4dbf0036841f14a4ea6c4c0af33668262a286f5253633e0889de7fb0e08d636a"
         },
         {
             "path": "models/installation-info.ts",
@@ -1299,6 +1299,10 @@
         {
             "path": "models/quick-connect-dto.ts",
             "sha256": "35da5db5b681540b5fdaa6921d259ba6c12d7381ac8dc37e2f97d75c63484bb9"
+        },
+        {
+            "path": "models/quick-connect-pending-request.ts",
+            "sha256": "ad32c2b5bfcbeb37868df013e62de4c6c66bbc5a84214b5b946147606f72de8d"
         },
         {
             "path": "models/quick-connect-result.ts",

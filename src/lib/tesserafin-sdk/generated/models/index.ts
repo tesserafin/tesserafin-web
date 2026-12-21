@@ -263,6 +263,7 @@ export * from './query-filters';
 export * from './query-filters-legacy';
 export * from './queue-item';
 export * from './quick-connect-dto';
+export * from './quick-connect-pending-request';
 export * from './quick-connect-result';
 export * from './rating-type';
 export * from './recommendation-dto';

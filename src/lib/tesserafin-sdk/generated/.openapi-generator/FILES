@@ -324,6 +324,7 @@ models/query-filters-legacy.ts
 models/query-filters.ts
 models/queue-item.ts
 models/quick-connect-dto.ts
+models/quick-connect-pending-request.ts
 models/quick-connect-result.ts
 models/rating-type.ts
 models/recommendation-dto.ts
