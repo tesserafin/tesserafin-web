@@ -127,10 +127,14 @@ describe('usePasskeySignIn', () => {
     it('keeps one autofill request open, and the button cancels it first', async () => {
         webauthn.isAutofillAvailable.mockResolvedValue(true);
         const signals: AbortSignal[] = [];
+        let autofillOpenWhenPrompted: boolean | undefined;
         webauthn.getPasskey.mockImplementation(
             (_options, { conditional, signal }) => {
                 signals.push(signal);
-                if (!conditional) return Promise.reject(cancel());
+                if (!conditional) {
+                    autofillOpenWhenPrompted = !signals[0].aborted;
+                    return Promise.reject(cancel());
+                }
                 return new Promise((_resolve, reject) =>
                     signal.addEventListener('abort', () =>
                         reject(new DOMException('aborted', 'AbortError'))
@@ -146,7 +150,8 @@ describe('usePasskeySignIn', () => {
         await act(async () => hook.signIn());
         await flush();
 
-        expect(signals[0].aborted).toBe(true);
+        // Cancelled before the prompt opens: a browser runs one request at a time.
+        expect(autofillOpenWhenPrompted).toBe(false);
         expect(webauthn.getPasskey.mock.calls[1][1].conditional).toBe(false);
         // Autofill is offered again after the button's request ended.
         expect(webauthn.getPasskey).toHaveBeenCalledTimes(3);
