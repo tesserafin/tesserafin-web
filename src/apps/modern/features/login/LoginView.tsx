@@ -5,6 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import Fingerprint from '@mui/icons-material/Fingerprint';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import React, {
@@ -47,6 +48,11 @@ export interface LoginViewProps {
     onSelectServer?: () => void;
     /** The Quick Connect area, rendered under the actions when the server enables it. */
     quickConnect?: ReactNode;
+    /**
+     * Passkey sign-in (RFC-0012 §5.3), present only when it can work on this page. `autofill` also
+     * offers the person's passkeys in the username field.
+     */
+    passkey?: { onSignIn: () => void; autofill: boolean };
     /** Sanitised HTML of the server's login disclaimer. */
     disclaimerHtml?: string;
 }
@@ -68,6 +74,7 @@ export const LoginView: FC<LoginViewProps> = ({
     onForgotPassword,
     onSelectServer,
     quickConnect,
+    passkey,
     disclaimerHtml
 }) => {
     const { layout, users: userStyle } = usePresentation().page.login;
@@ -156,7 +163,9 @@ export const LoginView: FC<LoginViewProps> = ({
                             disabled={busy}
                             slotProps={{
                                 htmlInput: {
-                                    autoComplete: 'username',
+                                    autoComplete: passkey?.autofill
+                                        ? 'username webauthn'
+                                        : 'username',
                                     autoCapitalize: 'off',
                                     spellCheck: false
                                 }
@@ -297,6 +306,20 @@ export const LoginView: FC<LoginViewProps> = ({
                         </Button>
                     </>
                 )
+            )}
+
+            {passkey && users !== undefined && (
+                <Button
+                    type='button'
+                    variant='outlined'
+                    fullWidth
+                    startIcon={<Fingerprint />}
+                    disabled={busy}
+                    onClick={passkey.onSignIn}
+                    className='rf-login__passkey'
+                >
+                    {globalize.translate('ButtonSignInWithPasskey')}
+                </Button>
             )}
 
             {quickConnect}

@@ -16,6 +16,7 @@ import Dashboard from 'utils/dashboard';
 
 import { LoginView, type LoginUser } from '../features/login/LoginView';
 import { QuickConnectPanel } from '../features/login/QuickConnectPanel';
+import { usePasskeySignIn } from '../features/login/usePasskeySignIn';
 import { useQuickConnectSignIn } from '../features/login/useQuickConnectSignIn';
 
 const getClient = (serverId: string | null): ApiClient | undefined =>
@@ -85,6 +86,15 @@ export const LoginPage = () => {
     );
 
     const quickConnect = useQuickConnectSignIn(client, onAuthenticated);
+    const onPasskeyError = useCallback((failure: unknown) => {
+        setError(errorMessage(failure));
+    }, []);
+    const passkey = usePasskeySignIn(
+        client,
+        onAuthenticated,
+        onPasskeyError,
+        users !== undefined
+    );
 
     /*
      * The legacy layouts (TV until web#346) draw their header over the page: make it transparent
@@ -201,7 +211,7 @@ export const LoginPage = () => {
                 users={users}
                 onSignIn={onSignIn}
                 rememberDefault={appSettings.enableAutoLogin()}
-                busy={busy}
+                busy={busy || passkey.busy}
                 error={error}
                 onForgotPassword={() => Dashboard.navigate('forgotpassword')}
                 onSelectServer={
@@ -218,6 +228,17 @@ export const LoginPage = () => {
                             serverAddress={client?.serverAddress()}
                         />
                     ) : undefined
+                }
+                passkey={
+                    passkey.available
+                        ? {
+                              onSignIn: () => {
+                                  setError(undefined);
+                                  passkey.signIn();
+                              },
+                              autofill: passkey.autofill
+                          }
+                        : undefined
                 }
                 disclaimerHtml={disclaimerHtml}
             />

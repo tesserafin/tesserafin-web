@@ -89,6 +89,6 @@ export async function signInWithPassword(page: Page): Promise<void> {
     if (!(await name.isVisible())) await manual.click();
     await name.fill(USER);
     await page.locator('#txtManualPassword').fill(PASSWORD);
-    await page.getByRole('button', { name: 'Sign In' }).click();
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
     await page.waitForURL('**/#/home**', { timeout: 25_000 });
 }

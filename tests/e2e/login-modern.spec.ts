@@ -32,7 +32,7 @@ const signIn = async (page: Page) => {
     await openManualForm(page);
     await page.locator('#txtManualName').fill(USER);
     await page.locator('#txtManualPassword').fill(PASSWORD);
-    await page.getByRole('button', { name: 'Sign In' }).click();
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
     await page.waitForURL('**/#/home**', { timeout: 25_000 });
 };
 
@@ -63,7 +63,9 @@ test.describe('modern sign-in page (web#374)', () => {
         await expect(password).toHaveAttribute('type', 'password');
 
         await page.locator('#txtManualName').fill(USER);
-        await page.getByRole('button', { name: 'Sign In' }).click();
+        await page
+            .getByRole('button', { name: 'Sign In', exact: true })
+            .click();
         await page.waitForURL('**/#/home**', { timeout: 25_000 });
     });
 
@@ -164,7 +166,9 @@ test.describe('modern sign-in page (web#374)', () => {
             await openManualForm(phone);
             await phone.locator('#txtManualName').fill(USER);
             await phone.locator('#txtManualPassword').fill(PASSWORD);
-            await phone.getByRole('button', { name: 'Sign In' }).click();
+            await phone
+                .getByRole('button', { name: 'Sign In', exact: true })
+                .click();
             await expect(phone.locator('#rf-qc-device')).toContainText(
                 'Sign in',
                 {

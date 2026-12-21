@@ -1,6 +1,7 @@
 {
     "ButtonContinue": "Continue",
     "ButtonRefuse": "Refuse",
+    "ButtonSignInWithPasskey": "Sign in with a passkey",
     "HidePassword": "Hide password",
     "PasskeyActionFailed": "That did not work. Try again.",
     "PasskeyAdd": "Add a passkey",

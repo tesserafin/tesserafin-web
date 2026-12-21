@@ -70,12 +70,95 @@ test.describe('passkeys (RFC-0012)', () => {
         await expect(page.getByText('You have no passkeys yet.')).toBeVisible();
     });
 
+    test('a person signs in with a passkey from autofill, then from the button, without a name or password', async ({
+        page
+    }) => {
+        await addVirtualAuthenticator(page);
+        await signInWithPassword(page);
+        await page.goto(`${localhostBaseUrl()}/web/#/mypreferencespasskeys`);
+        await page.getByRole('button', { name: 'Add a passkey' }).click();
+        await expect(page.getByRole('status')).toHaveText('Passkey added.', {
+            timeout: 25_000
+        });
+
+        const passkeySignIn = () =>
+            page.waitForResponse(
+                (r) =>
+                    r.url().endsWith('/Users/AuthenticateWithPasskey') &&
+                    r.request().method() === 'POST',
+                { timeout: 25_000 }
+            );
+        const signOut = async () => {
+            await page.locator('.rf-user-menu-button').click();
+            await page.getByRole('menuitem', { name: 'Sign Out' }).click();
+        };
+
+        // Autofill: the sign-in page holds a conditional request open; the virtual authenticator answers it
+        // the way a person picking their passkey in the username field's suggestions would.
+        let signedIn = passkeySignIn();
+        await signOut();
+        expect((await signedIn).status()).toBe(200);
+        await page.waitForURL('**/#/home**', { timeout: 25_000 });
+
+        // The button, in a browser without passkey autofill.
+        await page.addInitScript(() => {
+            PublicKeyCredential.isConditionalMediationAvailable = async () =>
+                false;
+        });
+        await signOut();
+        await page.waitForURL('**/#/login**', { timeout: 25_000 });
+        await page.reload();
+        await expect(page.locator('#txtManualName')).toHaveAttribute(
+            'autocomplete',
+            'username'
+        );
+        signedIn = passkeySignIn();
+        await page
+            .getByRole('button', { name: 'Sign in with a passkey' })
+            .click();
+        expect((await signedIn).status()).toBe(200);
+        await page.waitForURL('**/#/home**', { timeout: 25_000 });
+
+        // The passkey now shows its last use.
+        await page.goto(`${localhostBaseUrl()}/web/#/mypreferencespasskeys`);
+        await expect(page.locator('[data-rf-passkey]')).toContainText(
+            'Last used',
+            { timeout: 25_000 }
+        );
+
+        // A passkey the server no longer knows is refused like a wrong password, and nothing else.
+        await page.getByRole('button', { name: /^Delete passkey: / }).click();
+        await page
+            .getByRole('dialog')
+            .getByRole('button', { name: 'Delete' })
+            .click();
+        await expect(page.getByText('You have no passkeys yet.')).toBeVisible();
+        await signOut();
+        await page.waitForURL('**/#/login**', { timeout: 25_000 });
+        signedIn = passkeySignIn();
+        await page
+            .getByRole('button', { name: 'Sign in with a passkey' })
+            .click();
+        expect((await signedIn).status()).toBe(401);
+        await expect(page.getByRole('alert').first()).toHaveText(
+            'Invalid username or password. Please try again.'
+        );
+        expect(page.url()).toContain('#/login');
+    });
+
     test('on an address that is not the passkey domain, the page explains instead of offering Add', async ({
         page
     }) => {
         const ip =
             process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://127.0.0.1:8096';
         await page.goto(`${ip}/web/#/login`, { waitUntil: 'domcontentloaded' });
+        // The sign-in page shows nothing about passkeys there (RFC-0012 §5.1).
+        await expect(page.locator('.rf-login')).toBeVisible({
+            timeout: 25_000
+        });
+        await expect(
+            page.getByRole('button', { name: 'Sign in with a passkey' })
+        ).toHaveCount(0);
         const name = page.locator('#txtManualName');
         const manual = page.getByRole('button', { name: 'Manual Login' });
         await name.or(manual).first().waitFor({ timeout: 25_000 });
@@ -84,7 +167,9 @@ test.describe('passkeys (RFC-0012)', () => {
         await page
             .locator('#txtManualPassword')
             .fill(process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123');
-        await page.getByRole('button', { name: 'Sign In' }).click();
+        await page
+            .getByRole('button', { name: 'Sign In', exact: true })
+            .click();
         await page.waitForURL('**/#/home**', { timeout: 25_000 });
 
         await page.goto(`${ip}/web/#/mypreferencespasskeys`);

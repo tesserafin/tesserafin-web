@@ -232,6 +232,25 @@ describe('LoginView', () => {
         }
     );
 
+    it('offers passkey sign-in only when given, and marks the username field for passkey autofill', () => {
+        render({ users: [] });
+        expect(button('ButtonSignInWithPasskey')).toBeUndefined();
+        expect(input('txtManualName').getAttribute('autocomplete')).toBe(
+            'username'
+        );
+
+        const onPasskey = vi.fn();
+        render({ users: [], passkey: { onSignIn: onPasskey, autofill: true } });
+        expect(input('txtManualName').getAttribute('autocomplete')).toBe(
+            'username webauthn'
+        );
+        act(() => button('ButtonSignInWithPasskey').click());
+        expect(onPasskey).toHaveBeenCalledTimes(1);
+
+        render({ passkey: { onSignIn: onPasskey, autofill: false } });
+        expect(button('ButtonSignInWithPasskey')).toBeDefined();
+    });
+
     it('offers forgot password and change server only when given', () => {
         render({ onForgotPassword: vi.fn() });
         expect(button('ButtonForgotPassword')).toBeDefined();
