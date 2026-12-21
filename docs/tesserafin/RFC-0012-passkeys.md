@@ -106,7 +106,7 @@ A new table `PasskeyCredentials` (EF Core, SQLite migration):
 | `CredentialId` | bytes | Unique index. Never logged in full. |
 | `PublicKey` | bytes | COSE key, as returned by the library. |
 | `SignCount` | uint | Last counter seen (§4.5). |
-| `UserHandle` | bytes | 32 random bytes, **one per user**, not the user's GUID (WebAuthn says the handle must not identify the person outside the RP). Stored on `Users` as `PasskeyUserHandle`, created at the first registration. |
+| `UserHandle` | bytes | 32 random bytes, **one per person**, not the user's GUID (WebAuthn says the handle must not identify the person outside the RP). Stored on each of the person's passkeys and reused when they add another; a person whose passkeys were all deleted gets a new one. Kept off `Users` so the cached, versioned user entity is untouched. |
 | `Transports` | string | As reported (`internal`, `hybrid`, `usb`…), for UI hints only. |
 | `AaGuid` | GUID | Authenticator model, display only ("iCloud Keychain", "Google Password Manager" from a small bundled name map). |
 | `BackupEligible`, `BackedUp` | bool | Synced passkey or device-bound. |
