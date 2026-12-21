@@ -1,6 +1,6 @@
 # RFC-0012 — Passkeys (WebAuthn) for sign-in
 
-- **Status**: Draft, 2026-12-21. Needs the maintainer's decisions in §10 before any code.
+- **Status**: Accepted 2026-12-21, with the maintainer's decisions recorded in §10.
 - **Date**: 2026-12-21
 - **Author**: Tesserafin Project
 - **Repository**: `tesserafin-web` (contract, settings and sign-in screen). The ceremonies, storage and
@@ -256,9 +256,11 @@ Passkey-only accounts (password disabled) and "require a passkey" policies. Pass
 after the password. Native Android/Android TV passkeys and Digital Asset Links. Several RP IDs for one
 server. Admin-side AAGUID allow or deny lists. Importing passkeys from Jellyfin (it has none).
 
-## 10. Decisions needed from the maintainer
+## 10. Maintainer decisions (2026-12-21)
 
-| # | Subject | Proposal |
+The maintainer accepted D1–D8 as proposed below. GO for P1, then P2–P5 in order.
+
+| # | Subject | Decision |
 | --- | --- | --- |
 | D1 | Library | **Fido2 4.3.3** (§4.1). The alternative, ASP.NET Core 10 Identity passkeys, means adopting ASP.NET Identity. |
 | D2 | Where the RP ID comes from | **An explicit admin setting** (§4.2), refused if it is an IP. Not derived from the request or from `PublishedServerUriBySubnet`, which can list several names. |
