@@ -155,8 +155,8 @@ button::-moz-focus-inner {
     width: 2em;
     height: 2em;
     border-radius: 50%;
-    color: #fff;
-    background: rgb(51, 136, 204);
+    color: var(--rf-color-on-primary, #fff);
+    background: var(--rf-color-primary, rgb(51, 136, 204));
     box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
     z-index: 1;
 }
@@ -244,7 +244,7 @@ button::-moz-focus-inner {
 
 .cardContent-shadow,
 .cardBox:not(.visualCardBox) .cardPadder {
-    box-shadow: 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37);
+    box-shadow: var(--rf-elevation-level1, 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37));
 }
 
 .cardImage {
@@ -274,12 +274,12 @@ button::-moz-focus-inner {
 }
 
 .visualCardBox {
-    box-shadow: 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37);
+    box-shadow: var(--rf-elevation-level1, 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37));
     border-radius: 0.2em;
 }
 
 .innerCardFooter {
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--rf-color-scrim, rgba(0, 0, 0, 0.7));
     position: absolute;
     bottom: 0;
     left: 0;

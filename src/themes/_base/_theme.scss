@@ -44,7 +44,8 @@ $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
 :root {
     --jf-palette-background-defaultImage: #{$background-defaultImage};
     --jf-palette-AppBar-transparentBg: #{$appBar-transparentBg};
-    --jf-card-borderRadius: #{$card-borderRadius};
+    // An official theme's md radius when one is active; custom CSS can still override the variable.
+    --jf-card-borderRadius: var(--rf-shape-radius-md, #{$card-borderRadius});
 }
 
 * {
@@ -367,7 +368,7 @@ a[data-role="button"],
 
 .emby-checkbox:checked + span + .checkboxOutline,
 .itemProgressBarForeground {
-    background-color: var(--jf-palette-primary-main, $primary-main);
+    background-color: var(--rf-color-progress-fill, var(--jf-palette-primary-main, $primary-main));
 }
 
 .emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
