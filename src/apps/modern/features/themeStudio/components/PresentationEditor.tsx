@@ -57,6 +57,8 @@ import {
     ITEM_DETAILS_FACTS,
     ITEM_DETAILS_HEROES,
     ITEM_DETAILS_PEOPLE,
+    LOGIN_LAYOUTS,
+    LOGIN_USERS,
     MEDIA_CARD_ASPECTS,
     MEDIA_CARD_BADGES,
     MEDIA_CARD_BORDERS,
@@ -153,6 +155,15 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
             page: {
                 ...presentation.page,
                 library: { ...presentation.page?.library, [key]: value }
+            }
+        });
+
+    const setLogin = (key: 'layout' | 'users', value: string) =>
+        onChange({
+            ...presentation,
+            page: {
+                ...presentation.page,
+                login: { ...presentation.page?.login, [key]: value }
             }
         });
 
@@ -414,6 +425,32 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
                         renderer, so editing it here is disabled.
                     </Alert>
                 )}
+            </Section>
+
+            <Section title='Sign-in page'>
+                <Choice
+                    label='Layout'
+                    value={
+                        presentation.page?.login?.layout ??
+                        PLATFORM_DEFAULT_PRESENTATION.page.login.layout
+                    }
+                    options={LOGIN_LAYOUTS}
+                    onChange={(value) => setLogin('layout', value)}
+                />
+                <Choice
+                    label='User tiles'
+                    value={
+                        presentation.page?.login?.users ??
+                        PLATFORM_DEFAULT_PRESENTATION.page.login.users
+                    }
+                    options={LOGIN_USERS}
+                    onChange={(value) => setLogin('users', value)}
+                />
+                <Scope>
+                    The sign-in page is not drawn in the preview. Apply the
+                    theme and sign out to see it. Every sign-in option stays
+                    available under every layout.
+                </Scope>
             </Section>
         </Stack>
     );

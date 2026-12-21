@@ -44,6 +44,9 @@ import {
     LIBRARY_FILTER_PRESENTATIONS,
     LIBRARY_LAYOUTS,
     type LibraryRecipe,
+    LOGIN_LAYOUTS,
+    LOGIN_USERS,
+    type LoginRecipe,
     MEDIA_CARD_ASPECTS,
     MEDIA_CARD_BADGES,
     MEDIA_CARD_BORDERS,
@@ -100,6 +103,7 @@ export interface ResolvedPresentation {
             backdrop: PageBackdrop;
         };
         library: Required<LibraryRecipe>;
+        login: Required<LoginRecipe>;
         itemDetails: {
             hero: ItemDetailsHero;
             sections: readonly ItemDetailsSection[];
@@ -215,6 +219,11 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
             cardAspect: 'poster',
             filters: 'inline'
         },
+        // The sign-in page as it was drawn before the recipe existed.
+        login: {
+            layout: 'centered',
+            users: 'cards'
+        },
         /*
          * Corrected at binding time, the way Home's was, and for the same reason.
          *
@@ -288,7 +297,7 @@ type GroupKey =
     | 'sectionTitle'
     | 'grid'
     | 'header';
-type PageKey = 'home' | 'library' | 'itemDetails';
+type PageKey = 'home' | 'library' | 'itemDetails' | 'login';
 const groupCapability = (key: GroupKey) =>
     `presentation.${key}` as const satisfies ThemeCapability;
 const pageCapability = (key: PageKey) =>
@@ -399,6 +408,11 @@ const LIBRARY_ENUMS = {
  *   - an unknown value is dropped, leaving the platform default for that key alone;
  *   - nothing is reported. A theme author gets a real error from `validateManifest`.
  */
+const LOGIN_ENUMS: Record<keyof LoginRecipe, ReadonlySet<string>> = {
+    layout: new Set<string>(LOGIN_LAYOUTS),
+    users: new Set<string>(LOGIN_USERS)
+};
+
 function sanitizeLibraryRecipe(
     override: LibraryRecipe | undefined
 ): LibraryRecipe {
@@ -579,6 +593,14 @@ export function resolvePresentation(
                 defaults.page.itemDetails,
                 sanitizeItemDetailsRecipe(themePresentation.page?.itemDetails),
                 pageCapability('itemDetails')
+            ),
+            login: merge(
+                defaults.page.login,
+                pickEnums<LoginRecipe>(
+                    themePresentation.page?.login,
+                    LOGIN_ENUMS
+                ),
+                pageCapability('login')
             )
         }
     };

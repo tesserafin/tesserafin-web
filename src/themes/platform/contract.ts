@@ -47,6 +47,7 @@ export const THEME_CAPABILITIES = [
     'presentation.page.home',
     'presentation.page.library',
     'presentation.page.itemDetails',
+    'presentation.page.login',
     'text.slots',
     'source.web.css'
 ] as const;
@@ -94,6 +95,7 @@ export const WEB_RENDERER_CAPABILITIES: readonly ThemeCapability[] = [
     'presentation.page.home',
     'presentation.page.library',
     'presentation.page.itemDetails',
+    'presentation.page.login',
     'text.slots'
 ] as const;
 
@@ -519,10 +521,31 @@ export interface LibraryRecipe {
     filters?: LibraryFilterPresentation;
 }
 
+/**
+ * The sign-in page recipe (theme lot 3). The page is the legacy `session/login` view, so the root
+ * presentation provider projects the recipe onto `<html>` as `data-rf-login-<key>` and the page's
+ * stylesheet reads the attributes: no theme id, no class written by script.
+ *
+ *   - `layout`: `centered` (today's page), `panel` (the form and the user tiles on a surface card)
+ *     or `split` (the same card held against the end edge, leaving the backdrop the rest).
+ *   - `users`: `cards` (today's square tiles), `avatars` (round, smaller) or `list` (one row each).
+ *
+ * Neither changes what is offered: manual sign-in, Quick Connect, password reset and server
+ * selection stay where the page puts them.
+ */
+export const LOGIN_LAYOUTS = ['centered', 'panel', 'split'] as const;
+export const LOGIN_USERS = ['cards', 'avatars', 'list'] as const;
+
+export interface LoginRecipe {
+    layout?: (typeof LOGIN_LAYOUTS)[number];
+    users?: (typeof LOGIN_USERS)[number];
+}
+
 export interface PageRecipes {
     home?: HomeRecipe;
     library?: LibraryRecipe;
     itemDetails?: ItemDetailsRecipe;
+    login?: LoginRecipe;
 }
 
 /** THEME-B1: the header recipe's vocabulary lives with its resolver, outside the start-up bundle. */

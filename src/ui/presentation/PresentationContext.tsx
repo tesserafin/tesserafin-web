@@ -69,16 +69,16 @@ const PresentationContext =
     createContext<PresentationContextValue>(DEFAULT_VALUE);
 
 /**
- * Projects `surface` onto `<html>` as `data-rf-surface-<key>`, returning a function that restores
+ * Projects a recipe onto `<html>` as `data-rf-<prefix>-<key>`, returning a function that restores
  * exactly the prior state — the `themes/applyProfiles.ts` contract: an attribute that was absent
  * goes back to absent, never to the empty string. Kept this small because it ships in the main
  * bundle.
  */
-const applySurfaceToRoot = (surface: Record<string, string>) => {
+const applyRecipeToRoot = (prefix: string, recipe: Record<string, string>) => {
     const root = document.documentElement;
     const previous: [string, string | null][] = [];
-    for (const [key, value] of Object.entries(surface)) {
-        const name = `data-rf-surface-${key}`;
+    for (const [key, value] of Object.entries(recipe)) {
+        const name = `data-rf-${prefix}-${key}`;
         previous.push([name, root.getAttribute(name)]);
         root.setAttribute(name, value);
     }
@@ -166,7 +166,7 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
      */
     useEffect(() => {
         if (value) return;
-        return applySurfaceToRoot({
+        return applyRecipeToRoot('surface', {
             variant,
             border,
             elevation,
@@ -174,6 +174,20 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
             buttons
         });
     }, [value, variant, border, elevation, scrollbar, buttons]);
+
+    /*
+     * The sign-in page is a legacy view, so its recipe reaches it the way the surface reaches the
+     * first-run wizard: as attributes on `<html>` its stylesheet reads.
+     */
+    const { layout: loginLayout, users: loginUsers } =
+        resolved.presentation.page.login;
+    useEffect(() => {
+        if (value) return;
+        return applyRecipeToRoot('login', {
+            layout: loginLayout,
+            users: loginUsers
+        });
+    }, [value, loginLayout, loginUsers]);
 
     return (
         <PresentationContext.Provider value={resolved}>

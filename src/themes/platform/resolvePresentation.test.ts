@@ -227,3 +227,24 @@ describe('resolvePresentation — card and surface recipes (lot 2)', () => {
         expect(presentation.mediaCard.shadow).toBe('level1');
     });
 });
+
+describe('resolvePresentation — sign-in page recipe (lot 3)', () => {
+    it('defaults to the page as it was drawn', () => {
+        expect(resolvePresentation({}).presentation.page.login).toEqual({
+            layout: 'centered',
+            users: 'cards'
+        });
+    });
+
+    it('keeps published values and drops unknown ones', () => {
+        const { presentation } = resolvePresentation({
+            presentation: {
+                page: { login: { layout: 'split', users: 'grid' } }
+            } as unknown as ThemeManifest['presentation']
+        });
+        expect(presentation.page.login).toEqual({
+            layout: 'split',
+            users: 'cards'
+        });
+    });
+});

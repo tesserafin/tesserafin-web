@@ -320,6 +320,7 @@
                 "presentation.page.home",
                 "presentation.page.library",
                 "presentation.page.itemDetails",
+                "presentation.page.login",
                 "text.slots",
                 "source.web.css"
             ]
@@ -511,6 +512,15 @@
                             "enum": ["poster", "backdrop", "square"]
                         },
                         "filters": { "enum": ["inline", "drawer"] }
+                    }
+                },
+                "login": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "The sign-in page. `layout` places the form and user tiles (`centered`, on a `panel`, or a `split` panel against the end edge); `users` draws the user tiles as `cards`, round `avatars` or a `list`. Neither changes which sign-in options are offered.",
+                    "properties": {
+                        "layout": { "enum": ["centered", "panel", "split"] },
+                        "users": { "enum": ["cards", "avatars", "list"] }
                     }
                 },
                 "itemDetails": {

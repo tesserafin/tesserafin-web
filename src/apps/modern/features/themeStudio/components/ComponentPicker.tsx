@@ -23,7 +23,9 @@ const targets = {
     Surfaces: '.rf-studio-preview__hero',
     'Home composition': '.rf-studio-preview__home',
     'Library composition': '[data-rf-library-layout]',
-    'Item Details composition': '.rf-studio-preview__detail'
+    'Item Details composition': '.rf-studio-preview__detail',
+    // Not drawn in the preview: reachable from the settings list only.
+    'Sign-in page': '[data-rf-preview-login]'
 };
 type Group = keyof typeof targets;
 const groups = Object.keys(targets) as Group[];
