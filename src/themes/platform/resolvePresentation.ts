@@ -24,11 +24,14 @@ import {
     type HeaderPresentation,
     PAGE_BACKDROPS,
     HOME_SECTIONS,
+    HOME_SHELVES,
     HOME_SHELF_DENSITIES,
     type PageBackdrop,
     type HomeRecipe,
     type HomeSection,
     type HomeShelfDensity,
+    type HomeShelfRecipe,
+    type HomeShelfRecipes,
     ITEM_DETAILS_CONTROLS,
     ITEM_DETAILS_FACTS,
     ITEM_DETAILS_HEROES,
@@ -55,8 +58,10 @@ import {
     MEDIA_CARD_PROGRESS_POSITIONS,
     MEDIA_CARD_PROGRESS_STYLES,
     MEDIA_CARD_SHADOWS,
+    MEDIA_CARD_SHAPES,
     MEDIA_CARD_TITLE_LINES,
     MEDIA_CARD_TITLE_PLACEMENTS,
+    SHELF_LAYOUTS,
     SURFACE_BORDERS,
     SURFACE_BUTTONS,
     SURFACE_ELEVATIONS,
@@ -101,6 +106,8 @@ export interface ResolvedPresentation {
             sections: readonly HomeSection[];
             shelfDensity: HomeShelfDensity;
             backdrop: PageBackdrop;
+            /** Only what the theme states: a missing shelf is a `row` of `mediaCard.shape`. */
+            shelves: HomeShelfRecipes;
         };
         library: Required<LibraryRecipe>;
         login: Required<LoginRecipe>;
@@ -134,6 +141,7 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
         buttons: 'rounded'
     },
     mediaCard: {
+        shape: 'rectangle',
         imageAspect: 'poster',
         titlePlacement: 'below',
         hoverEffect: 'lift',
@@ -200,7 +208,8 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
                 'latestMedia'
             ],
             shelfDensity: 'comfortable',
-            backdrop: 'none'
+            backdrop: 'none',
+            shelves: {}
         },
         /*
          * Checked against the route before `presentation.page.library` was bound, the way Home's
@@ -340,6 +349,17 @@ function sanitizeHomeRecipe(override: HomeRecipe | undefined): HomeRecipe {
         HOME_SECTION_NAMES
     );
     if (sections) clean.sections = sections;
+    if (override?.shelves && typeof override.shelves === 'object') {
+        const shelves: HomeShelfRecipes = {};
+        for (const shelf of HOME_SHELVES) {
+            const recipe = pickEnums<HomeShelfRecipe>(
+                override.shelves[shelf],
+                SHELF_ENUMS
+            );
+            if (recipe.layout || recipe.shape) shelves[shelf] = recipe;
+        }
+        clean.shelves = shelves;
+    }
     return clean;
 }
 
@@ -386,6 +406,11 @@ function pickSections<S extends string>(
     );
     return sections.length > 0 ? sections : undefined;
 }
+
+const SHELF_ENUMS = {
+    layout: new Set<string>(SHELF_LAYOUTS),
+    shape: new Set<string>(MEDIA_CARD_SHAPES)
+};
 
 const LIBRARY_ENUMS = {
     layout: new Set<string>(LIBRARY_LAYOUTS),
@@ -482,6 +507,7 @@ const GROUP_ENUMS: Partial<
         buttons: new Set<string>(SURFACE_BUTTONS)
     },
     mediaCard: {
+        shape: SHELF_ENUMS.shape,
         imageAspect: new Set<string>(MEDIA_CARD_ASPECTS),
         titlePlacement: new Set<string>(MEDIA_CARD_TITLE_PLACEMENTS),
         hoverEffect: new Set<string>(MEDIA_CARD_HOVER_EFFECTS),

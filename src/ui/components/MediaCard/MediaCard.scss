@@ -367,7 +367,8 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     border: 0;
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.6);
-    color: var(--rf-color-text, #fff);
+    // On its own dark disc, whatever the theme's text colour.
+    color: #fff;
     cursor: pointer;
     pointer-events: auto;
 
@@ -549,4 +550,111 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 // A landscape card takes the theme's landscape placeholder, then its poster one.
 .rf-media-card--backdrop .rf-media-card__placeholder {
     background-image: var(--rf-asset-placeholder-backdrop, var(--rf-asset-placeholder-poster, none));
+}
+
+/* stylelint-disable no-descending-specificity -- one card has one shape: these rules never compete */
+
+/*
+ * Shapes. The outline is cut out of the artwork itself, not of its wrap: badges, progress, actions
+ * and the focus ring are never clipped, and a theme's `drop-shadow` on the wrap follows the shape.
+ * The box around the card goes away with everything that draws it.
+ */
+.rf-media-card[data-rf-shape]:not([data-rf-shape='rectangle']) {
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    .rf-media-card__image-wrap {
+        background: none;
+    }
+
+    .rf-media-card__placeholder {
+        background-color: var(--rf-color-surface-variant, #2c2c2c);
+    }
+
+    .rf-media-card__text {
+        position: static;
+        padding: var(--rf-spacing-sm, 8px) 0 0;
+        background: none;
+        text-align: center;
+    }
+
+    .rf-media-card__title {
+        text-shadow: none;
+    }
+
+    .rf-media-card__placeholder-title {
+        visibility: visible;
+    }
+}
+
+.rf-media-card:is([data-rf-shape='circle'], [data-rf-shape='scallop']) {
+    .rf-media-card__image-wrap,
+    .rf-media-card__actions {
+        aspect-ratio: 1 / 1;
+    }
+
+    // Inside the outline, clear of the curve.
+    .rf-media-card__progress {
+        inset: auto 24% 12%;
+        overflow: hidden;
+        border-radius: var(--rf-shape-radius-full, 999px);
+    }
+
+    .rf-media-card__played,
+    .rf-media-card__count {
+        inset: auto auto 18% 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.rf-media-card:is([data-rf-shape='arch'], [data-rf-shape='ogee']) {
+    .rf-media-card__progress {
+        inset: auto 0 0;
+    }
+
+    .rf-media-card__played,
+    .rf-media-card__count {
+        top: auto;
+        bottom: calc(var(--rf-size-progress-bar, 4px) + var(--rf-spacing-xs, 6px));
+    }
+}
+
+.rf-media-card[data-rf-shape='circle'] :is(.rf-media-card__image, .rf-media-card__placeholder) {
+    border-radius: 50%;
+}
+
+.rf-media-card[data-rf-shape='arch'] :is(.rf-media-card__image, .rf-media-card__placeholder) {
+    border-radius: 999px 999px 0 0;
+}
+
+.rf-media-card[data-rf-shape='ogee'] :is(.rf-media-card__image, .rf-media-card__placeholder) {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V60C0 52 3 47 9 45C8 36 14 30 22 29C23 20 31 15 38 15C42 9 47 6 50 0C53 6 58 9 62 15C69 15 77 20 78 29C86 30 92 36 91 45C97 47 100 52 100 60V150Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.rf-media-card[data-rf-shape='scallop'] :is(.rf-media-card__image, .rf-media-card__placeholder) {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 6.5A9 9 0 0 1 66.6 9.8A9 9 0 0 1 80.8 19.2A9 9 0 0 1 90.2 33.4A9 9 0 0 1 93.5 50A9 9 0 0 1 90.2 66.6A9 9 0 0 1 80.8 80.8A9 9 0 0 1 66.6 90.2A9 9 0 0 1 50 93.5A9 9 0 0 1 33.4 90.2A9 9 0 0 1 19.2 80.8A9 9 0 0 1 9.8 66.6A9 9 0 0 1 6.5 50A9 9 0 0 1 9.8 33.4A9 9 0 0 1 19.2 19.2A9 9 0 0 1 33.4 9.8A9 9 0 0 1 50 6.5Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.rf-media-card[data-rf-shape='ticket'] :is(.rf-media-card__image, .rf-media-card__placeholder) {
+    mask:
+        radial-gradient(circle at 0 50%, transparent 0.7rem, #000 0.75rem) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 0.7rem, #000 0.75rem) right / 51% 100% no-repeat;
+}
+
+.rf-media-card[data-rf-shape='slant'] {
+    :is(.rf-media-card__image, .rf-media-card__placeholder) {
+        clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    }
+
+    .rf-media-card__progress {
+        inset-inline: 0 8%;
+    }
+
+    .rf-media-card__played,
+    .rf-media-card__count {
+        right: 10%;
+    }
 }

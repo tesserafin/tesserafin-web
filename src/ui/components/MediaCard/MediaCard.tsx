@@ -4,6 +4,8 @@ import { usePresentation } from '../../presentation/PresentationContext';
 
 import './MediaCard.scss';
 
+import type { MediaCardShape } from 'themes/platform/contract';
+
 export type MediaCardImageAspect = 'poster' | 'backdrop' | 'square';
 
 /** A button laid over the artwork (play, mark watched, favourite, more…). Callers translate `label`. */
@@ -36,6 +38,8 @@ export interface MediaCardProps {
     subtitle?: string;
     imageUrl?: string;
     imageAspect: MediaCardImageAspect;
+    /** The artwork's outline; the theme's `mediaCard.shape` when omitted. */
+    shape?: MediaCardShape;
     /** 0-100; renders a progress bar over the image (e.g. "continue watching") when set. */
     progressPercent?: number;
     /** Marks the item as watched, with a check over the image. */
@@ -76,6 +80,7 @@ export const MediaCard: FC<MediaCardProps> = ({
     subtitle,
     imageUrl,
     imageAspect,
+    shape,
     progressPercent,
     played,
     playedLabel = 'Watched',
@@ -114,6 +119,7 @@ export const MediaCard: FC<MediaCardProps> = ({
      * sites append to — untouched.
      */
     const presentationAttrs = {
+        'data-rf-shape': shape ?? presentation.mediaCard.shape,
         'data-rf-hover': presentation.mediaCard.hoverEffect,
         'data-rf-title-placement': presentation.mediaCard.titlePlacement,
         'data-rf-corners': presentation.mediaCard.corners,

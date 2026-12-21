@@ -10,6 +10,7 @@ import { useApi } from 'hooks/useApi';
 import { useSlotText } from 'hooks/useSlotText';
 import globalize from 'lib/globalize';
 import type { BaseItemDto } from 'lib/tesserafin-sdk';
+import type { HomeShelfRecipe } from 'themes/platform/contract';
 import {
     MediaCard,
     MediaShelf,
@@ -49,12 +50,14 @@ const NEXT_UP_OPTIONS = { imageAspect: 'backdrop' as const, preferThumb: true };
 interface LatestMediaSectionProps {
     view: BaseItemDto;
     density: MediaShelfDensity;
+    recipe: HomeShelfRecipe | undefined;
     query: ReturnType<typeof useLatestMedia>[number];
 }
 
 const LatestMediaSection: FC<LatestMediaSectionProps> = ({
     view,
     density,
+    recipe,
     query
 }) => {
     const { client } = useApi();
@@ -83,10 +86,15 @@ const LatestMediaSection: FC<LatestMediaSectionProps> = ({
                 title={title.text}
                 titleLang={title.langAttribute}
                 density={density}
+                layout={recipe?.layout}
             >
                 {toMediaCardPropsArray(query.data, client, cardOptions).map(
                     (cardProps) => (
-                        <MediaCard key={cardProps.href} {...cardProps} />
+                        <MediaCard
+                            key={cardProps.href}
+                            {...cardProps}
+                            shape={recipe?.shape}
+                        />
                     )
                 )}
             </MediaShelf>
@@ -154,6 +162,7 @@ const HomeTab: FC = () => {
         [homeRecipe.sections]
     );
     const density = homeRecipe.shelfDensity;
+    const { shelves } = homeRecipe;
 
     // Preserve library order and avoid briefly promoting a film while resume data loads.
     const featuredMovie =
@@ -228,6 +237,7 @@ const HomeTab: FC = () => {
                             title={myMediaTitle.text}
                             titleLang={myMediaTitle.langAttribute}
                             density={density}
+                            layout={shelves.libraries?.layout}
                         >
                             {(userViews ?? []).map((view) => {
                                 const cardProps = toMediaCardProps(
@@ -241,6 +251,7 @@ const HomeTab: FC = () => {
                                     <MediaCard
                                         key={cardProps.href}
                                         {...cardProps}
+                                        shape={shelves.libraries?.shape}
                                         placeholderIcon={
                                             <LibraryIcon
                                                 item={view as LibraryIconItem}
@@ -269,6 +280,7 @@ const HomeTab: FC = () => {
                             title={continueWatchingTitle.text}
                             titleLang={continueWatchingTitle.langAttribute}
                             density={density}
+                            layout={shelves.continueWatching?.layout}
                         >
                             {(resumeQuery.data?.Items ?? []).map((item) => {
                                 const card = toMediaCardProps(
@@ -282,6 +294,7 @@ const HomeTab: FC = () => {
                                     <MediaCard
                                         key={itemId}
                                         {...card}
+                                        shape={shelves.continueWatching?.shape}
                                         actions={[
                                             ...(card.actions ?? []),
                                             {
@@ -335,6 +348,7 @@ const HomeTab: FC = () => {
                             title={nextUpTitle.text}
                             titleLang={nextUpTitle.langAttribute}
                             density={density}
+                            layout={shelves.nextUp?.layout}
                         >
                             {toMediaCardPropsArray(
                                 nextUpQuery.data?.Items,
@@ -344,6 +358,7 @@ const HomeTab: FC = () => {
                                 <MediaCard
                                     key={cardProps.href}
                                     {...cardProps}
+                                    shape={shelves.nextUp?.shape}
                                 />
                             ))}
                         </MediaShelf>
@@ -360,6 +375,7 @@ const HomeTab: FC = () => {
                                 key={view.Id}
                                 view={view}
                                 query={latest[index]}
+                                recipe={shelves.latestMedia}
                                 density={density}
                             />
                         ))}

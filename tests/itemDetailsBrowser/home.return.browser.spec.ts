@@ -121,7 +121,10 @@ for (const theme of ['official.classic', 'official.glass']) {
             const before = await shelf
                 .locator(SCROLLER)
                 .evaluate((el) => ({ x: el.scrollLeft, y: window.scrollY }));
-            expect(before.x).toBeGreaterThan(300);
+            // Classic scrolls its shelf sideways; Glass staggers it and shows every card.
+            if (theme === 'official.classic')
+                expect(before.x).toBeGreaterThan(300);
+            else expect(before.x).toBe(0);
             expect(before.y).toBeGreaterThan(100);
             await page.keyboard.press('Enter');
             await expect(page.locator('#itemDetailPage')).toBeVisible();

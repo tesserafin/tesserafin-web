@@ -14,7 +14,10 @@ import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 import {
     GRID_CONTEXTS,
     GRID_ITEM_SIZES,
+    HOME_SHELVES,
+    MEDIA_CARD_SHAPES,
     MEDIA_CARD_TITLE_LINES,
+    SHELF_LAYOUTS,
     NAVIGATION_TABS,
     PAGE_BACKDROPS,
     SECTION_TITLE_ALIGNS,
@@ -105,6 +108,28 @@ describe('contract.ts <-> theme.schema.json', () => {
             home.properties.shelfDensity.enum
         );
         expect([...PAGE_BACKDROPS]).toEqual(home.properties.backdrop.enum);
+    });
+
+    it('publishes shelf layouts and card shapes as runtime lists identical to the schema', () => {
+        const published = themeSchema.$defs as unknown as {
+            mediaCardShape: { enum: string[] };
+            homeShelfRecipe: { properties: { layout: { enum: string[] } } };
+            pageRecipes: {
+                properties: {
+                    home: { properties: { shelves: { properties: object } } };
+                };
+            };
+        };
+        expect([...MEDIA_CARD_SHAPES]).toEqual(published.mediaCardShape.enum);
+        expect([...SHELF_LAYOUTS]).toEqual(
+            published.homeShelfRecipe.properties.layout.enum
+        );
+        expect([...HOME_SHELVES]).toEqual(
+            Object.keys(
+                published.pageRecipes.properties.home.properties.shelves
+                    .properties
+            )
+        );
     });
 
     it('publishes the Library recipe vocabulary as runtime lists identical to the schema', () => {

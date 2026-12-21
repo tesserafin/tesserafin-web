@@ -67,6 +67,9 @@ import {
     MEDIA_CARD_PROGRESS_POSITIONS,
     MEDIA_CARD_PROGRESS_STYLES,
     MEDIA_CARD_SHADOWS,
+    MEDIA_CARD_SHAPES,
+    HOME_SHELVES,
+    SHELF_LAYOUTS,
     MEDIA_CARD_TITLE_LINES,
     MEDIA_CARD_TITLE_PLACEMENTS,
     NAVIGATION_LABELS,
@@ -88,6 +91,9 @@ import {
     SURFACE_VARIANTS,
     type HomeRecipe,
     type HomeSection,
+    type HomeShelfRecipe,
+    type MediaCardShape,
+    type ShelfLayout,
     type ItemDetailsRecipe,
     type ItemDetailsSection,
     type GridPresentation,
@@ -100,6 +106,9 @@ import {
 import { isBoundByWebRenderer } from 'themes/platform/resolvePresentation';
 
 import { SettingsTitle } from './ComponentPicker';
+
+/** A shelf that keeps the theme's own card shape. */
+const THEME_SHAPE = 'theme';
 
 export interface PresentationEditorProps {
     presentation: ThemePresentation;
@@ -215,6 +224,12 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
             </Section>
 
             <Section title='Media cards'>
+                <Choice
+                    label='Shape'
+                    value={presentation.mediaCard?.shape ?? 'rectangle'}
+                    options={MEDIA_CARD_SHAPES}
+                    onChange={(value) => setMediaCard('shape', value)}
+                />
                 <Choice
                     label='Image aspect'
                     value={presentation.mediaCard?.imageAspect ?? 'poster'}
@@ -603,6 +618,51 @@ const HomeCompositionEditor: FC<HomeCompositionEditorProps> = ({
                     })
                 }
             />
+
+            {HOME_SHELVES.map((shelf) => {
+                const { layout, shape } = recipe?.shelves?.[shelf] ?? {};
+                const setShelf = (next: HomeShelfRecipe) =>
+                    onChange({
+                        ...recipe,
+                        sections: selected,
+                        shelves: { ...recipe?.shelves, [shelf]: next }
+                    });
+                return (
+                    <Stack
+                        key={shelf}
+                        direction='row'
+                        useFlexGap
+                        spacing={1}
+                        sx={{ flexWrap: 'wrap' }}
+                    >
+                        <Choice
+                            label={`${SECTION_LABELS[shelf]} layout`}
+                            value={layout ?? 'row'}
+                            options={SHELF_LAYOUTS}
+                            onChange={(value) =>
+                                setShelf({
+                                    ...(shape && { shape }),
+                                    layout: value as ShelfLayout
+                                })
+                            }
+                        />
+                        <Choice
+                            label={`${SECTION_LABELS[shelf]} card shape`}
+                            value={shape ?? THEME_SHAPE}
+                            options={[THEME_SHAPE, ...MEDIA_CARD_SHAPES]}
+                            onChange={(value) =>
+                                setShelf({
+                                    ...(layout && { layout }),
+                                    // Left out, not undefined: the manifest is validated as is.
+                                    ...(value !== THEME_SHAPE && {
+                                        shape: value as MediaCardShape
+                                    })
+                                })
+                            }
+                        />
+                    </Stack>
+                );
+            })}
 
             <Choice
                 label='Backdrop'

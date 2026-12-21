@@ -149,6 +149,7 @@
         "typecheck": "tsc --noEmit",
         "typecheck:watch": "tsc --noEmit --watch",
         "generate:tesserafin-sdk": "node scripts/generate-tesserafin-sdk.mjs",
+        "update:google-fonts": "node scripts/update-google-fonts.mjs && biome format --write src/apps/modern/features/themeStudio/googleFonts.catalogue.json",
         "generate:tokens": "node tesserafin-design/scripts/generate-web-tokens.mjs",
         "verify:tesserafin-sdk-fresh": "node scripts/verify-tesserafin-sdk-fresh.mjs",
         "verify:version-single-source": "node scripts/verify-version-single-source.mjs",

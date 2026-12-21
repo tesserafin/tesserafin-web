@@ -13,6 +13,7 @@ import {
 } from 'themes/platform/themePackage';
 import cinema from 'ui/tokens/official.cinema.files';
 import edition from 'ui/tokens/official.edition.files';
+import vibrant from 'ui/tokens/official.vibrant.files';
 
 import type { ThemeDraft } from './draftFormat';
 
@@ -20,7 +21,8 @@ const OFFICIAL_FILES: Readonly<
     Record<string, Readonly<Record<string, string>>>
 > = {
     'official.edition': edition,
-    'official.cinema': cinema
+    'official.cinema': cinema,
+    'official.vibrant': vibrant
 };
 
 async function readFile(

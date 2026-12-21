@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
     downloadGoogleFont,
-    GOOGLE_FONTS,
     googleFontCssUrl,
+    loadGoogleFonts,
     parseGoogleFontCss
 } from './googleFonts';
 import { createDraft, draftReducer, initHistory } from './draftState';
@@ -22,13 +22,31 @@ const WOFF2 = new Uint8Array([0x77, 0x4f, 0x46, 0x32, 1]);
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Google Fonts in the Theme Studio', () => {
-    it('lists families once, with names the package format accepts', () => {
-        const names = GOOGLE_FONTS.map(({ family }) => family);
-        expect(new Set(names).size).toBe(names.length);
-        for (const { family, weights } of GOOGLE_FONTS) {
+    it('lists the whole catalogue once, with names the package format accepts', async () => {
+        const fonts = await loadGoogleFonts();
+        expect(fonts.length).toBeGreaterThan(1900);
+        expect(new Set(fonts.map(({ family }) => family)).size).toBe(
+            fonts.length
+        );
+        for (const { family, faces, licence } of fonts) {
             expect(family).toMatch(/^[A-Za-z][A-Za-z0-9 -]{0,39}$/);
-            expect(weights.length).toBeGreaterThan(0);
+            expect(faces[0]).toMatch(/^[1-9]00( italic)?$/);
+            expect(licence).toBeTruthy();
         }
+        expect(
+            fonts.find(({ family }) => family === 'Yatra One')
+        ).toMatchObject({ hasLatin: true, scripts: ['devanagari'] });
+    });
+
+    it('takes one more script when asked, and a family served as one file', () => {
+        expect(
+            parseGoogleFontCss(SHEET, 'cyrillic').map(({ url }) => url)
+        ).toHaveLength(3);
+        expect(
+            parseGoogleFontCss(
+                "@font-face { src: url(https://fonts.gstatic.com/s/m.woff2) format('woff2'); }"
+            )
+        ).toEqual([{ url: 'https://fonts.gstatic.com/s/m.woff2' }]);
     });
 
     it('asks for one face', () => {

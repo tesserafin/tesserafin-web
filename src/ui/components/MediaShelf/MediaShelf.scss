@@ -127,3 +127,101 @@
         scroll-behavior: auto;
     }
 }
+
+/* stylelint-disable no-descending-specificity -- one shelf has one layout: these rules never compete */
+
+/*
+ * Layouts that show every card instead of scrolling. The column width is the shelf's own item
+ * width, and never leaves fewer than two columns.
+ */
+.rf-media-shelf[data-rf-shelf-layout]:where(:not([data-rf-shelf-layout='row'])) > .rf-media-shelf__scroller {
+    --rf-shelf-column: var(--rf-media-shelf-item-width, var(--rf-size-shelf-item-width, 260px));
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--rf-shelf-column), 100% / 2 - var(--rf-spacing-xl, 32px)), 1fr));
+    align-items: start;
+    overflow: visible;
+
+    &.rf-media-shelf__scroller--compact {
+        --rf-shelf-column: var(--rf-media-shelf-item-width, calc(var(--rf-size-shelf-item-width, 260px) * 0.646));
+    }
+
+    > * {
+        width: auto;
+        min-width: 0;
+    }
+}
+
+// Four cells for the first card, once there are enough others to stand beside it.
+.rf-media-shelf[data-rf-shelf-layout='mosaic'] > .rf-media-shelf__scroller {
+    grid-auto-flow: dense;
+
+    > :first-child:nth-last-child(n + 4) {
+        grid-area: span 2 / span 2;
+    }
+
+    > .rf-media-card:first-child:nth-last-child(n + 4):not([data-rf-shape='circle'], [data-rf-shape='scallop']) {
+        align-self: stretch;
+
+        .rf-media-card__image-wrap {
+            // At least its own aspect, taller when the cells beside it are.
+            flex: 1 0 auto;
+        }
+
+        // Out of flow, so the artwork fills the cells instead of setting their height.
+        .rf-media-card__image,
+        .rf-media-card__placeholder {
+            position: absolute;
+            inset: 0;
+        }
+
+        .rf-media-card__actions {
+            bottom: 0;
+            aspect-ratio: auto;
+        }
+    }
+}
+
+.rf-media-shelf[data-rf-shelf-layout='stagger'] > .rf-media-shelf__scroller > :nth-child(even) {
+    margin-top: var(--rf-spacing-xl, 32px);
+}
+
+.rf-media-shelf[data-rf-shelf-layout='list'] > .rf-media-shelf__scroller {
+    grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+
+    > .rf-media-card {
+        flex-direction: row;
+        align-items: center;
+
+        .rf-media-card__image-wrap {
+            flex: 0 0 38%;
+            width: 38%;
+        }
+
+        .rf-media-card__text {
+            position: static;
+            flex: 1;
+            min-width: 0;
+            padding: var(--rf-spacing-sm, 8px) var(--rf-spacing-md, 16px);
+            background: none;
+            text-align: start;
+        }
+
+        .rf-media-card__title {
+            white-space: normal;
+            text-shadow: none;
+        }
+
+        // Beside the text, never over it; the play button stays on the artwork.
+        .rf-media-card__actions {
+            position: static;
+            flex-wrap: wrap;
+            max-width: 5.5em;
+            aspect-ratio: auto;
+        }
+
+        .rf-media-card__action--primary {
+            left: 19%;
+        }
+    }
+}

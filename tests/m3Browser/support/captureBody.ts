@@ -766,9 +766,12 @@ const SURFACE_BY_STATE: Record<string, string> = {
  * were theme-bound already. A check that only asked for one of the five properties to move would
  * therefore have passed with #175 reverted — an assertion that cannot fail is not evidence. These
  * are the two properties the slice actually binds, and both must move.
+ *
+ * The home shot asks for the shadow alone: Glass shows its libraries as circles, and a shaped card
+ * has no edge of its own to draw.
  */
 const MATERIAL_MUST_DIFFER: Record<string, readonly string[]> = {
-    'nav-media-family-first': ['boxShadow', 'outline'],
+    'nav-media-family-first': ['boxShadow'],
     'library-grid': ['boxShadow', 'outline']
 };
 

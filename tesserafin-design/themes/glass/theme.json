@@ -1,7 +1,7 @@
 {
     "contractVersion": 2,
     "id": "official.glass",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "name": "Tesserafin Glass",
     "description": "An artwork-led experience: a floating top bar, image-only cards, item pages that open on their backdrop, glass over real imagery.",
     "author": "Tesserafin Project",
@@ -42,7 +42,15 @@
                     "libraries"
                 ],
                 "shelfDensity": "spacious",
-                "backdrop": "ambient"
+                "backdrop": "ambient",
+                "shelves": {
+                    "latestMedia": {
+                        "layout": "stagger"
+                    },
+                    "libraries": {
+                        "shape": "circle"
+                    }
+                }
             },
             "library": {
                 "layout": "grid",

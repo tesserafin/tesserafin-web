@@ -1,0 +1,236 @@
+{
+    "contractVersion": 2,
+    "id": "official.vibrant",
+    "version": "1.0.0",
+    "name": "Vibrant",
+    "description": "An Indian street-food stall: marigold and rani pink, hand-painted signboards, truck-art borders, posters in Mughal arches and libraries served like plates.",
+    "author": "Tesserafin Project",
+    "license": "GPL-2.0-or-later",
+    "compatibility": {
+        "web": ">=13.0"
+    },
+    "modes": ["light"],
+    "presentation": {
+        "surface": {
+            "variant": "opaque",
+            "border": "none",
+            "elevation": "level0",
+            "buttons": "pill"
+        },
+        "mediaCard": {
+            "shape": "ogee",
+            "imageAspect": "poster",
+            "titlePlacement": "below",
+            "hoverEffect": "lift",
+            "progressStyle": "bar",
+            "titleLines": 2
+        },
+        "navigation": {
+            "shell": "topbar",
+            "labels": "always",
+            "position": "start",
+            "tabs": "pills"
+        },
+        "page": {
+            "home": {
+                "sections": [
+                    "hero",
+                    "libraries",
+                    "continueWatching",
+                    "latestMedia",
+                    "nextUp"
+                ],
+                "shelfDensity": "spacious",
+                "shelves": {
+                    "libraries": {
+                        "layout": "grid",
+                        "shape": "scallop"
+                    },
+                    "continueWatching": {
+                        "layout": "mosaic",
+                        "shape": "ticket"
+                    },
+                    "latestMedia": {
+                        "layout": "stagger",
+                        "shape": "ogee"
+                    },
+                    "nextUp": {
+                        "layout": "list",
+                        "shape": "slant"
+                    }
+                }
+            },
+            "library": {
+                "layout": "grid",
+                "cardAspect": "poster",
+                "filters": "drawer"
+            },
+            "itemDetails": {
+                "hero": "poster",
+                "facts": "inline",
+                "controls": "pill",
+                "people": "portraits",
+                "sections": [
+                    "overview",
+                    "mediaInfo",
+                    "nextUp",
+                    "episodes",
+                    "lyrics",
+                    "moreFrom",
+                    "cast",
+                    "schedule",
+                    "extras",
+                    "chapters",
+                    "related"
+                ]
+            }
+        },
+        "header": {
+            "anchor": "fixed",
+            "search": "field",
+            "brand": {
+                "show": "markAndName",
+                "label": "product"
+            },
+            "density": "spacious",
+            "material": {
+                "rest": "surface",
+                "scrolled": "surface"
+            },
+            "separator": "none",
+            "overlap": "none",
+            "nav": {
+                "style": "plain"
+            }
+        },
+        "grid": {
+            "library": "medium",
+            "episodes": "large"
+        },
+        "sectionTitle": {
+            "family": "sans",
+            "size": "large",
+            "weight": "bold",
+            "spacing": "normal",
+            "align": "start",
+            "case": "none"
+        }
+    },
+    "capabilities": {
+        "required": ["tokens.core"],
+        "optional": [
+            "presentation.surface",
+            "presentation.mediaCard",
+            "presentation.navigation",
+            "presentation.page.home",
+            "presentation.page.library",
+            "presentation.page.itemDetails",
+            "presentation.header",
+            "presentation.sectionTitle",
+            "presentation.grid",
+            "assets.fonts",
+            "source.web.css"
+        ]
+    },
+    "renderers": {
+        "web": {
+            "supports": [
+                "tokens.core",
+                "tokens.profiles",
+                "presentation.surface",
+                "presentation.mediaCard",
+                "presentation.navigation",
+                "presentation.page.home",
+                "presentation.page.library",
+                "presentation.page.itemDetails",
+                "presentation.header",
+                "presentation.sectionTitle",
+                "presentation.grid",
+                "assets.fonts",
+                "source.web.css"
+            ],
+            "source": {
+                "kind": "css",
+                "css": "/* A street-food stall: sun rays, a striped awning, painted boards, truck-art edging. */\n[data-rf-slot=\"home-composition\"] {\n    position: relative;\n    padding-top: 5.5rem;\n    background: repeating-conic-gradient(from 0deg at 50% 0, rgba(255, 122, 0, 0.3) 0 5deg, transparent 5deg 10deg);\n}\n[data-rf-slot=\"home-composition\"]::before {\n    content: \"\";\n    position: absolute;\n    top: 0;\n    left: 0;\n    right: 0;\n    height: 4rem;\n    background: repeating-linear-gradient(90deg, #d6005a 0 3rem, #fff4d9 3rem 6rem);\n    mask: linear-gradient(#000, #000) top / 100% 2.5rem no-repeat, radial-gradient(circle at 50% 0, #000 1.45rem, transparent 1.5rem) 0 2.5rem / 3rem 1.5rem repeat-x;\n    pointer-events: none;\n}\n/* The signboard: painted panel on one side, the film in an archway on the other. */\n[data-rf-slot=\"home-hero\"] {\n    display: grid;\n    grid-template-columns: 1.1fr 1fr;\n    align-items: stretch;\n    border: 1rem solid;\n    border-image: repeating-linear-gradient(45deg, #d6005a 0 0.9rem, #ffc52e 0.9rem 1.8rem, #005a52 1.8rem 2.7rem, #fff4d9 2.7rem 3.6rem) 16;\n    border-radius: 0;\n    background: radial-gradient(circle, #ffc52e 0.16rem, transparent 0.2rem) 0 0 / 1.5rem 1.5rem, #00695f;\n    box-shadow: 0.6rem 0.6rem 0 #2a0f3d;\n}\n[data-rf-slot=\"home-hero\"] > img {\n    position: relative;\n    order: 2;\n    inset: auto;\n    align-self: end;\n    justify-self: center;\n    width: 82%;\n    height: 90%;\n    max-height: 27rem;\n    border: 0.6rem solid #ffc52e;\n    border-bottom: 0;\n    border-radius: 999px 999px 0 0;\n    box-shadow: 0 0 0 0.6rem #d6005a;\n}\n[data-rf-slot=\"home-hero\"] > div {\n    justify-content: center;\n    background: #b00048;\n    clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%);\n    padding-right: 14%;\n}\n[data-rf-slot=\"home-hero\"] h2 {\n    color: #ffc52e;\n    font-family: \"Yatra One\", serif;\n    font-weight: 400;\n    font-size: clamp(2.25rem, 5.4vw, 5rem);\n    line-height: 1.02;\n    text-shadow: 0.05em 0.05em 0 #2a0f3d;\n}\n[data-rf-slot=\"home-hero\"] p {\n    color: #fff4d9;\n}\n[data-rf-slot=\"home-hero\"] button {\n    background: #ffc52e;\n    color: #2a0f3d;\n    font-size: 1.15rem;\n    box-shadow: 0.25rem 0.25rem 0 #2a0f3d;\n}\n/* Shelf titles are hand-painted boards, hung slightly askew. */\n[data-rf-slot=\"media-shelf\"] h2,\n[data-rf-slot=\"media-shelf\"] h3 {\n    padding: 0.35em 0.9em 0.2em;\n    background: #b00048;\n    color: #fff4d9;\n    font-family: \"Yatra One\", serif;\n    font-weight: 400;\n    font-size: clamp(1.4rem, 2.4vw, 2rem);\n    line-height: 1.25;\n    box-shadow: 0.3rem 0.3rem 0 #2a0f3d;\n    transform: rotate(-1.2deg);\n}\n[data-rf-slot=\"media-shelf\"]:nth-of-type(odd) h2,\n[data-rf-slot=\"media-shelf\"]:nth-of-type(odd) h3 {\n    background: #005a52;\n    transform: rotate(1deg);\n}\n[data-rf-slot=\"media-shelf\"] {\n    gap: 1.75rem;\n    margin-top: 1rem;\n}\n/* A cut-paper shadow that follows each outline. */\n[data-rf-slot=\"media-card\"] > :first-child {\n    filter: drop-shadow(0.3rem 0.3rem 0 #2a0f3d);\n}\n[data-rf-slot=\"media-card\"] > :first-child > span:first-child {\n    background: radial-gradient(circle, transparent 57%, #ffc52e 58% 61%, transparent 62%), #005a52;\n    color: #ffc52e;\n    font-size: 4.5rem;\n}\n[data-rf-slot=\"library-composition\"] h1,\n[data-rf-slot=\"app-topnav\"] a,\n[data-rf-slot=\"tab\"] {\n    font-family: \"Yatra One\", serif;\n    font-weight: 400;\n    font-size: 1.1rem;\n}\n[data-rf-slot=\"library-composition\"] h1 {\n    font-size: clamp(2.2rem, 4vw, 3.4rem);\n}\n[data-rf-slot=\"library-composition\"] {\n    min-height: 90vh;\n    background: repeating-conic-gradient(from 0deg at 100% 0, rgba(255, 122, 0, 0.3) 0 5deg, transparent 5deg 10deg);\n}\n@media (max-width: 40rem) {\n    [data-rf-slot=\"home-hero\"] {\n        grid-template-columns: 1fr;\n        border-width: 0.6rem;\n    }\n    [data-rf-slot=\"home-hero\"] > img {\n        order: 0;\n        height: auto;\n        margin-top: 1.5rem;\n    }\n    [data-rf-slot=\"home-hero\"] > div {\n        clip-path: none;\n        padding: 1.25rem;\n    }\n}\n"
+            }
+        }
+    },
+    "lineage": {
+        "remixable": true,
+        "attribution": "Based on the Vibrant theme by the Tesserafin Project."
+    },
+    "fonts": [
+        {
+            "family": "Yatra One",
+            "weight": 400,
+            "file": "fonts/yatra-one-400-devanagari.woff2",
+            "unicodeRange": "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A"
+        },
+        {
+            "family": "Yatra One",
+            "weight": 400,
+            "file": "fonts/yatra-one-400-latin-ext.woff2",
+            "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+        },
+        {
+            "family": "Yatra One",
+            "weight": 400,
+            "file": "fonts/yatra-one-400-latin.woff2",
+            "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+            "family": "Mukta",
+            "weight": 400,
+            "file": "fonts/mukta-400-devanagari.woff2",
+            "unicodeRange": "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A"
+        },
+        {
+            "family": "Mukta",
+            "weight": 400,
+            "file": "fonts/mukta-400-latin-ext.woff2",
+            "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+        },
+        {
+            "family": "Mukta",
+            "weight": 400,
+            "file": "fonts/mukta-400-latin.woff2",
+            "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+            "family": "Mukta",
+            "weight": 600,
+            "file": "fonts/mukta-600-devanagari.woff2",
+            "unicodeRange": "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A"
+        },
+        {
+            "family": "Mukta",
+            "weight": 600,
+            "file": "fonts/mukta-600-latin-ext.woff2",
+            "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+        },
+        {
+            "family": "Mukta",
+            "weight": 600,
+            "file": "fonts/mukta-600-latin.woff2",
+            "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+            "family": "Mukta",
+            "weight": 800,
+            "file": "fonts/mukta-800-devanagari.woff2",
+            "unicodeRange": "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A"
+        },
+        {
+            "family": "Mukta",
+            "weight": 800,
+            "file": "fonts/mukta-800-latin-ext.woff2",
+            "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+        },
+        {
+            "family": "Mukta",
+            "weight": 800,
+            "file": "fonts/mukta-800-latin.woff2",
+            "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+    ]
+}

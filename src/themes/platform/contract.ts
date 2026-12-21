@@ -172,7 +172,25 @@ export const MEDIA_CARD_PROGRESS_POSITIONS = ['bottom', 'top'] as const;
 /** The watched mark and unwatched count; `hidden` keeps them in the accessible name. */
 export const MEDIA_CARD_BADGES = ['visible', 'hidden'] as const;
 
+/**
+ * The outline of the artwork. Every shape but `rectangle` is cut out of the image alone: the title
+ * then always sits under it, whatever `titlePlacement` says, and `corners`, `shadow` and `border`,
+ * which describe a box, do not apply. `circle` and `scallop` are drawn on a square image.
+ */
+export const MEDIA_CARD_SHAPES = [
+    'rectangle',
+    'circle',
+    'arch',
+    'ogee',
+    'ticket',
+    'scallop',
+    'slant'
+] as const;
+
+export type MediaCardShape = (typeof MEDIA_CARD_SHAPES)[number];
+
 export interface MediaCardPresentation {
+    shape?: MediaCardShape;
     imageAspect?: (typeof MEDIA_CARD_ASPECTS)[number];
     titlePlacement?: (typeof MEDIA_CARD_TITLE_PLACEMENTS)[number];
     hoverEffect?: (typeof MEDIA_CARD_HOVER_EFFECTS)[number];
@@ -486,7 +504,44 @@ export interface ItemDetailsRecipe {
     sections?: readonly ItemDetailsSection[];
 }
 
+/** The Home sections that are a set of cards, and can therefore be laid out. */
+export const HOME_SHELVES = [
+    'continueWatching',
+    'nextUp',
+    'latestMedia',
+    'libraries'
+] as const;
+
+export type HomeShelf = (typeof HOME_SHELVES)[number];
+
+/**
+ * How a shelf lays out its cards. Only `row` scrolls sideways; the others show every card.
+ *
+ *   - `grid`: equal columns; - `mosaic`: a grid whose first card takes four cells;
+ *   - `stagger`: a grid with every other card set lower; - `list`: artwork beside the title.
+ *
+ * Same cards, same order, same links under every value.
+ */
+export const SHELF_LAYOUTS = [
+    'row',
+    'grid',
+    'mosaic',
+    'stagger',
+    'list'
+] as const;
+
+export type ShelfLayout = (typeof SHELF_LAYOUTS)[number];
+
+export interface HomeShelfRecipe {
+    layout?: ShelfLayout;
+    /** Overrides `mediaCard.shape` for this shelf. */
+    shape?: MediaCardShape;
+}
+
+export type HomeShelfRecipes = Partial<Record<HomeShelf, HomeShelfRecipe>>;
+
 export interface HomeRecipe {
+    shelves?: HomeShelfRecipes;
     sections?: readonly HomeSection[];
     shelfDensity?: HomeShelfDensity;
     backdrop?: PageBackdrop;

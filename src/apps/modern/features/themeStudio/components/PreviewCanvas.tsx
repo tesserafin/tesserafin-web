@@ -158,7 +158,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
      * `comfortable` there — the library recipe is not bound yet, and widening a second primitive is
      * not this change's business.
      */
-    const density = presentation.page.home.shelfDensity;
+    const { shelfDensity: density, shelves } = presentation.page.home;
     const gridDensity = density === 'compact' ? 'compact' : 'comfortable';
 
     // The SAME function the live Home route calls, deliberately. A preview that ordered sections
@@ -284,11 +284,15 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                                         <PreviewShelf
                                             section={section}
                                             density={density}
+                                            layout={shelves[section]?.layout}
                                         >
                                             {shelf.items.map((item) => (
                                                 <MediaCard
                                                     key={item.id}
                                                     title={item.title}
+                                                    shape={
+                                                        shelves[section]?.shape
+                                                    }
                                                     subtitle={item.subtitle}
                                                     imageAspect={
                                                         presentation.mediaCard
@@ -484,8 +488,9 @@ const SAMPLE_LIBRARY = { libraryName: 'Films' };
 const PreviewShelf: FC<{
     section: keyof typeof HOME_SHELF_TEXT;
     density: MediaShelfProps['density'];
+    layout: MediaShelfProps['layout'];
     children: React.ReactNode;
-}> = ({ section, density, children }) => {
+}> = ({ section, density, layout, children }) => {
     const [slot, key] = HOME_SHELF_TEXT[section];
     const title = useSlotText(
         slot,
@@ -497,6 +502,7 @@ const PreviewShelf: FC<{
             title={title.text}
             titleLang={title.langAttribute}
             density={density}
+            layout={layout}
         >
             {children}
         </MediaShelf>

@@ -9,12 +9,12 @@
  * contacts Google. The Studio says so next to the button, because the request itself shows Google
  * the author's IP address. No cookie and no referrer go with it.
  *
- * ## A list, not a search box
+ * ## The whole catalogue, shipped with the app
  *
- * Every family here is under the SIL Open Font License, which allows a theme to carry the files.
- * Google Fonts also serves families under other licences, and its catalogue cannot be read from a
- * browser. The list was checked against `ofl/<family>/METADATA.pb` in github.com/google/fonts
- * (licence, weights, italics) on 2026-12-21.
+ * Google's catalogue cannot be read from a browser, so `googleFonts.catalogue.json` is a copy of
+ * it, in a chunk of its own that only the picker loads (`npm run update:google-fonts` refreshes
+ * it). Every family is under the OFL, Apache 2.0 or the Ubuntu Font Licence: all three allow a
+ * theme to carry the files.
  */
 
 import { toPackageFile } from 'themes/platform/themePackage';
@@ -23,253 +23,52 @@ import type { FontUpload } from './draftState';
 
 export interface GoogleFont {
     family: string;
-    weights: readonly number[];
-    /** Weights that also exist in italic. */
-    italics: readonly number[];
+    licence: string;
+    /** `400`, or `400 italic`. Never empty. */
+    faces: readonly string[];
+    /** Scripts a theme can carry besides Latin. */
+    scripts: readonly string[];
+    hasLatin: boolean;
+    /** Also draws Chinese, Japanese or Korean, which Google splits into about a hundred files. */
+    hasCjk: boolean;
 }
 
-export const GOOGLE_FONTS: readonly GoogleFont[] = [
-    {
-        family: 'Alegreya',
-        weights: [400, 500, 600, 700, 800, 900],
-        italics: [400, 500, 600, 700, 800, 900]
-    },
-    { family: 'Anton', weights: [400], italics: [] },
-    {
-        family: 'Archivo',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Archivo Narrow',
-        weights: [400, 500, 600, 700],
-        italics: [400, 500, 600, 700]
-    },
-    {
-        family: 'Atkinson Hyperlegible',
-        weights: [400, 700],
-        italics: [400, 700]
-    },
-    {
-        family: 'Barlow',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Barlow Condensed',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    { family: 'Bebas Neue', weights: [400], italics: [] },
-    {
-        family: 'Big Shoulders Display',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: []
-    },
-    {
-        family: 'Bitter',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Bricolage Grotesque',
-        weights: [200, 300, 400, 500, 600, 700, 800],
-        italics: []
-    },
-    {
-        family: 'Cormorant Garamond',
-        weights: [300, 400, 500, 600, 700],
-        italics: [300, 400, 500, 600, 700]
-    },
-    {
-        family: 'Crimson Pro',
-        weights: [200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'DM Sans',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    { family: 'DM Serif Display', weights: [400], italics: [400] },
-    {
-        family: 'EB Garamond',
-        weights: [400, 500, 600, 700, 800],
-        italics: [400, 500, 600, 700, 800]
-    },
-    {
-        family: 'Epilogue',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Figtree',
-        weights: [300, 400, 500, 600, 700, 800, 900],
-        italics: [300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Fira Sans',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Fraunces',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'IBM Plex Mono',
-        weights: [100, 200, 300, 400, 500, 600, 700],
-        italics: [100, 200, 300, 400, 500, 600, 700]
-    },
-    {
-        family: 'IBM Plex Sans',
-        weights: [100, 200, 300, 400, 500, 600, 700],
-        italics: [100, 200, 300, 400, 500, 600, 700]
-    },
-    {
-        family: 'IBM Plex Serif',
-        weights: [100, 200, 300, 400, 500, 600, 700],
-        italics: [100, 200, 300, 400, 500, 600, 700]
-    },
-    {
-        family: 'Instrument Sans',
-        weights: [400, 500, 600, 700],
-        italics: [400, 500, 600, 700]
-    },
-    { family: 'Instrument Serif', weights: [400], italics: [400] },
-    {
-        family: 'JetBrains Mono',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800]
-    },
-    {
-        family: 'Josefin Sans',
-        weights: [100, 200, 300, 400, 500, 600, 700],
-        italics: [100, 200, 300, 400, 500, 600, 700]
-    },
-    {
-        family: 'Karla',
-        weights: [200, 300, 400, 500, 600, 700, 800],
-        italics: [200, 300, 400, 500, 600, 700, 800]
-    },
-    {
-        family: 'Lexend',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: []
-    },
-    {
-        family: 'Libre Baskerville',
-        weights: [400, 500, 600, 700],
-        italics: [400, 500, 600, 700]
-    },
-    {
-        family: 'Libre Franklin',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Literata',
-        weights: [200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Lora',
-        weights: [400, 500, 600, 700],
-        italics: [400, 500, 600, 700]
-    },
-    {
-        family: 'Manrope',
-        weights: [200, 300, 400, 500, 600, 700, 800],
-        italics: []
-    },
-    {
-        family: 'Newsreader',
-        weights: [200, 300, 400, 500, 600, 700, 800],
-        italics: [200, 300, 400, 500, 600, 700, 800]
-    },
-    {
-        family: 'Nunito',
-        weights: [200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    { family: 'Oswald', weights: [200, 300, 400, 500, 600, 700], italics: [] },
-    {
-        family: 'Outfit',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: []
-    },
-    {
-        family: 'Playfair Display',
-        weights: [400, 500, 600, 700, 800, 900],
-        italics: [400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Plus Jakarta Sans',
-        weights: [200, 300, 400, 500, 600, 700, 800],
-        italics: [200, 300, 400, 500, 600, 700, 800]
-    },
-    {
-        family: 'Public Sans',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    { family: 'Quicksand', weights: [300, 400, 500, 600, 700], italics: [] },
-    {
-        family: 'Rubik',
-        weights: [300, 400, 500, 600, 700, 800, 900],
-        italics: [300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Schibsted Grotesk',
-        weights: [400, 500, 600, 700, 800, 900],
-        italics: [400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Sora',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800],
-        italics: []
-    },
-    {
-        family: 'Source Sans 3',
-        weights: [200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    {
-        family: 'Source Serif 4',
-        weights: [200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    { family: 'Space Mono', weights: [400, 700], italics: [400, 700] },
-    {
-        family: 'Spectral',
-        weights: [200, 300, 400, 500, 600, 700, 800],
-        italics: [200, 300, 400, 500, 600, 700, 800]
-    },
-    { family: 'Syne', weights: [400, 500, 600, 700, 800], italics: [] },
-    {
-        family: 'Unbounded',
-        weights: [200, 300, 400, 500, 600, 700, 800, 900],
-        italics: []
-    },
-    {
-        family: 'Work Sans',
-        weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
-        italics: [100, 200, 300, 400, 500, 600, 700, 800, 900]
-    },
-    { family: 'Young Serif', weights: [400], italics: [] },
-    {
-        family: 'Zilla Slab',
-        weights: [300, 400, 500, 600, 700],
-        italics: [300, 400, 500, 600, 700]
-    }
-];
+const LICENCES: Readonly<Record<string, string>> = {
+    ofl: 'SIL Open Font License',
+    apache: 'Apache License 2.0',
+    ufl: 'Ubuntu Font Licence'
+};
+
+const LATIN: readonly string[] = ['latin', 'latin-ext'];
+
+const isCjk = (subset: string) => /^(chinese-.+|japanese|korean)$/.test(subset);
+
+/** Every Google Fonts family, most used first. */
+export async function loadGoogleFonts(): Promise<readonly GoogleFont[]> {
+    const { default: rows } = await import(
+        /* webpackChunkName: "google-fonts-catalogue" */ './googleFonts.catalogue.json'
+    );
+    return rows.map(([family, licence, faces, subsets]) => {
+        // No subset at all: served as one file, whatever it covers.
+        const all = (subsets || 'latin').split(' ');
+        return {
+            family,
+            licence: LICENCES[licence],
+            faces: faces.split(' ').map((face) => face.replace('i', ' italic')),
+            scripts: all.filter(
+                (subset) => !LATIN.includes(subset) && !isCjk(subset)
+            ),
+            hasLatin: all.includes('latin'),
+            hasCjk: all.some(isCjk)
+        };
+    });
+}
 
 const CSS_ORIGIN = 'https://fonts.googleapis.com';
 const FILE_ORIGIN = 'https://fonts.gstatic.com';
 
-/** What the app's own theme fonts cover too. Other scripts fall through to Noto Sans. */
-const SUBSETS: readonly string[] = ['latin', 'latin-ext'];
+/** Most files one face may bring, of the sixteen a package holds. */
+const MAX_FILES = 8;
 
 const REQUEST: RequestInit = {
     credentials: 'omit',
@@ -280,6 +79,8 @@ export interface GoogleFontChoice {
     family: string;
     weight: number;
     style: 'normal' | 'italic';
+    /** One script to cover besides Latin. */
+    script?: string;
 }
 
 export function googleFontCssUrl({
@@ -292,18 +93,22 @@ export function googleFontCssUrl({
     return `${CSS_ORIGIN}/css2?family=${encodeURIComponent(family)}:${axis}&display=swap`;
 }
 
-/** The subset files a Google Fonts stylesheet lists. Files anywhere but on Google's font host are ignored. */
+/**
+ * The files of a Google Fonts stylesheet that cover Latin or `script`. A family served as one
+ * unnamed file is kept whole. Files anywhere but on Google's font host are ignored.
+ */
 export function parseGoogleFontCss(
-    css: string
-): { url: string; unicodeRange: string }[] {
+    css: string,
+    script?: string
+): { url: string; unicodeRange?: string }[] {
     return [
-        ...css.matchAll(/\/\* ([a-z-]+) \*\/\s*@font-face\s*\{([^}]*)\}/g)
+        ...css.matchAll(/(?:\/\* (\S+) \*\/\s*)?@font-face\s*\{([^}]*)\}/g)
     ].flatMap(([, subset, body]) => {
         const url = /url\(([^)]+)\)\s*format\(['"]woff2['"]\)/.exec(body)?.[1];
-        const unicodeRange = /unicode-range:\s*([^;]+);/.exec(body)?.[1];
-        if (!SUBSETS.includes(subset) || !url || !unicodeRange) return [];
-        if (!url.startsWith(`${FILE_ORIGIN}/`)) return [];
-        return [{ url, unicodeRange: unicodeRange.trim() }];
+        if (!url?.startsWith(`${FILE_ORIGIN}/`)) return [];
+        if (subset && subset !== script && !LATIN.includes(subset)) return [];
+        const unicodeRange = /unicode-range:\s*([^;]+);/.exec(body)?.[1].trim();
+        return [{ url, ...(unicodeRange && { unicodeRange }) }];
     });
 }
 
@@ -319,10 +124,14 @@ export async function downloadGoogleFont(
 ): Promise<readonly FontUpload[] | string> {
     try {
         const sheet = await get(googleFontCssUrl(choice));
-        const subsets = parseGoogleFontCss(await sheet.text());
+        const subsets = parseGoogleFontCss(await sheet.text(), choice.script);
         if (subsets.length === 0) {
             return `Google Fonts has no usable file for ${choice.family}.`;
         }
+        if (subsets.length > MAX_FILES) {
+            return `${choice.family} is split into ${subsets.length} files, too many for a theme.`;
+        }
+        const { family, weight, style } = choice;
         const uploads: FontUpload[] = [];
         for (const { url, unicodeRange } of subsets) {
             const response = await get(url);
@@ -334,7 +143,15 @@ export async function downloadGoogleFont(
             if (file.mime !== 'font/woff2') {
                 return 'Google Fonts did not return a WOFF2 file.';
             }
-            uploads.push({ font: { ...choice, unicodeRange }, file });
+            uploads.push({
+                font: {
+                    family,
+                    weight,
+                    style,
+                    ...(unicodeRange && { unicodeRange })
+                },
+                file
+            });
         }
         return uploads;
     } catch {

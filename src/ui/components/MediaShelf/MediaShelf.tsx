@@ -1,5 +1,7 @@
 import React, { type FC, type ReactNode, type Ref } from 'react';
 
+import type { ShelfLayout } from 'themes/platform/contract';
+
 import { SectionTitle } from '../SectionTitle/SectionTitle';
 
 import './MediaShelf.scss';
@@ -21,6 +23,8 @@ export interface MediaShelfProps {
     viewAllLabel?: string;
     /** Maps to `--rf-spacing-*` gap/padding between cards. */
     density?: MediaShelfDensity;
+    /** Only `row`, the default, scrolls sideways. */
+    layout?: ShelfLayout;
     /** `MediaCard` elements (or any content) to lay out in the horizontal scroller. */
     children: ReactNode;
     className?: string;
@@ -43,6 +47,7 @@ export const MediaShelf: FC<MediaShelfProps> = ({
     viewAllHref,
     viewAllLabel,
     density = 'comfortable',
+    layout = 'row',
     children,
     className,
     id,
@@ -53,7 +58,12 @@ export const MediaShelf: FC<MediaShelfProps> = ({
     const headingId = id ? `${id}-heading` : undefined;
 
     return (
-        <section className={classes} data-rf-slot='media-shelf' id={id}>
+        <section
+            className={classes}
+            data-rf-slot='media-shelf'
+            data-rf-shelf-layout={layout}
+            id={id}
+        >
             <div className='rf-media-shelf__header'>
                 <SectionTitle
                     className='rf-media-shelf__title'

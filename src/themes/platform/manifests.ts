@@ -33,6 +33,7 @@
 import classicManifest from '../../../tesserafin-design/themes/classic/theme.json';
 import editionManifest from '../../../tesserafin-design/themes/edition/theme.json';
 import cinemaManifest from '../../../tesserafin-design/themes/cinema/theme.json';
+import vibrantManifest from '../../../tesserafin-design/themes/vibrant/theme.json';
 import glassManifest from '../../../tesserafin-design/themes/glass/theme.json';
 
 import { getThemeEntry } from '../registry';
@@ -70,6 +71,14 @@ const MANIFESTS: Readonly<Record<string, RuntimeManifest>> = {
             cinemaManifest.presentation as ThemeManifest['presentation'],
         capabilities: {
             required: cinemaManifest.capabilities.required as ThemeCapability[]
+        }
+    },
+    [vibrantManifest.id]: {
+        id: vibrantManifest.id,
+        presentation:
+            vibrantManifest.presentation as ThemeManifest['presentation'],
+        capabilities: {
+            required: vibrantManifest.capabilities.required as ThemeCapability[]
         }
     },
     [glassManifest.id]: {

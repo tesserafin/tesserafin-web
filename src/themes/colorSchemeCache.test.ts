@@ -9,6 +9,7 @@ import classic from 'ui/tokens/official.classic';
 import glassTokens from 'ui/tokens/official.glass';
 import cinema from 'ui/tokens/official.cinema';
 import edition from 'ui/tokens/official.edition';
+import vibrant from 'ui/tokens/official.vibrant';
 import { getThemeEntry } from './registry';
 
 afterEach(() => {
@@ -29,6 +30,7 @@ describe('getColorSchemes()', () => {
         ['official.classic', classic.color.dark],
         ['official.cinema', cinema.color.dark],
         ['official.edition', edition.color.dark],
+        ['official.vibrant', vibrant.color.light!],
         ['official.glass', glassTokens.color.dark],
         ['official.glass.light', glassTokens.color.light!]
     ] as const)(

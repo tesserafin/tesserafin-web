@@ -172,6 +172,22 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
         expect(card?.getAttribute('data-rf-title-placement')).toBe('below');
     });
 
+    it("takes the theme's shape unless its shelf states one", () => {
+        act(() => {
+            root.render(
+                <PresentationProvider themeId='official.vibrant'>
+                    <MediaCard title='A' imageAspect='poster' />
+                    <MediaCard title='B' imageAspect='poster' shape='circle' />
+                </PresentationProvider>
+            );
+        });
+        expect(
+            [...container.querySelectorAll('[data-rf-slot="media-card"]')].map(
+                (card) => card.getAttribute('data-rf-shape')
+            )
+        ).toEqual(['ogee', 'circle']);
+    });
+
     it('honours progressStyle: "none" by not rendering the progress bar at all', () => {
         act(() => {
             root.render(

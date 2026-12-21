@@ -323,9 +323,9 @@ function generateFontsCss(themeId, fonts) {
             '}'
         ].join('\n')
     );
-    // Biome formats these declarations one way and stylelint's stylistic rules want another.
+    // Layout is the generator's: biome and stylelint want two different ones.
     const disable =
-        '/* stylelint-disable @stylistic/value-list-comma-newline-after, @stylistic/declaration-colon-newline-after, @stylistic/declaration-colon-space-after */';
+        '/* biome-ignore-all format: generated */\n/* stylelint-disable @stylistic/value-list-comma-newline-after, @stylistic/declaration-colon-newline-after, @stylistic/declaration-colon-space-after */';
     return `${generatedHeader(themeId)}\n${disable}\n\n${faces.join('\n\n')}\n`;
 }
 

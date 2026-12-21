@@ -481,11 +481,14 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
    for every theme. Their CSS is their manifest's `source.css`, compiled by §7.2's compiler under a
    scope that yields to a local or account theme. A Studio copy gets the same files and CSS in its
    own package; a copy of Classic carries no font, since Figtree is always there.
-7. **Google Fonts, at authoring time only.** The Studio can download a face from a fixed list of
-   families, all under the SIL Open Font License, into the draft's package. It happens on an
-   explicit click, beside a notice that Google sees the author's IP address, without cookie or
-   referrer. This does not relax §6.1: applying, previewing, exporting or importing a theme makes no
-   request.
+7. **Google Fonts, at authoring time only.** The Studio can download a face of any Google Fonts
+   family into the draft's package: Latin, plus one other script the author picks. The catalogue
+   ships with the app, because Google's cannot be read from a browser; `npm run
+   update:google-fonts` refreshes it and stops on a licence that is not OFL, Apache 2.0 or UFL.
+   Chinese, Japanese and Korean characters are left out: Google splits them into about a hundred
+   files, and a package holds sixteen. The download happens on an explicit click, beside a notice
+   that Google sees the author's IP address, without cookie or referrer. This does not relax §6.1:
+   applying, previewing, exporting or importing a theme makes no request.
 8. **Start-up.** An applied local theme is restored on every page load by a chunk fetched only when
    there is one.
 
@@ -506,6 +509,15 @@ user's saved theme preference is orphaned.
 **2026-12-21.** `official.cinema` 1.0.0 → 2.0.0: a darkened auditorium (burgundy, brass, Big Shoulders
 Display) replaces the black-and-red palette. `official.edition` 1.0.0 → 1.1.0: Newsreader headlines
 and a light mode, offered as its own entry (`official.edition.light`); dark stays the default.
+
+**2026-12-21, card shapes and shelf layouts.** `mediaCard.shape` (`rectangle`, `circle`, `arch`,
+`ogee`, `ticket`, `scallop`, `slant`) cuts the artwork's outline. `page.home.shelves` gives each Home
+shelf a `layout` (`row`, `grid`, `mosaic`, `stagger`, `list`) and, if wanted, its own `shape`. Only
+`row` scrolls sideways. Both change how the same cards look, never which cards there are, their order
+or their links. They fall under the existing `presentation.mediaCard` and `presentation.page.home`
+capabilities, and a renderer that lacks a value uses `rectangle` and `row`. Édition 1.2.0, Cinéma
+2.1.0 and Glass 1.3.0 use them; Classic does not. `official.vibrant` 1.0.0, an Indian street-food
+stall, is the theme that shows most of them at once.
 
 ### 8.2 Naming
 

@@ -121,25 +121,27 @@
  * recipes without naming either: `presentation.page.library.layout` is `grid` under Classic and
  * `shelf` under Frosted, so the container differs by theme and the card does not.
  *
+ * Rectangular cards only: any other shape is an artwork without a box to line or lift.
+ *
  * Elevation comes first so that specificity ascends down the file (`no-descending-specificity`).
  */
-:root[data-rf-surface-elevation='level0'] [data-rf-slot='home-composition'] .rf-media-card,
-:root[data-rf-surface-elevation='level0'] [data-rf-slot='library-composition'] .rf-media-card {
+:root[data-rf-surface-elevation='level0'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']),
+:root[data-rf-surface-elevation='level0'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']) {
     box-shadow: var(--rf-elevation-level0, none);
 }
 
-:root[data-rf-surface-elevation='level1'] [data-rf-slot='home-composition'] .rf-media-card,
-:root[data-rf-surface-elevation='level1'] [data-rf-slot='library-composition'] .rf-media-card {
+:root[data-rf-surface-elevation='level1'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']),
+:root[data-rf-surface-elevation='level1'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']) {
     box-shadow: var(--rf-elevation-level1, none);
 }
 
-:root[data-rf-surface-elevation='level2'] [data-rf-slot='home-composition'] .rf-media-card,
-:root[data-rf-surface-elevation='level2'] [data-rf-slot='library-composition'] .rf-media-card {
+:root[data-rf-surface-elevation='level2'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']),
+:root[data-rf-surface-elevation='level2'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']) {
     box-shadow: var(--rf-elevation-level2, none);
 }
 
-:root[data-rf-surface-elevation='level3'] [data-rf-slot='home-composition'] .rf-media-card,
-:root[data-rf-surface-elevation='level3'] [data-rf-slot='library-composition'] .rf-media-card {
+:root[data-rf-surface-elevation='level3'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']),
+:root[data-rf-surface-elevation='level3'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']) {
     box-shadow: var(--rf-elevation-level3, none);
 }
 
@@ -149,8 +151,8 @@
  * hairline theme would have silently replaced the 2px focus ring with a 1px inset divider on
  * every card on both routes.
  */
-:root[data-rf-surface-border='hairline'] [data-rf-slot='home-composition'] .rf-media-card:not(:focus-visible),
-:root[data-rf-surface-border='hairline'] [data-rf-slot='library-composition'] .rf-media-card:not(:focus-visible) {
+:root[data-rf-surface-border='hairline'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']):not(:focus-visible),
+:root[data-rf-surface-border='hairline'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']):not(:focus-visible) {
     outline: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
     outline-offset: -1px;
 }

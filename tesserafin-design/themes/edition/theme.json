@@ -1,7 +1,7 @@
 {
     "contractVersion": 2,
     "id": "official.edition",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "name": "Tesserafin Édition",
     "description": "A film journal in serif headlines and thin rules, with generous stills and a slim navigation rail. Warm ink, or paper in its light mode.",
     "author": "Tesserafin Project",
@@ -36,7 +36,21 @@
                     "nextUp",
                     "libraries"
                 ],
-                "shelfDensity": "spacious"
+                "shelfDensity": "spacious",
+                "shelves": {
+                    "continueWatching": {
+                        "layout": "list"
+                    },
+                    "nextUp": {
+                        "layout": "list"
+                    },
+                    "latestMedia": {
+                        "layout": "mosaic"
+                    },
+                    "libraries": {
+                        "layout": "grid"
+                    }
+                }
             },
             "library": {
                 "layout": "grid",

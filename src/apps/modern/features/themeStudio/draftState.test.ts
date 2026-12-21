@@ -31,7 +31,8 @@ describe('official sources', () => {
             'official.classic',
             'official.glass',
             'official.edition',
-            'official.cinema'
+            'official.cinema',
+            'official.vibrant'
         ]);
     });
 
@@ -45,7 +46,8 @@ describe('official sources', () => {
             'Tesserafin Classic',
             'Tesserafin Glass',
             'Tesserafin Édition',
-            'Cinéma'
+            'Cinéma',
+            'Vibrant'
         ]);
     });
 });

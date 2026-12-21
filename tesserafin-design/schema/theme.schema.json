@@ -380,11 +380,35 @@
                 }
             }
         },
+        "mediaCardShape": {
+            "description": "The outline of the artwork. Every shape but rectangle is cut out of the image alone: the title sits under it, and corners, shadow and border do not apply.",
+            "enum": [
+                "rectangle",
+                "circle",
+                "arch",
+                "ogee",
+                "ticket",
+                "scallop",
+                "slant"
+            ]
+        },
+        "homeShelfRecipe": {
+            "type": "object",
+            "description": "How one Home shelf lays out its cards. Only row scrolls sideways; the other layouts show every card.",
+            "additionalProperties": false,
+            "properties": {
+                "layout": {
+                    "enum": ["row", "grid", "mosaic", "stagger", "list"]
+                },
+                "shape": { "$ref": "#/$defs/mediaCardShape" }
+            }
+        },
         "mediaCardVariant": {
             "type": "object",
             "additionalProperties": false,
             "description": "Variants of the published `MediaCard` primitive (data-rf-slot=\"media-card\").",
             "properties": {
+                "shape": { "$ref": "#/$defs/mediaCardShape" },
                 "imageAspect": { "enum": ["poster", "backdrop", "square"] },
                 "titlePlacement": { "enum": ["below", "overlay"] },
                 "hoverEffect": { "enum": ["none", "lift", "zoom"] },
@@ -522,6 +546,23 @@
                                     "libraries",
                                     "recommendations"
                                 ]
+                            }
+                        },
+                        "shelves": {
+                            "type": "object",
+                            "description": "Per-shelf layout and card shape. A missing shelf is a row of the theme's card shape.",
+                            "additionalProperties": false,
+                            "properties": {
+                                "continueWatching": {
+                                    "$ref": "#/$defs/homeShelfRecipe"
+                                },
+                                "nextUp": { "$ref": "#/$defs/homeShelfRecipe" },
+                                "latestMedia": {
+                                    "$ref": "#/$defs/homeShelfRecipe"
+                                },
+                                "libraries": {
+                                    "$ref": "#/$defs/homeShelfRecipe"
+                                }
                             }
                         },
                         "shelfDensity": {

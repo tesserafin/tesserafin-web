@@ -20,6 +20,8 @@
 import classicManifest from '../../../../../tesserafin-design/themes/classic/theme.json?document';
 import editionManifest from '../../../../../tesserafin-design/themes/edition/theme.json?document';
 import cinemaManifest from '../../../../../tesserafin-design/themes/cinema/theme.json?document';
+import vibrantManifest from '../../../../../tesserafin-design/themes/vibrant/theme.json?document';
+import vibrantTokens from 'ui/tokens/official.vibrant';
 import editionTokens from 'ui/tokens/official.edition';
 import cinemaTokens from 'ui/tokens/official.cinema';
 import glassManifest from '../../../../../tesserafin-design/themes/glass/theme.json?document';
@@ -67,6 +69,12 @@ export const OFFICIAL_SOURCES: readonly OfficialThemeSource[] = deepFreeze([
         name: (cinemaManifest as ThemeManifest).name,
         manifest: cinemaManifest as ThemeManifest,
         tokens: cinemaTokens
+    },
+    {
+        id: (vibrantManifest as ThemeManifest).id,
+        name: (vibrantManifest as ThemeManifest).name,
+        manifest: vibrantManifest as ThemeManifest,
+        tokens: vibrantTokens
     }
 ]);
 

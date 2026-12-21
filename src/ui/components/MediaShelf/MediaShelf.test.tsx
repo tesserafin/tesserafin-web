@@ -43,6 +43,23 @@ describe('MediaShelf', () => {
         ).toHaveLength(2);
     });
 
+    it('publishes its layout, a scrolling row unless told otherwise', () => {
+        const layoutOf = () =>
+            container
+                .querySelector('[data-rf-slot="media-shelf"]')
+                ?.getAttribute('data-rf-shelf-layout');
+        act(() => root.render(<MediaShelf title='A'>x</MediaShelf>));
+        expect(layoutOf()).toBe('row');
+        act(() =>
+            root.render(
+                <MediaShelf title='A' layout='mosaic'>
+                    x
+                </MediaShelf>
+            )
+        );
+        expect(layoutOf()).toBe('mosaic');
+    });
+
     it('renders a "view all" link only when both href and label are set', () => {
         act(() => {
             root.render(

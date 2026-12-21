@@ -1,0 +1,5158 @@
+[
+    [
+        "Roboto",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext math symbols vietnamese"
+    ],
+    [
+        "Google Sans",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "arabic armenian bengali canadian-aboriginal cyrillic cyrillic-ext devanagari ethiopic georgian greek greek-ext gujarati gurmukhi hebrew kannada khmer lao latin latin-ext malayalam oriya sinhala symbols tamil telugu thai vietnamese"
+    ],
+    [
+        "Inter",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Open Sans",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext greek greek-ext hebrew latin latin-ext math symbols vietnamese"
+    ],
+    [
+        "Montserrat",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Poppins",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Noto Sans JP",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic japanese latin latin-ext vietnamese"
+    ],
+    [
+        "Lato",
+        "ofl",
+        "100 300 400 700 900 100i 300i 400i 700i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "Arimo",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek greek-ext hebrew latin latin-ext vietnamese"
+    ],
+    [
+        "Roboto Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Roboto Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Oswald",
+        "ofl",
+        "200 300 400 500 600 700",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext devanagari greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "DM Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "Playfair Display",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Nunito",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Raleway",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Nunito Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Manrope",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["Outfit", "ofl", "100 200 300 400 500 600 700 800 900", "latin latin-ext"],
+    [
+        "Roboto Slab",
+        "apache",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Plus Jakarta Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Rubik",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "arabic cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Noto Sans KR",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic korean latin latin-ext vietnamese"
+    ],
+    [
+        "Figtree",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Bebas Neue", "ofl", "400", "latin latin-ext"],
+    [
+        "Merriweather",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Kanit",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Archivo",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Lora",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext math symbols vietnamese"
+    ],
+    [
+        "JetBrains Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800 100i 200i 300i 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Work Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Ubuntu",
+        "ufl",
+        "300 400 500 700 300i 400i 500i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    ["Archivo Black", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans TC",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "chinese-traditional cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Prompt",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Barlow",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Saira",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "IBM Plex Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Jost",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic latin latin-ext"
+    ],
+    ["Black Ops One", "ofl", "400", "cyrillic-ext latin latin-ext vietnamese"],
+    [
+        "Cormorant Garamond",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Share Tech", "ofl", "400", "latin"],
+    [
+        "Mulish",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "PT Sans",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Smooch Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Source Sans 3",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Space Grotesk",
+        "ofl",
+        "300 400 500 600 700",
+        "latin latin-ext vietnamese"
+    ],
+    ["Quicksand", "ofl", "300 400 500 600 700", "latin latin-ext vietnamese"],
+    [
+        "Barlow Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Fjalla One", "ofl", "400", "cyrillic-ext latin latin-ext vietnamese"],
+    [
+        "Bricolage Grotesque",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    ["Anton", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Google Sans Flex",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "canadian-aboriginal cherokee latin latin-ext math nushu symbols syriac tifinagh vietnamese"
+    ],
+    [
+        "PT Serif",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Fraunces",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "IBM Plex Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext symbols2 vietnamese"
+    ],
+    [
+        "Karla",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    ["Instrument Serif", "ofl", "400 400i", "latin latin-ext"],
+    [
+        "Heebo",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "hebrew latin latin-ext math symbols"
+    ],
+    [
+        "Titillium Web",
+        "ofl",
+        "200 300 400 600 700 900 200i 300i 400i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "Inter Tight",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Fira Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Lobster Two", "ofl", "400 700 400i 700i", "latin"],
+    ["Changa One", "ofl", "400 400i", "latin"],
+    [
+        "Noto Sans SC",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "chinese-simplified cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Schibsted Grotesk",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "EB Garamond",
+        "ofl",
+        "400 500 600 700 800 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Serif",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext math vietnamese"
+    ],
+    [
+        "Libre Baskerville",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "Roboto Flex",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["Noto Color Emoji", "ofl", "400", "emoji"],
+    [
+        "Libre Franklin",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Geist",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Cairo",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext"
+    ],
+    [
+        "Noto Serif JP",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "cyrillic japanese latin latin-ext vietnamese"
+    ],
+    ["Sora", "ofl", "100 200 300 400 500 600 700 800", "latin latin-ext"],
+    ["Dancing Script", "ofl", "400 500 600 700", "latin latin-ext vietnamese"],
+    [
+        "Assistant",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "hebrew latin latin-ext"
+    ],
+    [
+        "Public Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Inconsolata",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Josefin Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Caveat",
+        "ofl",
+        "400 500 600 700",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Newsreader",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Hind Siliguri", "ofl", "300 400 500 600 700", "bengali latin latin-ext"],
+    [
+        "Source Serif 4",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Instrument Sans",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "M PLUS Rounded 1c",
+        "ofl",
+        "100 300 400 500 700 800 900",
+        "cyrillic cyrillic-ext greek greek-ext hebrew japanese latin latin-ext vietnamese"
+    ],
+    ["Alfa Slab One", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Urbanist",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["DM Serif Display", "ofl", "400 400i", "latin latin-ext"],
+    ["Bungee", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Fredoka", "ofl", "300 400 500 600 700", "hebrew latin latin-ext"],
+    [
+        "Cabin",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Source Code Pro",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Bitter",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Dosis",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Mukta",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Epilogue",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Khmer",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "khmer latin latin-ext"
+    ],
+    ["Nanum Gothic", "ofl", "400 700 800", "korean latin"],
+    [
+        "Lexend",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Onest",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext latin latin-ext math symbols vietnamese"
+    ],
+    [
+        "Red Hat Display",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Cinzel", "ofl", "400 500 600 700 800 900", "latin latin-ext"],
+    [
+        "Merriweather Sans",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Tajawal", "ofl", "200 300 400 500 700 800 900", "arabic latin"],
+    [
+        "Geist Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext symbols2 vietnamese"
+    ],
+    ["Rajdhani", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    [
+        "Exo 2",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Arabic",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext math symbols"
+    ],
+    ["Hind", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    [
+        "Pacifico",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Barlow Semi Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Zeyada", "ofl", "400", "latin latin-ext"],
+    ["Oxygen", "ofl", "300 400 700", "latin latin-ext"],
+    [
+        "Hanken Grotesk",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Zen Kaku Gothic New",
+        "ofl",
+        "300 400 500 700 900",
+        "cyrillic japanese latin latin-ext"
+    ],
+    [
+        "Bodoni Moda",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext math symbols"
+    ],
+    ["Orbitron", "ofl", "400 500 600 700 800 900", "latin"],
+    [
+        "Chakra Petch",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Noto Sans Thai",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext thai"
+    ],
+    [
+        "Crimson Text",
+        "ofl",
+        "400 600 700 400i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Telugu",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext telugu"
+    ],
+    [
+        "Lobster",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["DM Mono", "ofl", "300 400 500 300i 400i 500i", "latin latin-ext"],
+    ["Teko", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    ["Ramabhadra", "ofl", "400", "latin telugu"],
+    [
+        "IBM Plex Sans Arabic",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "arabic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Anek Telugu",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "latin latin-ext telugu"
+    ],
+    ["Slabo 27px", "ofl", "400", "latin latin-ext"],
+    ["Patrick Hand", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Arvo", "ofl", "400 700 400i 700i", "latin"],
+    [
+        "M PLUS 1p",
+        "ofl",
+        "100 300 400 500 700 800 900",
+        "cyrillic cyrillic-ext greek greek-ext hebrew japanese latin latin-ext vietnamese"
+    ],
+    [
+        "Overpass",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Be Vietnam Pro",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Baloo 2",
+        "ofl",
+        "400 500 600 700 800",
+        "devanagari latin latin-ext vietnamese"
+    ],
+    [
+        "Unbounded",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Gravitas One", "ofl", "400", "latin"],
+    ["Space Mono", "ofl", "400 700 400i 700i", "latin latin-ext vietnamese"],
+    [
+        "Maven Pro",
+        "ofl",
+        "400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "PT Sans Narrow",
+        "ofl",
+        "400 700",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    ["Almarai", "ofl", "300 400 700 800", "arabic latin"],
+    [
+        "Comfortaa",
+        "ofl",
+        "300 400 500 600 700",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Frank Ruhl Libre",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "hebrew latin latin-ext"
+    ],
+    [
+        "Cormorant",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Faustina",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Abel", "ofl", "400", "latin"],
+    [
+        "Great Vibes",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext greek-ext latin latin-ext vietnamese"
+    ],
+    ["Lilita One", "ofl", "400", "latin latin-ext"],
+    [
+        "Albert Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Marcellus", "ofl", "400", "latin latin-ext"],
+    [
+        "Archivo Narrow",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Saira Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Domine", "ofl", "400 500 600 700", "latin latin-ext"],
+    [
+        "Noto Serif TC",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "chinese-traditional cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Geologica",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Spectral",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Asap",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Zilla Slab",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "Exo",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Serif KR",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "cyrillic korean latin latin-ext vietnamese"
+    ],
+    ["Questrial", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Shadows Into Light", "ofl", "400", "latin latin-ext"],
+    ["Abril Fatface", "ofl", "400", "latin latin-ext"],
+    [
+        "League Spartan",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Play",
+        "ofl",
+        "400 700",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["ABeeZee", "ofl", "400 400i", "latin latin-ext"],
+    [
+        "Sofia Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    [
+        "Lexend Deca",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Zen Maru Gothic",
+        "ofl",
+        "300 400 500 700 900",
+        "cyrillic greek japanese latin latin-ext"
+    ],
+    [
+        "Noto Serif SC",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "chinese-simplified cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Red Hat Text",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Nanum Myeongjo", "ofl", "400 700 800", "korean latin"],
+    [
+        "IBM Plex Serif",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Devanagari",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    ["Syne", "ofl", "400 500 600 700 800", "greek latin latin-ext"],
+    ["Varela Round", "ofl", "400", "hebrew latin latin-ext vietnamese"],
+    ["Amiri", "ofl", "400 700 400i 700i", "arabic latin latin-ext"],
+    ["Permanent Marker", "apache", "400", "latin"],
+    [
+        "Noto Sans Tamil",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext tamil"
+    ],
+    ["Indie Flower", "ofl", "400", "latin latin-ext"],
+    ["Atkinson Hyperlegible", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    ["Satisfy", "apache", "400", "latin"],
+    [
+        "LINE Seed JP",
+        "ofl",
+        "100 400 700 800",
+        "cyrillic greek-ext japanese latin latin-ext"
+    ],
+    [
+        "Noto Naskh Arabic",
+        "ofl",
+        "400 500 600 700",
+        "arabic latin latin-ext math symbols"
+    ],
+    [
+        "Shippori Mincho",
+        "ofl",
+        "400 500 600 700 800",
+        "japanese latin latin-ext"
+    ],
+    ["Prata", "ofl", "400", "cyrillic cyrillic-ext latin vietnamese"],
+    [
+        "Noto Kufi Arabic",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext math symbols"
+    ],
+    ["Alata", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "News Cycle",
+        "ofl",
+        "400 700",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Kalam", "ofl", "300 400 700", "devanagari latin latin-ext"],
+    [
+        "Roboto Serif",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Alegreya Sans",
+        "ofl",
+        "100 300 400 500 700 800 900 100i 300i 400i 500i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Luckiest Guy", "apache", "400", "latin latin-ext"],
+    [
+        "Alexandria",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext vietnamese"
+    ],
+    ["Nanum Gothic Coding", "ofl", "400 700", "korean latin"],
+    [
+        "Literata",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Google Sans Code",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "adlam canadian-aboriginal cherokee latin latin-ext math old-permic symbols symbols2 syriac vietnamese"
+    ],
+    [
+        "Readex Pro",
+        "ofl",
+        "200 300 400 500 600 700",
+        "arabic latin latin-ext vietnamese"
+    ],
+    [
+        "Sarabun",
+        "ofl",
+        "100 200 300 400 500 600 700 800 100i 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Playfair",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Comic Neue", "ofl", "300 400 700 300i 400i 700i", "latin"],
+    [
+        "Vollkorn",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["Courier Prime", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    [
+        "Fira Sans Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Rethink Sans",
+        "ofl",
+        "400 500 600 700 800 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    [
+        "Press Start 2P",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    [
+        "Dela Gothic One",
+        "ofl",
+        "400",
+        "cyrillic greek japanese latin latin-ext vietnamese"
+    ],
+    ["DM Serif Text", "ofl", "400 400i", "latin latin-ext"],
+    ["Tenor Sans", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Rowdies", "ofl", "300 400 700", "latin latin-ext vietnamese"],
+    [
+        "Crimson Pro",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Yellowtail", "apache", "400", "latin latin-ext"],
+    ["Hammersmith One", "ofl", "400", "latin latin-ext"],
+    ["Noto Nastaliq Urdu", "ofl", "400 500 600 700", "arabic latin latin-ext"],
+    [
+        "Montserrat Alternates",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Hind Madurai", "ofl", "300 400 500 600 700", "latin latin-ext tamil"],
+    ["Libre Caslon Text", "ofl", "400 700 400i", "latin latin-ext"],
+    [
+        "Gothic A1",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek greek-ext korean latin latin-ext vietnamese"
+    ],
+    ["Khand", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    ["Righteous", "ofl", "400", "latin latin-ext"],
+    [
+        "Catamaran",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext tamil"
+    ],
+    ["Special Elite", "apache", "400", "latin latin-ext"],
+    [
+        "Chivo",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Aleo",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Lexend Giga",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Baskervville",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Russo One", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Viga", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Bengali",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "bengali latin latin-ext"
+    ],
+    [
+        "Noto Sans Myanmar",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext myanmar"
+    ],
+    ["Bree Serif", "ofl", "400", "latin latin-ext"],
+    [
+        "Alegreya",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Acme", "ofl", "400", "latin"],
+    [
+        "Golos Text",
+        "ofl",
+        "400 500 600 700 800 900",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Cardo",
+        "ofl",
+        "400 700 400i",
+        "gothic greek greek-ext hebrew latin latin-ext old-italic runic"
+    ],
+    [
+        "Amatic SC",
+        "ofl",
+        "400 700",
+        "cyrillic hebrew latin latin-ext vietnamese"
+    ],
+    ["Bangers", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Pinyon Script", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Yanone Kaffeesatz",
+        "ofl",
+        "200 300 400 500 600 700",
+        "cyrillic cyrillic-ext latin latin-ext math symbols vietnamese"
+    ],
+    [
+        "Asap Condensed",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Zen Old Mincho",
+        "ofl",
+        "400 500 600 700 900",
+        "cyrillic greek japanese latin latin-ext"
+    ],
+    [
+        "Noto Sans Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Biryani",
+        "ofl",
+        "200 300 400 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Noto Sans Display",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Tinos",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext hebrew latin latin-ext vietnamese"
+    ],
+    ["Antonio", "ofl", "100 200 300 400 500 600 700", "latin latin-ext"],
+    ["Signika", "ofl", "300 400 500 600 700", "latin latin-ext vietnamese"],
+    ["Patua One", "ofl", "400", "latin"],
+    ["Kaushan Script", "ofl", "400", "latin latin-ext"],
+    ["Cantarell", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    ["Sawarabi Mincho", "ofl", "400", "braille japanese latin latin-ext"],
+    ["Share Tech Mono", "ofl", "400", "latin"],
+    ["Libre Barcode 39", "ofl", "400", "latin"],
+    [
+        "TikTok Sans",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Grenze Gotisch",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Cormorant Infant",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Allura", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Kumbh Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext math symbols"
+    ],
+    [
+        "Commissioner",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Old Standard TT",
+        "ofl",
+        "400 700 400i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Changa", "ofl", "200 300 400 500 600 700 800", "arabic latin latin-ext"],
+    [
+        "Vazirmatn",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext"
+    ],
+    [
+        "Fira Code",
+        "ofl",
+        "300 400 500 600 700",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext symbols2"
+    ],
+    ["Sanchez", "ofl", "400 400i", "latin latin-ext"],
+    [
+        "Yantramanav",
+        "ofl",
+        "100 300 400 500 700 900",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Noto Sans Hebrew",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic-ext greek-ext hebrew latin latin-ext"
+    ],
+    ["Quantico", "ofl", "400 700 400i 700i", "latin"],
+    ["Rubik Mono One", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Annie Use Your Telescope", "ofl", "400", "latin latin-ext"],
+    ["Crete Round", "ofl", "400 400i", "latin latin-ext"],
+    ["Courgette", "ofl", "400", "latin latin-ext"],
+    ["Gruppo", "ofl", "400", "latin latin-ext"],
+    [
+        "IBM Plex Sans Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Encode Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Gilda Display", "ofl", "400", "latin latin-ext"],
+    ["Oxanium", "ofl", "200 300 400 500 600 700 800", "latin latin-ext"],
+    [
+        "Sofia Sans Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    ["Titan One", "ofl", "400", "latin latin-ext"],
+    ["Black Han Sans", "ofl", "400", "korean latin"],
+    ["Antic Slab", "ofl", "400", "latin"],
+    ["VT323", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Sacramento", "ofl", "400", "latin latin-ext"],
+    [
+        "Philosopher",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Gelasio",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Oleo Script", "ofl", "400 700", "latin latin-ext"],
+    ["Noticia Text", "ofl", "400 700 400i 700i", "latin latin-ext vietnamese"],
+    [
+        "Host Grotesk",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    ["Unna", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    [
+        "BIZ UDPGothic",
+        "ofl",
+        "400 700",
+        "cyrillic greek-ext japanese latin latin-ext"
+    ],
+    ["Francois One", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Krub",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Actor", "ofl", "400", "latin"],
+    [
+        "Sawarabi Gothic",
+        "ofl",
+        "400",
+        "cyrillic japanese latin latin-ext vietnamese"
+    ],
+    [
+        "Advent Pro",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    ["Sen", "ofl", "400 500 600 700 800", "latin latin-ext"],
+    ["League Gothic", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Radio Canada",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "canadian-aboriginal latin latin-ext vietnamese"
+    ],
+    ["Libre Caslon Display", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans HK",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "chinese-hongkong cyrillic latin latin-ext vietnamese"
+    ],
+    ["Gabarito", "ofl", "400 500 600 700 800 900", "latin latin-ext"],
+    [
+        "M PLUS 1",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "japanese latin latin-ext vietnamese"
+    ],
+    [
+        "Bai Jamjuree",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Jua", "ofl", "400", "korean latin"],
+    [
+        "IBM Plex Sans Thai",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "cyrillic-ext latin latin-ext thai"
+    ],
+    ["Fugaz One", "ofl", "400", "latin"],
+    [
+        "Playfair Display SC",
+        "ofl",
+        "400 700 900 400i 700i 900i",
+        "cyrillic latin latin-ext vietnamese"
+    ],
+    ["Passion One", "ofl", "400 700 900", "latin latin-ext"],
+    [
+        "STIX Two Text",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    [
+        "Josefin Slab",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "latin"
+    ],
+    ["Kosugi Maru", "apache", "400", "cyrillic japanese latin latin-ext"],
+    [
+        "Istok Web",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    ["Nanum Pen Script", "ofl", "400", "korean latin"],
+    [
+        "Rokkitt",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Neuton", "ofl", "200 300 400 700 800 400i", "latin latin-ext"],
+    ["Unica One", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Shippori Mincho B1",
+        "ofl",
+        "400 500 600 700 800",
+        "japanese latin latin-ext"
+    ],
+    ["Gloria Hallelujah", "ofl", "400", "latin latin-ext"],
+    ["Rammetto One", "ofl", "400", "latin latin-ext"],
+    ["Creepster", "ofl", "400", "latin"],
+    ["Quattrocento", "ofl", "400 700", "latin latin-ext"],
+    ["Cinzel Decorative", "ofl", "400 700 900", "latin latin-ext"],
+    ["Angkor", "ofl", "400", "khmer latin"],
+    ["Tangerine", "ofl", "400 700", "latin"],
+    [
+        "Encode Sans Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Forum", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    ["El Messiri", "ofl", "400 500 600 700", "arabic cyrillic latin latin-ext"],
+    [
+        "Martel",
+        "ofl",
+        "200 300 400 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    ["Amaranth", "ofl", "400 700 400i 700i", "latin"],
+    ["Chelsea Market", "ofl", "400", "latin latin-ext"],
+    [
+        "Didact Gothic",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    [
+        "Signika Negative",
+        "ofl",
+        "300 400 500 600 700",
+        "latin latin-ext vietnamese"
+    ],
+    ["Playball", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Quattrocento Sans", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    [
+        "PT Sans Caption",
+        "ofl",
+        "400 700",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    ["Poiret One", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Architects Daughter", "ofl", "400", "latin latin-ext"],
+    ["Sorts Mill Goudy", "ofl", "400 400i", "latin latin-ext"],
+    ["PT Mono", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    [
+        "Noto Serif Display",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Audiowide", "ofl", "400", "latin latin-ext"],
+    ["Alex Brush", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Staatliches", "ofl", "400", "latin latin-ext"],
+    [
+        "Fira Sans Extra Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Yeseva One",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Ubuntu Condensed",
+        "ufl",
+        "400",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    ["Homemade Apple", "apache", "400", "latin"],
+    [
+        "Libre Bodoni",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Abhaya Libre", "ofl", "400 500 600 700 800", "latin latin-ext sinhala"],
+    ["Michroma", "ofl", "400", "latin latin-ext"],
+    ["Paytone One", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Lexend Zetta",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Tektur",
+        "ofl",
+        "400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["Monda", "ofl", "400 500 600 700", "latin latin-ext vietnamese"],
+    [
+        "Radio Canada Big",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "Arsenal",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Concert One", "ofl", "400", "latin latin-ext"],
+    [
+        "Funnel Sans",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    ["Corinthia", "ofl", "400 700", "latin latin-ext vietnamese"],
+    ["Gloock", "ofl", "400", "cyrillic-ext latin latin-ext"],
+    ["GFS Didot", "ofl", "400", "greek greek-ext latin vietnamese"],
+    ["Reenie Beanie", "ofl", "400", "latin"],
+    [
+        "Anek Latin",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    ["Metal Mania", "ofl", "400", "latin latin-ext"],
+    ["Mrs Saint Delafield", "ofl", "400", "latin latin-ext"],
+    [
+        "Zen Kaku Gothic Antique",
+        "ofl",
+        "300 400 500 700 900",
+        "cyrillic japanese latin latin-ext"
+    ],
+    ["Belleza", "ofl", "400", "latin latin-ext"],
+    ["Pixelify Sans", "ofl", "400 500 600 700", "cyrillic latin latin-ext"],
+    [
+        "Mona Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Sofia Sans Extra Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    ["Goldman", "ofl", "400 700", "latin latin-ext vietnamese"],
+    ["Lusitana", "ofl", "400 700", "latin"],
+    ["Mate", "ofl", "400 400i", "latin latin-ext"],
+    ["Arapey", "ofl", "400 400i", "latin"],
+    ["Delius", "ofl", "400", "latin"],
+    [
+        "Atkinson Hyperlegible Next",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    [
+        "Noto Sans Malayalam",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext malayalam"
+    ],
+    ["Lalezar", "ofl", "400", "arabic latin latin-ext vietnamese"],
+    ["Volkhov", "ofl", "400 700 400i 700i", "latin"],
+    ["Pathway Gothic One", "ofl", "400", "latin latin-ext"],
+    ["Kaisei Decol", "ofl", "400 500 700", "cyrillic japanese latin latin-ext"],
+    ["Cookie", "ofl", "400", "latin"],
+    [
+        "Anek Bangla",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "bengali latin latin-ext"
+    ],
+    ["Tiro Devanagari Hindi", "ofl", "400 400i", "devanagari latin latin-ext"],
+    [
+        "Ubuntu Mono",
+        "ufl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    [
+        "Merienda",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Serif Bengali",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "bengali latin latin-ext"
+    ],
+    ["Averia Serif Libre", "ofl", "300 400 700 300i 400i 700i", "latin"],
+    ["Parisienne", "ofl", "400", "latin latin-ext"],
+    [
+        "Andada Pro",
+        "ofl",
+        "400 500 600 700 800 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Italiana", "ofl", "400", "latin"],
+    ["Chango", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Georgian",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic-ext georgian greek-ext latin latin-ext math symbols"
+    ],
+    [
+        "Alumni Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Vidaloka", "ofl", "400", "latin"],
+    ["Rampart One", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    [
+        "Anonymous Pro",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic greek latin latin-ext"
+    ],
+    [
+        "Petrona",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Mitr",
+        "ofl",
+        "200 300 400 500 600 700",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "IBM Plex Sans KR",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "korean latin latin-ext"
+    ],
+    ["Caveat Brush", "ofl", "400", "latin latin-ext"],
+    ["Do Hyeon", "ofl", "400", "korean latin"],
+    [
+        "Big Shoulders",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Besley",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Berkshire Swash", "ofl", "400", "latin latin-ext"],
+    [
+        "Gantari",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Parkinsans", "ofl", "300 400 500 600 700 800", "latin latin-ext"],
+    ["Khula", "ofl", "300 400 600 700 800", "devanagari latin latin-ext"],
+    ["Amita", "ofl", "400 700", "devanagari latin latin-ext"],
+    [
+        "IBM Plex Sans JP",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "cyrillic japanese latin latin-ext"
+    ],
+    [
+        "Wix Madefor Display",
+        "ofl",
+        "400 500 600 700 800",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Cousine",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext hebrew latin latin-ext vietnamese"
+    ],
+    ["Gochi Hand", "ofl", "400", "latin"],
+    ["Racing Sans One", "ofl", "400", "latin latin-ext"],
+    ["Silkscreen", "ofl", "400 700", "latin latin-ext"],
+    [
+        "Saira Extra Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Fira Mono",
+        "ofl",
+        "400 500 700",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext symbols2"
+    ],
+    [
+        "Reem Kufi",
+        "ofl",
+        "400 500 600 700",
+        "arabic latin latin-ext vietnamese"
+    ],
+    ["Rye", "ofl", "400", "latin latin-ext"],
+    ["Blinker", "ofl", "100 200 300 400 600 700 800 900", "latin latin-ext"],
+    ["Young Serif", "ofl", "400", "latin latin-ext"],
+    ["Rock Salt", "apache", "400", "latin"],
+    [
+        "Noto Sans Symbols",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext symbols"
+    ],
+    ["Eater", "ofl", "400", "latin latin-ext"],
+    ["Italianno", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Saira Semi Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Calistoga", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Proza Libre",
+        "ofl",
+        "400 500 600 700 800 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    ["Secular One", "ofl", "400", "hebrew latin latin-ext"],
+    ["Hachi Maru Pop", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    [
+        "Mukta Malar",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext tamil"
+    ],
+    ["Coda", "ofl", "400 800", "latin latin-ext"],
+    [
+        "Afacad",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic-ext latin latin-ext math symbols vietnamese"
+    ],
+    ["Carter One", "ofl", "400", "latin"],
+    ["Damion", "ofl", "400", "latin latin-ext"],
+    ["Funnel Display", "ofl", "300 400 500 600 700 800", "latin latin-ext"],
+    [
+        "Familjen Grotesk",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Azeret Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "Bad Script",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Lemonada",
+        "ofl",
+        "300 400 500 600 700",
+        "arabic latin latin-ext vietnamese"
+    ],
+    ["Gowun Batang", "ofl", "400 700", "korean latin latin-ext vietnamese"],
+    ["Monoton", "ofl", "400", "latin latin-ext"],
+    ["Knewave", "ofl", "400", "latin latin-ext"],
+    ["Syncopate", "apache", "400 700", "latin latin-ext"],
+    ["Varela", "ofl", "400", "latin latin-ext"],
+    ["Caprasimo", "ofl", "400", "latin latin-ext"],
+    ["Bevan", "ofl", "400 400i", "latin latin-ext vietnamese"],
+    [
+        "Balsamiq Sans",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Georama",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Squada One", "ofl", "400", "latin"],
+    ["Chewy", "apache", "400", "latin"],
+    ["Potta One", "ofl", "400", "japanese latin latin-ext vietnamese"],
+    ["Handlee", "ofl", "400", "latin"],
+    ["Nothing You Could Do", "ofl", "400", "latin"],
+    ["Lateef", "ofl", "200 300 400 500 600 700 800", "arabic latin latin-ext"],
+    [
+        "Anuphan",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Mada",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext"
+    ],
+    [
+        "Overpass Mono",
+        "ofl",
+        "300 400 500 600 700",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Alice", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    [
+        "Baloo Bhai 2",
+        "ofl",
+        "400 500 600 700 800",
+        "gujarati latin latin-ext vietnamese"
+    ],
+    [
+        "Reddit Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Fahkwang",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Noto Sans Sinhala",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext sinhala"
+    ],
+    ["Ultra", "apache", "400", "latin latin-ext"],
+    ["Qwigley", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Carlito",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Murecho",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek japanese latin latin-ext"
+    ],
+    ["Julius Sans One", "ofl", "400", "latin latin-ext"],
+    ["Cutive Mono", "ofl", "400", "latin latin-ext"],
+    [
+        "Wix Madefor Text",
+        "ofl",
+        "400 500 600 700 800 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Itim", "ofl", "400", "latin latin-ext thai vietnamese"],
+    ["Marck Script", "ofl", "400", "cyrillic latin latin-ext"],
+    [
+        "Baloo Bhaijaan 2",
+        "ofl",
+        "400 500 600 700 800",
+        "arabic latin latin-ext vietnamese"
+    ],
+    [
+        "Eczar",
+        "ofl",
+        "400 500 600 700 800",
+        "devanagari greek greek-ext latin latin-ext"
+    ],
+    ["Aboreto", "ofl", "400", "latin latin-ext"],
+    ["Sriracha", "ofl", "400", "latin latin-ext thai vietnamese"],
+    ["Ma Shan Zheng", "ofl", "400", "chinese-simplified latin"],
+    ["Jersey 25", "ofl", "400", "latin latin-ext"],
+    ["Belanosima", "ofl", "400 600 700", "latin latin-ext"],
+    [
+        "Noto Sans Gujarati",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "gujarati latin latin-ext math symbols"
+    ],
+    ["Aclonica", "apache", "400", "latin latin-ext"],
+    [
+        "Spline Sans Mono",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "Cuprum",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Geo", "ofl", "400 400i", "latin"],
+    ["Pirata One", "ofl", "400", "latin latin-ext"],
+    ["Krona One", "ofl", "400", "latin latin-ext"],
+    ["Cabin Condensed", "ofl", "400 500 600 700", "latin latin-ext vietnamese"],
+    ["Dongle", "ofl", "300 400 700", "korean latin latin-ext vietnamese"],
+    ["Yuji Mai", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["Bowlby One SC", "ofl", "400", "latin latin-ext"],
+    ["Ms Madi", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Mr Dafoe", "ofl", "400", "latin latin-ext"],
+    [
+        "M PLUS 2",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "japanese latin latin-ext vietnamese"
+    ],
+    [
+        "Jura",
+        "ofl",
+        "300 400 500 600 700",
+        "cyrillic cyrillic-ext greek greek-ext kayah-li latin latin-ext vietnamese"
+    ],
+    ["Limelight", "ofl", "400", "latin latin-ext"],
+    [
+        "Pangolin",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Pragati Narrow", "ofl", "400 700", "devanagari latin latin-ext"],
+    ["Marcellus SC", "ofl", "400", "latin latin-ext"],
+    [
+        "Alegreya Sans SC",
+        "ofl",
+        "100 300 400 500 700 800 900 100i 300i 400i 500i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Gowun Dodum", "ofl", "400", "korean latin latin-ext vietnamese"],
+    ["Adamina", "ofl", "400", "latin"],
+    ["IM Fell English", "ofl", "400 400i", "latin"],
+    [
+        "Andika",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Basic", "ofl", "400", "latin latin-ext"],
+    [
+        "Martian Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    ["Economica", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    ["Fustat", "ofl", "200 300 400 500 600 700 800", "arabic latin latin-ext"],
+    [
+        "Grandstander",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Kannada",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "kannada latin latin-ext"
+    ],
+    [
+        "Zalando Sans Expanded",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["DotGothic16", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["BenchNine", "ofl", "300 400 700", "latin latin-ext"],
+    [
+        "Baloo Da 2",
+        "ofl",
+        "400 500 600 700 800",
+        "bengali latin latin-ext vietnamese"
+    ],
+    ["Gudea", "ofl", "400 700 400i", "latin latin-ext"],
+    [
+        "Taviraj",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Hind Vadodara", "ofl", "300 400 500 600 700", "gujarati latin latin-ext"],
+    [
+        "Science Gothic",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Niramit",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Six Caps", "ofl", "400", "latin latin-ext"],
+    [
+        "Pathway Extreme",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "REM",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Leckerli One", "ofl", "400", "latin"],
+    [
+        "Trirong",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Ovo", "ofl", "400", "latin"],
+    ["Sofia", "ofl", "400", "latin"],
+    [
+        "Palanquin",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Darker Grotesque",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Just Me Again Down Here", "ofl", "400", "latin latin-ext"],
+    ["Mountains of Christmas", "apache", "400 700", "latin"],
+    ["Palanquin Dark", "ofl", "400 500 600 700", "devanagari latin latin-ext"],
+    ["Bellefair", "ofl", "400", "hebrew latin latin-ext"],
+    [
+        "Tomorrow",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Akshar", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    ["Fragment Mono", "ofl", "400 400i", "cyrillic-ext latin latin-ext"],
+    ["Mochiy Pop One", "ofl", "400", "japanese latin"],
+    [
+        "Platypi",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Londrina Solid", "ofl", "100 300 400 900", "latin"],
+    ["Charm", "ofl", "400 700", "latin latin-ext thai vietnamese"],
+    ["Inria Serif", "ofl", "300 400 700 300i 400i 700i", "latin latin-ext"],
+    ["Ropa Sans", "ofl", "400 400i", "latin latin-ext"],
+    ["Shrikhand", "ofl", "400", "gujarati latin latin-ext"],
+    [
+        "Sansita",
+        "ofl",
+        "400 700 800 900 400i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Anaheim", "ofl", "400 500 600 700 800", "latin latin-ext vietnamese"],
+    ["Stardos Stencil", "ofl", "400 700", "latin"],
+    [
+        "Klee One",
+        "ofl",
+        "400 600",
+        "cyrillic greek-ext japanese latin latin-ext"
+    ],
+    [
+        "Castoro",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Covered By Your Grace", "ofl", "400", "latin latin-ext"],
+    ["Suez One", "ofl", "400", "hebrew latin latin-ext"],
+    ["Bowlby One", "ofl", "400", "latin"],
+    ["Petit Formal Script", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Serif Devanagari",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    ["Special Gothic Expanded One", "ofl", "400", "latin latin-ext"],
+    ["Oranienbaum", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    ["Hind Guntur", "ofl", "300 400 500 600 700", "latin latin-ext telugu"],
+    [
+        "Zalando Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Shantell Sans",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Glory",
+        "ofl",
+        "100 200 300 400 500 600 700 800 100i 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Pridi",
+        "ofl",
+        "200 300 400 500 600 700",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Ruda",
+        "ofl",
+        "400 500 600 700 800 900",
+        "cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Chivo Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Gurmukhi",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "gurmukhi latin latin-ext"
+    ],
+    [
+        "BIZ UDGothic",
+        "ofl",
+        "400 700",
+        "cyrillic greek-ext japanese latin latin-ext"
+    ],
+    ["Tilt Warp", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Kiwi Maru", "ofl", "300 400 500", "cyrillic japanese latin latin-ext"],
+    ["Karma", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    ["Vina Sans", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Nixie One", "ofl", "400", "latin"],
+    ["Spinnaker", "ofl", "400", "latin latin-ext"],
+    ["Rozha One", "ofl", "400", "devanagari latin latin-ext"],
+    ["Spline Sans", "ofl", "300 400 500 600 700", "latin latin-ext"],
+    ["Aref Ruqaa", "ofl", "400 700", "arabic latin latin-ext"],
+    ["Boogaloo", "ofl", "400", "latin"],
+    [
+        "Sofia Sans Semi Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    ["Bentham", "ofl", "400", "latin latin-ext"],
+    ["Cal Sans", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Rufina", "ofl", "400 700", "latin latin-ext"],
+    ["UnifrakturMaguntia", "ofl", "400", "latin"],
+    ["Tiro Bangla", "ofl", "400 400i", "bengali latin latin-ext"],
+    ["Cedarville Cursive", "ofl", "400", "latin"],
+    ["Kreon", "ofl", "300 400 500 600 700", "latin latin-ext"],
+    [
+        "Cormorant SC",
+        "ofl",
+        "300 400 500 600 700",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Afacad Flux",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Kameron", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["La Belle Aurore", "ofl", "400", "latin latin-ext"],
+    ["Pontano Sans", "ofl", "300 400 500 600 700", "latin latin-ext"],
+    ["Aldrich", "ofl", "400", "latin"],
+    ["Days One", "ofl", "400", "cyrillic latin"],
+    ["Graduate", "ofl", "400", "latin"],
+    ["ZCOOL KuaiLe", "ofl", "400", "chinese-simplified latin"],
+    [
+        "MuseoModerno",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "K2D",
+        "ofl",
+        "100 200 300 400 500 600 700 800 100i 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "Martel Sans",
+        "ofl",
+        "200 300 400 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    ["Faster One", "ofl", "400", "latin latin-ext"],
+    ["Mandali", "ofl", "400", "latin telugu"],
+    ["Sintony", "ofl", "400 700", "latin latin-ext"],
+    ["Bubblegum Sans", "ofl", "400", "latin latin-ext"],
+    ["Gaegu", "ofl", "300 400 700", "korean latin"],
+    ["Oooh Baby", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Nova Square", "ofl", "400", "latin latin-ext"],
+    ["Yusei Magic", "ofl", "400", "japanese latin latin-ext"],
+    [
+        "Yrsa",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Ubuntu Sans",
+        "ufl",
+        "100 200 300 400 500 600 700 800 100i 200i 300i 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    ["Just Another Hand", "apache", "400", "latin latin-ext"],
+    ["Cabin Sketch", "ofl", "400 700", "latin"],
+    [
+        "Noto Sans Meetei Mayek",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext meetei-mayek"
+    ],
+    ["Alef", "ofl", "400 700", "hebrew latin"],
+    ["Neucha", "ofl", "400", "cyrillic latin"],
+    ["Barriecito", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Zain", "ofl", "200 300 400 700 800 900 300i 400i", "arabic latin"],
+    ["Antic Didone", "ofl", "400", "latin"],
+    ["Fondamento", "ofl", "400 400i", "latin latin-ext"],
+    ["Fredericka the Great", "ofl", "400", "latin latin-ext"],
+    ["Yuji Syuku", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["Cantata One", "ofl", "400", "latin latin-ext"],
+    [
+        "Anybody",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Doto", "ofl", "100 200 300 400 500 600 700 800 900", "latin latin-ext"],
+    [
+        "Noto Sans Oriya",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext oriya"
+    ],
+    ["Electrolize", "ofl", "400", "latin"],
+    ["Pattaya", "ofl", "400", "cyrillic latin latin-ext thai vietnamese"],
+    ["Sarala", "ofl", "400 700", "devanagari latin latin-ext"],
+    ["Shadows Into Light Two", "ofl", "400", "latin latin-ext"],
+    [
+        "Lexend Exa",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Nanum Brush Script", "ofl", "400", "korean latin"],
+    ["Sunflower", "ofl", "300 500 700", "korean latin"],
+    ["ADLaM Display", "ofl", "400", "adlam latin latin-ext"],
+    ["Yatra One", "ofl", "400", "devanagari latin latin-ext"],
+    [
+        "Brygada 1918",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["IM Fell English SC", "ofl", "400", "latin"],
+    [
+        "Noto Sans Ethiopic",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "ethiopic latin latin-ext"
+    ],
+    [
+        "IBM Plex Sans Hebrew",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Livvic",
+        "ofl",
+        "100 200 300 400 500 600 700 900 100i 200i 300i 400i 500i 600i 700i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Mali",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Averia Libre", "ofl", "300 400 700 300i 400i 700i", "latin"],
+    [
+        "Reddit Sans Condensed",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Markazi Text",
+        "ofl",
+        "400 500 600 700",
+        "arabic latin latin-ext vietnamese"
+    ],
+    [
+        "Hina Mincho",
+        "ofl",
+        "400",
+        "cyrillic japanese latin latin-ext vietnamese"
+    ],
+    ["ZCOOL XiaoWei", "ofl", "400", "chinese-simplified latin"],
+    [
+        "Bona Nova SC",
+        "ofl",
+        "400 700 400i",
+        "cyrillic cyrillic-ext greek hebrew latin latin-ext vietnamese"
+    ],
+    [
+        "BIZ UDPMincho",
+        "ofl",
+        "400 700",
+        "cyrillic greek-ext japanese latin latin-ext"
+    ],
+    ["B612 Mono", "ofl", "400 700 400i 700i", "latin"],
+    [
+        "Red Hat Mono",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Halant", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    [
+        "Hahmlet",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "korean latin latin-ext vietnamese"
+    ],
+    [
+        "Kantumruy Pro",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "khmer latin latin-ext"
+    ],
+    [
+        "Alegreya SC",
+        "ofl",
+        "400 500 700 800 900 400i 500i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Special Gothic", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["STIX Two Math", "ofl", "400", ""],
+    [
+        "Chiron GoRound TC",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "chinese-traditional cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Sedgwick Ave Display", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Cutive", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Lao",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "lao latin latin-ext"
+    ],
+    ["Style Script", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Ysabeau Office",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext math symbols vietnamese"
+    ],
+    ["Fjord One", "ofl", "400", "latin"],
+    ["Niconne", "ofl", "400", "latin latin-ext"],
+    [
+        "Playpen Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "cyrillic cyrillic-ext emoji greek latin latin-ext math vietnamese"
+    ],
+    [
+        "Anek Devanagari",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Athiti",
+        "ofl",
+        "200 300 400 500 600 700",
+        "latin latin-ext thai vietnamese"
+    ],
+    [
+        "PT Serif Caption",
+        "ofl",
+        "400 400i",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    [
+        "Caudex",
+        "ofl",
+        "400 700 400i 700i",
+        "greek greek-ext latin latin-ext runic vietnamese"
+    ],
+    [
+        "Cormorant Unicase",
+        "ofl",
+        "300 400 500 600 700",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Kosugi", "apache", "400", "cyrillic japanese latin latin-ext"],
+    ["DynaPuff", "ofl", "400 500 600 700", "cyrillic-ext latin latin-ext"],
+    [
+        "Hepta Slab",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Inria Sans", "ofl", "300 400 700 300i 400i 700i", "latin latin-ext"],
+    ["Share", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    ["Zen Antique", "ofl", "400", "cyrillic greek japanese latin latin-ext"],
+    ["Alatsi", "ofl", "400", "cyrillic-ext latin latin-ext vietnamese"],
+    [
+        "Sometype Mono",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Armata", "ofl", "400", "latin latin-ext"],
+    ["Sigmar One", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Manjari", "ofl", "100 400 700", "latin latin-ext malayalam"],
+    ["Aoboshi One", "ofl", "400", "japanese latin latin-ext"],
+    ["Judson", "ofl", "400 700 400i", "latin latin-ext vietnamese"],
+    ["B612", "ofl", "400 700 400i 700i", "latin"],
+    ["Radley", "ofl", "400 400i", "latin latin-ext"],
+    [
+        "Noto Sans Ol Chiki",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext ol-chiki"
+    ],
+    ["Glegoo", "ofl", "400 700", "devanagari latin latin-ext"],
+    ["Rakkas", "ofl", "400", "arabic latin latin-ext"],
+    [
+        "Noto Sans Armenian",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "armenian latin latin-ext"
+    ],
+    ["Anton SC", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Sevillana", "ofl", "400", "latin latin-ext"],
+    ["Trade Winds", "ofl", "400", "latin"],
+    ["Corben", "ofl", "400 700", "latin latin-ext"],
+    ["Herr Von Muellerhoff", "ofl", "400", "latin latin-ext"],
+    ["Metrophobic", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Bitcount Grid Double",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Grand Hotel", "ofl", "400", "latin latin-ext"],
+    ["Monsieur La Doulaise", "ofl", "400", "latin latin-ext"],
+    ["Chonburi", "ofl", "400", "latin latin-ext thai vietnamese"],
+    ["Comic Relief", "ofl", "400 700", "cyrillic greek latin latin-ext"],
+    [
+        "Cormorant Upright",
+        "ofl",
+        "300 400 500 600 700",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "David Libre",
+        "ofl",
+        "400 500 700",
+        "hebrew latin latin-ext math symbols vietnamese"
+    ],
+    ["Zen Kurenaido", "ofl", "400", "cyrillic greek japanese latin latin-ext"],
+    ["Ephesis", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Charis SIL",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Podkova",
+        "ofl",
+        "400 500 600 700 800",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Monomaniac One", "ofl", "400", "japanese latin latin-ext"],
+    ["Arbutus Slab", "ofl", "400", "latin latin-ext"],
+    ["Lustria", "ofl", "400", "latin"],
+    ["Libre Barcode 128", "ofl", "400", "latin"],
+    ["Mouse Memoirs", "ofl", "400", "latin latin-ext"],
+    ["AR One Sans", "ofl", "400 500 600 700", "latin latin-ext vietnamese"],
+    ["Bagel Fat One", "ofl", "400", "korean latin latin-ext"],
+    ["Trocchi", "ofl", "400", "latin latin-ext"],
+    [
+        "Rosario",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Ibarra Real Nova",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Hedvig Letters Serif", "ofl", "400", "latin latin-ext math symbols"],
+    [
+        "KoHo",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Bayon", "ofl", "400", "khmer latin"],
+    ["Arizonia", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Koulen", "ofl", "400", "khmer latin"],
+    ["Allerta Stencil", "ofl", "400", "latin"],
+    ["Sniglet", "ofl", "400 800", "latin latin-ext"],
+    ["Gabriela", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    [
+        "Marmelad",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Qwitcher Grypen", "ofl", "400 700", "latin latin-ext vietnamese"],
+    ["Jersey 10", "ofl", "400", "latin latin-ext"],
+    [
+        "Zalando Sans SemiExpanded",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Candal", "ofl", "400", "latin"],
+    ["RocknRoll One", "ofl", "400", "japanese latin latin-ext"],
+    [
+        "Noto Serif Thai",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext thai"
+    ],
+    ["Special Gothic Condensed One", "ofl", "400", "latin latin-ext"],
+    ["Oxygen Mono", "ofl", "400", "latin latin-ext"],
+    ["Caladea", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    [
+        "Lexend Peta",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Seaweed Script", "ofl", "400", "latin latin-ext"],
+    ["Noto Emoji", "ofl", "300 400 500 600 700", "emoji"],
+    ["Hurricane", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Whisper", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Sans Symbols 2",
+        "ofl",
+        "400",
+        "braille latin latin-ext math mayan-numerals symbols"
+    ],
+    [
+        "Agbalumo",
+        "ofl",
+        "400",
+        "cyrillic-ext ethiopic latin latin-ext vietnamese"
+    ],
+    ["Enriqueta", "ofl", "400 500 600 700", "latin latin-ext"],
+    [
+        "LXGW WenKai TC",
+        "ofl",
+        "300 400 700",
+        "chinese-traditional cyrillic cyrillic-ext greek greek-ext latin latin-ext lisu vietnamese"
+    ],
+    [
+        "Montagu Slab",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "latin latin-ext vietnamese"
+    ],
+    ["Allison", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Frijole", "ofl", "400", "latin"],
+    [
+        "Baloo Thambi 2",
+        "ofl",
+        "400 500 600 700 800",
+        "latin latin-ext tamil vietnamese"
+    ],
+    ["Yesteryear", "ofl", "400", "latin latin-ext"],
+    [
+        "Scada",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext"
+    ],
+    ["Amiko", "ofl", "400 600 700", "devanagari latin latin-ext"],
+    ["Irish Grover", "apache", "400", "latin"],
+    ["Meow Script", "ofl", "400", "latin latin-ext vietnamese"],
+    ["BioRhyme", "ofl", "200 300 400 500 600 700 800", "latin latin-ext"],
+    ["Square Peg", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Poller One", "ofl", "400", "latin"],
+    ["Goudy Bookletter 1911", "ofl", "400", "latin"],
+    ["Beth Ellen", "ofl", "400", "latin"],
+    ["Turret Road", "ofl", "200 300 400 500 700 800", "latin latin-ext"],
+    ["Akatab", "ofl", "400 500 600 700 800 900", "latin latin-ext tifinagh"],
+    ["Scheherazade New", "ofl", "400 500 600 700", "arabic latin latin-ext"],
+    ["ZCOOL QingKe HuangYou", "ofl", "400", "chinese-simplified latin"],
+    ["Pompiere", "ofl", "400", "latin"],
+    ["Hi Melody", "ofl", "400", "korean latin"],
+    ["Wallpoet", "ofl", "400", "latin"],
+    ["Norican", "ofl", "400", "latin latin-ext"],
+    [
+        "Anek Tamil",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "latin latin-ext tamil"
+    ],
+    ["Allerta", "ofl", "400", "latin"],
+    ["Quintessential", "ofl", "400", "latin latin-ext"],
+    [
+        "Rubik Doodle Shadow",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Schoolbell", "apache", "400", "latin"],
+    ["Amiri Quran", "ofl", "400", "arabic latin"],
+    ["Sarina", "ofl", "400", "latin latin-ext"],
+    ["Red Rose", "ofl", "300 400 500 600 700", "latin latin-ext vietnamese"],
+    ["Kristi", "ofl", "400", "latin"],
+    ["Shippori Antique", "ofl", "400", "japanese latin latin-ext"],
+    ["Coming Soon", "apache", "400", "latin"],
+    ["Marvel", "ofl", "400 700 400i 700i", "latin"],
+    [
+        "Noto Sans Thai Looped",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext thai"
+    ],
+    ["Rouge Script", "ofl", "400", "latin"],
+    ["Asul", "ofl", "400 700", "latin"],
+    [
+        "Inclusive Sans",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Calligraffitti", "apache", "400", "latin"],
+    ["Overlock", "ofl", "400 700 900 400i 700i 900i", "latin latin-ext"],
+    ["Gotu", "ofl", "400", "devanagari latin latin-ext vietnamese"],
+    ["Average Sans", "ofl", "400", "latin latin-ext"],
+    ["Nobile", "ofl", "400 500 700 400i 500i 700i", "cyrillic latin latin-ext"],
+    [
+        "Sansita Swashed",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Kodchasan",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Xanh Mono", "ofl", "400 400i", "latin latin-ext vietnamese"],
+    ["MonteCarlo", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Sail", "ofl", "400", "latin latin-ext"],
+    ["Zen Dots", "ofl", "400", "latin latin-ext"],
+    ["Almendra", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    ["Love Ya Like A Sister", "ofl", "400", "latin latin-ext"],
+    ["Tenali Ramakrishna", "ofl", "400", "latin telugu"],
+    ["Birthstone", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Finlandica Text",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Telex", "ofl", "400", "latin latin-ext"],
+    ["Contrail One", "ofl", "400", "latin"],
+    [
+        "Piazzolla",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Mozilla Text", "ofl", "200 300 400 500 600 700", "latin latin-ext"],
+    [
+        "Phudu",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Syne Mono", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Serif Georgian",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "georgian latin latin-ext"
+    ],
+    ["Poetsen One", "ofl", "400", "latin latin-ext"],
+    ["Kaisei Opti", "ofl", "400 500 700", "cyrillic japanese latin latin-ext"],
+    [
+        "Spectral SC",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Atma", "ofl", "300 400 500 600 700", "bengali latin latin-ext"],
+    ["Finger Paint", "ofl", "400", "latin"],
+    [
+        "Flow Circular",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Fanwood Text", "ofl", "400 400i", "latin latin-ext"],
+    ["Lacquer", "ofl", "400", "latin"],
+    ["Sekuya", "ofl", "400", "latin latin-ext"],
+    ["Ledger", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Aladin", "ofl", "400", "latin latin-ext"],
+    ["Cherry Bomb One", "ofl", "400", "japanese latin latin-ext vietnamese"],
+    ["Sulphur Point", "ofl", "300 400 700", "latin latin-ext"],
+    ["Karantina", "ofl", "300 400 700", "hebrew latin latin-ext"],
+    [
+        "Protest Revolution",
+        "ofl",
+        "400",
+        "latin latin-ext math symbols vietnamese"
+    ],
+    ["Croissant One", "ofl", "400", "latin latin-ext"],
+    ["Bungee Inline", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Cambay", "ofl", "400 700 400i 700i", "devanagari latin latin-ext"],
+    ["Quando", "ofl", "400", "latin latin-ext"],
+    ["Song Myung", "ofl", "400", "korean latin"],
+    [
+        "Poltawski Nowy",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Inknut Antiqua",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    [
+        "Atkinson Hyperlegible Mono",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext"
+    ],
+    [
+        "Mukta Vaani",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "gujarati latin latin-ext"
+    ],
+    ["Gayathri", "ofl", "100 400 700", "latin malayalam"],
+    ["Meddon", "ofl", "400", "latin latin-ext"],
+    [
+        "Libertinus Serif",
+        "ofl",
+        "400 600 700 400i 600i 700i",
+        "cyrillic cyrillic-ext greek greek-ext hebrew latin latin-ext vietnamese"
+    ],
+    ["Over the Rainbow", "ofl", "400", "latin latin-ext"],
+    ["Rancho", "apache", "400", "latin"],
+    ["Capriola", "ofl", "400", "latin latin-ext"],
+    ["Asta Sans", "ofl", "300 400 500 600 700 800", "korean latin"],
+    ["Reggae One", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["Metamorphous", "ofl", "400", "latin latin-ext"],
+    ["Major Mono Display", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Borel", "ofl", "400", "latin latin-ext math symbols vietnamese"],
+    ["Galada", "ofl", "400", "bengali latin"],
+    [
+        "Recursive",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Huninn",
+        "ofl",
+        "400",
+        "chinese-traditional cyrillic latin latin-ext vietnamese"
+    ],
+    ["Mallanna", "ofl", "400", "latin telugu"],
+    ["Bungee Shade", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Grenze",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Federant", "ofl", "400", "latin"],
+    ["Miriam Libre", "ofl", "400 500 600 700", "hebrew latin latin-ext"],
+    ["Alike", "ofl", "400", "latin latin-ext math symbols"],
+    ["MedievalSharp", "ofl", "400", "latin latin-ext"],
+    ["UnifrakturCook", "ofl", "700", "latin"],
+    ["Orelega One", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    ["Train One", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["Amarante", "ofl", "400", "latin latin-ext"],
+    ["Prosto One", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Yomogi", "ofl", "400", "cyrillic japanese latin latin-ext vietnamese"],
+    ["Germania One", "ofl", "400", "latin"],
+    [
+        "Rasa",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "gujarati latin latin-ext vietnamese"
+    ],
+    ["Momo Signature", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Battambang", "ofl", "100 300 400 700 900", "khmer latin"],
+    [
+        "Bitcount Single",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    [
+        "Baloo Tamma 2",
+        "ofl",
+        "400 500 600 700 800",
+        "kannada latin latin-ext vietnamese"
+    ],
+    [
+        "Imbue",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Rochester", "apache", "400", "latin"],
+    [
+        "Tiny5",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "armenian cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Stick No Bills",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext sinhala"
+    ],
+    ["Ruwudu", "ofl", "400 500 600 700", "arabic latin latin-ext"],
+    ["Magra", "ofl", "400 700", "latin latin-ext"],
+    [
+        "Gluten",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Modak", "ofl", "400", "devanagari latin latin-ext"],
+    ["Skranji", "ofl", "400 700", "latin latin-ext"],
+    [
+        "Sour Gummy",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "Bellota Text",
+        "ofl",
+        "300 400 700 300i 400i 700i",
+        "cyrillic latin latin-ext vietnamese"
+    ],
+    ["Vujahday Script", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Rosarivo", "ofl", "400 400i", "latin latin-ext"],
+    ["Balthazar", "ofl", "400", "latin"],
+    ["Aguafina Script", "ofl", "400", "latin latin-ext"],
+    ["Montez", "apache", "400", "latin latin-ext"],
+    ["Copse", "ofl", "400", "latin"],
+    ["Coustard", "ofl", "400 900", "latin latin-ext"],
+    [
+        "Mukta Mahee",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "gurmukhi latin latin-ext"
+    ],
+    ["Waiting for the Sunrise", "ofl", "400", "latin latin-ext"],
+    ["Laila", "ofl", "300 400 500 600 700", "devanagari latin latin-ext"],
+    ["Voltaire", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Fauna One", "ofl", "400", "latin latin-ext"],
+    [
+        "Kufam",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "arabic latin latin-ext vietnamese"
+    ],
+    ["Mansalva", "ofl", "400", "greek latin latin-ext vietnamese"],
+    ["Dawning of a New Day", "ofl", "400", "latin"],
+    ["Kadwa", "ofl", "400 700", "devanagari latin"],
+    ["Lekton", "ofl", "400 700 400i", "latin latin-ext"],
+    [
+        "Zen Antique Soft",
+        "ofl",
+        "400",
+        "cyrillic greek japanese latin latin-ext"
+    ],
+    ["Jockey One", "ofl", "400", "latin latin-ext"],
+    ["Hanuman", "ofl", "100 200 300 400 500 600 700 800 900", "khmer latin"],
+    ["Libertinus Math", "ofl", "400", ""],
+    [
+        "Kurale",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext devanagari latin latin-ext"
+    ],
+    [
+        "Maitree",
+        "ofl",
+        "200 300 400 500 600 700",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Average", "ofl", "400", "latin latin-ext"],
+    [
+        "Vollkorn SC",
+        "ofl",
+        "400 600 700 900",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Numans", "ofl", "400", "latin"],
+    [
+        "Sarpanch",
+        "ofl",
+        "400 500 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    ["Original Surfer", "ofl", "400", "latin latin-ext"],
+    [
+        "Rubik Dirt",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Raleway Dots", "ofl", "400", "latin latin-ext"],
+    ["Megrim", "ofl", "400", "latin latin-ext"],
+    ["Jaldi", "ofl", "400 700", "devanagari latin latin-ext"],
+    ["Mr De Haviland", "ofl", "400", "latin latin-ext"],
+    ["Iceland", "ofl", "400", "latin"],
+    ["Anta", "ofl", "400", "latin latin-ext math symbols"],
+    ["Carrois Gothic", "ofl", "400", "latin"],
+    [
+        "Arima",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "greek greek-ext latin latin-ext malayalam tamil vietnamese"
+    ],
+    ["Delicious Handrawn", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Serif Hebrew",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "hebrew latin latin-ext"
+    ],
+    ["Darumadrop One", "ofl", "400", "japanese latin latin-ext"],
+    [
+        "Bona Nova",
+        "ofl",
+        "400 700 400i",
+        "cyrillic cyrillic-ext greek hebrew latin latin-ext vietnamese"
+    ],
+    [
+        "Encode Sans Expanded",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Encode Sans Semi Condensed",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Harmattan", "ofl", "400 500 600 700", "arabic latin latin-ext"],
+    ["Coiny", "ofl", "400", "latin latin-ext tamil vietnamese"],
+    ["Happy Monkey", "ofl", "400", "latin latin-ext"],
+    ["Protest Strike", "ofl", "400", "latin latin-ext math symbols vietnamese"],
+    ["IM Fell DW Pica", "ofl", "400 400i", "latin"],
+    ["Vesper Libre", "ofl", "400 500 700 900", "devanagari latin latin-ext"],
+    ["Arya", "ofl", "400 700", "devanagari latin latin-ext"],
+    ["Della Respira", "ofl", "400", "latin"],
+    ["Cambo", "ofl", "400", "latin latin-ext"],
+    ["Moon Dance", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Supermercado One", "ofl", "400", "latin latin-ext"],
+    ["Gulzar", "ofl", "400", "arabic latin latin-ext"],
+    ["Suranna", "ofl", "400", "latin telugu"],
+    ["Libre Barcode 39 Text", "ofl", "400", "latin"],
+    ["Buenard", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Mochiy Pop P One", "ofl", "400", "japanese latin"],
+    ["Freehand", "ofl", "400", "khmer latin"],
+    ["Carattere", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Ruslan Display", "ofl", "400", "cyrillic latin latin-ext math symbols"],
+    [
+        "Noto Serif HK",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "chinese-hongkong cyrillic latin latin-ext vietnamese"
+    ],
+    [
+        "Baloo Paaji 2",
+        "ofl",
+        "400 500 600 700 800",
+        "gurmukhi latin latin-ext vietnamese"
+    ],
+    [
+        "Reddit Mono",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Lily Script One", "ofl", "400", "latin latin-ext"],
+    [
+        "Baloo Chettan 2",
+        "ofl",
+        "400 500 600 700 800",
+        "latin latin-ext malayalam vietnamese"
+    ],
+    ["Atomic Age", "ofl", "400", "latin latin-ext"],
+    ["Tilt Neon", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Rubik Glitch",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "M PLUS 1 Code",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "japanese latin latin-ext vietnamese"
+    ],
+    ["Tienne", "ofl", "400 700 900", "latin"],
+    ["Kalnia", "ofl", "100 200 300 400 500 600 700", "latin latin-ext math"],
+    [
+        "Teachers",
+        "ofl",
+        "400 500 600 700 800 400i 500i 600i 700i 800i",
+        "greek-ext latin latin-ext"
+    ],
+    [
+        "IBM Plex Sans Thai Looped",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "cyrillic-ext latin latin-ext thai"
+    ],
+    ["Bokor", "ofl", "400", "khmer latin"],
+    ["Stack Sans Text", "ofl", "200 300 400 500 600 700", "latin latin-ext"],
+    ["Abyssinica SIL", "ofl", "400", "ethiopic latin latin-ext"],
+    ["Gurajada", "ofl", "400", "latin telugu"],
+    ["Poly", "ofl", "400 400i", "latin latin-ext"],
+    ["Scope One", "ofl", "400", "latin latin-ext"],
+    ["Oleo Script Swash Caps", "ofl", "400 700", "latin latin-ext"],
+    ["Poor Story", "ofl", "400", "korean latin"],
+    ["Bakbak One", "ofl", "400", "devanagari latin latin-ext"],
+    ["Uncial Antiqua", "ofl", "400", "latin latin-ext"],
+    ["Padauk", "ofl", "400 700", "latin latin-ext myanmar"],
+    ["Inder", "ofl", "400", "latin latin-ext"],
+    ["Elsie", "ofl", "400 900", "latin latin-ext"],
+    ["Antic", "ofl", "400", "latin"],
+    [
+        "Alan Sans",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "arabic latin latin-ext"
+    ],
+    ["Freeman", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Libre Barcode 128 Text", "ofl", "400", "latin"],
+    ["New Rocker", "ofl", "400", "latin latin-ext"],
+    ["Kelly Slab", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Hedvig Letters Sans", "ofl", "400", "latin latin-ext math symbols"],
+    ["Federo", "ofl", "400", "latin"],
+    ["Vibur", "ofl", "400", "latin"],
+    ["Gamja Flower", "ofl", "400", "korean latin"],
+    ["Rambla", "ofl", "400 700 400i 700i", "latin latin-ext"],
+    [
+        "Stack Sans Headline",
+        "ofl",
+        "200 300 400 500 600 700",
+        "latin latin-ext"
+    ],
+    ["BBH Hegarty", "ofl", "400", "latin"],
+    [
+        "Noto Serif Tamil",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext tamil"
+    ],
+    ["Oregano", "ofl", "400 400i", "latin latin-ext"],
+    [
+        "Expletus Sans",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Fuzzy Bubbles", "ofl", "400 700", "latin latin-ext vietnamese"],
+    ["Jomhuria", "ofl", "400", "arabic latin latin-ext"],
+    ["Euphoria Script", "ofl", "400", "latin latin-ext"],
+    ["Alkalami", "ofl", "400", "arabic latin latin-ext"],
+    ["TASA Orbiter", "ofl", "400 500 600 700 800", "latin latin-ext"],
+    ["Charmonman", "ofl", "400 700", "latin latin-ext thai vietnamese"],
+    ["Vast Shadow", "ofl", "400", "latin"],
+    [
+        "Kaisei Tokumin",
+        "ofl",
+        "400 500 700 800",
+        "cyrillic japanese latin latin-ext"
+    ],
+    ["Yuji Boku", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["Peralta", "ofl", "400", "latin latin-ext"],
+    ["Timmana", "ofl", "400", "latin telugu"],
+    ["Dynalight", "ofl", "400", "latin latin-ext"],
+    [
+        "Viaoda Libre",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Imperial Script", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Anek Kannada",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "kannada latin latin-ext"
+    ],
+    [
+        "Encode Sans Semi Expanded",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Anek Malayalam",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "latin latin-ext malayalam"
+    ],
+    ["Noto Sans Elbasan", "ofl", "400", "elbasan latin latin-ext"],
+    ["Clicker Script", "ofl", "400", "latin latin-ext"],
+    ["Kode Mono", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Slackey", "apache", "400", "latin"],
+    ["Homenaje", "ofl", "400", "latin"],
+    ["Sue Ellen Francisco", "ofl", "400", "latin"],
+    ["Ballet", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Allan", "ofl", "400 700", "latin latin-ext"],
+    ["Luxurious Script", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Long Cang", "ofl", "400", "chinese-simplified latin"],
+    ["Mozilla Headline", "ofl", "200 300 400 500 600 700", "latin latin-ext"],
+    ["Bilbo Swash Caps", "ofl", "400", "latin latin-ext"],
+    ["Sumana", "ofl", "400 700", "devanagari latin latin-ext"],
+    [
+        "Alkatra",
+        "ofl",
+        "400 500 600 700",
+        "bengali devanagari latin latin-ext oriya"
+    ],
+    ["Noto Sans Samaritan", "ofl", "400", "latin latin-ext samaritan"],
+    ["Meie Script", "ofl", "400", "latin latin-ext"],
+    ["Alike Angular", "ofl", "400", "latin latin-ext math symbols"],
+    [
+        "Libertinus Sans",
+        "ofl",
+        "400 700 400i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Salsa", "ofl", "400", "latin"],
+    [
+        "National Park",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    ["Macondo", "ofl", "400", "latin"],
+    [
+        "Gentium Book Plus",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Brawler", "ofl", "400 700", "latin"],
+    ["Slabo 13px", "ofl", "400", "latin latin-ext"],
+    ["Codystar", "ofl", "300 400", "latin latin-ext"],
+    [
+        "Noto Serif Telugu",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext telugu"
+    ],
+    ["Mina", "ofl", "400 700", "bengali latin latin-ext"],
+    ["Baumans", "ofl", "400", "latin"],
+    ["Delius Swash Caps", "ofl", "400", "latin"],
+    ["Zhi Mang Xing", "ofl", "400", "chinese-simplified latin"],
+    [
+        "Mohave",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Caesar Dressing", "ofl", "400", "latin"],
+    ["Henny Penny", "ofl", "400", "latin"],
+    ["Qahiri", "ofl", "400", "arabic latin"],
+    ["Molengo", "ofl", "400", "latin latin-ext"],
+    ["Fuggles", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Averia Sans Libre", "ofl", "300 400 700 300i 400i 700i", "latin"],
+    [
+        "Ysabeau SC",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek latin latin-ext math symbols vietnamese"
+    ],
+    ["Imprima", "ofl", "400", "latin latin-ext"],
+    ["Nova Mono", "ofl", "400", "greek latin latin-ext"],
+    ["Farro", "ofl", "300 400 500 700", "latin latin-ext"],
+    [
+        "Cactus Classical Serif",
+        "ofl",
+        "400",
+        "chinese-traditional cyrillic latin latin-ext vietnamese"
+    ],
+    ["WindSong", "ofl", "400 500", "latin latin-ext vietnamese"],
+    ["IM Fell Double Pica", "ofl", "400 400i", "latin"],
+    ["Beau Rivage", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Give You Glory", "ofl", "400", "latin latin-ext"],
+    ["Patrick Hand SC", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Kenia", "ofl", "400", "latin"],
+    [
+        "Thasadith",
+        "ofl",
+        "400 700 400i 700i",
+        "latin latin-ext thai vietnamese"
+    ],
+    ["Prociono", "ofl", "400", "latin"],
+    ["Protest Riot", "ofl", "400", "latin latin-ext math symbols vietnamese"],
+    ["Noto Sans Warang Citi", "ofl", "400", "latin latin-ext warang-citi"],
+    [
+        "BIZ UDMincho",
+        "ofl",
+        "400 700",
+        "cyrillic greek-ext japanese latin latin-ext"
+    ],
+    ["Gasoek One", "ofl", "400", "korean latin latin-ext"],
+    ["Varta", "ofl", "300 400 500 600 700", "latin latin-ext vietnamese"],
+    ["Playwrite US Trad", "ofl", "100 200 300 400", ""],
+    ["Gugi", "ofl", "400", "korean latin"],
+    ["Nokora", "ofl", "100 200 300 400 500 600 700 800 900", "khmer latin"],
+    ["Walter Turncoat", "apache", "400", "latin"],
+    ["Amethysta", "ofl", "400", "latin"],
+    ["Bigshot One", "ofl", "400", "latin"],
+    ["Waterfall", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Kavoon", "ofl", "400", "latin latin-ext"],
+    ["Ranchers", "ofl", "400", "latin latin-ext"],
+    [
+        "Nata Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["McLaren", "ofl", "400", "latin latin-ext"],
+    ["Cherry Cream Soda", "apache", "400", "latin"],
+    [
+        "IBM Plex Sans Devanagari",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "cyrillic-ext devanagari latin latin-ext"
+    ],
+    ["Faculty Glyphic", "ofl", "400", "latin latin-ext"],
+    ["Nova Round", "ofl", "400", "latin latin-ext"],
+    ["Edu TAS Beginner", "ofl", "400 500 600 700", "latin"],
+    ["League Script", "ofl", "400", "latin"],
+    ["Duru Sans", "ofl", "400", "latin latin-ext"],
+    ["Puritan", "ofl", "400 700 400i 700i", "latin"],
+    [
+        "Noto Serif Malayalam",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext malayalam"
+    ],
+    ["Libre Barcode 39 Extended Text", "ofl", "400", "latin"],
+    [
+        "Anek Gujarati",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "gujarati latin latin-ext"
+    ],
+    ["NTR", "ofl", "400", "latin telugu"],
+    [
+        "Baloo Tammudu 2",
+        "ofl",
+        "400 500 600 700 800",
+        "latin latin-ext telugu vietnamese"
+    ],
+    ["BhuTuka Expanded One", "ofl", "400", "gurmukhi latin latin-ext"],
+    ["Life Savers", "ofl", "400 700 800", "latin latin-ext"],
+    ["Mirza", "ofl", "400 500 600 700", "arabic latin latin-ext"],
+    ["Gafata", "ofl", "400", "latin latin-ext"],
+    [
+        "Cairo Play",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext"
+    ],
+    ["Agdasima", "ofl", "400 700", "latin latin-ext"],
+    ["Solway", "ofl", "300 400 500 700 800", "latin"],
+    ["Mooli", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Serif Kannada",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "kannada latin latin-ext"
+    ],
+    ["Sedgwick Ave", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Tourney",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Licorice", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Sancreek", "ofl", "400", "latin latin-ext"],
+    ["Cherry Swash", "ofl", "400 700", "latin latin-ext"],
+    ["Geostar Fill", "ofl", "400", "latin"],
+    ["Road Rage", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Siemreap", "ofl", "400", "khmer"],
+    ["Unkempt", "apache", "400 700", "latin"],
+    [
+        "Truculenta",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Fontdiner Swanky", "apache", "400", "latin"],
+    [
+        "Baloo Bhaina 2",
+        "ofl",
+        "400 500 600 700 800",
+        "latin latin-ext oriya vietnamese"
+    ],
+    [
+        "SUSE",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Doppio One", "ofl", "400", "latin latin-ext"],
+    ["Monofett", "ofl", "400", "latin latin-ext"],
+    ["Noto Serif Khojki", "ofl", "400 500 600 700", "khojki latin latin-ext"],
+    ["Montaga", "ofl", "400", "latin"],
+    ["Boldonse", "ofl", "400", "latin latin-ext"],
+    ["Nosifer", "ofl", "400", "latin latin-ext"],
+    [
+        "Victor Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek latin latin-ext vietnamese"
+    ],
+    ["Dokdo", "ofl", "400", "korean latin"],
+    ["Bonheur Royale", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Shojumaru", "ofl", "400", "latin latin-ext"],
+    [
+        "Vend Sans",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "Beiruti",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext vietnamese"
+    ],
+    ["Esteban", "ofl", "400", "latin latin-ext"],
+    [
+        "Kulim Park",
+        "ofl",
+        "200 300 400 600 700 200i 300i 400i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Dangrek", "ofl", "400", "khmer latin"],
+    ["Julee", "ofl", "400", "latin latin-ext"],
+    ["Jaro", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Stick", "ofl", "400", "cyrillic japanese latin latin-ext"],
+    ["Ribeye", "ofl", "400", "latin latin-ext"],
+    ["Spicy Rice", "ofl", "400", "latin latin-ext"],
+    ["Habibi", "ofl", "400", "latin latin-ext"],
+    ["Macondo Swash Caps", "ofl", "400", "latin"],
+    ["Sunshiney", "apache", "400", "latin"],
+    ["Fasthand", "ofl", "400", "khmer latin"],
+    ["Redressed", "apache", "400", "latin latin-ext"],
+    ["Noto Sans Math", "ofl", "400", ""],
+    ["Kranky", "apache", "400", "latin"],
+    ["Fenix", "ofl", "400", "latin latin-ext"],
+    ["East Sea Dokdo", "ofl", "400", "korean latin"],
+    ["Medula One", "ofl", "400", "latin"],
+    ["Cute Font", "ofl", "400", "korean latin"],
+    ["Emilys Candy", "ofl", "400", "latin latin-ext"],
+    ["Noto Sans Coptic", "ofl", "400", "coptic latin latin-ext"],
+    [
+        "Ancizar Serif",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "greek latin latin-ext"
+    ],
+    ["Jolly Lodger", "ofl", "400", "latin latin-ext"],
+    ["Chicle", "ofl", "400", "latin latin-ext"],
+    ["Goblin One", "ofl", "400", "latin"],
+    ["Chau Philomene One", "ofl", "400 400i", "latin latin-ext"],
+    ["Denk One", "ofl", "400", "cyrillic-ext latin latin-ext vietnamese"],
+    [
+        "Chocolate Classical Sans",
+        "ofl",
+        "400",
+        "chinese-traditional cyrillic latin latin-ext vietnamese"
+    ],
+    ["Story Script", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Holtwood One SC", "ofl", "400", "latin latin-ext"],
+    [
+        "Bodoni Moda SC",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext math symbols"
+    ],
+    ["Jersey 15", "ofl", "400", "latin latin-ext"],
+    [
+        "Estedad",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "arabic latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Serif Gujarati",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "gujarati latin latin-ext math symbols"
+    ],
+    ["Lavishly Yours", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Convergence", "ofl", "400", "latin latin-ext"],
+    ["Miniver", "ofl", "400", "latin"],
+    [
+        "Bellota",
+        "ofl",
+        "300 400 700 300i 400i 700i",
+        "cyrillic latin latin-ext vietnamese"
+    ],
+    ["Birthstone Bounce", "ofl", "400 500", "latin latin-ext vietnamese"],
+    ["Eagle Lake", "ofl", "400", "latin latin-ext"],
+    [
+        "Tiro Devanagari Sanskrit",
+        "ofl",
+        "400 400i",
+        "devanagari latin latin-ext"
+    ],
+    ["Moul", "ofl", "400", "khmer latin"],
+    ["Risque", "ofl", "400", "latin latin-ext"],
+    ["Port Lligat Sans", "ofl", "400", "latin"],
+    ["Khmer", "ofl", "400", "khmer"],
+    [
+        "Geom",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "greek latin latin-ext"
+    ],
+    [
+        "Anek Odia",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "latin latin-ext oriya"
+    ],
+    ["Stack Sans Notch", "ofl", "200 300 400 500 600 700", "latin latin-ext"],
+    [
+        "Rubik Spray Paint",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Pavanam", "ofl", "400", "latin latin-ext tamil"],
+    ["Wire One", "ofl", "400", "latin"],
+    ["Mea Culpa", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Serif Tibetan",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext tibetan"
+    ],
+    ["Joti One", "ofl", "400", "latin latin-ext"],
+    [
+        "Rubik Wet Paint",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Overlock SC", "ofl", "400", "latin latin-ext"],
+    ["Koh Santepheap", "ofl", "100 300 400 700 900", "khmer latin"],
+    ["IM Fell French Canon", "ofl", "400 400i", "latin"],
+    [
+        "Genos",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cherokee latin latin-ext vietnamese"
+    ],
+    ["Crafty Girls", "apache", "400", "latin"],
+    ["Orienta", "ofl", "400", "latin latin-ext"],
+    [
+        "Momo Trust Sans",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    ["Spirax", "ofl", "400", "latin"],
+    ["Ceviche One", "ofl", "400", "latin latin-ext"],
+    ["Liter", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Stint Ultra Condensed", "ofl", "400", "latin latin-ext"],
+    ["Lemon", "ofl", "400", "latin latin-ext"],
+    ["Margarine", "ofl", "400", "latin latin-ext"],
+    [
+        "Kablammo",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext emoji latin latin-ext vietnamese"
+    ],
+    ["Devonshire", "ofl", "400", "latin latin-ext"],
+    [
+        "Elms Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Comme", "ofl", "100 200 300 400 500 600 700 800 900", "latin latin-ext"],
+    ["Carme", "ofl", "400", "latin"],
+    ["Noto Music", "ofl", "400", "latin latin-ext music"],
+    [
+        "Noto Serif Khmer",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "khmer latin latin-ext"
+    ],
+    ["Unlock", "ofl", "400", "latin latin-ext"],
+    ["Suwannaphum", "ofl", "100 300 400 700 900", "khmer latin"],
+    ["Mynerve", "ofl", "400", "greek latin latin-ext vietnamese"],
+    ["Mako", "ofl", "400", "latin latin-ext"],
+    ["Badeen Display", "ofl", "400", "arabic latin latin-ext"],
+    ["The Girl Next Door", "ofl", "400", "latin latin-ext"],
+    ["Momo Trust Display", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Shanti", "ofl", "400", "latin latin-ext"],
+    ["Iceberg", "ofl", "400", "latin"],
+    ["Marhey", "ofl", "300 400 500 600 700", "arabic latin latin-ext"],
+    ["The Nautigal", "ofl", "400 700", "latin latin-ext vietnamese"],
+    ["Artifika", "ofl", "400", "latin"],
+    ["BBH Bartle", "ofl", "400", "latin"],
+    ["Single Day", "ofl", "400", "korean latin"],
+    [
+        "Sono",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    ["Wendy One", "ofl", "400", "latin latin-ext"],
+    ["Asimovian", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Comforter", "ofl", "400", "cyrillic latin latin-ext vietnamese"],
+    [
+        "Rubik Bubbles",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Hubot Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Mate SC", "ofl", "400", "latin latin-ext"],
+    ["Rationale", "ofl", "400", "latin"],
+    [
+        "Ysabeau",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext math symbols vietnamese"
+    ],
+    ["Bungee Spice", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Headland One", "ofl", "400", "latin latin-ext"],
+    [
+        "Handjet",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "arabic armenian cyrillic cyrillic-ext greek hebrew latin latin-ext vietnamese"
+    ],
+    ["Zen Tokyo Zoo", "ofl", "400", "latin latin-ext"],
+    ["Short Stack", "ofl", "400", "latin"],
+    ["Noto Sans Gothic", "ofl", "400", "gothic latin latin-ext"],
+    [
+        "Noto Serif Armenian",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "armenian latin latin-ext"
+    ],
+    ["Strait", "ofl", "400", "latin latin-ext"],
+    ["Akaya Telivigala", "ofl", "400", "latin latin-ext telugu"],
+    [
+        "Gentium Plus",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["Jomolhari", "ofl", "400", "latin tibetan"],
+    ["Freckle Face", "ofl", "400", "latin latin-ext"],
+    ["Delius Unicase", "ofl", "400 700", "latin"],
+    ["Smooch", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Edu NSW ACT Cursive", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Climate Crisis", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    ["Asar", "ofl", "400", "devanagari latin latin-ext"],
+    ["Zilla Slab Highlight", "ofl", "400 700", "latin latin-ext"],
+    ["Baskervville SC", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Mystery Quest", "ofl", "400", "latin latin-ext"],
+    ["Kdam Thmor Pro", "ofl", "400", "khmer latin latin-ext"],
+    ["Dorsa", "ofl", "400", "latin"],
+    ["Liu Jian Mao Cao", "ofl", "400", "chinese-simplified latin"],
+    ["Tillana", "ofl", "400 500 600 700 800", "devanagari latin latin-ext"],
+    ["Loved by the King", "ofl", "400", "latin latin-ext"],
+    ["Honk", "ofl", "400", "latin latin-ext math symbols vietnamese"],
+    ["Katibeh", "ofl", "400", "arabic latin latin-ext"],
+    [
+        "Moderustic",
+        "ofl",
+        "300 400 500 600 700 800",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    ["Akaya Kanadaka", "ofl", "400", "kannada latin latin-ext"],
+    ["Shippori Antique B1", "ofl", "400", "japanese latin latin-ext"],
+    [
+        "Sansation",
+        "ofl",
+        "300 400 700 300i 400i 700i",
+        "cyrillic greek latin latin-ext"
+    ],
+    ["Playwrite NO", "ofl", "100 200 300 400", ""],
+    ["Belgrano", "ofl", "400", "latin"],
+    ["Milonga", "ofl", "400", "latin latin-ext"],
+    ["Lovers Quarrel", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Akronim", "ofl", "400", "latin latin-ext"],
+    [
+        "Gemunu Libre",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext sinhala"
+    ],
+    ["Joan", "ofl", "400", "latin latin-ext"],
+    ["Stylish", "ofl", "400", "korean latin"],
+    ["IM Fell Great Primer", "ofl", "400 400i", "latin"],
+    ["Playwrite IN", "ofl", "100 200 300 400", ""],
+    ["Kavivanar", "ofl", "400", "latin latin-ext tamil"],
+    ["Ruthie", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Yeon Sung", "ofl", "400", "korean latin"],
+    ["Grape Nuts", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "SN Pro",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Modern Antiqua", "ofl", "400", "latin latin-ext"],
+    [
+        "Trispace",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Tiro Devanagari Marathi",
+        "ofl",
+        "400 400i",
+        "devanagari latin latin-ext"
+    ],
+    ["Crushed", "apache", "400", "latin latin-ext"],
+    [
+        "Manuale",
+        "ofl",
+        "300 400 500 600 700 800 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Edu AU VIC WA NT Hand", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Solitreo", "ofl", "400", "hebrew latin latin-ext"],
+    [
+        "Playpen Sans Arabic",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "arabic emoji latin latin-ext math"
+    ],
+    ["Engagement", "ofl", "400", "latin latin-ext"],
+    [
+        "Winky Sans",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Stalemate", "ofl", "400", "latin latin-ext"],
+    ["Fresca", "ofl", "400", "latin latin-ext"],
+    ["Nabla", "ofl", "400", "cyrillic-ext latin latin-ext math vietnamese"],
+    [
+        "Rubik Moonrocks",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Libre Barcode 39 Extended", "ofl", "400", "latin"],
+    ["Nova Flat", "ofl", "400", "latin latin-ext"],
+    ["Voces", "ofl", "400", "latin latin-ext"],
+    ["Sree Krushnadevaraya", "ofl", "400", "latin telugu"],
+    ["Playwrite CU", "ofl", "100 200 300 400", ""],
+    ["Braah One", "ofl", "400", "gurmukhi latin latin-ext vietnamese"],
+    [
+        "Lexend Mega",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Tauri", "ofl", "400", "latin latin-ext"],
+    ["Swanky and Moo Moo", "ofl", "400", "latin latin-ext"],
+    ["Londrina Outline", "ofl", "400", "latin"],
+    [
+        "Pliant",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    ["Passions Conflict", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Wittgenstein",
+        "ofl",
+        "400 500 600 700 800 900 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Rum Raisin", "ofl", "400", "latin latin-ext"],
+    [
+        "Kripa",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "devanagari latin latin-ext vietnamese"
+    ],
+    ["Maiden Orange", "apache", "400", "latin latin-ext"],
+    ["Gwendolyn", "ofl", "400 700", "latin latin-ext vietnamese"],
+    ["Stoke", "ofl", "300 400", "latin latin-ext"],
+    ["Madimi One", "ofl", "400", "latin latin-ext math symbols"],
+    ["Gupter", "ofl", "400 500 700", "latin"],
+    ["Galindo", "ofl", "400", "latin latin-ext"],
+    ["Sura", "ofl", "400 700", "devanagari latin latin-ext"],
+    [
+        "Kaisei HarunoUmi",
+        "ofl",
+        "400 500 700",
+        "cyrillic japanese latin latin-ext"
+    ],
+    ["Lugrasimo", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Mongolian",
+        "ofl",
+        "400",
+        "latin latin-ext math mongolian symbols"
+    ],
+    ["Chela One", "ofl", "400", "latin latin-ext"],
+    ["Monomakh", "ofl", "400", "cyrillic cyrillic-ext latin latin-ext"],
+    ["Castoro Titling", "ofl", "400", "latin latin-ext"],
+    ["Cantora One", "ofl", "400", "latin latin-ext"],
+    ["Barrio", "ofl", "400", "latin latin-ext"],
+    ["Playwrite DE Grund", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Tagalog", "ofl", "400", "latin latin-ext tagalog"],
+    ["Englebert", "ofl", "400", "latin latin-ext"],
+    ["IM Fell DW Pica SC", "ofl", "400", "latin"],
+    ["Festive", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Playwrite AU NSW", "ofl", "100 200 300 400", ""],
+    ["Nerko One", "ofl", "400", "latin latin-ext"],
+    [
+        "Montserrat Underline",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Romanesco", "ofl", "400", "latin latin-ext"],
+    ["Content", "ofl", "400 700", "khmer"],
+    ["Redacted", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Thaana",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext thaana"
+    ],
+    [
+        "Noto Serif Gurmukhi",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "gurmukhi latin latin-ext"
+    ],
+    ["Mogra", "ofl", "400", "gujarati latin latin-ext"],
+    ["Playwrite IS", "ofl", "100 200 300 400", ""],
+    ["Jacques Francois", "ofl", "400", "latin"],
+    ["Ramaraja", "ofl", "400", "latin telugu"],
+    ["Kotta One", "ofl", "400", "latin latin-ext"],
+    ["Autour One", "ofl", "400", "latin latin-ext"],
+    ["Manufacturing Consent", "ofl", "400", "latin latin-ext"],
+    ["Notable", "ofl", "400", "latin"],
+    [
+        "Texturina",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Carrois Gothic SC", "ofl", "400", "latin"],
+    ["Inika", "ofl", "400 700", "latin latin-ext"],
+    ["Srisakdi", "ofl", "400 700", "latin latin-ext thai vietnamese"],
+    ["Erica One", "ofl", "400", "latin latin-ext"],
+    ["Princess Sofia", "ofl", "400", "latin latin-ext"],
+    ["Jacques Francois Shadow", "ofl", "400", "latin"],
+    [
+        "Cascadia Code",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "arabic braille cyrillic cyrillic-ext greek hebrew latin latin-ext symbols2 vietnamese"
+    ],
+    [
+        "Big Shoulders Stencil",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Junge", "ofl", "400", "latin"],
+    [
+        "Chiron Hei HK",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "chinese-traditional cyrillic cyrillic-ext greek greek-ext latin latin-ext symbols2 vietnamese"
+    ],
+    ["Iansui", "ofl", "400", "chinese-traditional latin latin-ext symbols2"],
+    ["Text Me One", "ofl", "400", "latin latin-ext"],
+    ["Nova Oval", "ofl", "400", "latin latin-ext"],
+    ["Paprika", "ofl", "400", "latin latin-ext"],
+    ["Sigmar", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Condiment", "ofl", "400", "latin latin-ext"],
+    ["Dekko", "ofl", "400", "devanagari latin latin-ext"],
+    ["Port Lligat Slab", "ofl", "400", "latin"],
+    ["Gorditas", "ofl", "400 700", "latin"],
+    ["Comforter Brush", "ofl", "400", "cyrillic latin latin-ext vietnamese"],
+    ["Linden Hill", "ofl", "400 400i", "latin latin-ext"],
+    ["Fascinate", "ofl", "400", "latin latin-ext"],
+    ["Bruno Ace SC", "ofl", "400", "latin latin-ext"],
+    ["Flamenco", "ofl", "300 400", "latin"],
+    ["Griffy", "ofl", "400", "latin latin-ext"],
+    ["Dhurjati", "ofl", "400", "latin telugu"],
+    ["Gveret Levin", "ofl", "400", "hebrew latin"],
+    ["Edu VIC WA NT Hand", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["IM Fell French Canon SC", "ofl", "400", "latin"],
+    ["Asset", "ofl", "400", "cyrillic-ext latin latin-ext math symbols"],
+    ["Gideon Roman", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Elsie Swash Caps", "ofl", "400 900", "latin latin-ext"],
+    ["Odibee Sans", "ofl", "400", "latin"],
+    ["Emblema One", "ofl", "400", "latin latin-ext"],
+    ["Almendra Display", "ofl", "400", "latin latin-ext"],
+    ["Noto Sans Tai Viet", "ofl", "400", "latin latin-ext tai-viet"],
+    ["Londrina Shadow", "ofl", "400", "latin"],
+    ["Luxurious Roman", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Ysabeau Infant",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext math symbols vietnamese"
+    ],
+    ["Simonetta", "ofl", "400 900 400i 900i", "latin latin-ext"],
+    [
+        "Arsenal SC",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Reem Kufi Fun",
+        "ofl",
+        "400 500 600 700",
+        "arabic latin latin-ext vietnamese"
+    ],
+    ["Neonderthaw", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Stint Ultra Expanded", "ofl", "400", "latin latin-ext"],
+    ["Metal", "ofl", "400", "khmer latin"],
+    ["Sonsie One", "ofl", "400", "latin latin-ext"],
+    ["Almendra SC", "ofl", "400", "latin"],
+    ["Marko One", "ofl", "400", "latin"],
+    [
+        "Dai Banna SIL",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext new-tai-lue"
+    ],
+    ["Arbutus", "ofl", "400", "latin latin-ext"],
+    ["Jacquard 12", "ofl", "400", "latin latin-ext math symbols"],
+    ["Cagliostro", "ofl", "400", "latin"],
+    ["Playwrite FR Trad Guides", "ofl", "400", ""],
+    ["Fruktur", "ofl", "400 400i", "cyrillic-ext latin latin-ext vietnamese"],
+    ["Seymour One", "ofl", "400", "cyrillic latin latin-ext"],
+    [
+        "Akt",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    ["IM Fell Great Primer SC", "ofl", "400", "latin"],
+    ["IM Fell Double Pica SC", "ofl", "400", "latin"],
+    ["Girassol", "ofl", "400", "latin latin-ext"],
+    ["Water Brush", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Keania One", "ofl", "400", "latin latin-ext"],
+    ["Fleur De Leah", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Triodion", "ofl", "400", "cyrillic cyrillic-ext latin"],
+    ["Shalimar", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Fascinate Inline", "ofl", "400", "latin latin-ext"],
+    [
+        "Epunda Sans",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Nova Slim", "ofl", "400", "latin latin-ext"],
+    ["Mr Bedfort", "ofl", "400", "latin latin-ext"],
+    [
+        "Ubuntu Sans Mono",
+        "ufl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext"
+    ],
+    ["Farsan", "ofl", "400", "gujarati latin latin-ext vietnamese"],
+    ["Smokum", "apache", "400", "latin latin-ext"],
+    ["Yaldevi", "ofl", "200 300 400 500 600 700", "latin latin-ext sinhala"],
+    ["Odor Mean Chey", "ofl", "400", "khmer latin"],
+    ["New Tegomin", "ofl", "400", "japanese latin latin-ext"],
+    [
+        "Noto Sans Javanese",
+        "ofl",
+        "400 500 600 700",
+        "javanese latin latin-ext"
+    ],
+    [
+        "Encode Sans SC",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Canadian Aboriginal",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "canadian-aboriginal latin latin-ext math symbols"
+    ],
+    ["Updock", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Averia Gruesa Libre", "ofl", "400", "latin latin-ext"],
+    [
+        "Ojuju",
+        "ofl",
+        "200 300 400 500 600 700 800",
+        "latin latin-ext math symbols vietnamese"
+    ],
+    ["Tiro Tamil", "ofl", "400 400i", "latin latin-ext tamil"],
+    ["Meera Inimai", "ofl", "400", "latin tamil"],
+    ["Miltonian", "ofl", "400", "latin"],
+    ["Ewert", "ofl", "400", "latin latin-ext"],
+    [
+        "Playpen Sans Hebrew",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "emoji hebrew latin latin-ext math"
+    ],
+    ["Playwrite PL", "ofl", "100 200 300 400", ""],
+    ["Underdog", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Bungee Outline", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Ravi Prakash", "ofl", "400", "latin telugu"],
+    [
+        "Clarity City",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Edu NSW ACT Foundation", "ofl", "400 500 600 700", "latin"],
+    ["Benne", "ofl", "400", "kannada latin latin-ext"],
+    ["Bruno Ace", "ofl", "400", "latin latin-ext"],
+    ["Jersey 20", "ofl", "400", "latin latin-ext"],
+    ["Glass Antiqua", "ofl", "400", "latin latin-ext"],
+    ["Kapakana", "ofl", "300 400", "japanese latin latin-ext"],
+    ["Gidugu", "ofl", "400", "latin latin-ext telugu"],
+    [
+        "Datatype",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Playwrite VN Guides", "ofl", "400", ""],
+    ["Babylonica", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Tiro Telugu", "ofl", "400 400i", "latin latin-ext telugu"],
+    ["Nuosu SIL", "ofl", "400", "latin latin-ext yi"],
+    ["Ruluko", "ofl", "400", "latin latin-ext"],
+    ["Piedra", "ofl", "400", "latin latin-ext"],
+    ["Inspiration", "ofl", "400", "latin latin-ext vietnamese"],
+    ["New Amsterdam", "ofl", "400", "latin latin-ext"],
+    ["Felipa", "ofl", "400", "latin latin-ext"],
+    [
+        "Lexend Tera",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Bilbo", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Butcherman", "ofl", "400", "latin latin-ext"],
+    [
+        "Alumni Sans Pinstripe",
+        "ofl",
+        "400 400i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Donegal One", "ofl", "400", "latin latin-ext"],
+    ["Bigelow Rules", "ofl", "400", "latin latin-ext"],
+    ["Offside", "ofl", "400", "latin latin-ext"],
+    ["Libre Barcode EAN13 Text", "ofl", "400", "latin"],
+    [
+        "Libre Caslon Condensed",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    ["Playwrite AU QLD", "ofl", "100 200 300 400", ""],
+    ["Kite One", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Serif Sinhala",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext sinhala"
+    ],
+    [
+        "Noto Sans Mayan Numerals",
+        "ofl",
+        "400",
+        "latin latin-ext mayan-numerals"
+    ],
+    ["Orbit", "ofl", "400", "korean latin latin-ext"],
+    ["Smythe", "ofl", "400", "latin"],
+    ["Galdeano", "ofl", "400", "latin"],
+    ["Chilanka", "ofl", "400", "latin latin-ext malayalam"],
+    ["Purple Purse", "ofl", "400", "latin latin-ext"],
+    ["Ranga", "ofl", "400 700", "devanagari latin latin-ext"],
+    ["Sixtyfour", "ofl", "400", "latin latin-ext math symbols"],
+    ["Stalinist One", "ofl", "400", "cyrillic latin latin-ext"],
+    ["Astloch", "ofl", "400 700", "latin"],
+    ["Noto Sans Osmanya", "ofl", "400", "latin latin-ext osmanya"],
+    ["Lakki Reddy", "ofl", "400", "latin telugu"],
+    ["Cossette Texte", "ofl", "400 700", "latin latin-ext"],
+    ["Chathura", "ofl", "100 300 400 700 800", "latin telugu"],
+    ["Wellfleet", "ofl", "400", "latin latin-ext"],
+    ["Playwrite AU SA", "ofl", "100 200 300 400", ""],
+    ["Grey Qo", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Jacquard 24", "ofl", "400", "latin latin-ext"],
+    ["Konkhmer Sleokchher", "ofl", "400", "khmer latin latin-ext"],
+    ["Twinkle Star", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Intel One Mono",
+        "ofl",
+        "300 400 500 600 700 300i 400i 500i 600i 700i",
+        "latin latin-ext symbols2 vietnamese"
+    ],
+    ["Jim Nightshade", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Lao Looped",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "lao latin latin-ext"
+    ],
+    [
+        "Cascadia Mono",
+        "ofl",
+        "200 300 400 500 600 700 200i 300i 400i 500i 600i 700i",
+        "arabic braille cyrillic cyrillic-ext greek hebrew latin latin-ext symbols2 vietnamese"
+    ],
+    ["Sedan SC", "ofl", "400", "latin latin-ext"],
+    ["Sahitya", "ofl", "400 700", "devanagari latin"],
+    ["Praise", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Rashi Hebrew",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "greek-ext hebrew latin latin-ext"
+    ],
+    ["Tilt Prism", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Buda", "ofl", "300", "latin"],
+    [
+        "Foldit",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Noto Sans Tangsa", "ofl", "400 500 600 700", "latin latin-ext tangsa"],
+    ["Molle", "ofl", "400i", "latin latin-ext"],
+    [
+        "Tuffy",
+        "ofl",
+        "400 700 400i 700i",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext phoenician"
+    ],
+    [
+        "SUSE Mono",
+        "ofl",
+        "100 200 300 400 500 600 700 800 100i 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Send Flowers", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "M PLUS U",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "japanese latin latin-ext symbols2 vietnamese"
+    ],
+    [
+        "Miranda Sans",
+        "ofl",
+        "400 500 600 700 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "WDXL Lubrifont JP N",
+        "ofl",
+        "400",
+        "cyrillic japanese latin latin-ext symbols2"
+    ],
+    [
+        "Bitcount Prop Single",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    [
+        "Noto Serif Ethiopic",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "ethiopic latin latin-ext"
+    ],
+    ["Bacasime Antique", "ofl", "400", "latin latin-ext"],
+    [
+        "LXGW WenKai Mono TC",
+        "ofl",
+        "300 400 700",
+        "chinese-traditional cyrillic cyrillic-ext greek greek-ext latin latin-ext lisu vietnamese"
+    ],
+    ["Island Moments", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Miltonian Tattoo", "ofl", "400", "latin"],
+    ["Hubballi", "ofl", "400", "kannada latin latin-ext"],
+    ["Preahvihear", "ofl", "400", "khmer latin"],
+    ["TASA Explorer", "ofl", "400 500 600 700 800", "latin latin-ext"],
+    ["Caramel", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Trykker", "ofl", "400", "latin latin-ext"],
+    ["Tulpen One", "ofl", "400", "latin"],
+    [
+        "Menbere",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "ethiopic latin latin-ext vietnamese"
+    ],
+    ["Cossette Titre", "ofl", "400 700", "latin latin-ext"],
+    ["Vampiro One", "ofl", "400", "latin latin-ext"],
+    [
+        "Rubik Distressed",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Chiron Sung HK",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "chinese-hongkong cyrillic cyrillic-ext greek latin latin-ext symbols2 vietnamese"
+    ],
+    ["Sixtyfour Convergence", "ofl", "400", "latin latin-ext math symbols"],
+    ["Kedebideri", "ofl", "400 500 600 700 800 900", "beria-erfe latin"],
+    ["Diphylleia", "ofl", "400", "korean latin latin-ext"],
+    ["Playwrite IE", "ofl", "100 200 300 400", ""],
+    ["Sedan", "ofl", "400 400i", "latin latin-ext"],
+    [
+        "Oi",
+        "ofl",
+        "400",
+        "arabic cyrillic cyrillic-ext greek latin latin-ext tamil vietnamese"
+    ],
+    ["Bubbler One", "ofl", "400", "latin latin-ext"],
+    ["Nova Cut", "ofl", "400", "latin latin-ext"],
+    ["Bpmf Huninn", "ofl", "400", "chinese-traditional latin latin-ext"],
+    ["Kumar One", "ofl", "400", "gujarati latin latin-ext"],
+    ["Diplomata SC", "ofl", "400", "latin latin-ext"],
+    [
+        "Anek Gurmukhi",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "gurmukhi latin latin-ext"
+    ],
+    ["Mrs Sheppards", "ofl", "400", "latin latin-ext"],
+    ["Miss Fajardose", "ofl", "400", "latin latin-ext"],
+    ["Geist Pixel", "ofl", "400", "latin latin-ext"],
+    ["Love Light", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Passero One", "ofl", "400", "latin latin-ext"],
+    [
+        "Ancizar Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "greek latin latin-ext"
+    ],
+    ["Nova Script", "ofl", "400", "latin latin-ext"],
+    ["Reem Kufi Ink", "ofl", "400", "arabic latin latin-ext vietnamese"],
+    ["Noto Sans Adlam", "ofl", "400 500 600 700", "adlam latin latin-ext"],
+    ["Ribeye Marrow", "ofl", "400", "latin latin-ext"],
+    ["Lancelot", "ofl", "400", "latin latin-ext"],
+    [
+        "Lunasima",
+        "ofl",
+        "400 700",
+        "cyrillic cyrillic-ext greek greek-ext hebrew latin latin-ext vietnamese"
+    ],
+    [
+        "Valley Sans",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Sirin Stencil", "ofl", "400", "latin"],
+    ["My Soul", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Aref Ruqaa Ink", "ofl", "400 700", "arabic latin latin-ext"],
+    ["Alumni Sans Inline One", "ofl", "400 400i", "latin latin-ext vietnamese"],
+    [
+        "Iosevka Charon Mono",
+        "ofl",
+        "300 400 500 700 300i 400i 500i 700i",
+        "armenian braille cyrillic cyrillic-ext greek greek-ext latin latin-ext math symbols symbols2 vietnamese"
+    ],
+    ["Snippet", "ofl", "400", "latin"],
+    ["Kolker Brush", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Dr Sugiyama", "ofl", "400", "latin latin-ext"],
+    ["Noto Sans Lisu", "ofl", "400 500 600 700", "latin latin-ext lisu"],
+    ["Shizuru", "ofl", "400", "japanese latin"],
+    [
+        "Labrada",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Noto Sans Linear A", "ofl", "400", "latin latin-ext linear-a"],
+    [
+        "Iosevka Charon",
+        "ofl",
+        "300 400 500 700 300i 400i 500i 700i",
+        "armenian braille cyrillic cyrillic-ext greek greek-ext latin latin-ext math symbols symbols2 vietnamese"
+    ],
+    [
+        "Alyamama",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "arabic greek latin latin-ext"
+    ],
+    ["Uchen", "ofl", "400", "latin tibetan"],
+    ["Bonbon", "ofl", "400", "latin"],
+    ["Cause", "ofl", "100 200 300 400 500 600 700 800 900", "latin latin-ext"],
+    [
+        "GFS Neohellenic",
+        "ofl",
+        "400 700 400i 700i",
+        "greek greek-ext latin vietnamese"
+    ],
+    [
+        "Noto Sans Cherokee",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cherokee latin latin-ext"
+    ],
+    ["Tiro Kannada", "ofl", "400 400i", "kannada latin latin-ext"],
+    ["Peddana", "ofl", "400", "latin telugu"],
+    ["Plaster", "ofl", "400", "latin latin-ext"],
+    ["Playwrite AT", "ofl", "100 200 300 400 100i 200i 300i 400i", ""],
+    ["Kings", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Rubik Iso", "ofl", "400", "cyrillic cyrillic-ext hebrew latin latin-ext"],
+    [
+        "Noto Sans Anatolian Hieroglyphs",
+        "ofl",
+        "400",
+        "anatolian-hieroglyphs latin latin-ext"
+    ],
+    ["Playwrite NZ Guides", "ofl", "400", ""],
+    ["Micro 5", "ofl", "400", "latin latin-ext math symbols"],
+    ["Flavors", "ofl", "400", "latin latin-ext"],
+    ["Diplomata", "ofl", "400", "latin latin-ext"],
+    ["Bungee Hairline", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Sans Egyptian Hieroglyphs",
+        "ofl",
+        "400",
+        "egyptian-hieroglyphs latin latin-ext"
+    ],
+    ["Sofadi One", "ofl", "400", "latin"],
+    ["Edu SA Beginner", "ofl", "400 500 600 700", "latin"],
+    ["BioRhyme Expanded", "ofl", "200 300 400 700 800", "latin latin-ext"],
+    ["Moulpali", "ofl", "400", "khmer latin"],
+    ["Playwrite CA", "ofl", "100 200 300 400", ""],
+    ["Playwrite MX Guides", "ofl", "400", ""],
+    ["Kirang Haerang", "ofl", "400", "korean latin"],
+    [
+        "UoqMunThenKhung",
+        "ofl",
+        "400",
+        "chinese-traditional cyrillic latin symbols2"
+    ],
+    ["Oldenburg", "ofl", "400", "latin latin-ext"],
+    ["Noto Sans Pahawh Hmong", "ofl", "400", "latin latin-ext pahawh-hmong"],
+    [
+        "Noto Sans Sora Sompeng",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext sora-sompeng"
+    ],
+    ["Aubrey", "ofl", "400", "latin"],
+    [
+        "Tsukimi Rounded",
+        "ofl",
+        "300 400 500 600 700",
+        "japanese latin latin-ext"
+    ],
+    [
+        "Noto Serif Myanmar",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "myanmar"
+    ],
+    [
+        "Amarna",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "latin latin-ext"
+    ],
+    [
+        "WDXL Lubrifont SC",
+        "ofl",
+        "400",
+        "chinese-simplified cyrillic latin latin-ext symbols2"
+    ],
+    ["Chenla", "ofl", "400", "khmer"],
+    ["Noto Sans Runic", "ofl", "400", "latin latin-ext runic"],
+    ["Jacquarda Bastarda 9", "ofl", "400", "latin latin-ext math symbols"],
+    ["Noto Sans Tifinagh", "ofl", "400", "latin latin-ext tifinagh"],
+    ["Gidole", "ofl", "400", "cyrillic greek latin latin-ext vietnamese"],
+    [
+        "Rubik Storm",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Noto Sans Kaithi", "ofl", "400", "kaithi latin latin-ext"],
+    ["Tiro Gurmukhi", "ofl", "400 400i", "gurmukhi latin latin-ext"],
+    [
+        "Alumni Sans Collegiate One",
+        "ofl",
+        "400 400i",
+        "cyrillic latin latin-ext vietnamese"
+    ],
+    ["Hanalei Fill", "ofl", "400", "latin latin-ext"],
+    ["Snowburst One", "ofl", "400", "latin latin-ext"],
+    ["Bahiana", "ofl", "400", "latin latin-ext"],
+    ["Playwrite GB S", "ofl", "100 200 300 400 100i 200i 300i 400i", ""],
+    ["Noto Sans Hanunoo", "ofl", "400", "hanunoo latin latin-ext"],
+    ["Blaka", "ofl", "400", "arabic latin latin-ext"],
+    ["Hind Mysuru", "ofl", "300 400 500 600 700", "kannada latin latin-ext"],
+    [
+        "Noto Serif Lao",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "lao latin latin-ext"
+    ],
+    ["Chokokutai", "ofl", "400", "japanese latin latin-ext vietnamese"],
+    ["Gajraj One", "ofl", "400", "devanagari latin latin-ext"],
+    [
+        "Rubik Burned",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Explora", "ofl", "400", "cherokee latin latin-ext vietnamese"],
+    ["Londrina Sketch", "ofl", "400", "latin"],
+    ["BBH Bogle", "ofl", "400", "latin"],
+    ["Noto Sans Vai", "ofl", "400", "latin latin-ext vai"],
+    [
+        "Bitcount Grid Single",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    [
+        "Noto Sans Nag Mundari",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext nag-mundari"
+    ],
+    ["Black And White Picture", "ofl", "400", "korean latin"],
+    ["Bungee Tint", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Tai Heritage Pro",
+        "ofl",
+        "400 700",
+        "latin latin-ext tai-viet vietnamese"
+    ],
+    ["Langar", "ofl", "400", "gurmukhi latin latin-ext"],
+    ["Slackside One", "ofl", "400", "japanese latin latin-ext"],
+    ["Playwrite FR Moderne", "ofl", "100 200 300 400", ""],
+    ["Playwrite RO", "ofl", "100 200 300 400", ""],
+    ["Isometra", "ofl", "400", "latin latin-ext"],
+    [
+        "Rubik Scribble",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Workbench", "ofl", "400", "latin math symbols"],
+    ["Ole", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "LXGW Marker Gothic",
+        "ofl",
+        "400",
+        "chinese-traditional cyrillic cyrillic-ext greek latin latin-ext symbols2 vietnamese"
+    ],
+    ["Rhodium Libre", "ofl", "400", "devanagari latin latin-ext"],
+    ["Butterfly Kids", "ofl", "400", "latin latin-ext"],
+    ["Lumanosimo", "ofl", "400", "latin latin-ext"],
+    ["Noto Serif Tangut", "ofl", "400", "latin latin-ext tangut"],
+    ["Noto Sans Cypro Minoan", "ofl", "400", "cypro-minoan latin latin-ext"],
+    [
+        "Protest Guerrilla",
+        "ofl",
+        "400",
+        "latin latin-ext math symbols vietnamese"
+    ],
+    ["Trochut", "ofl", "400 700 400i", "latin"],
+    ["Are You Serious", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Rubik Gemstones",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Rubik Vinyl",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Grechen Fuemen", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Revalia", "ofl", "400", "latin latin-ext"],
+    ["Noto Serif Dives Akuru", "ofl", "400", "dives-akuru latin latin-ext"],
+    ["Playwrite DK Uloopet", "ofl", "100 200 300 400", ""],
+    ["Redacted Script", "ofl", "300 400 700", "latin latin-ext"],
+    ["Noto Serif Balinese", "ofl", "400", "balinese latin latin-ext"],
+    ["Noto Sans Marchen", "ofl", "400", "latin latin-ext marchen"],
+    ["Noto Sans Cuneiform", "ofl", "400", "cuneiform latin latin-ext"],
+    ["Playwrite HR", "ofl", "100 200 300 400", ""],
+    ["Edu SA Hand", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Noto Sans Batak", "ofl", "400", "batak latin latin-ext"],
+    [
+        "Rubik Broken Fax",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Vibes", "ofl", "400", "arabic latin"],
+    [
+        "Rubik Glitch Pop",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Namdhinggo", "ofl", "400 500 600 700 800", "latin latin-ext limbu"],
+    ["Ponomar", "ofl", "400", "cyrillic cyrillic-ext latin"],
+    ["Noto Sans Sunuwar", "ofl", "400", "latin latin-ext sunuwar"],
+    ["Splash", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Rubik Pixels",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Idiqlat", "ofl", "200 300 400", "latin syriac"],
+    ["Edu VIC WA NT Beginner", "ofl", "400 500 600 700", "latin"],
+    ["Playwrite BE VLG", "ofl", "100 200 300 400", ""],
+    [
+        "Lilex",
+        "ofl",
+        "100 200 300 400 500 600 700 100i 200i 300i 400i 500i 600i 700i",
+        "cyrillic cyrillic-ext greek latin latin-ext symbols2 vietnamese"
+    ],
+    [
+        "Alumni Sans SC",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Ga Maamli", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Winky Rough",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "WDXL Lubrifont TC",
+        "ofl",
+        "400",
+        "chinese-traditional cyrillic latin latin-ext symbols2"
+    ],
+    [
+        "Rubik Puddles",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Rubik 80s Fade",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Playwrite US Modern", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Shavian", "ofl", "400", "latin latin-ext shavian"],
+    ["Petemoss", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Playwrite HU", "ofl", "100 200 300 400", ""],
+    [
+        "Epunda Slab",
+        "ofl",
+        "300 400 500 600 700 800 900 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    ["Libertinus Mono", "ofl", "400", "latin latin-ext"],
+    ["Noto Sans Old Italic", "ofl", "400", "latin latin-ext old-italic"],
+    [
+        "Annapurna SIL",
+        "ofl",
+        "400 700",
+        "devanagari latin latin-ext math symbols"
+    ],
+    [
+        "Noto Sans Syriac",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext syriac"
+    ],
+    [
+        "Rubik Microbe",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Playwrite AR", "ofl", "100 200 300 400", ""],
+    [
+        "Narnoor",
+        "ofl",
+        "400 500 600 700 800",
+        "gunjala-gondi latin latin-ext math symbols"
+    ],
+    ["Noto Sans NKo", "ofl", "400", "latin latin-ext nko"],
+    ["Taprom", "ofl", "400", "khmer latin"],
+    [
+        "Noto Sans Vithkuqi",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext vithkuqi"
+    ],
+    ["Noto Sans Chakma", "ofl", "400", "chakma latin latin-ext"],
+    ["Combo", "ofl", "400", "latin latin-ext"],
+    ["Suravaram", "ofl", "400", "latin telugu"],
+    ["Noto Sans Multani", "ofl", "400", "latin latin-ext multani"],
+    [
+        "Libertinus Serif Display",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Rubik Beastly",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Ingrid Darling", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Parastoo", "ofl", "400 500 600 700", "arabic latin latin-ext vietnamese"],
+    ["Noto Serif Yezidi", "ofl", "400 500 600 700", "latin latin-ext yezidi"],
+    ["Noto Sans Carian", "ofl", "400", "carian latin latin-ext"],
+    ["Grandiflora One", "ofl", "400", "korean latin latin-ext"],
+    ["Playwrite ZA", "ofl", "100 200 300 400", ""],
+    ["Sassy Frass", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Noto Serif Ahom", "ofl", "400", "ahom latin latin-ext"],
+    [
+        "Firjar",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "arabic latin latin-ext"
+    ],
+    ["Playwrite DK Loopet", "ofl", "100 200 300 400", ""],
+    ["Agu Display", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Tirra", "ofl", "400 500 600 700 800 900", "latin latin-ext tifinagh"],
+    ["Hibur Mono", "ofl", "400", "ethiopic latin latin-ext"],
+    ["Linefont", "ofl", "100 200 300 400 500 600 700 800 900", ""],
+    ["Noto Serif Oriya", "ofl", "400 500 600 700", "latin latin-ext oriya"],
+    ["Zen Loop", "ofl", "400 400i", "latin latin-ext"],
+    ["Estonia", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Matemasie", "ofl", "400", "latin latin-ext"],
+    [
+        "Savate",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext"
+    ],
+    [
+        "Flow Block",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Playwrite AU VIC Guides", "ofl", "400", ""],
+    ["Playwrite ES", "ofl", "100 200 300 400", ""],
+    ["Playwrite GB J", "ofl", "100 200 300 400 100i 200i 300i 400i", ""],
+    ["Cherish", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Sans Old Permic",
+        "ofl",
+        "400",
+        "cyrillic-ext latin latin-ext old-permic"
+    ],
+    ["Edu QLD Beginner", "ofl", "400 500 600 700", "latin"],
+    [
+        "M PLUS Code Latin",
+        "ofl",
+        "100 200 300 400 500 600 700",
+        "latin latin-ext vietnamese"
+    ],
+    ["Noto Sans Takri", "ofl", "400", "latin latin-ext takri"],
+    ["Phetsarath", "ofl", "400 700", "lao"],
+    [
+        "Bitcount",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Playwrite DE SAS", "ofl", "100 200 300 400", ""],
+    ["Geostar", "ofl", "400", "latin"],
+    ["Coral Pixels", "ofl", "400", "latin latin-ext"],
+    ["Noto Serif Toto", "ofl", "400 500 600 700", "latin latin-ext toto"],
+    ["Ruge Boogie", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Sans Syriac Western",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext syriac"
+    ],
+    ["Noto Sans Grantha", "ofl", "400", "grantha latin latin-ext"],
+    ["Kumar One Outline", "ofl", "400", "gujarati latin latin-ext"],
+    ["Bpmf Iansui", "ofl", "400", "chinese-traditional latin latin-ext"],
+    ["Noto Sans Yi", "ofl", "400", "latin latin-ext yi"],
+    ["Noto Serif Dogra", "ofl", "400", "dogra latin latin-ext"],
+    ["Noto Sans Old Persian", "ofl", "400", "latin latin-ext old-persian"],
+    ["Tagesschrift", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Syriac Eastern",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext syriac"
+    ],
+    ["Rock 3D", "ofl", "400", "japanese latin"],
+    ["Kalnia Glaze", "ofl", "100 200 300 400 500 600 700", "latin latin-ext"],
+    [
+        "Noto Serif Vithkuqi",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext vithkuqi"
+    ],
+    ["Noto Sans Bhaiksuki", "ofl", "400", "bhaiksuki latin latin-ext"],
+    ["Danfo", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Syne Tactile", "ofl", "400", "latin latin-ext"],
+    ["Edu AU VIC WA NT Guides", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Tapestry", "ofl", "400", "latin latin-ext vietnamese"],
+    [
+        "Noto Sans Indic Siyaq Numbers",
+        "ofl",
+        "400",
+        "indic-siyaq-numbers latin latin-ext"
+    ],
+    [
+        "Lisu Bosa",
+        "ofl",
+        "200 300 400 500 600 700 800 900 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext lisu"
+    ],
+    ["Palette Mosaic", "ofl", "400", "japanese latin"],
+    ["Noto Sans Ugaritic", "ofl", "400", "latin latin-ext ugaritic"],
+    [
+        "Noto Sans Balinese",
+        "ofl",
+        "400 500 600 700",
+        "balinese latin latin-ext"
+    ],
+    [
+        "Noto Sans Glagolitic",
+        "ofl",
+        "400",
+        "cyrillic-ext glagolitic latin latin-ext math symbols"
+    ],
+    ["Sirivennela", "ofl", "400", "latin telugu"],
+    [
+        "Playpen Sans Deva",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "devanagari emoji latin latin-ext"
+    ],
+    ["Noto Sans Nabataean", "ofl", "400", "latin latin-ext nabataean"],
+    ["Playwrite IT Moderna", "ofl", "100 200 300 400", ""],
+    ["Playwrite PT", "ofl", "100 200 300 400", ""],
+    ["Bahianita", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Noto Sans Sharada", "ofl", "400", "latin latin-ext sharada"],
+    ["Noto Sans Nandinagari", "ofl", "400", "latin latin-ext nandinagari"],
+    ["Playwrite NZ Basic", "ofl", "100 200 300 400", ""],
+    [
+        "Rubik Marker Hatch",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    ["Maname", "ofl", "400", "latin latin-ext sinhala vietnamese"],
+    ["Jaini Purva", "ofl", "400", "devanagari latin latin-ext"],
+    ["Geomini", "ofl", "200 300 400 500 600 700 800", "latin latin-ext"],
+    [
+        "Noto Sans New Tai Lue",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext new-tai-lue"
+    ],
+    [
+        "Noto Sans Medefaidrin",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext medefaidrin"
+    ],
+    ["Playwrite MX", "ofl", "100 200 300 400", ""],
+    ["Playwrite AU TAS", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Old Hungarian", "ofl", "400", "latin latin-ext old-hungarian"],
+    ["Noto Sans Wancho", "ofl", "400", "latin latin-ext wancho"],
+    [
+        "Playpen Sans Thai",
+        "ofl",
+        "100 200 300 400 500 600 700 800",
+        "emoji latin latin-ext math thai"
+    ],
+    ["Playwrite NL", "ofl", "100 200 300 400", ""],
+    ["Moirai One", "ofl", "400", "korean latin latin-ext"],
+    ["Noto Sans Old Turkic", "ofl", "400", "latin latin-ext old-turkic"],
+    [
+        "Scoutie Sans",
+        "ofl",
+        "200 300 400 500 600 700 800 200i 300i 400i 500i 600i 700i 800i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Bytesized", "ofl", "400", "latin latin-ext"],
+    ["Playwrite CZ", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Buginese", "ofl", "400", "buginese latin latin-ext"],
+    [
+        "Rubik Maze",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext"
+    ],
+    [
+        "Noto Serif NP Hmong",
+        "ofl",
+        "400 500 600 700",
+        "latin nyiakeng-puachue-hmong"
+    ],
+    [
+        "Flow Rounded",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Agrave Pro", "ofl", "100 200 300 400 500 600 700", "latin latin-ext"],
+    [
+        "Xmind",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext greek latin latin-ext"
+    ],
+    ["Playwrite HR Lijeva", "ofl", "100 200 300 400", ""],
+    ["Playwrite NG Modern", "ofl", "100 200 300 400", ""],
+    [
+        "Rubik Doodle Triangles",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Yarndings 20 Charted", "ofl", "400", "latin math symbols"],
+    [
+        "Noto Serif Ottoman Siyaq",
+        "ofl",
+        "400",
+        "latin latin-ext ottoman-siyaq-numbers"
+    ],
+    [
+        "Noto Traditional Nushu",
+        "ofl",
+        "300 400 500 600 700",
+        "latin latin-ext nushu"
+    ],
+    ["Karla Tamil Inclined", "ofl", "400 700", "tamil"],
+    ["Playwrite BR", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Brahmi", "ofl", "400", "brahmi latin latin-ext math symbols"],
+    [
+        "Bitcount Prop Double",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Edu AU VIC WA NT Dots", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Noto Sans Tai Le", "ofl", "400", "latin latin-ext tai-le"],
+    [
+        "Rubik Maps",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Ponnala", "ofl", "400", "latin telugu"],
+    ["Noto Sans Syloti Nagri", "ofl", "400", "latin latin-ext syloti-nagri"],
+    ["Edu QLD Hand", "ofl", "400 500 600 700", "latin latin-ext vietnamese"],
+    [
+        "Shafarik",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext glagolitic latin latin-ext"
+    ],
+    ["Playwrite VN", "ofl", "100 200 300 400", ""],
+    [
+        "Finlandica Headline",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "cyrillic cyrillic-ext latin latin-ext vietnamese"
+    ],
+    ["Playwrite ID", "ofl", "100 200 300 400", ""],
+    [
+        "Noto Sans Chorasmian",
+        "ofl",
+        "400",
+        "chorasmian latin latin-ext math symbols"
+    ],
+    ["Noto Sans Duployan", "ofl", "400 700", "duployan latin latin-ext"],
+    ["Playwrite BE WAL", "ofl", "100 200 300 400", ""],
+    ["Jaini", "ofl", "400", "devanagari latin latin-ext"],
+    ["Noto Sans Osage", "ofl", "400", "latin latin-ext osage"],
+    ["Noto Sans Elymaic", "ofl", "400", "elymaic latin latin-ext"],
+    ["Sankofa Display", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Playwrite ES Deco", "ofl", "100 200 300 400", ""],
+    ["Strichpunkt Sans", "ofl", "400 500 600 700 800 900", "latin latin-ext"],
+    ["Hanalei", "ofl", "400", "latin latin-ext"],
+    ["Bpmf Zihi Kai Std", "ofl", "400", "chinese-traditional latin latin-ext"],
+    ["Noto Sans Bamum", "ofl", "400 500 600 700", "bamum latin latin-ext"],
+    [
+        "Saira Stencil",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Allkin", "ofl", "400", ""],
+    ["Noto Sans Pau Cin Hau", "ofl", "400", "latin latin-ext pau-cin-hau"],
+    ["Yuji Hentaigana Akari", "ofl", "400", "japanese latin latin-ext"],
+    ["Pochaevsk", "ofl", "400", "cyrillic cyrillic-ext latin"],
+    ["Mingzat", "ofl", "400", "latin latin-ext lepcha"],
+    [
+        "Noto Sans Sundanese",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext sundanese"
+    ],
+    ["Blaka Hollow", "ofl", "400", "arabic latin latin-ext"],
+    [
+        "Big Shoulders Inline",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext vietnamese"
+    ],
+    ["Edu AU VIC WA NT Pre", "ofl", "400 500 600 700", "latin latin-ext"],
+    [
+        "Tiny5 Duo",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "armenian cyrillic cyrillic-ext greek greek-ext latin latin-ext vietnamese"
+    ],
+    [
+        "Noto Sans Caucasian Albanian",
+        "ofl",
+        "400",
+        "caucasian-albanian latin latin-ext"
+    ],
+    ["Exile", "ofl", "400", "latin latin-ext"],
+    ["Moo Lah Lah", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Blaka Ink", "ofl", "400", "arabic latin latin-ext"],
+    [
+        "Noto Sans Adlam Unjoined",
+        "ofl",
+        "400 500 600 700",
+        "adlam latin latin-ext"
+    ],
+    [
+        "Bitcount Single Ink",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Puppies Play", "ofl", "400", "latin latin-ext vietnamese"],
+    ["Noto Serif Grantha", "ofl", "400", "grantha latin latin-ext"],
+    ["Alien Block", "ofl", "400", "latin latin-ext"],
+    ["Noto Serif Makasar", "ofl", "400", "latin latin-ext makasar"],
+    ["Playwrite AU VIC", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Phoenician", "ofl", "400", "latin latin-ext phoenician"],
+    ["Noto Sans Mahajani", "ofl", "400", "latin latin-ext mahajani"],
+    ["Tac One", "ofl", "400", "latin latin-ext math symbols vietnamese"],
+    ["Playwrite FR Trad", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Deseret", "ofl", "400", "deseret latin latin-ext"],
+    ["Edu AU VIC WA NT Arrows", "ofl", "400 500 600 700", "latin latin-ext"],
+    [
+        "Noto Sans Cham",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "cham latin latin-ext"
+    ],
+    ["Noto Sans Newa", "ofl", "400", "latin latin-ext newa"],
+    [
+        "Noto Sans Old North Arabian",
+        "ofl",
+        "400",
+        "latin latin-ext old-north-arabian"
+    ],
+    [
+        "Rubik Lines",
+        "ofl",
+        "400",
+        "cyrillic cyrillic-ext hebrew latin latin-ext math symbols"
+    ],
+    ["Noto Sans Cypriot", "ofl", "400", "cypriot latin latin-ext"],
+    ["Kanchenjunga", "ofl", "400 500 600 700", "kirat-rai latin"],
+    ["Caacupe One", "ofl", "400", "latin latin-ext"],
+    ["Noto Sans Avestan", "ofl", "400", "avestan latin latin-ext"],
+    ["Redaction", "ofl", "400 700 400i", "latin latin-ext"],
+    ["Noto Sans Khojki", "ofl", "400", "khojki latin latin-ext"],
+    [
+        "Asap Sharp",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900 100i 200i 300i 400i 500i 600i 700i 800i 900i",
+        "latin latin-ext vietnamese"
+    ],
+    ["Playwrite NZ", "ofl", "100 200 300 400", ""],
+    ["Karla Tamil Upright", "ofl", "400 700", "tamil"],
+    [
+        "Noto Sans Inscriptional Pahlavi",
+        "ofl",
+        "400",
+        "inscriptional-pahlavi latin latin-ext"
+    ],
+    ["Redaction 50", "ofl", "400 700 400i", "latin latin-ext"],
+    ["Playwrite SK", "ofl", "100 200 300 400", ""],
+    ["Wavefont", "ofl", "100 200 300 400 500 600 700 800 900", ""],
+    ["Montenegrin Gothic One", "ofl", "400", "latin latin-ext"],
+    ["Redaction 70", "ofl", "400 700 400i", "latin latin-ext"],
+    [
+        "Noto Sans Imperial Aramaic",
+        "ofl",
+        "400",
+        "imperial-aramaic latin latin-ext"
+    ],
+    ["Yuyu Short", "ofl", "400", "latin latin-ext"],
+    ["Playwrite CO", "ofl", "100 200 300 400", ""],
+    ["Padyakke Expanded One", "ofl", "400", "kannada latin latin-ext"],
+    ["Noto Sans Mende Kikakui", "ofl", "400", "latin latin-ext mende-kikakui"],
+    ["Playwrite DE LA", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Sogdian", "ofl", "400", "latin latin-ext sogdian"],
+    [
+        "Noto Sans Tai Tham",
+        "ofl",
+        "400 500 600 700",
+        "latin latin-ext tai-tham"
+    ],
+    ["Playwrite US Trad Guides", "ofl", "400", ""],
+    ["Noto Serif Todhri", "ofl", "400", "latin latin-ext todhri"],
+    [
+        "Bitcount Ink",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Warnes", "ofl", "400", "latin latin-ext"],
+    ["BJCree", "ofl", "400 500 600 700", "canadian-aboriginal latin"],
+    ["Yuyu", "ofl", "400", "latin latin-ext"],
+    [
+        "Matangi",
+        "ofl",
+        "300 400 500 600 700 800 900",
+        "devanagari latin latin-ext"
+    ],
+    ["Edu NSW ACT Hand Pre", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Noto Sans Siddham", "ofl", "400", "latin latin-ext siddham"],
+    ["Playwrite CO Guides", "ofl", "400", ""],
+    ["Noto Sans NKo Unjoined", "ofl", "400 500 600 700", "latin latin-ext nko"],
+    ["Redaction 20", "ofl", "400 700 400i", "latin latin-ext"],
+    ["Noto Serif Old Uyghur", "ofl", "400", "latin latin-ext old-uyghur"],
+    ["Yuji Hentaigana Akebono", "ofl", "400", "japanese latin latin-ext"],
+    ["Libertinus Keyboard", "ofl", "400", "latin latin-ext"],
+    ["Playwrite CL", "ofl", "100 200 300 400", ""],
+    ["Kay Pho Du", "ofl", "400 500 600 700", "kayah-li latin latin-ext"],
+    ["Noto Sans Tagbanwa", "ofl", "400", "latin latin-ext tagbanwa"],
+    ["Jacquard 12 Charted", "ofl", "400", "latin latin-ext math symbols"],
+    [
+        "Noto Sans Meroitic",
+        "ofl",
+        "400",
+        "latin latin-ext meroitic meroitic-cursive meroitic-hieroglyphs"
+    ],
+    ["Noto Sans Lydian", "ofl", "400", "latin latin-ext lydian"],
+    [
+        "Noto Sans Inscriptional Parthian",
+        "ofl",
+        "400",
+        "inscriptional-parthian latin latin-ext"
+    ],
+    [
+        "Noto Serif Hentaigana",
+        "ofl",
+        "200 300 400 500 600 700 800 900",
+        "kana-extended latin latin-ext"
+    ],
+    ["Redaction 100", "ofl", "400 700 400i", "latin latin-ext"],
+    [
+        "Bitcount Grid Single Ink",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Noto Sans SignWriting", "ofl", "400", "latin latin-ext signwriting"],
+    [
+        "Noto Sans Zanabazar Square",
+        "ofl",
+        "400",
+        "latin latin-ext zanabazar-square"
+    ],
+    ["Playwrite PE", "ofl", "100 200 300 400", ""],
+    ["Noto Sans Limbu", "ofl", "400", "latin latin-ext limbu"],
+    ["Playwrite IT Trad", "ofl", "100 200 300 400", ""],
+    ["Playwrite BE WAL Guides", "ofl", "400", ""],
+    [
+        "Noto Serif Khitan Small Script",
+        "ofl",
+        "400",
+        "khitan-small-script latin latin-ext"
+    ],
+    ["Noto Sans Kawi", "ofl", "400 500 600 700", "kawi latin latin-ext"],
+    ["Micro 5 Charted", "ofl", "400", "latin latin-ext math symbols"],
+    [
+        "Noto Znamenny Musical Notation",
+        "ofl",
+        "400",
+        "latin latin-ext math symbols znamenny"
+    ],
+    ["Jacquard 24 Charted", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Old South Arabian",
+        "ofl",
+        "400",
+        "latin latin-ext old-south-arabian"
+    ],
+    ["Noto Sans Soyombo", "ofl", "400", "latin latin-ext soyombo"],
+    ["Noto Sans Palmyrene", "ofl", "400", "latin latin-ext palmyrene"],
+    ["Jersey 10 Charted", "ofl", "400", "latin latin-ext"],
+    ["Jersey 15 Charted", "ofl", "400", "latin latin-ext"],
+    ["Jersey 25 Charted", "ofl", "400", "latin latin-ext"],
+    ["Betania Patmos", "ofl", "400", "latin latin-ext"],
+    ["Playwrite TZ", "ofl", "100 200 300 400", ""],
+    [
+        "Bitcount Prop Double Ink",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Redaction 35", "ofl", "400 700 400i", "latin latin-ext"],
+    ["Yarndings 20", "ofl", "400", "latin math symbols"],
+    ["Playwrite BR Guides", "ofl", "400", ""],
+    ["Noto Sans Rejang", "ofl", "400", "latin latin-ext rejang"],
+    [
+        "Bitcount Prop Single Ink",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Yarndings 12 Charted", "ofl", "400", "latin math symbols"],
+    ["Yarndings 12", "ofl", "400", "latin math symbols"],
+    ["Noto Sans Linear B", "ofl", "400", "latin latin-ext linear-b"],
+    ["Jersey 20 Charted", "ofl", "400", "latin latin-ext"],
+    ["Edu VIC WA NT Hand Pre", "ofl", "400 500 600 700", "latin latin-ext"],
+    ["Noto Sans Hatran", "ofl", "400", "hatran latin latin-ext"],
+    ["Ramsina", "ofl", "400", "latin syriac"],
+    ["Noto Sans Saurashtra", "ofl", "400", "latin latin-ext saurashtra"],
+    ["Playwrite DE VA", "ofl", "100 200 300 400", ""],
+    [
+        "Bitcount Grid Double Ink",
+        "ofl",
+        "100 200 300 400 500 600 700 800 900",
+        "latin latin-ext"
+    ],
+    ["Noto Sans Masaram Gondi", "ofl", "400", "latin latin-ext masaram-gondi"],
+    ["Noto Sans Buhid", "ofl", "400", "buhid latin latin-ext"],
+    ["Noto Sans Miao", "ofl", "400", "latin latin-ext miao"],
+    ["Noto Sans Ogham", "ofl", "400", "latin latin-ext ogham"],
+    ["Noto Sans Old Sogdian", "ofl", "400", "latin latin-ext old-sogdian"],
+    ["Noto Sans Tirhuta", "ofl", "400", "latin latin-ext tirhuta"],
+    ["Noto Sans Lepcha", "ofl", "400", "latin latin-ext lepcha"],
+    [
+        "Noto Sans Gunjala Gondi",
+        "ofl",
+        "400 500 600 700",
+        "gunjala-gondi latin latin-ext"
+    ],
+    [
+        "Jacquarda Bastarda 9 Charted",
+        "ofl",
+        "400",
+        "latin latin-ext math symbols"
+    ],
+    ["Playwrite CL Guides", "ofl", "400", ""],
+    [
+        "Noto Sans Tamil Supplement",
+        "ofl",
+        "400",
+        "latin latin-ext tamil-supplement"
+    ],
+    ["Playwrite NL Guides", "ofl", "400", ""],
+    ["Playwrite ID Guides", "ofl", "400", ""],
+    ["Redaction 10", "ofl", "400 700 400i", "latin latin-ext"],
+    ["Playwrite AR Guides", "ofl", "400", ""],
+    ["Betania Patmos In", "ofl", "400", "latin latin-ext"],
+    ["Betania Patmos In GDL", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Psalter Pahlavi",
+        "ofl",
+        "400",
+        "latin latin-ext psalter-pahlavi"
+    ],
+    [
+        "Noto Sans Bassa Vah",
+        "ofl",
+        "400 500 600 700",
+        "bassa-vah latin latin-ext"
+    ],
+    ["Playwrite AU SA Guides", "ofl", "400", ""],
+    ["Playwrite GB J Guides", "ofl", "400 400i", ""],
+    ["Noto Sans Kharoshthi", "ofl", "400", "kharoshthi latin latin-ext"],
+    ["Noto Sans Manichaean", "ofl", "400", "latin latin-ext manichaean"],
+    ["Noto Sans Khudawadi", "ofl", "400", "khudawadi latin latin-ext"],
+    [
+        "Noto Sans PhagsPa",
+        "ofl",
+        "400",
+        "latin latin-ext math phags-pa symbols"
+    ],
+    ["Playwrite PT Guides", "ofl", "400", ""],
+    ["Noto Sans Modi", "ofl", "400", "latin latin-ext modi"],
+    ["Playwrite CU Guides", "ofl", "400", ""],
+    ["Betania Patmos GDL", "ofl", "400", "latin latin-ext"],
+    [
+        "Noto Sans Hanifi Rohingya",
+        "ofl",
+        "400 500 600 700",
+        "hanifi-rohingya latin latin-ext"
+    ],
+    ["Noto Sans Nushu", "ofl", "400", "latin latin-ext nushu"],
+    ["Noto Sans Lycian", "ofl", "400", "lycian"],
+    ["Playwrite PL Guides", "ofl", "400", ""],
+    ["Noto Sans Mandaic", "ofl", "400", "latin latin-ext mandaic"],
+    ["Playwrite PE Guides", "ofl", "400", ""],
+    ["Playwrite IN Guides", "ofl", "400", ""],
+    ["Noto Sans Mro", "ofl", "400", "latin latin-ext mro"],
+    ["Playwrite TZ Guides", "ofl", "400", ""],
+    ["Playwrite DE Grund Guides", "ofl", "400", ""],
+    [
+        "Noto Sans Kayah Li",
+        "ofl",
+        "400 500 600 700",
+        "kayah-li latin latin-ext"
+    ],
+    ["Playwrite DK Uloopet Guides", "ofl", "400", ""],
+    ["Playwrite AU NSW Guides", "ofl", "400", ""],
+    ["Playwrite AU TAS Guides", "ofl", "400", ""],
+    ["Playwrite NZ Basic Guides", "ofl", "400", ""],
+    ["Playwrite RO Guides", "ofl", "400", ""],
+    ["Playwrite IS Guides", "ofl", "400", ""],
+    ["Playwrite DK Loopet Guides", "ofl", "400", ""],
+    ["Playwrite CA Guides", "ofl", "400", ""],
+    ["Playwrite DE VA Guides", "ofl", "400", ""],
+    ["Playwrite DE LA Guides", "ofl", "400", ""],
+    ["Playwrite IT Moderna Guides", "ofl", "400", ""],
+    ["Playwrite FR Moderne Guides", "ofl", "400", ""],
+    ["Playwrite ES Deco Guides", "ofl", "400", ""],
+    ["Playwrite GB S Guides", "ofl", "400 400i", ""],
+    ["Playwrite AU QLD Guides", "ofl", "400", ""],
+    ["Playwrite BE VLG Guides", "ofl", "400", ""],
+    ["Playwrite IT Trad Guides", "ofl", "400", ""],
+    ["Playwrite IE Guides", "ofl", "400", ""],
+    ["Playwrite US Modern Guides", "ofl", "400", ""],
+    ["Playwrite AT Guides", "ofl", "400 400i", ""],
+    ["Playwrite DE SAS Guides", "ofl", "400", ""],
+    ["Playwrite NO Guides", "ofl", "400", ""],
+    ["Playwrite ES Guides", "ofl", "400", ""],
+    ["Playwrite HU Guides", "ofl", "400", ""],
+    ["Playwrite NG Modern Guides", "ofl", "400", ""],
+    ["Playwrite ZA Guides", "ofl", "400", ""],
+    ["Playwrite SK Guides", "ofl", "400", ""],
+    ["Playwrite HR Guides", "ofl", "400", ""],
+    ["Playwrite HR Lijeva Guides", "ofl", "400", ""],
+    ["Playwrite CZ Guides", "ofl", "400", ""]
+]

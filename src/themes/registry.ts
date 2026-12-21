@@ -130,6 +130,19 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
             ).default
     },
     {
+        id: 'official.vibrant',
+        name: 'Vibrant',
+        color: '#ffc52e',
+        defaultMode: 'light',
+        builtin: true,
+        loadColorScheme: async () =>
+            (
+                await import(
+                    /* webpackChunkName: "theme-colorscheme-official-vibrant" */ './official.vibrant'
+                )
+            ).default
+    },
+    {
         id: 'official.glass',
         name: 'Tesserafin Glass',
         color: '#0b0e14',

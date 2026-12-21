@@ -248,3 +248,32 @@ describe('resolvePresentation — sign-in page recipe (lot 3)', () => {
         });
     });
 });
+
+describe('resolvePresentation — shelf layouts and card shapes', () => {
+    const resolve = (presentation: object) =>
+        resolvePresentation({ presentation }).presentation;
+
+    it('defaults to rectangles in rows', () => {
+        const { mediaCard, page } = resolve({});
+        expect(mediaCard.shape).toBe('rectangle');
+        expect(page.home.shelves).toEqual({});
+    });
+
+    it('keeps each published value and drops the others independently', () => {
+        const { mediaCard, page } = resolve({
+            mediaCard: { shape: 'ogee' },
+            page: {
+                home: {
+                    shelves: {
+                        libraries: { layout: 'grid', shape: 'blob' },
+                        nextUp: { layout: 'spiral' },
+                        latestMedia: 'mosaic',
+                        hero: { layout: 'list' }
+                    }
+                }
+            }
+        });
+        expect(mediaCard.shape).toBe('ogee');
+        expect(page.home.shelves).toEqual({ libraries: { layout: 'grid' } });
+    });
+});

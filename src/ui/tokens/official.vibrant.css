@@ -1,0 +1,86 @@
+/**
+ * GENERATED — do not edit by hand.
+ * Source: tesserafin-design/themes/vibrant/{theme,tokens}.json
+ * Regenerate: npm run generate:tokens
+ *
+ * Scoping:
+ *   - [data-rf-theme="official.vibrant"] — base tier: mode-independent tokens plus the "light"
+ *     mode color tokens (the app-wide default mode).
+ *   - [data-rf-theme="official.vibrant"][data-rf-mode="<mode>"] — color token overrides for every other
+ *     mode, layered on top of the base tier via CSS cascade order.
+ */
+
+[data-rf-theme="official.vibrant"] {
+    --rf-typography-font-family-base: "Mukta", "Noto Sans", sans-serif;
+    --rf-typography-font-family-mono: ui-monospace, monospace;
+    --rf-typography-font-family-serif: Georgia, "Noto Serif", serif;
+    --rf-typography-font-size-xs: 0.8rem;
+    --rf-typography-font-size-sm: 0.92rem;
+    --rf-typography-font-size-md: 1rem;
+    --rf-typography-font-size-lg: 1.125rem;
+    --rf-typography-font-size-xl: 1.45rem;
+    --rf-typography-font-size-xxl: 2.75rem;
+    --rf-typography-font-weight-regular: 400;
+    --rf-typography-font-weight-medium: 600;
+    --rf-typography-font-weight-bold: 800;
+    --rf-typography-line-height-tight: 1.2;
+    --rf-typography-line-height-normal: 1.5;
+    --rf-typography-line-height-loose: 1.75;
+    --rf-shape-radius-sm: 6px;
+    --rf-shape-radius-md: 10px;
+    --rf-shape-radius-lg: 18px;
+    --rf-shape-radius-full: 999px;
+    --rf-spacing-xs: 0.25rem;
+    --rf-spacing-sm: 0.5rem;
+    --rf-spacing-md: 0.875rem;
+    --rf-spacing-lg: 1.5rem;
+    --rf-spacing-xl: 2.25rem;
+    --rf-elevation-level0: none;
+    --rf-elevation-level1: 0 1px 2px rgba(5, 14, 34, 0.32);
+    --rf-elevation-level2: 0 2px 10px rgba(5, 14, 34, 0.4);
+    --rf-elevation-level3: 0 8px 28px rgba(5, 14, 34, 0.48);
+    --rf-motion-duration-fast: 120ms;
+    --rf-motion-duration-normal: 200ms;
+    --rf-motion-duration-slow: 400ms;
+    --rf-motion-easing-standard: cubic-bezier(0.87, 0, 0.13, 1);
+    --rf-motion-easing-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+    --rf-motion-easing-accelerate: cubic-bezier(0.7, 0, 0.84, 0);
+    --rf-focus-width: 2px;
+    --rf-focus-offset: 2px;
+    --rf-size-shelf-item-width: 210px;
+    --rf-size-grid-item-min-width: 160px;
+    --rf-size-progress-bar: 7px;
+    --rf-size-hero-max-height: 32rem;
+    --rf-size-hero-viewport-height: 55;
+    --rf-effect-ambient-brightness: 0.3;
+    --rf-effect-ambient-saturation: 1;
+    --rf-density: comfortable;
+    --rf-blur-sm: 0;
+    --rf-backdrop-filter-sm: none;
+    --rf-blur-md: 0;
+    --rf-backdrop-filter-md: none;
+    --rf-blur-lg: 0;
+    --rf-backdrop-filter-lg: none;
+    --rf-color-background: #ffc52e;
+    --rf-color-surface: #fff4d9;
+    --rf-color-surface-variant: #ffe08a;
+    --rf-color-text: #2a0f3d;
+    --rf-color-text-muted: #573060;
+    --rf-color-primary: #b00048;
+    --rf-color-on-primary: #fff;
+    --rf-color-accent: #005a52;
+    --rf-color-error: #96121c;
+    --rf-color-warning: #6b3f00;
+    --rf-color-success: #00594a;
+    --rf-color-focus: #2a0f3d;
+    --rf-color-divider: rgba(42, 15, 61, 0.3);
+    --rf-color-info: #0a4a8c;
+    --rf-color-on-accent: #fff;
+    --rf-color-scrim: rgba(0, 0, 0, 0.85);
+    --rf-color-progress-track: rgba(42, 15, 61, 0.45);
+    --rf-color-progress-fill: #ff2f7d;
+    --rf-color-scrollbar-thumb: rgba(42, 15, 61, 0.45);
+    --rf-color-scrollbar-track: #ffc52e;
+    --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    --rf-color-osd-text: #fff;
+}
