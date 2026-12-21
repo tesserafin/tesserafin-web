@@ -32,6 +32,7 @@ import {
     saveAppliedPresentation
 } from 'themes/platform/localPresentationWrite';
 import { clearAppliedText, saveAppliedText } from 'themes/platform/localText';
+import { compileWebSource, localThemeScope } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
 import type { ThemeDraft } from './draftFormat';
@@ -54,7 +55,20 @@ export function buildOverlayCss(
     const declarations = Object.entries(toCustomProperties(draft.tokens, mode))
         .map(([name, value]) => `    ${name}: ${value};`)
         .join('\n');
-    return `:root[${ROOT_ATTRIBUTE}="${draft.manifest.id}"] {\n${declarations}\n}\n`;
+    return `:root[${ROOT_ATTRIBUTE}="${draft.manifest.id}"] {\n${declarations}\n}\n${buildSourceCss(draft)}`;
+}
+
+/**
+ * The draft's own CSS (RFC-0007 §7), compiled under the overlay's scope. Empty when the draft has
+ * none, and empty when the compiler refuses it: a draft only reaches here after validation, so a
+ * refusal means the source changed underneath, and inserting nothing is the fail-closed answer.
+ */
+export function buildSourceCss(draft: ThemeDraft): string {
+    const source = draft.manifest.renderers?.web?.source;
+    const scope = localThemeScope(draft.manifest.id);
+    if (source?.kind !== 'css' || !scope) return '';
+    const result = compileWebSource(source.css, scope);
+    return result.ok ? result.css : '';
 }
 
 /**

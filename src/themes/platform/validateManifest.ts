@@ -24,6 +24,7 @@ import { validate } from '../../../tesserafin-design/scripts/validate-schema.mjs
 import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 import { THEME_CONTRACT_VERSION, type ThemeManifest } from './contract';
 import { validateTextSlots } from './textSlots';
+import { validateWebSource } from './webSource';
 
 export type ThemeValidationCode =
     | 'not-an-object'
@@ -32,7 +33,8 @@ export type ThemeValidationCode =
     | 'schema-violation'
     | 'executable-surface'
     | 'incompatible-web-version'
-    | 'invalid-text-slot';
+    | 'invalid-text-slot'
+    | 'invalid-web-source';
 
 export interface ThemeValidationIssue {
     code: ThemeValidationCode;
@@ -162,6 +164,19 @@ export function validateManifest(
             manifest: null,
             issues: textIssues.map((issue) => ({
                 code: 'invalid-text-slot' as const,
+                ...issue
+            }))
+        };
+    }
+
+    // RFC-0007 §7: the theme's CSS passes the Web source compiler, or the theme is refused whole.
+    const sourceIssues = validateWebSource(manifest.renderers?.web?.source);
+    if (sourceIssues.length > 0) {
+        return {
+            valid: false,
+            manifest: null,
+            issues: sourceIssues.map((issue) => ({
+                code: 'invalid-web-source' as const,
                 ...issue
             }))
         };

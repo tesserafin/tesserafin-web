@@ -141,14 +141,14 @@ describe('resolvePresentation — capability fallback', () => {
 describe('resolvePresentation — required capabilities', () => {
     it('refuses to activate a theme requiring an unimplemented capability', () => {
         const theme: PresentationInput = {
-            capabilities: { required: ['source.web.css'] }
+            capabilities: { required: ['assets.roles'] }
         };
         const { activatable, missingRequired } = resolvePresentation(
             theme,
             WEB_RENDERER_CAPABILITIES
         );
         expect(activatable).toBe(false);
-        expect(missingRequired).toEqual(['source.web.css']);
+        expect(missingRequired).toEqual(['assets.roles']);
     });
 
     it('activates a theme whose required capabilities are all implemented', () => {
@@ -168,7 +168,7 @@ describe('resolvePresentation — required capabilities', () => {
 
     it('an optional capability the renderer lacks never blocks activation', () => {
         const theme: PresentationInput = {
-            capabilities: { optional: ['source.web.css'] },
+            capabilities: { optional: ['assets.roles'] },
             presentation: { page: { library: { layout: 'shelf' } } }
         };
         const { activatable } = resolvePresentation(

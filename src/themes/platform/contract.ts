@@ -57,9 +57,9 @@ export type ThemeCapability = (typeof THEME_CAPABILITIES)[number];
 /**
  * What the WEB renderer implements today.
  *
- * Deliberately narrower than {@link THEME_CAPABILITIES}. The four capabilities absent here are
+ * Deliberately narrower than {@link THEME_CAPABILITIES}. The capability absent here is
  * DEFINED by the contract and NOT YET BOUND by this renderer, and the honest way to say that is to
- * leave them out of this list and let the resolver fall back, rather than to omit them from the
+ * leave it out of this list and let the resolver fall back, rather than to omit them from the
  * contract and pretend the vocabulary is smaller than the product direction requires.
  *
  * `assets.roles` was on this list until it was checked. Nothing read it: a theme's `assets` block
@@ -79,9 +79,10 @@ export type ThemeCapability = (typeof THEME_CAPABILITIES)[number];
  * route rendered a fixed composition, and it moved in the same commit the route began reading a
  * recipe — never before.
  *
- * `source.web.css` in particular is the advanced CSS/SCSS/LESS/Sass authoring layer: the manifest
- * reserves its shape (`renderers.web.source`) so the package format is already right, while the
- * schema accepts only `kind: "none"` until an isolated compiler boundary exists (RFC-0007 §7).
+ * `source.web.css` joined this list with the compiler boundary that makes it safe
+ * (`themes/platform/webSource.ts`, RFC-0007 §7): a theme's CSS is accepted only after that
+ * allow-list compiler has rebuilt and scoped it, and it is applied by the same overlay as the
+ * theme's tokens (`features/themeStudio/localThemeOverlay.ts`, `accountStudio.ts`).
  */
 export const WEB_RENDERER_CAPABILITIES: readonly ThemeCapability[] = [
     'tokens.core',
@@ -96,7 +97,8 @@ export const WEB_RENDERER_CAPABILITIES: readonly ThemeCapability[] = [
     'presentation.page.library',
     'presentation.page.itemDetails',
     'presentation.page.login',
-    'text.slots'
+    'text.slots',
+    'source.web.css'
 ] as const;
 
 export type ThemeMode = 'light' | 'dark';
@@ -594,12 +596,16 @@ export interface ThemeRendererDeclaration {
     supports?: readonly ThemeCapability[];
 }
 
+export type ThemeWebSource =
+    | { kind: 'none'; css?: undefined }
+    | { kind: 'css'; css: string };
+
 export interface WebRendererDeclaration extends ThemeRendererDeclaration {
     /**
-     * RESERVED extension point for the advanced Web authoring layer (RFC-0007 §7). `kind: 'none'`
-     * is the only accepted value today; widening it is the one schema change that opens the layer.
+     * The Web source layer (RFC-0007 §7): the theme's own CSS, compiled by
+     * `themes/platform/webSource.ts` before anything inserts it.
      */
-    source?: { kind: 'none' };
+    source?: ThemeWebSource;
 }
 
 export interface ThemeLineage {

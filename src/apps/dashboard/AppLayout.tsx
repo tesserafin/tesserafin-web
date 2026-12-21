@@ -15,6 +15,7 @@ import { appRouter } from 'components/router/appRouter';
 import ThemeCss from 'components/ThemeCss';
 import { useApi } from 'hooks/useApi';
 import { useLocale } from 'hooks/useLocale';
+import { enterProtectedSurface } from 'themes/platform/protectedSurface';
 
 import AppTabs from './components/AppTabs';
 import AppDrawer from './components/drawer/AppDrawer';
@@ -43,9 +44,12 @@ export const Component: FC = () => {
     // Update body class
     useEffect(() => {
         document.body.classList.add('dashboardDocument');
+        // Administration decides who may do what: no theme CSS reaches it (RFC-0007 §7.2).
+        const leaveProtectedSurface = enterProtectedSurface();
 
         return () => {
             document.body.classList.remove('dashboardDocument');
+            leaveProtectedSurface();
         };
     }, []);
 

@@ -29,6 +29,8 @@ import {
     type PreviewSurface
 } from './PreviewCanvas';
 import { TokenEditor, TokenEditorLegend } from './TokenEditor';
+import { WebSourceEditor } from './WebSourceEditor';
+import { useProtectedSurface } from 'themes/platform/protectedSurface';
 
 import './ThemeStudio.scss';
 
@@ -58,6 +60,8 @@ const SURFACES: { id: PreviewSurface; label: string }[] = [
 export const ThemeStudio: FC<{
     onPublish?: (base: string, snapshot: string) => Promise<void>;
 }> = ({ onPublish }) => {
+    // The Studio removes a broken theme, so no theme CSS may reach it (RFC-0007 §7.2).
+    useProtectedSurface();
     const [mode, setMode] = useState<'light' | 'dark'>('dark');
     const [profile, setProfile] = useState<PreviewProfile>('pointer');
     const [surface, setSurface] = useState<PreviewSurface>('home');
@@ -465,6 +469,16 @@ export const ThemeStudio: FC<{
                             <TextSlotsEditor
                                 slots={state.draft.manifest.text?.slots}
                                 onChange={onTextChange}
+                            />
+                            <Divider />
+                            <WebSourceEditor
+                                css={
+                                    state.draft.manifest.renderers?.web?.source
+                                        ?.css ?? ''
+                                }
+                                onChange={(css) =>
+                                    dispatch({ type: 'set-source-css', css })
+                                }
                             />
                         </Stack>
                     </section>

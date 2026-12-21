@@ -19,6 +19,7 @@ import {
 import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 import type { PasskeyDto } from 'lib/tesserafin-sdk/generated/models/passkey-dto';
 import { loadPasskeysApi } from 'lib/tesserafin-sdk/httpApis';
+import { useProtectedSurface } from 'themes/platform/protectedSurface';
 
 import './PasskeysSettings.scss';
 
@@ -66,6 +67,8 @@ export function PasskeysSettings({
     api,
     support
 }: Readonly<PasskeysSettingsProps>) {
+    // Credentials are managed here: a theme's free CSS never reaches it (RFC-0007 §7.2).
+    useProtectedSurface();
     const queryClient = useQueryClient();
     const [status, setStatus] = useState<{
         severity: 'success' | 'error';

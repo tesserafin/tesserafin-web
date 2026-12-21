@@ -1,5 +1,9 @@
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
 import { setAccountPresentation } from 'themes/platform/localPresentation';
+import {
+    ACCOUNT_THEME_SCOPE,
+    compileWebSource
+} from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 import { parseDraft, type ThemeDraft } from './draftFormat';
 
@@ -55,6 +59,15 @@ export function readStudio(raw: string) {
     }
 }
 
+// The account theme's own CSS (RFC-0007 §7), compiled under its scope. It comes from the wire, so it
+// is compiled again here rather than trusted because `readStudio` validated it.
+function accountSourceCss(draft: ThemeDraft): string {
+    const source = draft.manifest.renderers?.web?.source;
+    if (source?.kind !== 'css') return '';
+    const result = compileWebSource(source.css, ACCOUNT_THEME_SCOPE);
+    return result.ok ? result.css : '';
+}
+
 export function showStudio(raw: string) {
     const studio = readStudio(raw);
     if (!studio) return;
@@ -64,7 +77,8 @@ export function showStudio(raw: string) {
     style.id = STYLE;
     // Keep the account layer in memory. An explicit local draft takes precedence.
     style.textContent =
-        ':root[data-rf-theme]:not([data-rf-local-theme])[data-rf-account-theme] {}';
+        ':root[data-rf-theme]:not([data-rf-local-theme])[data-rf-account-theme] {}\n' +
+        accountSourceCss(draft);
     document.head.appendChild(style);
     const rule = style.sheet?.cssRules[0] as CSSStyleRule;
     for (const [key, value] of Object.entries(

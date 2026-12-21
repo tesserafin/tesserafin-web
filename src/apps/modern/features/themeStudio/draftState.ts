@@ -16,6 +16,7 @@ import type { OfficialThemeSource } from './officialSources';
 import { setTokenValue } from './tokenModel';
 
 import type {
+    ThemeCapability,
     ThemeManifest,
     ThemePresentation,
     ThemeTextSlots
@@ -91,6 +92,7 @@ export type DraftAction =
     | { type: 'set-token'; path: string; value: string | number }
     | { type: 'set-presentation'; presentation: ThemePresentation }
     | { type: 'set-text'; slots: ThemeTextSlots }
+    | { type: 'set-source-css'; css: string }
     | { type: 'set-name'; name: string }
     | { type: 'undo' }
     | { type: 'redo' }
@@ -149,6 +151,12 @@ export function draftReducer(
             return commit(history, {
                 ...history.present,
                 manifest: withTextSlots(history.present.manifest, action.slots)
+            });
+
+        case 'set-source-css':
+            return commit(history, {
+                ...history.present,
+                manifest: withSourceCss(history.present.manifest, action.css)
             });
 
         case 'set-name':
@@ -222,3 +230,46 @@ export const canUndo = (history: DraftHistory) => history.past.length > 0;
 export const canRedo = (history: DraftHistory) => history.future.length > 0;
 export const isDirty = (history: DraftHistory) =>
     history.present !== history.origin;
+
+/**
+ * Sets the draft's own CSS (RFC-0007 §7). An empty source removes the layer entirely, so a draft
+ * that never used it exports exactly as before. The capability is declared OPTIONAL: a renderer
+ * without the layer still shows the theme, with its tokens and recipes.
+ */
+export function withSourceCss(
+    manifest: ThemeManifest,
+    css: string
+): ThemeManifest {
+    const { renderers, capabilities, ...rest } = manifest;
+    const { source: previous, ...webRest } = renderers?.web ?? {};
+    const { web: _web, ...otherRenderers } = renderers ?? {};
+    const { optional: previousOptional, ...otherCapabilities } =
+        capabilities ?? {};
+    const hasSource = css.trim() !== '';
+    // Emptied, a source that was declared goes back to "none" (official themes declare it), and a
+    // source that never was stays absent.
+    let web: NonNullable<ThemeManifest['renderers']>['web'] = webRest;
+    if (hasSource) web = { ...webRest, source: { kind: 'css', css } };
+    else if (previous) web = { ...webRest, source: { kind: 'none' } };
+    const optional: ThemeCapability[] = (previousOptional ?? []).filter(
+        (capability) => capability !== 'source.web.css'
+    );
+    if (hasSource) optional.push('source.web.css');
+    const nextRenderers =
+        web && Object.keys(web).length > 0
+            ? { ...otherRenderers, web }
+            : otherRenderers;
+    const nextCapabilities =
+        optional.length > 0
+            ? { ...otherCapabilities, optional }
+            : otherCapabilities;
+    return {
+        ...rest,
+        ...(Object.keys(nextRenderers).length > 0
+            ? { renderers: nextRenderers }
+            : {}),
+        ...(Object.keys(nextCapabilities).length > 0
+            ? { capabilities: nextCapabilities }
+            : {})
+    };
+}

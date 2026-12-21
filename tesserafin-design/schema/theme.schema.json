@@ -580,7 +580,7 @@
         "webRenderer": {
             "type": "object",
             "additionalProperties": false,
-            "description": "Web renderer declaration. `supports` is the renderer's own capability list, read by the resolver to decide fallback. `source` is the RESERVED extension point for the advanced CSS/SCSS/LESS/Sass authoring layer (RFC-0007 §7): its shape is fixed here so the package format does not have to change when a compiler boundary is proven, but the only value this contract accepts today is kind \"none\". Nothing in the universal layer above depends on this object, which is what keeps the contract from becoming Web-only.",
+            "description": "Web renderer declaration. `supports` is the renderer's own capability list, read by the resolver to decide fallback. `source` is the Web source layer (RFC-0007 §7): kind \"none\" or kind \"css\" with the theme's own CSS. Nothing in the universal layer above depends on this object, which is what keeps the contract from becoming Web-only.",
             "properties": {
                 "supports": { "$ref": "#/$defs/capabilityList" },
                 "source": {
@@ -589,8 +589,13 @@
                     "required": ["kind"],
                     "properties": {
                         "kind": {
-                            "enum": ["none"],
-                            "description": "RESERVED. \"scss\"/\"less\"/\"sass\" are deliberately NOT accepted yet: accepting them before an isolated compiler boundary exists would publish a promise the renderer cannot keep. Widening this enum is the single schema change that opens §7."
+                            "enum": ["none", "css"],
+                            "description": "\"css\" opens the Web source layer (RFC-0007 §7): `css` is compiled by src/themes/platform/webSource.ts, an allow-list compiler that scopes every rule, refuses url(), @import, @font-face, classes, ids and !important, keeps protected surfaces out of reach and gates motion behind reduced-motion. \"scss\"/\"less\"/\"sass\" are not accepted: authors compile to CSS before import."
+                        },
+                        "css": {
+                            "type": "string",
+                            "maxLength": 32768,
+                            "description": "The theme's CSS, read only when kind is \"css\". Validated by the Web source compiler as well as by this schema; one refused rule refuses the theme."
                         }
                     }
                 }

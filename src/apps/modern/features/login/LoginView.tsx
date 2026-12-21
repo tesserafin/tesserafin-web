@@ -19,6 +19,7 @@ import React, {
 } from 'react';
 
 import globalize from 'lib/globalize';
+import { useProtectedSurface } from 'themes/platform/protectedSurface';
 import { Surface } from 'ui/components/Surface/Surface';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
@@ -77,6 +78,8 @@ export const LoginView: FC<LoginViewProps> = ({
     passkey,
     disclaimerHtml
 }) => {
+    // Sign-in decides trust: a theme's free CSS never reaches it (RFC-0007 §7.2).
+    useProtectedSurface();
     const { layout, users: userStyle } = usePresentation().page.login;
     const titleId = useId();
     const [manual, setManual] = useState(false);

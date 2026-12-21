@@ -8,6 +8,7 @@
  * than a compile error, because both only show up with a real theme in hand.
  */
 import { describe, expect, it } from 'vitest';
+import { WEB_SOURCE_MAX_LENGTH } from './webSource';
 
 import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 import {
@@ -49,7 +50,6 @@ describe('contract.ts <-> theme.schema.json', () => {
     });
 
     it.each([
-        'source.web.css',
         // Removed once it was checked: a theme's `assets` block names a package-relative path, and
         // there is no theme package, so nothing could have resolved one. Binding it needs the
         // package format (#117), not a loader.
@@ -58,7 +58,8 @@ describe('contract.ts <-> theme.schema.json', () => {
         // resolved recipe, `presentation.page.library` until `apps/modern/features/library` did,
         // and `presentation.page.itemDetails` until `apps/modern/features/details` did (#129
         // Step 2). All three are off it because there is code reading them, which is the only
-        // thing that ever justified moving a name from one list to the other.
+        // thing that ever justified moving a name from one list to the other. `source.web.css`
+        // left it with `themes/platform/webSource.ts` and the overlays that insert its output.
     ])(
         'leaves the not-yet-bound capability %s out of the Web renderer list',
         (capability) => {
@@ -72,7 +73,7 @@ describe('contract.ts <-> theme.schema.json', () => {
     it('names every capability as either implemented or not-yet-bound, with none unaccounted for', () => {
         // A new capability added to the vocabulary and to neither list would be invisible: no
         // renderer support, no record that it is pending. This forces the choice to be made.
-        const notYetBound = ['source.web.css', 'assets.roles'];
+        const notYetBound = ['assets.roles'];
         expect([...WEB_RENDERER_CAPABILITIES, ...notYetBound].sort()).toEqual(
             [...THEME_CAPABILITIES].sort()
         );
@@ -198,14 +199,19 @@ describe('contract.ts <-> theme.schema.json', () => {
         }
     });
 
-    it('keeps the advanced-source extension point reserved but shaped', () => {
+    it("opens the Web source layer to plain CSS only, within the compiler's own length limit", () => {
         const web = defs.webRenderer.properties as Record<string, never>;
         const source = web.source as unknown as {
-            properties: { kind: { enum: string[] } };
+            properties: {
+                kind: { enum: string[] };
+                css: { maxLength: number };
+            };
         };
-        // Present, so the package format already has the slot; narrowed to "none", so the contract
-        // does not promise a compiler that has not been built.
-        expect(source.properties.kind.enum).toEqual(['none']);
+        // "css" only: a preprocessor would need its own isolated boundary, so authors compile first.
+        expect(source.properties.kind.enum).toEqual(['none', 'css']);
+        // The schema and the compiler must refuse the same length, or an import could pass one and
+        // fail the other.
+        expect(source.properties.css.maxLength).toBe(WEB_SOURCE_MAX_LENGTH);
     });
 
     it('publishes the THEME-A1 vocabulary as runtime lists identical to the schema', () => {

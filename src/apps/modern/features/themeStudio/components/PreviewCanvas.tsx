@@ -21,6 +21,7 @@ import {
     getProfileAttribute,
     resolveTokensForProfiles
 } from 'ui/tokens/profiles';
+import { compileWebSource } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
 import { toRenderedHomeSections } from 'apps/modern/features/home/utils/homeRecipe';
@@ -38,6 +39,9 @@ import {
 } from '../fixtures';
 
 import './PreviewCanvas.scss';
+
+/** Where the preview's copy of the draft CSS is scoped. */
+const PREVIEW_SCOPE = '[data-rf-studio-preview]';
 
 export type PreviewProfile = 'pointer' | 'touch' | 'remote';
 export type PreviewSurface = 'home' | 'library' | 'itemDetails' | 'login';
@@ -141,6 +145,15 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
         [presentation, textSlots]
     );
 
+    // The draft's own CSS, scoped to this preview. Not on the sign-in surface: the real sign-in
+    // page is protected and never receives theme CSS, and the preview must not suggest otherwise.
+    const source = draft.manifest.renderers?.web?.source;
+    const sourceCss = useMemo(() => {
+        if (source?.kind !== 'css' || surface === 'login') return '';
+        const result = compileWebSource(source.css, PREVIEW_SCOPE);
+        return result.ok ? result.css : '';
+    }, [source, surface]);
+
     const libraryCards = PREVIEW_LIBRARY_ITEMS.map((item) => (
         <MediaCard
             key={item.id}
@@ -162,8 +175,10 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                 data-rf-mode={mode}
                 data-rf-profile={getProfileAttribute(activeProfiles)}
                 data-rf-reduced-motion={reducedMotion ? 'true' : undefined}
+                data-rf-studio-preview=''
                 data-testid='theme-studio-preview'
             >
+                {sourceCss && <style>{sourceCss}</style>}
                 <nav
                     className={`rf-studio-preview__nav rf-studio-preview__nav--${presentation.navigation.shell}`}
                     aria-label='Preview navigation'

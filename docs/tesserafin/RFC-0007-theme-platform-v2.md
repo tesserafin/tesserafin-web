@@ -41,7 +41,7 @@ This RFC resolves the contradiction in favour of the product direction, and it d
 shape, and both official themes migrate without losing a token.
 
 What this RFC does **not** do is accept the direction uncritically. §6 sets the boundaries a theme
-may never cross, and §7 explains why the advanced source layer is *reserved* rather than shipped.
+may never cross, and §7 sets the compiler boundary the advanced source layer ships behind (amended 2026-12-21; it was reserved until then).
 
 ---
 
@@ -255,7 +255,7 @@ marketplace does not have to migrate every existing theme to acquire it.
 
 ### 5.1 Renderer declarations
 
-`renderers.web` declares what the Web renderer supports, plus the reserved `source` extension point
+`renderers.web` declares what the Web renderer supports, plus the `source` layer
 (§7). `renderers.android`, `.ios` and `.tv` are reserved and accept only `supports`.
 
 Every renderer key is optional. A manifest that declares no renderer at all is valid — it is a purely
@@ -276,7 +276,7 @@ The capability vocabulary is **closed**:
 | `presentation.page.home` | Home composition recipe | **implemented** |
 | `presentation.page.library` | Library composition recipe | **implemented** |
 | `presentation.page.itemDetails` | Item-details composition recipe | **implemented** |
-| `source.web.css` | Advanced Web source layer (§7) | defined, not yet bound |
+| `source.web.css` | Advanced Web source layer (§7) | bound (2026-12-21) |
 
 Closed rather than open on purpose: a theme that could claim an undefined capability would be asking
 a renderer to guarantee something nobody has specified. An unknown capability name is a validation
@@ -392,27 +392,78 @@ The list can only shrink. The Classic palette refresh is what shrinks it to empt
 
 ---
 
-## 7. The advanced Web source layer — reserved, not shipped
+## 7. The advanced Web source layer
+
+> **Amended 2026-12-21.** Until this date the layer was reserved: the schema accepted only
+> `kind: "none"`. It is now open to plain CSS behind the compiler boundary below. The original
+> reasoning — no source layer before an isolated boundary exists — is unchanged; the boundary now
+> exists and is tested, so the layer opens on exactly the terms this section set.
 
 The product direction requires that community themes not be permanently confined to a token-only
-subset, and names CSS/SCSS/LESS/Sass as the eventual Web authoring surface.
+subset. Tokens and recipes stay the first, portable layer; the Web source layer is where a theme
+goes beyond them on the Web renderer.
 
-This RFC **reserves** that layer and does **not** implement it. `renderers.web.source` exists in the
-manifest with its shape fixed, and the schema accepts exactly one value: `kind: "none"`. Widening
-that enum is the single schema change that opens the layer.
+### 7.1 What a theme declares
 
-The reason for reserving rather than shipping is specific. An expressive source layer is only
-compatible with §6.1 if compilation is genuinely isolated — a compiler that cannot reach the DOM,
-the network, the filesystem or the host page, whose output is constrained to a declared property set,
-and whose failure modes are bounded. That boundary was not proven within this loop, and shipping the
-authoring surface before proving it would publish a promise the renderer cannot keep.
+```json
+"renderers": { "web": { "source": { "kind": "css", "css": "[data-rf-slot=\"media-card\"] { border-radius: 0; }" } } }
+```
 
-What this RFC does guarantee is that opening the layer later is **not** a breaking change: the
-package format already has the slot, capability negotiation already handles "renderer does not
-support this", and the universal layer does not depend on the layer existing.
+Plain CSS only, at most 32 768 characters. SCSS, LESS and Sass are not accepted: each would need its
+own isolated compiler, and authors can compile before importing. A theme that uses the layer
+declares `source.web.css` — optional when it degrades to its tokens and recipes, required when it
+does not. The Theme Studio declares it optional.
 
-**The visual controls shipped alongside this RFC are not the final creative boundary.** They are the
-first bounded set.
+### 7.2 The compiler boundary
+
+`src/themes/platform/webSource.ts` is a pure function from untrusted text to insertable CSS. It is
+an **allow-list compiler, not a sanitiser**: output is rebuilt from pieces that each passed a check,
+and one failed check rejects the whole source with a line-numbered issue. It runs in the importer
+(`validateManifest`), in the Studio editor as the author types, and again in each renderer before
+insertion (`localThemeOverlay.ts`, `accountStudio.ts`, the Studio preview), so the three cannot
+disagree about what applies.
+
+| §6.1 boundary | How the compiler holds it |
+|---|---|
+| No network, no files | `url()`, `image-set()`, `src()`, `attr()`, `@import`, `@font-face` are outside the vocabulary; backslash escapes are refused, so none can be spelled indirectly. |
+| No executable surface | No `expression()`, `behavior`, `-moz-binding`, `all`; the character `<` is refused. |
+| No unstable selector | Selectors name published slots (`[data-rf-slot="…"]`, the list in `PUBLISHED_SLOTS`, held equal to the slots the app renders by a test), `data-rf-*` variant attributes, a few ARIA state attributes, element names and allow-listed pseudo-classes. Classes, ids, `:has()` and attribute operators are refused. Every selector must name a slot, or be `:root`. |
+| Scoped | Every rule is prefixed with the theme's scope, so it applies only while that theme is active. The `<html>` attributes the scope owns cannot be selected. |
+| Security-relevant surfaces | See protected surfaces, below. |
+| No invented text | `content` accepts only `""`, `none` or `normal`, and only on `::before`/`::after`. |
+| Accessibility | Focus rules may not set `outline*`, and the focus tokens (`--rf-color-focus`, `--rf-focus-*`) cannot be overridden from CSS; `!important` is refused, so the interaction profiles' inline overrides keep winning; every `animation*`/`transition*` declaration is emitted only under `@media (prefers-reduced-motion: no-preference)` and outside `[data-rf-reduced-motion]`. |
+| Bounded | 32 768 characters, 1 000 rules, at-rules (`@media`, `@supports`, `@container`, `@keyframes`) nested three deep. Keyframes are renamed `rft-*` so they cannot replace the app's own. |
+
+**Protected surfaces.** Sign-in, passkeys, the Theme Studio and the administration dashboard set
+`data-rf-protected` on `<html>` while mounted (`themes/platform/protectedSurface.ts`), and every
+compiled scope carries `:not([data-rf-protected])`. While one of those screens is shown, no theme CSS
+applies anywhere in the document — not on the screen and not on an ancestor that could hide or cover
+it. Tokens and recipes still apply there. The Studio is protected for recovery as much as for
+trust: a theme whose CSS breaks the app can always be removed from a Studio its CSS cannot reach.
+
+### 7.3 What comes next: theme packages, asset roles and fonts
+
+The CSS layer deliberately accepts no images and no fonts. Both arrive with **theme packages**, the
+container #117 anticipated, in this order:
+
+1. **Package format.** A theme becomes `theme.json` plus files under package-relative paths (the
+   §4.5 pattern already makes `https:`, `data:` and traversal unrepresentable). Official themes keep
+   their files in `tesserafin-design/themes/<id>/`, bundled at build time; a local or account theme
+   keeps its files in IndexedDB and exports as one archive. Limits per file and per package, by
+   type: raster images and WOFF2 only, no SVG until a sanitising boundary exists for it.
+2. **Asset roles bound.** `assets.roles` joins the Web renderer: each role is exposed to CSS as a
+   custom property (`--rf-asset-backdrop`, `--rf-asset-login-backdrop`, …) holding a `blob:` or
+   bundled URL the renderer created, never one the theme wrote. A theme uses
+   `background-image: var(--rf-asset-backdrop)`; `url()` stays refused.
+3. **Fonts.** A package may ship WOFF2 files and declare them in the manifest (family, weight,
+   style, file). The renderer loads them with the `FontFace` API from the package, lazily, only for
+   the active theme, and only those families become usable in `typography.fontFamily` and in CSS.
+   The app's own bundle never grows with a theme's fonts. Official themes use the same path.
+4. **Signing and distribution** (#117, #118) stay separate: they never gate local creation, import
+   or export.
+
+The visual controls (tokens, recipes, text slots, and now CSS) are still not the final creative
+boundary; each step above widens it without changing the universal layer.
 
 ---
 

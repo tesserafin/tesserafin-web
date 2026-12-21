@@ -149,6 +149,43 @@ describe('validateThemePackage — closed vocabulary', () => {
         });
         expect(result.issues).toEqual([]);
     });
+
+    it('accepts a CSS source the Web source compiler accepts', () => {
+        const result = validateManifest({
+            ...base,
+            renderers: {
+                web: {
+                    source: {
+                        kind: 'css',
+                        css: '[data-rf-slot="media-card"] { border-radius: 0; }'
+                    }
+                }
+            }
+        });
+        expect(result.issues).toEqual([]);
+    });
+
+    it('refuses the whole manifest when its CSS fails the compiler, naming the line', () => {
+        const result = validateManifest({
+            ...base,
+            renderers: {
+                web: {
+                    source: {
+                        kind: 'css',
+                        css: '[data-rf-slot="surface"] { color: red; }\n.MuiButton-root { display: none; }'
+                    }
+                }
+            }
+        });
+        expect(result.valid).toBe(false);
+        expect(result.issues).toEqual([
+            expect.objectContaining({
+                code: 'invalid-web-source',
+                path: '$.renderers.web.source.css',
+                message: expect.stringContaining('Line 2:')
+            })
+        ]);
+    });
 });
 
 describe('assertNoExecutableSurface', () => {

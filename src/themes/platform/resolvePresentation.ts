@@ -256,14 +256,11 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
 
 /**
  * The Web renderer's capabilities, told by exception: everything in the closed vocabulary except
- * the two it defines and does not bind (see `WEB_RENDERER_CAPABILITIES`). Equivalent to that list
- * — `contract.parity.test.ts` holds them equal — and kept as a two-name set so the start-up bundle
- * does not carry the thirteen-name list just to default a parameter (THEME-B1 paid for its bytes so).
+ * the one it defines and does not bind (see `WEB_RENDERER_CAPABILITIES`). Equivalent to that list
+ * — `contract.parity.test.ts` holds them equal — and kept as a one-name set so the start-up bundle
+ * does not carry the fourteen-name list just to default a parameter (THEME-B1 paid for its bytes so).
  */
-const UNBOUND_BY_WEB: ReadonlySet<ThemeCapability> = new Set([
-    'assets.roles',
-    'source.web.css'
-]);
+const UNBOUND_BY_WEB: ReadonlySet<ThemeCapability> = new Set(['assets.roles']);
 
 export const isBoundByWebRenderer = (capability: ThemeCapability) =>
     !UNBOUND_BY_WEB.has(capability);
