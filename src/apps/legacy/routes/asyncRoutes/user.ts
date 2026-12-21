@@ -29,6 +29,12 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
         type: AppType.Modern
     },
     { path: 'mypreferencesmenu', page: 'user/settings' },
+    // Passkeys (RFC-0012 §5.2): modern on every layout, linked from the user menu.
+    {
+        path: 'mypreferencespasskeys',
+        page: 'user/passkeys',
+        type: AppType.Modern
+    },
     // Approve a Quick Connect code (web#374): modern on every layout.
     { path: 'quickconnect', page: 'quickConnect', type: AppType.Modern },
     { path: 'search', page: 'search' },

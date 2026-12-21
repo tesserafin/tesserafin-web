@@ -41,6 +41,12 @@ export const loadLiveTvApi = loadApi(() =>
     import('./generated/api/live-tv-api').then(({ LiveTvApi }) => LiveTvApi)
 );
 
+export const loadPasskeysApi = loadApi(() =>
+    import('./generated/api/passkeys-api').then(
+        ({ PasskeysApi }) => PasskeysApi
+    )
+);
+
 export const loadPersonApi = loadApi(() =>
     import('./generated/api/person-api').then(({ PersonApi }) => PersonApi)
 );

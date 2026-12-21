@@ -4,6 +4,7 @@ import Close from '@mui/icons-material/Close';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import Download from '@mui/icons-material/Download';
 import Edit from '@mui/icons-material/Edit';
+import Fingerprint from '@mui/icons-material/Fingerprint';
 import Logout from '@mui/icons-material/Logout';
 import PhonelinkLock from '@mui/icons-material/PhonelinkLock';
 import Settings from '@mui/icons-material/Settings';
@@ -19,6 +20,7 @@ import { Link } from 'react-router-dom';
 import { appHost } from 'components/apphost';
 import { AppFeature } from 'constants/appFeature';
 import { useApi } from 'hooks/useApi';
+import { usePasskeySupport } from 'hooks/usePasskeySupport';
 import { useQuickConnectEnabled } from 'hooks/useQuickConnect';
 import globalize from 'lib/globalize';
 import shell from 'scripts/shell';
@@ -31,7 +33,8 @@ interface AppUserMenuProps extends MenuProps {
 }
 
 const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
-    const { user } = useApi();
+    const { api, user } = useApi();
+    const passkeySupport = usePasskeySupport(api);
     const { data: isQuickConnectEnabled } = useQuickConnectEnabled();
 
     const onDownloadManagerClick = useCallback(() => {
@@ -95,6 +98,20 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                 </ListItemIcon>
                 <ListItemText>{globalize.translate('Settings')}</ListItemText>
             </MenuItem>
+            {passkeySupport && passkeySupport.kind !== 'off' && (
+                <MenuItem
+                    component={Link}
+                    to='/mypreferencespasskeys'
+                    onClick={onMenuClose}
+                >
+                    <ListItemIcon>
+                        <Fingerprint />
+                    </ListItemIcon>
+                    <ListItemText>
+                        {globalize.translate('Passkeys')}
+                    </ListItemText>
+                </MenuItem>
+            )}
 
             {(appHost.supports(AppFeature.DownloadManagement) ||
                 appHost.supports(AppFeature.ClientSettings)) && <Divider />}
