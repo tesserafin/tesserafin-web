@@ -1272,6 +1272,25 @@
         },
         "type": "object"
       },
+      "AuthenticateWithPasskeyRequest": {
+        "additionalProperties": false,
+        "description": "The browser's answer to a passkey sign-in ceremony.",
+        "properties": {
+          "CeremonyId": {
+            "description": "Gets or sets the ceremony being answered.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "Credential": {
+            "description": "Gets or sets the assertion, as `PublicKeyCredential.toJSON()` returns it."
+          }
+        },
+        "required": [
+          "CeremonyId",
+          "Credential"
+        ],
+        "type": "object"
+      },
       "AuthenticationInfo": {
         "additionalProperties": false,
         "properties": {
@@ -7893,6 +7912,62 @@
         },
         "type": "object"
       },
+      "PasskeyCeremony": {
+        "additionalProperties": false,
+        "description": "The start of a WebAuthn ceremony: options to hand to the browser, and the id to answer with.",
+        "properties": {
+          "CeremonyId": {
+            "description": "Single-use id of this ceremony, valid five minutes.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "Options": {
+            "description": "The WebAuthn options JSON, as `PublicKeyCredential.parseCreationOptionsFromJSON`\n(or `parseRequestOptionsFromJSON`) reads it."
+          }
+        },
+        "type": "object"
+      },
+      "PasskeyDto": {
+        "additionalProperties": false,
+        "description": "A registered passkey as people and administrators see it. Never carries the key or the credential id.",
+        "properties": {
+          "CreatedAt": {
+            "description": "Registration date, UTC.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "Id": {
+            "description": "The passkey id.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "IsSynced": {
+            "description": "Whether the passkey is synced between the person's devices.",
+            "type": "boolean"
+          },
+          "LastUsedAt": {
+            "description": "Last sign-in date, UTC.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "LastUsedDeviceName": {
+            "description": "Device name of the last sign-in.",
+            "nullable": true,
+            "type": "string"
+          },
+          "Model": {
+            "description": "The authenticator model when known, for example `iCloud Keychain`.",
+            "nullable": true,
+            "type": "string"
+          },
+          "Name": {
+            "description": "The name the person gave it.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "PathSubstitution": {
         "additionalProperties": false,
         "description": "Defines the Tesserafin.Model.Configuration.PathSubstitution.",
@@ -10019,6 +10094,15 @@
             "nullable": true,
             "type": "string"
           },
+          "PasskeyRelyingPartyId": {
+            "description": "Gets or sets the domain passkeys are bound to, set when Tesserafin.Model.System.PublicSystemInfo.PasskeysEnabled is true.\nClients hide passkeys on any other host.",
+            "nullable": true,
+            "type": "string"
+          },
+          "PasskeysEnabled": {
+            "description": "Gets or sets a value indicating whether passkey sign-in is offered (RFC-0012).",
+            "type": "boolean"
+          },
           "ProductName": {
             "description": "Gets or sets the product name. This is the AssemblyProduct name.",
             "nullable": true,
@@ -10296,6 +10380,31 @@
             "readOnly": true
           }
         },
+        "type": "object"
+      },
+      "RegisterPasskeyRequest": {
+        "additionalProperties": false,
+        "description": "The browser's answer to a registration ceremony.",
+        "properties": {
+          "CeremonyId": {
+            "description": "Gets or sets the ceremony being answered.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "Credential": {
+            "description": "Gets or sets the new credential, as `PublicKeyCredential.toJSON()` returns it."
+          },
+          "Name": {
+            "description": "Gets or sets the name to give the passkey. Defaults to its model or the device name.",
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "CeremonyId",
+          "Credential"
+        ],
         "type": "object"
       },
       "RemoteAccessBackendBindPosture": {
@@ -11003,6 +11112,22 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "RenamePasskeyRequest": {
+        "additionalProperties": false,
+        "description": "A new name for a passkey.",
+        "properties": {
+          "Name": {
+            "description": "Gets or sets the new name.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Name"
+        ],
         "type": "object"
       },
       "ReorderContentPacksRequest": {
@@ -12058,6 +12183,22 @@
             "format": "int32",
             "type": "integer"
           },
+          "PasskeyAllowedOrigins": {
+            "description": "Gets or sets the origins allowed to use passkeys, each on the passkey domain or a subdomain.\nEmpty means `https://` on the passkey domain, default port.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "PasskeyRelyingPartyId": {
+            "description": "Gets or sets the domain name passkeys are bound to, for example `media.example.org`. Never an IP address.",
+            "nullable": true,
+            "type": "string"
+          },
+          "PasskeysEnabled": {
+            "description": "Gets or sets a value indicating whether people may register and use passkeys (RFC-0012).\nRequires Tesserafin.Model.Configuration.ServerConfiguration.PasskeyRelyingPartyId.",
+            "type": "boolean"
+          },
           "PathSubstitutions": {
             "items": {
               "$ref": "#/components/schemas/PathSubstitution"
@@ -12869,6 +13010,15 @@
             "description": "Gets or sets the package name.",
             "nullable": true,
             "type": "string"
+          },
+          "PasskeyRelyingPartyId": {
+            "description": "Gets or sets the domain passkeys are bound to, set when Tesserafin.Model.System.PublicSystemInfo.PasskeysEnabled is true.\nClients hide passkeys on any other host.",
+            "nullable": true,
+            "type": "string"
+          },
+          "PasskeysEnabled": {
+            "description": "Gets or sets a value indicating whether passkey sign-in is offered (RFC-0012).",
+            "type": "boolean"
           },
           "ProductName": {
             "description": "Gets or sets the product name. This is the AssemblyProduct name.",
@@ -56381,6 +56531,272 @@
         ]
       }
     },
+    "/Users/AuthenticateWithPasskey": {
+      "post": {
+        "operationId": "AuthenticateWithPasskey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/AuthenticateWithPasskeyRequest"
+                  }
+                ],
+                "description": "The browser's answer to a passkey sign-in ceremony."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/AuthenticateWithPasskeyRequest"
+                  }
+                ],
+                "description": "The browser's answer to a passkey sign-in ceremony."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/AuthenticateWithPasskeyRequest"
+                  }
+                ],
+                "description": "The browser's answer to a passkey sign-in ceremony."
+              }
+            }
+          },
+          "description": "The browser's assertion.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationResult"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationResult"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationResult"
+                }
+              }
+            },
+            "description": "Signed in."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "The passkey did not sign anyone in. Never says why."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "The account's policy refuses the sign-in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Passkeys are not enabled."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Too many sign-in attempts from this address."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/Users/AuthenticateWithPasskey/Options": {
+      "post": {
+        "operationId": "GetPasskeySignInOptions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyCeremony"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyCeremony"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyCeremony"
+                }
+              }
+            },
+            "description": "Request options for `navigator.credentials.get`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Passkeys are not enabled."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Too many sign-in attempts from this address."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Starts a passkey sign-in. Takes no username and reveals none.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
     "/Users/AuthenticateWithQuickConnect": {
       "post": {
         "operationId": "AuthenticateWithQuickConnect",
@@ -56857,6 +57273,610 @@
         "summary": "Gets the user based on auth token.",
         "tags": [
           "User"
+        ]
+      }
+    },
+    "/Users/Me/Passkeys": {
+      "get": {
+        "operationId": "GetMyPasskeys",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyDto"
+                  },
+                  "type": "array"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyDto"
+                  },
+                  "type": "array"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The passkeys, newest first."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "The token is not a person's."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "DefaultAuthorization"
+            ]
+          }
+        ],
+        "summary": "Lists the signed-in person's passkeys.",
+        "tags": [
+          "Passkeys"
+        ]
+      },
+      "post": {
+        "operationId": "RegisterPasskey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RegisterPasskeyRequest"
+                  }
+                ],
+                "description": "The browser's answer to a registration ceremony."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RegisterPasskeyRequest"
+                  }
+                ],
+                "description": "The browser's answer to a registration ceremony."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RegisterPasskeyRequest"
+                  }
+                ],
+                "description": "The browser's answer to a registration ceremony."
+              }
+            }
+          },
+          "description": "The browser's answer to the ceremony.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyDto"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyDto"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyDto"
+                }
+              }
+            },
+            "description": "The stored passkey."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "The ceremony expired or was used, or the credential does not verify."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Passkeys are not enabled."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "DefaultAuthorization"
+            ]
+          }
+        ],
+        "summary": "Verifies and stores the signed-in person's new passkey.",
+        "tags": [
+          "Passkeys"
+        ]
+      }
+    },
+    "/Users/Me/Passkeys/RegistrationOptions": {
+      "post": {
+        "operationId": "GetPasskeyRegistrationOptions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyCeremony"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyCeremony"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyCeremony"
+                }
+              }
+            },
+            "description": "Creation options for `navigator.credentials.create`."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "The token is not a person's."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Passkeys are not enabled."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "DefaultAuthorization"
+            ]
+          }
+        ],
+        "summary": "Starts registering a passkey for the signed-in person.",
+        "tags": [
+          "Passkeys"
+        ]
+      }
+    },
+    "/Users/Me/Passkeys/{passkeyId}": {
+      "delete": {
+        "operationId": "DeleteMyPasskey",
+        "parameters": [
+          {
+            "description": "The passkey.",
+            "in": "path",
+            "name": "passkeyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "No such passkey for this person."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "DefaultAuthorization"
+            ]
+          }
+        ],
+        "summary": "Deletes one of the signed-in person's passkeys.",
+        "tags": [
+          "Passkeys"
+        ]
+      },
+      "patch": {
+        "operationId": "RenameMyPasskey",
+        "parameters": [
+          {
+            "description": "The passkey to rename.",
+            "in": "path",
+            "name": "passkeyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RenamePasskeyRequest"
+                  }
+                ],
+                "description": "A new name for a passkey."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RenamePasskeyRequest"
+                  }
+                ],
+                "description": "A new name for a passkey."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RenamePasskeyRequest"
+                  }
+                ],
+                "description": "A new name for a passkey."
+              }
+            }
+          },
+          "description": "The new name.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyDto"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyDto"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasskeyDto"
+                }
+              }
+            },
+            "description": "Renamed."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "No such passkey for this person."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "DefaultAuthorization"
+            ]
+          }
+        ],
+        "summary": "Renames one of the signed-in person's passkeys.",
+        "tags": [
+          "Passkeys"
         ]
       }
     },
@@ -57342,6 +58362,289 @@
         "summary": "Gets a user by Id.",
         "tags": [
           "User"
+        ]
+      }
+    },
+    "/Users/{userId}/Passkeys": {
+      "delete": {
+        "operationId": "RevokeAllUserPasskeys",
+        "parameters": [
+          {
+            "description": "The person.",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Revoked."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Unknown user."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "RequiresElevation"
+            ]
+          }
+        ],
+        "summary": "Revokes all of a person's passkeys, for an administrator, for example after a lost phone.",
+        "tags": [
+          "Passkeys"
+        ]
+      },
+      "get": {
+        "operationId": "GetUserPasskeys",
+        "parameters": [
+          {
+            "description": "The person.",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyDto"
+                  },
+                  "type": "array"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyDto"
+                  },
+                  "type": "array"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The passkeys, newest first."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Unknown user."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "RequiresElevation"
+            ]
+          }
+        ],
+        "summary": "Lists a person's passkeys, for an administrator.",
+        "tags": [
+          "Passkeys"
+        ]
+      }
+    },
+    "/Users/{userId}/Passkeys/{passkeyId}": {
+      "delete": {
+        "operationId": "RevokeUserPasskey",
+        "parameters": [
+          {
+            "description": "The person.",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The passkey.",
+            "in": "path",
+            "name": "passkeyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Revoked."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"CamelCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json; profile=\"PascalCase\"": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Unknown user or passkey."
+          },
+          "503": {
+            "content": {
+              "text/html": {}
+            },
+            "description": "The server is currently starting or is temporarily not available.",
+            "headers": {
+              "Message": {
+                "allowEmptyValue": true,
+                "description": "A short plain-text reason why the server is not available.",
+                "schema": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "allowEmptyValue": true,
+                "description": "A hint for when to retry the operation in full seconds.",
+                "schema": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CustomAuthentication": [
+              "RequiresElevation"
+            ]
+          }
+        ],
+        "summary": "Revokes one of a person's passkeys, for an administrator.",
+        "tags": [
+          "Passkeys"
         ]
       }
     },
@@ -59494,6 +60797,9 @@
     },
     {
       "name": "MusicGenre"
+    },
+    {
+      "name": "Passkeys"
     },
     {
       "name": "Person"

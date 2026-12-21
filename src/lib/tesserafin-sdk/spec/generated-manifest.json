@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 452,
+    "fileCount": 458,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "922c953fa8320561c35e89efaa0a89d1ffde3c28530a68158f22cbb3571fcf22"
+            "sha256": "3be3b0800a00bdc80f49814b9da87944cade7d0d9850d3b0ae57d751c1b16e9c"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,7 @@
         },
         {
             "path": "api.ts",
-            "sha256": "8d6850cb0094d3b2170ed21a8acb98d3b72db2d4a451d9420c499f9109e63e4c"
+            "sha256": "f783c7eda725ebf926a49a1eb2e3de0986684c81440289357be0a61a945ae2da"
         },
         {
             "path": "api/adoption-api.ts",
@@ -26,7 +26,7 @@
         },
         {
             "path": "api/authentication-api.ts",
-            "sha256": "d99b0120a13112e4709dc7f2b0330f7907c0df5a6f30ce8042da527d79f3efe4"
+            "sha256": "f5549901c2b0742a54d3a20b1f5e446a138c6eed04d0e317a134265b6299489e"
         },
         {
             "path": "api/backup-api.ts",
@@ -119,6 +119,10 @@
         {
             "path": "api/music-genre-api.ts",
             "sha256": "22ba857f06ba7fc4a0fdd1554970fbe3903575b6e3b769be30dfc918f61cbfa5"
+        },
+        {
+            "path": "api/passkeys-api.ts",
+            "sha256": "a46bb59c2ba3a91369d3b364ae703e39828de4b9dd496099d9cae4d3271c2f4a"
         },
         {
             "path": "api/person-api.ts",
@@ -387,6 +391,10 @@
         {
             "path": "models/authenticate-user-by-name.ts",
             "sha256": "3bb69ac938d055f8bc11477c4b6e36f49cc73782377c6f0cbfccfae1c1940f36"
+        },
+        {
+            "path": "models/authenticate-with-passkey-request.ts",
+            "sha256": "bddac47236ef0d8e55ea4cd2335a574fb6817cc0a40bdd5beb3fd790a1a5ed6f"
         },
         {
             "path": "models/authentication-info-query-result.ts",
@@ -770,7 +778,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "4dbf0036841f14a4ea6c4c0af33668262a286f5253633e0889de7fb0e08d636a"
+            "sha256": "7c6a7cd82ef936de32bdd2c489037ed4f7c918a0fbf669c75c77fa6412a70958"
         },
         {
             "path": "models/installation-info.ts",
@@ -1023,6 +1031,14 @@
         {
             "path": "models/parental-rating.ts",
             "sha256": "ef3ac51002e405fad170a88c6a4c3e88ce40a11c45eac5cc8342c06280b9a7b7"
+        },
+        {
+            "path": "models/passkey-ceremony.ts",
+            "sha256": "b9a3f31c21a6b9d6c9136156c25c123b0c42dca4d31178918df3cd167ef27efe"
+        },
+        {
+            "path": "models/passkey-dto.ts",
+            "sha256": "41df5e13c7c61b7ecff8a7d8ae0580ff599e19910f8617bf8fafa41ccbbe0313"
         },
         {
             "path": "models/path-substitution.ts",
@@ -1282,7 +1298,7 @@
         },
         {
             "path": "models/public-system-info.ts",
-            "sha256": "161a3388a480f849a5acbb490d5bba4a9e7231867d20676ba2c017701dfef0d9"
+            "sha256": "c8dc857ff4de2e67718c21b0630bd7973be9986fb4ac13ee93276943840d53d5"
         },
         {
             "path": "models/query-filters-legacy.ts",
@@ -1327,6 +1343,10 @@
         {
             "path": "models/refresh-progress-message.ts",
             "sha256": "5a45493ecee9178aa1900d5306db8f47233dd379125190c664b174ef1aa501fb"
+        },
+        {
+            "path": "models/register-passkey-request.ts",
+            "sha256": "ae0b9605802e1c77a72d4fb78ff0f3971e804072f323cd2ca1dff10b4a0a30aa"
         },
         {
             "path": "models/remote-access-backend-bind-posture.ts",
@@ -1411,6 +1431,10 @@
         {
             "path": "models/remote-subtitle-info.ts",
             "sha256": "79a11e87e6ad0efab731b51098e2a4528668daeddd13e2ba6afef0b579bc7b32"
+        },
+        {
+            "path": "models/rename-passkey-request.ts",
+            "sha256": "2d260bd0dd1de540111457dad9a795dbe6957f42894cff069bb1929ff8d9289b"
         },
         {
             "path": "models/reorder-content-packs-request.ts",
@@ -1502,7 +1526,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "54e6597a89ae59659cf072bf30bc2d86e29e05fb12abde26eb7a87e3db98f61d"
+            "sha256": "7b6629789f678052bf78a08415db020ed8dcc6bfff19214178bbdd0f61ab2838"
         },
         {
             "path": "models/server-discovery-info.ts",
@@ -1586,7 +1610,7 @@
         },
         {
             "path": "models/system-info.ts",
-            "sha256": "413e4e455a2c92d8d1424b1be9ce8a0ff2823b479395a95cc72d176eea4427f9"
+            "sha256": "045b1b3148cdb80ed909a263514d22dac3dbc98d380947ef6130a7d14fd6dbda"
         },
         {
             "path": "models/system-storage-dto.ts",

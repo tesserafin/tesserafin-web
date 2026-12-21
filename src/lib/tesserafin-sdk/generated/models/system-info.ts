@@ -129,6 +129,18 @@ export interface SystemInfo {
      */
     'PackageName'?: string | null;
     /**
+     * Gets or sets the domain passkeys are bound to, set when Tesserafin.Model.System.PublicSystemInfo.PasskeysEnabled is true. Clients hide passkeys on any other host.
+     * @type {string}
+     * @memberof SystemInfo
+     */
+    'PasskeyRelyingPartyId'?: string | null;
+    /**
+     * Gets or sets a value indicating whether passkey sign-in is offered (RFC-0012).
+     * @type {boolean}
+     * @memberof SystemInfo
+     */
+    'PasskeysEnabled'?: boolean;
+    /**
      * Gets or sets the product name. This is the AssemblyProduct name.
      * @type {string}
      * @memberof SystemInfo
