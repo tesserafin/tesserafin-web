@@ -55,4 +55,14 @@ describe('Utils: dateFnsLocale', () => {
             expect(localeWithSuffix.code).toEqual(expectedCode);
         });
     });
+
+    describe('Function: fetchLocale', () => {
+        it.each([...new Set(Object.values(dateFnsLocale.LOCALE_MAP))])(
+            'Should load the "%s" locale',
+            async (localeName) => {
+                const { code } = await dateFnsLocale.fetchLocale(localeName);
+                expect(code).toEqual(localeName);
+            }
+        );
+    });
 });
