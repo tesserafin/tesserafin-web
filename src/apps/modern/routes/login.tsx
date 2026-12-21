@@ -7,7 +7,6 @@ import { appHost } from 'components/apphost';
 import layoutManager from 'components/layoutManager';
 import Page from 'components/Page';
 import { AppFeature } from 'constants/appFeature';
-import globalize from 'lib/globalize';
 import ServerConnections from 'lib/serverConnections/ServerConnections';
 import type { AuthenticationResult } from 'lib/tesserafin-sdk/generated/models/authentication-result';
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
@@ -16,6 +15,7 @@ import Dashboard from 'utils/dashboard';
 
 import { LoginView, type LoginUser } from '../features/login/LoginView';
 import { QuickConnectPanel } from '../features/login/QuickConnectPanel';
+import { signInErrorMessage } from '../features/login/signInError';
 import { usePasskeySignIn } from '../features/login/usePasskeySignIn';
 import { useQuickConnectSignIn } from '../features/login/useQuickConnectSignIn';
 
@@ -53,13 +53,6 @@ const renderDisclaimer = (markdown: string) => {
     return holder.innerHTML;
 };
 
-const errorMessage = (error: unknown) => {
-    const status = (error as { status?: number } | undefined)?.status;
-    if (status === 401) return globalize.translate('MessageInvalidUser');
-    if (status === 403) return globalize.translate('MessageUnauthorizedUser');
-    return globalize.translate('MessageUnableToConnectToServer');
-};
-
 export const LoginPage = () => {
     const [searchParams] = useSearchParams();
     const serverId = searchParams.get('serverid');
@@ -87,7 +80,7 @@ export const LoginPage = () => {
 
     const quickConnect = useQuickConnectSignIn(client, onAuthenticated);
     const onPasskeyError = useCallback((failure: unknown) => {
-        setError(errorMessage(failure));
+        setError(signInErrorMessage(failure));
     }, []);
     const passkey = usePasskeySignIn(
         client,
@@ -192,7 +185,7 @@ export const LoginPage = () => {
                     if ((failure as { name?: string })?.name === 'AbortError') {
                         return;
                     }
-                    setError(errorMessage(failure));
+                    setError(signInErrorMessage(failure));
                 });
         },
         [client, onAuthenticated]
