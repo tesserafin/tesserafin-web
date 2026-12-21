@@ -69,7 +69,7 @@ export function LocalizationPreferences({
                         </span>
                         {appHost.supports(AppFeature.ExternalLinks) && (
                             <Link
-                                href='https://github.com/jellyfin/jellyfin'
+                                href='https://github.com/tesserafin/tesserafin-web'
                                 rel='noopener noreferrer'
                                 target='_blank'
                             >
