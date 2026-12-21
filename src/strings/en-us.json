@@ -1,6 +1,13 @@
 {
+    "ButtonContinue": "Continue",
+    "ButtonRefuse": "Refuse",
     "HidePassword": "Hide password",
+    "QuickConnectCodeGone": "This code has expired or was already used. Ask the device for a new one.",
+    "QuickConnectConfirmDevice": "Sign in {0} with {1} {2} to your account?",
     "QuickConnectExpiresIn": "Expires in {0}",
+    "QuickConnectQrLabel": "QR code to approve this sign-in from your phone",
+    "QuickConnectRefused": "Refused. That device stays signed out.",
+    "QuickConnectScanHelp": "Scan this code with a phone where you are already signed in, or enter the code below from Quick Connect in your profile menu.",
     "QuickConnectSignInHelp": "On a device where you are already signed in, open Quick Connect from your profile menu and enter this code.",
     "ShowPassword": "Show password",
     "Watchlist": "Watchlist",

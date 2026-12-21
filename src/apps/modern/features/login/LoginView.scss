@@ -177,6 +177,13 @@
     }
 }
 
+.rf-login-qc__qr {
+    display: block;
+    width: min(100%, 12rem);
+    aspect-ratio: 1;
+    border-radius: var(--rf-shape-radius-sm, 4px);
+}
+
 .rf-login-qc__code {
     font-family: var(--rf-typography-font-family-mono, monospace);
     font-size: var(--rf-typography-font-size-xxl, 2rem);
@@ -187,4 +194,9 @@
 .rf-login-qc__expiry {
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
     opacity: 0.85;
+}
+
+.rf-qc-approve__device {
+    font-size: var(--rf-typography-font-size-lg, 1.125rem);
+    font-weight: var(--rf-typography-font-weight-medium, 500);
 }

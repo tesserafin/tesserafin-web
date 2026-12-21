@@ -215,6 +215,7 @@ export const LoginPage = () => {
                             state={quickConnect.state}
                             onStart={quickConnect.start}
                             onCancel={quickConnect.cancel}
+                            serverAddress={client?.serverAddress()}
                         />
                     ) : undefined
                 }

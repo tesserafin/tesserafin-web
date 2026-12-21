@@ -68,7 +68,8 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
         type: AppType.Modern
     },
     { path: 'mypreferencesmenu', page: 'user/settings' },
-    { path: 'quickconnect', page: 'quickConnect' },
+    // Approve a Quick Connect code (web#374): modern on every layout.
+    { path: 'quickconnect', page: 'quickConnect', type: AppType.Modern },
     { path: 'search' },
     { path: 'tv', page: 'shows', type: AppType.Modern },
     { path: 'userprofile', page: 'user/userprofile' }
