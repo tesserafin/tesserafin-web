@@ -79,10 +79,6 @@
     font: inherit;
     cursor: pointer;
 
-    &:hover:not(:disabled) .rf-login__avatar {
-        filter: brightness(1.12);
-    }
-
     &:focus-visible {
         outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #00a4dc);
         outline-offset: var(--rf-focus-offset, 2px);
@@ -148,6 +144,11 @@
     .rf-login__user-name {
         text-align: start;
     }
+}
+
+// After every .rf-login__avatar rule, so the specificity order stays ascending.
+.rf-login__user:hover:not(:disabled) .rf-login__avatar {
+    filter: brightness(1.12);
 }
 
 .rf-login__error {
