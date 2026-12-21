@@ -11,6 +11,10 @@
  *     scoping rule).
  *   - `src/ui/tokens/<themeId>.ts` — the same tokens as a typed `TesserafinTokens` object
  *     (`src/ui/tokens/types.ts`), for MUI theme wiring.
+ *   - for a theme that declares `fonts`, `src/ui/tokens/<themeId>.fonts.css` — its `@font-face`
+ *     rules, kept apart from the tokens because televisions and `USE_SYSTEM_FONTS` builds skip web
+ *     fonts — and `src/ui/tokens/<themeId>.files.ts` — package path → bundled URL, so the Theme
+ *     Studio can put the files in a copy's package.
  *
  * This script is deterministic: given the same `theme.json`/`tokens.json` inputs, it produces
  * byte-identical output on every run (fixed key order, no timestamps, no environment-dependent
@@ -39,6 +43,9 @@ const REPO_ROOT = resolve(TESSERAFIN_DESIGN_DIR, '..');
 const THEMES_DIR = join(TESSERAFIN_DESIGN_DIR, 'themes');
 const SCHEMA_DIR = join(TESSERAFIN_DESIGN_DIR, 'schema');
 const OUTPUT_DIR = join(REPO_ROOT, 'src', 'ui', 'tokens');
+
+/** The theme every installation loads, whatever theme is active. */
+const DEFAULT_THEME_ID = 'official.classic';
 
 const COLOR_KEYS = [
     'background',
@@ -286,6 +293,57 @@ function generateCss(themeId, theme, tokens) {
     return `${blocks.join('\n')}\n`;
 }
 
+const generatedHeader = (themeId) => `/**
+ * GENERATED — do not edit by hand.
+ * Source: tesserafin-design/themes/${themeSlugFromId(themeId)}/theme.json
+ * Regenerate: npm run generate:tokens
+ */
+`;
+
+const packageUrl = (themeId, file) =>
+    `../../../tesserafin-design/themes/${themeSlugFromId(themeId)}/${file}`;
+
+/**
+ * An official theme's fonts keep their own family names: the files ship with the app, so there is
+ * nothing to isolate, and a theme based on this one finds the family wherever this one is loaded.
+ */
+function generateFontsCss(themeId, fonts) {
+    const faces = fonts.map((font) =>
+        [
+            '@font-face {',
+            `    font-family: "${font.family}";`,
+            `    font-style: ${font.style ?? 'normal'};`,
+            `    font-weight: ${font.weight ?? 400};`,
+            '    font-display: swap;',
+            `    src: url("${packageUrl(themeId, font.file)}")`,
+            '        format("woff2");',
+            ...(font.unicodeRange
+                ? ['    unicode-range:', `        ${font.unicodeRange};`]
+                : []),
+            '}'
+        ].join('\n')
+    );
+    return `${generatedHeader(themeId)}\n${faces.join('\n\n')}\n`;
+}
+
+function generateFilesTs(themeId, fonts) {
+    const imports = fonts.map(
+        (font, index) =>
+            `import file${index} from '${packageUrl(themeId, font.file)}';`
+    );
+    const entries = fonts.map(
+        (font, index) => `    '${font.file}': file${index}`
+    );
+    return `${generatedHeader(themeId)}${imports.join('\n')}
+
+const files: Readonly<Record<string, string>> = {
+${entries.join(',\n')}
+};
+
+export default files;
+`;
+}
+
 function jsonLiteral(value, indentLevel) {
     const pad = '    '.repeat(indentLevel);
     const childPad = '    '.repeat(indentLevel + 1);
@@ -401,6 +459,30 @@ function main() {
         writeFileSync(cssPath, generateCss(theme.id, theme, tokens));
         writeFileSync(tsPath, generateTs(theme.id, tokens));
 
+        const fonts = theme.fonts ?? [];
+        const missing = fonts.filter(
+            (font) => !existsSync(join(themeDir, font.file))
+        );
+        if (missing.length > 0) {
+            console.error(
+                `[generate:tokens] FAIL: ${dirName}/theme.json names missing files: ${missing.map((font) => font.file).join(', ')}`
+            );
+            process.exitCode = 1;
+            return;
+        }
+        if (fonts.length > 0) {
+            writeFileSync(
+                join(OUTPUT_DIR, `${theme.id}.fonts.css`),
+                generateFontsCss(theme.id, fonts)
+            );
+            // The default theme's fonts are always loaded, so a copy of it carries none.
+            if (theme.id !== DEFAULT_THEME_ID) {
+                writeFileSync(
+                    join(OUTPUT_DIR, `${theme.id}.files.ts`),
+                    generateFilesTs(theme.id, fonts)
+                );
+            }
+        }
         generated.push(theme.id);
         console.log(
             `[generate:tokens] OK: ${dirName} -> ${theme.id} (${cssPath.replace(REPO_ROOT + '/', '')}, ${tsPath.replace(REPO_ROOT + '/', '')})`

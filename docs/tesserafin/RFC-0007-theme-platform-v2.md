@@ -452,7 +452,7 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
    paths (the §4.5 pattern makes `https:`, `data:` and traversal unrepresentable). Files are
    identified by their bytes, never by name or declared type: PNG, JPEG, WebP, AVIF and WOFF2 only;
    SVG is refused until a sanitising boundary exists for it. A package holds only files its manifest
-   names. Limits: 1 MB an image, 512 KB a font, 24 files, 8 fonts, 4 MB in all. A local draft keeps
+   names. Limits: 1 MB an image, 512 KB a font, 24 files, 16 fonts, 4 MB in all. A local draft keeps
    its files in IndexedDB (re-sniffed on every load) and exports as **one JSON file** with the files
    inside as base64; an import is refused unless its files and manifest match exactly.
 2. **Asset roles.** Each bound role is exposed as a custom property holding a `blob:` URL the
@@ -461,8 +461,8 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
    `background-image: var(--rf-asset-backdrop)`; `url()` stays refused. The app reads `backdrop`
    behind every page and the two placeholders in `MediaCard`. `favicon` (browser chrome) and
    `loginBackdrop` (a protected surface) are refused by the Web renderer.
-3. **Fonts.** The manifest's universal `fonts` array declares family, weight, style and a WOFF2
-   file. The renderer registers each with the `FontFace` API straight from its bytes (no URL, no
+3. **Fonts.** The manifest's universal `fonts` array declares family, weight, style, an
+   optional `unicodeRange` (one face split into subset files) and a WOFF2 file. The renderer registers each with the `FontFace` API straight from its bytes (no URL, no
    request) under a name of the theme's own (`rft-<theme>-<family>`), and rewrites the declared
    family to it wherever the theme's typography tokens or CSS name it. Nothing is loaded for an
    inactive theme, and the app's own bundle never grows with a theme's fonts.
@@ -473,10 +473,23 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
 5. **Account themes** carry no package: display preferences hold 64 KB. The account copy keeps
    tokens, recipes, texts and CSS, and drops `assets` and `fonts`, so other devices degrade exactly
    as a renderer without packages does.
-6. **Next.** Official themes move their fonts from the app bundle into their own package under
-   `tesserafin-design/themes/<id>/`, bundled at build time and mounted through the same runtime.
-   Signing and distribution (#117, #118) stay separate and never gate local creation, import or
-   export.
+6. **Official themes** are packages too (2026-12-21). Their files and licences live in
+   `tesserafin-design/themes/<id>/fonts/`; `generate:tokens` turns the manifest's `fonts` into
+   `@font-face` rules (`ui/tokens/<id>.fonts.css`), loaded with the theme and skipped on televisions
+   and in `USE_SYSTEM_FONTS` builds. They keep their own family names: the files ship with the app,
+   so there is nothing to isolate. Figtree belongs to Classic, the default theme, and is declared
+   for every theme. Their CSS is their manifest's `source.css`, compiled by §7.2's compiler under a
+   scope that yields to a local or account theme. A Studio copy gets the same files and CSS in its
+   own package; a copy of Classic carries no font, since Figtree is always there.
+7. **Google Fonts, at authoring time only.** The Studio can download a face from a fixed list of
+   families, all under the SIL Open Font License, into the draft's package. It happens on an
+   explicit click, beside a notice that Google sees the author's IP address, without cookie or
+   referrer. This does not relax §6.1: applying, previewing, exporting or importing a theme makes no
+   request.
+8. **Start-up.** An applied local theme is restored on every page load by a chunk fetched only when
+   there is one.
+
+Signing and distribution (#117, #118) stay separate and never gate local creation, import or export.
 
 ---
 
@@ -489,6 +502,10 @@ only value changes are the three `focus` colours corrected in §6.4. Their `id`s
 user's saved theme preference is orphaned.
 
 `official.classic` 0.1.0 → 0.2.0; `official.glass` 1.0.0 → 1.1.0.
+
+**2026-12-21.** `official.cinema` 1.0.0 → 2.0.0: a darkened auditorium (burgundy, brass, Big Shoulders
+Display) replaces the black-and-red palette. `official.edition` 1.0.0 → 1.1.0: Newsreader headlines
+and a light mode, offered as its own entry (`official.edition.light`); dark stays the default.
 
 ### 8.2 Naming
 

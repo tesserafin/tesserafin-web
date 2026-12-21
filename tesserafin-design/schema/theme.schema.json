@@ -87,7 +87,7 @@
         },
         "fonts": {
             "type": "array",
-            "description": "Font files the theme ships (RFC-0007 §7.3). Each entry names a WOFF2 file in the package by its package-relative path, like an asset role. A renderer registers them under a name of its own, only for the active theme and never on a protected surface, and maps the declared family to it wherever the theme's typography tokens or CSS name it. At most eight entries; the package validator enforces the count and the file types.",
+            "description": "Font files the theme ships (RFC-0007 §7.3). Each entry names a WOFF2 file in the package by its package-relative path, like an asset role. A renderer registers them under a name of its own, only for the active theme and never on a protected surface, and maps the declared family to it wherever the theme's typography tokens or CSS name it. At most sixteen entries; the package validator enforces the count and the file types.",
             "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -98,8 +98,18 @@
                         "pattern": "^[A-Za-z][A-Za-z0-9 -]{0,39}$",
                         "description": "The family name the theme's tokens and CSS use, e.g. \"Newsreader\"."
                     },
-                    "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+                    "weight": {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 900
+                    },
                     "style": { "enum": ["normal", "italic"] },
+                    "unicodeRange": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "pattern": "^U\\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?(, U\\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?)*$",
+                        "description": "The code points this file covers, as in CSS. Lets one family, weight and style be split into subset files, each used only for the text it covers."
+                    },
                     "file": { "$ref": "#/$defs/assetPath" }
                 }
             }

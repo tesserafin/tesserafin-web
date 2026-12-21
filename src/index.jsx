@@ -139,11 +139,13 @@ function loadFonts() {
         debug('using default fonts');
         import('./styles/fonts.scss');
         import('./styles/fonts.noto.scss');
-        // Figtree, Tesserafin Classic's body face (#114). Loaded beside Noto rather than instead
-        // of it: Figtree is latin-only and the theme token names it FIRST in a stack that still
-        // ends in Noto Sans and its CJK siblings, so non-latin text is unaffected. `unicode-range`
-        // means a subset is fetched only when a glyph in that range is actually rendered.
-        import('./styles/fonts.figtree.scss');
+        // Figtree, Tesserafin Classic's body face (#114), from that theme's package. Loaded for
+        // every theme: Classic is the fallback, and Édition and Cinéma set body text in it too.
+        // Loaded beside Noto rather than instead of it: Figtree is latin-only and the theme token
+        // names it FIRST in a stack that still ends in Noto Sans and its CJK siblings, so
+        // non-latin text is unaffected. `unicode-range` means a subset is fetched only when a
+        // glyph in that range is actually rendered.
+        import('ui/tokens/official.classic.fonts.css');
     }
 }
 

@@ -11,7 +11,7 @@
  */
 
 [data-rf-theme="official.cinema"] {
-    --rf-typography-font-family-base: "Helvetica Neue", Arial, sans-serif;
+    --rf-typography-font-family-base: "Figtree", "Noto Sans", sans-serif;
     --rf-typography-font-family-mono: ui-monospace, monospace;
     --rf-typography-font-family-serif: Georgia, "Noto Serif", serif;
     --rf-typography-font-size-xs: 0.72rem;
@@ -61,26 +61,26 @@
     --rf-backdrop-filter-md: none;
     --rf-blur-lg: 0;
     --rf-backdrop-filter-lg: none;
-    --rf-color-background: #141414;
-    --rf-color-surface: #181818;
-    --rf-color-surface-variant: #292929;
-    --rf-color-text: #fff;
-    --rf-color-text-muted: #c8c8c8;
-    --rf-color-primary: #d81f3c;
-    --rf-color-on-primary: #fff;
-    --rf-color-accent: #ff5962;
-    --rf-color-error: #ff827d;
+    --rf-color-background: #0d0a0b;
+    --rf-color-surface: #1a1113;
+    --rf-color-surface-variant: #321820;
+    --rf-color-text: #f6efe6;
+    --rf-color-text-muted: #d3c5b4;
+    --rf-color-primary: #d4a24c;
+    --rf-color-on-primary: #1a0c0f;
+    --rf-color-accent: #e58a90;
+    --rf-color-error: #ff938a;
     --rf-color-warning: #f5b82e;
     --rf-color-success: #69dc96;
-    --rf-color-focus: #fff;
-    --rf-color-divider: rgba(255, 255, 255, 0.22);
+    --rf-color-focus: #ffd88a;
+    --rf-color-divider: rgba(246, 239, 230, 0.22);
     --rf-color-info: #6cb4ff;
-    --rf-color-on-accent: #141414;
+    --rf-color-on-accent: #1a0c0f;
     --rf-color-scrim: rgba(0, 0, 0, 0.85);
     --rf-color-progress-track: rgba(0, 0, 0, 0.4);
-    --rf-color-progress-fill: #d81f3c;
-    --rf-color-scrollbar-thumb: rgba(255, 255, 255, 0.24);
-    --rf-color-scrollbar-track: #141414;
+    --rf-color-progress-fill: #d4a24c;
+    --rf-color-scrollbar-thumb: rgba(246, 239, 230, 0.24);
+    --rf-color-scrollbar-track: #0d0a0b;
     --rf-color-osd-background: rgba(8, 8, 8, 0.85);
     --rf-color-osd-text: #fff;
 }

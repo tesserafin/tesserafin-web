@@ -95,6 +95,12 @@ describe('Theme Studio — the whole path', () => {
     });
 
     it('opens a saved Cinéma copy without changing the active theme', async () => {
+        // Cinéma ships a font: the copy reads it from the app's own files.
+        vi.stubGlobal(
+            'fetch',
+            async () =>
+                new Response(new Uint8Array([0x77, 0x4f, 0x46, 0x32, 1]))
+        );
         render();
         clickButtonLabelled('Copy Cinéma');
         expect(container.textContent).toContain('palette contrast checks pass');
@@ -103,7 +109,7 @@ describe('Theme Studio — the whole path', () => {
         clickButtonLabelled('Open My theme');
         // Opening reads the copy's files from IndexedDB first.
         await act(async () => {
-            await new Promise((resolve) => setTimeout(resolve, 0));
+            await new Promise((resolve) => setTimeout(resolve, 20));
         });
         expect(
             container

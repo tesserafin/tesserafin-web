@@ -98,7 +98,7 @@ test('Cinéma and Édition are selectable, persist, and render their own palette
     await signIn(page);
     const { User } = await (await auth).json();
     for (const [id, color, anchor] of [
-        ['official.cinema', '#d81f3c', 'fixed'],
+        ['official.cinema', '#d4a24c', 'fixed'],
         ['official.edition', '#ffc46b', 'sticky']
     ]) {
         await page.goto(

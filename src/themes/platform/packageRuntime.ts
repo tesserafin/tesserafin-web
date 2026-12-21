@@ -91,6 +91,9 @@ export function mountPackage(
                     {
                         weight: String(font.weight ?? 400),
                         style: font.style ?? 'normal',
+                        ...(font.unicodeRange
+                            ? { unicodeRange: font.unicodeRange }
+                            : {}),
                         display: 'swap'
                     }
                 );

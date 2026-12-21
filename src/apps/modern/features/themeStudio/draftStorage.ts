@@ -19,9 +19,14 @@ import {
 } from 'themes/platform/themePackage';
 
 import { parseDraft, serialiseDraft, type ThemeDraft } from './draftFormat';
+import { pruneFiles } from './draftState';
+import { withOfficialFiles } from './officialFiles';
 
 const DRAFT_KEY = 'tesserafin.themeStudio.draft';
 const APPLIED_KEY = 'tesserafin.themeStudio.applied';
+const APPLIED_MODE_KEY = 'tesserafin.themeStudio.appliedMode';
+
+type AppliedMode = 'light' | 'dark';
 
 function safeStorage(): Storage | null {
     try {
@@ -106,11 +111,15 @@ async function attachFiles(
                 files[path] = toPackageFile(path, file.bytes);
         }
     }
+    const usable = Object.fromEntries(
+        Object.entries(files).filter(([, file]) => !('message' in file))
+    ) as ThemePackageFiles;
     return {
         ...draft,
-        files: Object.fromEntries(
-            Object.entries(files).filter(([, file]) => !('message' in file))
-        ) as ThemePackageFiles
+        files: pruneFiles(
+            draft.manifest,
+            await withOfficialFiles(draft, usable)
+        )
     };
 }
 
@@ -129,11 +138,22 @@ export function clearDraft(): void {
 }
 
 export const loadAppliedDraft = () => read(APPLIED_KEY);
-export const saveAppliedDraft = (draft: ThemeDraft) =>
-    write(APPLIED_KEY, draft);
+export const saveAppliedDraft = (draft: ThemeDraft, mode: AppliedMode) => {
+    try {
+        safeStorage()?.setItem(APPLIED_MODE_KEY, mode);
+    } catch {
+        // Full storage: `write` below reports it.
+    }
+    return write(APPLIED_KEY, draft);
+};
+
+/** The mode the applied draft was applied in. */
+export const loadAppliedMode = (): AppliedMode =>
+    safeStorage()?.getItem(APPLIED_MODE_KEY) === 'light' ? 'light' : 'dark';
 
 export function clearAppliedDraft(): void {
     safeStorage()?.removeItem(APPLIED_KEY);
+    safeStorage()?.removeItem(APPLIED_MODE_KEY);
     void writeFiles(APPLIED_KEY, {});
 }
 
@@ -141,7 +161,9 @@ export function clearAppliedDraft(): void {
 const COPY_PREFIX = 'tesserafin.themeStudio.copy.';
 
 export function saveCopy(draft: ThemeDraft) {
-    if (!parseDraft(serialiseDraft(draft)).valid) return false;
+    // A copy saved before its files were read keeps none: opening it reads them again.
+    const deferFiles = !draft.files;
+    if (!parseDraft(serialiseDraft(draft), { deferFiles }).valid) return false;
     const key =
         COPY_PREFIX + Date.now() + '.' + Math.random().toString(36).slice(2);
     return write(key, draft);

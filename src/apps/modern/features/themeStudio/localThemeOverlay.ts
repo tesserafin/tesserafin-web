@@ -43,6 +43,7 @@ import { compileWebSource, localThemeScope } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
 import type { ThemeDraft } from './draftFormat';
+import { materialProperties, portablePalette } from './materialPalette';
 
 const STYLE_ELEMENT_ID = 'tesserafin-local-theme-overlay';
 
@@ -62,10 +63,27 @@ export function buildOverlayCss(
     draft: ThemeDraft,
     mode: 'light' | 'dark'
 ): string {
-    const declarations = Object.entries(toCustomProperties(draft.tokens, mode))
+    const declarations = Object.entries({
+        ...toCustomProperties(draft.tokens, mode),
+        ...materialOf(draft, mode)
+    })
         .map(([name, value]) => `    ${name}: ${value};`)
         .join('\n');
-    return `:root[${ROOT_ATTRIBUTE}="${draft.manifest.id}"] {\n${declarations}\n}\n${buildSourceCss(draft)}`;
+    // `:root` twice: the base theme's stylesheet may load after this one, and its mode tier
+    // (`[data-rf-theme][data-rf-mode]`) would win at equal specificity.
+    return `:root:root[${ROOT_ATTRIBUTE}="${draft.manifest.id}"] {\n${declarations}\n}\n${buildSourceCss(draft)}`;
+}
+
+/** Empty where colours cannot be resolved (no canvas): the base theme's then stay. */
+function materialOf(
+    draft: ThemeDraft,
+    mode: 'light' | 'dark'
+): Record<string, string> {
+    try {
+        return materialProperties(portablePalette(draft, mode));
+    } catch {
+        return {};
+    }
 }
 
 /**

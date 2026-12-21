@@ -78,6 +78,25 @@ const defaultComicsPlayerSettings = {
     pagesPerView: 1
 };
 
+/**
+ * Puts a theme applied from the Theme Studio back after a page load. Its code is only fetched when
+ * there is one, and never delays sign-in.
+ */
+function restoreLocalTheme() {
+    let applied = null;
+    try {
+        applied = window.localStorage.getItem('tesserafin.themeStudio.applied');
+    } catch {
+        // Storage can be disabled.
+    }
+    if (!applied) return;
+    import('apps/modern/features/themeStudio/restoreAppliedTheme')
+        .then(({ restoreAppliedTheme }) => restoreAppliedTheme())
+        .catch((err) => {
+            console.warn('[themes] could not restore the local theme', err);
+        });
+}
+
 export class UserSettings {
     /**
      * Bind UserSettings instance to user.
@@ -493,6 +512,7 @@ export class UserSettings {
     async refreshTheme() {
         const themes = this.themes;
         if (!themes) return;
+        restoreLocalTheme();
         const before = themes.effective;
         try {
             await themes.refresh();

@@ -45,7 +45,7 @@ export const PACKAGE_LIMITS = {
     fontBytes: 512 * 1024,
     totalBytes: 4 * 1024 * 1024,
     files: 24,
-    fonts: 8
+    fonts: 16
 } as const;
 
 /** The same pattern as the schema's `assetPath`: no scheme, no `//`, no traversal. */
@@ -166,7 +166,7 @@ export function validatePackage(
     }
     const faces = new Set<string>();
     fonts.forEach((font, index) => {
-        const face = `${font.family}|${font.weight ?? 400}|${font.style ?? 'normal'}`;
+        const face = `${font.family}|${font.weight ?? 400}|${font.style ?? 'normal'}|${font.unicodeRange ?? ''}`;
         if (faces.has(face)) {
             issues.push({
                 path: `$.fonts[${index}]`,

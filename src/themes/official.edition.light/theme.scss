@@ -1,0 +1,40 @@
+/*
+ * Tesserafin Édition, light mode: the legacy (non-`src/ui/`) CSS payload. `components/ThemeCss.tsx`
+ * links `themes/<id>/theme.css` by registry id, and this layer has no per-mode tier, so each mode
+ * needs its own file (see `official.glass.light/theme.scss`). Colours are the light group of
+ * `tesserafin-design/themes/edition/tokens.json`.
+ */
+
+@use '../_base/palette' as palette;
+@use '../_base/theme' with (
+    // Theme options
+    $dark: false,
+
+    // Color palette
+    $background-default: #f4efe4,
+    $background-paper: #fbf8f1,
+    $primary-main: #b03420,
+    $primary-contrastText: #fff,
+    $text-primary: #1b1a17,
+    $text-secondary: #5a5345,
+    $action-focus: #e9e1d1,
+    $action-hover: #efe9dc,
+    $divider: rgba(27, 26, 23, 0.18),
+    // Components
+    $appBar-defaultBg: #fbf8f1,
+    $appBar-transparentBg: rgba(251, 248, 241, 0.86),
+    $alert-infoFilledBg: #1d4f91,
+    $alert-infoFilledColor: #fff,
+    $button-inheritContainedBg: #e9e1d1,
+    $button-inheritContainedHoverBg: #ddd3bf
+);
+
+// Override the alpha picker selected colors, matching the other light-mode themes.
+.alphaPickerButton-selected {
+    background-color: var(--jf-palette-primary-main, palette.$primary-main);
+    color:
+        var(
+            --jf-palette-primary-contrastText,
+            palette.$primary-contrastText
+        );
+}

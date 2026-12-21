@@ -32,26 +32,26 @@ export const officialEditionTokens: TesserafinTokens = {
             osdText: '#fff'
         },
         light: {
-            background: '#faf5eb',
-            surface: '#fffdf8',
-            surfaceVariant: '#f0e8da',
-            text: '#211f1b',
-            textMuted: '#574e40',
-            primary: '#854409',
+            background: '#f4efe4',
+            surface: '#fbf8f1',
+            surfaceVariant: '#e9e1d1',
+            text: '#1b1a17',
+            textMuted: '#5a5345',
+            primary: '#b03420',
             onPrimary: '#fff',
-            accent: '#a1321b',
+            accent: '#8f3a12',
             error: '#b3261e',
             warning: '#8a5a00',
             success: '#0d7a76',
-            focus: '#703807',
-            divider: 'rgba(5, 14, 34, 0.16)',
+            focus: '#8c2413',
+            divider: 'rgba(27, 26, 23, 0.18)',
             info: '#1d4f91',
             onAccent: '#fff',
             scrim: 'rgba(0, 0, 0, 0.85)',
             progressTrack: 'rgba(0, 0, 0, 0.25)',
-            progressFill: '#854409',
-            scrollbarThumb: 'rgba(33, 31, 27, 0.24)',
-            scrollbarTrack: '#faf5eb',
+            progressFill: '#b03420',
+            scrollbarThumb: 'rgba(27, 26, 23, 0.24)',
+            scrollbarTrack: '#f4efe4',
             osdBackground: 'rgba(8, 8, 8, 0.85)',
             osdText: '#fff'
         }
@@ -60,7 +60,7 @@ export const officialEditionTokens: TesserafinTokens = {
         fontFamily: {
             base: '"Figtree", "Noto Sans", sans-serif',
             mono: 'ui-monospace, monospace',
-            serif: 'Georgia, "Noto Serif", serif'
+            serif: '"Newsreader", Georgia, serif'
         },
         fontSize: {
             xs: '0.72rem',

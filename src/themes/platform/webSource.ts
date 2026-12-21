@@ -323,6 +323,14 @@ export function localThemeScope(themeId: string): string | null {
     return `:root[data-rf-local-theme="${themeId}"]:not([${PROTECTED_ATTRIBUTE}])`;
 }
 
+/**
+ * The scope of an official theme's own CSS. Off as soon as a local or account theme covers it: a
+ * copy carries its own CSS, and the two must not add up.
+ */
+export function officialThemeScope(themeId: string): string {
+    return `:root[data-rf-theme="${themeId}"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([${PROTECTED_ATTRIBUTE}])`;
+}
+
 /** The scope of the account theme, which only applies when no local draft is applied. */
 export const ACCOUNT_THEME_SCOPE = `:root[data-rf-theme]:not([data-rf-local-theme])[data-rf-account-theme]:not([${PROTECTED_ATTRIBUTE}])`;
 

@@ -598,6 +598,8 @@ export interface ThemeFont {
     family: string;
     weight?: number;
     style?: 'normal' | 'italic';
+    /** The code points the file covers, as in CSS. Splits one face into subset files. */
+    unicodeRange?: string;
     /** Package-relative path to a WOFF2 file. */
     file: string;
 }

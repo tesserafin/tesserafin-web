@@ -107,9 +107,8 @@ export function useThemeStudio(mode: 'light' | 'dark') {
     }, [needsFiles]);
 
     useEffect(() => {
-        // Not before its files are back: saving then would not lose them (`undefined` writes no
-        // files), but there is nothing new to save either.
-        if (!draft?.files) return;
+        // Before its files are read, only its text is written (`draftStorage.ts`).
+        if (!draft) return;
         setPersistenceFailed(!saveDraft(draft));
     }, [draft]);
 
@@ -179,7 +178,7 @@ export function useThemeStudio(mode: 'light' | 'dark') {
          */
         if (resolution && !resolution.activatable) return false;
         applyLocalThemeOverlay(draft, mode);
-        saveAppliedDraft(draft);
+        saveAppliedDraft(draft, mode);
         setAppliedThemeId(draft.manifest.id);
         return true;
     }, [draft, issues, mode, resolution]);

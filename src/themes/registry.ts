@@ -102,9 +102,24 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
             ).default
     },
     {
+        id: 'official.edition.light',
+        name: 'Tesserafin Édition Light',
+        color: '#f4efe4',
+        defaultMode: 'light',
+        // The light tier of the entry above, like `official.glass.light` below.
+        tokenThemeId: 'official.edition',
+        builtin: true,
+        loadColorScheme: async () =>
+            (
+                await import(
+                    /* webpackChunkName: "theme-colorscheme-official-edition" */ './official.edition'
+                )
+            ).light
+    },
+    {
         id: 'official.cinema',
         name: 'Cinéma',
-        color: '#141414',
+        color: '#0d0a0b',
         defaultMode: 'dark',
         builtin: true,
         loadColorScheme: async () =>

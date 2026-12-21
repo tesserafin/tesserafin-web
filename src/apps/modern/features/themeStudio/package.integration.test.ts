@@ -22,8 +22,8 @@ const file = (data: Uint8Array): ThemePackageFile => {
 };
 
 function freshDraft() {
-    const source = getOfficialSource('official.classic');
-    if (!source) throw new Error('official.classic missing');
+    const source = getOfficialSource('official.glass');
+    if (!source) throw new Error('official.glass missing');
     return createDraft(source, 'Packaged', 'Someone');
 }
 
@@ -35,9 +35,10 @@ function withPackage() {
         file: file(PNG)
     }) as typeof history;
     history = draftReducer(history, {
-        type: 'add-font',
-        font: { family: 'Newsreader', weight: 600 },
-        file: file(WOFF2)
+        type: 'add-fonts',
+        fonts: [
+            { font: { family: 'Newsreader', weight: 600 }, file: file(WOFF2) }
+        ]
     }) as typeof history;
     return history;
 }

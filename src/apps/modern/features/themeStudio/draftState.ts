@@ -28,6 +28,9 @@ import type {
 } from 'themes/platform';
 import type { ThemeAssetRole, ThemeFont } from 'themes/platform/contract';
 
+/** The theme every installation loads, whatever theme is active. */
+const DEFAULT_THEME_ID = 'official.classic';
+
 /** Namespace every locally-authored theme lives in. Never `official.*`. */
 export const LOCAL_THEME_NAMESPACE = 'local';
 
@@ -56,8 +59,17 @@ export function createDraft(
             .replace(/^-+|-+$/g, '')
             .slice(0, 40) || 'draft';
 
+    // The default theme's fonts are loaded whatever theme is active, so a copy of it carries none
+    // and its stacks still find them. Any other source's fonts belong in the copy's package.
+    const { fonts, ...sourceManifest } = source.manifest;
+    const carriesFonts =
+        source.id !== DEFAULT_THEME_ID && Boolean(fonts?.length);
+    const base = carriesFonts
+        ? source.manifest
+        : withPackageCapability(sourceManifest, 'assets.fonts', false);
+
     const manifest: ThemeManifest = {
-        ...source.manifest,
+        ...base,
         id: `${LOCAL_THEME_NAMESPACE}.${slug}`,
         version: '0.1.0',
         name,
@@ -83,7 +95,8 @@ export function createDraft(
         // Structural copy of the frozen official tokens. Every later edit replaces a branch rather
         // than writing into one, so the frozen source is never reached by an assignment.
         tokens: { ...source.tokens },
-        files: {}
+        // A source that ships files: they are read once the draft exists (`officialFiles.ts`).
+        ...(carriesFonts ? {} : { files: {} })
     };
 }
 
@@ -102,11 +115,7 @@ export type DraftAction =
     | { type: 'set-source-css'; css: string }
     | { type: 'set-name'; name: string }
     | { type: 'set-asset'; role: ThemeAssetRole; file: ThemePackageFile | null }
-    | {
-          type: 'add-font';
-          font: Omit<ThemeFont, 'file'>;
-          file: ThemePackageFile;
-      }
+    | { type: 'add-fonts'; fonts: readonly FontUpload[] }
     | { type: 'remove-font'; index: number }
     /** Files loaded from storage after the draft: not an edit, so not in the history. */
     | { type: 'attach-files'; files: ThemePackageFiles }
@@ -187,11 +196,8 @@ export function draftReducer(
                 withAsset(history.present, action.role, action.file)
             );
 
-        case 'add-font':
-            return commit(
-                history,
-                withFont(history.present, action.font, action.file)
-            );
+        case 'add-fonts':
+            return commit(history, withFonts(history.present, action.fonts));
 
         case 'remove-font':
             return commit(history, withoutFont(history.present, action.index));
@@ -320,8 +326,18 @@ export function withSourceCss(
 export const assetFilePath = (role: ThemeAssetRole, file: ThemePackageFile) =>
     `assets/${role}.${EXTENSION[file.mime]}`;
 
-export const fontFilePath = (font: Omit<ThemeFont, 'file'>) =>
-    `fonts/${font.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${font.weight ?? 400}${font.style === 'italic' ? '-italic' : ''}.woff2`;
+/** A font file and what it is, before it has a place in the package. */
+export interface FontUpload {
+    font: Omit<ThemeFont, 'file'>;
+    file: ThemePackageFile;
+}
+
+/** `part` tells apart the subset files of one face. */
+export const fontFilePath = (font: Omit<ThemeFont, 'file'>, part = 0) =>
+    `fonts/${font.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${font.weight ?? 400}${font.style === 'italic' ? '-italic' : ''}${part ? `-${part + 1}` : ''}.woff2`;
+
+const faceOf = (font: Omit<ThemeFont, 'file'>) =>
+    `${font.family}|${font.weight ?? 400}|${font.style ?? 'normal'}`;
 
 /** Keeps a package capability declared (as optional) exactly while the manifest uses it. */
 function withPackageCapability(
@@ -347,7 +363,7 @@ function withPackageCapability(
 }
 
 /** Only the files the manifest still names: a package never carries an unused file. */
-function pruneFiles(
+export function pruneFiles(
     manifest: ThemeManifest,
     files: ThemePackageFiles
 ): ThemePackageFiles {
@@ -385,20 +401,27 @@ function withAsset(
     return { ...draft, manifest, files: pruneFiles(manifest, files) };
 }
 
-function withFont(
+/** Adds fonts as one edit. A face the theme already has is replaced, with all its subset files. */
+function withFonts(
     draft: ThemeDraft,
-    font: Omit<ThemeFont, 'file'>,
-    file: ThemePackageFile
+    uploads: readonly FontUpload[]
 ): ThemeDraft {
-    const path = fontFilePath(font);
-    const declared: ThemeFont = { ...font, file: path };
-    const same = (other: ThemeFont) =>
-        other.family === font.family &&
-        (other.weight ?? 400) === (font.weight ?? 400) &&
-        (other.style ?? 'normal') === (font.style ?? 'normal');
+    if (uploads.length === 0) return draft;
+    const replaced = new Set(uploads.map(({ font }) => faceOf(font)));
+    const parts = new Map<string, number>();
+    const added: Record<string, ThemePackageFile> = {};
+    const declared = uploads.map(({ font, file }): ThemeFont => {
+        const part = parts.get(faceOf(font)) ?? 0;
+        parts.set(faceOf(font), part + 1);
+        const path = fontFilePath(font, part);
+        added[path] = { ...file, path };
+        return { ...font, file: path };
+    });
     const fonts = [
-        ...(draft.manifest.fonts ?? []).filter((f) => !same(f)),
-        declared
+        ...(draft.manifest.fonts ?? []).filter(
+            (font) => !replaced.has(faceOf(font))
+        ),
+        ...declared
     ];
     const manifest = withPackageCapability(
         { ...draft.manifest, fonts },
@@ -408,15 +431,17 @@ function withFont(
     return {
         ...draft,
         manifest,
-        files: pruneFiles(manifest, {
-            ...draft.files,
-            [path]: { ...file, path }
-        })
+        files: pruneFiles(manifest, { ...draft.files, ...added })
     };
 }
 
+/** Removes the face at `index`, with all its subset files. */
 function withoutFont(draft: ThemeDraft, index: number): ThemeDraft {
-    const fonts = (draft.manifest.fonts ?? []).filter((_, i) => i !== index);
+    const removed = draft.manifest.fonts?.[index];
+    if (!removed) return draft;
+    const fonts = (draft.manifest.fonts ?? []).filter(
+        (font) => faceOf(font) !== faceOf(removed)
+    );
     const { fonts: _fonts, ...rest } = draft.manifest;
     const manifest = withPackageCapability(
         fonts.length > 0 ? { ...rest, fonts } : rest,

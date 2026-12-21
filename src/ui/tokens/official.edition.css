@@ -13,7 +13,7 @@
 [data-rf-theme="official.edition"] {
     --rf-typography-font-family-base: "Figtree", "Noto Sans", sans-serif;
     --rf-typography-font-family-mono: ui-monospace, monospace;
-    --rf-typography-font-family-serif: Georgia, "Noto Serif", serif;
+    --rf-typography-font-family-serif: "Newsreader", Georgia, serif;
     --rf-typography-font-size-xs: 0.72rem;
     --rf-typography-font-size-sm: 0.82rem;
     --rf-typography-font-size-md: 1rem;
@@ -81,6 +81,31 @@
     --rf-color-progress-fill: #ffc46b;
     --rf-color-scrollbar-thumb: rgba(255, 246, 229, 0.24);
     --rf-color-scrollbar-track: #171613;
+    --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    --rf-color-osd-text: #fff;
+}
+
+[data-rf-theme="official.edition"][data-rf-mode="light"] {
+    --rf-color-background: #f4efe4;
+    --rf-color-surface: #fbf8f1;
+    --rf-color-surface-variant: #e9e1d1;
+    --rf-color-text: #1b1a17;
+    --rf-color-text-muted: #5a5345;
+    --rf-color-primary: #b03420;
+    --rf-color-on-primary: #fff;
+    --rf-color-accent: #8f3a12;
+    --rf-color-error: #b3261e;
+    --rf-color-warning: #8a5a00;
+    --rf-color-success: #0d7a76;
+    --rf-color-focus: #8c2413;
+    --rf-color-divider: rgba(27, 26, 23, 0.18);
+    --rf-color-info: #1d4f91;
+    --rf-color-on-accent: #fff;
+    --rf-color-scrim: rgba(0, 0, 0, 0.85);
+    --rf-color-progress-track: rgba(0, 0, 0, 0.25);
+    --rf-color-progress-fill: #b03420;
+    --rf-color-scrollbar-thumb: rgba(27, 26, 23, 0.24);
+    --rf-color-scrollbar-track: #f4efe4;
     --rf-color-osd-background: rgba(8, 8, 8, 0.85);
     --rf-color-osd-text: #fff;
 }

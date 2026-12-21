@@ -20,6 +20,9 @@ import {
     toPackageFile
 } from 'themes/platform/themePackage';
 
+import type { FontUpload } from '../draftState';
+import { GoogleFontPicker } from './GoogleFontPicker';
+
 const ROLE_LABELS: Record<ThemeAssetRole, string> = {
     logo: 'Logo',
     wordmark: 'Wordmark',
@@ -56,14 +59,23 @@ async function readPicked(
 export const PackageEditor: FC<{
     manifest: ThemeManifest;
     onAsset: (role: ThemeAssetRole, file: ThemePackageFile | null) => void;
-    onAddFont: (font: Omit<ThemeFont, 'file'>, file: ThemePackageFile) => void;
+    onAddFonts: (fonts: readonly FontUpload[]) => void;
     onRemoveFont: (index: number) => void;
-}> = ({ manifest, onAsset, onAddFont, onRemoveFont }) => {
+}> = ({ manifest, onAsset, onAddFonts, onRemoveFont }) => {
     const [error, setError] = useState<string | null>(null);
     const [family, setFamily] = useState('');
     const [weight, setWeight] = useState(400);
     const [style, setStyle] = useState<'normal' | 'italic'>('normal');
     const fonts = manifest.fonts ?? [];
+    // One row per face: its subset files are added and removed together.
+    const faces = fonts
+        .map((font, index) => ({ font, index }))
+        .filter(
+            ({ font, index }) =>
+                fonts.findIndex(
+                    (other) => describeFont(other) === describeFont(font)
+                ) === index
+        );
     const familyValid = FAMILY_PATTERN.test(family);
 
     return (
@@ -152,7 +164,7 @@ export const PackageEditor: FC<{
                 in the theme CSS. Keep a fallback after it: where the theme font
                 does not apply, the next family in the stack does.
             </Typography>
-            {fonts.map((font, index) => (
+            {faces.map(({ font, index }) => (
                 <Stack
                     key={font.file}
                     direction='row'
@@ -170,8 +182,9 @@ export const PackageEditor: FC<{
             {fonts.length < PACKAGE_LIMITS.fonts && (
                 <Stack
                     direction='row'
+                    useFlexGap
                     spacing={1}
-                    sx={{ alignItems: 'flex-start' }}
+                    sx={{ alignItems: 'flex-start', flexWrap: 'wrap' }}
                 >
                     <TextField
                         size='small'
@@ -189,6 +202,7 @@ export const PackageEditor: FC<{
                         select
                         size='small'
                         label='Weight'
+                        sx={{ minWidth: '6rem' }}
                         value={weight}
                         onChange={(event) =>
                             setWeight(Number(event.target.value))
@@ -204,6 +218,7 @@ export const PackageEditor: FC<{
                         select
                         size='small'
                         label='Style'
+                        sx={{ minWidth: '7rem' }}
                         value={style}
                         onChange={(event) =>
                             setStyle(event.target.value as 'normal' | 'italic')
@@ -235,12 +250,17 @@ export const PackageEditor: FC<{
                                     );
                                 }
                                 setError(null);
-                                onAddFont({ family, weight, style }, file);
+                                onAddFonts([
+                                    { font: { family, weight, style }, file }
+                                ]);
                                 setFamily('');
                             }}
                         />
                     </Button>
                 </Stack>
+            )}
+            {fonts.length < PACKAGE_LIMITS.fonts && (
+                <GoogleFontPicker onAddFonts={onAddFonts} onError={setError} />
             )}
         </Stack>
     );

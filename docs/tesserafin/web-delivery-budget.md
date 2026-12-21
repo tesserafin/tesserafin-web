@@ -106,7 +106,7 @@ That is **18.3 %** of the initial delivery it was standing in for.
 | `./styles/fonts.noto.scss` | 1 020 179 | 91 175 |
 | `./components/nowPlayingBar/nowPlayingBar` | 62 802 | 15 089 |
 | `./components/notifications/notifications` | 3 667 | 1 319 |
-| `./styles/fonts.figtree.scss` | 2 388 | 474 |
+| `./styles/fonts.figtree.scss` (now `ui/tokens/official.classic.fonts.css`) | 2 388 | 474 |
 | `./components/playback/volumeosd` | 2 311 | 878 |
 | `./components/playback/playbackorientation` | 855 | 355 |
 | `./components/playback/remotecontrolautoplay` | 673 | 356 |

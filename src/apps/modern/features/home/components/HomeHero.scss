@@ -3,8 +3,8 @@
  *
  * Only `--rf-*` custom properties with static fallbacks, like every other `src/ui`-era stylesheet:
  * no historical Jellyfin class, no id selector, no generated MUI class. A theme reaches this
- * section through its tokens and through the recipe, never through a selector — `renderers.web
- * .source.kind` is `"none"`, so no theme can author CSS at all.
+ * section through its tokens, the recipe, and its own CSS on the `home-hero` slot (RFC-0007 §7),
+ * never through these class names.
  */
 
 .rf-home-hero {
@@ -37,6 +37,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--rf-spacing-xs, 4px);
+    box-sizing: border-box;
     width: 100%;
     padding: var(--rf-spacing-lg, 24px);
 

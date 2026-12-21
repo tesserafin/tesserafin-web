@@ -13,6 +13,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useCallback, useRef, useState } from 'react';
 
+import { getThemeEntry } from 'themes/registry';
 import { packageStudio } from '../accountStudio';
 import { ComponentPicker, StudioLayout } from './ComponentPicker';
 import { ContrastReport } from './ContrastReport';
@@ -112,8 +113,8 @@ export const ThemeStudio: FC<{
         try {
             const base = state.draft.basedOn.id;
             await onPublish(
-                base === 'official.glass' && mode === 'light'
-                    ? 'official.glass.light'
+                mode === 'light' && getThemeEntry(`${base}.light`)
+                    ? `${base}.light`
                     : base,
                 packageStudio(state.draft, mode)
             );
@@ -500,8 +501,8 @@ export const ThemeStudio: FC<{
                                 onAsset={(role, file) =>
                                     dispatch({ type: 'set-asset', role, file })
                                 }
-                                onAddFont={(font, file) =>
-                                    dispatch({ type: 'add-font', font, file })
+                                onAddFonts={(fonts) =>
+                                    dispatch({ type: 'add-fonts', fonts })
                                 }
                                 onRemoveFont={(index) =>
                                     dispatch({ type: 'remove-font', index })
