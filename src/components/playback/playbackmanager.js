@@ -1683,6 +1683,13 @@ export class PlaybackManager {
 
             const playerData = getPlayerData(player);
 
+            // A session's progressive stream starts at its transcoding offset and holds only
+            // what follows it: the element cannot seek the item. A seek re-plans the session at
+            // the new position (replanSessionOwnedStream), which the server cuts the stream at.
+            if (isSessionProgressiveStream(playerData.streamInfo)) {
+                return false;
+            }
+
             const currentSrc = (playerData.streamInfo.url || '').toLowerCase();
 
             if (currentSrc.indexOf('.m3u8') !== -1) {
@@ -3039,6 +3046,15 @@ export class PlaybackManager {
          */
         function isSessionOwnedStream(streamInfo) {
             return streamInfo?.executionDecision?.sessionOwned === true;
+        }
+
+        /** Whether what the player holds is its session's progressive (HTTP) remux or transcode. */
+        function isSessionProgressiveStream(streamInfo) {
+            return (
+                isSessionOwnedStream(streamInfo) &&
+                streamInfo.executionDecision.playMethod === 'Transcode' &&
+                streamInfo.executionDecision.protocol === 'Http'
+            );
         }
 
         /** Releases the session and its output. */
