@@ -4,6 +4,8 @@
  * Regenerate: npm run generate:tokens
  */
 
+/* stylelint-disable @stylistic/value-list-comma-newline-after, @stylistic/declaration-colon-newline-after, @stylistic/declaration-colon-space-after */
+
 @font-face {
     font-family: "Newsreader";
     font-style: normal;
