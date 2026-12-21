@@ -556,3 +556,27 @@ a[data-role="button"],
         color: var(--jf-palette-primary-main, $primary-main);
     }
 }
+
+// `surface.scrollbar` (theme lot 2): `thin` is the rule above; `native` hands the bar back to the
+// platform; `hidden` removes it while the content keeps scrolling.
+:root[data-rf-surface-scrollbar='native'] * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+}
+
+:root[data-rf-surface-scrollbar='hidden'] * {
+    scrollbar-width: none;
+}
+
+:root[data-rf-surface-scrollbar='hidden'] ::-webkit-scrollbar {
+    display: none;
+}
+
+// `surface.buttons` (theme lot 2): text buttons only; icon buttons stay round.
+:root[data-rf-surface-buttons='pill'] :is(.MuiButton-root, .emby-button:not(.paper-icon-button-light)) {
+    border-radius: var(--rf-shape-radius-full, 999px);
+}
+
+:root[data-rf-surface-buttons='square'] :is(.MuiButton-root, .emby-button:not(.paper-icon-button-light)) {
+    border-radius: 0;
+}

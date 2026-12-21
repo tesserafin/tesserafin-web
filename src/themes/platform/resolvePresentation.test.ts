@@ -178,3 +178,52 @@ describe('resolvePresentation — required capabilities', () => {
         expect(activatable).toBe(true);
     });
 });
+
+describe('resolvePresentation — card and surface recipes (lot 2)', () => {
+    it('keeps every published card and surface value', () => {
+        const { presentation } = resolvePresentation({
+            presentation: {
+                surface: { scrollbar: 'hidden', buttons: 'pill' },
+                mediaCard: {
+                    corners: 'large',
+                    shadow: 'level2',
+                    border: 'hairline',
+                    progressPosition: 'top',
+                    badges: 'hidden'
+                }
+            }
+        });
+        expect(presentation.surface).toMatchObject({
+            scrollbar: 'hidden',
+            buttons: 'pill'
+        });
+        expect(presentation.mediaCard).toMatchObject({
+            corners: 'large',
+            shadow: 'level2',
+            border: 'hairline',
+            progressPosition: 'top',
+            badges: 'hidden'
+        });
+    });
+
+    it('drops an unknown value and keeps the default, key by key', () => {
+        const { presentation } = resolvePresentation({
+            presentation: {
+                surface: { buttons: 'blob', variant: 'glass' },
+                mediaCard: {
+                    corners: 'wavy',
+                    hoverEffect: 'spin',
+                    shadow: 'level1'
+                }
+            } as unknown as ThemeManifest['presentation']
+        });
+        const defaults = PLATFORM_DEFAULT_PRESENTATION;
+        expect(presentation.surface.buttons).toBe(defaults.surface.buttons);
+        expect(presentation.surface.variant).toBe('glass');
+        expect(presentation.mediaCard.corners).toBe(defaults.mediaCard.corners);
+        expect(presentation.mediaCard.hoverEffect).toBe(
+            defaults.mediaCard.hoverEffect
+        );
+        expect(presentation.mediaCard.shadow).toBe('level1');
+    });
+});

@@ -115,7 +115,12 @@ export const MediaCard: FC<MediaCardProps> = ({
      */
     const presentationAttrs = {
         'data-rf-hover': presentation.mediaCard.hoverEffect,
-        'data-rf-title-placement': presentation.mediaCard.titlePlacement
+        'data-rf-title-placement': presentation.mediaCard.titlePlacement,
+        'data-rf-corners': presentation.mediaCard.corners,
+        'data-rf-shadow': presentation.mediaCard.shadow,
+        'data-rf-border': presentation.mediaCard.border,
+        'data-rf-progress-position': presentation.mediaCard.progressPosition,
+        'data-rf-badges': presentation.mediaCard.badges
     };
 
     const imageContent = (

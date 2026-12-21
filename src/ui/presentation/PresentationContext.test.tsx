@@ -278,6 +278,8 @@ describe('document surface binding (#145)', () => {
         html.removeAttribute('data-rf-surface-variant');
         html.removeAttribute('data-rf-surface-border');
         html.removeAttribute('data-rf-surface-elevation');
+        html.removeAttribute('data-rf-surface-scrollbar');
+        html.removeAttribute('data-rf-surface-buttons');
     });
 
     it('projects the resolved surface of each official theme onto <html>', () => {
@@ -306,9 +308,12 @@ describe('document surface binding (#145)', () => {
         act(() => {
             root.render(<PresentationProvider themeId='blueradiance' />);
         });
-        expect(surfaceAttributes()).toEqual(
-            PLATFORM_DEFAULT_PRESENTATION.surface
-        );
+        const { variant, border, elevation, scrollbar, buttons } =
+            PLATFORM_DEFAULT_PRESENTATION.surface;
+        expect(surfaceAttributes()).toEqual({ variant, border, elevation });
+        // Every surface key reaches <html>, the lot-2 keys included.
+        expect(html.getAttribute('data-rf-surface-scrollbar')).toBe(scrollbar);
+        expect(html.getAttribute('data-rf-surface-buttons')).toBe(buttons);
 
         act(() => {
             saveAppliedPresentation({ surface: { variant: 'glass' } });
@@ -336,6 +341,7 @@ describe('document surface binding (#145)', () => {
             presentation: {
                 ...PLATFORM_DEFAULT_PRESENTATION,
                 surface: {
+                    ...PLATFORM_DEFAULT_PRESENTATION.surface,
                     variant: 'glass' as const,
                     border: 'hairline' as const,
                     elevation: 'level3' as const

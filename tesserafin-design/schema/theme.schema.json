@@ -338,6 +338,14 @@
                 "border": { "enum": ["none", "hairline"] },
                 "elevation": {
                     "enum": ["level0", "level1", "level2", "level3"]
+                },
+                "scrollbar": {
+                    "description": "Scrollbars across the app: `thin` (the default), `hidden` (content still scrolls) or the platform's `native` bar.",
+                    "enum": ["thin", "hidden", "native"]
+                },
+                "buttons": {
+                    "description": "Corner shape of text buttons: `rounded` follows the radius tokens, `pill` is fully round, `square` has no radius.",
+                    "enum": ["rounded", "pill", "square"]
                 }
             }
         },
@@ -353,6 +361,20 @@
                 "titleLines": {
                     "description": "Lines a card title may take before it is cut. The theme's default: a call site that states its own keeps it, and an overlay title never takes fewer than two.",
                     "enum": [1, 2, 3]
+                },
+                "corners": {
+                    "description": "Card corner radius: `theme` is the md radius token; `small` and `large` pick the sm/lg tokens; `none` is square.",
+                    "enum": ["theme", "none", "small", "large"]
+                },
+                "shadow": {
+                    "description": "Elevation token a card rests on. Hover keeps the hover effect.",
+                    "enum": ["none", "level1", "level2", "level3"]
+                },
+                "border": { "enum": ["none", "hairline"] },
+                "progressPosition": { "enum": ["bottom", "top"] },
+                "badges": {
+                    "description": "The watched mark and unwatched count over the artwork. `hidden` removes them visually; the card's accessible name still says it.",
+                    "enum": ["visible", "hidden"]
                 }
             }
         },

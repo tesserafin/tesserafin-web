@@ -120,10 +120,25 @@ export type ThemeAssetRole =
     | 'placeholderPoster'
     | 'placeholderBackdrop';
 
+export const SURFACE_VARIANTS = ['opaque', 'glass'] as const;
+export const SURFACE_BORDERS = ['none', 'hairline'] as const;
+export const SURFACE_ELEVATIONS = [
+    'level0',
+    'level1',
+    'level2',
+    'level3'
+] as const;
+/** Scrollbars across the app; `hidden` keeps content scrollable. */
+export const SURFACE_SCROLLBARS = ['thin', 'hidden', 'native'] as const;
+/** Corner shape of text buttons. */
+export const SURFACE_BUTTONS = ['rounded', 'pill', 'square'] as const;
+
 export interface SurfacePresentation {
-    variant?: 'glass' | 'opaque';
-    border?: 'none' | 'hairline';
-    elevation?: 'level0' | 'level1' | 'level2' | 'level3';
+    variant?: (typeof SURFACE_VARIANTS)[number];
+    border?: (typeof SURFACE_BORDERS)[number];
+    elevation?: (typeof SURFACE_ELEVATIONS)[number];
+    scrollbar?: (typeof SURFACE_SCROLLBARS)[number];
+    buttons?: (typeof SURFACE_BUTTONS)[number];
 }
 
 /**
@@ -135,12 +150,34 @@ export const MEDIA_CARD_TITLE_LINES = [1, 2, 3] as const;
 
 export type MediaCardTitleLines = (typeof MEDIA_CARD_TITLE_LINES)[number];
 
+export const MEDIA_CARD_ASPECTS = ['poster', 'backdrop', 'square'] as const;
+export const MEDIA_CARD_TITLE_PLACEMENTS = ['below', 'overlay'] as const;
+export const MEDIA_CARD_HOVER_EFFECTS = ['none', 'lift', 'zoom'] as const;
+export const MEDIA_CARD_PROGRESS_STYLES = ['bar', 'none'] as const;
+/** `theme` is the md radius token; `small`/`large` pick sm/lg; `none` is square. */
+export const MEDIA_CARD_CORNERS = ['theme', 'none', 'small', 'large'] as const;
+export const MEDIA_CARD_SHADOWS = [
+    'none',
+    'level1',
+    'level2',
+    'level3'
+] as const;
+export const MEDIA_CARD_BORDERS = ['none', 'hairline'] as const;
+export const MEDIA_CARD_PROGRESS_POSITIONS = ['bottom', 'top'] as const;
+/** The watched mark and unwatched count; `hidden` keeps them in the accessible name. */
+export const MEDIA_CARD_BADGES = ['visible', 'hidden'] as const;
+
 export interface MediaCardPresentation {
-    imageAspect?: 'poster' | 'backdrop' | 'square';
-    titlePlacement?: 'below' | 'overlay';
-    hoverEffect?: 'none' | 'lift' | 'zoom';
-    progressStyle?: 'bar' | 'none';
+    imageAspect?: (typeof MEDIA_CARD_ASPECTS)[number];
+    titlePlacement?: (typeof MEDIA_CARD_TITLE_PLACEMENTS)[number];
+    hoverEffect?: (typeof MEDIA_CARD_HOVER_EFFECTS)[number];
+    progressStyle?: (typeof MEDIA_CARD_PROGRESS_STYLES)[number];
     titleLines?: MediaCardTitleLines;
+    corners?: (typeof MEDIA_CARD_CORNERS)[number];
+    shadow?: (typeof MEDIA_CARD_SHADOWS)[number];
+    border?: (typeof MEDIA_CARD_BORDERS)[number];
+    progressPosition?: (typeof MEDIA_CARD_PROGRESS_POSITIONS)[number];
+    badges?: (typeof MEDIA_CARD_BADGES)[number];
 }
 
 /**

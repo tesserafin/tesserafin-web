@@ -44,7 +44,21 @@ import {
     LIBRARY_FILTER_PRESENTATIONS,
     LIBRARY_LAYOUTS,
     type LibraryRecipe,
+    MEDIA_CARD_ASPECTS,
+    MEDIA_CARD_BADGES,
+    MEDIA_CARD_BORDERS,
+    MEDIA_CARD_CORNERS,
+    MEDIA_CARD_HOVER_EFFECTS,
+    MEDIA_CARD_PROGRESS_POSITIONS,
+    MEDIA_CARD_PROGRESS_STYLES,
+    MEDIA_CARD_SHADOWS,
     MEDIA_CARD_TITLE_LINES,
+    MEDIA_CARD_TITLE_PLACEMENTS,
+    SURFACE_BORDERS,
+    SURFACE_BUTTONS,
+    SURFACE_ELEVATIONS,
+    SURFACE_SCROLLBARS,
+    SURFACE_VARIANTS,
     type MediaCardPresentation,
     NAVIGATION_LABELS,
     NAVIGATION_POSITIONS,
@@ -111,7 +125,9 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
     surface: {
         variant: 'opaque',
         border: 'none',
-        elevation: 'level1'
+        elevation: 'level1',
+        scrollbar: 'thin',
+        buttons: 'rounded'
     },
     mediaCard: {
         imageAspect: 'poster',
@@ -119,7 +135,12 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
         hoverEffect: 'lift',
         progressStyle: 'bar',
         // What every card rendered before the key existed; search states its own 2.
-        titleLines: 1
+        titleLines: 1,
+        corners: 'theme',
+        shadow: 'none',
+        border: 'none',
+        progressPosition: 'bottom',
+        badges: 'visible'
     },
     /*
      * Corrected when the modern shell began reading `shell` (THEME-IDENTITY-1), on the terms Home's
@@ -436,13 +457,31 @@ const GRID_SIZE_NAMES: ReadonlySet<string> = new Set(GRID_ITEM_SIZES);
  * the same way from the start. Same rule as the page recipes: each key is kept only when it names a
  * published value, independently of the others, and nothing throws.
  *
- * `surface` and `mediaCard` predate the rule and are still spread as declared, except for
- * `mediaCard.titleLines`, the one key of theirs that is new: see {@link sanitizeGroup}.
+ * `surface` and `mediaCard` are checked the same way: an unknown value is dropped and the default
+ * stands, rather than reaching a data attribute no stylesheet defines.
  */
 const GROUP_ENUMS: Partial<
     Record<GroupKey, Record<string, ReadonlySet<unknown>>>
 > = {
-    mediaCard: { titleLines: new Set<unknown>(MEDIA_CARD_TITLE_LINES) },
+    surface: {
+        variant: new Set<string>(SURFACE_VARIANTS),
+        border: new Set<string>(SURFACE_BORDERS),
+        elevation: new Set<string>(SURFACE_ELEVATIONS),
+        scrollbar: new Set<string>(SURFACE_SCROLLBARS),
+        buttons: new Set<string>(SURFACE_BUTTONS)
+    },
+    mediaCard: {
+        imageAspect: new Set<string>(MEDIA_CARD_ASPECTS),
+        titlePlacement: new Set<string>(MEDIA_CARD_TITLE_PLACEMENTS),
+        hoverEffect: new Set<string>(MEDIA_CARD_HOVER_EFFECTS),
+        progressStyle: new Set<string>(MEDIA_CARD_PROGRESS_STYLES),
+        titleLines: new Set<unknown>(MEDIA_CARD_TITLE_LINES),
+        corners: new Set<string>(MEDIA_CARD_CORNERS),
+        shadow: new Set<string>(MEDIA_CARD_SHADOWS),
+        border: new Set<string>(MEDIA_CARD_BORDERS),
+        progressPosition: new Set<string>(MEDIA_CARD_PROGRESS_POSITIONS),
+        badges: new Set<string>(MEDIA_CARD_BADGES)
+    },
     navigation: {
         shell: new Set<string>(NAVIGATION_SHELLS),
         labels: new Set<string>(NAVIGATION_LABELS),
@@ -462,10 +501,6 @@ const GROUP_ENUMS: Partial<
     )
 };
 
-/**
- * `mediaCard` keeps every key it declares and is checked only on `titleLines`: the four older keys
- * were spread unchecked before this rule existed, and tightening them is a change of its own.
- */
 function sanitizeGroup(
     key: GroupKey,
     override: object | undefined
@@ -475,11 +510,7 @@ function sanitizeGroup(
         return override && typeof override === 'object' ? override : undefined;
     const table = GROUP_ENUMS[key];
     if (!table) return override;
-    const clean = pickEnums<object>(override, table);
-    if (key !== 'mediaCard' || !override) return clean;
-    const { titleLines: _checked, ...declared } =
-        override as MediaCardPresentation;
-    return { ...declared, ...clean };
+    return pickEnums<object>(override, table);
 }
 
 /**

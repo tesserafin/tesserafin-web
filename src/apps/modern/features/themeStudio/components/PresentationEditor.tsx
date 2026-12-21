@@ -57,7 +57,16 @@ import {
     ITEM_DETAILS_FACTS,
     ITEM_DETAILS_HEROES,
     ITEM_DETAILS_PEOPLE,
+    MEDIA_CARD_ASPECTS,
+    MEDIA_CARD_BADGES,
+    MEDIA_CARD_BORDERS,
+    MEDIA_CARD_CORNERS,
+    MEDIA_CARD_HOVER_EFFECTS,
+    MEDIA_CARD_PROGRESS_POSITIONS,
+    MEDIA_CARD_PROGRESS_STYLES,
+    MEDIA_CARD_SHADOWS,
     MEDIA_CARD_TITLE_LINES,
+    MEDIA_CARD_TITLE_PLACEMENTS,
     NAVIGATION_LABELS,
     NAVIGATION_POSITIONS,
     NAVIGATION_SHELLS,
@@ -70,6 +79,11 @@ import {
     SECTION_TITLE_SIZES,
     SECTION_TITLE_SPACINGS,
     SECTION_TITLE_WEIGHTS,
+    SURFACE_BORDERS,
+    SURFACE_BUTTONS,
+    SURFACE_ELEVATIONS,
+    SURFACE_SCROLLBARS,
+    SURFACE_VARIANTS,
     type HomeRecipe,
     type HomeSection,
     type ItemDetailsRecipe,
@@ -154,20 +168,38 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
                 <Choice
                     label='Treatment'
                     value={presentation.surface?.variant ?? 'opaque'}
-                    options={['opaque', 'glass']}
+                    options={SURFACE_VARIANTS}
                     onChange={(value) => setSurface('variant', value)}
                 />
                 <Choice
                     label='Border'
                     value={presentation.surface?.border ?? 'none'}
-                    options={['none', 'hairline']}
+                    options={SURFACE_BORDERS}
                     onChange={(value) => setSurface('border', value)}
                 />
                 <Choice
                     label='Elevation'
                     value={presentation.surface?.elevation ?? 'level1'}
-                    options={['level0', 'level1', 'level2', 'level3']}
+                    options={SURFACE_ELEVATIONS}
                     onChange={(value) => setSurface('elevation', value)}
+                />
+                <Choice
+                    label='Scrollbars'
+                    value={
+                        presentation.surface?.scrollbar ??
+                        PLATFORM_DEFAULT_PRESENTATION.surface.scrollbar
+                    }
+                    options={SURFACE_SCROLLBARS}
+                    onChange={(value) => setSurface('scrollbar', value)}
+                />
+                <Choice
+                    label='Buttons'
+                    value={
+                        presentation.surface?.buttons ??
+                        PLATFORM_DEFAULT_PRESENTATION.surface.buttons
+                    }
+                    options={SURFACE_BUTTONS}
+                    onChange={(value) => setSurface('buttons', value)}
                 />
             </Section>
 
@@ -175,25 +207,25 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
                 <Choice
                     label='Image aspect'
                     value={presentation.mediaCard?.imageAspect ?? 'poster'}
-                    options={['poster', 'backdrop', 'square']}
+                    options={MEDIA_CARD_ASPECTS}
                     onChange={(value) => setMediaCard('imageAspect', value)}
                 />
                 <Choice
                     label='Title placement'
                     value={presentation.mediaCard?.titlePlacement ?? 'below'}
-                    options={['below', 'overlay']}
+                    options={MEDIA_CARD_TITLE_PLACEMENTS}
                     onChange={(value) => setMediaCard('titlePlacement', value)}
                 />
                 <Choice
                     label='Hover effect'
                     value={presentation.mediaCard?.hoverEffect ?? 'lift'}
-                    options={['none', 'lift', 'zoom']}
+                    options={MEDIA_CARD_HOVER_EFFECTS}
                     onChange={(value) => setMediaCard('hoverEffect', value)}
                 />
                 <Choice
                     label='Progress'
                     value={presentation.mediaCard?.progressStyle ?? 'bar'}
-                    options={['bar', 'none']}
+                    options={MEDIA_CARD_PROGRESS_STYLES}
                     onChange={(value) => setMediaCard('progressStyle', value)}
                 />
                 <Choice
@@ -214,6 +246,53 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
                             }
                         })
                     }
+                />
+                <Choice
+                    label='Corners'
+                    value={
+                        presentation.mediaCard?.corners ??
+                        PLATFORM_DEFAULT_PRESENTATION.mediaCard.corners
+                    }
+                    options={MEDIA_CARD_CORNERS}
+                    onChange={(value) => setMediaCard('corners', value)}
+                />
+                <Choice
+                    label='Shadow'
+                    value={
+                        presentation.mediaCard?.shadow ??
+                        PLATFORM_DEFAULT_PRESENTATION.mediaCard.shadow
+                    }
+                    options={MEDIA_CARD_SHADOWS}
+                    onChange={(value) => setMediaCard('shadow', value)}
+                />
+                <Choice
+                    label='Border'
+                    value={
+                        presentation.mediaCard?.border ??
+                        PLATFORM_DEFAULT_PRESENTATION.mediaCard.border
+                    }
+                    options={MEDIA_CARD_BORDERS}
+                    onChange={(value) => setMediaCard('border', value)}
+                />
+                <Choice
+                    label='Progress position'
+                    value={
+                        presentation.mediaCard?.progressPosition ??
+                        PLATFORM_DEFAULT_PRESENTATION.mediaCard.progressPosition
+                    }
+                    options={MEDIA_CARD_PROGRESS_POSITIONS}
+                    onChange={(value) =>
+                        setMediaCard('progressPosition', value)
+                    }
+                />
+                <Choice
+                    label='Watched badges'
+                    value={
+                        presentation.mediaCard?.badges ??
+                        PLATFORM_DEFAULT_PRESENTATION.mediaCard.badges
+                    }
+                    options={MEDIA_CARD_BADGES}
+                    onChange={(value) => setMediaCard('badges', value)}
                 />
                 <Scope>
                     Title lines are the default for every card. A list that sets

@@ -155,7 +155,8 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
         };
     }, [themeId, value, localPresentation]);
 
-    const { variant, border, elevation } = resolved.presentation.surface;
+    const { variant, border, elevation, scrollbar, buttons } =
+        resolved.presentation.surface;
 
     /*
      * The root provider also projects the resolved surface onto `<html>` (#145), so surfaces that
@@ -165,8 +166,14 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
      */
     useEffect(() => {
         if (value) return;
-        return applySurfaceToRoot({ variant, border, elevation });
-    }, [value, variant, border, elevation]);
+        return applySurfaceToRoot({
+            variant,
+            border,
+            elevation,
+            scrollbar,
+            buttons
+        });
+    }, [value, variant, border, elevation, scrollbar, buttons]);
 
     return (
         <PresentationContext.Provider value={resolved}>

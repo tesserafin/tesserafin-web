@@ -498,3 +498,46 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 .rf-media-card.rf-media-card--title-3 .rf-media-card__title {
     -webkit-line-clamp: 3;
 }
+
+/*
+ * Card recipe (theme lot 2): corners, resting shadow, border, progress position and badges, each
+ * read from the `mediaCard` presentation as a data attribute. `theme` corners and `none` shadow
+ * reproduce the card as it was drawn before the keys existed.
+ */
+.rf-media-card[data-rf-corners='none'] {
+    border-radius: 0;
+}
+
+.rf-media-card[data-rf-corners='small'] {
+    border-radius: var(--rf-shape-radius-sm, 4px);
+}
+
+.rf-media-card[data-rf-corners='large'] {
+    border-radius: var(--rf-shape-radius-lg, 14px);
+}
+
+.rf-media-card[data-rf-shadow='level1'] {
+    box-shadow: var(--rf-elevation-level1, none);
+}
+
+.rf-media-card[data-rf-shadow='level2'] {
+    box-shadow: var(--rf-elevation-level2, none);
+}
+
+.rf-media-card[data-rf-shadow='level3'] {
+    box-shadow: var(--rf-elevation-level3, none);
+}
+
+.rf-media-card[data-rf-border='hairline'] {
+    border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.16));
+}
+
+.rf-media-card[data-rf-progress-position='top'] .rf-media-card__progress {
+    top: 0;
+    bottom: auto;
+}
+
+// Hidden visually only: the card's accessible name already carries "Watched" / the count.
+.rf-media-card[data-rf-badges='hidden'] :is(.rf-media-card__played, .rf-media-card__count) {
+    display: none;
+}
