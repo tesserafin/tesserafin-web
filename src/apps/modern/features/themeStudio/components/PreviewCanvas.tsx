@@ -24,6 +24,7 @@ import {
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
 import { toRenderedHomeSections } from 'apps/modern/features/home/utils/homeRecipe';
+import { LoginView } from 'apps/modern/features/login/LoginView';
 
 import type { ThemeDraft } from '../draftFormat';
 import {
@@ -32,13 +33,14 @@ import {
     PREVIEW_HOME_SHELVES,
     PREVIEW_LIBRARY_FILTERS,
     PREVIEW_LIBRARY_ITEMS,
+    PREVIEW_LOGIN_USERS,
     PREVIEW_NAV_ITEMS
 } from '../fixtures';
 
 import './PreviewCanvas.scss';
 
 export type PreviewProfile = 'pointer' | 'touch' | 'remote';
-export type PreviewSurface = 'home' | 'library' | 'itemDetails';
+export type PreviewSurface = 'home' | 'library' | 'itemDetails' | 'login';
 
 export interface PreviewCanvasProps {
     draft: ThemeDraft;
@@ -321,6 +323,21 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                         </div>
                     )}
 
+                    {surface === 'login' && (
+                        <div
+                            className='rf-studio-preview__login'
+                            data-rf-preview-login
+                        >
+                            <LoginView
+                                users={[...PREVIEW_LOGIN_USERS]}
+                                onSignIn={noop}
+                                rememberDefault
+                                onForgotPassword={noop}
+                                onSelectServer={noop}
+                            />
+                        </div>
+                    )}
+
                     {surface === 'itemDetails' && (
                         <div className='rf-studio-preview__detail'>
                             <Surface
@@ -453,7 +470,10 @@ const PreviewOverviewToggle: FC = () => {
     );
 };
 
-/** The preview's tab strip is a still life, not a control — the surface selector above drives it. */
+/**
+ * The preview's tab strip and sign-in page are still lifes, not controls — the surface selector
+ * above drives them, and the sign-in page signs nobody in.
+ */
 function noop() {
     /* intentionally empty */
 }

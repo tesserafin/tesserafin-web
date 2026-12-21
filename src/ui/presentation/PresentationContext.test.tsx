@@ -280,8 +280,6 @@ describe('document surface binding (#145)', () => {
         html.removeAttribute('data-rf-surface-elevation');
         html.removeAttribute('data-rf-surface-scrollbar');
         html.removeAttribute('data-rf-surface-buttons');
-        html.removeAttribute('data-rf-login-layout');
-        html.removeAttribute('data-rf-login-users');
     });
 
     it('projects the resolved surface of each official theme onto <html>', () => {
@@ -316,9 +314,10 @@ describe('document surface binding (#145)', () => {
         // Every surface key reaches <html>, the lot-2 keys included.
         expect(html.getAttribute('data-rf-surface-scrollbar')).toBe(scrollbar);
         expect(html.getAttribute('data-rf-surface-buttons')).toBe(buttons);
-        const login = PLATFORM_DEFAULT_PRESENTATION.page.login;
-        expect(html.getAttribute('data-rf-login-layout')).toBe(login.layout);
-        expect(html.getAttribute('data-rf-login-users')).toBe(login.users);
+        // The sign-in page is a React view that reads its recipe itself (web#374): nothing of it
+        // is written on <html>.
+        expect(html.hasAttribute('data-rf-login-layout')).toBe(false);
+        expect(html.hasAttribute('data-rf-login-users')).toBe(false);
 
         act(() => {
             saveAppliedPresentation({ surface: { variant: 'glass' } });

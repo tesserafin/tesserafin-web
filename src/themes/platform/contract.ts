@@ -522,9 +522,8 @@ export interface LibraryRecipe {
 }
 
 /**
- * The sign-in page recipe (theme lot 3). The page is the legacy `session/login` view, so the root
- * presentation provider projects the recipe onto `<html>` as `data-rf-login-<key>` and the page's
- * stylesheet reads the attributes: no theme id, no class written by script.
+ * The sign-in page recipe (theme lot 3), read by the modern sign-in page
+ * (`apps/modern/features/login/LoginView.tsx`) through `usePresentation()`.
  *
  *   - `layout`: `centered` (today's page), `panel` (the form and the user tiles on a surface card)
  *     or `split` (the same card held against the end edge, leaving the backdrop the rest).

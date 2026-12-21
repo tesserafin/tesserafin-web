@@ -1,0 +1,190 @@
+/*
+ * The sign-in page (`LoginView.tsx`). Only `--rf-*` custom properties, with static fallbacks, so the
+ * same rules render under every theme and inside the Theme Studio preview, which scopes the draft's
+ * tokens to its own container.
+ *
+ * `presentation.page.login` arrives as two attributes: `data-rf-login-layout` on the root and
+ * `data-rf-login-users` on the user list. `centered` + `cards` is the default page.
+ */
+
+.rf-login {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+    padding: var(--rf-spacing-lg, 1.5rem) var(--rf-spacing-md, 1rem);
+}
+
+.rf-login__content {
+    box-sizing: border-box;
+    width: min(100%, 34rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-spacing-md, 1rem);
+}
+
+.rf-login__title {
+    margin: 0;
+    text-align: center;
+    font-size: var(--rf-typography-font-size-xxl, 1.75rem);
+}
+
+.rf-login__status {
+    margin: 0;
+    text-align: center;
+}
+
+.rf-login__panel {
+    box-sizing: border-box;
+    width: min(100%, 34rem);
+    padding: var(--rf-spacing-lg, 1.5rem);
+    border-radius: var(--rf-shape-radius-lg, 14px);
+}
+
+// The panel held against the end edge, the full height of the page; the backdrop keeps the rest.
+.rf-login[data-rf-login-layout='split'] {
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 0;
+
+    .rf-login__panel {
+        display: flex;
+        align-items: center;
+        border-radius: 0;
+    }
+}
+
+.rf-login__users {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--rf-spacing-sm, 0.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rf-login__user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rf-spacing-xs, 0.5rem);
+    width: 9rem;
+    padding: var(--rf-spacing-xs, 0.5rem);
+    border: 0;
+    border-radius: var(--rf-shape-radius-md, 8px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover:not(:disabled) .rf-login__avatar {
+        filter: brightness(1.12);
+    }
+
+    &:focus-visible {
+        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #00a4dc);
+        outline-offset: var(--rf-focus-offset, 2px);
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.6;
+    }
+}
+
+.rf-login__avatar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--rf-shape-radius-md, 8px);
+    background-color: var(--rf-color-surface-variant, #303030);
+    background-size: cover;
+    background-position: center;
+    font-size: 2.5rem;
+    font-weight: var(--rf-typography-font-weight-bold, 600);
+}
+
+.rf-login__user-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rf-login__users[data-rf-login-users='avatars'] {
+    .rf-login__user {
+        width: 7rem;
+    }
+
+    .rf-login__avatar {
+        border-radius: 50%;
+        font-size: 2rem;
+    }
+}
+
+.rf-login__users[data-rf-login-users='list'] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+
+    .rf-login__user {
+        flex-direction: row;
+        width: 100%;
+        gap: var(--rf-spacing-sm, 0.75rem);
+    }
+
+    .rf-login__avatar {
+        flex: 0 0 3rem;
+        width: 3rem;
+        border-radius: 50%;
+        font-size: 1.25rem;
+    }
+
+    .rf-login__user-name {
+        text-align: start;
+    }
+}
+
+.rf-login__error {
+    margin: 0;
+    text-align: center;
+    color: var(--rf-color-error, #f44336);
+}
+
+.rf-login__disclaimer {
+    text-align: center;
+    font-size: var(--rf-typography-font-size-sm, 0.875rem);
+    opacity: 0.85;
+}
+
+.rf-login-qc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rf-spacing-xs, 0.5rem);
+    padding: var(--rf-spacing-md, 1rem);
+    border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
+    border-radius: var(--rf-shape-radius-md, 8px);
+    text-align: center;
+
+    p {
+        margin: 0;
+    }
+}
+
+.rf-login-qc__code {
+    font-family: var(--rf-typography-font-family-mono, monospace);
+    font-size: var(--rf-typography-font-size-xxl, 2rem);
+    font-weight: var(--rf-typography-font-weight-bold, 600);
+    letter-spacing: 0.08em;
+}
+
+.rf-login-qc__expiry {
+    font-size: var(--rf-typography-font-size-sm, 0.875rem);
+    opacity: 0.85;
+}

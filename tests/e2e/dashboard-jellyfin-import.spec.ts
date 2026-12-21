@@ -25,7 +25,7 @@ const TICKS_PER_SECOND = 10_000_000;
 const signInAs = async (page: Page, user: string, password: string) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const loginName = page.locator('#txtManualName:visible');
-    const manual = page.locator('.btnManual:visible');
+    const manual = page.getByRole('button', { name: 'Manual Login' });
     await expect(loginName.or(manual).first()).toBeVisible({ timeout: 25_000 });
     if (!(await loginName.isVisible())) await manual.click();
     await loginName.fill(user);

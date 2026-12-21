@@ -14,21 +14,18 @@ import { request, type Page } from '@playwright/test';
  *
  *   1. no session is created           — the app stays on /login and an authenticated
  *                                        route still bounces back to it;
- *   2. a visible error replaces the    — the toast is on screen AND the loading
+ *   2. a visible error replaces the    — the error is on screen AND the loading
  *      indefinite loading state          indicator is gone;
  *   3. the rejected credentials are    — neither the browser console nor the server's
  *      not echoed into diagnostics       own /System/Logs contains the password;
  *   4. recovery needs no manual        — the immediately following correct login, in
  *      storage clearing                  the SAME browser context, reaches /home.
  *
- * ON ASSERTION STYLE. The login error is a `toast()` — `src/components/toast/toast.ts`
- * builds a `div.toast` inside `div.toastContainer` and removes it after ~3.6 s. It carries
- * no ARIA role, so there is no role to select on; `.toastContainer .toast` is the
- * component's own structural contract and is what this file uses. The TEXT is matched
- * loosely and in both shipped locales rather than pinned to a whole translated sentence:
- * what B1 requires is that the message identifies bad credentials, not that it keeps a
- * particular wording. That the toast is not announced to assistive technology is a real
- * finding, but it is an accessibility one and belongs to B2 (#55), not here.
+ * ON ASSERTION STYLE. The login error is shown under the password field by the modern sign-in
+ * page (`apps/modern/features/login/LoginView.tsx`, web#374) as MUI helper text carrying
+ * `role="alert"`, so it is announced and selectable by role. The TEXT is matched loosely and in
+ * both shipped locales rather than pinned to a whole translated sentence: what B1 requires is that
+ * the message identifies bad credentials, not that it keeps a particular wording.
  *
  * ON THE ABSENCE OF A `beforeEach` LOGIN. Every test in this file drives the login form
  * itself, because the login form is the subject. Playwright gives each test a fresh
@@ -61,15 +58,15 @@ const WRONG_PASSWORD = ['zzq-b1', '-rejec', 'ted-se', 'cret-7', '413'].join('');
 const AUTH_HEADER =
     'MediaBrowser Client="Tesserafin Web E2E", Device="Playwright", DeviceId="tesserafin-e2e-auth", Version="0.0.0"';
 
-/** The login form, as the login controller renders it (`session/login/index.html`). */
+/** The login form, as the modern sign-in page renders it (`LoginView.tsx`). */
 const loginForm = (page: Page) => ({
     name: page.locator('#txtManualName:visible'),
     password: page.locator('#txtManualPassword:visible'),
     submit: page.locator('button[type="submit"]:visible').first()
 });
 
-/** The toast component's own structure — see the header for why this and not a role. */
-const toast = (page: Page) => page.locator('.toastContainer .toast');
+/** The sign-in error — see the header for why a role. */
+const toast = (page: Page) => page.locator('.rf-login [role="alert"]');
 
 /**
  * The app's loading indicator, in its ACTIVE state.

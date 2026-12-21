@@ -1,4 +1,8 @@
 {
+    "HidePassword": "Hide password",
+    "QuickConnectExpiresIn": "Expires in {0}",
+    "QuickConnectSignInHelp": "On a device where you are already signed in, open Quick Connect from your profile menu and enter this code.",
+    "ShowPassword": "Show password",
     "Watchlist": "Watchlist",
     "WatchlistEmpty": "Your watchlist is empty.",
     "WatchlistLoadMore": "Load more titles",

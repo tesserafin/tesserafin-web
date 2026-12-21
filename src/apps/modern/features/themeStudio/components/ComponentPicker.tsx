@@ -24,7 +24,6 @@ const targets = {
     'Home composition': '.rf-studio-preview__home',
     'Library composition': '[data-rf-library-layout]',
     'Item Details composition': '.rf-studio-preview__detail',
-    // Not drawn in the preview: reachable from the settings list only.
     'Sign-in page': '[data-rf-preview-login]'
 };
 type Group = keyof typeof targets;
@@ -32,7 +31,8 @@ const groups = Object.keys(targets) as Group[];
 const composition: Record<PreviewSurface, Group> = {
     home: 'Home composition',
     library: 'Library composition',
-    itemDetails: 'Item Details composition'
+    itemDetails: 'Item Details composition',
+    login: 'Sign-in page'
 };
 const selector = Object.values(targets).join(', ');
 function targetOf(node: EventTarget | null) {

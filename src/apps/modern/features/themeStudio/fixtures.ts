@@ -155,3 +155,13 @@ export const PREVIEW_NAV_ITEMS = [
     { id: 'music', label: 'Music' },
     { id: 'settings', label: 'Settings' }
 ] as const;
+
+/**
+ * The sign-in page preview's user tiles: initials only, no image, one long name to show how a tile
+ * truncates. The preview renders the real `LoginView`, so these go through the same tile markup.
+ */
+export const PREVIEW_LOGIN_USERS = [
+    { id: 'user-1', name: 'Ines', hasPassword: true },
+    { id: 'user-2', name: 'Tomas', hasPassword: true },
+    { id: 'user-3', name: 'Margarethe Vandenbroucke', hasPassword: false }
+] as const;

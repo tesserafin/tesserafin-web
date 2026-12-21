@@ -20,7 +20,8 @@ type CustomPageProps = {
     isNowPlayingBarEnabled?: boolean;
     isThemeMediaSupported?: boolean;
     shouldAutoFocus?: boolean;
-    backDropType?: BaseItemKind[];
+    /** Item kinds whose backdrops to show, or `splashscreen` for the server's branding image. */
+    backDropType?: (BaseItemKind | 'splashscreen')[];
 };
 
 export type PageProps = CustomPageProps & HTMLAttributes<HTMLDivElement>;
