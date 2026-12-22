@@ -112,9 +112,10 @@ export async function mediaItemIdByName(
     name: string,
     includeItemTypes: 'Video' | 'Audio' | 'AudioBook'
 ): Promise<string> {
-    const res = await a.api.get(`/Users/${a.userId}/Items`, {
+    const res = await a.api.get('/Items', {
         headers: authed(a),
         params: {
+            userId: a.userId,
             searchTerm: name,
             recursive: 'true',
             includeItemTypes,
@@ -147,9 +148,14 @@ async function waitForItems(
     const missing = new Set(names);
     while (Date.now() < deadline && missing.size > 0) {
         for (const name of [...missing]) {
-            const res = await a.api.get(`/Users/${a.userId}/Items`, {
+            const res = await a.api.get('/Items', {
                 headers: authed(a),
-                params: { searchTerm: name, recursive: 'true', limit: '10' }
+                params: {
+                    userId: a.userId,
+                    searchTerm: name,
+                    recursive: 'true',
+                    limit: '10'
+                }
             });
             if (res.ok()) {
                 const items = (await res.json()).Items as Array<{
@@ -423,7 +429,7 @@ export async function generateTrickplay(
         .poll(
             async () => {
                 const res = await a.api.get(
-                    `/Users/${a.userId}/Items/${itemId}`,
+                    `/Items/${itemId}?userId=${a.userId}`,
                     {
                         headers: authed(a)
                     }

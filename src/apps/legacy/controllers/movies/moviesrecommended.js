@@ -38,7 +38,7 @@ function loadLatest(page, userId, parentId) {
         EnableTotalRecordCount: false
     };
     ApiClient.getJSON(
-        ApiClient.getUrl('Users/' + userId + '/Items/Latest', options)
+        ApiClient.getUrl('Items/Latest', { userId, ...options })
     ).then(function (items) {
         const allowBottomPadding = !enableScrollX();
         const container = page.querySelector('#recentlyAddedItems');
