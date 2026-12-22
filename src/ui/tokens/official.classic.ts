@@ -22,7 +22,7 @@ export const officialClassicTokens: TesserafinTokens = {
             focus: '#18b8b2',
             divider: 'rgba(247, 248, 255, 0.16)',
             info: '#5ab0ff',
-            onAccent: '#fff',
+            onAccent: '#050e22',
             scrim: 'rgba(0, 0, 0, 0.85)',
             progressTrack: 'rgba(0, 0, 0, 0.4)',
             progressFill: '#18b8b2',

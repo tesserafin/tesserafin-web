@@ -22,7 +22,7 @@ export const officialGlassTokens: TesserafinTokens = {
             focus: 'rgba(79, 209, 255, 0.45)',
             divider: 'rgba(234, 240, 255, 0.12)',
             info: '#4fd1ff',
-            onAccent: '#fff',
+            onAccent: '#0b0e14',
             scrim: 'rgba(0, 0, 0, 0.85)',
             progressTrack: 'rgba(0, 0, 0, 0.4)',
             progressFill: '#4fd1ff',

@@ -733,10 +733,10 @@
                     "additionalProperties": false,
                     "properties": {
                         "width": {
-                            "$ref": "#/$defs/cssLength"
+                            "$ref": "#/$defs/cssPositiveLength"
                         },
                         "offset": {
-                            "$ref": "#/$defs/cssLength"
+                            "$ref": "#/$defs/cssPositiveLength"
                         }
                     }
                 },
@@ -850,6 +850,11 @@
                     "$ref": "#/$defs/colorValue"
                 }
             }
+        },
+        "cssPositiveLength": {
+            "type": "string",
+            "description": "A CSS length greater than zero, in px, em or rem.",
+            "pattern": "^(?=[^1-9]*[1-9])\\d*\\.?\\d+(px|em|rem)$"
         },
         "cssNumber": {
             "type": "string",

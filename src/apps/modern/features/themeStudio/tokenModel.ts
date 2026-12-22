@@ -38,7 +38,7 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
     'motion.easing': 'free',
     density: 'free',
     blur: 'length',
-    focus: 'length',
+    focus: 'positiveLength',
     size: 'length',
     'size.heroViewportHeight': 'viewportPercent',
     'effect.ambientBrightness': 'fraction',
