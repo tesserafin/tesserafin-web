@@ -391,12 +391,7 @@ export class ApiClient {
         });
     }
 
-    #imageUrl(
-        prefix: string,
-        id: string,
-        options: Record<string, any> = {},
-        scaled = false
-    ) {
+    #imageUrl(id: string, options: Record<string, any> = {}, scaled = false) {
         const { type = 'Primary', index, minScale, ...query } = options;
         const ratio = Math.max(minScale || 1, globalThis.devicePixelRatio || 1);
         if (scaled) {
@@ -405,18 +400,19 @@ export class ApiClient {
         }
         query.quality ||= type.toLowerCase() === 'backdrop' ? 80 : 90;
         this.normalizeImageOptions?.(query);
-        const path = `/${prefix}/${encodeURIComponent(id)}/Images/${encodeURIComponent(type)}`;
+        const path = `/Items/${encodeURIComponent(id)}/Images/${encodeURIComponent(type)}`;
         return this.getUrl(index == null ? path : `${path}/${index}`, query);
     }
 
     getImageUrl(id: string, options?: object) {
-        return this.#imageUrl('Items', id, options);
+        return this.#imageUrl(id, options);
     }
     getScaledImageUrl(id: string, options?: object) {
-        return this.#imageUrl('Items', id, options, true);
+        return this.#imageUrl(id, options, true);
     }
-    getUserImageUrl(id: string, options?: object) {
-        return this.#imageUrl('Users', id, options, true);
+    /** The server sends the profile image as stored: it takes no size or quality. */
+    getUserImageUrl(userId: string, tag: string) {
+        return this.getUrl('/UserImage', { userId, tag });
     }
     getItemDownloadUrl(itemId: string) {
         return getItemDownloadUrl(this.api, { itemId });

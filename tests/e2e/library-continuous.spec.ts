@@ -29,7 +29,7 @@ test('a large real library scrolls without pages and Back returns to the opened 
             localStorage.getItem('jellyfin_credentials') ?? '{}'
         );
         const server = stored.Servers[0];
-        const response = await fetch(`/Users/${server.UserId}/Views`, {
+        const response = await fetch(`/UserViews?userId=${server.UserId}`, {
             headers: {
                 Authorization: `MediaBrowser Token="${server.AccessToken}"`
             }
@@ -133,7 +133,9 @@ for (const { title, collection, kind, suffix } of PRESENTATIONS) {
                     Authorization: `MediaBrowser Token="${server.AccessToken}"`
                 };
                 const views = await (
-                    await fetch(`/Users/${server.UserId}/Views`, { headers })
+                    await fetch(`/UserViews?userId=${server.UserId}`, {
+                        headers
+                    })
                 ).json();
                 const parentId = views.Items.find(
                     (view: { CollectionType?: string }) =>
@@ -290,7 +292,7 @@ const expectedSequence = (
                 Authorization: `MediaBrowser Token="${server.AccessToken}"`
             };
             const views = await (
-                await fetch(`/Users/${server.UserId}/Views`, { headers })
+                await fetch(`/UserViews?userId=${server.UserId}`, { headers })
             ).json();
             const parentId = views.Items.find(
                 (view: { CollectionType?: string }) =>
@@ -465,7 +467,7 @@ test('real sign-out, real sign-in: the restricted account gets nothing of the fi
             localStorage.getItem('jellyfin_credentials') ?? '{}'
         ).Servers[0];
         const views = await (
-            await fetch(`/Users/${server.UserId}/Views`, {
+            await fetch(`/UserViews?userId=${server.UserId}`, {
                 headers: {
                     Authorization: `MediaBrowser Token="${server.AccessToken}"`
                 }
@@ -664,7 +666,7 @@ for (const layout of ['shelf', 'grid'] as const) {
         for (const id of withheld) {
             const { json: item } = await api<{ Tags?: string[] }>(
                 page,
-                `/Users/${adminId}/Items/${id}`
+                `/Items/${id}?userId=${adminId}`
             );
             const saved = await api(page, `/Items/${id}`, 'POST', {
                 ...item,
@@ -782,7 +784,7 @@ for (const layout of ['shelf', 'grid'] as const) {
         expect(allowed.length).toBe(ids.length - withheld.length);
         const byId = await api(
             page,
-            `/Users/${secondId}/Items/${ids[hiddenIndex]}`
+            `/Items/${ids[hiddenIndex]}?userId=${secondId}`
         );
         expect(byId.status).toBeGreaterThanOrEqual(400);
 

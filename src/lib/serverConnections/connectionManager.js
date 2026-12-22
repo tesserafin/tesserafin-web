@@ -319,10 +319,10 @@ export default class ConnectionManager {
             if (localUser && localUser.PrimaryImageTag) {
                 const apiClient = self.getApiClient(localUser);
 
-                const url = apiClient.getUserImageUrl(localUser.Id, {
-                    tag: localUser.PrimaryImageTag,
-                    type: 'Primary'
-                });
+                const url = apiClient.getUserImageUrl(
+                    localUser.Id,
+                    localUser.PrimaryImageTag
+                );
 
                 return {
                     url,

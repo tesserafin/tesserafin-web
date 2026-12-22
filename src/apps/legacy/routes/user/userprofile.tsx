@@ -1,5 +1,4 @@
 import type { UserDto } from 'lib/tesserafin-sdk/generated/models';
-import { ImageType } from 'lib/tesserafin-sdk/generated/models/image-type';
 import React, {
     FunctionComponent,
     useEffect,
@@ -49,10 +48,10 @@ const UserProfile: FunctionComponent = () => {
 
         let imageUrl = 'assets/img/avatar.png';
         if (user.PrimaryImageTag) {
-            imageUrl = window.ApiClient.getUserImageUrl(user.Id, {
-                tag: user.PrimaryImageTag,
-                type: 'Primary'
-            });
+            imageUrl = window.ApiClient.getUserImageUrl(
+                user.Id,
+                user.PrimaryImageTag
+            );
         }
         const userImage = page.querySelector('#image') as HTMLDivElement;
         userImage.style.backgroundImage = 'url(' + imageUrl + ')';
@@ -140,11 +139,7 @@ const UserProfile: FunctionComponent = () => {
                 }
 
                 userImage.style.backgroundImage = 'url(' + reader.result + ')';
-                window.ApiClient.uploadUserImage(
-                    userId,
-                    ImageType.Primary,
-                    file
-                )
+                window.ApiClient.uploadUserImage(userId, file)
                     .then(function () {
                         loading.hide();
                         void queryClient.invalidateQueries({
@@ -174,7 +169,7 @@ const UserProfile: FunctionComponent = () => {
             )
                 .then(function () {
                     loading.show();
-                    window.ApiClient.deleteUserImage(userId, ImageType.Primary)
+                    window.ApiClient.deleteUserImage(userId)
                         .then(function () {
                             loading.hide();
                             void queryClient.invalidateQueries({
