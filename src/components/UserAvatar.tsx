@@ -18,7 +18,7 @@ const UserAvatar: FC<UserAvatarProps> = ({ user, size }) => {
             alt={user.Name ?? undefined}
             src={
                 api && user.Id && user.PrimaryImageTag
-                    ? `${api.basePath}/Users/${user.Id}/Images/Primary?tag=${user.PrimaryImageTag}`
+                    ? `${api.basePath}/UserImage?userId=${user.Id}&tag=${user.PrimaryImageTag}`
                     : undefined
             }
             sx={(theme) => ({

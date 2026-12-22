@@ -11,9 +11,7 @@ import { devices, request } from '@playwright/test';
  * direct API login (`POST /Users/AuthenticateByName` with a standard `MediaBrowser ...`
  * `Authorization` header - same shape `src/lib/tesserafin-sdk/index.ts`'s `buildAuthorizationHeader`
  * produces) followed by a `/UserViews` lookup for the user's `movies`-`CollectionType` view.
- * (The mission mentions the classic `GET /Users/{userId}/Views` alias; this server's own OpenAPI
- * surface - `src/lib/tesserafin-sdk/spec/openapi.json` - only lists `/UserViews`, so that's the
- * endpoint actually called here.) This API login is independent from the UI login each test does
+ * This API login is independent from the UI login each test does
  * in `beforeEach`; it only exists to resolve `libraryId` once for the whole file.
  *
  * Pagination (`StartIndex` <-> page) is unit-tested in `utils/pagination.test.ts` (WP-C) and not

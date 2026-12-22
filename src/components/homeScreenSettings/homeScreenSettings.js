@@ -423,7 +423,7 @@ function loadForm(context, user, userSettings, apiClient) {
         )
     );
     const promise2 = apiClient.getJSON(
-        apiClient.getUrl(`Users/${user.Id}/GroupingOptions`)
+        apiClient.getUrl('UserViews/GroupingOptions', { userId: user.Id })
     );
 
     Promise.all([promise1, promise2]).then((responses) => {

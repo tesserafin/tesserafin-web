@@ -55,7 +55,7 @@ function loadLatest(page, parentId) {
         EnableTotalRecordCount: false
     };
     ApiClient.getJSON(
-        ApiClient.getUrl('Users/' + userId + '/Items/Latest', options)
+        ApiClient.getUrl('Items/Latest', { userId, ...options })
     ).then(function (items) {
         const elem = page.querySelector('#recentlyAddedSongs');
         elem.innerHTML = cardBuilder.getCardsHtml({

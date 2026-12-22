@@ -35,11 +35,10 @@ const UserCardBox: FunctionComponent<IProps> = ({ user = {} }: IProps) => {
     let imgUrl;
 
     if (user.PrimaryImageTag && user.Id) {
-        imgUrl = window.ApiClient.getUserImageUrl(user.Id, {
-            width: 300,
-            tag: user.PrimaryImageTag,
-            type: 'Primary'
-        });
+        imgUrl = window.ApiClient.getUserImageUrl(
+            user.Id,
+            user.PrimaryImageTag
+        );
     }
 
     let imageClass = 'cardImage';
