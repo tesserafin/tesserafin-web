@@ -46,7 +46,7 @@ The enforcement lives in two places, one static and one observed:
 | `.github/workflows/__automation.yml` | Deleted | Merge-conflict labelling through the Jellyfin bot credential; only consumer was `workflow_run.yml`. |
 | `.github/workflows/push.yml` — `deploy` job | Removed in place, with a note where it stood | Same deployment path as `__deploy.yml`, reachable only on the upstream repository. The condition was the only thing preventing a deployment to infrastructure Tesserafin does not own. |
 | `.github/workflows/__package.yml` — “Update config.json for testing” step | Removed in place, with a note where it stood | **The one live class 6 finding.** The step was not gated on the repository, so on every pull request and every push to `main` *in this repository* it rewrote the freshly built bundle to `multiserver: true` with the Jellyfin project's public demo server as its only entry. The artifact's first runtime action would have been a call to an upstream-operated service. |
-| `.github/renovate.json` — `github>jellyfin/.github//renovate-presets/nodejs` | Replaced with `config:recommended` | Renovate is active automation, and it resolved its base configuration from a repository the Jellyfin project owns. The dependency rules this repository actually cares about (`@jellyfin/sdk` on the `unstable` tag, the `dompurify` major hold, `hls.js` priority) are declared locally in the same file and are untouched. |
+| `.github/renovate.json` — `github>jellyfin/.github//renovate-presets/nodejs` | Replaced with `config:recommended` | Renovate is active automation, and it resolved its base configuration from a repository the Jellyfin project owns. The dependency rules this repository actually cares about (`@jellyfin/sdk` on the `unstable` tag, the `dompurify` major hold, `hls.js` priority) are declared locally in the same file and are untouched. Removed since: the Renovate app was never installed here, and Dependabot proposes the updates. |
 
 No deployment path replaces any of these. `push.yml` still builds the production
 bundle and uploads it as a run artifact; that is everything this repository
@@ -98,19 +98,16 @@ first, which is E1 work. `.github/jellyfin-boundary-allowlist.json` records each
 one, and the E2E origin recorder proves that none is reached during onboarding,
 authentication, library browse, search, detail or playback.
 
-`ConnectionErrorPage.tsx` deserves a specific note: its only upstream link sits
-in the `ServerUpdateNeeded` branch. The `Unavailable` branch — the one B1's
-network-failure criterion exercises — renders `MessageUnableToConnectToServer`
-and contains no upstream reference at all.
+`ConnectionErrorPage.tsx` no longer links upstream: its `ServerUpdateNeeded`
+message points at Tesserafin's own releases.
 
 ### Class 2 — attribution
 
 `.github/SUPPORT.md` already states that Tesserafin is a fork of Jellyfin Web,
 is not affiliated with the Jellyfin project, and that Tesserafin support requests
 must not be directed at Jellyfin's community channels. The issue templates and
-the pull-request template still link Jellyfin's Code of Conduct and contributing
-guide; rewriting them in Tesserafin's own voice is presentation work and belongs
-to B2/E1.
+the pull-request template no longer link Jellyfin's Code of Conduct or
+contributing guide.
 
 ## One finding deliberately left open
 
