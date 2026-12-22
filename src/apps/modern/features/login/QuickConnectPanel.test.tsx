@@ -72,6 +72,8 @@ const waiting = {
 };
 
 const render = async (serverAddress?: string) => {
+    // Load the lazy QR component first: how long its import takes depends on the machine.
+    await import('./QrCode');
     await act(async () => {
         root.render(
             <QuickConnectPanel
@@ -81,7 +83,7 @@ const render = async (serverAddress?: string) => {
                 serverAddress={serverAddress}
             />
         );
-        // Let the lazily loaded QR component resolve.
+        // Let React pick up the lazy component.
         await new Promise((resolve) => setTimeout(resolve, 0));
     });
     await act(async () => {
