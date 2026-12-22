@@ -17,16 +17,6 @@
 # graph 1464 packages and 51 open alerts appeared as soon as alerts were
 # enabled. The workflow is still not redundant — alerts notify, they do not
 # block, and nothing in a notification stops a release.
-#
-# CodeQL and GitHub's dependency-review action remain unavailable: both need
-# GitHub Advanced Security, which a private repository on a free organisation
-# plan does not have. That is tracked separately by
-# tesserafin/tesserafin#94 (C1).
-#
-# `.github/renovate.json` is inherited from the upstream Jellyfin tree and is
-# inert: it extends a preset from a `tesserafin` org that is not this one, and
-# the Renovate app is not installed on `tesserafin`. It is left
-# untouched here rather than deleted, which is a separate decision.
 version: 2
 
 updates:
@@ -45,6 +35,19 @@ updates:
       prefix: build
       prefix-development: build
       include: scope
+    # These packages peer on each other's exact release line, so a bump of only
+    # one of them cannot be installed.
+    groups:
+      tanstack-query:
+        patterns:
+          - "@tanstack/react-query*"
+      react:
+        patterns:
+          - react
+          - react-dom
+          - react-is
+          - "@types/react"
+          - "@types/react-dom"
     # No auto-merge, no reviewers, no assignees and no labels. Every proposal is
     # reviewed by a human, and this repository has no verified label set or
     # reviewer group to point at.

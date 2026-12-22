@@ -11,8 +11,6 @@ body:
       options:
         - label: This issue is **not** already reported on [GitHub](https://github.com/tesserafin/tesserafin-web/issues?q=is%3Aissue) _(I've searched it)_.
           required: true
-        - label: I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).
-          required: true
         - label: This report addresses only a single issue; If you encounter multiple issues, kindly create separate reports for each one.
           required: true
   - type: markdown
