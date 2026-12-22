@@ -60,9 +60,14 @@ function authed(a: Admin) {
 
 /** Resolve an item by NAME, never by a captured id: every rig boot re-seeds fresh guids. */
 export async function itemIdByName(a: Admin, name: string): Promise<string> {
-    const res = await a.api.get(`/Users/${a.userId}/Items`, {
+    const res = await a.api.get('/Items', {
         headers: authed(a),
-        params: { searchTerm: name, recursive: 'true', limit: '10' }
+        params: {
+            userId: a.userId,
+            searchTerm: name,
+            recursive: 'true',
+            limit: '10'
+        }
     });
     expect(res.ok(), `item lookup for ${name}`).toBe(true);
     const items = (await res.json()).Items as Array<{

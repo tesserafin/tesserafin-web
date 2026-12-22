@@ -19,7 +19,7 @@ import { endpointCategory } from '../../src/utils/urlCategory';
 
 const SYNTHETIC_CREDENTIAL = `s4-fetch-${Math.random().toString(36).slice(2)}-${Date.now()}`;
 const SERVER = 'http://127.0.0.1:8096';
-const ENDPOINT_PATH = '/Users/00000000000000000000000000000001/Items/Resume';
+const ENDPOINT_PATH = '/UserItems/Resume';
 
 function containsSecret(value: unknown, needles: string[], depth = 0): boolean {
     if (depth > 6 || value == null) return false;

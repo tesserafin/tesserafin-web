@@ -55,7 +55,7 @@ async function audioTracks(
     itemId: string
 ): Promise<{ defaultIndex: number; otherIndex: number }> {
     const item = await (
-        await a.api.get(`/Users/${a.userId}/Items/${itemId}`, {
+        await a.api.get(`/Items/${itemId}?userId=${a.userId}`, {
             headers: adminHeaders(a)
         })
     ).json();

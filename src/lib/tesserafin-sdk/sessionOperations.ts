@@ -59,11 +59,7 @@ export interface SessionOperations {
         imageIndex?: number
     ): Promise<void>;
     deleteItem(itemId: string): Promise<void>;
-    deleteUserImage(
-        userId: string,
-        imageType: ImageType,
-        imageIndex?: number
-    ): Promise<void>;
+    deleteUserImage(userId: string): Promise<void>;
     deleteUser(userId: string): Promise<void>;
     downloadRemoteImage(options: any): Promise<void>;
     getAdditionalVideoParts(
@@ -243,11 +239,7 @@ export interface SessionOperations {
         imageType: ImageType,
         file: File
     ): Promise<void>;
-    uploadUserImage(
-        userId: string,
-        imageType: ImageType,
-        file: File
-    ): Promise<void>;
+    uploadUserImage(userId: string, file: File): Promise<void>;
     cancelPackageInstallation(id: string): Promise<void>;
 }
 
@@ -316,7 +308,12 @@ function imagePath(ownerPath: string, type: string, index?: number | null) {
     return index == null ? path : `${path}/${segment(index)}`;
 }
 
-async function uploadImage(client: ApiClient, path: string, file: File) {
+async function uploadImage(
+    client: ApiClient,
+    path: string,
+    file: File,
+    query?: Record<string, string>
+) {
     if (!file?.type.startsWith('image/'))
         throw new Error('An image file is required');
     const data = await new Promise<string>((resolve, reject) => {
@@ -329,7 +326,7 @@ async function uploadImage(client: ApiClient, path: string, file: File) {
     });
     return client.ajax({
         type: 'POST',
-        url: client.getUrl(path),
+        url: client.getUrl(path, query),
         data,
         contentType: file.type
     });
@@ -641,14 +638,14 @@ export const requestOperations: Operations = {
     deleteItemImage(id, type, index) {
         return this.request('DELETE', imagePath(itemPath(id), type, index));
     },
-    deleteUserImage(id, type, index) {
-        return this.request('DELETE', imagePath(userPath(id), type, index));
+    deleteUserImage(userId) {
+        return this.request('DELETE', '/UserImage', { userId });
     },
     uploadItemImage(id, type, file) {
         return uploadImage(this, imagePath(itemPath(id), type), file);
     },
-    uploadUserImage(id, type, file) {
-        return uploadImage(this, imagePath(userPath(id), type), file);
+    uploadUserImage(userId, file) {
+        return uploadImage(this, '/UserImage', file, { userId });
     },
     updateItemImageIndex(id, type, index, newIndex) {
         return this.request(

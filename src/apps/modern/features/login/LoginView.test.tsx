@@ -20,7 +20,7 @@ const USERS: LoginUser[] = [
         id: 'b',
         name: 'Bo',
         hasPassword: false,
-        imageUrl: '/Users/b/Images/Primary'
+        imageUrl: '/UserImage?userId=b'
     }
 ];
 
@@ -115,7 +115,7 @@ describe('LoginView', () => {
         expect(
             (tiles[1].querySelector('.rf-login__avatar') as HTMLElement).style
                 .backgroundImage
-        ).toContain('/Users/b/Images/Primary');
+        ).toContain('/UserImage?userId=b');
         expect(container.querySelector('form')).toBeNull();
     });
 

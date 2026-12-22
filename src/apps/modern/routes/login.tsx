@@ -132,11 +132,10 @@ export const LoginPage = () => {
                                       name: user.Name,
                                       hasPassword: user.HasPassword !== false,
                                       imageUrl: user.PrimaryImageTag
-                                          ? client.getUserImageUrl(user.Id, {
-                                                width: 300,
-                                                tag: user.PrimaryImageTag,
-                                                type: 'Primary'
-                                            })
+                                          ? client.getUserImageUrl(
+                                                user.Id,
+                                                user.PrimaryImageTag
+                                            )
                                           : undefined
                                   }
                               ]
