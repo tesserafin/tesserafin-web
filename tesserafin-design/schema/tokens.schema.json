@@ -124,12 +124,12 @@
         },
         "focus": {
             "type": "object",
-            "description": "The keyboard and remote focus ring: `outline: <width> solid var(--rf-color-focus)` at `outline-offset: <offset>`. Inset rings (negative offsets) keep their own geometry.",
+            "description": "The keyboard and remote focus ring: `outline: <width> solid var(--rf-color-focus)` at `outline-offset: <offset>`. Both are strictly positive: the contrast requirements in contrast.mjs assume the ring is drawn outside the element, over the background (WCAG 2.2 SC 1.4.11). Inset rings (negative offsets) keep their own geometry.",
             "additionalProperties": false,
             "required": ["width", "offset"],
             "properties": {
-                "width": { "$ref": "#/$defs/cssLength" },
-                "offset": { "$ref": "#/$defs/cssLength" }
+                "width": { "$ref": "#/$defs/cssPositiveLength" },
+                "offset": { "$ref": "#/$defs/cssPositiveLength" }
             }
         },
         "size": {
@@ -232,6 +232,11 @@
             "type": "string",
             "description": "A CSS length with a unit, or the bare unitless zero (\"0\") that stylelint's length-zero-no-unit rule requires.",
             "pattern": "^0$|^-?\\d*\\.?\\d+(px|em|rem|%)$"
+        },
+        "cssPositiveLength": {
+            "type": "string",
+            "description": "A CSS length greater than zero, in px, em or rem.",
+            "pattern": "^(?=[^1-9]*[1-9])\\d*\\.?\\d+(px|em|rem)$"
         },
         "cssNumber": {
             "type": "string",

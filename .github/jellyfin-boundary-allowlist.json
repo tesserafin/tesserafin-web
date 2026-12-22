@@ -70,12 +70,6 @@
             "why": "`href` on the first setup-wizard screen's help link."
         },
         {
-            "file": "src/components/ConnectionErrorPage.tsx",
-            "host": "jellyfin.org",
-            "class": "inert-link",
-            "why": "An `href` inside the ServerUpdateNeeded message only. The Unavailable state that B1's network-failure criterion exercises renders MessageUnableToConnectToServer and contains no upstream link at all."
-        },
-        {
             "file": "src/components/cardbuilder/utils/builder.test.ts",
             "host": "jellyfin.org",
             "class": "test-fixture",
