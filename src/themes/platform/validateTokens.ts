@@ -21,6 +21,7 @@ const defs = tokensSchema.$defs as Record<string, { pattern?: string }>;
 export type TokenLeafKind =
     | 'color'
     | 'length'
+    | 'positiveLength'
     | 'duration'
     | 'weight'
     | 'unitless'
@@ -52,6 +53,9 @@ const COLOR_PATTERN = new RegExp(defs.colorValue.pattern as string);
 const LENGTH_PATTERN = new RegExp(defs.cssLength.pattern as string);
 const DURATION_PATTERN = new RegExp(defs.cssDuration.pattern as string);
 const NUMBER_PATTERN = new RegExp(defs.cssNumber.pattern as string);
+const POSITIVE_LENGTH_PATTERN = new RegExp(
+    defs.cssPositiveLength.pattern as string
+);
 
 /**
  * Validates one leaf value against the constraint its kind carries, returning a message a person
@@ -72,6 +76,10 @@ export function explainTokenValue(
             return LENGTH_PATTERN.test(String(value))
                 ? null
                 : 'Use a length with a unit (px, em, rem or %), or the bare "0".';
+        case 'positiveLength':
+            return POSITIVE_LENGTH_PATTERN.test(String(value))
+                ? null
+                : 'Use a length greater than zero in px, em or rem: the ring must sit outside the element.';
         case 'duration':
             return DURATION_PATTERN.test(String(value))
                 ? null

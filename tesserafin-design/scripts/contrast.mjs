@@ -166,7 +166,9 @@ export function contrastRatio(foreground, background) {
  * This is load-bearing, and it is a fact about the STYLESHEETS rather than about the tokens:
  * `focus` and `primary` may legitimately hold the same value. Introducing a zero or negative
  * `outline-offset` anywhere would put the ring on top of the element's fill and silently invalidate
- * this requirement list — at which point `focus/primary` would have to be added here.
+ * this requirement list — at which point `focus/primary` would have to be added here. Since the
+ * offset became a token (`focus.offset`), `tokens.schema.json` keeps it strictly positive
+ * (`cssPositiveLength`) so no theme can break this either.
  */
 export const CONTRAST_REQUIREMENTS = [
     { foreground: 'text', background: 'background', min: 4.5, sc: '1.4.3' },
@@ -185,7 +187,11 @@ export const CONTRAST_REQUIREMENTS = [
     { foreground: 'warning', background: 'background', min: 3, sc: '1.4.11' },
     { foreground: 'success', background: 'background', min: 3, sc: '1.4.11' },
     { foreground: 'focus', background: 'background', min: 3, sc: '1.4.11' },
-    { foreground: 'focus', background: 'surface', min: 3, sc: '1.4.11' }
+    { foreground: 'focus', background: 'surface', min: 3, sc: '1.4.11' },
+    // Theme lot 4: the roles lot 1 added. `onAccent` is text on an accent fill; `info` carries
+    // meaning like the other status colours.
+    { foreground: 'onAccent', background: 'accent', min: 4.5, sc: '1.4.3' },
+    { foreground: 'info', background: 'background', min: 3, sc: '1.4.11' }
 ];
 
 /**

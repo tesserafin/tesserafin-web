@@ -48,7 +48,7 @@ const ConnectionErrorPage: FC<ConnectionErrorPageProps> = ({ state }) => {
                 setHtmlMessage(
                     globalize.translate(
                         'ServerUpdateNeeded',
-                        '<a href="https://jellyfin.org/downloads/server/">jellyfin.org/downloads/server</a>'
+                        '<a href="https://github.com/tesserafin/tesserafin/releases">github.com/tesserafin/tesserafin/releases</a>'
                     )
                 );
                 setMessage(undefined);
