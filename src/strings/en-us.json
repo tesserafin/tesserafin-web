@@ -1307,6 +1307,7 @@
     "MessageImageFileTypeAllowed": "Only JPEG and PNG files are supported.",
     "MessageImageTypeNotSelected": "Please select an image type from the drop-down menu.",
     "MessageInvalidForgotPasswordPin": "An invalid or expired PIN code was entered. Please try again.",
+    "MessageTooManySignInAttempts": "Too many sign-in attempts from this device. Wait a minute and try again.",
     "MessageInvalidUser": "Invalid username or password. Please try again.",
     "MessageItemsAdded": "Items added.",
     "MessageItemSaved": "Item saved.",

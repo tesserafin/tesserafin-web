@@ -724,6 +724,7 @@
     "MessageForgotPasswordInNetworkRequired": "Veuillez réessayer à partir de votre réseau local pour démarrer la procédure de réinitialisation du mot de passe.",
     "MessageInvalidForgotPasswordPin": "Le code PIN saisi est invalide ou a expiré. Veuillez réessayer.",
     "MessageInvalidUrl": "Ce lien n'est pas valide.",
+    "MessageTooManySignInAttempts": "Trop de tentatives de connexion depuis cet appareil. Patientez une minute puis réessayez.",
     "MessageInvalidUser": "Nom d'utilisateur ou mot de passe incorrect. Réessayez.",
     "MessageItemSaved": "Élément enregistré.",
     "MessageItemsAdded": "Éléments ajoutés.",
