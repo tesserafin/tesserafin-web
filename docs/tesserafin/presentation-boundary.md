@@ -254,7 +254,7 @@ the three bindings touched it.
 source and its direct imports**, not the transitive graph — the module graph is cyclic through the
 app shell (`lib/globalize` → `userSettings` → `jellyfin-apiclient` → `dashboard` → `appRouter` →
 `RootAppRouter` → every route), so transitive reachability distinguishes nothing. Bundle-graph
-weight is a separate concern with a separate gate, `npm run verify:bundle-budget`.
+weight is a separate concern with a separate gate, `npm run verify:delivery-budget`.
 
 Comments are stripped before matching. `home/utils/mediaCardProps.ts` names
 `components/cardbuilder/utils/url.ts` five times, every one of them explaining why it reimplements

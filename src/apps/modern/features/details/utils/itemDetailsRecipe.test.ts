@@ -37,14 +37,6 @@ import {
 
 import type { DetailSectionName } from '../constants/sections';
 
-/*
- * The eligibility model lives HERE, not in the module it describes.
- *
- * It exists only to prove the composition model, nothing reads it at runtime, and it is ~100 lines
- * webpack would otherwise keep in the viewer's Item Details chunk — exactly the kind of test data a
- * delivery budget is meant to notice. Keeping it beside the proof that consumes it costs nothing
- * and ships nothing.
- */
 /**
  * The item types the route can render, as the equivalence classes name them.
  *

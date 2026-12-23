@@ -1,11 +1,6 @@
 /**
- * The write half of the browsing arrangement, deliberately in its own module.
- *
- * `browsingPreference.ts` is imported by `UserViewNav`, which lives in `main.tesserafin.bundle.js`.
- * Anything reachable from that module is start-up weight, and the measured gzip headroom there is
- * 45 bytes. The resolver next door is a comparison against one string; this function talks to the
- * server, so it is kept out of the start-up graph and imported only by the two surfaces that
- * actually write — the wizard step and the display-preferences page, both lazy.
+ * Writes the browsing arrangement. In its own module because it talks to the server, and only the
+ * wizard step and the display preferences need that.
  */
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 

@@ -46,7 +46,6 @@ acceptance needs. This bounded fix does not close the wider #306 tracker.
 
 ```sh
 npm run build:production
-npm run verify:bundle-budget
 npm run verify:delivery-budget
 npx webpack --config webpack.dialogFocus.js
 npx playwright install chromium

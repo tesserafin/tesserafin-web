@@ -213,7 +213,7 @@ built from #375 `75bd7e7f88`. The commit after it adds only this text.
 npm run build:production
 npx playwright test --config playwright.itemDetails.config.ts   # 159 passed, one worker, fixture
 npx vitest run                                                  # 3754 passed, 1 skipped
-node scripts/verify-delivery-budget.mjs; node scripts/verify-bundle-budget.mjs   # PASS, no ceiling raised
+npm run verify:delivery-budget                                  # no ceiling raised
 # real server, 402 films, 150 series, 450 episodes: 11 passed, script 48 cases, 0 failures
 ci/serve-e2e.sh --webdir <dist> --exec "python3 <web>/scripts/library-browse-real-server.py 400 150 && \
   cd <web> && npx playwright test tests/e2e/library-continuous.spec.ts --workers=1"

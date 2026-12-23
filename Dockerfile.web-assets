@@ -72,8 +72,7 @@ COPY . .
 # Deterministic dependency installation from the committed lockfile only.
 RUN npm ci
 
-# Production bundle (webpack.prod.js). Fails the build on a bundle-budget breach,
-# because webpack.prod.js sets `performance.hints = 'error'`.
+# Production bundle (webpack.prod.js)
 RUN npm run build:production
 
 ARG VERSION=13.0.0

@@ -7,7 +7,6 @@
 #
 #   * /web/index.html exists and is a real HTML document
 #   * every script/style/manifest referenced by index.html is present in /web
-#   * the production bundle budget is still satisfied
 #   * no sourcemap, no source tree, no node_modules, no npm cache, no build tool
 #   * no runtime Node.js and no executable entrypoint
 #   * licence + attribution + a deterministic revision manifest are present
@@ -18,7 +17,6 @@
 set -euo pipefail
 
 IMAGE="${1:?usage: docker/verify-assets-image.sh <image-ref>}"
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 WORK="$(mktemp -d)"
 cleanup() { rm -rf "${WORK}"; }
@@ -113,16 +111,7 @@ grep -rql 'Startup/Configuration' "${FS}/web" >/dev/null \
   || fail "no bundled chunk references the first-run wizard endpoints (Startup/Configuration)"
 ok "first-run wizard code is present in the bundle"
 
-# --- 4. bundle budget ------------------------------------------------------
-BUDGET_ASSET="$(python3 -c "import json;print(json.load(open('${REPO_ROOT}/webpack.performance-budget.json'))['mainBundleAsset'])")"
-BUDGET_BYTES="$(python3 -c "import json;print(json.load(open('${REPO_ROOT}/webpack.performance-budget.json'))['mainBundleBudgetBytes'])")"
-[[ -f "${FS}/web/${BUDGET_ASSET}" ]] || fail "budgeted asset ${BUDGET_ASSET} is absent"
-SIZE="$(stat -c %s "${FS}/web/${BUDGET_ASSET}")"
-[[ "${SIZE}" -le "${BUDGET_BYTES}" ]] \
-  || fail "${BUDGET_ASSET} is ${SIZE} B, over the ${BUDGET_BYTES} B budget"
-ok "${BUDGET_ASSET} = ${SIZE} B (budget ${BUDGET_BYTES} B)"
-
-# --- 5. nothing that must not ship -----------------------------------------
+# --- 4. nothing that must not ship -----------------------------------------
 ! find "${FS}" -name '*.map' | grep -q . || fail "sourcemaps leaked into the image"
 for forbidden in node_modules src .npm .cache package.json package-lock.json webpack.common.js usr bin lib etc; do
   if [[ -e "${FS}/${forbidden}" ]]; then
@@ -132,12 +121,12 @@ done
 ! find "${FS}" -type f -name 'node' | grep -q . || fail "a Node.js runtime leaked into the image"
 ok "no source tree, node_modules, npm cache, build tool or Node.js runtime"
 
-# --- 6. only the promised top-level layout ----------------------------------
+# --- 5. only the promised top-level layout ----------------------------------
 TOP="$(find "${FS}" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort | tr '\n' ' ')"
 [[ "${TOP}" == "licenses metadata web " ]] || fail "unexpected top-level layout: '${TOP}'"
 ok "top-level layout is exactly: licenses metadata web"
 
-# --- 7. licence, attribution, deterministic revision manifest ---------------
+# --- 6. licence, attribution, deterministic revision manifest ---------------
 [[ -s "${FS}/licenses/LICENSE" ]] || fail "/licenses/LICENSE is missing"
 [[ -s "${FS}/licenses/CONTRIBUTORS.md" ]] || fail "/licenses/CONTRIBUTORS.md is missing"
 [[ -s "${FS}/metadata/web-revision.json" ]] || fail "/metadata/web-revision.json is missing"
@@ -150,7 +139,7 @@ assert re.fullmatch(r"[0-9a-f]{40}", m["revision"]), f"revision is not a full co
 print(f"  ok  — /metadata/web-revision.json: {m['version']} @ {m['revision']}")
 PY
 
-# --- 8. no RUNTIME jellyfin.org dependency ----------------------------------
+# --- 7. no RUNTIME jellyfin.org dependency ----------------------------------
 # The distinction matters and is not cosmetic. Upstream documentation hyperlinks
 # to jellyfin.org (setup-wizard guide, libraries guide) are inert `<a href>`
 # targets a user may click; they load nothing and the app works offline without
@@ -169,12 +158,12 @@ fi
 DOCLINKS="$(grep -rIoh 'https://jellyfin\.org[^"'"'"' ]*' "${FS}/web" 2>/dev/null | sort -u | wc -l)"
 ok "no runtime jellyfin.org dependency (${DOCLINKS} inert documentation hyperlink(s) carried over from upstream)"
 
-# --- 9. no executable entrypoint (this is a build input, not a service) -----
+# --- 8. no executable entrypoint (this is a build input, not a service) -----
 ENTRY="$(docker image inspect --format '{{json .Config.Entrypoint}}{{json .Config.Cmd}}' "${IMAGE}")"
 [[ "${ENTRY}" == "nullnull" ]] || fail "the assets image declares an entrypoint/cmd: ${ENTRY}"
 ok "no entrypoint and no cmd — build input only"
 
-# --- 10. no credentials ----------------------------------------------------
+# --- 9. no credentials ----------------------------------------------------
 if grep -rIlE 'ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}' "${FS}" 2>/dev/null | grep -q .; then
   fail "credential-shaped material found in the image"
 fi

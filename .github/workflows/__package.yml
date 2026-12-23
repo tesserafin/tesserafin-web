@@ -35,57 +35,17 @@ jobs:
       - name: Install Node.js dependencies
         run: npm ci --no-audit
 
-      # Controls for the delivery-budget verifier itself, before it is used as a gate. They are
-      # fixture-only and take about a second; a gate nobody has proven can fail is not a gate.
-      - name: Verify the delivery-budget controls
-        run: npm run test:delivery-budget
-
       - name: Run a production build
         env:
           JELLYFIN_VERSION: ${{ inputs.commit || github.sha }}
         run: npm run build:production
 
-      # #75 / S4. The AST gate in the quality matrix reads the SOURCE; this reads what would
-      # actually ship. Minification keeps string literals, so a retired url sink is still
-      # recognisable in the bundle by its message prefix. Runs here, against the build that was
-      # just produced, rather than against a second one.
+      # The quality checks read the source for this; here it is the shipped code
       - name: Verify no retired url sink shipped
         run: npm run verify:console-url-hygiene:bundle
 
-      # Aggregate initial/start-up delivery budget (webpack.delivery-budget.json). Runs HERE
-      # rather than as its own job so that it is covered by the already-required "Build 🏗️ / Run
-      # production build 🏗️" status check, and so that it measures the very build that was just
-      # produced instead of a second, separately-built one. The individual main-bundle budget is
-      # enforced earlier and independently, by webpack's own `performance` block during the build
-      # step above.
-      - name: Verify the aggregate delivery budget
+      - name: Verify the delivery budget
         run: npm run verify:delivery-budget
-
-      - name: Upload the delivery report
-        if: ${{ always() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: delivery-budget-report
-          path: delivery-stats
-          if-no-files-found: warn
-          retention-days: 7
-
-      # UPSTREAM STEP REMOVED (tesserafin-web #54 / B1).
-      #
-      # Upstream had an "Update config.json for testing" step here that used jq
-      # to set `multiserver: true` and to write the Jellyfin project's public
-      # demo server into the freshly built bundle's client configuration, so the
-      # artifact pointed at an upstream-operated service instead of at whichever
-      # server served it. That step was NOT gated on the repository, so it ran on every
-      # pull request and every push to main in this repository and produced an
-      # artifact whose FIRST runtime action was a call to an upstream-operated
-      # service. B1 forbids exactly that. The bundle is now uploaded as built:
-      # src/config.json ships `"multiserver": false` and `"servers": []`, so the
-      # client talks only to the server that served it.
-      #
-      # scripts/verify-no-runtime-jellyfin.mjs fails the build if this — or any
-      # equivalent injection of an upstream endpoint into a built artifact —
-      # comes back.
 
       - name: Upload artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

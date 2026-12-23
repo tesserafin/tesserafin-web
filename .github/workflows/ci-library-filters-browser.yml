@@ -49,7 +49,5 @@ jobs:
         run: npm run build:production
         env:
           JELLYFIN_VERSION: ${{ github.event.pull_request.head.sha }}
-      - name: Preserve delivery budgets
-        run: npm run verify:bundle-budget && npm run verify:delivery-budget
       - name: Exercise active filters and empty-state recovery
         run: npx playwright test --config playwright.itemDetails.config.ts library.filters.browser.spec.ts

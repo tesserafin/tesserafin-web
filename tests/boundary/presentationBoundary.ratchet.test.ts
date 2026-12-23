@@ -42,7 +42,7 @@ import { describe, expect, it } from 'vitest';
  * depend on a legacy presentation mechanism? So the scan is the slice's own source files and their
  * DIRECT import specifiers. Regaining a prohibited dependency means writing that import inside the
  * slice, which is exactly the event this must catch. Bundle-graph reachability is a separate
- * concern with a separate gate (`verify:bundle-budget`), and the inventory document says so rather
+ * concern with a separate gate (`verify:delivery-budget`), and the inventory document says so rather
  * than implying this test covers it.
  */
 

@@ -36,8 +36,8 @@ content ranking or dependency is introduced.
   Classic/Frosted at desktop and phone sizes, keyboard activation, real touch activation, and
   removal followed by the actual query client's stale refetch. It asserts real geometry and focus;
   jsdom's scroll stubs are not browser evidence. The dedicated read-only Actions workflow runs it
-  for relevant source changes, preserving existing bundle/delivery budgets. Its path-filtered
-  context is advisory, not a proposed globally required check.
+  for relevant source changes. Its path-filtered context is advisory, not a proposed globally
+  required check.
 
 ## Scope and remaining evidence
 

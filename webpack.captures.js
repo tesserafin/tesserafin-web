@@ -7,8 +7,6 @@
  *     worker — and none of it is needed to render one component. Extending it would make a capture
  *     run cost a full app build and couple screenshot evidence to unrelated build changes;
  *   - more importantly, the production config must not grow an entry that exists only for tests.
- *     `verify:bundle-budget` measures `main.tesserafin.bundle.js`, and a test entry sharing that
- *     graph is exactly the kind of thing that quietly moves it.
  *
  * Output goes to `tests/captures/dist/`, which is gitignored: captures are evidence, the bundle
  * that produced them is not.

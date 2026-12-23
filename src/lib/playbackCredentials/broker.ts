@@ -1,24 +1,6 @@
 /**
- * Reaching the playback-credential broker (#153-A1, reshaped by #153-A1-R2).
- *
- * WHY THIS FILE IS THE WHOLE EAGER SURFACE NOW.
- *
- * The first revision needed an eager half for a different reason: it replaced `@jellyfin/sdk`'s
- * `WebSocketService` with a first-party one, and `Api.subscribe()` is synchronous, so something had
- * to occupy `Api.webSocket` before the first subscriber ran. That shim pulled the broker, the
- * duplicate socket runtime and the identity helpers into a chunk that a real visitor downloaded
- * during start-up — ~9.8 KB in its own file, which the delivery budget has no room for and for
- * which no ceiling may be raised.
- *
- * There is no seam any more. `scripts/patch-jellyfin-sdk.mjs` teaches the SHIPPED service to mint a
- * fresh ticket for every physical connection attempt, so the socket needs nothing from this module
- * and start-up needs nothing from the broker. What is left is the media half, and the media half is
- * only ever wanted once playback begins — so it stays behind `import()`, issued from here, and
- * `./install` is reached from nowhere else.
- *
- * `ci/verify-credential-startup-boundary.mjs` is what keeps that true: the broker, `install` and
- * `identity` may not be statically imported from outside this directory, and may not appear in the
- * measured start-up asset set.
+ * Reaches the playback credentials, which are only needed once playback starts: they stay behind
+ * this `import()`, out of what the client loads before it starts (webpack.delivery-budget.json).
  */
 import type { PlaybackCredentialBroker } from './PlaybackCredentialBroker';
 

@@ -371,11 +371,8 @@ export class PlaybackCredentialBroker {
     /**
      * The `playbackCapability` value for one media family, as a bare string.
      *
-     * These family helpers exist for a measured reason, not a stylistic one. Their call sites are
-     * in `playbackmanager.js`, which is in the INITIAL delivery graph, and
-     * `verify:verify-delivery-budget` leaves a few hundred bytes of headroom there. Keeping the
-     * scope literal, the demand object shape and the url rewriting on THIS side of the `import()`
-     * boundary keeps each eager call site down to one short call.
+     * Here and not at the call sites, because `playbackmanager.js` is part of the first load and
+     * this file is not.
      */
     async mediaValue(
         itemId: string | null,
