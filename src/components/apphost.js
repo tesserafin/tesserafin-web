@@ -6,6 +6,7 @@ import * as webSettings from '../scripts/settings/webSettings';
 import profileBuilder from '../scripts/browserDeviceProfile';
 import { AppFeature } from 'constants/appFeature';
 import { LayoutMode } from 'constants/layoutMode';
+import { randomId } from 'utils/randomId';
 
 const appName = 'Tesserafin Web';
 
@@ -137,18 +138,6 @@ function getDeviceProfile(item) {
     });
 }
 
-function generateDeviceId() {
-    const keys = [];
-
-    keys.push(navigator.userAgent);
-    keys.push(new Date().getTime());
-    if (window.btoa) {
-        return btoa(keys.join('|')).replaceAll('=', '1');
-    }
-
-    return new Date().getTime();
-}
-
 function getDeviceId() {
     if (!deviceId) {
         const key = '_tesserafinDeviceId';
@@ -156,7 +145,7 @@ function getDeviceId() {
         deviceId = appSettings.get(key);
 
         if (!deviceId) {
-            deviceId = generateDeviceId();
+            deviceId = randomId();
             appSettings.set(key, deviceId);
         }
     }

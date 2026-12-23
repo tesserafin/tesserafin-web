@@ -5,7 +5,6 @@ import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 import {
     SessionMediaError,
     isSessionMediaCandidate,
-    newSessionMediaPlaySessionId,
     planSessionMedia
 } from './sessionMedia';
 
@@ -1004,13 +1003,5 @@ describe('planSessionMedia review fixes (#404)', () => {
             message: 'GET .../Stream: descriptor names no route of this session'
         });
         expect(calls.filter((c) => c.method === 'DELETE')).toHaveLength(1);
-    });
-});
-
-describe('newSessionMediaPlaySessionId', () => {
-    it('is 128 random bits in hex', () => {
-        const a = newSessionMediaPlaySessionId();
-        expect(a).toMatch(/^[0-9a-f]{32}$/);
-        expect(newSessionMediaPlaySessionId()).not.toBe(a);
     });
 });

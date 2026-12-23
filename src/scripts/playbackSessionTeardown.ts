@@ -10,11 +10,10 @@
  * established, i.e. the caller hands over a `PlaybackSessionId` the server assigned. A playback
  * that holds none (an item that is not the server's) never reaches these code paths.
  *
- * Deliberately zero imports, same constraint `playbackAttemptId.ts` documents: this module is
- * reachable from `playbackmanager.js`'s main chunk, so anything it pulled in would land in the
- * bundle. The `DELETE` therefore goes out through a plain `fetch` against the session's own
- * `basePath`/`authorizationHeader` rather than through the generated SDK client - which also
- * keeps `lib/tesserafin-sdk` behind the existing lazy `playback-v2-url` boundary.
+ * Deliberately zero imports: this module is reachable from `playbackmanager.js`'s main chunk,
+ * so anything it pulled in would land in the bundle. The `DELETE` therefore goes out through a
+ * plain `fetch` against the session's own `basePath`/`authorizationHeader` rather than through
+ * the generated SDK client.
  *
  * ## Why teardown keys on the SERVER id
  *
@@ -64,9 +63,9 @@ interface OwnedSession {
  * Tracks the one session a player currently owns. One instance per player, parked on
  * `playerData` so it survives `changeStream()` replacing `streamInfo` wholesale.
  *
- * NOT a module-level singleton, for exactly the reason `playbackAttemptId.ts` gives for its
- * own value: `playInternal()` is invoked fire-and-forget, so two attempts can legitimately
- * overlap, and a shared mutable "current session" would let one attempt tear down the other's.
+ * NOT a module-level singleton: `playInternal()` is invoked fire-and-forget, so two attempts
+ * can legitimately overlap, and a shared mutable "current session" would let one attempt tear
+ * down the other's.
  */
 export class PlaybackSessionTracker {
     private current: OwnedSession | null = null;

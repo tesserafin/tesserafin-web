@@ -41,19 +41,9 @@ import {
     type PlaybackCapabilityInputs
 } from 'scripts/tesserafinPlaybackCapabilities';
 import { getHttpStatus } from 'utils/httpStatus';
+import { randomId } from 'utils/randomId';
 
 const LOG_PREFIX = '[session-media]';
-
-/**
- * A play session id for the file route and every `/Sessions/Playing*` report of this playback:
- * 128 random bits, hex. `crypto.getRandomValues` exists outside secure contexts too (a LAN server
- * over plain HTTP), unlike `crypto.randomUUID`.
- */
-export function newSessionMediaPlaySessionId(): string {
-    const bytes = new Uint8Array(16);
-    crypto.getRandomValues(bytes);
-    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-}
 
 export {
     isSessionMediaCandidate,
@@ -65,7 +55,7 @@ export interface SessionMediaParams {
     itemId: string;
     userId: string;
     mediaSourceId?: string | null;
-    /** Defaults to {@link newSessionMediaPlaySessionId}. */
+    /** Defaults to a random one. */
     playSessionId?: string;
     playbackAttemptId?: string;
     startPositionTicks?: number;
@@ -343,8 +333,7 @@ export async function planSessionMedia(
     const logger = deps.logger ?? console;
     const api = params.api;
     const signal = deps.signal;
-    const playSessionId =
-        params.playSessionId ?? newSessionMediaPlaySessionId();
+    const playSessionId = params.playSessionId ?? randomId();
     const playback = new PlaybackApi(
         api.configuration,
         undefined,

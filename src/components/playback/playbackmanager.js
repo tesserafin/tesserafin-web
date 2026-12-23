@@ -45,13 +45,9 @@ import { MediaError } from 'types/mediaError';
 import { getMediaError } from 'utils/mediaError';
 import { bindSkipSegment } from './skipsegment.ts';
 import * as bitrateTest from 'utils/bitrateTest';
-// Static import is safe for the bundle budget: `playbackAttemptId.ts` has zero imports of its own
-// (see its file-level comment), so it pulls no `lib/tesserafin-sdk` scope into the main chunk and the
-// v2 path stays behind its lazy trigger.
-import { beginPlaybackAttempt } from '../../scripts/playbackAttemptId.ts';
-// reefin #43: static import is safe for the bundle budget - the module it pulls in
-// (`playbackSessionTeardown.ts`) has zero imports of its own, same constraint
-// `playbackAttemptId.ts` documents, so `lib/tesserafin-sdk` stays behind the lazy boundary.
+import { randomId } from 'utils/randomId';
+// `playbackSessionTeardown.ts` has no import of its own, so `lib/tesserafin-sdk` stays out of the
+// main chunk.
 import {
     adoptPlaybackSessionForTeardown,
     releasePlaybackSessionOnStop
@@ -2702,18 +2698,10 @@ export class PlaybackManager {
             // Normalize defaults to simplfy checks throughout the process
             normalizePlayOptions(playOptions);
 
-            // reefin #43: the one mint site. Every request belonging to this attempt - the
-            // `PlaybackInfo` POST, the v2 `POST Playback/Sessions`, and every `changeStream()`
-            // transcoding retry - carries the id minted here, while the next item or the next play
-            // press gets a fresh one. Placed after the `IsPlaceHolder` bail-out above so a rejected
-            // start never burns an id.
-            //
-            // Held on `playOptions` (this call's own object, already threaded down the whole start
-            // path) rather than in module state: `playInternal()` is called fire-and-forget from
-            // `nextTrack()`/`previousTrack()`/`setCurrentPlaylistItem()`, so two attempts can be
-            // starting at once, and a shared slot would let the later one's id overwrite the
-            // earlier one's mid-flight. See `playbackAttemptId.ts`.
-            playOptions.playbackAttemptId = beginPlaybackAttempt();
+            // Every request of this start, retries included, carries this id: the server's logs tie
+            // them together with it. It is held by this call and not by the module, because two
+            // items can be starting at once (a double click on Next).
+            playOptions.playbackAttemptId = randomId();
 
             playOptions.isFirstItem = playOptions.isFirstItem || !prevSource;
 

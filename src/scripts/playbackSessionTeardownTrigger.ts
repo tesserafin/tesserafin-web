@@ -17,8 +17,7 @@ import {
 
 /** The subset of `playerData` this module reads and writes. The tracker lives here rather
  * than on `streamInfo` because `changeStream()` replaces `streamInfo` wholesale, which would
- * drop the tracker on exactly the retry whose old session needs releasing - the same reasoning
- * `playbackAttemptId.ts` documents for the attempt id. */
+ * drop the tracker on exactly the retry whose old session needs releasing. */
 export interface TeardownPlayerData {
     playbackSessionTracker?: PlaybackSessionTracker;
     playbackSessionTeardownOff?: () => void;
