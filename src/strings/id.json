@@ -866,7 +866,6 @@
     "DeleteDevicesConfirmation": "Apakah Anda yakin ingin menghapus semua perangkat? Semua sesi lainnya akan keluar. Perangkat akan muncul kembali saat user masuk lagi.",
     "DeleteAll": "Hapus Semua",
     "DailyAt": "Setiap hari saat {0}",
-    "ButtonPlayer": "Pemutar",
     "HeaderNetworking": "Protokol IP",
     "HeaderAutoDiscovery": "Temuan jaringan",
     "EnableTonemapping": "Aktifkan pemetaan pola",

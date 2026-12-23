@@ -64,9 +64,9 @@ const SRC = resolve(HERE, '../../src');
  * Each is on this list because it would leak into the THEME CONTRACT if a route relied on it — a
  * theme would end up having to target a Jellyfin class, an undocumented DOM shape or a generated
  * MUI class name to shape that route. Inherited dependencies that cannot leak that way (the app
- * shell's `components/Page`, `libraryMenu.setTitle`, the `.skinHeader` class toggle) are recorded
- * in the inventory document and deliberately NOT here: they are not theming surfaces, and widening
- * this list to cover them would turn a bounded gate into whole-application modernisation.
+ * shell's `components/Page`) are recorded in the inventory document and deliberately NOT here: they
+ * are not theming surfaces, and widening this list to cover them would turn a bounded gate into
+ * whole-application modernisation.
  */
 const PROHIBITED: readonly {
     id: string;

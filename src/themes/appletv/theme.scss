@@ -20,8 +20,6 @@ $header-gradient: linear-gradient(to right, #bcbcbc, #a7b4b7, #beb5a5, #adbec2, 
     $action-hover: rgba(0, 0, 0, 0.1),
     $divider: rgba(0, 0, 0, 0.158),
     // Components
-    $appBar-defaultBg: $header-background,
-    $appBar-transparentBg: rgba(213, 233, 242, 0.86),
     $filledInput-bg: rgba(255, 255, 255, 0.9),
     $filledInput-borderColor: rgba(0, 0, 0, 0.158),
     $alert-infoFilledBg: #fff3a5,
@@ -62,7 +60,6 @@ $header-gradient: linear-gradient(to right, #bcbcbc, #a7b4b7, #beb5a5, #adbec2, 
 }
 
 /* Gradient header, footer, and ribbon — used throughout the appletv theme */
-.skinHeader-withBackground,
 .formDialogHeader:not(.formDialogHeader-clear),
 .formDialogFooter:not(.formDialogFooter-clear),
 .appfooter,
@@ -99,11 +96,6 @@ $header-gradient: linear-gradient(to right, #bcbcbc, #a7b4b7, #beb5a5, #adbec2, 
 /* Placeholder icon inside a card matches the translucent surface */
 .cardPadder .cardImageIcon {
     color: rgba(0, 0, 0, 0.1);
-}
-
-/* Main drawer uses white rather than the page background color */
-.mainDrawer {
-    background: #fff;
 }
 
 /* Detail ribbon on item details pages */

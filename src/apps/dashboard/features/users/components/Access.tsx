@@ -3,13 +3,7 @@ import {
     type DeviceInfoDto,
     type UserDto
 } from 'lib/tesserafin-sdk';
-import React, {
-    useCallback,
-    useEffect,
-    useState,
-    useRef,
-    useMemo
-} from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 
 import loading from 'components/loading/loading';
 import globalize from 'lib/globalize';
@@ -36,10 +30,6 @@ const Access = ({ userId }: AccessProps) => {
     const [channelsItems, setChannelsItems] = useState<ItemsArr[]>([]);
     const [mediaFoldersItems, setMediaFoldersItems] = useState<ItemsArr[]>([]);
     const [devicesItems, setDevicesItems] = useState<ItemsArr[]>([]);
-    const libraryMenu = useMemo(
-        async () => (await import('scripts/libraryMenu')).default,
-        []
-    );
 
     const element = useRef<HTMLDivElement>(null);
 
@@ -204,7 +194,6 @@ const Access = ({ userId }: AccessProps) => {
             channels: BaseItemDto[],
             devices: DeviceInfoDto[]
         ) => {
-            void libraryMenu.then((menu) => menu.setTitle(user.Name));
             loadChannels(user, channels);
             loadMediaFolders(user, mediaFolders);
             loadDevices(user, devices);

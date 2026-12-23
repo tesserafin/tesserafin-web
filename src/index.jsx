@@ -19,15 +19,17 @@ import browser from './scripts/browser';
 import keyboardNavigation from './scripts/keyboardNavigation';
 import { getPlugins } from './scripts/settings/webSettings';
 import taskButton from './scripts/taskbutton';
-import { pageClassOn, serverAddress } from './utils/dashboard';
+import { serverAddress } from './utils/dashboard';
+import { setServerName } from './utils/documentTitle';
 import Events from './utils/events';
 import { initializeServerConnections } from './scripts/serverNotifications';
 
 import RootApp from './RootApp';
 
-// Import the button webcomponent for use throughout the site
+// Import the button webcomponents for use throughout the site
 // NOTE: This is a bit of a hack, files should ensure the component is imported before use
 import './elements/emby-button/emby-button';
+import './elements/emby-button/paper-icon-button-light';
 
 // Import auto-running components
 // NOTE: This is an anti-pattern
@@ -40,6 +42,8 @@ import './scripts/screensavermanager';
 
 // Import site styles
 import './styles/site.scss';
+import './styles/flexstyles.scss';
+import './styles/scrollstyles.scss';
 import './styles/focus-visible.scss';
 import './styles/livetv.scss';
 import './styles/dashboard.scss';
@@ -59,12 +63,9 @@ build: ${__JF_BUILD_VERSION__}`
     window.Events = Events;
     window.TaskButton = taskButton;
 
-    // Register handlers to update header classes
-    pageClassOn('viewshow', 'standalonePage', function () {
-        document.querySelector('.skinHeader').classList.add('noHeaderRight');
-    });
-    pageClassOn('viewhide', 'standalonePage', function () {
-        document.querySelector('.skinHeader').classList.remove('noHeaderRight');
+    // Name the browser tab after the server
+    Events.on(ServerConnections, 'connected', (_e, { SystemInfo }) => {
+        setServerName(SystemInfo.ServerName);
     });
 
     // Initialize app host
@@ -95,6 +96,7 @@ build: ${__JF_BUILD_VERSION__}`
 
     // Load the font styles
     loadFonts();
+    import('material-design-icons-iconfont');
 
     // Load iOS specific styles
     if (browser.iOS) {

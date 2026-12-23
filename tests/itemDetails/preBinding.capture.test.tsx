@@ -105,9 +105,6 @@ vi.mock('../../src/lib/tesserafin-sdk/httpApis', async (importOriginal) => ({
     loadLibraryApi: async () => libraryApiRef.current
 }));
 
-vi.mock('../../src/scripts/libraryMenu', () => ({
-    default: { setTitle: vi.fn(), setTransparentMenu: vi.fn() }
-}));
 vi.mock('../../src/components/loading/loading', () => ({
     default: { show: vi.fn(), hide: vi.fn() }
 }));

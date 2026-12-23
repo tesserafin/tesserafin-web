@@ -70,7 +70,6 @@ persisted recipe and one mixing valid and invalid fields — and asserts the req
 | `service.appRouter` | components/router/appRouter |
 | `service.dashboard` | utils/dashboard |
 | `service.events` | utils/events |
-| `service.libraryMenu` | scripts/libraryMenu |
 | `service.router` | react-router-dom |
 | `sdk.contentPacks` | getContentPacksApi(api) from lib/tesserafin-sdk — reached only through the content-pack slice's adapter, and only behind `UserPolicy.EnableContentPackManagement` (#138 M2). No class in this record reaches it. |
 
@@ -1920,7 +1919,6 @@ nothing imports any more.
 | `utils/dashboard` | `OUTWARD_NAVIGATION` | `service.dashboard` | navigate("livetv") after a series timer is cancelled |
 | `utils/events` | `OUTWARD_SERVICE` | `service.events` | Events.trigger(document, REFRESH_NEEDED) after split versions |
 | `scripts/fileDownloader` | `OUTWARD_SERVICE` | `service.fileDownloader` | the Book download action |
-| `scripts/libraryMenu` | `OUTWARD_SERVICE` | `service.libraryMenu` | dynamically imported by the route module to clear the chrome title |
 | `elements/emby-playstatebutton/PlayedButton` | `OUTWARD_MUTATION` | `sdk.userData` | markPlayedItem / markUnplayedItem through hooks/useFetchItems |
 | `elements/emby-ratingbutton/FavoriteButton` | `OUTWARD_MUTATION` | `sdk.userData` | markFavoriteItem / unmarkFavoriteItem through hooks/useFetchItems |
 | `components/itemDetails/ItemDetailsMetadataList` | `OUTWARD_NAVIGATION` | `service.appRouter` | renders the six metadata link lists |

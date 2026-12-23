@@ -280,7 +280,11 @@ const UserNew = () => {
     }, [loadUser, createUser, updateUserPolicy, navigate]);
 
     return (
-        <Page id='newUserPage' className='mainAnimatedPage type-interior'>
+        <Page
+            id='newUserPage'
+            title={globalize.translate('HeaderAddUser')}
+            className='mainAnimatedPage type-interior'
+        >
             <Toast
                 open={isErrorToastOpen}
                 onClose={handleToastClose}

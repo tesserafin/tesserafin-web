@@ -1106,7 +1106,6 @@
     "LabelRequireHttpsHelp": "Om valt, kommer servern automatiskt omdirigera all inkommande trafik över HTTP till HTTPS. Detta har ingen effekt om servern inte lyssnar på HTTPS.",
     "ClearQueue": "Töm kön",
     "StopPlayback": "Stoppa uppspelning",
-    "ButtonPlayer": "Spelare",
     "ButtonCast": "Sänd till enhet",
     "EnableBlurHashHelp": "Bilder som fortfarande laddas kommer visas med en unik platshållare.",
     "EnableBlurHash": "Aktivera suddiga platshållare för bilder",

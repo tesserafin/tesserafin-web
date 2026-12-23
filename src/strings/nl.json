@@ -1102,7 +1102,6 @@
     "EnableDecodingColorDepth10Hevc": "Schakel 10-bits hardwarecodering in voor HEVC",
     "ClearQueue": "Wachtrij legen",
     "StopPlayback": "Afspelen stoppen",
-    "ButtonPlayer": "Speler",
     "EnableBlurHashHelp": "Afbeeldingen die nog worden geladen, worden weergegeven met een unieke tijdelijke aanduiding.",
     "EnableBlurHash": "Wazige placeholders voor afbeeldingen inschakelen",
     "Writers": "Scenario",

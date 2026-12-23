@@ -166,7 +166,11 @@ export const Component = () => {
     }
 
     return (
-        <Page id='scheduledTaskPage' className='mainAnimatedPage type-interior'>
+        <Page
+            id='scheduledTaskPage'
+            title={task.Name}
+            className='mainAnimatedPage type-interior'
+        >
             <ConfirmDialog
                 open={isRemoveConfirmOpen}
                 title={globalize.translate('HeaderDeleteTaskTrigger')}

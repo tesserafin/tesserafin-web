@@ -17,7 +17,6 @@ import { useApi } from 'hooks/useApi';
 import { useLocale } from 'hooks/useLocale';
 import { enterProtectedSurface } from 'themes/platform/protectedSurface';
 
-import AppTabs from './components/AppTabs';
 import AppDrawer from './components/drawer/AppDrawer';
 import HelpButton from './components/toolbar/HelpButton';
 import { DASHBOARD_APP_PATHS } from './routes/routes';
@@ -93,8 +92,6 @@ export const Component: FC = () => {
                             className='dashboard-appBar'
                         >
                             {isMetadataManager && <ServerButton />}
-
-                            <AppTabs isDrawerOpen={isDrawerOpen} />
                         </AppToolbar>
                     </OffsetAppBar>
 

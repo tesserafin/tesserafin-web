@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import Page from 'components/Page';
-import globalize from 'lib/globalize';
 
 import ItemDetailsPage from '../features/details/components/ItemDetailsPage';
 
@@ -20,17 +19,10 @@ import ItemDetailsPage from '../features/details/components/ItemDetailsPage';
 const Details = () => {
     const [searchParams] = useSearchParams();
 
-    useEffect(() => {
-        void (async () => {
-            (await import('scripts/libraryMenu')).default.setTitle('');
-        })();
-    }, []);
-
     return (
         <Page
             id='itemDetailPage'
             className='mainAnimatedPage libraryPage itemDetailPage'
-            title={globalize.translate('Details')}
         >
             <ItemDetailsPage searchParams={searchParams} />
         </Page>

@@ -25,9 +25,7 @@ $action-hover: palette.$action-hover !default;
 $divider: palette.$divider !default;
 
 // Components
-$appBar-defaultBg: #202020 !default;
 // NOTE: This color is not part of the MUI theme
-$appBar-transparentBg: rgba(0, 0, 0, 0.4) !default;
 $filledInput-bg: rgba(255, 255, 255, 0.09) !default;
 // NOTE: Defaults to $filledInput-bg so dark themes keep their seamless look
 $filledInput-borderColor: $filledInput-bg !default;
@@ -43,7 +41,6 @@ $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
 // Assign custom css variables not part of the MUI theme palette
 :root {
     --jf-palette-background-defaultImage: #{$background-defaultImage};
-    --jf-palette-AppBar-transparentBg: #{$appBar-transparentBg};
     --jf-card-borderRadius: #{$card-borderRadius};
 }
 
@@ -52,7 +49,6 @@ $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
     scrollbar-color: var(--rf-color-scrollbar-thumb, #3b3b3b) var(--rf-color-scrollbar-track, #202020);
 }
 
-.skinHeader,
 html {
     color: var(--jf-palette-text-secondary, $text-secondary);
 }
@@ -69,34 +65,6 @@ html {
 
 .emby-collapsible-button {
     border-color: var(--jf-palette-divider, $divider);
-}
-
-.skinHeader-withBackground {
-    background-color: var(--jf-palette-AppBar-defaultBg, $appBar-defaultBg);
-}
-
-.skinHeader.semiTransparent {
-    background-color: var(--jf-palette-AppBar-transparentBg, $appBar-transparentBg);
-    backdrop-filter: none !important;
-
-    .layout-tv & {
-        background: none;
-    }
-}
-
-.pageTitleWithDefaultLogo {
-    background-image:
-        if(
-            /* NOTE: Stylelint seems to lack support for if() syntax currently */
-            /* stylelint-disable-next-line @stylistic/function-whitespace-after */
-            sass($dark): url(assets/branding/logo-light.svg);
-            /* stylelint-disable-next-line @stylistic/function-whitespace-after */
-            else: url(assets/branding/logo-dark.svg);
-        );
-
-    .layout-tv & {
-        background-image: url(assets/branding/mark.svg);
-    }
 }
 
 .backgroundContainer,
@@ -383,20 +351,6 @@ a[data-role="button"],
 .mediaSourceIndicator,
 .playedIndicator {
     background: var(--jf-palette-primary-main, $primary-main);
-    color: var(--jf-palette-primary-contrastText, $primary-contrastText);
-}
-
-.mainDrawer,
-.drawer-open {
-    background-color: var(--jf-palette-background-default, $background-default);
-}
-
-.navMenuOption:hover {
-    background: var(--jf-palette-action-hover, $action-hover);
-}
-
-.navMenuOption-selected {
-    background: var(--jf-palette-primary-main, $primary-main) !important;
     color: var(--jf-palette-primary-contrastText, $primary-contrastText);
 }
 

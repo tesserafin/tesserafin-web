@@ -17,21 +17,6 @@ const ScrollTime = 270;
  */
 const Epsilon = 1e-6;
 
-// FIXME: Need to scroll to top of page to fully show the top menu. This can be solved by some marker of top most elements or their containers
-/**
- * Returns minimum vertical scroll.
- * Scroll less than that value will be zeroed.
- *
- * @return {number} Minimum vertical scroll.
- */
-function minimumScrollY() {
-    const topMenu = document.querySelector('.headerTop');
-    if (topMenu) {
-        return topMenu.clientHeight;
-    }
-    return 0;
-}
-
 let supportsScrollToOptions = false;
 try {
     const elem = document.createElement('div');
@@ -622,12 +607,6 @@ export function scrollToElement(element, smooth) {
         // HACK: Scroll to top for top menu because it is hidden
         // FIXME: Need a marker to scroll top/bottom
         if (isFixed && elementRect.bottom < 0) {
-            scrollY = 0;
-        }
-
-        // HACK: Ensure we are at the top
-        // FIXME: Need a marker to scroll top/bottom
-        if (scrollY < minimumScrollY() && yScroller === documentScroller) {
             scrollY = 0;
         }
     } else {

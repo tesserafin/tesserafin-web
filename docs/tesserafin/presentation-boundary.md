@@ -51,11 +51,9 @@ that route would require a theme author to target something the platform has not
 | Inherited dependency | Why it is harmless to composition |
 |---|---|
 | `components/Page` | app-shell page wrapper; contributes no theming surface a recipe touches |
-| `scripts/libraryMenu.setTitle` | sets the document title; not presentation |
-| the `.skinHeader.noHomeButtonHeader` class toggle in `routes/home.tsx` | a shell concern, tracked by RFC-0005 §4.2's own TODO |
 | `mainAnimatedPage homePage libraryPage allLibraryPage` on `<Page>` | historical classes on the shell wrapper, not on any element a recipe orders |
 
-The decisive fact for all four: **`renderers.web.source.kind` is `"none"`**. The schema accepts no
+The decisive fact for both: **`renderers.web.source.kind` is `"none"`**. The schema accepts no
 other value, so a theme cannot author CSS or a selector at all. A legacy class name that no theme
 can address is not part of the theme contract, whatever else it is. Removing them is app
 modernisation with its own justification — it is not a prerequisite for page composition, and

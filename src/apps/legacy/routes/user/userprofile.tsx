@@ -3,8 +3,7 @@ import React, {
     FunctionComponent,
     useEffect,
     useRef,
-    useCallback,
-    useMemo
+    useCallback
 } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
@@ -25,10 +24,6 @@ const UserProfile: FunctionComponent = () => {
     const [searchParams] = useSearchParams();
     const userId = searchParams.get('userId') || undefined;
     const { data: user, isPending: isUserPending } = useUser({ userId });
-    const libraryMenu = useMemo(
-        async () => (await import('../../../../scripts/libraryMenu')).default,
-        []
-    );
 
     const element = useRef<HTMLDivElement>(null);
 
@@ -43,8 +38,6 @@ const UserProfile: FunctionComponent = () => {
         if (!user?.Name || !user?.Id) {
             throw new Error('Unexpected null user name or id');
         }
-
-        void libraryMenu.then((menu) => menu.setTitle(user.Name));
 
         let imageUrl = 'assets/img/avatar.png';
         if (user.PrimaryImageTag) {
@@ -89,7 +82,7 @@ const UserProfile: FunctionComponent = () => {
             .catch((err) => {
                 console.error('[userprofile] failed to get current user', err);
             });
-    }, [user, libraryMenu]);
+    }, [user]);
 
     useEffect(() => {
         const page = element.current;
@@ -230,7 +223,7 @@ const UserProfile: FunctionComponent = () => {
     return (
         <Page
             id='userProfilePage'
-            title={globalize.translate('Profile')}
+            title={user.Name}
             className='mainAnimatedPage libraryPage userPreferencesPage userPasswordPage noSecondaryNavPage'
         >
             <div

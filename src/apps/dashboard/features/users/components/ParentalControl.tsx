@@ -6,13 +6,7 @@ import {
     type UserDto
 } from 'lib/tesserafin-sdk';
 import escapeHTML from 'escape-html';
-import React, {
-    useCallback,
-    useEffect,
-    useState,
-    useRef,
-    useMemo
-} from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 
 import globalize from 'lib/globalize';
 import AccessScheduleList from 'components/dashboard/users/AccessScheduleList';
@@ -102,10 +96,6 @@ const ParentalControl = ({ userId }: ParentalControlProps) => {
     const [blockedTags, setBlockedTags] = useState<string[]>([]);
     const [isSettingsSavedToastOpen, setIsSettingsSavedToastOpen] =
         useState(false);
-    const libraryMenu = useMemo(
-        async () => (await import('scripts/libraryMenu')).default,
-        []
-    );
 
     const element = useRef<HTMLDivElement>(null);
     const parentalRatingsRef = useRef<ParentalRating[]>([]);
@@ -187,7 +177,6 @@ const ParentalControl = ({ userId }: ParentalControlProps) => {
                 return;
             }
 
-            void libraryMenu.then((menu) => menu.setTitle(user.Name));
             loadUnratedItems(user);
 
             setAllowedTags(user.Policy?.AllowedTags || []);
@@ -268,7 +257,7 @@ const ParentalControl = ({ userId }: ParentalControlProps) => {
             setAccessSchedules(user.Policy?.AccessSchedules || []);
             loading.hide();
         },
-        [libraryMenu, setAllowedTags, setBlockedTags, loadUnratedItems]
+        [setAllowedTags, setBlockedTags, loadUnratedItems]
     );
 
     const loadData = useCallback(() => {

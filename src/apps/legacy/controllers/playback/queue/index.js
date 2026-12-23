@@ -1,7 +1,6 @@
 import RemoteControl from 'components/remotecontrol/remotecontrol';
 import { playbackManager } from 'components/playback/playbackmanager';
 import { clearBackdrop } from 'components/backdrop/backdrop';
-import libraryMenu from 'scripts/libraryMenu';
 import 'elements/emby-button/emby-button';
 import 'elements/emby-button/paper-icon-button-light';
 import 'elements/emby-collapse/emby-collapse';
@@ -36,7 +35,6 @@ export default function (view) {
     }
 
     view.addEventListener('viewshow', function () {
-        libraryMenu.setTransparentMenu(true);
         bindToPlayer(playbackManager.getCurrentPlayer());
         document.addEventListener('keydown', onKeyDown);
 
@@ -48,7 +46,6 @@ export default function (view) {
     });
 
     view.addEventListener('viewbeforehide', function () {
-        libraryMenu.setTransparentMenu(false);
         document.removeEventListener('keydown', onKeyDown);
         releaseCurrentPlayer();
 

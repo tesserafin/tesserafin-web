@@ -1106,7 +1106,6 @@
     "MessageNoGenresAvailable": "Permitir a algunos proveedores de metadatos extraer géneros de Internet.",
     "EnableDecodingColorDepth10Vp9": "Habilitar la decodificación por hardware de 10 bits para VP9",
     "EnableDecodingColorDepth10Hevc": "Habilitar la decodificación por hardware de 10 bits para HEVC",
-    "ButtonPlayer": "Reproductor",
     "TabRepositories": "Repositorios",
     "MessageAddRepository": "Si desea agregar un repositorio, haga click en el botón cerca del encabezado y complete la información requerida.",
     "LabelRepositoryNameHelp": "Un nombre personalizado para distinguir este repositorio de otros agregados a su servidor.",

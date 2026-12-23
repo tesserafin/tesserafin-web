@@ -646,7 +646,6 @@
     "DailyAt": "Diàriament a les {0}",
     "ClearQueue": "Esborra la cua",
     "Bwdif": "Filtre de desentrellat de Bob Weaver",
-    "ButtonPlayer": "Reproductor",
     "ButtonCast": "Transmet al dispositiu",
     "ApiKeysCaption": "Llista de les claus API activades actualment",
     "AllowTonemappingHelp": "El mapatge de tons pot transformar el rang dinàmic d'un vídeo d'HDR a SDR mantenint els detalls i els colors de la imatge, que són informació molt important per a representar l'escena original. Actualment, només funciona amb vídeos 10 bits HDR10, HLG o DoVi. Això requereix el temps d'execució GPGPU corresponent.",

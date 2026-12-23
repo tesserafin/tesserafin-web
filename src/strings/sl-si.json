@@ -1125,7 +1125,6 @@
     "UseDoubleRateDeinterlacing": "Podvoji hitrost sličic pri razpletanju",
     "LabelColorSpace": "Barvni prostor",
     "MediaInfoColorSpace": "Barvni prostor",
-    "ButtonPlayer": "Predvajalnik",
     "Whitelist": "Seznam dovoljenih",
     "SubtitleVerticalPositionHelp": "Številka vrstice kjer se pojavi besedilo. Pozitivne številke predstavljajo od zgoraj navzdol. Negativne številke predstavljajo od spodaj navzgor.",
     "TonemappingRangeHelp": "Izberite barvni razpon izhoda. Samodejno je isto kot razpon vhoda.",

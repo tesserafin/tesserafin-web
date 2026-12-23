@@ -912,7 +912,6 @@
     "ExtractChapterImagesHelp": "Nodaļu attēlu izvilkšana ļaus klientiem rādīt grafiskas ainu izvēlnes. Šis process var būt lēns, ietilpīgs, un tas var prasīt vairākus gigabaitus vietas. Tas darbojas, kad tiek atklāti videoklipi, kā arī kā nakts laikā ieplānots uzdevums. Grafiks ir konfigurējams ieplānoto uzdevumu apgabalā. Šo uzdevumu nav ieteicams izpildīt maksimālās lietošanas stundās.",
     "EnableDetailsBannerHelp": "Rādīt reklāmkaroga attēlu vienuma informācijas lapas augšdaļā.",
     "EnableDetailsBanner": "Informācijas reklāmkarogs",
-    "ButtonPlayer": "Atskaņotājs",
     "ButtonCast": "Raidīt uz ierīci",
     "AllowTonemappingHelp": "Tonālā kartēšana var pārveidot video dinamisko diapazonu no HDR uz SDR, vienlaikus saglabājot attēla detaļas un krāsas, kas ir ļoti svarīga informācija, lai atveidotu sākotnējo ainu. Pašlaik darbojas tikai ar 10bit HDR10, HLG un DoVi video. Šim nolūkam ir nepieciešama atbilstoša GPGPU izpildmehānisma programma.",
     "HeaderUploadSubtitle": "Augšupielādēt subtitrus",

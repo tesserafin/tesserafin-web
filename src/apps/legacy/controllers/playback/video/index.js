@@ -31,7 +31,7 @@ import 'styles/videoosd.scss';
 import shell from 'scripts/shell';
 import { appRouter } from 'components/router/appRouter';
 import { ServerConnections } from 'lib/serverConnections';
-import LibraryMenu from 'scripts/libraryMenu';
+import { setDocumentTitle } from 'utils/documentTitle';
 import {
     setBackdropTransparency,
     TRANSPARENCY_LEVEL
@@ -226,7 +226,7 @@ export default function (view) {
         currentItem = item;
         if (!item) {
             updateRecordingButton(null);
-            LibraryMenu.setTitle('');
+            setDocumentTitle();
             Events.trigger(document, EventType.VIDEO_TITLE_CHANGE, ['']);
             nowPlayingVolumeSlider.disabled = true;
             nowPlayingPositionSlider.disabled = true;
@@ -283,10 +283,8 @@ export default function (view) {
             }
         }
 
-        LibraryMenu.setTitle(title);
+        setDocumentTitle(title);
         Events.trigger(document, EventType.VIDEO_TITLE_CHANGE, [title]);
-
-        document.title = title;
     }
 
     let mouseIsDown = false;
@@ -299,14 +297,12 @@ export default function (view) {
 
     function showOsd(focusElement) {
         Events.trigger(document, EventType.SHOW_VIDEO_OSD, [true]);
-        slideDownToShow(headerElement);
         showMainOsdControls(focusElement);
         resetIdle();
     }
 
     function hideOsd() {
         Events.trigger(document, EventType.SHOW_VIDEO_OSD, [false]);
-        slideUpToHide(headerElement);
         hideMainOsdControls();
         mouseManager.hideCursor();
     }
@@ -331,18 +327,6 @@ export default function (view) {
         }
     }
 
-    function slideDownToShow(elem) {
-        clearHideAnimationEventListeners(elem);
-        elem.classList.remove('hide');
-        elem.classList.remove('osdHeader-hidden');
-    }
-
-    function slideUpToHide(elem) {
-        clearHideAnimationEventListeners(elem);
-        elem.classList.add('osdHeader-hidden');
-        elem.addEventListener(transitionEndEventName, onHideAnimationComplete);
-    }
-
     function clearHideAnimationEventListeners(elem) {
         elem.removeEventListener(
             transitionEndEventName,
@@ -352,7 +336,7 @@ export default function (view) {
 
     function onHideAnimationComplete(e) {
         const elem = e.target;
-        if (elem !== osdBottomElement && elem !== headerElement) return;
+        if (elem !== osdBottomElement) return;
         elem.classList.add('hide');
         elem.removeEventListener(
             transitionEndEventName,
@@ -416,10 +400,7 @@ export default function (view) {
             setSubtitleClearance(false);
 
             // Firefox does not blur by itself
-            if (
-                osdBottomElement.contains(document.activeElement) ||
-                headerElement.contains(document.activeElement)
-            ) {
+            if (osdBottomElement.contains(document.activeElement)) {
                 document.activeElement.blur();
             }
         }
@@ -1677,7 +1658,6 @@ export default function (view) {
     const btnRewind = view.querySelector('.btnRewind');
     const btnFastForward = view.querySelector('.btnFastForward');
     const transitionEndEventName = dom.whichTransitionEvent();
-    const headerElement = document.querySelector('.skinHeader');
     const osdBottomElement = view.querySelector('.videoOsdBottom-maincontrols');
 
     nowPlayingPositionSlider.enableKeyboardDragging();
@@ -1693,7 +1673,6 @@ export default function (view) {
     );
 
     view.addEventListener('viewbeforeshow', function () {
-        headerElement.classList.add('osdHeader');
         setBackdropTransparency(TRANSPARENCY_LEVEL.Full);
     });
     view.addEventListener('viewshow', function () {
@@ -1817,8 +1796,6 @@ export default function (view) {
             });
         }
         stopOsdHideTimer();
-        headerElement.classList.remove('osdHeader');
-        headerElement.classList.remove('osdHeader-hidden');
         dom.removeEventListener(
             document,
             window.PointerEvent ? 'pointermove' : 'mousemove',
@@ -1839,10 +1816,6 @@ export default function (view) {
     });
     view.querySelector('.btnAirPlay').addEventListener('click', function () {
         playbackManager.toggleAirPlay(currentPlayer);
-    });
-    view.addEventListener('viewhide', function () {
-        clearHideAnimationEventListeners(headerElement);
-        headerElement.classList.remove('hide');
     });
     view.addEventListener('viewdestroy', function () {
         if (self.touchHelper) {

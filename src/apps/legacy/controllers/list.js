@@ -9,9 +9,9 @@ import libraryBrowser from 'scripts/libraryBrowser';
 import { playbackManager } from 'components/playback/playbackmanager';
 import AlphaPicker from 'components/alphaPicker/alphaPicker';
 import { ServerConnections } from 'lib/serverConnections';
+import { setDocumentTitle } from 'utils/documentTitle';
 import 'elements/emby-itemscontainer/emby-itemscontainer';
 import 'elements/emby-scroller/emby-scroller';
-import LibraryMenu from 'scripts/libraryMenu';
 import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
 import { stopMultiSelect } from 'components/multiSelect/multiSelect';
@@ -747,7 +747,7 @@ class ItemsView {
         }
 
         function setTitle(item) {
-            LibraryMenu.setTitle(getTitle(item) || '');
+            setDocumentTitle(getTitle(item));
 
             if (item && item.CollectionType === CollectionType.Playlists) {
                 hideOrShowAll(view.querySelectorAll('.btnNewItem'), false);

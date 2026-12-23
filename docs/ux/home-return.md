@@ -1,7 +1,7 @@
 # Returning to modern Home
 
-The modern Home route used to remount its shelves at their first card. `Page` / `libraryMenu`
-resets the vertical page position on mount, and neither Home nor MediaShelf recorded a return
+The modern Home route used to remount its shelves at their first card. `Page` resets the
+vertical page position on mount, and neither Home nor MediaShelf recorded a return
 anchor. Search already has its own position restoration; this change leaves that path alone.
 
 A foreground activation of a Home/Favorites shelf card now records the page offset, every rendered

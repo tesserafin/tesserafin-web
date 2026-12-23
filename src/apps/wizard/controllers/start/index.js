@@ -84,9 +84,6 @@ export default function (view) {
     view.querySelector('.wizardStartForm').addEventListener('submit', onSubmit);
 
     view.addEventListener('viewshow', function () {
-        document
-            .querySelector('.skinHeader')
-            .classList.add('noHomeButtonHeader');
         loading.show();
         const page = this;
         const apiClient = ServerConnections.currentApiClient();
@@ -97,11 +94,5 @@ export default function (view) {
         ]).then(([systemInfo, config]) => {
             loadPage(page, systemInfo, config);
         });
-    });
-
-    view.addEventListener('viewhide', function () {
-        document
-            .querySelector('.skinHeader')
-            .classList.remove('noHomeButtonHeader');
     });
 }

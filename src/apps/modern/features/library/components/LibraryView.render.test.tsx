@@ -71,8 +71,8 @@ vi.mock('hooks/useItem', () => ({ useItem: (id?: string) => mockUseItem(id) }));
 vi.mock('hooks/useUserSettings', () => ({
     useUserSettings: () => ({ libraryPageSize: 100 })
 }));
-// `components/Page` reaches into the legacy shell (`libraryMenu`, view manager); the route's own
-// rendering is what is under test here, not the page chrome it is wrapped in.
+// `components/Page` reaches into the view manager; the route's own rendering is what is under test
+// here, not the page it is wrapped in.
 vi.mock('components/Page', () => ({
     default: ({ children }: { children?: ReactNode }) => (
         <div data-testid='page'>{children}</div>

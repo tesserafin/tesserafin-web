@@ -286,17 +286,8 @@ export default function (view) {
 
     view.addEventListener('viewshow', function () {
         submitPending = false;
-        document
-            .querySelector('.skinHeader')
-            .classList.add('noHomeButtonHeader');
         if (rows.length === 0) initRows();
         renderRows(view);
         loading.hide();
-    });
-
-    view.addEventListener('viewhide', function () {
-        document
-            .querySelector('.skinHeader')
-            .classList.remove('noHomeButtonHeader');
     });
 }

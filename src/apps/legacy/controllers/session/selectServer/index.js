@@ -2,7 +2,6 @@ import escapeHtml from 'escape-html';
 import loading from 'components/loading/loading';
 import { appRouter } from 'components/router/appRouter';
 import layoutManager from 'components/layoutManager';
-import libraryMenu from 'scripts/libraryMenu';
 import appSettings from 'scripts/settings/appSettings';
 import focusManager from 'components/focusManager';
 import globalize from 'lib/globalize';
@@ -241,9 +240,6 @@ export default function (view, params) {
     updatePageStyle(view, params);
     view.addEventListener('viewshow', function (e) {
         const isRestored = e.detail.isRestored;
-        libraryMenu.setTitle(null);
-        libraryMenu.setTransparentMenu(true);
-
         if (!isRestored) {
             loadServers();
         }

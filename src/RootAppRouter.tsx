@@ -8,7 +8,6 @@ import { RouterProvider, createHashRouter, Outlet } from 'react-router-dom';
 
 import { DASHBOARD_APP_ROUTES } from 'apps/dashboard/routes/routes';
 import { WIZARD_APP_ROUTES } from 'apps/wizard/routes/routes';
-import AppHeader from 'components/AppHeader';
 import Backdrop from 'components/Backdrop';
 import BangRedirect from 'components/router/BangRedirect';
 import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
@@ -38,10 +37,7 @@ export default function RootAppRouter() {
     return <RouterProvider router={router} />;
 }
 
-/**
- * Layout component that renders legacy components required on all pages.
- * NOTE: The app will crash if these get removed from the DOM.
- */
+/** What every page is shown in: the theme and the backdrop. */
 function RootAppLayout() {
     // No explicit theme id: this tree is driven by the legacy THEME_CHANGE event bus, same as
     // ThemeStorageManager below (RFC-0005 §9.1) — see themes/useAppTheme.ts.
@@ -61,8 +57,6 @@ function RootAppLayout() {
             <PresentationProvider themeId={activeThemeId}>
                 <ColorSchemeSync themeId={activeThemeId} />
                 <Backdrop />
-                <AppHeader />
-
                 <Outlet />
             </PresentationProvider>
         </ThemeProvider>

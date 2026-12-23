@@ -27,28 +27,18 @@
     @include conditional-max(padding-bottom, 1.75em, env(safe-area-inset-bottom));
 }
 
-.skinHeader-withBackground.osdHeader {
-    transition: opacity 0.3s ease-out;
+.videoOsdTop {
     position: relative;
     z-index: 1;
-    background: linear-gradient(180deg, var(--rf-color-osd-background, rgba(16, 16, 16, 0.75)) 0%, transparent 100%);
-    backdrop-filter: none;
-    color: var(--rf-color-osd-text, #eee);
+    display: flex;
+    flex-direction: column;
     height: 7.5em;
-    pointer-events: none;
-}
-
-.osdHeader-hidden {
-    opacity: 0;
-}
-
-.osdHeader .headerTop {
-    pointer-events: all;
-    max-height: 3.5em;
-}
-
-.osdHeader .headerButton:not(.headerBackButton):not(.headerCastButton):not(.headerSyncButton) {
-    display: none;
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    contain: layout style paint;
+    color: var(--rf-color-osd-text, #eee);
+    background: linear-gradient(180deg, var(--rf-color-osd-background, rgba(16, 16, 16, 0.75)) 0%, transparent 100%);
 }
 
 .chapterThumbContainer {

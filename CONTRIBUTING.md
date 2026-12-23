@@ -135,7 +135,6 @@ The official list of supported browser versions can be found in the `browserlist
     ├── lib                     # Reusable libraries
     │   ├── globalize           # Custom localization library
     │   ├── jellyfin-apiclient  # Supporting code for the deprecated apiclient package
-    │   ├── navdrawer           # Navigation drawer library for classic layout
     │   └── scroller            # Content scrolling library
     ├── plugins                 # Client plugins (features dynamically loaded at runtime)
     ├── scripts                 # Random assortment of visual components and utilities 🐉 ❌

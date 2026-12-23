@@ -261,19 +261,7 @@ test.describe('library activation', () => {
             timeout: 15_000
         });
 
-        /*
-         * Scoped to the `src/ui` card slot, NOT to `a[href=...]` alone. Three anchors on /home
-         * carry this href: the legacy nav drawer's `a.lnkMediaFolder.navMenuOption` (rendered by
-         * `scripts/libraryMenu.js` into the closed `.mainDrawer`, so never visible), an AppBar
-         * link, and the actual home card. A bare `.first()` picks whichever the legacy drawer's
-         * asynchronous render happens to have inserted first — it passed on one run and timed out
-         * on another against the same build. Targeting the card slot is what makes this test
-         * deterministic, and it is a stricter assertion than the one it replaces, not a looser one:
-         * it now requires the click to land on the home card specifically.
-         *
-         * The href itself was never in question — all three anchors already carried the canonical
-         * `#/library/:id`, which is the repoint working.
-         */
+        // Scoped to the card: the app bar links to the same address.
         await page
             .locator(
                 `[data-rf-slot="media-card"][href="#/library/${libraryId}"]`
@@ -588,12 +576,6 @@ test.describe('library activation (mobile)', () => {
 
         await page.getByRole('button', { name: OPEN_MENU }).click();
 
-        /*
-         * Scoped to `MainDrawerContent`'s own `ListItemLink` (`MuiListItemButton`), for the same
-         * reason as the home-card click above: the closed legacy `.mainDrawer` also holds an
-         * `a.lnkMediaFolder` with this href, and it is never visible, so an unscoped `.first()`
-         * asserts visibility on the wrong element. The URL was already correct on both.
-         */
         // The drawer's `ListItemLink` renders the anchor *as* the MuiListItemButton, so the class
         // and the href are on the same element.
         await expect(

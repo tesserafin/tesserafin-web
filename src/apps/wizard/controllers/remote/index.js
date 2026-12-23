@@ -41,14 +41,4 @@ export default function (view) {
         'submit',
         onSubmit
     );
-    view.addEventListener('viewshow', function () {
-        document
-            .querySelector('.skinHeader')
-            .classList.add('noHomeButtonHeader');
-    });
-    view.addEventListener('viewhide', function () {
-        document
-            .querySelector('.skinHeader')
-            .classList.remove('noHomeButtonHeader');
-    });
 }

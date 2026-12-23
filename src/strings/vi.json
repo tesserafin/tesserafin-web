@@ -1105,7 +1105,6 @@
     "XmlTvNewsCategoriesHelp": "Các chương trình có các danh mục này sẽ được hiển thị dưới dạng chương trình tin tức. Phân tách nhiều bằng '|'.",
     "XmlTvSportsCategoriesHelp": "Các chương trình có các danh mục này sẽ được hiển thị dưới dạng chương trình thể thao. Phân tách nhiều với '|'.",
     "EnableBlurHashHelp": "Hình ảnh đang được tải sẽ được hiển thị với một trình giữ chỗ duy nhất.",
-    "ButtonPlayer": "Trình Phát",
     "LabelOpenclDeviceHelp": "Đây là thiết bị OpenCL dùng để chỉnh tông màu. Phía bên trái của dấu chấm là số nền tảng và phía bên phải là số thiết bị trên nền tảng. Mặc định là 0.0. Cần có tệp ứng dụng FFmpeg chứa phương pháp tăng tốc phần cứng OpenCL.",
     "LabelMaxMuxingQueueSizeHelp": "Số gói tối đa có thể được lưu vào bộ đệm trong khi chờ tất cả các luồng khởi tạo. Hãy thử tăng lên nếu bạn vẫn gặp lỗi \"Quá nhiều gói được lưu vào bộ đệm cho luồng đầu ra\" trong nhật ký FFmpeg. Giá trị đề xuất là 2048.",
     "ClearQueue": "Xóa hàng đợi",

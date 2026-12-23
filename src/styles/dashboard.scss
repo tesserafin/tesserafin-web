@@ -55,24 +55,8 @@ progress[aria-valuenow]::before {
     }
 }
 
-.dashboardDocument .dashboardEntryHeaderButton,
-.dashboardDocument .lnkManageServer {
+.dashboardDocument .dashboardEntryHeaderButton {
     display: none !important;
-}
-
-.adminDrawerLogo {
-    display: none;
-}
-
-.layout-mobile .adminDrawerLogo {
-    padding: 1.5em 1em 1.2em;
-    border-bottom: 1px solid #e0e0e0;
-    margin-bottom: 1em;
-    display: block;
-}
-
-.adminDrawerLogo img {
-    height: 4em;
 }
 
 a[data-role=button] {

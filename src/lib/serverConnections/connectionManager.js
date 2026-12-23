@@ -315,52 +315,6 @@ export default class ConnectionManager {
             );
         }
 
-        function getImageUrl(localUser) {
-            if (localUser && localUser.PrimaryImageTag) {
-                const apiClient = self.getApiClient(localUser);
-
-                const url = apiClient.getUserImageUrl(
-                    localUser.Id,
-                    localUser.PrimaryImageTag
-                );
-
-                return {
-                    url,
-                    supportsParams: true
-                };
-            }
-
-            return {
-                url: null,
-                supportsParams: false
-            };
-        }
-
-        this.user = (apiClient) =>
-            new Promise((resolve) => {
-                let localUser;
-
-                function onLocalUserDone() {
-                    if (apiClient && apiClient.getCurrentUserId()) {
-                        apiClient.getCurrentUser().then((u) => {
-                            localUser = u;
-                            const image = getImageUrl(localUser);
-
-                            resolve({
-                                localUser,
-                                name: localUser ? localUser.Name : null,
-                                imageUrl: image.url,
-                                supportsImageParams: image.supportsParams
-                            });
-                        });
-                    }
-                }
-
-                if (apiClient && apiClient.getCurrentUserId()) {
-                    onLocalUserDone();
-                }
-            });
-
         this.logout = () => {
             const promises = [];
 

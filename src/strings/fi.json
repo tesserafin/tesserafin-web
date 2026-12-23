@@ -1009,7 +1009,6 @@
     "LabelBlastMessageIntervalHelp": "Määritä hereilläpitoviestien välinen aika sekunteina.",
     "LabelBindToLocalNetworkAddressHelp": "Korvaa HTTP-palvelimen paikallinen IP-osoite. Jos se on tyhjä, palvelin linkitetään kaikkiin käytettävissä oleviin osoitteisiin. Tämän arvon muuttaminen edellyttää uudelleenkäynnistystä.",
     "ClearQueue": "Tyhjennä jono",
-    "ButtonPlayer": "Soitin",
     "DeleteDevicesConfirmation": "Haluatko varmasti poistaa kaikki laitteet? Kaikki muut istunnot kirjataan ulos. Laitteet näytetään uudelleen kun käyttäjä kirjautuu seuraavan kerran sisään.",
     "DeleteAll": "Poista kaikki",
     "ButtonCast": "Lähetä laitteeseen",

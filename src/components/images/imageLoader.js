@@ -169,7 +169,7 @@ function emptyImageElement(elem) {
     elem.classList.add('lazy-hidden');
 }
 
-export function lazyChildren(elem) {
+function lazyChildren(elem) {
     if (userSettings.enableBlurhash()) {
         for (const lazyElem of elem.querySelectorAll('.lazy')) {
             const blurhashstr = lazyElem.getAttribute('data-blurhash');

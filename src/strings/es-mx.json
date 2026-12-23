@@ -1095,7 +1095,6 @@
     "ApiKeysCaption": "Lista de claves API actualmente habilitadas",
     "EnableDetailsBannerHelp": "Mostrar una imagen banner en la parte superior de la página de detalles del elemento.",
     "EnableDetailsBanner": "Banner de detalles",
-    "ButtonPlayer": "Reproductor",
     "ButtonCast": "Reproducir contenido en un dispositivo",
     "EnableBlurHashHelp": "Imágenes que aún están siendo cargadas serán mostradas difuminadas.",
     "EnableBlurHash": "Habilitar imágenes de fondo difuminadas",

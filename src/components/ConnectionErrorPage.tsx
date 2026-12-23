@@ -68,7 +68,6 @@ const ConnectionErrorPage: FC<ConnectionErrorPageProps> = ({ state }) => {
         <Page
             id='connectionErrorPage'
             className='mainAnimatedPage standalonePage'
-            isBackButtonEnabled={false}
             shouldAutoFocus
         >
             <div className='padded-left padded-right'>

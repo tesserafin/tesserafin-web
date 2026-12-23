@@ -1027,7 +1027,6 @@
     "DailyAt": "Diariamente, às {0}",
     "ClearQueue": "Limpar fila",
     "Bwdif": "Filtro de Desentrelação Bob Weaver (BWDIF)",
-    "ButtonPlayer": "Leitor",
     "ButtonCast": "Transmitir para o dispositivo",
     "AllowTonemappingHelp": "O mapeamento de tons pode transformar a gama dinâmica de um vídeo de HDR para SDR, mantendo os detalhes e as cores da imagem, que são informações muito importantes para representar a cena original. Atualmente funciona apenas com vídeos HDR10 de 10 bits, HLG e DoVi. Isso requer o tempo de execução GPGPU correspondente.",
     "MusicVideos": "Videoclipes",

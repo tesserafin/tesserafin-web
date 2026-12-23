@@ -2,7 +2,6 @@ import React, {
     FunctionComponent,
     useCallback,
     useEffect,
-    useMemo,
     useRef
 } from 'react';
 import type { UserDto } from 'lib/tesserafin-sdk';
@@ -21,10 +20,6 @@ type IProps = {
 
 const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
     const element = useRef<HTMLDivElement>(null);
-    const libraryMenu = useMemo(
-        async () => (await import('../../../scripts/libraryMenu')).default,
-        []
-    );
 
     const loadUser = useCallback(async () => {
         const page = element.current;
@@ -39,8 +34,6 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
         if (!user.Policy || !user.Configuration) {
             throw new Error('Unexpected null user policy or configuration');
         }
-
-        (await libraryMenu).setTitle(user.Name);
 
         (
             page.querySelector('#btnResetPassword') as HTMLDivElement
@@ -81,7 +74,7 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
         (
             page.querySelector('#txtNewPasswordConfirm') as HTMLInputElement
         ).value = '';
-    }, [user, libraryMenu]);
+    }, [user]);
 
     useEffect(() => {
         const page = element.current;

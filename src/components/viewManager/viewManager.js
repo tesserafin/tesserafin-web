@@ -1,6 +1,7 @@
 import viewContainer from '../viewContainer';
 import focusManager from '../focusManager';
 import layoutManager from '../layoutManager';
+import { setDocumentTitle } from 'utils/documentTitle';
 import { getViewParams } from './viewParams';
 
 let currentView;
@@ -72,10 +73,16 @@ function onViewChange(view, options, isRestore) {
         }
     }
 
+    // Before viewshow, where a controller can give a title of its own (the name of an item)
+    setDocumentTitle(view.getAttribute('data-title'));
     view.dispatchEvent(new CustomEvent('viewshow', eventDetail));
 
     if (dispatchPageEvents) {
         view.dispatchEvent(new CustomEvent('pageshow', eventDetail));
+    }
+
+    if (!isRestore) {
+        window.scrollTo(0, 0);
     }
 }
 
@@ -183,10 +190,6 @@ class ViewManager {
             if (onViewChanging) onViewChanging();
             onViewChange(view, options, true);
         });
-    }
-
-    currentView() {
-        return currentView;
     }
 
     dispatchPageEvents(value) {

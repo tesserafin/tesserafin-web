@@ -246,7 +246,6 @@
     "DefaultSubtitlesHelp": "Les sous-titres seront chargés selon les marqueurs par défaut et forcé dans les métadonnées intégrées. Les préférences de langues seront utilisées quand plusieurs options sont disponibles.",
     "DailyAt": "Tous les jours à {0}",
     "Bwdif": "Filtre de Désentrelacement Bob Weaver (BWDIF)",
-    "ButtonPlayer": "Joueur",
     "ButtonCast": "Diffuser sur l'appareil",
     "ApiKeysCaption": "Liste des clés API actuellement activées",
     "HeaderCancelSeries": "Annuler la série",

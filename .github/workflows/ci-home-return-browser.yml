@@ -7,7 +7,6 @@ on:
       - 'src/apps/modern/routes/home.tsx'
       - 'src/ui/**'
       - 'src/components/Page.tsx'
-      - 'src/scripts/libraryMenu.js'
       - 'tests/itemDetailsBrowser/home.return.browser.spec.ts'
       - 'tests/itemDetailsBrowser/support/fixtureApi.ts'
       - 'tests/reader/serve.mjs'

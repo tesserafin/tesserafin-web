@@ -11,12 +11,12 @@ import React, {
 
 import autoFocuser from 'components/autoFocuser';
 import viewManager from 'components/viewManager/viewManager';
+import { setDocumentTitle } from 'utils/documentTitle';
 
 type CustomPageProps = {
-    id: string; // id is required for libraryMenu
-    title?: string;
-    isBackButtonEnabled?: boolean;
-    isMenuButtonEnabled?: boolean;
+    id: string;
+    /** What the browser tab shows. Without a title it shows the name of the server. */
+    title?: string | null;
     isNowPlayingBarEnabled?: boolean;
     isThemeMediaSupported?: boolean;
     shouldAutoFocus?: boolean;
@@ -24,7 +24,8 @@ type CustomPageProps = {
     backDropType?: (BaseItemKind | 'splashscreen')[];
 };
 
-export type PageProps = CustomPageProps & HTMLAttributes<HTMLDivElement>;
+export type PageProps = CustomPageProps &
+    Omit<HTMLAttributes<HTMLDivElement>, 'title'>;
 
 /**
  * Page component that handles hiding active non-react views, triggering the required events for
@@ -35,8 +36,6 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
     id,
     className = '',
     title,
-    isBackButtonEnabled = true,
-    isMenuButtonEnabled = false,
     isNowPlayingBarEnabled = true,
     isThemeMediaSupported = false,
     shouldAutoFocus = false,
@@ -48,6 +47,10 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
         // hide active non-react views
         viewManager.hideView();
     }, []);
+
+    useEffect(() => {
+        setDocumentTitle(title);
+    }, [title]);
 
     useEffect(() => {
         const event = {
@@ -65,14 +68,16 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
         element.current?.dispatchEvent(
             new CustomEvent('viewbeforeshow', event)
         );
-        // pagebeforeshow - hides tabs on tables pages in libraryMenu
+        // pagebeforeshow - fills the sidebar of the metadata editor
         element.current?.dispatchEvent(
             new CustomEvent('pagebeforeshow', event)
         );
         // viewshow - updates state of appRouter
         element.current?.dispatchEvent(new CustomEvent('viewshow', event));
-        // pageshow - updates header/navigation in libraryMenu
+        // pageshow - shows the backdrop of the page
         element.current?.dispatchEvent(new CustomEvent('pageshow', event));
+        // The router leaves the window where the previous page was scrolled to
+        window.scrollTo(0, 0);
     }, [element, isNowPlayingBarEnabled, isThemeMediaSupported]);
 
     useEffect(() => {
@@ -92,9 +97,6 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
                     { backdropPage: backDropType?.length },
                     className
                 )}
-                data-title={title}
-                data-backbutton={isBackButtonEnabled}
-                data-menubutton={isMenuButtonEnabled}
                 data-backdroptype={backDropType?.join(',')}
             >
                 {children}

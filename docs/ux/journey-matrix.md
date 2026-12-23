@@ -42,9 +42,9 @@ TV layout 1920×1080 (the product's `layout=tv` setting, asserted live).
   `maximum-scale=1, user-scalable=no`; it now keeps `viewport-fit=cover` and allows zoom. The
   slideshow's `appHost.setUserScalable` toggle, which re-locked zoom after closing a photo, is
   removed with it.
-- **Empty `<h3 class="osdTitle">` in the video OSD** (`empty-heading`). It was never written; the
-  title goes to the app header through `LibraryMenu.setTitle`. Removed with its style, and with the
-  null-item reset that also dereferenced a `.osdMediaInfo` element the template does not have.
+- **Empty `<h3 class="osdTitle">` in the video OSD** (`empty-heading`). It was never written.
+  Removed with its style, and with the null-item reset that also dereferenced a `.osdMediaInfo`
+  element the template does not have.
 - `b2-axe` now fails by rule id if either returns.
 
 ## Resume evidence and its limits

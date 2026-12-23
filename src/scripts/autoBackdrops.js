@@ -6,8 +6,8 @@ import {
     setBackdrops
 } from '../components/backdrop/backdrop';
 import * as userSettings from './settings/userSettings';
-import libraryMenu from './libraryMenu';
 import { pageClassOn } from '../utils/dashboard';
+import { getParameterByName } from 'utils/url';
 import { queryClient } from 'utils/query/queryClient';
 import { getBrandingOptionsQuery } from 'apps/dashboard/features/branding/api/useBrandingOptions';
 import { SPLASHSCREEN_URL } from 'constants/branding';
@@ -101,7 +101,7 @@ pageClassOn('pageshow', 'page', function () {
             } else if (enabled()) {
                 const parentId = page.classList.contains('globalBackdropPage')
                     ? ''
-                    : libraryMenu.getTopParentId();
+                    : getParameterByName('topParentId');
                 showBackdrop(type, parentId);
             } else {
                 page.classList.remove('backdropPage');

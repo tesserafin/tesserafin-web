@@ -109,9 +109,6 @@ async function signOut(page: Page): Promise<void> {
         await page.waitForTimeout(300);
     }
     await goHomeInDocument(page);
-    // The modern shell's user menu. The legacy `.mainDrawerButton` is present in the DOM but CSS
-    // hides it here - it resolved sixty times and never became visible - so matching it is how a
-    // sign-out test times out with a message about a drawer instead of about credentials.
     const userMenu = page.getByRole('button', { name: /user menu/i }).first();
     await expect(userMenu, 'the shell must offer a user menu').toBeVisible({
         timeout: 30_000

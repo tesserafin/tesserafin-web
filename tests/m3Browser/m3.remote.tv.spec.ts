@@ -52,9 +52,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 });
 
 test('the main shell is what a television boots', async ({ page }) => {
-    // The modern app bar, not the legacy skin header and its nav drawer.
     await expect(page.locator('header.MuiAppBar-root')).toBeVisible();
-    await expect(page.locator('.skinHeader')).toBeHidden();
 });
 
 test('focus starts inside the page, with no key pressed', async ({ page }) => {

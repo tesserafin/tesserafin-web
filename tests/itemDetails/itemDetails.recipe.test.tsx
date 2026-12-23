@@ -142,9 +142,6 @@ vi.mock('../../src/utils/events', async () => {
     const { services } = await import('./support/ledgerHarness');
     return { default: services.events };
 });
-vi.mock('../../src/scripts/libraryMenu', () => ({
-    default: { setTitle: vi.fn(), setTransparentMenu: vi.fn() }
-}));
 vi.mock('../../src/components/loading/loading', () => ({
     default: { show: vi.fn(), hide: vi.fn() }
 }));

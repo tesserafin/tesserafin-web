@@ -26,27 +26,9 @@ const Home = () => {
     const activeTab = parseHomeTabIndex(searchParams.get('tab'));
     const returnRoot = useHomeReturnPosition(activeTab);
 
-    // Mirrors the previous controller-based `home.tsx`'s `onResume`: reset the title and any
-    // leftover backdrop image once when the page mounts.
+    // Takes away the backdrop of the page the viewer comes from
     useEffect(() => {
-        void (async () => {
-            (await import('scripts/libraryMenu')).default.setTitle(null);
-        })();
         clearBackdrop();
-    }, []);
-
-    // Same `.skinHeader.noHomeButtonHeader` toggling the previous `onResume`/`onPause` did, now
-    // scoped to mount/unmount since there's no per-tab controller lifecycle left to hook into.
-    // TODO(RFC-0005 §4.2/design-tesserafin-shell-and-routing.md): retire this once the shell
-    // (`AppLayout`/`components/`) is migrated onto `src/ui` and exposes a declarative way to hide
-    // the home button instead of a legacy DOM class toggle on `.skinHeader`.
-    useEffect(() => {
-        const header = document.querySelector('.skinHeader');
-        header?.classList.add('noHomeButtonHeader');
-
-        return () => {
-            header?.classList.remove('noHomeButtonHeader');
-        };
     }, []);
 
     const tabItems: TabItem[] = [
@@ -76,7 +58,6 @@ const Home = () => {
         <Page
             id='indexPage'
             className='mainAnimatedPage homePage libraryPage allLibraryPage'
-            isBackButtonEnabled={false}
             backDropType={[
                 BaseItemKind.Movie,
                 BaseItemKind.Series,

@@ -1138,7 +1138,6 @@
     "LabelTonemappingPeakHelp": "用该值覆盖覆盖文件中嵌入的最大亮度元数据值。默认值为100（1000尼特）。",
     "LabelTonemappingParam": "色调映射参数",
     "LabelTonemappingParamHelp": "调整色调映射算法。通常将其留空。",
-    "ButtonPlayer": "播放器",
     "ClearQueue": "清空队列",
     "StopPlayback": "停止播放",
     "Writers": "作者",

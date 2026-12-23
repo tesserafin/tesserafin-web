@@ -4,13 +4,7 @@ import {
     type UserDto
 } from 'lib/tesserafin-sdk';
 import escapeHTML from 'escape-html';
-import React, {
-    useCallback,
-    useEffect,
-    useState,
-    useRef,
-    useMemo
-} from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import globalize from 'lib/globalize';
@@ -46,10 +40,6 @@ const Profile = ({ userDto }: ProfileProps) => {
     const [deleteFoldersAccess, setDeleteFoldersAccess] = useState<
         ResetProvider[]
     >([]);
-    const libraryMenu = useMemo(
-        async () => (await import('scripts/libraryMenu')).default,
-        []
-    );
 
     const [authenticationProviderId, setAuthenticationProviderId] =
         useState('');
@@ -256,8 +246,6 @@ const Profile = ({ userDto }: ProfileProps) => {
         txtUserName.disabled = false;
         txtUserName.removeAttribute('disabled');
 
-        void libraryMenu.then((menu) => menu.setTitle(userDto.Name));
-
         (page.querySelector('#txtUserName') as HTMLInputElement).value =
             userDto.Name || '';
         (page.querySelector('.chkIsAdmin') as HTMLInputElement).checked =
@@ -340,7 +328,7 @@ const Profile = ({ userDto }: ProfileProps) => {
             page.querySelector('#txtMaxActiveSessions') as HTMLInputElement
         ).value = String(userDto.Policy?.MaxActiveSessions) || '0';
         loading.hide();
-    }, [userDto, libraryMenu]);
+    }, [userDto]);
 
     useEffect(() => {
         loadUser();

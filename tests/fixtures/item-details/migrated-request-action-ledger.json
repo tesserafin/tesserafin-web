@@ -111,10 +111,6 @@
             "description": "utils/events"
         },
         {
-            "id": "service.libraryMenu",
-            "description": "scripts/libraryMenu"
-        },
-        {
             "id": "service.router",
             "description": "react-router-dom"
         },
@@ -219,12 +215,6 @@
             "classification": "OUTWARD_SERVICE",
             "surface": "service.fileDownloader",
             "note": "the Book download action"
-        },
-        {
-            "module": "scripts/libraryMenu",
-            "classification": "OUTWARD_SERVICE",
-            "surface": "service.libraryMenu",
-            "note": "dynamically imported by the route module to clear the chrome title"
         },
         {
             "module": "elements/emby-playstatebutton/PlayedButton",

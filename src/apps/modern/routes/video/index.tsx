@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import Fade from '@mui/material/Fade';
 import React, { useRef, type FC, useEffect, useState } from 'react';
 
@@ -10,6 +9,8 @@ import ViewManagerPage from 'components/viewManager/ViewManagerPage';
 import { EventType } from 'constants/eventType';
 import Events, { type Event } from 'utils/events';
 import Typography from '@mui/material/Typography';
+
+import 'styles/videoosd.scss';
 
 /**
  * Video player page component that renders mui controls for the top controls, the React track
@@ -46,18 +47,8 @@ const VideoPage: FC = () => {
 
     return (
         <>
-            <Fade in={isVisible} easing='fade-out'>
-                <Box
-                    className='skinHeader skinHeader-withBackground skinHeader-blurred osdHeader'
-                    sx={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        color: 'white',
-                        pointerEvents: 'unset !important'
-                    }}
-                >
+            <Fade in={isVisible} easing='ease-out' timeout={300}>
+                <div className='videoOsdTop'>
                     <AppToolbar
                         isDrawerAvailable={false}
                         isDrawerOpen={false}
@@ -68,7 +59,7 @@ const VideoPage: FC = () => {
                     >
                         <Typography>{videoTitle}</Typography>
                     </AppToolbar>
-                </Box>
+                </div>
             </Fade>
 
             <TrackMenus />

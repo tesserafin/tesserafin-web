@@ -1113,7 +1113,6 @@
     "EnableDecodingColorDepth10Hevc": "Habilitar la decodificación de hardware de 10-bit para HEVC",
     "ClearQueue": "Limpiar cola",
     "StopPlayback": "Detener reproducción",
-    "ButtonPlayer": "Reproductor",
     "ButtonCast": "Emitir en dispositivo",
     "Writers": "Escritores",
     "ViewAlbumArtist": "Ver Álbum de Artista",

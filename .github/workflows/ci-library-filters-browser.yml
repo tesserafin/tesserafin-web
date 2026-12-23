@@ -9,7 +9,6 @@ on:
       - 'src/strings/en-us.json'
       - 'src/strings/fr.json'
       - 'src/components/Page.tsx'
-      - 'src/scripts/libraryMenu.js'
       - 'tests/itemDetailsBrowser/library.filters.browser.spec.ts'
       - 'tests/m3Browser/support/fixtureApi.ts'
       - 'tests/reader/serve.mjs'
