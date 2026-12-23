@@ -1,4 +1,3 @@
-import { isAxiosError } from 'axios';
 import type { ConnectionState } from 'lib/serverConnections/connectionState';
 import type { SavedServer } from 'lib/serverConnections/credentials';
 import type {
@@ -14,11 +13,12 @@ import { loadAuthenticationApi, loadSystemApi, loadUserApi } from './httpApis';
 import { ServerMessageType } from './serverMessages';
 import { requestOperations } from './sessionOperations';
 import Events from 'utils/events';
+import { getHttpStatus } from 'utils/httpStatus';
 import { safeDecodeURIComponent } from 'utils/url';
 import { detectBitrate } from 'utils/bitrateTest';
 
 function requestError(error: unknown) {
-    const status = isAxiosError(error) ? error.response?.status : undefined;
+    const status = getHttpStatus(error);
     if (status && status >= 400 && status <= 599)
         return new Response(null, { status });
     return new Error('Server request failed');

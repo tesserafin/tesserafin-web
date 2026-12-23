@@ -1,9 +1,9 @@
-import { isAxiosError } from 'axios';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { AuthenticationResult } from 'lib/tesserafin-sdk/generated/models/authentication-result';
 import { loadAuthenticationApi } from 'lib/tesserafin-sdk/httpApis';
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
+import { getHttpStatus } from 'utils/httpStatus';
 
 /** How often the waiting device asks whether its code was approved. */
 export const QUICK_CONNECT_POLL_MS = 2000;
@@ -70,7 +70,7 @@ export function useQuickConnectSignIn(
                 setState({
                     status: 'failed',
                     reason:
-                        isAxiosError(error) && error.response?.status === 401
+                        getHttpStatus(error) === 401
                             ? 'disabled'
                             : 'unavailable'
                 });
@@ -103,9 +103,7 @@ export function useQuickConnectSignIn(
                 await exchange(current.secret, run);
             } catch (error) {
                 if (run !== generation.current) return;
-                const status = isAxiosError(error)
-                    ? error.response?.status
-                    : (error as { status?: number })?.status;
+                const status = getHttpStatus(error);
                 if (status === 404) {
                     // The code expired or the server restarted: offer a fresh one.
                     void initiate(run);

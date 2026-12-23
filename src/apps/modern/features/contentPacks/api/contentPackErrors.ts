@@ -1,3 +1,5 @@
+import { getHttpStatus } from 'utils/httpStatus';
+
 /**
  * The one place the slice reads a transport status code.
  *
@@ -14,18 +16,8 @@
 const UNAUTHORIZED = 401;
 const NOT_FOUND = 404;
 
-const statusOf = (error: unknown): number | undefined => {
-    if (!error || typeof error !== 'object') return undefined;
-    const candidate = error as {
-        response?: { status?: unknown };
-        status?: unknown;
-    };
-    const status = candidate.response?.status ?? candidate.status;
-    return typeof status === 'number' ? status : undefined;
-};
-
 export const isNotFoundError = (error: unknown): boolean =>
-    statusOf(error) === NOT_FOUND;
+    getHttpStatus(error) === NOT_FOUND;
 
 /**
  * Retry policy for the pack-scoped reads.
@@ -41,7 +33,7 @@ export const retryUnlessNotFound = (
     failureCount: number,
     error: unknown
 ): boolean => {
-    const status = statusOf(error);
+    const status = getHttpStatus(error);
     if (status === UNAUTHORIZED || status === NOT_FOUND) return false;
     return failureCount < MAX_RETRIES;
 };

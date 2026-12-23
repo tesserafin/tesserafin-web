@@ -7,6 +7,7 @@ import Dashboard from 'utils/dashboard';
 import 'styles/dashboard.scss';
 import 'elements/emby-input/emby-input';
 import 'elements/emby-button/emby-button';
+import { getHttpStatus } from 'utils/httpStatus';
 
 /**
  * Guards against a second submission while either the startup-user write or the authentication
@@ -106,7 +107,7 @@ async function submit(form) {
             result.AccessToken,
             apiClient
         );
-    } catch (response) {
+    } catch (error) {
         // The account exists but the session does not. Staying here is deliberate: submitting again
         // updates the same first user rather than creating a second one, because `Startup/User`
         // renames and re-passwords the existing account.
@@ -117,7 +118,7 @@ async function submit(form) {
         showError(
             form,
             globalize.translate(
-                response?.status === 401
+                getHttpStatus(error) === 401
                     ? 'WizardUserSignInInvalid'
                     : 'WizardUserSignInFailed'
             )

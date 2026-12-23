@@ -1,3 +1,5 @@
+import { getHttpStatus } from 'utils/httpStatus';
+
 /**
  * The one status a write surface treats differently from "there was an error".
  *
@@ -8,11 +10,5 @@
  */
 const CONFLICT = 409;
 
-export const isNameConflictError = (error: unknown): boolean => {
-    if (!error || typeof error !== 'object') return false;
-    const candidate = error as {
-        response?: { status?: unknown };
-        status?: unknown;
-    };
-    return (candidate.response?.status ?? candidate.status) === CONFLICT;
-};
+export const isNameConflictError = (error: unknown): boolean =>
+    getHttpStatus(error) === CONFLICT;

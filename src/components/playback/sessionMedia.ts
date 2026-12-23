@@ -40,6 +40,7 @@ import {
     buildPlaybackConstraints,
     type PlaybackCapabilityInputs
 } from 'scripts/tesserafinPlaybackCapabilities';
+import { getHttpStatus } from 'utils/httpStatus';
 
 const LOG_PREFIX = '[session-media]';
 
@@ -224,9 +225,6 @@ export class SessionMediaError extends Error {
     }
 }
 
-const statusOf = (err: unknown): number | undefined =>
-    (err as AxiosError | undefined)?.response?.status;
-
 /** The refusal reason a 422 names (`ProblemDetails` extension `reason`), if it names one. */
 const refusalReasonOf = (err: unknown): string | undefined => {
     const reason = (
@@ -251,7 +249,7 @@ function classify(
             err
         );
     }
-    const status = statusOf(err);
+    const status = getHttpStatus(err);
     const byStatus: Record<number, SessionMediaFailure> = {
         401: 'unauthenticated',
         403: 'forbidden',
@@ -405,7 +403,7 @@ export async function planSessionMedia(
     } catch (err) {
         // 422: the server refuses this playback, and says why. It ends the attempt: there is no
         // other chain to try (tesserafin#129 audit W2).
-        if (statusOf(err) === 422) {
+        if (getHttpStatus(err) === 422) {
             throw new SessionMediaError(
                 'refused',
                 'POST Playback/Sessions: refused',
@@ -424,7 +422,7 @@ export async function planSessionMedia(
         try {
             await playback.deletePlaybackSession({ id: sessionId });
         } catch (err) {
-            if (statusOf(err) === 404) return; // already gone: released.
+            if (getHttpStatus(err) === 404) return; // already gone: released.
             released = false;
             throw err;
         }

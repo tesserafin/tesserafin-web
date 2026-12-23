@@ -1,6 +1,7 @@
 import escapeHtml from 'escape-html';
 import { ServerConnections } from 'lib/serverConnections';
 import { getLibraryApi, ItemLookupApi } from 'lib/tesserafin-sdk';
+import { getHttpStatus } from 'utils/httpStatus';
 import globalize from '../../lib/globalize';
 import browser from '../../scripts/browser';
 import scrollHelper from '../../scripts/scrollHelper';
@@ -549,7 +550,7 @@ function initializeDialog(dialog, item, lookup, library) {
             changed = true;
             if (!closed) dialogHelper.close(dialog);
         } catch (error) {
-            if (!closed && series && error?.response?.status === 409) {
+            if (!closed && series && getHttpStatus(error) === 409) {
                 cancelPreview();
                 setStatus(applyStatus, 'IdentifyPreviewStale');
                 retryPreview.classList.remove('hide');

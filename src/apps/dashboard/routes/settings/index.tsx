@@ -33,9 +33,9 @@ import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
 import { getSystemApi } from 'lib/tesserafin-sdk';
 import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
-import { isAxiosError } from 'axios';
 import { PasskeySettings } from 'apps/dashboard/features/settings/components/PasskeySettings';
 import { parseOriginList } from 'lib/passkeys/relyingParty';
+import { getHttpStatus } from 'utils/httpStatus';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
@@ -72,7 +72,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         });
     } catch (error) {
         // The page checks the passkey settings first; the server's own check is the backstop.
-        if (isAxiosError(error) && error.response?.status === 400) {
+        if (getHttpStatus(error) === 400) {
             return { isSaved: false, error: 'PasskeysSettingsRefused' };
         }
         throw error;

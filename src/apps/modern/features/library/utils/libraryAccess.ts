@@ -1,3 +1,5 @@
+import { getHttpStatus } from 'utils/httpStatus';
+
 /**
  * Tells apart the three ways `/library/:libraryId` can fail to load its library (issue #15, L15b).
  *
@@ -40,19 +42,8 @@
 
 export type LibraryFailureKind = 'not-found' | 'access-denied' | 'error';
 
-const getStatus = (error: unknown): number | undefined => {
-    if (!error || typeof error !== 'object') return undefined;
-
-    // Axios shape (`AxiosError.response.status`), read structurally so this stays usable for any
-    // error carrying the same shape and needs no axios import.
-    const response = (error as { response?: { status?: unknown } }).response;
-    const status = response?.status;
-
-    return typeof status === 'number' ? status : undefined;
-};
-
 export const classifyLibraryFailure = (error: unknown): LibraryFailureKind => {
-    const status = getStatus(error);
+    const status = getHttpStatus(error);
 
     if (status === 404) return 'not-found';
     if (status === 401 || status === 403) return 'access-denied';

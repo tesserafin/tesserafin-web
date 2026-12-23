@@ -1,7 +1,6 @@
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import { isAxiosError } from 'axios';
 import React, {
     type FormEvent,
     useCallback,
@@ -16,6 +15,7 @@ import { useApi } from 'hooks/useApi';
 import globalize from 'lib/globalize';
 import type { QuickConnectPendingRequest } from 'lib/tesserafin-sdk/generated/models/quick-connect-pending-request';
 import { loadAuthenticationApi } from 'lib/tesserafin-sdk/httpApis';
+import { getHttpStatus } from 'utils/httpStatus';
 
 import { Countdown } from '../features/login/QuickConnectPanel';
 
@@ -24,9 +24,6 @@ import '../features/login/LoginView.scss';
 const CODE = /^\d{6}$/;
 
 const normalize = (code: string) => code.replace(/\s/g, '');
-
-const statusOf = (error: unknown) =>
-    isAxiosError(error) ? error.response?.status : undefined;
 
 /** The message for a failed look-up or approval, by HTTP status. */
 const failureKey = (status: number | undefined) => {
@@ -75,7 +72,10 @@ export const QuickConnectPage = () => {
                 });
                 setStep({ kind: 'confirm', code: candidate, pending: data });
             } catch (error) {
-                setStep({ kind: 'entry', error: failureKey(statusOf(error)) });
+                setStep({
+                    kind: 'entry',
+                    error: failureKey(getHttpStatus(error))
+                });
             }
         },
         [api]
@@ -102,7 +102,7 @@ export const QuickConnectPage = () => {
             await client.authorizeQuickConnect({ code: step.code, userId });
             setStep({ kind: 'approved' });
         } catch (error) {
-            setStep({ kind: 'entry', error: failureKey(statusOf(error)) });
+            setStep({ kind: 'entry', error: failureKey(getHttpStatus(error)) });
         }
     };
 
