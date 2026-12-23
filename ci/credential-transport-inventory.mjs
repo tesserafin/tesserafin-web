@@ -126,7 +126,22 @@ function countIn(file, rx) {
 // ---------------------------------------------------------------------------------------------
 
 const KNOWN_WEBSOCKET_PRODUCERS = 1;
-const DOWNLOAD_SITE = /\/Download`[^;]{0,20}ApiKey\s*:/;
+
+/**
+ * Where the shipped bundle may name the key, each expected exactly once. The first is the only url
+ * that still carries the session token. The second is another credential in another place: the
+ * Jellyfin import form posts the key of the server it imports from, in a JSON body.
+ */
+const KNOWN_KEY_SITES = [
+    {
+        name: 'authenticated item-download url',
+        pattern: /\/Download`[^;]{0,20}ApiKey\s*:/
+    },
+    {
+        name: 'Jellyfin import request body',
+        pattern: /\{ServerUrl:[^{}]{1,30},ApiKey\s*:/
+    }
+];
 
 /** `ApiKey=`, `api_key=`, `ApiKey:` and `api_key:` — the last of which the first pattern missed. */
 const DURABLE_TOKEN_PATTERN = /ApiKey\s*[:=]|api_key\s*[:=]/g;
@@ -719,23 +734,28 @@ absence({
             }
         }
 
-        const downloads = found.filter((site) =>
-            DOWNLOAD_SITE.test(site.context)
-        );
         const problems = found
-            .filter((site) => !DOWNLOAD_SITE.test(site.context))
+            .filter(
+                (site) =>
+                    !KNOWN_KEY_SITES.some(({ pattern }) =>
+                        pattern.test(site.context)
+                    )
+            )
             .map((site) => `${site.file} @ ${site.offset}`);
-        if (downloads.length !== 1) {
-            problems.push(
-                `expected one authenticated item-download URL, found ${downloads.length}`
-            );
+        for (const { name, pattern } of KNOWN_KEY_SITES) {
+            const count = found.filter((site) =>
+                pattern.test(site.context)
+            ).length;
+            if (count !== 1) {
+                problems.push(`expected one ${name}, found ${count}`);
+            }
         }
 
         return {
             ok: problems.length === 0,
             detail:
                 problems.length === 0
-                    ? 'the authenticated item-download URL is the only durable-token site'
+                    ? `only the known sites: ${KNOWN_KEY_SITES.map(({ name }) => name).join(', ')}`
                     : problems.join(', ')
         };
     }
