@@ -442,21 +442,8 @@ async function captureWizard(
  * them to the wizard while `StartupWizardCompleted` is false. This is the same shape the M3
  * navigation spec already uses.
  *
- * BOTH OF THESE ARE MODERN-LAYOUT SURFACES, and the capture set says so rather than filing
- * duplicate or empty images for the other two layouts.
- *
- * `RootAppRouter` mounts `MODERN_APP_ROUTES` or `LEGACY_APP_ROUTES` according to
- * `layoutManager.modern`, and the `mobile` and `tv` capture projects run the LEGACY mobile and TV
- * shells. In those shells `mypreferencesdisplay` is the legacy `displaySettings` controller, which
- * has no browsing-arrangement control at all, and there is no MUI toolbar for `UserViewNav` to
- * render into — `AppToolbar` only renders it when the drawer is not available, and the TV shell has
- * neither.
- *
- * So M3's two post-onboarding surfaces reach the modern layout and no other. That is a real limit
- * on #139 gate 4's reach, measured here and reported rather than papered over. Closing it means
- * teaching the legacy shells the same arrangement, which is product work this repair loop does not
- * do; capturing an unchanged legacy screen twice and calling it a matched pair would be worse than
- * saying so.
+ * Captured in the desktop layout only. `m3.matrix.*.spec.ts` proves the same two surfaces on a
+ * phone and a television.
  */
 async function captureSettingsAndNavigation(
     page: Page,

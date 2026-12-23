@@ -118,8 +118,7 @@ div[data-role="page"] {
 
 .content-primary,
 .padded-bottom-page,
-.page,
-.pageWithAbsoluteTabs .pageTabContent {
+.page {
     /* provides room for the music controls */
     padding-bottom: 5em !important;
     padding-bottom: calc(env(safe-area-inset-bottom) + 5em) !important;

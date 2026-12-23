@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { appHost } from 'components/apphost';
-import layoutManager from 'components/layoutManager';
 import Page from 'components/Page';
 import { AppFeature } from 'constants/appFeature';
 import ServerConnections from 'lib/serverConnections/ServerConnections';
@@ -88,25 +87,6 @@ export const LoginPage = () => {
         onPasskeyError,
         users !== undefined
     );
-
-    /*
-     * The legacy layouts (TV until web#346) draw their header over the page: make it transparent
-     * over the backdrop. `libraryMenu` reads the legacy header at import time, so the modern shell,
-     * which has none, must never load it.
-     */
-    useEffect(() => {
-        if (layoutManager.modern) return;
-        let live = true;
-        void import('scripts/libraryMenu').then(({ default: menu }) => {
-            if (live) menu.setTransparentMenu(true);
-        });
-        return () => {
-            live = false;
-            void import('scripts/libraryMenu').then(({ default: menu }) =>
-                menu.setTransparentMenu(false)
-            );
-        };
-    }, []);
 
     useEffect(() => {
         if (!client) return;

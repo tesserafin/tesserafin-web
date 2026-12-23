@@ -8,7 +8,6 @@ import itemHelper from '../itemHelper';
 import loading from '../loading/loading';
 import alert from '../alert';
 
-import layoutManager from 'components/layoutManager';
 import {
     getCanonicalLibraryUrl,
     isCanonicalLibraryCollectionType
@@ -429,9 +428,7 @@ class AppRouter {
         }
 
         if (context !== 'folders' && !itemHelper.isLocalItem(item)) {
-            const isModernLayout = layoutManager.modern;
-
-            if (isModernLayout && item.CollectionType == CollectionType.Books) {
+            if (item.CollectionType == CollectionType.Books) {
                 url = `#/books?topParentId=${item.Id}&collectionType=${item.CollectionType}`;
 
                 if (options?.section === 'latest') {
@@ -469,17 +466,11 @@ class AppRouter {
                 return url;
             }
 
-            if (
-                isModernLayout &&
-                item.CollectionType == CollectionType.Homevideos
-            ) {
+            if (item.CollectionType == CollectionType.Homevideos) {
                 return '#/homevideos?topParentId=' + item.Id;
             }
 
-            if (
-                isModernLayout &&
-                item.CollectionType == CollectionType.Musicvideos
-            ) {
+            if (item.CollectionType == CollectionType.Musicvideos) {
                 url = `#/musicvideos?topParentId=${item.Id}&collectionType=${item.CollectionType}`;
 
                 if (options?.section === 'latest') {
@@ -488,22 +479,15 @@ class AppRouter {
                 return url;
             }
 
-            if (
-                isModernLayout &&
-                item.CollectionType == CollectionType.Boxsets
-            ) {
+            if (item.CollectionType == CollectionType.Boxsets) {
                 return `#/boxsets?topParentId=${item.Id}&collectionType=${item.CollectionType}`;
             }
 
-            if (
-                isModernLayout &&
-                item.CollectionType == CollectionType.Playlists
-            ) {
+            if (item.CollectionType == CollectionType.Playlists) {
                 return `#/playlists?topParentId=${item.Id}&collectionType=${item.CollectionType}`;
             }
 
             if (
-                isModernLayout &&
                 item.CollectionType == null &&
                 item.Type === 'CollectionFolder'
             ) {

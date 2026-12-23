@@ -5,7 +5,6 @@ import React, { useRef, type FC, useEffect, useState } from 'react';
 import RemotePlayButton from 'apps/modern/components/AppToolbar/RemotePlayButton';
 import PlayerPanels from 'apps/modern/features/playerPanels/PlayerPanels';
 import TrackMenus from 'apps/modern/features/playerTracks/TrackMenus';
-import layoutManager from 'components/layoutManager';
 import AppToolbar from 'components/toolbar/AppToolbar';
 import ViewManagerPage from 'components/viewManager/ViewManagerPage';
 import { EventType } from 'constants/eventType';
@@ -14,8 +13,7 @@ import Typography from '@mui/material/Typography';
 
 /**
  * Video player page component that renders mui controls for the top controls, the React track
- * menus, and the legacy view for everything else. The legacy layouts (TV among them) keep their
- * own app header, so only the modern one gets this one.
+ * menus, and the legacy view for everything else.
  */
 const VideoPage: FC = () => {
     const documentRef = useRef<Document>(document);
@@ -48,32 +46,30 @@ const VideoPage: FC = () => {
 
     return (
         <>
-            {layoutManager.modern && (
-                <Fade in={isVisible} easing='fade-out'>
-                    <Box
-                        className='skinHeader skinHeader-withBackground skinHeader-blurred osdHeader'
-                        sx={{
-                            position: 'absolute',
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            color: 'white',
-                            pointerEvents: 'unset !important'
-                        }}
+            <Fade in={isVisible} easing='fade-out'>
+                <Box
+                    className='skinHeader skinHeader-withBackground skinHeader-blurred osdHeader'
+                    sx={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        color: 'white',
+                        pointerEvents: 'unset !important'
+                    }}
+                >
+                    <AppToolbar
+                        isDrawerAvailable={false}
+                        isDrawerOpen={false}
+                        isBackButtonAvailable
+                        isUserMenuAvailable={false}
+                        buttons={<RemotePlayButton />}
+                        className='padded-left padded-right'
                     >
-                        <AppToolbar
-                            isDrawerAvailable={false}
-                            isDrawerOpen={false}
-                            isBackButtonAvailable
-                            isUserMenuAvailable={false}
-                            buttons={<RemotePlayButton />}
-                            className='padded-left padded-right'
-                        >
-                            <Typography>{videoTitle}</Typography>
-                        </AppToolbar>
-                    </Box>
-                </Fade>
-            )}
+                        <Typography>{videoTitle}</Typography>
+                    </AppToolbar>
+                </Box>
+            </Fade>
 
             <TrackMenus />
             <PlayerPanels />

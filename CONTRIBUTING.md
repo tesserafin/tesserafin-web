@@ -95,13 +95,12 @@ The official list of supported browser versions can be found in the `browserlist
 
 ## Application Components
 
-* Modern App `src/apps/modern`
-  * Ongoing rewrite of the main user interface using MUI components
-  * Currently reuses content from the Legacy App to maintain parity
-  * Does not currently support TV layout!
-* Legacy App `src/apps/legacy`
-  * Main user application
-  * Supports TV layout
+* Main App `src/apps/modern`
+  * The user interface, for desktop, mobile and TV layouts, built with MUI components
+  * Still loads some pages and features from `src/apps/legacy`
+* `src/apps/legacy`
+  * What is left of the previous user interface: the player, the playback queue, lists, server selection and part of the settings
+  * No new code goes there
 * Dashboard App `src/apps/dashboard`
   * Admin dashboard and metadata editor pages
   * Almost completely rewritten using MUI components

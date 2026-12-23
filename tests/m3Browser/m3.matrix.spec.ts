@@ -1,11 +1,10 @@
 /**
- * The modern desktop row of the layout reach matrix (#139 gates 4 and 5).
+ * The desktop row of the layout reach matrix (#139 gates 4 and 5).
  *
- * `m3.navigation.spec.ts` already proves the modern toolbar in detail — absent values, unrecognised
+ * `m3.navigation.spec.ts` already proves the toolbar in detail — absent values, unrecognised
  * values, one member's choice not leaking into another's. This spec is the row of the matrix, run
- * through the same helper as the legacy rows, so that "every layout reads the server-owned
- * preference" is one executable statement rather than four differently-shaped specs that happen to
- * agree.
+ * through the same helper as the phone and television rows, so that "every layout reads the
+ * server-owned preference" is one executable statement.
  */
 import { MODERN_DESKTOP, proveArrangementReach } from './support/layoutMatrix';
 import { expect, test } from './support/harness';

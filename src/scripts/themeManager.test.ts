@@ -4,8 +4,7 @@ import themeManager from './themeManager';
 
 vi.mock('./settings/webSettings', () => ({
     getThemes: async () => [{ id: 'official.cinema', color: '#141414' }],
-    getDefaultTheme: () => ({ id: 'official.classic', color: '#050e22' }),
-    getSelectableThemes: async () => []
+    getDefaultTheme: () => ({ id: 'official.classic', color: '#050e22' })
 }));
 
 it('settles after switching, including a repeated selection and reset', async () => {

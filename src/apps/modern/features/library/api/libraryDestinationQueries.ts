@@ -201,26 +201,13 @@ export const fetchLibraryUpcoming = async (
 /* Suggestions shelves (L15b — the destination is now mounted)                */
 /* -------------------------------------------------------------------------- */
 
-/**
- * L15a delivered Upcoming (above) because design §3.2 *moves* it — it was a legacy tab losing its
- * home. The remaining shelves below were already inside the legacy Suggestions tab
- * (`suggestionsTabContent.sectionsView.suggestionSections`), so they had nothing to move; they are
- * added by L15b, when the destination stopped being dormant and had to actually render.
- *
- * They are added *here*, through `lib/tesserafin-sdk`, rather than by importing the existing
- * `apps/legacy/features/libraries/api/use{ResumeItems,LatestMedia,NextUp}.ts` hooks. Those hooks are
- * `@jellyfin/sdk`-based, and reusing them would have put a direct `@jellyfin/sdk` type dependency
- * back into a slice L15a deliberately cleared of them — trading a migration invariant for three
- * saved fetchers.
- */
-
 export interface LibraryShelfParams {
     parentId: string;
     includeItemTypes: BaseItemKind[];
     limit?: number;
 }
 
-/** The legacy suggestion shelves request 12 items each (`SuggestionsSectionView.tsx`'s section limits). */
+/** How many items each shelf requests. */
 export const SHELF_LIMIT = 12;
 
 const shelfImageOptions = () => ({

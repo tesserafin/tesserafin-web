@@ -122,7 +122,7 @@ describe('useAppTheme() driven by the legacy THEME_CHANGE bus (RootAppRouter.tsx
             root.render(<Harness onColorScheme={onColorScheme} />);
         });
 
-        // Simulate scripts/themeManager.js switching the theme (e.g. from displaySettings.js).
+        // Simulate scripts/themeManager.js switching the theme (e.g. from the display preferences).
         // "appletv"'s color scheme is NOT yet loaded at this point, exercising the exact race
         // useAppTheme.ts's AppTheme.activeThemeId doc describes.
         await act(async () => {

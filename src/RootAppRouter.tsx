@@ -4,21 +4,12 @@ import {
     useColorScheme
 } from '@mui/material/styles';
 import React, { useEffect } from 'react';
-import {
-    RouterProvider,
-    createHashRouter,
-    Outlet,
-    useLocation
-} from 'react-router-dom';
+import { RouterProvider, createHashRouter, Outlet } from 'react-router-dom';
 
-import {
-    DASHBOARD_APP_PATHS,
-    DASHBOARD_APP_ROUTES
-} from 'apps/dashboard/routes/routes';
+import { DASHBOARD_APP_ROUTES } from 'apps/dashboard/routes/routes';
 import { WIZARD_APP_ROUTES } from 'apps/wizard/routes/routes';
 import AppHeader from 'components/AppHeader';
 import Backdrop from 'components/Backdrop';
-import layoutManager from 'components/layoutManager';
 import BangRedirect from 'components/router/BangRedirect';
 import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
 import { createRouterHistory } from 'components/router/routerHistory';
@@ -52,10 +43,6 @@ export default function RootAppRouter() {
  * NOTE: The app will crash if these get removed from the DOM.
  */
 function RootAppLayout() {
-    const location = useLocation();
-    const isNewLayoutPath = Object.values(DASHBOARD_APP_PATHS).some((path) =>
-        location.pathname.startsWith(`/${path}`)
-    );
     // No explicit theme id: this tree is driven by the legacy THEME_CHANGE event bus, same as
     // ThemeStorageManager below (RFC-0005 §9.1) — see themes/useAppTheme.ts.
     const { theme: appTheme, activeThemeId } = useAppTheme();
@@ -74,7 +61,7 @@ function RootAppLayout() {
             <PresentationProvider themeId={activeThemeId}>
                 <ColorSchemeSync themeId={activeThemeId} />
                 <Backdrop />
-                <AppHeader isHidden={layoutManager.modern || isNewLayoutPath} />
+                <AppHeader />
 
                 <Outlet />
             </PresentationProvider>

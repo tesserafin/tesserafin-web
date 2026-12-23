@@ -2,11 +2,8 @@ import { AsyncRoute } from 'components/router/AsyncRoute';
 import { AppType } from 'constants/appType';
 
 export const ASYNC_USER_ROUTES: AsyncRoute[] = [
-    // Item Details (#129 Step 1b). Also registered in the legacy family, for the reason recorded
-    // there: both families must expose the same modern route or the cutover is only half done.
     { path: 'details', type: AppType.Modern },
-    // The player (DEBT-WEB-2): its route renders the legacy view and the React track menus. Lazy,
-    // like every route, and registered in the legacy family too, for the reason `details` is.
+    // The player (DEBT-WEB-2): its route renders the legacy view and the React track menus.
     { path: 'video', type: AppType.Modern },
     /*
      * Content packs (#138). Two entries, both `AppType.Modern`, both resolved by
@@ -15,10 +12,6 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
      * initial or start-up delivery graph. Registering the path here is also what gives
      * `isDrawerPath` and the drawer's active-route matching the parametrised detail route for
      * free (`components/drawers/drawerRoutes.ts`).
-     *
-     * Modern family only, like `home` and `library/:libraryId` and unlike `details`: this is a NEW
-     * destination with no legacy view-manager controller to supersede, so there is no half-done
-     * cutover to avoid — the drawer that links to it is itself modern-only.
      */
     { path: 'contentpacks', type: AppType.Modern },
     {
@@ -68,13 +61,13 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
         type: AppType.Modern
     },
     { path: 'mypreferencesmenu', page: 'user/settings' },
-    // Passkeys (RFC-0012 §5.2): modern on every layout, linked from the user menu.
+    // Passkeys (RFC-0012 §5.2), linked from the user menu.
     {
         path: 'mypreferencespasskeys',
         page: 'user/passkeys',
         type: AppType.Modern
     },
-    // Approve a Quick Connect code (web#374): modern on every layout.
+    // Approve a Quick Connect code (web#374).
     { path: 'quickconnect', page: 'quickConnect', type: AppType.Modern },
     { path: 'search' },
     { path: 'tv', page: 'shows', type: AppType.Modern },

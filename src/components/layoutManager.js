@@ -23,7 +23,6 @@ class LayoutManager {
     tv = false;
     mobile = false;
     desktop = false;
-    modern = false;
 
     setLayout(layout = '', save = true) {
         const layoutValue = !layout || layout === LayoutMode.Auto ? '' : layout;
@@ -37,13 +36,11 @@ class LayoutManager {
         }
 
         debug('[LayoutManager] using layout mode', layoutValue);
-        this.modern = true;
         if (layoutValue === LayoutMode.Modern) {
-            const legacyLayoutMode = browser.mobile
+            const deviceLayout = browser.mobile
                 ? LayoutMode.Mobile
                 : LayoutMode.Desktop;
-            debug('[LayoutManager] using legacy layout mode', legacyLayoutMode);
-            setLayout(this, legacyLayoutMode, legacyLayoutMode);
+            setLayout(this, deviceLayout, deviceLayout);
         }
 
         if (save) appSettings.set(SETTING_KEY, layoutValue);

@@ -1,24 +1,16 @@
 /**
  * The layout reach matrix for the browsing arrangement (#139 gates 4 and 5).
  *
- * The first version of this branch proved the arrangement on the modern desktop toolbar and nowhere
- * else. At the time `layoutManager` also booted
- * `apps/legacy` (for `tv`, `mobile-legacy` and `desktop-legacy`), where the modern MUI toolbar is
- * never rendered at all. Since #129 every layout boots the main shell, so every row below is
- * modern; the legacy branches go with `apps/legacy`.
+ * Every layout boots the same shell, but its primary navigation is not the same surface on a
+ * desktop, a phone and a television. So the same three claims are made executable per layout,
+ * against the surface that layout really has:
  *
- * So the same three claims are made executable per layout, against whatever surface that layout
- * really has:
+ * - the ordinary setting is reachable: the MUI `Select` on Display preferences;
+ * - the preference persists on the server: `POST /Users/Configuration`;
+ * - the primary navigation changes: `UserViewNav` in the toolbar, or the phone drawer.
  *
- * | claim | modern | legacy |
- * | --- | --- | --- |
- * | ordinary setting reachable | the MUI `Select` on Display preferences | the `emby-select` on the same route, rendered by `components/displaySettings` |
- * | preference persists server-side | `POST /Users/Configuration` | the same endpoint, from the same page |
- * | primary navigation changes | `AppToolbar`'s `UserViewNav` | the nav drawer `libraryMenu` builds |
- *
- * The legacy half deliberately does NOT import the modern toolbar, and no layout is forced into
- * modern to make an assertion pass: each case sets the layout the shell it names actually uses, and
- * asserts that the application agrees it is in that layout before asserting anything else.
+ * Each case sets the layout it names, and asserts that the application agrees it is in that layout
+ * before asserting anything else.
  */
 import type { Page } from '@playwright/test';
 
@@ -32,25 +24,20 @@ import {
 } from './fixtureApi';
 import { DIST, expect } from './harness';
 
-export type Shell = 'modern' | 'legacy';
-
 /**
- * Which surface IS the primary navigation in this layout. Three, not two.
+ * Which surface IS the primary navigation in this layout.
  *
  * `AppToolbar` renders `UserViewNav` only when `isDrawerAvailable` is false, and
- * `apps/modern/AppLayout` makes the drawer available on anything narrower than `md`. So a modern
- * phone has no toolbar navigation at all: its primary navigation is `MainDrawerContent`. Treating
- * "modern" as one surface is what let the first version of this branch believe a single toolbar
- * proof covered every modern device.
+ * `apps/modern/AppLayout` makes the drawer available on anything narrower than `md`. So a phone
+ * has no toolbar navigation at all: its primary navigation is `MainDrawerContent`.
  */
-export type NavSurface = 'modern-toolbar' | 'modern-drawer' | 'legacy-drawer';
+export type NavSurface = 'toolbar' | 'drawer';
 
 export interface LayoutCase {
     /** How the row is named, in test titles and in the emitted matrix. */
     label: string;
     /** What goes into the un-namespaced `layout` key before the application boots. */
     layout: NonNullable<FixtureProfile['layout']>;
-    shell: Shell;
     nav: NavSurface;
     /** The `layout-*` class `layoutManager` puts on `<html>` for this case. */
     documentClass: string;
@@ -59,24 +46,21 @@ export interface LayoutCase {
 export const MODERN_DESKTOP: LayoutCase = {
     label: 'modern desktop',
     layout: 'desktop',
-    shell: 'modern',
-    nav: 'modern-toolbar',
+    nav: 'toolbar',
     documentClass: 'layout-desktop'
 };
 
 export const MODERN_MOBILE: LayoutCase = {
     label: 'modern mobile',
     layout: 'mobile',
-    shell: 'modern',
-    nav: 'modern-drawer',
+    nav: 'drawer',
     documentClass: 'layout-mobile'
 };
 
 export const MODERN_TV: LayoutCase = {
     label: 'modern TV',
     layout: 'tv',
-    shell: 'modern',
-    nav: 'modern-toolbar',
+    nav: 'toolbar',
     documentClass: 'layout-tv'
 };
 
@@ -99,8 +83,8 @@ const MODERN_NAV =
     ':is([data-rf-slot="app-topnav"], [data-rf-slot="app-sidenav"])';
 /** The modern phone drawer, which `ResponsiveDrawer` keeps mounted even while it is closed. */
 const MODERN_DRAWER = '.MuiDrawer-root .MuiListItemText-primary';
-/** `libraryMenu` fills exactly this container with the browsing destinations. */
-const LEGACY_NAV = '.libraryMenuOptions';
+/** The arrangement control on Display preferences: a hidden input behind a MUI listbox. */
+const ARRANGEMENT = 'input[name="contentPackBrowsingPreference"]';
 
 export const signedIn = (
     page: Page,
@@ -124,8 +108,7 @@ export const signedIn = (
 /**
  * The application's own signal that it is in the layout the case names, read before anything else.
  *
- * Without this a legacy assertion could pass while the application had quietly booted modern, and
- * the row would be a claim about the wrong shell.
+ * Without this a row could pass while the application had quietly booted another layout.
  */
 export async function expectLayout(page: Page, layoutCase: LayoutCase) {
     const observed = await page.evaluate(() => ({
@@ -141,12 +124,12 @@ export async function expectLayout(page: Page, layoutCase: LayoutCase) {
     ).toContain(layoutCase.documentClass);
 }
 
-/** The browsing destinations of this shell's primary navigation, in document order. */
+/** The browsing destinations of this layout's primary navigation, in document order. */
 export async function navLabels(
     page: Page,
     layoutCase: LayoutCase
 ): Promise<string[]> {
-    if (layoutCase.nav === 'modern-toolbar') {
+    if (layoutCase.nav === 'toolbar') {
         // `Home` leads the column and is the column's way back, as the server-name button is the
         // bar's: not a browsing destination, so not part of "where you can go".
         const labels = await page.$$eval(
@@ -169,46 +152,29 @@ export async function navLabels(
         return labels;
     }
 
-    if (layoutCase.nav === 'modern-drawer') {
-        const labels = await page.$$eval(MODERN_DRAWER, (nodes) =>
-            nodes.map((node) => node.textContent?.trim() ?? '').filter(Boolean)
-        );
-        /*
-         * The first row is `DrawerHeaderLink`, which carries the server's name and version: the
-         * product's identity, not a browsing destination, exactly as the toolbar's first entry is.
-         * Dropped for the same reason — "packs lead" is a claim about where you can go.
-         */
-        return labels.slice(1);
-    }
-
-    return page.$$eval(`${LEGACY_NAV} a.navMenuOption`, (nodes) =>
-        nodes
-            .map(
-                (node) =>
-                    node
-                        .querySelector('.navMenuOptionText')
-                        ?.textContent?.trim() ?? ''
-            )
-            .filter(Boolean)
+    const labels = await page.$$eval(MODERN_DRAWER, (nodes) =>
+        nodes.map((node) => node.textContent?.trim() ?? '').filter(Boolean)
     );
+    /*
+     * The first row is `DrawerHeaderLink`, which carries the server's name and version: the
+     * product's identity, not a browsing destination, exactly as the toolbar's first entry is.
+     * Dropped for the same reason — "packs lead" is a claim about where you can go.
+     */
+    return labels.slice(1);
 }
 
-/** Whatever this shell renders once its primary navigation has actually resolved. */
-const navReady = (layoutCase: LayoutCase) => {
-    if (layoutCase.nav === 'modern-toolbar')
-        return `${MODERN_NAV} a[href="#/home?tab=1"]`;
-    if (layoutCase.nav === 'modern-drawer')
-        return '.MuiDrawer-root a[href="#/home?tab=1"]';
-    return `${LEGACY_NAV} a.navMenuOption`;
-};
+/** Whatever this layout renders once its primary navigation has actually resolved. */
+const navReady = (layoutCase: LayoutCase) =>
+    layoutCase.nav === 'toolbar'
+        ? `${MODERN_NAV} a[href="#/home?tab=1"]`
+        : '.MuiDrawer-root a[href="#/home?tab=1"]';
 
 export async function openHome(page: Page, layoutCase: LayoutCase) {
     await page.goto('/#/home');
     /*
-     * `attached`, not `visible`. The legacy primary navigation is a drawer: it is built, populated
-     * and kept in the document, and it is off-screen until the menu button opens it. Waiting for
-     * visibility would time out on a drawer that is entirely correct, and opening the drawer to
-     * satisfy the wait would test the animation rather than the arrangement.
+     * `attached`, not `visible`: the phone drawer is kept in the document and off-screen until the
+     * menu button opens it. Opening it to satisfy the wait would test the animation rather than
+     * the arrangement.
      */
     await page.waitForSelector(navReady(layoutCase), {
         state: 'attached',
@@ -216,55 +182,26 @@ export async function openHome(page: Page, layoutCase: LayoutCase) {
     });
 }
 
-/** The arrangement control on this shell's ordinary display-preferences page. */
-export async function openArrangementSetting(
-    page: Page,
-    layoutCase: LayoutCase
-) {
-    /*
-     * The route reads its subject from `?userId=`. That is the existing contract in both shells —
-     * every link into this page carries it — not something M3 introduced.
-     */
+/** Open the ordinary display-preferences page, on which the arrangement control sits. */
+export async function openArrangementSetting(page: Page) {
+    // The route reads its subject from `?userId=`: every link into this page carries it.
     await page.goto(`/#/mypreferencesdisplay?userId=${USER_A}`);
     await page.waitForSelector('#displayPreferencesPage', { timeout: 45_000 });
-    await page.waitForSelector(arrangementSelector(layoutCase), {
+    await page.waitForSelector(ARRANGEMENT, {
         state: 'attached',
         timeout: 45_000
     });
 }
 
-const arrangementSelector = (layoutCase: LayoutCase) =>
-    layoutCase.shell === 'modern'
-        ? 'input[name="contentPackBrowsingPreference"]'
-        : '#selectBrowsingArrangement';
-
-export const readArrangement = (page: Page, layoutCase: LayoutCase) =>
-    page.inputValue(arrangementSelector(layoutCase));
+export const readArrangement = (page: Page) => page.inputValue(ARRANGEMENT);
 
 /**
- * Pick an arrangement the way a person does.
- *
- * Modern keeps the real value in a hidden input behind a MUI listbox, so the listbox has to be
- * opened and the option clicked; filling the input would bypass the control under test. Legacy
- * renders a real `<select>`, which `selectOption` drives natively — and which is what an
- * `emby-select` is.
+ * Pick an arrangement the way a person does: open the listbox and click the option. Filling the
+ * hidden input would bypass the control under test.
  */
-export async function chooseArrangement(
-    page: Page,
-    layoutCase: LayoutCase,
-    value: string
-) {
-    if (layoutCase.shell === 'modern') {
-        await page.click('#display-settings-browsing-arrangement-label + div');
-        await page.click(
-            `li[role="option"]:has-text("${OPTION_LABEL[value]}")`
-        );
-        return;
-    }
-
-    await page.selectOption('#selectBrowsingArrangement', value);
-    // `emby-select` does not re-dispatch, so the description binding is driven by the same `change`
-    // the native control fires. Nothing here waits on it; this is only the interaction.
+export async function chooseArrangement(page: Page, value: string) {
+    await page.click('#display-settings-browsing-arrangement-label + div');
+    await page.click(`li[role="option"]:has-text("${OPTION_LABEL[value]}")`);
 }
 
 export const saveSettings = (page: Page) =>
@@ -310,11 +247,11 @@ export async function proveArrangementReach(
     /*
      * Not "packs are absent" — "packs do not lead".
      *
-     * The modern drawer has carried a content-pack destination since M2 (#138), deliberately,
-     * alongside the existing structure. M3 does not remove it; it decides where it sits. So the
-     * claim that distinguishes the two arrangements is about position, and it is the same claim on
-     * every surface: the legacy drawer and the modern toolbar have no packs entry at all under
-     * media-family-first, which also is not leading.
+     * The drawer has carried a content-pack destination since M2 (#138), deliberately, alongside
+     * the existing structure. M3 does not remove it; it decides where it sits. So the claim that
+     * distinguishes the two arrangements is about position, and it is the same claim on every
+     * surface: the toolbar has no packs entry at all under media-family-first, which also is not
+     * leading.
      */
     expect(
         mediaFamilyFirst[0],
@@ -322,14 +259,14 @@ export async function proveArrangementReach(
     ).not.toBe('Content packs');
 
     // --- claim 1: the ordinary setting is reachable, and starts on the resolved value -----------
-    await openArrangementSetting(page, layoutCase);
+    await openArrangementSetting(page);
     expect(
-        await readArrangement(page, layoutCase),
+        await readArrangement(page),
         `${layoutCase.label}: the control did not start on the resolved default`
     ).toBe(MEDIA_FAMILY_FIRST);
 
     // --- claim 2: choosing writes it to the server, and loses nothing else ---------------------
-    await chooseArrangement(page, layoutCase, CONTENT_PACK_FIRST);
+    await chooseArrangement(page, CONTENT_PACK_FIRST);
     await saveSettings(page);
     await expect
         .poll(() => fixture.lastConfigurationWrite(), { timeout: 30_000 })
@@ -358,7 +295,7 @@ export async function proveArrangementReach(
         `${layoutCase.label}: the arrangement was copied into browser storage`
     ).toBe(false);
 
-    // --- claim 3: the primary navigation of THIS shell changes ---------------------------------
+    // --- claim 3: the primary navigation of THIS layout changes --------------------------------
     await openHome(page, layoutCase);
     const contentPackFirst = await navLabels(page, layoutCase);
     expect(
@@ -374,9 +311,9 @@ export async function proveArrangementReach(
     expect(contentPackFirst).not.toEqual(mediaFamilyFirst);
 
     // --- and back again, which is the direction a one-way binding gets wrong -------------------
-    await openArrangementSetting(page, layoutCase);
-    expect(await readArrangement(page, layoutCase)).toBe(CONTENT_PACK_FIRST);
-    await chooseArrangement(page, layoutCase, MEDIA_FAMILY_FIRST);
+    await openArrangementSetting(page);
+    expect(await readArrangement(page)).toBe(CONTENT_PACK_FIRST);
+    await chooseArrangement(page, MEDIA_FAMILY_FIRST);
     await saveSettings(page);
     await expect
         .poll(() => fixture.lastConfigurationWrite(), { timeout: 30_000 })

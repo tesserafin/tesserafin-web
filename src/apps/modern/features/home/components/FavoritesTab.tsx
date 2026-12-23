@@ -13,11 +13,8 @@ const PORTRAIT_FAVORITE_OPTIONS = { imageAspect: 'poster' as const };
 const EPISODE_OPTIONS = { imageAspect: 'backdrop' as const, preferThumb: true };
 
 /**
- * Favorite sections: title translation keys mirror `apps/legacy/controllers/favorites.js`'s
- * `getSections()` (`Movies`/`Shows`/`Episodes` - note "Shows", not "Series"). Individual sections
- * hide when empty (no `emptyLabel`, matching legacy's `verticalSection.hide` toggling); the overall
- * "all favorites are empty" case is handled below instead, since legacy has no per-section fallback
- * message of its own.
+ * Favourite movies, shows and episodes. An empty section is hidden; one message stands in when all
+ * of them are empty.
  */
 const FavoritesTab: FC = () => {
     const { client } = useApi();

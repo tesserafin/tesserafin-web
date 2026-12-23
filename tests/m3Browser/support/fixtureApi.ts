@@ -34,7 +34,7 @@ export const USER_A = 'user-a';
 /**
  * The one authored library the modern `/library/:libraryId` route can actually render (#175), and
  * the items behind it. `movies` because `libraryRedirect.ts` supports only `movies` and `tvshows`;
- * anything else redirects the route away to a legacy page.
+ * anything else redirects the route away to another page.
  *
  * No `ImageTags`, deliberately: `MediaCard` then draws its own placeholder inside the card box, so
  * the surface under test is present without the fixture having to serve image bytes.

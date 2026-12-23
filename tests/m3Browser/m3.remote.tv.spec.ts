@@ -1,10 +1,8 @@
 /**
  * A remote in the main shell (#129).
  *
- * Since #129 a television boots `apps/modern`, not `apps/legacy`. The legacy view manager used to
- * put focus in each view and the legacy layout's nav drawer was reachable from the directional pad;
- * this spec makes the same promises executable against the main shell, with only the keys a remote
- * sends: arrows, Enter (OK) and Escape (the TV layout's Back).
+ * Focus starts inside each page and the navigation is reachable from the directional pad, with only
+ * the keys a remote sends: arrows, Enter (OK) and Escape (the TV layout's Back).
  *
  * `keyboardNavigation` drops arrow keys outside TV layout, so the spec first asserts the
  * application agrees it is in TV layout; otherwise every key below would be pressed into nothing.

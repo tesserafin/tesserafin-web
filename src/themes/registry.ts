@@ -7,13 +7,9 @@ import officialClassicColorScheme from './official.classic';
 /**
  * Single source of truth for the themes Tesserafin Web ships with (RFC-0005 §7.4).
  *
- * This registry replaces the three previously independent sources described in RFC-0005 §4.1:
- * `src/config.json`'s `themes` array, the static `colorSchemes` map in `src/themes/index.ts`, and
- * the implicit list of `src/themes/<id>/` folders. `src/hooks/useThemes.ts` and
- * `src/scripts/settings/webSettings.js` (legacy) both derive their theme catalog from here now —
- * see the deprecation notes at their respective read sites. Both read `getSelectableThemeEntries()`
- * (below), not `THEME_REGISTRY` directly, so "what a picker may offer" stays one decision in one
- * place. `experimental` entries are offered too, carrying a badge — see that field's doc.
+ * `src/hooks/useThemes.ts` offers the themes of `getSelectableThemeEntries()` (below), and
+ * `src/scripts/settings/webSettings.js` resolves a stored id against `THEME_REGISTRY`.
+ * `experimental` entries are offered too, carrying a badge — see that field's doc.
  */
 export interface ThemeRegistryEntry {
     /**
@@ -57,16 +53,9 @@ export interface ThemeRegistryEntry {
     default?: boolean;
     /**
      * True for a theme that is offered to users but is still stabilising: it is fully functional
-     * and freely selectable, and every picker must additionally mark it as experimental/new so the
-     * choice is informed (`hooks/useThemes.ts` → `DisplayPreferences.tsx`'s MUI menu, and
-     * `webSettings.js` → the legacy display-settings `<select>`).
-     *
-     * NOTE — the meaning of this flag changed in issue #18's G18b-1 slice. It previously meant
-     * "hidden from every picker", and `getSelectableThemeEntries()` filtered it out. Glass's first
-     * slice (G18a) wired its interaction profiles to real CSS custom properties while leaving it
-     * unreachable; this slice makes Glass **selectable, opt-in and badged**. The flag is now a
-     * presentation marker only — it never affects reachability. Nothing is auto-activated by it:
-     * Classic keeps `default: true`, so a user with no saved preference still lands on Classic.
+     * and freely selectable, and the picker marks it as experimental so the choice is informed
+     * (`hooks/useThemes.ts` → `DisplayPreferences.tsx`'s menu). A presentation marker only: it
+     * never affects reachability.
      */
     experimental?: boolean;
     /**
@@ -259,16 +248,9 @@ export const getThemeEntry = (id: string): ThemeRegistryEntry | undefined =>
     THEME_REGISTRY.find((theme) => theme.id === id);
 
 /**
- * The set of entries a theme picker should offer (RFC-0005 §7.4). `useThemes()` and
- * `webSettings.js#getSelectableThemes` are the two read sites; keep any future selector UI reading
- * from here rather than `THEME_REGISTRY` directly, so "what a picker may offer" stays one decision
- * in one place.
- *
- * Since issue #18's G18b-1 slice this excludes nothing: `official.glass` was the only entry ever
- * withheld, and it is now selectable (opt-in, and rendered with an experimental badge driven by
- * `ThemeRegistryEntry.experimental` — see that field's doc). The indirection is kept because it is
- * the established seam both pickers already read; re-introducing an exclusion later is a change
- * here alone, not at every call site.
+ * The set of entries a theme picker should offer (RFC-0005 §7.4). `useThemes()` reads it; keep any
+ * future selector UI reading from here rather than `THEME_REGISTRY` directly, so "what a picker may
+ * offer" stays one decision in one place. It excludes nothing today.
  */
 export const getSelectableThemeEntries = (): readonly ThemeRegistryEntry[] =>
     THEME_REGISTRY;

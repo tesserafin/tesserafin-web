@@ -26,12 +26,11 @@ describe('layoutManager boot', () => {
     });
 
     it.each(['desktop-legacy', 'mobile-legacy'])(
-        'boots the main shell for the removed %s layout',
+        'falls back to the automatic layout for the removed %s layout',
         async (layout) => {
             const manager = await bootWith(layout);
 
             expect(manager.getSavedLayout()).toBeUndefined();
-            expect(manager.modern).toBe(true);
             expect(manager.tv).toBe(false);
             expect(manager.desktop).toBe(true);
         }
@@ -40,23 +39,16 @@ describe('layoutManager boot', () => {
     it.each([
         ['desktop', 'desktop'],
         ['mobile', 'mobile']
-    ] as const)(
-        'boots the main shell for the %s layout',
-        async (layout, flag) => {
-            const manager = await bootWith(layout);
+    ] as const)('keeps the saved %s layout', async (layout, flag) => {
+        const manager = await bootWith(layout);
 
-            expect(manager.modern).toBe(true);
-            expect(manager[flag]).toBe(true);
-            expect(document.documentElement.classList).toContain(
-                `layout-${flag}`
-            );
-        }
-    );
+        expect(manager[flag]).toBe(true);
+        expect(document.documentElement.classList).toContain(`layout-${flag}`);
+    });
 
-    it('boots the main shell for the TV layout', async () => {
+    it('keeps the saved TV layout', async () => {
         const manager = await bootWith('tv');
 
-        expect(manager.modern).toBe(true);
         expect(manager.tv).toBe(true);
         expect(document.documentElement.classList).toContain('layout-tv');
     });

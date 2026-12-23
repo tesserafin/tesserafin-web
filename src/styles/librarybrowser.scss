@@ -123,10 +123,6 @@
     transition: transform 0.2s ease-out;
 }
 
-.pageTabContent:not(.is-active) {
-    display: none !important;
-}
-
 .headerUserImage {
     background-size: contain;
     background-repeat: no-repeat;
@@ -443,10 +439,6 @@
 
 .libraryPage .header {
     padding-bottom: 0;
-}
-
-.flexPageTabContent.is-active {
-    display: flex !important;
 }
 
 .viewSettings {
@@ -1349,11 +1341,6 @@ div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
 
 .padded-bottom {
     padding-bottom: 1em;
-}
-
-.layout-tv .padded-top-focusscale {
-    padding-top: 1.5em;
-    margin-top: -1.5em;
 }
 
 .layout-tv .padded-bottom-focusscale {
