@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Freshness gate for the generated Reefin SDK (`src/lib/tesserafin-sdk/generated/` +
+ * Freshness gate for the generated Tesserafin SDK (`src/lib/tesserafin-sdk/generated/` +
  * `src/lib/tesserafin-sdk/spec/openapi.json`), added for W13.1 "Clôture des fondations".
  *
  * Regenerates the SDK strictly from the spec *already versioned in this repo*
- * (`src/lib/tesserafin-sdk/spec/openapi.json`, committed) - not from a sibling `../reefin` checkout,
+ * (`src/lib/tesserafin-sdk/spec/openapi.json`, committed) - not from a sibling server checkout,
  * not from a running dev server - by forcing `TESSERAFIN_OPENAPI_SPEC` to that pinned file. This is
  * deliberate: `npm run generate:tesserafin-sdk` (scripts/generate-tesserafin-sdk.mjs) prefers a live
  * server/sibling-checkout spec when available, which is the right default for *updating* the
@@ -23,7 +23,7 @@
  *   - `spec/version.json` does not have an explicit, non-null spec version recorded;
  *   - `spec/version.json` does not record the *provenance* of the pinned bytes (`sourceCommit`,
  *     `specSha256`), or `specSha256` does not match the pinned spec on disk;
- *   - a `reefin` server checkout IS reachable and the pinned spec does not match the canonical
+ *   - a server checkout IS reachable and the pinned spec does not match the canonical
  *     contract at `sourceCommit` (real drift - see checkProvenance() below for why the
  *     reproducibility check alone could never catch this, and did not).
  *
@@ -34,9 +34,8 @@
  * or threw, so a clean run (and even a run where the generator itself fails) never leaves the
  * working tree dirty as a side effect of merely running it.
  *
- * Local Docker equivalent (see src/lib/tesserafin-sdk/README.md and
- * docs/tesserafin/design-tesserafin-api-layer.md - CI quota is currently exhausted, this is the offline
- * substitute):
+ * No hosted check in this repository runs it. The server repository's `SDK Provenance` check does,
+ * against the web commit it pins. Without a JVM installed, run it in Docker:
  *
  *   docker run --rm -v "$PWD":/workspace -w /workspace node:24-bookworm bash -c "
  *     apt-get update && apt-get install -y --no-install-recommends default-jre-headless &&
@@ -152,7 +151,7 @@ const PINNED_SPEC_PATH = join(REPO_ROOT, PINNED_SPEC_RELATIVE);
  *   1. ALWAYS, offline: `specSha256` must match the actual bytes of the pinned spec, and
  *      `sourceCommit` must be present and SHA-shaped. This alone makes the old failure mode
  *      impossible to commit - a `bin/` artifact cannot produce a commit SHA.
- *   2. WHEN a `reefin` server checkout is reachable: re-read `openapi/openapi.json` at
+ *   2. WHEN a server checkout is reachable: re-read `openapi/openapi.json` at
  *      `sourceCommit`, apply the generator's own transforms, and require it to equal the pinned
  *      spec byte for byte. A mismatch is FATAL - that is real drift.
  *
@@ -399,7 +398,7 @@ function checkProvenance(version) {
         fail(
             `${VERSION_JSON_RELATIVE} records sourceCommit "${version.sourceCommit}", which is ` +
                 'not a 40-character commit SHA. The pinned spec must be attributable to a commit ' +
-                'of the reefin server contract (openapi/openapi.json).'
+                'of the server contract (openapi/openapi.json).'
         );
         return false;
     }
@@ -411,10 +410,10 @@ function checkProvenance(version) {
     const serverRepo = findServerRepo();
     if (!serverRepo) {
         console.warn(
-            '[verify:tesserafin-sdk-fresh] WARNING: no reefin server checkout reachable, so the ' +
+            '[verify:tesserafin-sdk-fresh] WARNING: no server checkout reachable, so the ' +
                 'pinned spec could NOT be compared against the canonical contract at ' +
                 `${version.sourceCommit}. Provenance is recorded but UNVERIFIED in this run - ` +
-                'set $TESSERAFIN_SERVER_REPO to a reefin checkout to enable the full drift check.'
+                'set $TESSERAFIN_SERVER_REPO to a server checkout to enable the full drift check.'
         );
         return true;
     }
@@ -531,7 +530,7 @@ function main() {
 
     console.log(
         '[verify:tesserafin-sdk-fresh] Regenerating from the pinned spec ' +
-            `(${PINNED_SPEC_RELATIVE}), ignoring any sibling reefin checkout or dev server...`
+            `(${PINNED_SPEC_RELATIVE}), ignoring any server checkout or dev server...`
     );
     let generationError;
     try {
