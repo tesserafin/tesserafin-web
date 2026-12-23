@@ -26,8 +26,8 @@
         "tests/**/*.{js,mjs,ts,tsx}"
     ],
     "ignoreDependencies": [
-        // Imported from SCSS (src/styles/noto-sans/*.scss), which knip does not parse.
-        "@fontsource/.+",
+        // Imported from src/styles/fonts.noto.scss, which knip does not parse.
+        "@fontsource/noto-sans",
         // Pinned directly so browserslist data stays fresh; consumed by browserslist, not imported.
         "caniuse-lite"
     ],

@@ -19,6 +19,7 @@ import browser from './scripts/browser';
 import keyboardNavigation from './scripts/keyboardNavigation';
 import { getPlugins } from './scripts/settings/webSettings';
 import taskButton from './scripts/taskbutton';
+import { webFontsEnabled } from './themes/themeFonts';
 import { serverAddress } from './utils/dashboard';
 import { setServerName } from './utils/documentTitle';
 import Events from './utils/events';
@@ -132,21 +133,15 @@ build: ${__JF_BUILD_VERSION__}`
 
 function loadFonts() {
     if (browser.tv && !browser.android) {
-        debug('using system fonts with explicit sizes');
         import('./styles/fonts.sized.scss');
-    } else if (__USE_SYSTEM_FONTS__) {
-        debug('using system fonts');
-        import('./styles/fonts.scss');
     } else {
-        debug('using default fonts');
         import('./styles/fonts.scss');
+    }
+
+    if (webFontsEnabled()) {
         import('./styles/fonts.noto.scss');
-        // Figtree, Tesserafin Classic's body face (#114), from that theme's package. Loaded for
-        // every theme: Classic is the fallback, and Édition and Cinéma set body text in it too.
-        // Loaded beside Noto rather than instead of it: Figtree is latin-only and the theme token
-        // names it FIRST in a stack that still ends in Noto Sans and its CJK siblings, so
-        // non-latin text is unaffected. `unicode-range` means a subset is fetched only when a
-        // glyph in that range is actually rendered.
+        // Figtree, the font of Classic: other themes, and copies of Classic
+        // made in the Theme Studio, count on it.
         import('ui/tokens/official.classic.fonts.css');
     }
 }

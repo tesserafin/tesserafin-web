@@ -1,25 +1,21 @@
-@use "../styles/noto-sans/index.scss" as *;
+// Noto Sans draws the scripts that the font of a theme lacks. Chinese, Japanese
+// and Korean are left to the device: web fonts for them are heavy, and the
+// device picks the shapes that fit the language of the page.
+@use "@fontsource/noto-sans/scss" as noto;
+
+@each $subset, $range in noto.$unicode {
+    @each $weight in (400, 700) {
+        @font-face {
+            font-family: "Noto Sans";
+            font-style: normal;
+            font-weight: $weight;
+            font-display: swap;
+            src: url("~@fontsource/noto-sans/files/noto-sans-#{$subset}-#{$weight}-normal.woff2") format("woff2");
+            unicode-range: $range;
+        }
+    }
+}
 
 html {
-    font-family: "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
-}
-
-html[lang|="ja"] {
-    font-family: "Noto Sans", "Noto Sans JP", "Noto Sans HK", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
-}
-
-html[lang|="ko"] {
-    font-family: "Noto Sans", "Noto Sans KR", "Noto Sans HK", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
-}
-
-html[lang|="zh-CN"] {
-    font-family: "Noto Sans", "Noto Sans SC", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans TC", sans-serif;
-}
-
-html[lang|="zh-TW"] {
-    font-family: "Noto Sans", "Noto Sans TC", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif;
-}
-
-html[lang|="zh-HK"] {
-    font-family: "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
+    font-family: "Noto Sans", sans-serif;
 }

@@ -9,8 +9,8 @@
         },
         "startup": {
             "files": 42,
-            "rawKiB": 2750,
-            "gzipKiB": 850
+            "rawKiB": 1720,
+            "gzipKiB": 510
         }
     },
     "protectedModules": [
