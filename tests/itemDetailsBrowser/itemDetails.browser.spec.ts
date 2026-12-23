@@ -31,6 +31,15 @@ mkdirSync(ARTIFACTS, { recursive: true });
 
 const PAGE = '#itemDetailPage';
 
+/** The actions a movie offers its viewer, in the order of the action bar. */
+const MOVIE_ACTIONS = [
+    'btnPlay',
+    'btnPlaystate',
+    'btnUserRating',
+    'btnWatchlist',
+    'btnMoreCommands'
+];
+
 /** The rendered semantic sections, in document order, by the names the frozen contract uses. */
 async function renderedSections(page: Page): Promise<string[]> {
     return page.$$eval(`${PAGE} [data-detail-section]`, (nodes) =>
@@ -80,12 +89,7 @@ test.describe('migrated Item Details, in a real browser', () => {
             'castCollapsible'
         ]);
 
-        expect(await renderedActions(page)).toEqual([
-            'btnPlay',
-            'btnPlaystate',
-            'btnUserRating',
-            'btnMoreCommands'
-        ]);
+        expect(await renderedActions(page)).toEqual(MOVIE_ACTIONS);
 
         // Multi-version / multi-track case: every selector the contract records is populated.
         expect(
@@ -505,15 +509,10 @@ test.describe('migrated Item Details, TV viewport', () => {
                 return owner?.getAttribute('data-detail-action') ?? null;
             });
             if (name) reached.add(name);
-            if (reached.size >= 4) break;
+            if (reached.size >= MOVIE_ACTIONS.length) break;
         }
 
-        for (const action of [
-            'btnPlay',
-            'btnPlaystate',
-            'btnUserRating',
-            'btnMoreCommands'
-        ]) {
+        for (const action of MOVIE_ACTIONS) {
             expect(
                 reached.has(action),
                 `${action} was not reachable by Tab; reached: ${[...reached].join(', ')}`

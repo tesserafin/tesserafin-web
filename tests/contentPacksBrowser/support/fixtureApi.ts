@@ -670,6 +670,14 @@ export async function installFixtureApi(
         if (/\/(?:UserItems|Items)\/[^/]+\/(?:UserData|Rating)/.test(path))
             return json({});
 
+        // No WebSocket transport here either: the contract's 503. The client carries on without a
+        // socket, retrying on its own timer.
+        if (path === '/WebSocket/Tickets' && method === 'POST')
+            return json(
+                { error: 'WebSocket transport unavailable in this fixture' },
+                503
+            );
+
         ledger.undeclared.push(`${method} ${path}`);
         return route.fulfill({
             status: 501,
