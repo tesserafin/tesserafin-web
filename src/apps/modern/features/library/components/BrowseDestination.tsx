@@ -77,7 +77,8 @@ import LibraryItemsGrid, {
 // Lazy: only this route's continuous presentations need it, and it would otherwise land in the initial bundle.
 const ContinuousLibraryGrid = lazy(() => import('./ContinuousLibraryGrid'));
 
-const SORT_OPTIONS: SortSelectOption[] = [
+// Translated when the page renders: this module can load before the dictionary does.
+const getSortOptions = (): SortSelectOption[] => [
     { value: ItemSortBy.SortName, label: globalize.translate('Name') },
     {
         value: ItemSortBy.DateCreated,
@@ -94,7 +95,7 @@ const SORT_OPTIONS: SortSelectOption[] = [
     { value: ItemSortBy.Random, label: globalize.translate('OptionRandom') }
 ];
 
-const ORDER_OPTIONS: SortSelectOption[] = [
+const getOrderOptions = (): SortSelectOption[] => [
     { value: SortOrder.Ascending, label: globalize.translate('Ascending') },
     { value: SortOrder.Descending, label: globalize.translate('Descending') }
 ];
@@ -504,13 +505,13 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         <>
             <SortSelect
                 label={globalize.translate('Sort')}
-                options={SORT_OPTIONS}
+                options={getSortOptions()}
                 value={queryState.sortBy}
                 onChange={onSortByChange}
             />
             <SortSelect
                 label={globalize.translate('LabelSortOrder')}
-                options={ORDER_OPTIONS}
+                options={getOrderOptions()}
                 value={queryState.sortOrder}
                 onChange={onSortOrderChange}
                 disabled={queryState.sortBy === ItemSortBy.Random}

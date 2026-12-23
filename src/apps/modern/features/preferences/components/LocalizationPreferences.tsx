@@ -54,7 +54,10 @@ export function LocalizationPreferences({
                         onChange={onChange}
                         value={values.language}
                     >
-                        {...LANGUAGE_OPTIONS.map(({ value, label }) => (
+                        <MenuItem value='auto'>
+                            {globalize.translate('Auto')}
+                        </MenuItem>
+                        {LANGUAGE_OPTIONS.map(({ value, label }) => (
                             <MenuItem key={value} value={value}>
                                 {label}
                             </MenuItem>
@@ -95,7 +98,10 @@ export function LocalizationPreferences({
                         onChange={onChange}
                         value={values.dateTimeLocale}
                     >
-                        {...DATE_LOCALE_OPTIONS.map(({ value, label }) => (
+                        <MenuItem value='auto'>
+                            {globalize.translate('Auto')}
+                        </MenuItem>
+                        {DATE_LOCALE_OPTIONS.map(({ value, label }) => (
                             <MenuItem key={value} value={value}>
                                 {label}
                             </MenuItem>

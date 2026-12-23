@@ -28,10 +28,14 @@ import 'styles/flexstyles.scss';
 import template from './itemMediaInfo.template.html';
 
 // Do not add extra spaces between tags - they will be copied into the result
-const copyButtonHtml = layoutManager.tv
-    ? ''
-    : `<button is="paper-icon-button-light" class="btnCopy" title="${globalize.translate('Copy')}" aria-label="${globalize.translate('Copy')}"
+function getCopyButtonHtml() {
+    if (layoutManager.tv) return '';
+
+    const label = globalize.translate('Copy');
+    return `<button is="paper-icon-button-light" class="btnCopy" title="${label}" aria-label="${label}"
         ><span class="material-icons content_copy" aria-hidden="true"></span></button>`;
+}
+
 const attributeDelimiterHtml = layoutManager.tv
     ? ''
     : '<span class="hide">: </span>';
@@ -68,7 +72,7 @@ function setMediaInfo(user, page, item) {
 function getMediaSourceHtml(user, item, version) {
     let html = '<div class="mediaInfoSource">';
     if (version.Name) {
-        html += `<div><h2 class="mediaInfoStreamType">${escapeHtml(version.Name)}${copyButtonHtml}</h2></div>\n`;
+        html += `<div><h2 class="mediaInfoStreamType">${escapeHtml(version.Name)}${getCopyButtonHtml()}</h2></div>\n`;
     }
     if (version.Container) {
         html += `${createAttribute(globalize.translate('MediaInfoContainer'), version.Container)}<br/>`;
@@ -105,7 +109,7 @@ function getMediaSourceHtml(user, item, version) {
         }
 
         const displayType = globalize.translate(translateString);
-        html += `\n<h2 class="mediaInfoStreamType">${displayType}${copyButtonHtml}</h2>\n`;
+        html += `\n<h2 class="mediaInfoStreamType">${displayType}${getCopyButtonHtml()}</h2>\n`;
         const attributes = [];
         if (stream.DisplayTitle) {
             attributes.push(
