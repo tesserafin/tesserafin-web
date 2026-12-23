@@ -14,18 +14,28 @@ rebuilding the module whenever the pin changes (contract §10).
 | Item | Value |
 |---|---|
 | Repository | <https://github.com/all3f0r1/oneamp> |
-| Commit | `d7d8c82e16fdd54d1e580a6e83ed09bee6e295bf` (`main`, 2026-11-05, `v1.4.1-1-gd7d8c82`; all3f0r1/oneamp#4) |
-| Crate | `oneamp-wasm` 1.4.1, with `oneamp-core` 1.4.1 (`default-features = false`) |
-| `Cargo.lock` at that commit | sha256 `70de3a1a1a92ecf53a24f3bc66c57b5bd47a0d689c8eaa98d43e7ab96e96b6f4` |
+| Commit | `49614b80df42f286f86e0313b55eafa9ed292774` (`main`, 2026-12-23, tag `v2.0.0`; all3f0r1/oneamp#7) |
+| Crate | `oneamp-wasm` 2.0.0, with `oneamp-core` 2.0.0 (`default-features = false`) |
+| `Cargo.lock` at that commit | sha256 `4bd4109ea2dee5b67abcbe829c01ddf69f8696615caf1c9032e616c3aac14921` |
 
-Since the contract's audit pin `c2eb12157d` (v1.4.1), all3f0r1/oneamp#4 changed only the
-reference JavaScript glue, the docs and the tests. No Rust source changed, and the module was
-byte-identical to the audit build (contract §1) before the path remapping below.
+The contract was audited at `c2eb12157d` (v1.4.1), and the module before this one was built
+from the same Rust source. Compared with it, measured through the C ABI:
+
+- **Same interface:** the 23 exports of contract §1.1, no imports, no change in
+  `oneamp-wasm/src`. The latency is the same (87 frames at 44.1 kHz, 95 at 48 kHz), the
+  transparent chain is still an exact delay, and a block costs no more CPU time.
+- **The equalizer plays what its sliders show.** At 44.1 and 48 kHz, the response at the
+  bands' frequencies was up to 6.3 dB away from the sliders (all ten at +6 dB). It is now
+  within 0.01 dB.
+- **Switching the equalizer on or off no longer clicks.** With a 60 Hz tone, the energy
+  above 2 kHz around the switch was -42 dB. It is now -93 dB.
+- **ReplayGain:** preventing clipping is now the default in `DspParams`. The worklet always
+  sends `preventClipping` itself, so nothing changes here.
 
 ## Build
 
 ```sh
-git -C oneamp checkout d7d8c82e16fdd54d1e580a6e83ed09bee6e295bf
+git -C oneamp checkout 49614b80df42f286f86e0313b55eafa9ed292774
 cd oneamp
 cargo clean --release --target wasm32-unknown-unknown
 SYSROOT="$(rustc --print sysroot)"
@@ -42,7 +52,6 @@ packages refuse (`ci/package/verify-artifacts.sh`, unenumerated embedded build p
 which would publish the builder's home directory. With it, the module carries only
 `/cargo/registry/src/...` and `/rustc/<commit>/library/...`, and the hash does not depend on
 where the checkout or `CARGO_HOME` lives (verified from two different checkout paths).
-The pre-remap build of the same commit was sha256 `e741630f…` (contract §1).
 
 Toolchain (`rustc -vV`), Linux x86_64 host:
 
@@ -64,8 +73,8 @@ byte-reproducible across rustc versions: to reproduce this hash, use this toolch
 | Item | Value |
 |---|---|
 | File | `oneamp_wasm.wasm` |
-| Size | 158,250 bytes (66,625 bytes `gzip -9`) |
-| sha256 | `276a993a82a68efe91430b7de5e5e85f518b2a7ff43fb3a6642d187ec1ed216c` |
+| Size | 172,624 bytes (73,331 bytes `gzip -9`) |
+| sha256 | `e86dbcfdfe16612ff5f8f7f661de5909699165ce670e0cee4aa54485d1533e1b` |
 | Imports | none (`WebAssembly.Module.imports(m).length === 0`) |
 
 ## Licences
@@ -76,16 +85,16 @@ option for OneAmp and for every crate linked into the module. The notices are in
 
 | Crate | Version | Licence (option taken) | Authors | Notice |
 |---|---|---|---|---|
-| oneamp-wasm, oneamp-core | 1.4.1 | MIT OR Apache-2.0 (MIT) | all3f0r1 | `LICENSES/OneAmp-MIT.txt` |
+| oneamp-wasm, oneamp-core | 2.0.0 | MIT OR Apache-2.0 (MIT) | all3f0r1 | `LICENSES/OneAmp-MIT.txt` |
 | anyhow | 1.0.104 | MIT OR Apache-2.0 (MIT) | David Tolnay | `LICENSES/anyhow-MIT.txt` |
 | itoa | 1.0.18 | MIT OR Apache-2.0 (MIT) | David Tolnay | `LICENSES/itoa-MIT.txt` |
 | memchr | 2.8.3 | Unlicense OR MIT (MIT) | Andrew Gallant, bluss | `LICENSES/memchr-MIT.txt` |
-| serde, serde_core | 1.0.229 | MIT OR Apache-2.0 (MIT) | Erick Tryzelaar, David Tolnay | `LICENSES/serde-MIT.txt`, `LICENSES/serde_core-MIT.txt` |
-| serde_json | 1.0.151 | MIT OR Apache-2.0 (MIT) | Erick Tryzelaar, David Tolnay | `LICENSES/serde_json-MIT.txt` |
+| serde, serde_core | 1.0.230 | MIT OR Apache-2.0 (MIT) | Erick Tryzelaar, David Tolnay | `LICENSES/serde-MIT.txt`, `LICENSES/serde_core-MIT.txt` |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 (MIT) | Erick Tryzelaar, David Tolnay | `LICENSES/serde_json-MIT.txt` |
 | zmij | 1.0.23 | MIT | David Tolnay | `LICENSES/zmij-MIT.txt` |
 
 Build-time only, not linked into the module, so no notice is shipped: `serde_derive`
-1.0.229, `proc-macro2` 1.0.107, `quote` 1.0.47, `syn` 3.0.6, all `MIT OR Apache-2.0`, and
+1.0.230, `proc-macro2` 1.0.107, `quote` 1.0.47, `syn` 3.0.6, all `MIT OR Apache-2.0`, and
 `unicode-ident` 1.0.26, `(MIT OR Apache-2.0) AND Unicode-3.0`.
 
 The list comes from `cargo tree -p oneamp-wasm --target wasm32-unknown-unknown -e normal,build`
