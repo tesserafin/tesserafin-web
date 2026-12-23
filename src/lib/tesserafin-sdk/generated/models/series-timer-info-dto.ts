@@ -23,7 +23,7 @@ import type { DayPattern } from './day-pattern';
 import type { KeepUntil } from './keep-until';
 
 /**
- * Class SeriesTimerInfoDto.
+ * A rule that records the programs of a series.
  * @export
  * @interface SeriesTimerInfoDto
  */

@@ -26,7 +26,7 @@ import type { PlaybackDecisionSubtitleCapability } from './playback-decision-sub
 import type { PlaybackDecisionVideoCodecCapability } from './playback-decision-video-codec-capability';
 
 /**
- * What a client can read as-is, expressed without DLNA vocabulary: declared direct-play combinations, and the codecs/subtitle delivery decodable outside of those combinations, each with the limits within which it is decodable. An inline, immutable snapshot: the full capability set travels with the request instead of being referenced by a stored profile id, so a decision is reproducible from the request alone (RFC PR91 §4, option A).
+ * What a client can read as-is: the combinations it can play directly, and the codecs and subtitle formats it can decode, each with its limits. The whole set travels with the request, so a decision can be reproduced from the request alone.
  * @export
  * @interface PlaybackDecisionDecodeCapabilities
  */
@@ -38,7 +38,7 @@ export interface PlaybackDecisionDecodeCapabilities {
      */
     'AudioCodecs': Array<PlaybackDecisionAudioCodecCapability>;
     /**
-     * The direct-play combinations the client declares, in declared order. Distinct from Tesserafin.Playback.Decision.DecodeCapabilities.VideoCodecs/Tesserafin.Playback.Decision.DecodeCapabilities.AudioCodecs: those describe per-codec decode limits (used regardless of container), while this describes which container+codec(s) combinations are actually playable together without transcoding (RFC PR102b problem #1).
+     * The container and codec combinations the client can play without transcoding, in declared order. `DecodeCapabilities.VideoCodecs` and `DecodeCapabilities.AudioCodecs` give the decode limits of each codec, whatever the container.
      * @type {Array<PlaybackDecisionDecodeProfile>}
      * @memberof PlaybackDecisionDecodeCapabilities
      */

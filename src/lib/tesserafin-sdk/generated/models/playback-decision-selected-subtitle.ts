@@ -17,7 +17,7 @@
 import type { PlaybackDecisionSubtitleDeliveryMethod } from './playback-decision-subtitle-delivery-method';
 
 /**
- * The subtitle stream selected for a Tesserafin.Playback.Decision.PlaybackDecision, and how it will be delivered.
+ * The subtitle stream selected for a `PlaybackDecision`, and how it will be delivered.
  * @export
  * @interface PlaybackDecisionSelectedSubtitle
  */

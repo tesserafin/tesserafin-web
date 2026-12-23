@@ -32,7 +32,7 @@ import type { NameValuePair } from './name-value-pair';
 import type { ParentalRating } from './parental-rating';
 
 /**
- * A class representing metadata editor information.
+ * What the metadata editor needs to edit one item: the choices it offers.
  * @export
  * @interface MetadataEditorInfo
  */

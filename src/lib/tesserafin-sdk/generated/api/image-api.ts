@@ -546,7 +546,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -766,7 +766,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -2011,7 +2011,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -2231,7 +2231,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3439,7 +3439,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3498,7 +3498,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3829,7 +3829,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3888,7 +3888,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+         * @param {ImageFormat} [format] Optional. The &#x60;ImageFormat&#x60; of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -5450,7 +5450,7 @@ export interface ImageApiGetItemImageRequest {
     readonly tag?: string
 
     /**
-     * Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+     * Optional. The &#x60;ImageFormat&#x60; of the returned image.
      * @type {ImageFormat}
      * @memberof ImageApiGetItemImage
      */
@@ -5709,7 +5709,7 @@ export interface ImageApiGetItemImageByIndexRequest {
     readonly tag?: string
 
     /**
-     * Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+     * Optional. The &#x60;ImageFormat&#x60; of the returned image.
      * @type {ImageFormat}
      * @memberof ImageApiGetItemImageByIndex
      */
@@ -7025,7 +7025,7 @@ export interface ImageApiHeadItemImageRequest {
     readonly tag?: string
 
     /**
-     * Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+     * Optional. The &#x60;ImageFormat&#x60; of the returned image.
      * @type {ImageFormat}
      * @memberof ImageApiHeadItemImage
      */
@@ -7284,7 +7284,7 @@ export interface ImageApiHeadItemImageByIndexRequest {
     readonly tag?: string
 
     /**
-     * Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.
+     * Optional. The &#x60;ImageFormat&#x60; of the returned image.
      * @type {ImageFormat}
      * @memberof ImageApiHeadItemImageByIndex
      */

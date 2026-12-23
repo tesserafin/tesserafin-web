@@ -29,7 +29,7 @@ import type { QueueItem } from './queue-item';
 import type { RepeatMode } from './repeat-mode';
 
 /**
- * Class PlaybackStartInfo.
+ * The start of a playback, as its client reports it.
  * @export
  * @interface PlaybackStartInfo
  */

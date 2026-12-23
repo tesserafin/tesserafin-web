@@ -23,7 +23,7 @@ import type { PlayOnCommandKind } from './play-on-command-kind';
  */
 export interface PlayOnCommand {
     /**
-     * Gets or sets the items to play. Required for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Play.
+     * Gets or sets the items to play. Required for `PlayOnCommandKind.Play`.
      * @type {Array<string>}
      * @memberof PlayOnCommand
      */
@@ -35,13 +35,13 @@ export interface PlayOnCommand {
      */
     'Kind'?: PlayOnCommandKind;
     /**
-     * Gets or sets the target position. Required for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Seek.
+     * Gets or sets the target position. Required for `PlayOnCommandKind.Seek`.
      * @type {number}
      * @memberof PlayOnCommand
      */
     'SeekPositionTicks'?: number | null;
     /**
-     * Gets or sets the start position for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Play.
+     * Gets or sets the start position for `PlayOnCommandKind.Play`.
      * @type {number}
      * @memberof PlayOnCommand
      */
@@ -53,7 +53,7 @@ export interface PlayOnCommand {
      */
     'StreamIndex'?: number | null;
     /**
-     * Gets or sets the volume, 0 to 100. Required for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.SetVolume.
+     * Gets or sets the volume, 0 to 100. Required for `PlayOnCommandKind.SetVolume`.
      * @type {number}
      * @memberof PlayOnCommand
      */

@@ -14,7 +14,7 @@
 
 
 /**
- * Class LibrarySummary.
+ * The number of items of each kind.
  * @export
  * @interface ItemCounts
  */

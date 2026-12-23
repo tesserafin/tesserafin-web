@@ -17,7 +17,7 @@
 import type { PlayCommand } from './play-command';
 
 /**
- * Class PlayRequest.
+ * A request to play items on a session.
  * @export
  * @interface PlayRequest
  */

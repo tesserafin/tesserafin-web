@@ -14,7 +14,7 @@
 
 
 /**
- * The transport protocol an output stream is delivered over. Deliberately neutral vocabulary (not `Tesserafin.Data.Enums.MediaStreamProtocol` or any other legacy/DLNA type): the domain depends on nothing outside itself (RFC PR91 §4).
+ * The transport protocol an output stream is delivered over.
  * @export
  * @enum {string}
  */

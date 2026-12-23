@@ -20,13 +20,13 @@ import type { PlaybackDecisionClientCapabilities } from './playback-decision-cli
 import type { PlaybackDecisionPlaybackConstraints } from './playback-decision-playback-constraints';
 
 /**
- * Request body for creating (or replacing, when Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing session) a playback session via the point-1 v2 protocol.
+ * Request body for creating a playback session, or for replacing the one `CreatePlaybackSessionRequest.PlaySessionId` names.
  * @export
  * @interface CreatePlaybackSessionRequest
  */
 export interface CreatePlaybackSessionRequest {
     /**
-     * Everything the v2 engine needs to know about a requesting client: what it can decode as-is (Tesserafin.Playback.Decision.ClientCapabilities.Decode), and separately, what the server should produce when it must transcode (Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles).
+     * What a client can decode as-is (`ClientCapabilities.Decode`), and what the server should produce for it when it must transcode (`ClientCapabilities.OutputProfiles`).
      * @type {PlaybackDecisionClientCapabilities}
      * @memberof CreatePlaybackSessionRequest
      */
@@ -56,7 +56,7 @@ export interface CreatePlaybackSessionRequest {
      */
     'PlaySessionId'?: string | null;
     /**
-     * Issue #43. Optional, opaque, client-generated. The identifier of the playback ATTEMPT this request belongs to — generated once by the client when it starts trying to play something, and resent unchanged on every request of that attempt: `PlaybackInfo`, this `POST`, the `PUT`, and any retry. A new attempt gets a new value; a retry inside the same attempt keeps the old one.  Distinct from both neighbouring scopes and substitutable for neither. It is NOT the `RequestId`/`TraceId` of issue #42, which is server-derived and changes on every request. It is NOT Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId, which only exists once a session does — i.e. after `PlaybackInfo` has already happened — and which survives across several attempts. See `docs/observabilite-identifiants-correlation.md`. Diagnostics only: never an authorization key, no access decision is derived from it, and it replaces no existing access control. Validated for length and printability only (see Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackAttemptIdValidator); no structure is imposed and no meaning is read out of it.
+     * Optional and opaque. Identifies one attempt to play something: the client generates it when the attempt starts and sends the same value on every request of that attempt, retries included. It appears in the server\'s log and gives access to nothing. At most 128 characters, without control characters.
      * @type {string}
      * @memberof CreatePlaybackSessionRequest
      */

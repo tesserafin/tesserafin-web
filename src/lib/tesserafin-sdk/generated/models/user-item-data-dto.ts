@@ -14,7 +14,7 @@
 
 
 /**
- * Class UserItemDataDto.
+ * What the server keeps about an item for a user: play state, rating, favorite.
  * @export
  * @interface UserItemDataDto
  */
@@ -56,7 +56,7 @@ export interface UserItemDataDto {
      */
     'LastPlayedDate'?: string | null;
     /**
-     * Gets or sets a value indicating whether this Tesserafin.Model.Dto.UserItemDataDto is likes.
+     * Gets or sets a value indicating whether the user likes the item.
      * @type {boolean}
      * @memberof UserItemDataDto
      */
@@ -74,7 +74,7 @@ export interface UserItemDataDto {
      */
     'PlaybackPositionTicks'?: number;
     /**
-     * Gets or sets a value indicating whether this Tesserafin.Model.Dto.UserItemDataDto is played.
+     * Gets or sets a value indicating whether the user has played the item.
      * @type {boolean}
      * @memberof UserItemDataDto
      */

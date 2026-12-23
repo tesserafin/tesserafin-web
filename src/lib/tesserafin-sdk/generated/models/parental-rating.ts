@@ -17,7 +17,7 @@
 import type { ParentalRatingScore } from './parental-rating-score';
 
 /**
- * Class ParentalRating.
+ * A parental rating and its score.
  * @export
  * @interface ParentalRating
  */

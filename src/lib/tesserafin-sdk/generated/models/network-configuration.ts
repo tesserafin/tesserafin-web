@@ -14,7 +14,7 @@
 
 
 /**
- * Defines the Tesserafin.Common.Net.NetworkConfiguration.
+ * The network settings of the server.
  * @export
  * @interface NetworkConfiguration
  */
@@ -32,7 +32,7 @@ export interface NetworkConfiguration {
      */
     'BaseUrl'?: string;
     /**
-     * Gets or sets the password required to access the X.509 certificate data in the file specified by Tesserafin.Common.Net.NetworkConfiguration.CertificatePath.
+     * Gets or sets the password required to access the X.509 certificate data in the file specified by `NetworkConfiguration.CertificatePath`.
      * @type {string}
      * @memberof NetworkConfiguration
      */
@@ -81,7 +81,7 @@ export interface NetworkConfiguration {
      */
     'EnableUPnP'?: boolean;
     /**
-     * Gets or sets a value indicating whether address names that match Tesserafin.Common.Net.NetworkConfiguration.VirtualInterfaceNames should be ignored for the purposes of binding.
+     * Gets or sets a value indicating whether address names that match `NetworkConfiguration.VirtualInterfaceNames` should be ignored for the purposes of binding.
      * @type {boolean}
      * @memberof NetworkConfiguration
      */
@@ -99,7 +99,7 @@ export interface NetworkConfiguration {
      */
     'InternalHttpsPort'?: number;
     /**
-     * Gets or sets a value indicating whether <seealso cref=\"P:Tesserafin.Common.Net.NetworkConfiguration.RemoteIPFilter\" /> contains a blacklist or a whitelist. Default is a whitelist.
+     * Gets or sets a value indicating whether `NetworkConfiguration.RemoteIPFilter` contains a blacklist or a whitelist. Default is a whitelist.
      * @type {boolean}
      * @memberof NetworkConfiguration
      */
@@ -141,7 +141,7 @@ export interface NetworkConfiguration {
      */
     'PublishedServerUriBySubnet'?: Array<string>;
     /**
-     * Gets or sets the filter for remote IP connectivity. Used in conjunction with <seealso cref=\"P:Tesserafin.Common.Net.NetworkConfiguration.IsRemoteIPFilterBlacklist\" />.
+     * Gets or sets the filter for remote IP connectivity. Used in conjunction with `NetworkConfiguration.IsRemoteIPFilterBlacklist`.
      * @type {Array<string>}
      * @memberof NetworkConfiguration
      */
@@ -153,7 +153,7 @@ export interface NetworkConfiguration {
      */
     'RequireHttps'?: boolean;
     /**
-     * Gets or sets a value indicating the interface name prefixes that should be ignored. The list can be comma separated and values are case-insensitive. <seealso cref=\"P:Tesserafin.Common.Net.NetworkConfiguration.IgnoreVirtualInterfaces\" />.
+     * Gets or sets the name prefixes of the interfaces `NetworkConfiguration.IgnoreVirtualInterfaces` ignores. Values are case-insensitive.
      * @type {Array<string>}
      * @memberof NetworkConfiguration
      */

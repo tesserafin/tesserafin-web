@@ -17,7 +17,7 @@
 import type { FileSystemEntryType } from './file-system-entry-type';
 
 /**
- * Class FileSystemEntryInfo.
+ * A file or folder of the server.
  * @export
  * @interface FileSystemEntryInfo
  */

@@ -17,7 +17,7 @@
 import type { SearchHint } from './search-hint';
 
 /**
- * Class SearchHintResult.
+ * The items found by a search.
  * @export
  * @interface SearchHintResult
  */

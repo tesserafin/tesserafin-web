@@ -14,7 +14,7 @@
 
 
 /**
- * A class representing an parental rating score.
+ * A parental rating as a number that can be compared.
  * @export
  * @interface ParentalRatingScore
  */

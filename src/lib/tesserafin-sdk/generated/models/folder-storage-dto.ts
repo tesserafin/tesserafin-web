@@ -26,7 +26,7 @@ export interface FolderStorageDto {
      */
     'DeviceId'?: string | null;
     /**
-     * Gets the free space of the underlying storage device of the Tesserafin.Api.Models.SystemInfoDtos.FolderStorageDto.Path.
+     * Gets the free space of the underlying storage device of the `FolderStorageDto.Path`.
      * @type {number}
      * @memberof FolderStorageDto
      */
@@ -38,13 +38,13 @@ export interface FolderStorageDto {
      */
     'Path': string;
     /**
-     * Gets the kind of storage device of the Tesserafin.Api.Models.SystemInfoDtos.FolderStorageDto.Path.
+     * Gets the kind of storage device of the `FolderStorageDto.Path`.
      * @type {string}
      * @memberof FolderStorageDto
      */
     'StorageType'?: string | null;
     /**
-     * Gets the used space of the underlying storage device of the Tesserafin.Api.Models.SystemInfoDtos.FolderStorageDto.Path.
+     * Gets the used space of the underlying storage device of the `FolderStorageDto.Path`.
      * @type {number}
      * @memberof FolderStorageDto
      */

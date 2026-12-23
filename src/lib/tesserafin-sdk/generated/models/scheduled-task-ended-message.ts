@@ -26,7 +26,7 @@ import type { TaskResult } from './task-result';
  */
 export interface ScheduledTaskEndedMessage {
     /**
-     * Class TaskExecutionInfo.
+     * The result of a run of a scheduled task.
      * @type {TaskResult}
      * @memberof ScheduledTaskEndedMessage
      */

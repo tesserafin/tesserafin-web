@@ -14,7 +14,7 @@
 
 
 /**
- * Class ChapterInfo.
+ * A chapter of a video.
  * @export
  * @interface ChapterInfo
  */

@@ -23,7 +23,7 @@ import type { TaskState } from './task-state';
 import type { TaskTriggerInfo } from './task-trigger-info';
 
 /**
- * Class TaskInfo.
+ * A scheduled task.
  * @export
  * @interface TaskInfo
  */

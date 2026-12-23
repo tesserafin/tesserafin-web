@@ -14,7 +14,7 @@
 
 
 /**
- * Class SessionUserInfo.
+ * A user who takes part in a session.
  * @export
  * @interface SessionUserInfo
  */

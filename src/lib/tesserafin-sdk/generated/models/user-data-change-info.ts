@@ -17,7 +17,7 @@
 import type { UserItemDataDto } from './user-item-data-dto';
 
 /**
- * Class UserDataChangeInfo.
+ * The items whose play state or rating changed for a user.
  * @export
  * @interface UserDataChangeInfo
  */

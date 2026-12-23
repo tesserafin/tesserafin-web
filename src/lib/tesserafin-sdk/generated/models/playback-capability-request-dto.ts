@@ -23,7 +23,7 @@ import type { PlaybackCapabilityScope } from './playback-capability-scope';
  */
 export interface PlaybackCapabilityRequestDto {
     /**
-     * Gets or sets the item whose media this capability may fetch. Omitted only for a scope that is not item-bound, which today means Tesserafin.Controller.Net.PlaybackCredentials.PlaybackCapabilityScope.Fonts.
+     * Gets or sets the item whose media this capability may fetch. Omitted only for a scope that is not item-bound, which today means `PlaybackCapabilityScope.Fonts`.
      * @type {string}
      * @memberof PlaybackCapabilityRequestDto
      */

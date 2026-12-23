@@ -20,7 +20,7 @@ import type { SessionInfoDto } from './session-info-dto';
 import type { UserDto } from './user-dto';
 
 /**
- * A class representing an authentication result.
+ * The result of a successful sign-in.
  * @export
  * @interface AuthenticationResult
  */
@@ -44,7 +44,7 @@ export interface AuthenticationResult {
      */
     'SessionInfo'?: SessionInfoDto | null;
     /**
-     * Class UserDto.
+     * A user account.
      * @type {UserDto}
      * @memberof AuthenticationResult
      */

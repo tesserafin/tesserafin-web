@@ -23,19 +23,19 @@ import type { ThemeMediaResult } from './theme-media-result';
  */
 export interface AllThemeMediaResult {
     /**
-     * Class ThemeMediaResult.
+     * The theme songs or videos of an item.
      * @type {ThemeMediaResult}
      * @memberof AllThemeMediaResult
      */
     'SoundtrackSongsResult'?: ThemeMediaResult | null;
     /**
-     * Class ThemeMediaResult.
+     * The theme songs or videos of an item.
      * @type {ThemeMediaResult}
      * @memberof AllThemeMediaResult
      */
     'ThemeSongsResult'?: ThemeMediaResult | null;
     /**
-     * Class ThemeMediaResult.
+     * The theme songs or videos of an item.
      * @type {ThemeMediaResult}
      * @memberof AllThemeMediaResult
      */

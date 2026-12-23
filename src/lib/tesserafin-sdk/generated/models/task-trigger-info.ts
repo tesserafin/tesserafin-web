@@ -20,7 +20,7 @@ import type { DayOfWeek } from './day-of-week';
 import type { TaskTriggerInfoType } from './task-trigger-info-type';
 
 /**
- * Class TaskTriggerInfo.
+ * What starts a scheduled task.
  * @export
  * @interface TaskTriggerInfo
  */

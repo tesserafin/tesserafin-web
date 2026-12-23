@@ -14,7 +14,7 @@
 
 
 /**
- * Defines the Tesserafin.Model.Configuration.PathSubstitution.
+ * A path prefix to replace, and what replaces it.
  * @export
  * @interface PathSubstitution
  */

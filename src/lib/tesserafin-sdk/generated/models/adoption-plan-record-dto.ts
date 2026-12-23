@@ -41,7 +41,7 @@ export interface AdoptionPlanRecordDto {
      */
     'ApplyOutcome'?: AdoptionApplyOutcome | null;
     /**
-     * Gets or sets the Tesserafin items sharing a provider identity, with Tesserafin.Model.Adoption.AdoptionRecordStatus.ProviderReview.
+     * Gets or sets the Tesserafin items sharing a provider identity, with `AdoptionRecordStatus.ProviderReview`.
      * @type {Array<string>}
      * @memberof AdoptionPlanRecordDto
      */

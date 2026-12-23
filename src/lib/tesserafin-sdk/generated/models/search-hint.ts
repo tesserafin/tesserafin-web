@@ -20,7 +20,7 @@ import type { BaseItemKind } from './base-item-kind';
 import type { MediaType } from './media-type';
 
 /**
- * Class SearchHintResult.
+ * An item found by a search.
  * @export
  * @interface SearchHint
  */

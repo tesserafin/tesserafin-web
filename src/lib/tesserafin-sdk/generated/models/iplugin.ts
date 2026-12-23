@@ -14,7 +14,7 @@
 
 
 /**
- * Defines the Tesserafin.Common.Plugins.IPlugin.
+ * A plugin.
  * @export
  * @interface IPlugin
  */

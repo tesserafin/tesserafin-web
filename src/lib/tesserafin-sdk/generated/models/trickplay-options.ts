@@ -20,7 +20,7 @@ import type { ProcessPriorityClass } from './process-priority-class';
 import type { TrickplayScanBehavior } from './trickplay-scan-behavior';
 
 /**
- * Class TrickplayOptions.
+ * The settings for generating trickplay images.
  * @export
  * @interface TrickplayOptions
  */

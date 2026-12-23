@@ -17,7 +17,7 @@
 import type { TaskCompletionStatus } from './task-completion-status';
 
 /**
- * Class TaskExecutionInfo.
+ * The result of a run of a scheduled task.
  * @export
  * @interface TaskResult
  */

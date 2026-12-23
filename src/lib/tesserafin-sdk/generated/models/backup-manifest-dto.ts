@@ -47,7 +47,7 @@ export interface BackupManifestDto {
      */
     'Path': string;
     /**
-     * Gets or sets the reefin version this backup was created with.
+     * Gets or sets the server version this backup was created with.
      * @type {string}
      * @memberof BackupManifestDto
      */

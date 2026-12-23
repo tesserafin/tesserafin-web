@@ -20,7 +20,7 @@
  */
 export interface BackupRestoreRequestDto {
     /**
-     * Gets or Sets the name of the backup archive to restore from. Must be present in Tesserafin.Common.Configuration.IApplicationPaths.BackupPath.
+     * Gets or Sets the name of the backup archive to restore from. Must be present in `IApplicationPaths.BackupPath`.
      * @type {string}
      * @memberof BackupRestoreRequestDto
      */

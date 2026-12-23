@@ -38,7 +38,7 @@ import type { TonemappingMode } from './tonemapping-mode';
 import type { TonemappingRange } from './tonemapping-range';
 
 /**
- * Class EncodingOptions.
+ * The transcoding settings of the server.
  * @export
  * @interface EncodingOptions
  */

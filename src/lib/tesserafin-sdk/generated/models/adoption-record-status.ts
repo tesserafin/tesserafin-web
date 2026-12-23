@@ -14,7 +14,7 @@
 
 
 /**
- * The planning outcome of one Jellyfin account and item. Only Tesserafin.Model.Adoption.AdoptionRecordStatus.Import is ever written.
+ * The planning outcome of one Jellyfin account and item. Only `AdoptionRecordStatus.Import` is ever written.
  * @export
  * @enum {string}
  */

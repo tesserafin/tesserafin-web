@@ -17,7 +17,7 @@
 import type { ImageType } from './image-type';
 
 /**
- * Class ImageInfo.
+ * An image of an item.
  * @export
  * @interface ImageInfo
  */

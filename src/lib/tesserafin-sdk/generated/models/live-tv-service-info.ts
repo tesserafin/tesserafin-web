@@ -17,7 +17,7 @@
 import type { LiveTvServiceStatus } from './live-tv-service-status';
 
 /**
- * Class ServiceInfo.
+ * A Live TV service and its tuners.
  * @export
  * @interface LiveTvServiceInfo
  */

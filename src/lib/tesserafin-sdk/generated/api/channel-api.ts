@@ -188,7 +188,7 @@ export const ChannelApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary Gets available channels.
-         * @param {string} [userId] User Id to filter by. Use System.Guid.Empty to not filter by user.
+         * @param {string} [userId] User Id to filter by. Use &#x60;Guid.Empty&#x60; to not filter by user.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {boolean} [supportsLatestItems] Optional. Filter by channels that support getting latest items.
@@ -370,7 +370,7 @@ export const ChannelApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Gets available channels.
-         * @param {string} [userId] User Id to filter by. Use System.Guid.Empty to not filter by user.
+         * @param {string} [userId] User Id to filter by. Use &#x60;Guid.Empty&#x60; to not filter by user.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {boolean} [supportsLatestItems] Optional. Filter by channels that support getting latest items.
@@ -613,7 +613,7 @@ export interface ChannelApiGetChannelItemsRequest {
  */
 export interface ChannelApiGetChannelsRequest {
     /**
-     * User Id to filter by. Use System.Guid.Empty to not filter by user.
+     * User Id to filter by. Use &#x60;Guid.Empty&#x60; to not filter by user.
      * @type {string}
      * @memberof ChannelApiGetChannels
      */

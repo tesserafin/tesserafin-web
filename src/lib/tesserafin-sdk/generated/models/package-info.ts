@@ -17,7 +17,7 @@
 import type { VersionInfo } from './version-info';
 
 /**
- * Class PackageInfo.
+ * A plugin a repository offers, with its versions.
  * @export
  * @interface PackageInfo
  */

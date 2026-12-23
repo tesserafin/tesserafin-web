@@ -374,7 +374,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary Updates capabilities for a device.
-         * @param {ClientCapabilitiesDto} clientCapabilitiesDto The Tesserafin.Model.Session.ClientCapabilities.
+         * @param {ClientCapabilitiesDto} clientCapabilitiesDto What the session can play and which commands it takes.
          * @param {string} [id] The session id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -649,7 +649,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Issues a full general command to a client.
          * @param {string} sessionId The session id.
-         * @param {GeneralCommand} generalCommand The Tesserafin.Model.Session.GeneralCommand.
+         * @param {GeneralCommand} generalCommand The command to send, with its arguments.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -733,7 +733,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Issues a command to a client to display a message to the user.
          * @param {string} sessionId The session id.
-         * @param {MessageCommand} messageCommand The Tesserafin.Model.Session.MessageCommand object containing Header, Message Text, and TimeoutMs.
+         * @param {MessageCommand} messageCommand The header, the text and the display time of the message.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -776,7 +776,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Issues a playstate command to a client.
          * @param {string} sessionId The session id.
-         * @param {PlaystateCommand} command The Tesserafin.Model.Session.PlaystateCommand.
+         * @param {PlaystateCommand} command The playback command to send.
          * @param {number} [seekPositionTicks] The optional position ticks.
          * @param {string} [controllingUserId] The optional controlling user id.
          * @param {*} [options] Override http request option.
@@ -972,7 +972,7 @@ export const SessionApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Updates capabilities for a device.
-         * @param {ClientCapabilitiesDto} clientCapabilitiesDto The Tesserafin.Model.Session.ClientCapabilities.
+         * @param {ClientCapabilitiesDto} clientCapabilitiesDto What the session can play and which commands it takes.
          * @param {string} [id] The session id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1066,7 +1066,7 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Issues a full general command to a client.
          * @param {string} sessionId The session id.
-         * @param {GeneralCommand} generalCommand The Tesserafin.Model.Session.GeneralCommand.
+         * @param {GeneralCommand} generalCommand The command to send, with its arguments.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1094,7 +1094,7 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Issues a command to a client to display a message to the user.
          * @param {string} sessionId The session id.
-         * @param {MessageCommand} messageCommand The Tesserafin.Model.Session.MessageCommand object containing Header, Message Text, and TimeoutMs.
+         * @param {MessageCommand} messageCommand The header, the text and the display time of the message.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1108,7 +1108,7 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Issues a playstate command to a client.
          * @param {string} sessionId The session id.
-         * @param {PlaystateCommand} command The Tesserafin.Model.Session.PlaystateCommand.
+         * @param {PlaystateCommand} command The playback command to send.
          * @param {number} [seekPositionTicks] The optional position ticks.
          * @param {string} [controllingUserId] The optional controlling user id.
          * @param {*} [options] Override http request option.
@@ -1723,7 +1723,7 @@ export interface SessionApiPostCapabilitiesRequest {
  */
 export interface SessionApiPostFullCapabilitiesRequest {
     /**
-     * The Tesserafin.Model.Session.ClientCapabilities.
+     * What the session can play and which commands it takes.
      * @type {ClientCapabilitiesDto}
      * @memberof SessionApiPostFullCapabilities
      */
@@ -1835,7 +1835,7 @@ export interface SessionApiSendFullGeneralCommandRequest {
     readonly sessionId: string
 
     /**
-     * The Tesserafin.Model.Session.GeneralCommand.
+     * The command to send, with its arguments.
      * @type {GeneralCommand}
      * @memberof SessionApiSendFullGeneralCommand
      */
@@ -1877,7 +1877,7 @@ export interface SessionApiSendMessageCommandRequest {
     readonly sessionId: string
 
     /**
-     * The Tesserafin.Model.Session.MessageCommand object containing Header, Message Text, and TimeoutMs.
+     * The header, the text and the display time of the message.
      * @type {MessageCommand}
      * @memberof SessionApiSendMessageCommand
      */
@@ -1898,7 +1898,7 @@ export interface SessionApiSendPlaystateCommandRequest {
     readonly sessionId: string
 
     /**
-     * The Tesserafin.Model.Session.PlaystateCommand.
+     * The playback command to send.
      * @type {PlaystateCommand}
      * @memberof SessionApiSendPlaystateCommand
      */

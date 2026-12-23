@@ -14,7 +14,7 @@
 
 
 /**
- * A closed, stable, string-serialized reason code identifying a single leaf fact in a Tesserafin.Playback.Decision.ReasonNode tree. The constraint members mirror `Tesserafin.Model.Session.TranscodeReason` one-to-one (that flags enum lists which walls a legacy decision hit, without saying why); the positive/decision members and Tesserafin.Playback.Decision.ReasonCode.NoViablePlan have no legacy equivalent.
+ * The code of one fact behind a playback decision. Most members name a limit the source does not meet; the others, from `ReasonCode.StreamCopyable` on, name what was decided.
  * @export
  * @enum {string}
  */

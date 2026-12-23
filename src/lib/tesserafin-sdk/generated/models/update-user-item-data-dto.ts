@@ -56,7 +56,7 @@ export interface UpdateUserItemDataDto {
      */
     'LastPlayedDate'?: string | null;
     /**
-     * Gets or sets a value indicating whether this Tesserafin.Model.Dto.UpdateUserItemDataDto is likes.
+     * Gets or sets a value indicating whether the user likes the item.
      * @type {boolean}
      * @memberof UpdateUserItemDataDto
      */
@@ -74,7 +74,7 @@ export interface UpdateUserItemDataDto {
      */
     'PlaybackPositionTicks'?: number | null;
     /**
-     * Gets or sets a value indicating whether this Tesserafin.Model.Dto.UserItemDataDto is played.
+     * Gets or sets a value indicating whether the user has played the item.
      * @type {boolean}
      * @memberof UpdateUserItemDataDto
      */

@@ -481,7 +481,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Updates a playlist.
          * @param {string} playlistId The playlist id.
-         * @param {UpdatePlaylistDto} updatePlaylistDto The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistDto id.
+         * @param {UpdatePlaylistDto} updatePlaylistDto What to change in the playlist.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -525,7 +525,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Modify a user of a playlist\'s users.
          * @param {string} playlistId The playlist id.
          * @param {string} userId The user id.
-         * @param {UpdatePlaylistUserDto} updatePlaylistUserDto The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistUserDto.
+         * @param {UpdatePlaylistUserDto} updatePlaylistUserDto The new permission of the user.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -718,7 +718,7 @@ export const PlaylistApiFp = function(configuration?: Configuration) {
          * 
          * @summary Updates a playlist.
          * @param {string} playlistId The playlist id.
-         * @param {UpdatePlaylistDto} updatePlaylistDto The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistDto id.
+         * @param {UpdatePlaylistDto} updatePlaylistDto What to change in the playlist.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -733,7 +733,7 @@ export const PlaylistApiFp = function(configuration?: Configuration) {
          * @summary Modify a user of a playlist\'s users.
          * @param {string} playlistId The playlist id.
          * @param {string} userId The user id.
-         * @param {UpdatePlaylistUserDto} updatePlaylistUserDto The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistUserDto.
+         * @param {UpdatePlaylistUserDto} updatePlaylistUserDto The new permission of the user.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1264,7 +1264,7 @@ export interface PlaylistApiUpdatePlaylistRequest {
     readonly playlistId: string
 
     /**
-     * The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistDto id.
+     * What to change in the playlist.
      * @type {UpdatePlaylistDto}
      * @memberof PlaylistApiUpdatePlaylist
      */
@@ -1292,7 +1292,7 @@ export interface PlaylistApiUpdatePlaylistUserRequest {
     readonly userId: string
 
     /**
-     * The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistUserDto.
+     * The new permission of the user.
      * @type {UpdatePlaylistUserDto}
      * @memberof PlaylistApiUpdatePlaylistUser
      */

@@ -20,7 +20,7 @@ import type { ContentPackBrowsingPreference } from './content-pack-browsing-pref
 import type { SubtitlePlaybackMode } from './subtitle-playback-mode';
 
 /**
- * Class UserConfiguration.
+ * The preferences of a user.
  * @export
  * @interface UserConfiguration
  */

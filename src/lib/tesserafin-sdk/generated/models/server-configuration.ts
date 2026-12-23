@@ -287,7 +287,7 @@ export interface ServerConfiguration {
      */
     'PasskeyRelyingPartyId'?: string | null;
     /**
-     * Gets or sets a value indicating whether people may register and use passkeys (RFC-0012). Requires Tesserafin.Model.Configuration.ServerConfiguration.PasskeyRelyingPartyId.
+     * Gets or sets a value indicating whether people may register and use passkeys. Requires `ServerConfiguration.PasskeyRelyingPartyId`.
      * @type {boolean}
      * @memberof ServerConfiguration
      */

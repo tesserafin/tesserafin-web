@@ -20,13 +20,13 @@ import type { CodecType } from './codec-type';
 import type { ProfileCondition } from './profile-condition';
 
 /**
- * Defines the Tesserafin.Model.Dlna.CodecProfile.
+ * The limits of a device for some codecs.
  * @export
  * @interface CodecProfile
  */
 export interface CodecProfile {
     /**
-     * Gets or sets the list of Tesserafin.Model.Dlna.ProfileCondition to apply if this profile is met.
+     * Gets or sets the list of `ProfileCondition` to apply if this profile is met.
      * @type {Array<ProfileCondition>}
      * @memberof CodecProfile
      */
@@ -38,7 +38,7 @@ export interface CodecProfile {
      */
     'Codec'?: string | null;
     /**
-     * Gets or sets the list of Tesserafin.Model.Dlna.ProfileCondition which this profile must meet.
+     * Gets or sets the list of `ProfileCondition` which this profile must meet.
      * @type {Array<ProfileCondition>}
      * @memberof CodecProfile
      */
@@ -56,7 +56,7 @@ export interface CodecProfile {
      */
     'SubContainer'?: string | null;
     /**
-     * Gets or sets the Tesserafin.Model.Dlna.CodecType which this container must meet.
+     * Gets or sets the `CodecType` which this container must meet.
      * @type {CodecType}
      * @memberof CodecProfile
      */

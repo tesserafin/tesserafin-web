@@ -20,7 +20,7 @@ import type { ImageType } from './image-type';
 import type { RatingType } from './rating-type';
 
 /**
- * Class RemoteImageInfo.
+ * An image a provider offers for an item.
  * @export
  * @interface RemoteImageInfo
  */

@@ -20,7 +20,7 @@ import type { PlaybackDecisionDecodeCapabilities } from './playback-decision-dec
 import type { PlaybackDecisionPlaybackOutputProfile } from './playback-decision-playback-output-profile';
 
 /**
- * Everything the v2 engine needs to know about a requesting client: what it can decode as-is (Tesserafin.Playback.Decision.ClientCapabilities.Decode), and separately, what the server should produce when it must transcode (Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles).
+ * What a client can decode as-is (`ClientCapabilities.Decode`), and what the server should produce for it when it must transcode (`ClientCapabilities.OutputProfiles`).
  * @export
  * @interface PlaybackDecisionClientCapabilities
  */
@@ -32,7 +32,7 @@ export interface PlaybackDecisionClientCapabilities {
      */
     'Decode': PlaybackDecisionDecodeCapabilities;
     /**
-     * What the server should produce when it must transcode, in the client\'s preference order (index 0 = most preferred). Empty when the client declares no transcoding targets at all, in which case the engine falls back to a named legacy default (see `PlaybackEngine`).
+     * What the server should produce when it must transcode, in the client\'s preference order (index 0 = most preferred). When empty, the engine uses its own default target.
      * @type {Array<PlaybackDecisionPlaybackOutputProfile>}
      * @memberof PlaybackDecisionClientCapabilities
      */

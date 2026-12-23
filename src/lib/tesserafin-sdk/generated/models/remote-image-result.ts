@@ -17,7 +17,7 @@
 import type { RemoteImageInfo } from './remote-image-info';
 
 /**
- * Class RemoteImageResult.
+ * The images the providers offer for an item.
  * @export
  * @interface RemoteImageResult
  */

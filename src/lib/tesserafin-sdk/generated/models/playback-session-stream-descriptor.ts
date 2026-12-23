@@ -17,37 +17,37 @@
 import type { PlaybackDecisionStreamingProtocol } from './playback-decision-streaming-protocol';
 
 /**
- * PR117 (docs/pr116d-url-contract-design.md §2.2): the companion, client-facing descriptor of the executable URL for a session already planned via `Playback/Sessions` - returned only from `GET Playback/Sessions/{id}/Stream`. Neither URL carries a credential: the client authenticates each request for the resource with its own session or a playback capability.
+ * Where a client reads the stream of a planned playback session. No URL here carries a credential: the client authenticates each request with its own session or with a playback capability.
  * @export
  * @interface PlaybackSessionStreamDescriptor
  */
 export interface PlaybackSessionStreamDescriptor {
     /**
-     * LANE S / issue #44 §8 arbitrage A: the EFFECTIVE output container of the stream Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionStreamDescriptor.Url resolves to - the very value the URL itself carries (`/stream.{container}` on Tesserafin.Playback.Decision.StreamingProtocol.Http, `&SegmentContainer={container}` on Tesserafin.Playback.Decision.StreamingProtocol.Hls, where it is therefore the SEGMENT container, not `m3u8`). Until this field existed the server picked a container and reported it nowhere, so a client had no way to name what it was about to play without borrowing the legacy `TranscodingContainer` - which is exactly why reefin-web #24 had to fall the whole remux/non-HLS-transcode decision back to legacy. null only when the served stream carries no container at all.
+     * The container of the stream `PlaybackSessionStreamDescriptor.Url` serves. For `StreamingProtocol.Hls`, the container of the segments, not of the playlist. null when the stream has none.
      * @type {string}
      * @memberof PlaybackSessionStreamDescriptor
      */
     'Container'?: string | null;
     /**
-     * The content type a client should announce to its player for Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionStreamDescriptor.Url, resolved from Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionStreamDescriptor.Container exactly the way the delivery endpoints themselves resolve their own `Content-Type` header - `application/vnd.apple.mpegurl` on Tesserafin.Playback.Decision.StreamingProtocol.Hls (the playlist\'s type, not the segments\'), otherwise `MimeTypes.GetMimeType(\".\" + Container)`, the same call the removed client-option stream routes make on the container they actually write. Reported rather than re-derived client-side so the announced type can never disagree with the response the URL will really produce. null when no container is known, or when no mapping exists for it.
+     * The content type to announce to a player for `PlaybackSessionStreamDescriptor.Url`: the one the server sends with it. For `StreamingProtocol.Hls`, the type of the playlist. null when the container is unknown or has no registered type.
      * @type {string}
      * @memberof PlaybackSessionStreamDescriptor
      */
     'MimeType'?: string | null;
     /**
-     * The transport protocol an output stream is delivered over. Deliberately neutral vocabulary (not `Tesserafin.Data.Enums.MediaStreamProtocol` or any other legacy/DLNA type): the domain depends on nothing outside itself (RFC PR91 §4).
+     * The transport protocol an output stream is delivered over.
      * @type {PlaybackDecisionStreamingProtocol}
      * @memberof PlaybackSessionStreamDescriptor
      */
     'Protocol'?: PlaybackDecisionStreamingProtocol;
     /**
-     * The external subtitle delivery URL, present only when the served stream\'s selected subtitle delivery method is Tesserafin.Playback.Decision.SubtitleDeliveryMethod.External - null otherwise (design doc §2.2).
+     * The URL of the selected subtitle when it is delivered beside the stream (`SubtitleDeliveryMethod.External`), otherwise null.
      * @type {string}
      * @memberof PlaybackSessionStreamDescriptor
      */
     'SubtitleUrl'?: string | null;
     /**
-     * The executable URL, resolved at call time - without any credential, relative (the client already knows its own `baseUrl`, same posture as the legacy `TranscodingUrl`).
+     * The URL of the stream, relative to the server\'s base URL.
      * @type {string}
      * @memberof PlaybackSessionStreamDescriptor
      */

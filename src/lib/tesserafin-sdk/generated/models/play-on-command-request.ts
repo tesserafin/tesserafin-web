@@ -17,7 +17,7 @@
 import type { PlayOnCommand } from './play-on-command';
 
 /**
- * A command together with the receiver state the controller last observed (RFC-0009 §5.4).
+ * A command together with the receiver state the controller last observed.
  * @export
  * @interface PlayOnCommandRequest
  */
@@ -29,7 +29,7 @@ export interface PlayOnCommandRequest {
      */
     'Command'?: PlayOnCommand;
     /**
-     * Gets or sets the play session the command targets. Must be empty for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Play and must name the active play session for every other command.
+     * Gets or sets the play session the command targets. Must be empty for `PlayOnCommandKind.Play` and must name the active play session for every other command.
      * @type {string}
      * @memberof PlayOnCommandRequest
      */

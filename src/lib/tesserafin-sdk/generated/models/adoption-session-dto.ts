@@ -41,7 +41,7 @@ export interface AdoptionSessionDto {
      */
     'CreatedAt'?: string;
     /**
-     * Gets or sets why the capture failed, when Tesserafin.Model.Adoption.AdoptionSessionDto.State is Tesserafin.Model.Adoption.AdoptionSessionState.Failed.
+     * Gets or sets why the capture failed, when `AdoptionSessionDto.State` is `AdoptionSessionState.Failed`.
      * @type {AdoptionFailureReason}
      * @memberof AdoptionSessionDto
      */

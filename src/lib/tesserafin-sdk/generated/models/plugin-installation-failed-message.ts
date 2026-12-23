@@ -26,7 +26,7 @@ import type { SessionMessageType } from './session-message-type';
  */
 export interface PluginInstallationFailedMessage {
     /**
-     * Class InstallationInfo.
+     * The version of a plugin to install.
      * @type {InstallationInfo}
      * @memberof PluginInstallationFailedMessage
      */

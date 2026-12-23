@@ -32,7 +32,7 @@ import type { PlaybackDecisionSelectedStreams } from './playback-decision-select
 import type { PlaybackDecisionTransformKind } from './playback-decision-transform-kind';
 
 /**
- * The stable client-facing playback session response (docs/pr92-design-playback-api-and-diagnostics.md §4.2): a versioned projection of a playback decision, never the internal `Tesserafin.Controller.MediaEncoding.PlaybackSession` record. Every property is either a primitive or drawn from the N:Tesserafin.Playback.Decision vocabulary (PR91) — no `Tesserafin.Model.Dlna` type (`DeviceProfile`, `MediaOptions`, `StreamInfo`) ever appears here, so the shape stays stable regardless of which engine produced the decision.
+ * A playback session as its client sees it: what the server decided to deliver, and why.
  * @export
  * @interface PlaybackSessionResponse
  */
@@ -44,7 +44,7 @@ export interface PlaybackSessionResponse {
      */
     'CreatedAt'?: string;
     /**
-     * The version of the decision engine that produced this session\'s plan. Since PR115a, this is the real `PlaybackDecision.EngineVersion` when the session\'s plan authority is v2 (canary cohort member, or full v2 mode) and this response reflects that decision (see Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionResponseMapper\'s `Map(PlaybackSession, Tesserafin.MediaEncoding.Playback.V2PlanRecord?)` overload) — otherwise it is Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionResponse.LegacyDecisionVersion, the sentinel for a legacy-projected response.
+     * The version of the decision engine that planned this session.
      * @type {number}
      * @memberof PlaybackSessionResponse
      */
@@ -68,31 +68,31 @@ export interface PlaybackSessionResponse {
      */
     'Method'?: PlaybackDecisionPlaybackMethod;
     /**
-     * The shape of the output a Tesserafin.Playback.Decision.PlaybackDecision produces.
+     * The shape of the output a `PlaybackDecision` produces.
      * @type {PlaybackDecisionOutputSpec}
      * @memberof PlaybackSessionResponse
      */
     'Output'?: PlaybackDecisionOutputSpec;
     /**
-     * Issue #43. The opaque attempt id the client supplied on the request that created or last re-planned this session, echoed back verbatim, or null when none was supplied. Echoing it lets a client confirm the server filed its attempt under the value it meant, and lets an operator join this response to the client\'s own trace for the SAME attempt — including across a retry, where the value is identical while the `RequestId` of issue #42 is not. Additive and optional: a client that never sends it never sees it, and nothing else changes.
+     * The attempt id the client sent when it created or last re-planned this session, or null when it sent none.
      * @type {string}
      * @memberof PlaybackSessionResponse
      */
     'PlaybackAttemptId'?: string | null;
     /**
-     * A flat summary of the reason codes behind this decision (no technical detail beyond the code itself, and never a file path, token, or ffmpeg argument). For legacy-sourced sessions, only the constraint codes that mirror `Tesserafin.Model.Session.TranscodeReason` one-to-one can be derived — positive/marker codes such as Tesserafin.Playback.Decision.ReasonCode.TonemapRequired or Tesserafin.Playback.Decision.ReasonCode.MethodChosen have no legacy reason bit and never appear here.
+     * The codes of the reasons behind this decision, as a flat list. They never carry a file path, a token or an FFmpeg argument.
      * @type {Array<PlaybackDecisionReasonCode>}
      * @memberof PlaybackSessionResponse
      */
     'Reasons'?: Array<PlaybackDecisionReasonCode>;
     /**
-     * The video, audio, and subtitle streams selected for a Tesserafin.Playback.Decision.PlaybackDecision.
+     * The video, audio, and subtitle streams selected for a `PlaybackDecision`.
      * @type {PlaybackDecisionSelectedStreams}
      * @memberof PlaybackSessionResponse
      */
     'SelectedStreams'?: PlaybackDecisionSelectedStreams;
     /**
-     * The pipeline transforms this decision implies. For legacy-sourced sessions this is best-effort, not read directly off the plan — see Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionResponseMapper for the derivation and its documented approximations.
+     * What the server does to the source to produce the output.
      * @type {Array<PlaybackDecisionTransformKind>}
      * @memberof PlaybackSessionResponse
      */

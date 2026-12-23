@@ -35,7 +35,7 @@ export interface PlayOnReceiverDto {
      */
     'DeviceName'?: string | null;
     /**
-     * Gets or sets the active play session, when Tesserafin.Model.Session.PlayOn.PlayOnReceiverDto.State is Tesserafin.Model.Session.PlayOn.PlayOnReceiverState.Active.
+     * Gets or sets the active play session, when `PlayOnReceiverDto.State` is `PlayOnReceiverState.Active`.
      * @type {string}
      * @memberof PlayOnReceiverDto
      */

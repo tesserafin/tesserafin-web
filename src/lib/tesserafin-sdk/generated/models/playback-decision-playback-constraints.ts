@@ -77,7 +77,7 @@ export interface PlaybackDecisionPlaybackConstraints {
      */
     'PreferredAudioStreamIndex'?: number | null;
     /**
-     * The preferred subtitle languages, in preference order (PR103). An empty list is a wildcard - matches any language - the same semantics as the legacy `MediaStreamSelector.MatchesPreferredLanguage`.
+     * The preferred subtitle languages, in preference order. Empty means any language.
      * @type {Array<string>}
      * @memberof PlaybackDecisionPlaybackConstraints
      */
@@ -95,7 +95,7 @@ export interface PlaybackDecisionPlaybackConstraints {
      */
     'StartTimeTicks'?: number;
     /**
-     * How to auto-select a subtitle stream (PR103) when PreferredSubtitleStreamIndex is null - mirrors the legacy user-level `SubtitlePlaybackMode` preference consumed by `MediaStreamSelector.GetDefaultSubtitleStreamIndex`.
+     * How to choose a subtitle stream when PreferredSubtitleStreamIndex is null.
      * @type {PlaybackDecisionSubtitlePlaybackMode}
      * @memberof PlaybackDecisionPlaybackConstraints
      */

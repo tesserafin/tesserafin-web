@@ -359,7 +359,7 @@
             "type": "integer"
           },
           "NewAccountName": {
-            "description": "Gets or sets the name of the account to create, with Tesserafin.Model.Adoption.AdoptionUserAction.Create.",
+            "description": "Gets or sets the name of the account to create, with `AdoptionUserAction.Create`.",
             "nullable": true,
             "type": "string"
           },
@@ -372,7 +372,7 @@
             "type": "string"
           },
           "TargetUserId": {
-            "description": "Gets or sets the existing Tesserafin account, with Tesserafin.Model.Adoption.AdoptionUserAction.Map.",
+            "description": "Gets or sets the existing Tesserafin account, with `AdoptionUserAction.Map`.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -501,7 +501,7 @@
             "nullable": true
           },
           "CandidateItemIds": {
-            "description": "Gets or sets the Tesserafin items sharing a provider identity, with Tesserafin.Model.Adoption.AdoptionRecordStatus.ProviderReview.",
+            "description": "Gets or sets the Tesserafin items sharing a provider identity, with `AdoptionRecordStatus.ProviderReview`.",
             "items": {
               "format": "uuid",
               "type": "string"
@@ -618,7 +618,7 @@
         "type": "string"
       },
       "AdoptionRecordStatus": {
-        "description": "The planning outcome of one Jellyfin account and item. Only Tesserafin.Model.Adoption.AdoptionRecordStatus.Import is ever written.",
+        "description": "The planning outcome of one Jellyfin account and item. Only `AdoptionRecordStatus.Import` is ever written.",
         "enum": [
           "Import",
           "Unchanged",
@@ -783,7 +783,7 @@
                 "$ref": "#/components/schemas/AdoptionFailureReason"
               }
             ],
-            "description": "Gets or sets why the capture failed, when Tesserafin.Model.Adoption.AdoptionSessionDto.State is Tesserafin.Model.Adoption.AdoptionSessionState.Failed.",
+            "description": "Gets or sets why the capture failed, when `AdoptionSessionDto.State` is `AdoptionSessionState.Failed`.",
             "nullable": true
           },
           "Id": {
@@ -954,7 +954,7 @@
             "description": "Gets or sets the action."
           },
           "NewAccountName": {
-            "description": "Gets or sets the name of the account to create. Required with Tesserafin.Model.Adoption.AdoptionUserAction.Create.",
+            "description": "Gets or sets the name of the account to create. Required with `AdoptionUserAction.Create`.",
             "nullable": true,
             "type": "string"
           },
@@ -963,7 +963,7 @@
             "type": "string"
           },
           "TargetUserId": {
-            "description": "Gets or sets the existing Tesserafin account. Required with Tesserafin.Model.Adoption.AdoptionUserAction.Map.",
+            "description": "Gets or sets the existing Tesserafin account. Required with `AdoptionUserAction.Map`.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -1125,7 +1125,7 @@
                 "$ref": "#/components/schemas/ThemeMediaResult"
               }
             ],
-            "description": "Class ThemeMediaResult.",
+            "description": "The theme songs or videos of an item.",
             "nullable": true
           },
           "ThemeSongsResult": {
@@ -1134,7 +1134,7 @@
                 "$ref": "#/components/schemas/ThemeMediaResult"
               }
             ],
-            "description": "Class ThemeMediaResult.",
+            "description": "The theme songs or videos of an item.",
             "nullable": true
           },
           "ThemeVideosResult": {
@@ -1143,7 +1143,7 @@
                 "$ref": "#/components/schemas/ThemeMediaResult"
               }
             ],
-            "description": "Class ThemeMediaResult.",
+            "description": "The theme songs or videos of an item.",
             "nullable": true
           }
         },
@@ -1381,7 +1381,7 @@
       },
       "AuthenticationResult": {
         "additionalProperties": false,
-        "description": "A class representing an authentication result.",
+        "description": "The result of a successful sign-in.",
         "properties": {
           "AccessToken": {
             "description": "Gets or sets the access token.",
@@ -1408,7 +1408,7 @@
                 "$ref": "#/components/schemas/UserDto"
               }
             ],
-            "description": "Class UserDto.",
+            "description": "A user account.",
             "nullable": true
           }
         },
@@ -1440,7 +1440,7 @@
             "type": "string"
           },
           "ServerVersion": {
-            "description": "Gets or sets the reefin version this backup was created with.",
+            "description": "Gets or sets the server version this backup was created with.",
             "type": "string"
           }
         },
@@ -1481,7 +1481,7 @@
         "description": "Defines properties used to start a restore process.",
         "properties": {
           "ArchiveFileName": {
-            "description": "Gets or Sets the name of the backup archive to restore from. Must be present in Tesserafin.Common.Configuration.IApplicationPaths.BackupPath.",
+            "description": "Gets or Sets the name of the backup archive to restore from. Must be present in `IApplicationPaths.BackupPath`.",
             "type": "string"
           }
         },
@@ -2718,7 +2718,7 @@
       },
       "BasePluginConfiguration": {
         "additionalProperties": false,
-        "description": "Class BasePluginConfiguration.",
+        "description": "The settings of a plugin.",
         "type": "object"
       },
       "BookInfo": {
@@ -3076,7 +3076,7 @@
       },
       "ChapterInfo": {
         "additionalProperties": false,
-        "description": "Class ChapterInfo.",
+        "description": "A chapter of a video.",
         "properties": {
           "ImageDateModified": {
             "format": "date-time",
@@ -3165,10 +3165,10 @@
       },
       "CodecProfile": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Model.Dlna.CodecProfile.",
+        "description": "The limits of a device for some codecs.",
         "properties": {
           "ApplyConditions": {
-            "description": "Gets or sets the list of Tesserafin.Model.Dlna.ProfileCondition to apply if this profile is met.",
+            "description": "Gets or sets the list of `ProfileCondition` to apply if this profile is met.",
             "items": {
               "$ref": "#/components/schemas/ProfileCondition"
             },
@@ -3180,7 +3180,7 @@
             "type": "string"
           },
           "Conditions": {
-            "description": "Gets or sets the list of Tesserafin.Model.Dlna.ProfileCondition which this profile must meet.",
+            "description": "Gets or sets the list of `ProfileCondition` which this profile must meet.",
             "items": {
               "$ref": "#/components/schemas/ProfileCondition"
             },
@@ -3202,7 +3202,7 @@
                 "$ref": "#/components/schemas/CodecType"
               }
             ],
-            "description": "Gets or sets the Tesserafin.Model.Dlna.CodecType which this container must meet."
+            "description": "Gets or sets the `CodecType` which this container must meet."
           }
         },
         "type": "object"
@@ -3296,10 +3296,10 @@
       },
       "ContainerProfile": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Model.Dlna.ContainerProfile.",
+        "description": "The limits of a device for some containers.",
         "properties": {
           "Conditions": {
-            "description": "Gets or sets the list of Tesserafin.Model.Dlna.ProfileCondition which this container will be applied to.",
+            "description": "Gets or sets the list of `ProfileCondition` which this container will be applied to.",
             "items": {
               "$ref": "#/components/schemas/ProfileCondition"
             },
@@ -3321,7 +3321,7 @@
                 "$ref": "#/components/schemas/DlnaProfileType"
               }
             ],
-            "description": "Gets or sets the Tesserafin.Model.Dlna.DlnaProfileType which this container must meet."
+            "description": "Gets or sets the `DlnaProfileType` which this container must meet."
           }
         },
         "type": "object"
@@ -3408,7 +3408,7 @@
       },
       "CountryInfo": {
         "additionalProperties": false,
-        "description": "Class CountryInfo.",
+        "description": "A country and its codes.",
         "properties": {
           "DisplayName": {
             "description": "Gets or sets the display name.",
@@ -3457,7 +3457,7 @@
       },
       "CreatePlaybackSessionRequest": {
         "additionalProperties": false,
-        "description": "Request body for creating (or replacing, when Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing\nsession) a playback session via the point-1 v2 protocol.",
+        "description": "Request body for creating a playback session, or for replacing the one `CreatePlaybackSessionRequest.PlaySessionId` names.",
         "properties": {
           "Capabilities": {
             "allOf": [
@@ -3465,7 +3465,7 @@
                 "$ref": "#/components/schemas/PlaybackDecisionClientCapabilities"
               }
             ],
-            "description": "Everything the v2 engine needs to know about a requesting client: what it can decode as-is\n(Tesserafin.Playback.Decision.ClientCapabilities.Decode), and separately, what the server should produce when it must transcode\n(Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles)."
+            "description": "What a client can decode as-is (`ClientCapabilities.Decode`), and what the server should produce for it when\nit must transcode (`ClientCapabilities.OutputProfiles`)."
           },
           "Constraints": {
             "allOf": [
@@ -3491,7 +3491,7 @@
             "type": "string"
           },
           "PlaybackAttemptId": {
-            "description": "Issue #43. Optional, opaque, client-generated. The identifier of the playback ATTEMPT this\nrequest belongs to — generated once by the client when it starts trying to play something, and\nresent unchanged on every request of that attempt: `PlaybackInfo`, this `POST`, the\n`PUT`, and any retry. A new attempt gets a new value; a retry inside the same attempt keeps\nthe old one.\n\nDistinct from both neighbouring scopes and substitutable for neither. It is NOT the\n`RequestId`/`TraceId` of issue #42, which is server-derived and changes on every\nrequest. It is NOT Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId, which only exists\nonce a session does — i.e. after `PlaybackInfo` has already happened — and which survives\nacross several attempts. See `docs/observabilite-identifiants-correlation.md`.\nDiagnostics only: never an authorization key, no access decision is derived from it, and it\nreplaces no existing access control. Validated for length and printability only (see\nTesserafin.Api.Models.PlaybackSessionDtos.PlaybackAttemptIdValidator); no structure is imposed and no meaning is read out of it.",
+            "description": "Optional and opaque. Identifies one attempt to play something: the client generates it when the attempt\nstarts and sends the same value on every request of that attempt, retries included. It appears in the\nserver's log and gives access to nothing. At most 128 characters, without control characters.",
             "nullable": true,
             "type": "string"
           },
@@ -3577,7 +3577,7 @@
       },
       "CultureDto": {
         "additionalProperties": false,
-        "description": "Class CultureDto.",
+        "description": "A language, its names and its codes.",
         "properties": {
           "DisplayName": {
             "description": "Gets the display name.",
@@ -3658,7 +3658,7 @@
       },
       "DatabaseConfigurationOptions": {
         "additionalProperties": false,
-        "description": "Options to configure reefins managed database.",
+        "description": "The options of the server's database.",
         "properties": {
           "CustomProviderOptions": {
             "allOf": [
@@ -3670,7 +3670,7 @@
             "nullable": true
           },
           "DatabaseType": {
-            "description": "Gets or Sets the type of database reefin should use.",
+            "description": "Gets or sets the type of the database.",
             "type": "string"
           },
           "LockingBehavior": {
@@ -3679,7 +3679,7 @@
                 "$ref": "#/components/schemas/DatabaseLockingBehaviorTypes"
               }
             ],
-            "description": "Gets or Sets the kind of locking behavior reefin should perform. Possible options are \"NoLock\", \"Pessimistic\", \"Optimistic\".\nDefaults to \"NoLock\"."
+            "description": "Gets or sets how writes to the database are locked: \"NoLock\", \"Pessimistic\" or \"Optimistic\".\nDefaults to \"NoLock\"."
           }
         },
         "required": [
@@ -3851,7 +3851,7 @@
       },
       "DeviceProfile": {
         "additionalProperties": false,
-        "description": "A Tesserafin.Model.Dlna.DeviceProfile represents a set of metadata which determines which content a certain device is able to play.\n\n\nSpecifically, it defines the supported <see cref=\"P:Tesserafin.Model.Dlna.DeviceProfile.ContainerProfiles\">containers</see> and\n<see cref=\"P:Tesserafin.Model.Dlna.DeviceProfile.CodecProfiles\">codecs</see> (video and/or audio, including codec profiles and levels)\nthe device is able to direct play (without transcoding or remuxing),\nas well as which <see cref=\"P:Tesserafin.Model.Dlna.DeviceProfile.TranscodingProfiles\">containers/codecs to transcode to</see> in case it isn't.",
+        "description": "A `DeviceProfile` represents a set of metadata which determines which content a certain device is able to play.\n\n\nSpecifically, it defines the supported containers and\ncodecs (video and/or audio, including codec profiles and levels)\nthe device is able to direct play (without transcoding or remuxing),\nas well as which containers/codecs to transcode to in case it isn't.",
         "properties": {
           "CodecProfiles": {
             "description": "Gets or sets the codec profiles.",
@@ -3928,7 +3928,7 @@
       },
       "DirectPlayProfile": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Model.Dlna.DirectPlayProfile.",
+        "description": "A combination of container and codecs a device plays without transcoding.",
         "properties": {
           "AudioCodec": {
             "description": "Gets or sets the audio codec.",
@@ -4110,7 +4110,7 @@
       },
       "EncodingOptions": {
         "additionalProperties": false,
-        "description": "Class EncodingOptions.",
+        "description": "The transcoding settings of the server.",
         "properties": {
           "AllowAv1Encoding": {
             "description": "Gets or sets a value indicating whether AV1 encoding is enabled.",
@@ -4408,7 +4408,7 @@
         "type": "object"
       },
       "ExternalIdMediaType": {
-        "description": "The specific media type of an Tesserafin.Model.Providers.ExternalIdInfo.",
+        "description": "The specific media type of an `ExternalIdInfo`.",
         "enum": [
           "Album",
           "AlbumArtist",
@@ -4462,7 +4462,7 @@
       },
       "FileSystemEntryInfo": {
         "additionalProperties": false,
-        "description": "Class FileSystemEntryInfo.",
+        "description": "A file or folder of the server.",
         "properties": {
           "Name": {
             "description": "Gets the name.",
@@ -4503,7 +4503,7 @@
             "type": "string"
           },
           "FreeSpace": {
-            "description": "Gets the free space of the underlying storage device of the Tesserafin.Api.Models.SystemInfoDtos.FolderStorageDto.Path.",
+            "description": "Gets the free space of the underlying storage device of the `FolderStorageDto.Path`.",
             "format": "int64",
             "type": "integer"
           },
@@ -4512,12 +4512,12 @@
             "type": "string"
           },
           "StorageType": {
-            "description": "Gets the kind of storage device of the Tesserafin.Api.Models.SystemInfoDtos.FolderStorageDto.Path.",
+            "description": "Gets the kind of storage device of the `FolderStorageDto.Path`.",
             "nullable": true,
             "type": "string"
           },
           "UsedSpace": {
-            "description": "Gets the used space of the underlying storage device of the Tesserafin.Api.Models.SystemInfoDtos.FolderStorageDto.Path.",
+            "description": "Gets the used space of the underlying storage device of the `FolderStorageDto.Path`.",
             "format": "int64",
             "type": "integer"
           }
@@ -4529,7 +4529,7 @@
       },
       "FontFile": {
         "additionalProperties": false,
-        "description": "Class FontFile.",
+        "description": "A font available to render subtitles.",
         "properties": {
           "DateCreated": {
             "description": "Gets or sets the date created.",
@@ -4962,7 +4962,7 @@
       },
       "IPlugin": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Common.Plugins.IPlugin.",
+        "description": "A plugin.",
         "properties": {
           "AssemblyFilePath": {
             "description": "Gets the path to the assembly file.",
@@ -5022,7 +5022,7 @@
       },
       "ImageInfo": {
         "additionalProperties": false,
-        "description": "Class ImageInfo.",
+        "description": "An image of an item.",
         "properties": {
           "BlurHash": {
             "description": "Gets or sets the blurhash.",
@@ -5112,7 +5112,7 @@
       },
       "ImageProviderInfo": {
         "additionalProperties": false,
-        "description": "Class ImageProviderInfo.",
+        "description": "A provider of images, and the kinds of image it offers.",
         "properties": {
           "Name": {
             "description": "Gets the name.",
@@ -5227,7 +5227,7 @@
       },
       "InstallationInfo": {
         "additionalProperties": false,
-        "description": "Class InstallationInfo.",
+        "description": "The version of a plugin to install.",
         "properties": {
           "Changelog": {
             "description": "Gets or sets the changelog for this version.",
@@ -5281,7 +5281,7 @@
       },
       "ItemCounts": {
         "additionalProperties": false,
-        "description": "Class LibrarySummary.",
+        "description": "The number of items of each kind.",
         "properties": {
           "AlbumCount": {
             "description": "Gets or sets the album count.",
@@ -5472,7 +5472,7 @@
                 "$ref": "#/components/schemas/LibraryUpdateInfo"
               }
             ],
-            "description": "Class LibraryUpdateInfo.",
+            "description": "What changed in the library: the items and folders added, updated or removed.",
             "nullable": true
           },
           "MessageId": {
@@ -5827,7 +5827,7 @@
       },
       "LibraryUpdateInfo": {
         "additionalProperties": false,
-        "description": "Class LibraryUpdateInfo.",
+        "description": "What changed in the library: the items and folders added, updated or removed.",
         "properties": {
           "CollectionFolders": {
             "items": {
@@ -6070,7 +6070,7 @@
       },
       "LiveTvServiceInfo": {
         "additionalProperties": false,
-        "description": "Class ServiceInfo.",
+        "description": "A Live TV service and its tuners.",
         "properties": {
           "HasUpdateAvailable": {
             "description": "Gets or sets a value indicating whether this instance has update available.",
@@ -6325,7 +6325,7 @@
       },
       "MediaAttachment": {
         "additionalProperties": false,
-        "description": "Class MediaAttachment.",
+        "description": "A file attached to a media source, such as a font.",
         "properties": {
           "Codec": {
             "description": "Gets or sets the codec.",
@@ -6476,7 +6476,7 @@
         "type": "object"
       },
       "MediaSegmentType": {
-        "description": "Defines the types of content an individual Tesserafin.Data.Entities.MediaSegment represents.",
+        "description": "Defines the types of content an individual `MediaSegment` represents.",
         "enum": [
           "Unknown",
           "Commercial",
@@ -6727,7 +6727,7 @@
       },
       "MediaStream": {
         "additionalProperties": false,
-        "description": "Class MediaStream.",
+        "description": "A video, audio, subtitle or other stream of a media source.",
         "properties": {
           "AspectRatio": {
             "description": "Gets or sets the aspect ratio.",
@@ -7204,7 +7204,7 @@
       },
       "MetadataEditorInfo": {
         "additionalProperties": false,
-        "description": "A class representing metadata editor information.",
+        "description": "What the metadata editor needs to edit one item: the choices it offers.",
         "properties": {
           "ContentType": {
             "allOf": [
@@ -7270,7 +7270,7 @@
       },
       "MetadataOptions": {
         "additionalProperties": false,
-        "description": "Class MetadataOptions.",
+        "description": "The metadata settings of one kind of item.",
         "properties": {
           "DisabledImageFetchers": {
             "items": {
@@ -7567,7 +7567,7 @@
       },
       "NetworkConfiguration": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Common.Net.NetworkConfiguration.",
+        "description": "The network settings of the server.",
         "properties": {
           "AutoDiscovery": {
             "description": "Gets or sets a value indicating whether Autodiscovery is enabled.",
@@ -7578,7 +7578,7 @@
             "type": "string"
           },
           "CertificatePassword": {
-            "description": "Gets or sets the password required to access the X.509 certificate data in the file specified by Tesserafin.Common.Net.NetworkConfiguration.CertificatePath.",
+            "description": "Gets or sets the password required to access the X.509 certificate data in the file specified by `NetworkConfiguration.CertificatePath`.",
             "type": "string"
           },
           "CertificatePath": {
@@ -7611,7 +7611,7 @@
             "type": "boolean"
           },
           "IgnoreVirtualInterfaces": {
-            "description": "Gets or sets a value indicating whether address names that match Tesserafin.Common.Net.NetworkConfiguration.VirtualInterfaceNames should be ignored for the purposes of binding.",
+            "description": "Gets or sets a value indicating whether address names that match `NetworkConfiguration.VirtualInterfaceNames` should be ignored for the purposes of binding.",
             "type": "boolean"
           },
           "InternalHttpPort": {
@@ -7625,7 +7625,7 @@
             "type": "integer"
           },
           "IsRemoteIPFilterBlacklist": {
-            "description": "Gets or sets a value indicating whether <seealso cref=\"P:Tesserafin.Common.Net.NetworkConfiguration.RemoteIPFilter\" /> contains a blacklist or a whitelist. Default is a whitelist.",
+            "description": "Gets or sets a value indicating whether `NetworkConfiguration.RemoteIPFilter` contains a blacklist or a whitelist. Default is a whitelist.",
             "type": "boolean"
           },
           "KnownProxies": {
@@ -7667,7 +7667,7 @@
             "type": "array"
           },
           "RemoteIPFilter": {
-            "description": "Gets or sets the filter for remote IP connectivity. Used in conjunction with <seealso cref=\"P:Tesserafin.Common.Net.NetworkConfiguration.IsRemoteIPFilterBlacklist\" />.",
+            "description": "Gets or sets the filter for remote IP connectivity. Used in conjunction with `NetworkConfiguration.IsRemoteIPFilterBlacklist`.",
             "items": {
               "type": "string"
             },
@@ -7678,7 +7678,7 @@
             "type": "boolean"
           },
           "VirtualInterfaceNames": {
-            "description": "Gets or sets a value indicating the interface name prefixes that should be ignored. The list can be comma separated and values are case-insensitive. <seealso cref=\"P:Tesserafin.Common.Net.NetworkConfiguration.IgnoreVirtualInterfaces\" />.",
+            "description": "Gets or sets the name prefixes of the interfaces `NetworkConfiguration.IgnoreVirtualInterfaces` ignores. Values are case-insensitive.",
             "items": {
               "type": "string"
             },
@@ -7826,7 +7826,7 @@
       },
       "PackageInfo": {
         "additionalProperties": false,
-        "description": "Class PackageInfo.",
+        "description": "A plugin a repository offers, with its versions.",
         "properties": {
           "category": {
             "description": "Gets or sets the category.",
@@ -7870,7 +7870,7 @@
       },
       "ParentalRating": {
         "additionalProperties": false,
-        "description": "Class ParentalRating.",
+        "description": "A parental rating and its score.",
         "properties": {
           "Name": {
             "description": "Gets or sets the name.",
@@ -7896,7 +7896,7 @@
       },
       "ParentalRatingScore": {
         "additionalProperties": false,
-        "description": "A class representing an parental rating score.",
+        "description": "A parental rating as a number that can be compared.",
         "properties": {
           "score": {
             "description": "Gets or sets the score.",
@@ -7970,7 +7970,7 @@
       },
       "PathSubstitution": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Model.Configuration.PathSubstitution.",
+        "description": "A path prefix to replace, and what replaces it.",
         "properties": {
           "From": {
             "description": "Gets or sets the value to substitute.",
@@ -8110,7 +8110,7 @@
         "additionalProperties": false,
         "properties": {
           "Success": {
-            "description": "Gets or sets a value indicating whether this Tesserafin.Model.Users.PinRedeemResult is success.",
+            "description": "Gets or sets a value indicating whether the PIN was accepted.",
             "type": "boolean"
           },
           "UsersReset": {
@@ -8151,7 +8151,7 @@
                 "$ref": "#/components/schemas/PlayRequest"
               }
             ],
-            "description": "Class PlayRequest.",
+            "description": "A request to play items on a session.",
             "nullable": true
           },
           "MessageId": {
@@ -8185,7 +8185,7 @@
         "description": "A command for a Play on receiver.",
         "properties": {
           "ItemIds": {
-            "description": "Gets or sets the items to play. Required for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Play.",
+            "description": "Gets or sets the items to play. Required for `PlayOnCommandKind.Play`.",
             "items": {
               "format": "uuid",
               "type": "string"
@@ -8202,13 +8202,13 @@
             "description": "Gets or sets the command."
           },
           "SeekPositionTicks": {
-            "description": "Gets or sets the target position. Required for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Seek.",
+            "description": "Gets or sets the target position. Required for `PlayOnCommandKind.Seek`.",
             "format": "int64",
             "nullable": true,
             "type": "integer"
           },
           "StartPositionTicks": {
-            "description": "Gets or sets the start position for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Play.",
+            "description": "Gets or sets the start position for `PlayOnCommandKind.Play`.",
             "format": "int64",
             "nullable": true,
             "type": "integer"
@@ -8220,7 +8220,7 @@
             "type": "integer"
           },
           "Volume": {
-            "description": "Gets or sets the volume, 0 to 100. Required for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.SetVolume.",
+            "description": "Gets or sets the volume, 0 to 100. Required for `PlayOnCommandKind.SetVolume`.",
             "format": "int32",
             "nullable": true,
             "type": "integer"
@@ -8229,7 +8229,7 @@
         "type": "object"
       },
       "PlayOnCommandKind": {
-        "description": "A command a controller can send to a Play on receiver (RFC-0009 §4).",
+        "description": "A command a controller can send to a Play on receiver.",
         "enum": [
           "Play",
           "Pause",
@@ -8244,7 +8244,7 @@
       },
       "PlayOnCommandRequest": {
         "additionalProperties": false,
-        "description": "A command together with the receiver state the controller last observed (RFC-0009 §5.4).",
+        "description": "A command together with the receiver state the controller last observed.",
         "properties": {
           "Command": {
             "allOf": [
@@ -8255,7 +8255,7 @@
             "description": "Gets or sets the command."
           },
           "ExpectedPlaySessionId": {
-            "description": "Gets or sets the play session the command targets. Must be empty for Tesserafin.Model.Session.PlayOn.PlayOnCommandKind.Play\nand must name the active play session for every other command.",
+            "description": "Gets or sets the play session the command targets. Must be empty for `PlayOnCommandKind.Play`\nand must name the active play session for every other command.",
             "nullable": true,
             "type": "string"
           },
@@ -8282,7 +8282,7 @@
             "type": "string"
           },
           "PlaySessionId": {
-            "description": "Gets or sets the active play session, when Tesserafin.Model.Session.PlayOn.PlayOnReceiverDto.State is Tesserafin.Model.Session.PlayOn.PlayOnReceiverState.Active.",
+            "description": "Gets or sets the active play session, when `PlayOnReceiverDto.State` is `PlayOnReceiverState.Active`.",
             "nullable": true,
             "type": "string"
           },
@@ -8307,7 +8307,7 @@
         "type": "object"
       },
       "PlayOnReceiverState": {
-        "description": "The playback state of a registered Play on receiver (RFC-0009 §5.4).",
+        "description": "The playback state of a registered Play on receiver.",
         "enum": [
           "Idle",
           "Starting",
@@ -8317,7 +8317,7 @@
       },
       "PlayRequest": {
         "additionalProperties": false,
-        "description": "Class PlayRequest.",
+        "description": "A request to play items on a session.",
         "properties": {
           "AudioStreamIndex": {
             "format": "int32",
@@ -8444,7 +8444,7 @@
         "description": "Asks the server to mint a playback capability.",
         "properties": {
           "ItemId": {
-            "description": "Gets or sets the item whose media this capability may fetch. Omitted only for a scope that\nis not item-bound, which today means Tesserafin.Controller.Net.PlaybackCredentials.PlaybackCapabilityScope.Fonts.",
+            "description": "Gets or sets the item whose media this capability may fetch. Omitted only for a scope that\nis not item-bound, which today means `PlaybackCapabilityScope.Fonts`.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -8525,7 +8525,7 @@
       },
       "PlaybackDecisionClientCapabilities": {
         "additionalProperties": false,
-        "description": "Everything the v2 engine needs to know about a requesting client: what it can decode as-is\n(Tesserafin.Playback.Decision.ClientCapabilities.Decode), and separately, what the server should produce when it must transcode\n(Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles).",
+        "description": "What a client can decode as-is (`ClientCapabilities.Decode`), and what the server should produce for it when\nit must transcode (`ClientCapabilities.OutputProfiles`).",
         "properties": {
           "Decode": {
             "allOf": [
@@ -8536,7 +8536,7 @@
             "description": "What the client can read without any server-side transformation."
           },
           "OutputProfiles": {
-            "description": "What the server should produce when it must transcode, in the client's preference order (index\n0 = most preferred). Empty when the client declares no transcoding targets at all, in which case\nthe engine falls back to a named legacy default (see `PlaybackEngine`).",
+            "description": "What the server should produce when it must transcode, in the client's preference order (index 0 =\nmost preferred). When empty, the engine uses its own default target.",
             "items": {
               "$ref": "#/components/schemas/PlaybackDecisionPlaybackOutputProfile"
             },
@@ -8551,7 +8551,7 @@
       },
       "PlaybackDecisionDecodeCapabilities": {
         "additionalProperties": false,
-        "description": "What a client can read as-is, expressed without DLNA vocabulary: declared direct-play\ncombinations, and the codecs/subtitle delivery decodable outside of those combinations, each\nwith the limits within which it is decodable. An inline, immutable snapshot: the full\ncapability set travels with the request instead of being referenced by a stored profile id, so\na decision is reproducible from the request alone (RFC PR91 §4, option A).",
+        "description": "What a client can read as-is: the combinations it can play directly, and the codecs and subtitle\nformats it can decode, each with its limits. The whole set travels with the request, so a decision\ncan be reproduced from the request alone.",
         "properties": {
           "AudioCodecs": {
             "description": "The audio codecs the client can decode, and their limits.",
@@ -8561,7 +8561,7 @@
             "type": "array"
           },
           "DirectPlayProfiles": {
-            "description": "The direct-play combinations the client declares, in declared order. Distinct from\nTesserafin.Playback.Decision.DecodeCapabilities.VideoCodecs/Tesserafin.Playback.Decision.DecodeCapabilities.AudioCodecs: those describe per-codec decode limits\n(used regardless of container), while this describes which container+codec(s) combinations are\nactually playable together without transcoding (RFC PR102b problem #1).",
+            "description": "The container and codec combinations the client can play without transcoding, in declared order.\n`DecodeCapabilities.VideoCodecs` and `DecodeCapabilities.AudioCodecs` give the decode limits of each codec,\nwhatever the container.",
             "items": {
               "$ref": "#/components/schemas/PlaybackDecisionDecodeProfile"
             },
@@ -8600,17 +8600,17 @@
       },
       "PlaybackDecisionDecodeProfile": {
         "additionalProperties": false,
-        "description": "One direct-play combination a client declares: this exact container packaged with this exact\nvideo codec and this exact audio codec (for Tesserafin.Playback.Decision.MediaKind.Video), or this exact\ncontainer with this exact audio codec (for Tesserafin.Playback.Decision.MediaKind.Audio).",
+        "description": "One direct-play combination a client declares: this exact container packaged with this exact\nvideo codec and this exact audio codec (for `MediaKind.Video`), or this exact\ncontainer with this exact audio codec (for `MediaKind.Audio`).",
         "properties": {
           "AudioCodecs": {
-            "description": "The audio codecs this profile accepts. Empty is a wildcard (matches any audio codec), same\nsemantics as a legacy `DirectPlayProfile` with no `AudioCodec` declared.",
+            "description": "The audio codecs this profile accepts. Empty means any audio codec.",
             "items": {
               "type": "string"
             },
             "type": "array"
           },
           "Containers": {
-            "description": "The containers this profile accepts. An empty list is a wildcard - matches any container -\nsame semantics as the legacy `DirectPlayProfile`, where an empty `Container` string\nmeans unrestricted.",
+            "description": "The containers this profile accepts. Empty means any container.",
             "items": {
               "type": "string"
             },
@@ -8625,7 +8625,7 @@
             "description": "Whether this profile is for audio-only or video (with or without audio) direct play."
           },
           "VideoCodecs": {
-            "description": "The video codecs this profile accepts. Empty is a wildcard (matches any video codec), same\nsemantics as a legacy `DirectPlayProfile` with no `VideoCodec` declared. Always empty\nfor a Tesserafin.Playback.Decision.MediaKind.Audio profile.",
+            "description": "The video codecs this profile accepts. Empty means any video codec. Always empty for a\n`MediaKind.Audio` profile.",
             "items": {
               "type": "string"
             },
@@ -8649,10 +8649,10 @@
       },
       "PlaybackDecisionOutputSpec": {
         "additionalProperties": false,
-        "description": "The shape of the output a Tesserafin.Playback.Decision.PlaybackDecision produces.",
+        "description": "The shape of the output a `PlaybackDecision` produces.",
         "properties": {
           "AudioBitrate": {
-            "description": "The output audio stream's bitrate ceiling (PR103), or null if not\napplicable/unbounded. Populated only when the audio is being transcoded, as the narrowest of the\nused Tesserafin.Playback.Decision.PlaybackOutputProfile.MaxAudioBitrate and the target codec's\nTesserafin.Playback.Decision.AudioCodecCapability.MaxBitrate.",
+            "description": "The output audio stream's bitrate ceiling, or null if not applicable or unbounded.\nSet only when the audio is transcoded: the lower of the output profile's\n`PlaybackOutputProfile.MaxAudioBitrate` and the target codec's\n`AudioCodecCapability.MaxBitrate`.",
             "format": "int32",
             "nullable": true,
             "type": "integer"
@@ -8679,7 +8679,7 @@
                 "$ref": "#/components/schemas/PlaybackDecisionStreamingProtocol"
               }
             ],
-            "description": "The transport protocol this output is delivered over (PR102b). For Direct Play and Remux,\nalways Tesserafin.Playback.Decision.StreamingProtocol.Http - a protocol only diverges from plain HTTP when the\nserver produces the encoding, i.e. when transcoding to a client-declared\nTesserafin.Playback.Decision.PlaybackOutputProfile. Non-nullable: Tesserafin.Playback.Decision.StreamingProtocol.Http is the\nneutral value for the \"not applicable\" case too, so this decision never leaves the delivery\nprotocol unstated."
+            "description": "The transport protocol this output is delivered over: the one of the output profile it was produced\nfor, and `StreamingProtocol.Http` when there is none."
           },
           "Resolution": {
             "allOf": [
@@ -8691,18 +8691,18 @@
             "nullable": true
           },
           "SubtitleFormat": {
-            "description": "The format the client will actually receive the selected subtitle in, mirroring legacy\n`StreamInfo.SubtitleFormat`, or null if not applicable/no subtitle\nselected.",
+            "description": "The format in which the client receives the selected subtitle, or null if not\napplicable or no subtitle is selected.",
             "nullable": true,
             "type": "string"
           },
           "TotalBitrate": {
-            "description": "The output's overall bitrate ceiling (PR103), or null if not\napplicable/unbounded. Populated only when transcoding, as the narrowest of\nTesserafin.Playback.Decision.PlaybackConstraints.MaxBitrate (the request's global cap) and the sum of\nTesserafin.Playback.Decision.OutputSpec.VideoBitrate/Tesserafin.Playback.Decision.OutputSpec.AudioBitrate when both are known - never a fabricated\nvalue out of unknown per-stream ceilings.",
+            "description": "The output's overall bitrate ceiling, or null if not applicable or unbounded. Set\nonly when transcoding: the lower of the request's own limit\n(`PlaybackConstraints.MaxBitrate`) and the sum of `OutputSpec.VideoBitrate` and\n`OutputSpec.AudioBitrate`, when both are known.",
             "format": "int32",
             "nullable": true,
             "type": "integer"
           },
           "VideoBitrate": {
-            "description": "The output video stream's bitrate ceiling (PR103), or null if not\napplicable/unbounded. Populated only when the video is being transcoded, as the narrowest of the\nused Tesserafin.Playback.Decision.PlaybackOutputProfile.MaxVideoBitrate and the target codec's\nTesserafin.Playback.Decision.VideoCodecCapability.MaxBitrate.",
+            "description": "The output video stream's bitrate ceiling, or null if not applicable or unbounded.\nSet only when the video is transcoded: the lower of the output profile's\n`PlaybackOutputProfile.MaxVideoBitrate` and the target codec's\n`VideoCodecCapability.MaxBitrate`.",
             "format": "int32",
             "nullable": true,
             "type": "integer"
@@ -8767,7 +8767,7 @@
             "type": "integer"
           },
           "PreferredSubtitleLanguages": {
-            "description": "The preferred subtitle languages, in preference order (PR103). An empty list is a wildcard -\nmatches any language - the same semantics as the legacy\n`MediaStreamSelector.MatchesPreferredLanguage`.",
+            "description": "The preferred subtitle languages, in preference order. Empty means any language.",
             "items": {
               "type": "string"
             },
@@ -8790,7 +8790,7 @@
                 "$ref": "#/components/schemas/PlaybackDecisionSubtitlePlaybackMode"
               }
             ],
-            "description": "How to auto-select a subtitle stream (PR103) when PreferredSubtitleStreamIndex\nis null - mirrors the legacy user-level `SubtitlePlaybackMode` preference\nconsumed by `MediaStreamSelector.GetDefaultSubtitleStreamIndex`."
+            "description": "How to choose a subtitle stream when PreferredSubtitleStreamIndex is\nnull."
           }
         },
         "required": [
@@ -8809,7 +8809,7 @@
       },
       "PlaybackDecisionPlaybackOutputProfile": {
         "additionalProperties": false,
-        "description": "One target format the server can produce for this client when it must transcode, distinct from\nwhat the client can already read as-is (Tesserafin.Playback.Decision.DecodeCapabilities). A client can declare\nseveral of these on Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles; their list order is the\nclient's preference order, most preferred first - PR102 exists precisely so that order survives\nfrom the legacy `TranscodingProfile` list all the way to the engine, instead of being\ncollapsed into a flat capability set and replaced by hardcoded server-side preferences.",
+        "description": "One target format the server can produce for this client when it must transcode, distinct from\nwhat the client can already read as-is (`DecodeCapabilities`). A client can declare\nseveral of these on `ClientCapabilities.OutputProfiles`, most preferred first.",
         "properties": {
           "AudioCodecs": {
             "description": "The target audio codecs, in the client's preference order (index 0 = most preferred).",
@@ -8857,7 +8857,7 @@
             "description": "Whether this profile targets audio-only or video output."
           },
           "VideoCodecs": {
-            "description": "The target video codecs, in the client's preference order (index 0 = most preferred). Empty for\nan audio-only profile (Tesserafin.Playback.Decision.PlaybackOutputProfile.Type of Tesserafin.Playback.Decision.MediaKind.Audio).",
+            "description": "The target video codecs, in the client's preference order (index 0 = most preferred). Empty for\nan audio-only profile (`PlaybackOutputProfile.Type` of `MediaKind.Audio`).",
             "items": {
               "type": "string"
             },
@@ -8872,7 +8872,7 @@
         "type": "object"
       },
       "PlaybackDecisionReasonCode": {
-        "description": "A closed, stable, string-serialized reason code identifying a single leaf fact in a\nTesserafin.Playback.Decision.ReasonNode tree. The constraint members mirror\n`Tesserafin.Model.Session.TranscodeReason` one-to-one (that flags enum lists which walls a\nlegacy decision hit, without saying why); the positive/decision members and\nTesserafin.Playback.Decision.ReasonCode.NoViablePlan have no legacy equivalent.",
+        "description": "The code of one fact behind a playback decision. Most members name a limit the source does not meet;\nthe others, from `ReasonCode.StreamCopyable` on, name what was decided.",
         "enum": [
           "ContainerNotSupported",
           "VideoCodecNotSupported",
@@ -8934,7 +8934,7 @@
       },
       "PlaybackDecisionSelectedStreams": {
         "additionalProperties": false,
-        "description": "The video, audio, and subtitle streams selected for a Tesserafin.Playback.Decision.PlaybackDecision.",
+        "description": "The video, audio, and subtitle streams selected for a `PlaybackDecision`.",
         "properties": {
           "Audio": {
             "description": "The selected audio stream index, or null if no audio stream was selected.",
@@ -8962,7 +8962,7 @@
       },
       "PlaybackDecisionSelectedSubtitle": {
         "additionalProperties": false,
-        "description": "The subtitle stream selected for a Tesserafin.Playback.Decision.PlaybackDecision, and how it will be delivered.",
+        "description": "The subtitle stream selected for a `PlaybackDecision`, and how it will be delivered.",
         "properties": {
           "Delivery": {
             "allOf": [
@@ -8981,7 +8981,7 @@
         "type": "object"
       },
       "PlaybackDecisionStreamingProtocol": {
-        "description": "The transport protocol an output stream is delivered over. Deliberately neutral vocabulary\n(not `Tesserafin.Data.Enums.MediaStreamProtocol` or any other legacy/DLNA type): the domain\ndepends on nothing outside itself (RFC PR91 §4).",
+        "description": "The transport protocol an output stream is delivered over.",
         "enum": [
           "Http",
           "Hls"
@@ -9021,7 +9021,7 @@
         "type": "string"
       },
       "PlaybackDecisionSubtitlePlaybackMode": {
-        "description": "How a user wants subtitles auto-selected when no explicit stream index is requested. Mirrors\nthe legacy `Tesserafin.Data.Enums.SubtitlePlaybackMode` (same member names\nand numeric values) without depending on it: the domain assembly references nothing outside\nitself (RFC PR91 §4/§7), so this is a domain-local copy of the vocabulary, not a reuse of the\nlegacy type.",
+        "description": "How a subtitle is chosen when the request names no subtitle stream.",
         "enum": [
           "Default",
           "Always",
@@ -9032,7 +9032,7 @@
         "type": "string"
       },
       "PlaybackDecisionTransformKind": {
-        "description": "A single transformation the playback pipeline must perform to realize a Tesserafin.Playback.Decision.PlaybackDecision.\nOrthogonal to Tesserafin.Playback.Decision.PlaybackMethod: the method says which delivery strategy was chosen,\nthe transforms say what work that strategy actually requires of the pipeline.",
+        "description": "A single transformation the playback pipeline must perform to realize a `PlaybackDecision`.\nOrthogonal to `PlaybackMethod`: the method says which delivery strategy was chosen,\nthe transforms say what work that strategy actually requires of the pipeline.",
         "enum": [
           "RemuxContainer",
           "TranscodeVideo",
@@ -9114,7 +9114,7 @@
       },
       "PlaybackProgressInfo": {
         "additionalProperties": false,
-        "description": "Class PlaybackProgressInfo.",
+        "description": "The progress of a playback, as its client reports it.",
         "properties": {
           "AspectRatio": {
             "nullable": true,
@@ -9240,7 +9240,7 @@
       },
       "PlaybackSessionResponse": {
         "additionalProperties": false,
-        "description": "The stable client-facing playback session response (docs/pr92-design-playback-api-and-diagnostics.md\n§4.2): a versioned projection of a playback decision, never the internal\n`Tesserafin.Controller.MediaEncoding.PlaybackSession` record. Every property is either a\nprimitive or drawn from the N:Tesserafin.Playback.Decision vocabulary (PR91) — no\n`Tesserafin.Model.Dlna` type (`DeviceProfile`, `MediaOptions`, `StreamInfo`)\never appears here, so the shape stays stable regardless of which engine produced the decision.",
+        "description": "A playback session as its client sees it: what the server decided to deliver, and why.",
         "properties": {
           "CreatedAt": {
             "description": "When the session was first created.",
@@ -9248,7 +9248,7 @@
             "type": "string"
           },
           "DecisionVersion": {
-            "description": "The version of the decision engine that produced this session's plan. Since PR115a, this is\nthe real `PlaybackDecision.EngineVersion` when the session's plan authority is v2 (canary\ncohort member, or full v2 mode) and this response reflects that decision (see\nTesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionResponseMapper's\n`Map(PlaybackSession, Tesserafin.MediaEncoding.Playback.V2PlanRecord?)` overload) — otherwise\nit is Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionResponse.LegacyDecisionVersion, the sentinel for a legacy-projected response.",
+            "description": "The version of the decision engine that planned this session.",
             "format": "int32",
             "type": "integer"
           },
@@ -9279,15 +9279,15 @@
                 "$ref": "#/components/schemas/PlaybackDecisionOutputSpec"
               }
             ],
-            "description": "The shape of the output a Tesserafin.Playback.Decision.PlaybackDecision produces."
+            "description": "The shape of the output a `PlaybackDecision` produces."
           },
           "PlaybackAttemptId": {
-            "description": "Issue #43. The opaque attempt id the client supplied on the request that created or last\nre-planned this session, echoed back verbatim, or null when none was supplied.\nEchoing it lets a client confirm the server filed its attempt under the value it meant, and lets\nan operator join this response to the client's own trace for the SAME attempt — including across\na retry, where the value is identical while the `RequestId` of issue #42 is not.\nAdditive and optional: a client that never sends it never sees it, and nothing else changes.",
+            "description": "The attempt id the client sent when it created or last re-planned this session, or\nnull when it sent none.",
             "nullable": true,
             "type": "string"
           },
           "Reasons": {
-            "description": "A flat summary of the reason codes behind this decision (no technical detail beyond the code\nitself, and never a file path, token, or ffmpeg argument). For legacy-sourced sessions, only\nthe constraint codes that mirror `Tesserafin.Model.Session.TranscodeReason` one-to-one can be\nderived — positive/marker codes such as Tesserafin.Playback.Decision.ReasonCode.TonemapRequired or\nTesserafin.Playback.Decision.ReasonCode.MethodChosen have no legacy reason bit and never appear here.",
+            "description": "The codes of the reasons behind this decision, as a flat list. They never carry a file path, a token or\nan FFmpeg argument.",
             "items": {
               "$ref": "#/components/schemas/PlaybackDecisionReasonCode"
             },
@@ -9299,10 +9299,10 @@
                 "$ref": "#/components/schemas/PlaybackDecisionSelectedStreams"
               }
             ],
-            "description": "The video, audio, and subtitle streams selected for a Tesserafin.Playback.Decision.PlaybackDecision."
+            "description": "The video, audio, and subtitle streams selected for a `PlaybackDecision`."
           },
           "Transforms": {
-            "description": "The pipeline transforms this decision implies. For legacy-sourced sessions this is\nbest-effort, not read directly off the plan — see\nTesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionResponseMapper for the derivation and its\ndocumented approximations.",
+            "description": "What the server does to the source to produce the output.",
             "items": {
               "$ref": "#/components/schemas/PlaybackDecisionTransformKind"
             },
@@ -9318,15 +9318,15 @@
       },
       "PlaybackSessionStreamDescriptor": {
         "additionalProperties": false,
-        "description": "PR117 (docs/pr116d-url-contract-design.md §2.2): the companion, client-facing descriptor of the\nexecutable URL for a session already planned via `Playback/Sessions` - returned only from\n`GET Playback/Sessions/{id}/Stream`. Neither URL carries a credential: the client authenticates\neach request for the resource with its own session or a playback capability.",
+        "description": "Where a client reads the stream of a planned playback session. No URL here carries a credential: the\nclient authenticates each request with its own session or with a playback capability.",
         "properties": {
           "Container": {
-            "description": "LANE S / issue #44 §8 arbitrage A: the EFFECTIVE output container of the stream\nTesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionStreamDescriptor.Url resolves to - the very value the URL itself carries\n(`/stream.{container}` on Tesserafin.Playback.Decision.StreamingProtocol.Http,\n`&SegmentContainer={container}` on Tesserafin.Playback.Decision.StreamingProtocol.Hls, where it is\ntherefore the SEGMENT container, not `m3u8`). Until this field existed the server picked a\ncontainer and reported it nowhere, so a client had no way to name what it was about to play\nwithout borrowing the legacy `TranscodingContainer` - which is exactly why reefin-web #24\nhad to fall the whole remux/non-HLS-transcode decision back to legacy. null\nonly when the served stream carries no container at all.",
+            "description": "The container of the stream `PlaybackSessionStreamDescriptor.Url` serves. For `StreamingProtocol.Hls`, the\ncontainer of the segments, not of the playlist. null when the stream has none.",
             "nullable": true,
             "type": "string"
           },
           "MimeType": {
-            "description": "The content type a client should announce to its player for Tesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionStreamDescriptor.Url, resolved from\nTesserafin.Api.Models.PlaybackSessionDtos.PlaybackSessionStreamDescriptor.Container exactly the way the delivery endpoints themselves resolve their own\n`Content-Type` header - `application/vnd.apple.mpegurl` on\nTesserafin.Playback.Decision.StreamingProtocol.Hls (the playlist's type, not the segments'), otherwise\n`MimeTypes.GetMimeType(\".\" + Container)`, the same call\nthe removed client-option stream routes make on the container they actually write. Reported\nrather than re-derived client-side so the announced type can never disagree with the response\nthe URL will really produce. null when no container is known, or when no\nmapping exists for it.",
+            "description": "The content type to announce to a player for `PlaybackSessionStreamDescriptor.Url`: the one the server sends with it. For\n`StreamingProtocol.Hls`, the type of the playlist. null when the\ncontainer is unknown or has no registered type.",
             "nullable": true,
             "type": "string"
           },
@@ -9336,15 +9336,15 @@
                 "$ref": "#/components/schemas/PlaybackDecisionStreamingProtocol"
               }
             ],
-            "description": "The transport protocol an output stream is delivered over. Deliberately neutral vocabulary\n(not `Tesserafin.Data.Enums.MediaStreamProtocol` or any other legacy/DLNA type): the domain\ndepends on nothing outside itself (RFC PR91 §4)."
+            "description": "The transport protocol an output stream is delivered over."
           },
           "SubtitleUrl": {
-            "description": "The external subtitle delivery URL, present only when the served stream's selected subtitle\ndelivery method is Tesserafin.Playback.Decision.SubtitleDeliveryMethod.External - null\notherwise (design doc §2.2).",
+            "description": "The URL of the selected subtitle when it is delivered beside the stream\n(`SubtitleDeliveryMethod.External`), otherwise null.",
             "nullable": true,
             "type": "string"
           },
           "Url": {
-            "description": "The executable URL, resolved at call time - without any credential,\nrelative (the client already knows its own `baseUrl`, same posture as the legacy\n`TranscodingUrl`).",
+            "description": "The URL of the stream, relative to the server's base URL.",
             "type": "string"
           }
         },
@@ -9352,7 +9352,7 @@
       },
       "PlaybackStartInfo": {
         "additionalProperties": false,
-        "description": "Class PlaybackStartInfo.",
+        "description": "The start of a playback, as its client reports it.",
         "properties": {
           "AspectRatio": {
             "nullable": true,
@@ -9478,10 +9478,10 @@
       },
       "PlaybackStopInfo": {
         "additionalProperties": false,
-        "description": "Class PlaybackStopInfo.",
+        "description": "The end of a playback, as its client reports it.",
         "properties": {
           "Failed": {
-            "description": "Gets or sets a value indicating whether this Tesserafin.Model.Session.PlaybackStopInfo is failed.",
+            "description": "Gets or sets a value indicating whether the playback failed.",
             "type": "boolean"
           },
           "Item": {
@@ -9660,7 +9660,7 @@
       },
       "PlaylistUserPermissions": {
         "additionalProperties": false,
-        "description": "Class to hold data on user permissions for playlists.",
+        "description": "The permission of a user on a playlist.",
         "properties": {
           "CanEdit": {
             "description": "Gets or sets a value indicating whether the user has edit permissions.",
@@ -9746,7 +9746,7 @@
       },
       "PluginInfo": {
         "additionalProperties": false,
-        "description": "This is a serializable stub class that is used by the api to provide information about installed plugins.",
+        "description": "An installed plugin.",
         "properties": {
           "CanUninstall": {
             "description": "Gets or sets a value indicating whether the plugin can be uninstalled.",
@@ -9799,7 +9799,7 @@
                 "$ref": "#/components/schemas/InstallationInfo"
               }
             ],
-            "description": "Class InstallationInfo.",
+            "description": "The version of a plugin to install.",
             "nullable": true
           },
           "MessageId": {
@@ -9830,7 +9830,7 @@
                 "$ref": "#/components/schemas/InstallationInfo"
               }
             ],
-            "description": "Class InstallationInfo.",
+            "description": "The version of a plugin to install.",
             "nullable": true
           },
           "MessageId": {
@@ -9861,7 +9861,7 @@
                 "$ref": "#/components/schemas/InstallationInfo"
               }
             ],
-            "description": "Class InstallationInfo.",
+            "description": "The version of a plugin to install.",
             "nullable": true
           },
           "MessageId": {
@@ -9892,7 +9892,7 @@
                 "$ref": "#/components/schemas/InstallationInfo"
               }
             ],
-            "description": "Class InstallationInfo.",
+            "description": "The version of a plugin to install.",
             "nullable": true
           },
           "MessageId": {
@@ -9937,7 +9937,7 @@
                 "$ref": "#/components/schemas/PluginInfo"
               }
             ],
-            "description": "This is a serializable stub class that is used by the api to provide information about installed plugins.",
+            "description": "An installed plugin.",
             "nullable": true
           },
           "MessageId": {
@@ -10095,12 +10095,12 @@
             "type": "string"
           },
           "PasskeyRelyingPartyId": {
-            "description": "Gets or sets the domain passkeys are bound to, set when Tesserafin.Model.System.PublicSystemInfo.PasskeysEnabled is true.\nClients hide passkeys on any other host.",
+            "description": "Gets or sets the domain passkeys are bound to, set when `PublicSystemInfo.PasskeysEnabled` is true.\nClients hide passkeys on any other host.",
             "nullable": true,
             "type": "string"
           },
           "PasskeysEnabled": {
-            "description": "Gets or sets a value indicating whether passkey sign-in is offered (RFC-0012).",
+            "description": "Gets or sets a value indicating whether passkey sign-in is offered.",
             "type": "boolean"
           },
           "ProductName": {
@@ -10849,7 +10849,7 @@
       },
       "RemoteImageInfo": {
         "additionalProperties": false,
-        "description": "Class RemoteImageInfo.",
+        "description": "An image a provider offers for an item.",
         "properties": {
           "CommunityRating": {
             "description": "Gets or sets the community rating.",
@@ -10916,7 +10916,7 @@
       },
       "RemoteImageResult": {
         "additionalProperties": false,
-        "description": "Class RemoteImageResult.",
+        "description": "The images the providers offer for an item.",
         "properties": {
           "Images": {
             "description": "Gets or sets the images.",
@@ -11158,7 +11158,7 @@
       },
       "ReplacePlaybackSessionRequest": {
         "additionalProperties": false,
-        "description": "Request body for fully re-planning an existing playback session (PR92 §3's `PUT` decision\nv1). Distinct from Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest: a replace targets the session named\nin the route, so there is no `PlaySessionId` field to (mis)use for that purpose.",
+        "description": "Request body for fully re-planning an existing playback session. The route names the session, so there\nis no play session id here.",
         "properties": {
           "Capabilities": {
             "allOf": [
@@ -11166,7 +11166,7 @@
                 "$ref": "#/components/schemas/PlaybackDecisionClientCapabilities"
               }
             ],
-            "description": "Everything the v2 engine needs to know about a requesting client: what it can decode as-is\n(Tesserafin.Playback.Decision.ClientCapabilities.Decode), and separately, what the server should produce when it must transcode\n(Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles)."
+            "description": "What a client can decode as-is (`ClientCapabilities.Decode`), and what the server should produce for it when\nit must transcode (`ClientCapabilities.OutputProfiles`)."
           },
           "Constraints": {
             "allOf": [
@@ -11187,7 +11187,7 @@
             "type": "string"
           },
           "PlaybackAttemptId": {
-            "description": "Issue #43. Optional, opaque, client-generated. The identifier of the playback ATTEMPT this\nrequest belongs to — generated once by the client when it starts trying to play something, and\nresent unchanged on every request of that attempt: `PlaybackInfo`, this `POST`, the\n`PUT`, and any retry. A new attempt gets a new value; a retry inside the same attempt keeps\nthe old one.\n\nDistinct from both neighbouring scopes and substitutable for neither. It is NOT the\n`RequestId`/`TraceId` of issue #42, which is server-derived and changes on every\nrequest. It is NOT Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId, which only exists\nonce a session does — i.e. after `PlaybackInfo` has already happened — and which survives\nacross several attempts. See `docs/observabilite-identifiants-correlation.md`.\nDiagnostics only: never an authorization key, no access decision is derived from it, and it\nreplaces no existing access control. Validated for length and printability only (see\nTesserafin.Api.Models.PlaybackSessionDtos.PlaybackAttemptIdValidator); no structure is imposed and no meaning is read out of it.",
+            "description": "Optional and opaque. Identifies one attempt to play something: the client generates it when the attempt\nstarts and sends the same value on every request of that attempt, retries included. It appears in the\nserver's log and gives access to nothing. At most 128 characters, without control characters.",
             "nullable": true,
             "type": "string"
           },
@@ -11201,7 +11201,7 @@
       },
       "RepositoryInfo": {
         "additionalProperties": false,
-        "description": "Class RepositoryInfo.",
+        "description": "A repository plugins are installed from.",
         "properties": {
           "Enabled": {
             "description": "Gets or sets a value indicating whether the repository is enabled.",
@@ -11252,7 +11252,7 @@
                 "$ref": "#/components/schemas/TaskResult"
               }
             ],
-            "description": "Class TaskExecutionInfo.",
+            "description": "The result of a run of a scheduled task.",
             "nullable": true
           },
           "MessageId": {
@@ -11352,7 +11352,7 @@
       },
       "SearchHint": {
         "additionalProperties": false,
-        "description": "Class SearchHintResult.",
+        "description": "An item found by a search.",
         "properties": {
           "Album": {
             "description": "Gets or sets the album.",
@@ -11524,7 +11524,7 @@
       },
       "SearchHintResult": {
         "additionalProperties": false,
-        "description": "Class SearchHintResult.",
+        "description": "The items found by a search.",
         "properties": {
           "SearchHints": {
             "description": "Gets the search hints.",
@@ -11785,7 +11785,7 @@
       },
       "SeriesTimerInfoDto": {
         "additionalProperties": false,
-        "description": "Class SeriesTimerInfoDto.",
+        "description": "A rule that records the programs of a series.",
         "properties": {
           "ChannelId": {
             "description": "Gets or sets the channel id of the recording.",
@@ -12196,7 +12196,7 @@
             "type": "string"
           },
           "PasskeysEnabled": {
-            "description": "Gets or sets a value indicating whether people may register and use passkeys (RFC-0012).\nRequires Tesserafin.Model.Configuration.ServerConfiguration.PasskeyRelyingPartyId.",
+            "description": "Gets or sets a value indicating whether people may register and use passkeys.\nRequires `ServerConfiguration.PasskeyRelyingPartyId`.",
             "type": "boolean"
           },
           "PathSubstitutions": {
@@ -12564,7 +12564,7 @@
       },
       "SessionUserInfo": {
         "additionalProperties": false,
-        "description": "Class SessionUserInfo.",
+        "description": "A user who takes part in a session.",
         "properties": {
           "UserId": {
             "description": "Gets or sets the user identifier.",
@@ -12920,7 +12920,7 @@
       },
       "SystemInfo": {
         "additionalProperties": false,
-        "description": "Class SystemInfo.",
+        "description": "The state of the server.",
         "properties": {
           "CachePath": {
             "deprecated": true,
@@ -13012,12 +13012,12 @@
             "type": "string"
           },
           "PasskeyRelyingPartyId": {
-            "description": "Gets or sets the domain passkeys are bound to, set when Tesserafin.Model.System.PublicSystemInfo.PasskeysEnabled is true.\nClients hide passkeys on any other host.",
+            "description": "Gets or sets the domain passkeys are bound to, set when `PublicSystemInfo.PasskeysEnabled` is true.\nClients hide passkeys on any other host.",
             "nullable": true,
             "type": "string"
           },
           "PasskeysEnabled": {
-            "description": "Gets or sets a value indicating whether passkey sign-in is offered (RFC-0012).",
+            "description": "Gets or sets a value indicating whether passkey sign-in is offered.",
             "type": "boolean"
           },
           "ProductName": {
@@ -13168,7 +13168,7 @@
       },
       "TaskInfo": {
         "additionalProperties": false,
-        "description": "Class TaskInfo.",
+        "description": "A scheduled task.",
         "properties": {
           "Category": {
             "description": "Gets or sets the category.",
@@ -13235,7 +13235,7 @@
       },
       "TaskResult": {
         "additionalProperties": false,
-        "description": "Class TaskExecutionInfo.",
+        "description": "The result of a run of a scheduled task.",
         "properties": {
           "EndTimeUtc": {
             "description": "Gets or sets the end time UTC.",
@@ -13294,7 +13294,7 @@
       },
       "TaskTriggerInfo": {
         "additionalProperties": false,
-        "description": "Class TaskTriggerInfo.",
+        "description": "What starts a scheduled task.",
         "properties": {
           "DayOfWeek": {
             "allOf": [
@@ -13346,7 +13346,7 @@
       },
       "ThemeMediaResult": {
         "additionalProperties": false,
-        "description": "Class ThemeMediaResult.",
+        "description": "The theme songs or videos of an item.",
         "properties": {
           "Items": {
             "description": "Gets or sets the items.",
@@ -13795,7 +13795,7 @@
       },
       "TranscodingInfo": {
         "additionalProperties": false,
-        "description": "Class holding information on a running transcode.",
+        "description": "A running transcode.",
         "properties": {
           "AudioChannels": {
             "description": "Gets or sets the audio channels.",
@@ -13877,7 +13877,7 @@
       },
       "TranscodingProfile": {
         "additionalProperties": false,
-        "description": "A class for transcoding profile information.\nNote for client developers: Conditions defined in Tesserafin.Model.Dlna.CodecProfile has higher priority and can override values defined here.",
+        "description": "A class for transcoding profile information.\nNote for client developers: Conditions defined in `CodecProfile` has higher priority and can override values defined here.",
         "properties": {
           "AudioCodec": {
             "description": "Gets or sets the audio codec.",
@@ -14036,7 +14036,7 @@
       },
       "TrickplayOptions": {
         "additionalProperties": false,
-        "description": "Class TrickplayOptions.",
+        "description": "The settings for generating trickplay images.",
         "properties": {
           "EnableHwAcceleration": {
             "description": "Gets or sets a value indicating whether or not to use HW acceleration.",
@@ -14423,7 +14423,7 @@
             "type": "string"
           },
           "Likes": {
-            "description": "Gets or sets a value indicating whether this Tesserafin.Model.Dto.UpdateUserItemDataDto is likes.",
+            "description": "Gets or sets a value indicating whether the user likes the item.",
             "nullable": true,
             "type": "boolean"
           },
@@ -14440,7 +14440,7 @@
             "type": "integer"
           },
           "Played": {
-            "description": "Gets or sets a value indicating whether this Tesserafin.Model.Dto.UserItemDataDto is played.",
+            "description": "Gets or sets a value indicating whether the user has played the item.",
             "nullable": true,
             "type": "boolean"
           },
@@ -14534,7 +14534,7 @@
       },
       "UserConfiguration": {
         "additionalProperties": false,
-        "description": "Class UserConfiguration.",
+        "description": "The preferences of a user.",
         "properties": {
           "AudioLanguagePreference": {
             "description": "Gets or sets the audio language preference.",
@@ -14620,7 +14620,7 @@
       },
       "UserDataChangeInfo": {
         "additionalProperties": false,
-        "description": "Class UserDataChangeInfo.",
+        "description": "The items whose play state or rating changed for a user.",
         "properties": {
           "UserDataList": {
             "description": "Gets or sets the user data list.",
@@ -14650,7 +14650,7 @@
                 "$ref": "#/components/schemas/UserDataChangeInfo"
               }
             ],
-            "description": "Class UserDataChangeInfo.",
+            "description": "The items whose play state or rating changed for a user.",
             "nullable": true
           },
           "MessageId": {
@@ -14700,7 +14700,7 @@
       },
       "UserDto": {
         "additionalProperties": false,
-        "description": "Class UserDto.",
+        "description": "A user account.",
         "properties": {
           "Configuration": {
             "allOf": [
@@ -14795,7 +14795,7 @@
       },
       "UserItemDataDto": {
         "additionalProperties": false,
-        "description": "Class UserItemDataDto.",
+        "description": "What the server keeps about an item for a user: play state, rating, favorite.",
         "properties": {
           "IsFavorite": {
             "description": "Gets or sets a value indicating whether this instance is favorite.",
@@ -14825,7 +14825,7 @@
             "type": "string"
           },
           "Likes": {
-            "description": "Gets or sets a value indicating whether this Tesserafin.Model.Dto.UserItemDataDto is likes.",
+            "description": "Gets or sets a value indicating whether the user likes the item.",
             "nullable": true,
             "type": "boolean"
           },
@@ -14840,7 +14840,7 @@
             "type": "integer"
           },
           "Played": {
-            "description": "Gets or sets a value indicating whether this Tesserafin.Model.Dto.UserItemDataDto is played.",
+            "description": "Gets or sets a value indicating whether the user has played the item.",
             "type": "boolean"
           },
           "PlayedPercentage": {
@@ -15086,7 +15086,7 @@
                 "$ref": "#/components/schemas/UserDto"
               }
             ],
-            "description": "Class UserDto.",
+            "description": "A user account.",
             "nullable": true
           },
           "MessageId": {
@@ -15130,10 +15130,10 @@
       },
       "VersionInfo": {
         "additionalProperties": false,
-        "description": "Defines the Tesserafin.Model.Updates.VersionInfo class.",
+        "description": "A version of a plugin.",
         "properties": {
           "VersionNumber": {
-            "description": "Gets the version as a System.Version.",
+            "description": "Gets the version as a `Version`.",
             "readOnly": true,
             "type": "string"
           },
@@ -19635,7 +19635,7 @@
             "description": "Backup archive manifest."
           },
           "204": {
-            "description": "Not a valid reefin Archive."
+            "description": "Not a valid backup archive."
           },
           "401": {
             "description": "Unauthorized"
@@ -20241,7 +20241,7 @@
         "operationId": "GetChannels",
         "parameters": [
           {
-            "description": "User Id to filter by. Use System.Guid.Empty to not filter by user.",
+            "description": "User Id to filter by. Use `Guid.Empty` to not filter by user.",
             "in": "query",
             "name": "userId",
             "schema": {
@@ -29354,7 +29354,7 @@
             }
           },
           {
-            "description": "Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.",
+            "description": "Optional. The `ImageFormat` of the returned image.",
             "in": "query",
             "name": "format",
             "schema": {
@@ -29579,7 +29579,7 @@
             }
           },
           {
-            "description": "Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.",
+            "description": "Optional. The `ImageFormat` of the returned image.",
             "in": "query",
             "name": "format",
             "schema": {
@@ -30046,7 +30046,7 @@
             }
           },
           {
-            "description": "Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.",
+            "description": "Optional. The `ImageFormat` of the returned image.",
             "in": "query",
             "name": "format",
             "schema": {
@@ -30272,7 +30272,7 @@
             }
           },
           {
-            "description": "Optional. The Tesserafin.Model.Drawing.ImageFormat of the returned image.",
+            "description": "Optional. The `ImageFormat` of the returned image.",
             "in": "query",
             "name": "format",
             "schema": {
@@ -31416,7 +31416,7 @@
                 }
               }
             },
-            "description": "An Microsoft.AspNetCore.Mvc.OkResult containing the item's local trailers."
+            "description": "The local trailers of the item."
           },
           "401": {
             "description": "Unauthorized"
@@ -37021,7 +37021,7 @@
                     "$ref": "#/components/schemas/SeriesTimerInfoDto"
                   }
                 ],
-                "description": "Class SeriesTimerInfoDto."
+                "description": "A rule that records the programs of a series."
               }
             },
             "text/json": {
@@ -37031,7 +37031,7 @@
                     "$ref": "#/components/schemas/SeriesTimerInfoDto"
                   }
                 ],
-                "description": "Class SeriesTimerInfoDto."
+                "description": "A rule that records the programs of a series."
               }
             },
             "application/*+json": {
@@ -37041,7 +37041,7 @@
                     "$ref": "#/components/schemas/SeriesTimerInfoDto"
                   }
                 ],
-                "description": "Class SeriesTimerInfoDto."
+                "description": "A rule that records the programs of a series."
               }
             }
           },
@@ -37278,7 +37278,7 @@
                     "$ref": "#/components/schemas/SeriesTimerInfoDto"
                   }
                 ],
-                "description": "Class SeriesTimerInfoDto."
+                "description": "A rule that records the programs of a series."
               }
             },
             "text/json": {
@@ -37288,7 +37288,7 @@
                     "$ref": "#/components/schemas/SeriesTimerInfoDto"
                   }
                 ],
-                "description": "Class SeriesTimerInfoDto."
+                "description": "A rule that records the programs of a series."
               }
             },
             "application/*+json": {
@@ -37298,7 +37298,7 @@
                     "$ref": "#/components/schemas/SeriesTimerInfoDto"
                   }
                 ],
-                "description": "Class SeriesTimerInfoDto."
+                "description": "A rule that records the programs of a series."
               }
             }
           },
@@ -42203,7 +42203,7 @@
                     "$ref": "#/components/schemas/PlayOnCommandRequest"
                   }
                 ],
-                "description": "A command together with the receiver state the controller last observed (RFC-0009 §5.4)."
+                "description": "A command together with the receiver state the controller last observed."
               }
             },
             "text/json": {
@@ -42213,7 +42213,7 @@
                     "$ref": "#/components/schemas/PlayOnCommandRequest"
                   }
                 ],
-                "description": "A command together with the receiver state the controller last observed (RFC-0009 §5.4)."
+                "description": "A command together with the receiver state the controller last observed."
               }
             },
             "application/*+json": {
@@ -42223,7 +42223,7 @@
                     "$ref": "#/components/schemas/PlayOnCommandRequest"
                   }
                 ],
-                "description": "A command together with the receiver state the controller last observed (RFC-0009 §5.4)."
+                "description": "A command together with the receiver state the controller last observed."
               }
             }
           },
@@ -42796,7 +42796,7 @@
                     "$ref": "#/components/schemas/CreatePlaybackSessionRequest"
                   }
                 ],
-                "description": "Request body for creating (or replacing, when Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing\nsession) a playback session via the point-1 v2 protocol."
+                "description": "Request body for creating a playback session, or for replacing the one `CreatePlaybackSessionRequest.PlaySessionId` names."
               }
             },
             "text/json": {
@@ -42806,7 +42806,7 @@
                     "$ref": "#/components/schemas/CreatePlaybackSessionRequest"
                   }
                 ],
-                "description": "Request body for creating (or replacing, when Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing\nsession) a playback session via the point-1 v2 protocol."
+                "description": "Request body for creating a playback session, or for replacing the one `CreatePlaybackSessionRequest.PlaySessionId` names."
               }
             },
             "application/*+json": {
@@ -42816,7 +42816,7 @@
                     "$ref": "#/components/schemas/CreatePlaybackSessionRequest"
                   }
                 ],
-                "description": "Request body for creating (or replacing, when Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing\nsession) a playback session via the point-1 v2 protocol."
+                "description": "Request body for creating a playback session, or for replacing the one `CreatePlaybackSessionRequest.PlaySessionId` names."
               }
             }
           },
@@ -42941,7 +42941,7 @@
             ]
           }
         ],
-        "summary": "Creates (or, if Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an\nexisting session, replaces) a playback session.",
+        "summary": "Creates (or, if `CreatePlaybackSessionRequest.PlaySessionId` matches an\nexisting session, replaces) a playback session.",
         "tags": [
           "Playback"
         ]
@@ -42957,7 +42957,7 @@
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Opaque identifier for a Tesserafin.Controller.MediaEncoding.PlaybackSession.",
+              "description": "The opaque identifier of a playback session.",
               "format": "uuid",
               "type": "string"
             }
@@ -43056,7 +43056,7 @@
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Opaque identifier for a Tesserafin.Controller.MediaEncoding.PlaybackSession.",
+              "description": "The opaque identifier of a playback session.",
               "format": "uuid",
               "type": "string"
             }
@@ -43071,7 +43071,7 @@
                     "$ref": "#/components/schemas/ReplacePlaybackSessionRequest"
                   }
                 ],
-                "description": "Request body for fully re-planning an existing playback session (PR92 §3's `PUT` decision\nv1). Distinct from Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest: a replace targets the session named\nin the route, so there is no `PlaySessionId` field to (mis)use for that purpose."
+                "description": "Request body for fully re-planning an existing playback session. The route names the session, so there\nis no play session id here."
               }
             },
             "text/json": {
@@ -43081,7 +43081,7 @@
                     "$ref": "#/components/schemas/ReplacePlaybackSessionRequest"
                   }
                 ],
-                "description": "Request body for fully re-planning an existing playback session (PR92 §3's `PUT` decision\nv1). Distinct from Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest: a replace targets the session named\nin the route, so there is no `PlaySessionId` field to (mis)use for that purpose."
+                "description": "Request body for fully re-planning an existing playback session. The route names the session, so there\nis no play session id here."
               }
             },
             "application/*+json": {
@@ -43091,7 +43091,7 @@
                     "$ref": "#/components/schemas/ReplacePlaybackSessionRequest"
                   }
                 ],
-                "description": "Request body for fully re-planning an existing playback session (PR92 §3's `PUT` decision\nv1). Distinct from Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest: a replace targets the session named\nin the route, so there is no `PlaySessionId` field to (mis)use for that purpose."
+                "description": "Request body for fully re-planning an existing playback session. The route names the session, so there\nis no play session id here."
               }
             }
           },
@@ -43233,7 +43233,7 @@
             ]
           }
         ],
-        "summary": "Fully re-plans an existing session with a complete new set of options. Decision v1 (PR92\n§3): this replaces the misnamed `PATCH` the point-1 protocol shipped with, which\nalready required a complete body — `PUT` states that honestly.",
+        "summary": "Fully re-plans an existing session with a complete new set of options.",
         "tags": [
           "Playback"
         ]
@@ -43249,7 +43249,7 @@
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Opaque identifier for a Tesserafin.Controller.MediaEncoding.PlaybackSession.",
+              "description": "The opaque identifier of a playback session.",
               "format": "uuid",
               "type": "string"
             }
@@ -43402,7 +43402,7 @@
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Opaque identifier for a Tesserafin.Controller.MediaEncoding.PlaybackSession.",
+              "description": "The opaque identifier of a playback session.",
               "format": "uuid",
               "type": "string"
             }
@@ -43557,13 +43557,13 @@
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Opaque identifier for a Tesserafin.Controller.MediaEncoding.PlaybackSession.",
+              "description": "The opaque identifier of a playback session.",
               "format": "uuid",
               "type": "string"
             }
           },
           {
-            "description": "The position, in ticks, playback should start from - a property of the moment a client asks\nto read, not of the session's own planning decision (§2.2, option (i)).",
+            "description": "The position, in ticks, to start reading from. It belongs to this request, not to the session's plan.",
             "in": "query",
             "name": "startTimeTicks",
             "schema": {
@@ -43675,7 +43675,7 @@
                 }
               }
             },
-            "description": "The session has no `PlaySessionId` - re-request via M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest) supplying one."
+            "description": "The session has no play session id. Replace it with a request that gives one."
           },
           "422": {
             "content": {
@@ -43729,7 +43729,7 @@
             ]
           }
         ],
-        "summary": "PR117 (docs/pr116d-url-contract-design.md §2): resolves the executable URL for a session\nalready planned via M:Tesserafin.Api.Controllers.PlaybackSessionsController.CreatePlaybackSession(Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest)/M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest).\nA read, not a decision (§2.2): re-projects `session.Plan`/`session.Request` that\nalready exist, re-evaluating the kill switch/stop-threshold guard/plan resolution at THIS\ncall (§3.1) - the same live-wiring decision the legacy `PlaybackInfo` path makes on\nevery request, never cached from the original `POST`/`PUT`.",
+        "summary": "Gets where to read the stream of a planned session. This decides nothing: the plan is the one the\nsession was created or last replaced with.",
         "tags": [
           "Playback"
         ]
@@ -44197,7 +44197,7 @@
               }
             }
           },
-          "description": "The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistDto id.",
+          "description": "What to change in the playlist.",
           "required": true
         },
         "responses": {
@@ -45247,7 +45247,7 @@
               }
             }
           },
-          "description": "The Tesserafin.Api.Models.PlaylistDtos.UpdatePlaylistUserDto.",
+          "description": "The new permission of the user.",
           "required": true
         },
         "responses": {
@@ -47894,7 +47894,7 @@
               }
             }
           },
-          "description": "The Tesserafin.Model.Session.ClientCapabilities.",
+          "description": "What the session can play and which commands it takes.",
           "required": true
         },
         "responses": {
@@ -48008,7 +48008,7 @@
                     "$ref": "#/components/schemas/PlaybackStartInfo"
                   }
                 ],
-                "description": "Class PlaybackStartInfo."
+                "description": "The start of a playback, as its client reports it."
               }
             },
             "text/json": {
@@ -48018,7 +48018,7 @@
                     "$ref": "#/components/schemas/PlaybackStartInfo"
                   }
                 ],
-                "description": "Class PlaybackStartInfo."
+                "description": "The start of a playback, as its client reports it."
               }
             },
             "application/*+json": {
@@ -48028,7 +48028,7 @@
                     "$ref": "#/components/schemas/PlaybackStartInfo"
                   }
                 ],
-                "description": "Class PlaybackStartInfo."
+                "description": "The start of a playback, as its client reports it."
               }
             }
           },
@@ -48156,7 +48156,7 @@
                     "$ref": "#/components/schemas/PlaybackProgressInfo"
                   }
                 ],
-                "description": "Class PlaybackProgressInfo."
+                "description": "The progress of a playback, as its client reports it."
               }
             },
             "text/json": {
@@ -48166,7 +48166,7 @@
                     "$ref": "#/components/schemas/PlaybackProgressInfo"
                   }
                 ],
-                "description": "Class PlaybackProgressInfo."
+                "description": "The progress of a playback, as its client reports it."
               }
             },
             "application/*+json": {
@@ -48176,7 +48176,7 @@
                     "$ref": "#/components/schemas/PlaybackProgressInfo"
                   }
                 ],
-                "description": "Class PlaybackProgressInfo."
+                "description": "The progress of a playback, as its client reports it."
               }
             }
           },
@@ -48242,7 +48242,7 @@
                     "$ref": "#/components/schemas/PlaybackStopInfo"
                   }
                 ],
-                "description": "Class PlaybackStopInfo."
+                "description": "The end of a playback, as its client reports it."
               }
             },
             "text/json": {
@@ -48252,7 +48252,7 @@
                     "$ref": "#/components/schemas/PlaybackStopInfo"
                   }
                 ],
-                "description": "Class PlaybackStopInfo."
+                "description": "The end of a playback, as its client reports it."
               }
             },
             "application/*+json": {
@@ -48262,7 +48262,7 @@
                     "$ref": "#/components/schemas/PlaybackStopInfo"
                   }
                 ],
-                "description": "Class PlaybackStopInfo."
+                "description": "The end of a playback, as its client reports it."
               }
             }
           },
@@ -48430,7 +48430,7 @@
               }
             }
           },
-          "description": "The Tesserafin.Model.Session.GeneralCommand.",
+          "description": "The command to send, with its arguments.",
           "required": true
         },
         "responses": {
@@ -48601,7 +48601,7 @@
               }
             }
           },
-          "description": "The Tesserafin.Model.Session.MessageCommand object containing Header, Message Text, and TimeoutMs.",
+          "description": "The header, the text and the display time of the message.",
           "required": true
         },
         "responses": {
@@ -48799,7 +48799,7 @@
             }
           },
           {
-            "description": "The Tesserafin.Model.Session.PlaystateCommand.",
+            "description": "The playback command to send.",
             "in": "path",
             "name": "command",
             "required": true,
@@ -55467,7 +55467,7 @@
             }
           },
           {
-            "description": "Whether this M:Tesserafin.Api.Controllers.UserLibraryController.UpdateUserItemRating(System.Nullable{System.Guid},System.Guid,System.Nullable{System.Boolean}) is likes.",
+            "description": "Whether the user likes the item.",
             "in": "query",
             "name": "likes",
             "schema": {
@@ -56368,7 +56368,7 @@
                     "$ref": "#/components/schemas/UserDto"
                   }
                 ],
-                "description": "Class UserDto."
+                "description": "A user account."
               }
             },
             "text/json": {
@@ -56378,7 +56378,7 @@
                     "$ref": "#/components/schemas/UserDto"
                   }
                 ],
-                "description": "Class UserDto."
+                "description": "A user account."
               }
             },
             "application/*+json": {
@@ -56388,7 +56388,7 @@
                     "$ref": "#/components/schemas/UserDto"
                   }
                 ],
-                "description": "Class UserDto."
+                "description": "A user account."
               }
             }
           },
@@ -56516,7 +56516,7 @@
               }
             }
           },
-          "description": "The M:Tesserafin.Api.Controllers.UserController.AuthenticateUserByName(Tesserafin.Api.Models.UserDtos.AuthenticateUserByName) request.",
+          "description": "The user's name and password.",
           "required": true
         },
         "responses": {
@@ -56756,7 +56756,7 @@
             }
           }
         },
-        "summary": "Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).",
+        "summary": "Signs in with a passkey: the same policy, session rules and lockout as a password sign-in.",
         "tags": [
           "Authentication"
         ]
@@ -56893,7 +56893,7 @@
               }
             }
           },
-          "description": "The Tesserafin.Api.Models.UserDtos.QuickConnectDto request.",
+          "description": "The secret of the quick connect request.",
           "required": true
         },
         "responses": {
@@ -56994,7 +56994,7 @@
                     "$ref": "#/components/schemas/UserConfiguration"
                   }
                 ],
-                "description": "Class UserConfiguration."
+                "description": "The preferences of a user."
               }
             },
             "text/json": {
@@ -57004,7 +57004,7 @@
                     "$ref": "#/components/schemas/UserConfiguration"
                   }
                 ],
-                "description": "Class UserConfiguration."
+                "description": "The preferences of a user."
               }
             },
             "application/*+json": {
@@ -57014,7 +57014,7 @@
                     "$ref": "#/components/schemas/UserConfiguration"
                   }
                 ],
-                "description": "Class UserConfiguration."
+                "description": "The preferences of a user."
               }
             }
           },
@@ -58151,7 +58151,7 @@
               }
             }
           },
-          "description": "The M:Tesserafin.Api.Controllers.UserController.UpdateUserPassword(System.Nullable{System.Guid},Tesserafin.Api.Models.UserDtos.UpdateUserPassword) request.",
+          "description": "The current and the new password.",
           "required": true
         },
         "responses": {

@@ -14,7 +14,7 @@
 
 
 /**
- * The specific media type of an Tesserafin.Model.Providers.ExternalIdInfo.
+ * The specific media type of an `ExternalIdInfo`.
  * @export
  * @enum {string}
  */

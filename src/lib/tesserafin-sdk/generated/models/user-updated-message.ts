@@ -26,7 +26,7 @@ import type { UserDto } from './user-dto';
  */
 export interface UserUpdatedMessage {
     /**
-     * Class UserDto.
+     * A user account.
      * @type {UserDto}
      * @memberof UserUpdatedMessage
      */

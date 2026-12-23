@@ -20,13 +20,13 @@ import type { BaseItemDto } from './base-item-dto';
 import type { QueueItem } from './queue-item';
 
 /**
- * Class PlaybackStopInfo.
+ * The end of a playback, as its client reports it.
  * @export
  * @interface PlaybackStopInfo
  */
 export interface PlaybackStopInfo {
     /**
-     * Gets or sets a value indicating whether this Tesserafin.Model.Session.PlaybackStopInfo is failed.
+     * Gets or sets a value indicating whether the playback failed.
      * @type {boolean}
      * @memberof PlaybackStopInfo
      */

@@ -20,7 +20,7 @@
  */
 export interface PinRedeemResult {
     /**
-     * Gets or sets a value indicating whether this Tesserafin.Model.Users.PinRedeemResult is success.
+     * Gets or sets a value indicating whether the PIN was accepted.
      * @type {boolean}
      * @memberof PinRedeemResult
      */

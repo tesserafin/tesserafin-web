@@ -17,7 +17,7 @@
 import type { BaseItemDto } from './base-item-dto';
 
 /**
- * Class ThemeMediaResult.
+ * The theme songs or videos of an item.
  * @export
  * @interface ThemeMediaResult
  */

@@ -26,7 +26,7 @@ import type { SessionMessageType } from './session-message-type';
  */
 export interface PlayMessage {
     /**
-     * Class PlayRequest.
+     * A request to play items on a session.
      * @type {PlayRequest}
      * @memberof PlayMessage
      */

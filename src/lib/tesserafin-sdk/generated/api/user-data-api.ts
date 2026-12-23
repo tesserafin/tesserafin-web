@@ -344,7 +344,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Updates a user\'s rating for an item.
          * @param {string} itemId Item id.
          * @param {string} [userId] User id.
-         * @param {boolean} [likes] Whether this M:Tesserafin.Api.Controllers.UserLibraryController.UpdateUserItemRating(System.Nullable{System.Guid},System.Guid,System.Nullable{System.Boolean}) is likes.
+         * @param {boolean} [likes] Whether the user likes the item.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -501,7 +501,7 @@ export const UserDataApiFp = function(configuration?: Configuration) {
          * @summary Updates a user\'s rating for an item.
          * @param {string} itemId Item id.
          * @param {string} [userId] User id.
-         * @param {boolean} [likes] Whether this M:Tesserafin.Api.Controllers.UserLibraryController.UpdateUserItemRating(System.Nullable{System.Guid},System.Guid,System.Nullable{System.Boolean}) is likes.
+         * @param {boolean} [likes] Whether the user likes the item.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -874,7 +874,7 @@ export interface UserDataApiUpdateUserItemRatingRequest {
     readonly userId?: string
 
     /**
-     * Whether this M:Tesserafin.Api.Controllers.UserLibraryController.UpdateUserItemRating(System.Nullable{System.Guid},System.Guid,System.Nullable{System.Boolean}) is likes.
+     * Whether the user likes the item.
      * @type {boolean}
      * @memberof UserDataApiUpdateUserItemRating
      */

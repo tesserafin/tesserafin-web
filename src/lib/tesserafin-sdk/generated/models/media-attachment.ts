@@ -14,7 +14,7 @@
 
 
 /**
- * Class MediaAttachment.
+ * A file attached to a media source, such as a font.
  * @export
  * @interface MediaAttachment
  */

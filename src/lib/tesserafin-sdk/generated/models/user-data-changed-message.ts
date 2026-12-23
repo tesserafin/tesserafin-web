@@ -26,7 +26,7 @@ import type { UserDataChangeInfo } from './user-data-change-info';
  */
 export interface UserDataChangedMessage {
     /**
-     * Class UserDataChangeInfo.
+     * The items whose play state or rating changed for a user.
      * @type {UserDataChangeInfo}
      * @memberof UserDataChangedMessage
      */

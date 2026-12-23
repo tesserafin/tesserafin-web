@@ -29,7 +29,7 @@ export interface AdoptionUserMappingDto {
      */
     'Action'?: AdoptionUserAction;
     /**
-     * Gets or sets the name of the account to create. Required with Tesserafin.Model.Adoption.AdoptionUserAction.Create.
+     * Gets or sets the name of the account to create. Required with `AdoptionUserAction.Create`.
      * @type {string}
      * @memberof AdoptionUserMappingDto
      */
@@ -41,7 +41,7 @@ export interface AdoptionUserMappingDto {
      */
     'SourceUserId': string;
     /**
-     * Gets or sets the existing Tesserafin account. Required with Tesserafin.Model.Adoption.AdoptionUserAction.Map.
+     * Gets or sets the existing Tesserafin account. Required with `AdoptionUserAction.Map`.
      * @type {string}
      * @memberof AdoptionUserMappingDto
      */

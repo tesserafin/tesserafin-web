@@ -17,7 +17,7 @@
 import type { PackageInfo } from './package-info';
 
 /**
- * Class InstallationInfo.
+ * The version of a plugin to install.
  * @export
  * @interface InstallationInfo
  */

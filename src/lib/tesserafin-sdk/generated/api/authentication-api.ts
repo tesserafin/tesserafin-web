@@ -57,7 +57,7 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
         /**
          * 
          * @summary Authenticates a user by name.
-         * @param {AuthenticateUserByName} authenticateUserByName The M:Tesserafin.Api.Controllers.UserController.AuthenticateUserByName(Tesserafin.Api.Models.UserDtos.AuthenticateUserByName) request.
+         * @param {AuthenticateUserByName} authenticateUserByName The user\&#39;s name and password.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -92,7 +92,7 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
         },
         /**
          * 
-         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in.
          * @param {AuthenticateWithPasskeyRequest} authenticateWithPasskeyRequest The browser\&#39;s assertion.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -129,7 +129,7 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
         /**
          * 
          * @summary Authenticates a user with quick connect.
-         * @param {QuickConnectDto} quickConnectDto The Tesserafin.Api.Models.UserDtos.QuickConnectDto request.
+         * @param {QuickConnectDto} quickConnectDto The secret of the quick connect request.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -635,7 +635,7 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Authenticates a user by name.
-         * @param {AuthenticateUserByName} authenticateUserByName The M:Tesserafin.Api.Controllers.UserController.AuthenticateUserByName(Tesserafin.Api.Models.UserDtos.AuthenticateUserByName) request.
+         * @param {AuthenticateUserByName} authenticateUserByName The user\&#39;s name and password.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -647,7 +647,7 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in.
          * @param {AuthenticateWithPasskeyRequest} authenticateWithPasskeyRequest The browser\&#39;s assertion.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -661,7 +661,7 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Authenticates a user with quick connect.
-         * @param {QuickConnectDto} quickConnectDto The Tesserafin.Api.Models.UserDtos.QuickConnectDto request.
+         * @param {QuickConnectDto} quickConnectDto The secret of the quick connect request.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -857,7 +857,7 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
         },
         /**
          * 
-         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+         * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in.
          * @param {AuthenticationApiAuthenticateWithPasskeyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1020,7 +1020,7 @@ export interface AuthenticationApiInterface {
 
     /**
      * 
-     * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+     * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in.
      * @param {AuthenticationApiAuthenticateWithPasskeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1171,7 +1171,7 @@ export interface AuthenticationApiInterface {
  */
 export interface AuthenticationApiAuthenticateUserByNameRequest {
     /**
-     * The M:Tesserafin.Api.Controllers.UserController.AuthenticateUserByName(Tesserafin.Api.Models.UserDtos.AuthenticateUserByName) request.
+     * The user\&#39;s name and password.
      * @type {AuthenticateUserByName}
      * @memberof AuthenticationApiAuthenticateUserByName
      */
@@ -1199,7 +1199,7 @@ export interface AuthenticationApiAuthenticateWithPasskeyRequest {
  */
 export interface AuthenticationApiAuthenticateWithQuickConnectRequest {
     /**
-     * The Tesserafin.Api.Models.UserDtos.QuickConnectDto request.
+     * The secret of the quick connect request.
      * @type {QuickConnectDto}
      * @memberof AuthenticationApiAuthenticateWithQuickConnect
      */
@@ -1332,7 +1332,7 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
 
     /**
      * 
-     * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in (RFC-0012 §4.5).
+     * @summary Signs in with a passkey: the same policy, session rules and lockout as a password sign-in.
      * @param {AuthenticationApiAuthenticateWithPasskeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

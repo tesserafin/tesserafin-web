@@ -26,7 +26,7 @@ import type { SessionMessageType } from './session-message-type';
  */
 export interface LibraryChangedMessage {
     /**
-     * Class LibraryUpdateInfo.
+     * What changed in the library: the items and folders added, updated or removed.
      * @type {LibraryUpdateInfo}
      * @memberof LibraryChangedMessage
      */

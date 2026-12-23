@@ -17,7 +17,7 @@
 import type { PluginStatus } from './plugin-status';
 
 /**
- * This is a serializable stub class that is used by the api to provide information about installed plugins.
+ * An installed plugin.
  * @export
  * @interface PluginInfo
  */

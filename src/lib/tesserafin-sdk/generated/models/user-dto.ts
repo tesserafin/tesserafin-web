@@ -20,7 +20,7 @@ import type { UserConfiguration } from './user-configuration';
 import type { UserPolicy } from './user-policy';
 
 /**
- * Class UserDto.
+ * A user account.
  * @export
  * @interface UserDto
  */

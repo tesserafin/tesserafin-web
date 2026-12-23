@@ -14,7 +14,7 @@
 
 
 /**
- * A single transformation the playback pipeline must perform to realize a Tesserafin.Playback.Decision.PlaybackDecision. Orthogonal to Tesserafin.Playback.Decision.PlaybackMethod: the method says which delivery strategy was chosen, the transforms say what work that strategy actually requires of the pipeline.
+ * A single transformation the playback pipeline must perform to realize a `PlaybackDecision`. Orthogonal to `PlaybackMethod`: the method says which delivery strategy was chosen, the transforms say what work that strategy actually requires of the pipeline.
  * @export
  * @enum {string}
  */

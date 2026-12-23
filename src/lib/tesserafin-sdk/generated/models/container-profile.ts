@@ -20,13 +20,13 @@ import type { DlnaProfileType } from './dlna-profile-type';
 import type { ProfileCondition } from './profile-condition';
 
 /**
- * Defines the Tesserafin.Model.Dlna.ContainerProfile.
+ * The limits of a device for some containers.
  * @export
  * @interface ContainerProfile
  */
 export interface ContainerProfile {
     /**
-     * Gets or sets the list of Tesserafin.Model.Dlna.ProfileCondition which this container will be applied to.
+     * Gets or sets the list of `ProfileCondition` which this container will be applied to.
      * @type {Array<ProfileCondition>}
      * @memberof ContainerProfile
      */
@@ -44,7 +44,7 @@ export interface ContainerProfile {
      */
     'SubContainer'?: string | null;
     /**
-     * Gets or sets the Tesserafin.Model.Dlna.DlnaProfileType which this container must meet.
+     * Gets or sets the `DlnaProfileType` which this container must meet.
      * @type {DlnaProfileType}
      * @memberof ContainerProfile
      */

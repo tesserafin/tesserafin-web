@@ -29,7 +29,7 @@ import type { VideoRange } from './video-range';
 import type { VideoRangeType } from './video-range-type';
 
 /**
- * Class MediaStream.
+ * A video, audio, subtitle or other stream of a media source.
  * @export
  * @interface MediaStream
  */

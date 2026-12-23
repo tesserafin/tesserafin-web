@@ -17,19 +17,19 @@
 import type { PlaybackDecisionMediaKind } from './playback-decision-media-kind';
 
 /**
- * One direct-play combination a client declares: this exact container packaged with this exact video codec and this exact audio codec (for Tesserafin.Playback.Decision.MediaKind.Video), or this exact container with this exact audio codec (for Tesserafin.Playback.Decision.MediaKind.Audio).
+ * One direct-play combination a client declares: this exact container packaged with this exact video codec and this exact audio codec (for `MediaKind.Video`), or this exact container with this exact audio codec (for `MediaKind.Audio`).
  * @export
  * @interface PlaybackDecisionDecodeProfile
  */
 export interface PlaybackDecisionDecodeProfile {
     /**
-     * The audio codecs this profile accepts. Empty is a wildcard (matches any audio codec), same semantics as a legacy `DirectPlayProfile` with no `AudioCodec` declared.
+     * The audio codecs this profile accepts. Empty means any audio codec.
      * @type {Array<string>}
      * @memberof PlaybackDecisionDecodeProfile
      */
     'AudioCodecs': Array<string>;
     /**
-     * The containers this profile accepts. An empty list is a wildcard - matches any container - same semantics as the legacy `DirectPlayProfile`, where an empty `Container` string means unrestricted.
+     * The containers this profile accepts. Empty means any container.
      * @type {Array<string>}
      * @memberof PlaybackDecisionDecodeProfile
      */
@@ -41,7 +41,7 @@ export interface PlaybackDecisionDecodeProfile {
      */
     'Type'?: PlaybackDecisionMediaKind;
     /**
-     * The video codecs this profile accepts. Empty is a wildcard (matches any video codec), same semantics as a legacy `DirectPlayProfile` with no `VideoCodec` declared. Always empty for a Tesserafin.Playback.Decision.MediaKind.Audio profile.
+     * The video codecs this profile accepts. Empty means any video codec. Always empty for a `MediaKind.Audio` profile.
      * @type {Array<string>}
      * @memberof PlaybackDecisionDecodeProfile
      */

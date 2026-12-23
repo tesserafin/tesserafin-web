@@ -14,7 +14,7 @@
 
 
 /**
- * Class FontFile.
+ * A font available to render subtitles.
  * @export
  * @interface FontFile
  */

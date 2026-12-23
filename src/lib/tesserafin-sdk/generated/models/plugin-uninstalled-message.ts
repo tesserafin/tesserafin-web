@@ -26,7 +26,7 @@ import type { SessionMessageType } from './session-message-type';
  */
 export interface PluginUninstalledMessage {
     /**
-     * This is a serializable stub class that is used by the api to provide information about installed plugins.
+     * An installed plugin.
      * @type {PluginInfo}
      * @memberof PluginUninstalledMessage
      */

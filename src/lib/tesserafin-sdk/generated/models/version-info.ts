@@ -14,13 +14,13 @@
 
 
 /**
- * Defines the Tesserafin.Model.Updates.VersionInfo class.
+ * A version of a plugin.
  * @export
  * @interface VersionInfo
  */
 export interface VersionInfo {
     /**
-     * Gets the version as a System.Version.
+     * Gets the version as a `Version`.
      * @type {string}
      * @memberof VersionInfo
      */

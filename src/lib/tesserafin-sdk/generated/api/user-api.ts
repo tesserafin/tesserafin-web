@@ -348,7 +348,7 @@ export const UserApiAxiosParamCreator = function (configuration?: Configuration)
         /**
          * 
          * @summary Updates a user\'s password.
-         * @param {UpdateUserPassword} updateUserPassword The M:Tesserafin.Api.Controllers.UserController.UpdateUserPassword(System.Nullable{System.Guid},Tesserafin.Api.Models.UserDtos.UpdateUserPassword) request.
+         * @param {UpdateUserPassword} updateUserPassword The current and the new password.
          * @param {string} [userId] The user id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -550,7 +550,7 @@ export const UserApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Updates a user\'s password.
-         * @param {UpdateUserPassword} updateUserPassword The M:Tesserafin.Api.Controllers.UserController.UpdateUserPassword(System.Nullable{System.Guid},Tesserafin.Api.Models.UserDtos.UpdateUserPassword) request.
+         * @param {UpdateUserPassword} updateUserPassword The current and the new password.
          * @param {string} [userId] The user id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -904,7 +904,7 @@ export interface UserApiUpdateUserConfigurationRequest {
  */
 export interface UserApiUpdateUserPasswordRequest {
     /**
-     * The M:Tesserafin.Api.Controllers.UserController.UpdateUserPassword(System.Nullable{System.Guid},Tesserafin.Api.Models.UserDtos.UpdateUserPassword) request.
+     * The current and the new password.
      * @type {UpdateUserPassword}
      * @memberof UserApiUpdateUserPassword
      */

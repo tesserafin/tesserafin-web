@@ -20,13 +20,13 @@ import type { PlaybackDecisionResolution } from './playback-decision-resolution'
 import type { PlaybackDecisionStreamingProtocol } from './playback-decision-streaming-protocol';
 
 /**
- * The shape of the output a Tesserafin.Playback.Decision.PlaybackDecision produces.
+ * The shape of the output a `PlaybackDecision` produces.
  * @export
  * @interface PlaybackDecisionOutputSpec
  */
 export interface PlaybackDecisionOutputSpec {
     /**
-     * The output audio stream\'s bitrate ceiling (PR103), or null if not applicable/unbounded. Populated only when the audio is being transcoded, as the narrowest of the used Tesserafin.Playback.Decision.PlaybackOutputProfile.MaxAudioBitrate and the target codec\'s Tesserafin.Playback.Decision.AudioCodecCapability.MaxBitrate.
+     * The output audio stream\'s bitrate ceiling, or null if not applicable or unbounded. Set only when the audio is transcoded: the lower of the output profile\'s `PlaybackOutputProfile.MaxAudioBitrate` and the target codec\'s `AudioCodecCapability.MaxBitrate`.
      * @type {number}
      * @memberof PlaybackDecisionOutputSpec
      */
@@ -50,7 +50,7 @@ export interface PlaybackDecisionOutputSpec {
      */
     'Container'?: string | null;
     /**
-     * The transport protocol this output is delivered over (PR102b). For Direct Play and Remux, always Tesserafin.Playback.Decision.StreamingProtocol.Http - a protocol only diverges from plain HTTP when the server produces the encoding, i.e. when transcoding to a client-declared Tesserafin.Playback.Decision.PlaybackOutputProfile. Non-nullable: Tesserafin.Playback.Decision.StreamingProtocol.Http is the neutral value for the \"not applicable\" case too, so this decision never leaves the delivery protocol unstated.
+     * The transport protocol this output is delivered over: the one of the output profile it was produced for, and `StreamingProtocol.Http` when there is none.
      * @type {PlaybackDecisionStreamingProtocol}
      * @memberof PlaybackDecisionOutputSpec
      */
@@ -62,19 +62,19 @@ export interface PlaybackDecisionOutputSpec {
      */
     'Resolution'?: PlaybackDecisionResolution | null;
     /**
-     * The format the client will actually receive the selected subtitle in, mirroring legacy `StreamInfo.SubtitleFormat`, or null if not applicable/no subtitle selected.
+     * The format in which the client receives the selected subtitle, or null if not applicable or no subtitle is selected.
      * @type {string}
      * @memberof PlaybackDecisionOutputSpec
      */
     'SubtitleFormat'?: string | null;
     /**
-     * The output\'s overall bitrate ceiling (PR103), or null if not applicable/unbounded. Populated only when transcoding, as the narrowest of Tesserafin.Playback.Decision.PlaybackConstraints.MaxBitrate (the request\'s global cap) and the sum of Tesserafin.Playback.Decision.OutputSpec.VideoBitrate/Tesserafin.Playback.Decision.OutputSpec.AudioBitrate when both are known - never a fabricated value out of unknown per-stream ceilings.
+     * The output\'s overall bitrate ceiling, or null if not applicable or unbounded. Set only when transcoding: the lower of the request\'s own limit (`PlaybackConstraints.MaxBitrate`) and the sum of `OutputSpec.VideoBitrate` and `OutputSpec.AudioBitrate`, when both are known.
      * @type {number}
      * @memberof PlaybackDecisionOutputSpec
      */
     'TotalBitrate'?: number | null;
     /**
-     * The output video stream\'s bitrate ceiling (PR103), or null if not applicable/unbounded. Populated only when the video is being transcoded, as the narrowest of the used Tesserafin.Playback.Decision.PlaybackOutputProfile.MaxVideoBitrate and the target codec\'s Tesserafin.Playback.Decision.VideoCodecCapability.MaxBitrate.
+     * The output video stream\'s bitrate ceiling, or null if not applicable or unbounded. Set only when the video is transcoded: the lower of the output profile\'s `PlaybackOutputProfile.MaxVideoBitrate` and the target codec\'s `VideoCodecCapability.MaxBitrate`.
      * @type {number}
      * @memberof PlaybackDecisionOutputSpec
      */

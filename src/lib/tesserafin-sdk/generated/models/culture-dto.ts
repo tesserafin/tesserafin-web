@@ -14,7 +14,7 @@
 
 
 /**
- * Class CultureDto.
+ * A language, its names and its codes.
  * @export
  * @interface CultureDto
  */

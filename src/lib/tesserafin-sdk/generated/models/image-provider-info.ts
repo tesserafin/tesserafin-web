@@ -17,7 +17,7 @@
 import type { ImageType } from './image-type';
 
 /**
- * Class ImageProviderInfo.
+ * A provider of images, and the kinds of image it offers.
  * @export
  * @interface ImageProviderInfo
  */

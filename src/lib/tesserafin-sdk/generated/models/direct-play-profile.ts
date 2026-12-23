@@ -17,7 +17,7 @@
 import type { DlnaProfileType } from './dlna-profile-type';
 
 /**
- * Defines the Tesserafin.Model.Dlna.DirectPlayProfile.
+ * A combination of container and codecs a device plays without transcoding.
  * @export
  * @interface DirectPlayProfile
  */

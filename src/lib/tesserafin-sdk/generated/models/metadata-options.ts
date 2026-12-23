@@ -14,7 +14,7 @@
 
 
 /**
- * Class MetadataOptions.
+ * The metadata settings of one kind of item.
  * @export
  * @interface MetadataOptions
  */

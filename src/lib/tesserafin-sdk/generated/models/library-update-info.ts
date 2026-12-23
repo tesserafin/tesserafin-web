@@ -14,7 +14,7 @@
 
 
 /**
- * Class LibraryUpdateInfo.
+ * What changed in the library: the items and folders added, updated or removed.
  * @export
  * @interface LibraryUpdateInfo
  */

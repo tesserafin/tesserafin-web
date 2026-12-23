@@ -14,7 +14,7 @@
 
 
 /**
- * The playback state of a registered Play on receiver (RFC-0009 §5.4).
+ * The playback state of a registered Play on receiver.
  * @export
  * @enum {string}
  */

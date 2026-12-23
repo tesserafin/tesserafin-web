@@ -14,7 +14,7 @@
 
 
 /**
- * Class RepositoryInfo.
+ * A repository plugins are installed from.
  * @export
  * @interface RepositoryInfo
  */

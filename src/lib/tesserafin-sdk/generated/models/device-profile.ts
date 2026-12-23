@@ -29,7 +29,7 @@ import type { SubtitleProfile } from './subtitle-profile';
 import type { TranscodingProfile } from './transcoding-profile';
 
 /**
- * A Tesserafin.Model.Dlna.DeviceProfile represents a set of metadata which determines which content a certain device is able to play.   Specifically, it defines the supported <see cref=\"P:Tesserafin.Model.Dlna.DeviceProfile.ContainerProfiles\">containers</see> and <see cref=\"P:Tesserafin.Model.Dlna.DeviceProfile.CodecProfiles\">codecs</see> (video and/or audio, including codec profiles and levels) the device is able to direct play (without transcoding or remuxing), as well as which <see cref=\"P:Tesserafin.Model.Dlna.DeviceProfile.TranscodingProfiles\">containers/codecs to transcode to</see> in case it isn\'t.
+ * A `DeviceProfile` represents a set of metadata which determines which content a certain device is able to play.   Specifically, it defines the supported containers and codecs (video and/or audio, including codec profiles and levels) the device is able to direct play (without transcoding or remuxing), as well as which containers/codecs to transcode to in case it isn\'t.
  * @export
  * @interface DeviceProfile
  */

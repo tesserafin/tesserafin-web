@@ -40,7 +40,7 @@ export const PlaybackApiAxiosParamCreator = function (configuration?: Configurat
     return {
         /**
          * 
-         * @summary Creates (or, if Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing session, replaces) a playback session.
+         * @summary Creates (or, if `CreatePlaybackSessionRequest.PlaySessionId` matches an existing session, replaces) a playback session.
          * @param {CreatePlaybackSessionRequest} [createPlaybackSessionRequest] The session to plan.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -172,9 +172,9 @@ export const PlaybackApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @summary PR117 (docs/pr116d-url-contract-design.md §2): resolves the executable URL for a session already planned via M:Tesserafin.Api.Controllers.PlaybackSessionsController.CreatePlaybackSession(Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest)/M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest). A read, not a decision (§2.2): re-projects `session.Plan`/`session.Request` that already exist, re-evaluating the kill switch/stop-threshold guard/plan resolution at THIS call (§3.1) - the same live-wiring decision the legacy `PlaybackInfo` path makes on every request, never cached from the original `POST`/`PUT`.
+         * @summary Gets where to read the stream of a planned session. This decides nothing: the plan is the one the session was created or last replaced with.
          * @param {string} id The session to resolve a stream URL for.
-         * @param {number} [startTimeTicks] The position, in ticks, playback should start from - a property of the moment a client asks to read, not of the session\&#39;s own planning decision (§2.2, option (i)).
+         * @param {number} [startTimeTicks] The position, in ticks, to start reading from. It belongs to this request, not to the session\&#39;s plan.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -272,7 +272,7 @@ export const PlaybackApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @summary Fully re-plans an existing session with a complete new set of options. Decision v1 (PR92 §3): this replaces the misnamed `PATCH` the point-1 protocol shipped with, which already required a complete body — `PUT` states that honestly.
+         * @summary Fully re-plans an existing session with a complete new set of options.
          * @param {string} id The session to replace.
          * @param {ReplacePlaybackSessionRequest} [replacePlaybackSessionRequest] The complete new options to plan.
          * @param {*} [options] Override http request option.
@@ -369,7 +369,7 @@ export const PlaybackApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary Creates (or, if Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing session, replaces) a playback session.
+         * @summary Creates (or, if `CreatePlaybackSessionRequest.PlaySessionId` matches an existing session, replaces) a playback session.
          * @param {CreatePlaybackSessionRequest} [createPlaybackSessionRequest] The session to plan.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -411,9 +411,9 @@ export const PlaybackApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary PR117 (docs/pr116d-url-contract-design.md §2): resolves the executable URL for a session already planned via M:Tesserafin.Api.Controllers.PlaybackSessionsController.CreatePlaybackSession(Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest)/M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest). A read, not a decision (§2.2): re-projects `session.Plan`/`session.Request` that already exist, re-evaluating the kill switch/stop-threshold guard/plan resolution at THIS call (§3.1) - the same live-wiring decision the legacy `PlaybackInfo` path makes on every request, never cached from the original `POST`/`PUT`.
+         * @summary Gets where to read the stream of a planned session. This decides nothing: the plan is the one the session was created or last replaced with.
          * @param {string} id The session to resolve a stream URL for.
-         * @param {number} [startTimeTicks] The position, in ticks, playback should start from - a property of the moment a client asks to read, not of the session\&#39;s own planning decision (§2.2, option (i)).
+         * @param {number} [startTimeTicks] The position, in ticks, to start reading from. It belongs to this request, not to the session\&#39;s plan.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -441,7 +441,7 @@ export const PlaybackApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Fully re-plans an existing session with a complete new set of options. Decision v1 (PR92 §3): this replaces the misnamed `PATCH` the point-1 protocol shipped with, which already required a complete body — `PUT` states that honestly.
+         * @summary Fully re-plans an existing session with a complete new set of options.
          * @param {string} id The session to replace.
          * @param {ReplacePlaybackSessionRequest} [replacePlaybackSessionRequest] The complete new options to plan.
          * @param {*} [options] Override http request option.
@@ -480,7 +480,7 @@ export const PlaybackApiFactory = function (configuration?: Configuration, baseP
     return {
         /**
          * 
-         * @summary Creates (or, if Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing session, replaces) a playback session.
+         * @summary Creates (or, if `CreatePlaybackSessionRequest.PlaySessionId` matches an existing session, replaces) a playback session.
          * @param {PlaybackApiCreatePlaybackSessionRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -510,7 +510,7 @@ export const PlaybackApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
-         * @summary PR117 (docs/pr116d-url-contract-design.md §2): resolves the executable URL for a session already planned via M:Tesserafin.Api.Controllers.PlaybackSessionsController.CreatePlaybackSession(Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest)/M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest). A read, not a decision (§2.2): re-projects `session.Plan`/`session.Request` that already exist, re-evaluating the kill switch/stop-threshold guard/plan resolution at THIS call (§3.1) - the same live-wiring decision the legacy `PlaybackInfo` path makes on every request, never cached from the original `POST`/`PUT`.
+         * @summary Gets where to read the stream of a planned session. This decides nothing: the plan is the one the session was created or last replaced with.
          * @param {PlaybackApiGetPlaybackSessionStreamRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -530,7 +530,7 @@ export const PlaybackApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
-         * @summary Fully re-plans an existing session with a complete new set of options. Decision v1 (PR92 §3): this replaces the misnamed `PATCH` the point-1 protocol shipped with, which already required a complete body — `PUT` states that honestly.
+         * @summary Fully re-plans an existing session with a complete new set of options.
          * @param {PlaybackApiReplacePlaybackSessionRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -559,7 +559,7 @@ export const PlaybackApiFactory = function (configuration?: Configuration, baseP
 export interface PlaybackApiInterface {
     /**
      * 
-     * @summary Creates (or, if Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing session, replaces) a playback session.
+     * @summary Creates (or, if `CreatePlaybackSessionRequest.PlaySessionId` matches an existing session, replaces) a playback session.
      * @param {PlaybackApiCreatePlaybackSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -589,7 +589,7 @@ export interface PlaybackApiInterface {
 
     /**
      * 
-     * @summary PR117 (docs/pr116d-url-contract-design.md §2): resolves the executable URL for a session already planned via M:Tesserafin.Api.Controllers.PlaybackSessionsController.CreatePlaybackSession(Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest)/M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest). A read, not a decision (§2.2): re-projects `session.Plan`/`session.Request` that already exist, re-evaluating the kill switch/stop-threshold guard/plan resolution at THIS call (§3.1) - the same live-wiring decision the legacy `PlaybackInfo` path makes on every request, never cached from the original `POST`/`PUT`.
+     * @summary Gets where to read the stream of a planned session. This decides nothing: the plan is the one the session was created or last replaced with.
      * @param {PlaybackApiGetPlaybackSessionStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -609,7 +609,7 @@ export interface PlaybackApiInterface {
 
     /**
      * 
-     * @summary Fully re-plans an existing session with a complete new set of options. Decision v1 (PR92 §3): this replaces the misnamed `PATCH` the point-1 protocol shipped with, which already required a complete body — `PUT` states that honestly.
+     * @summary Fully re-plans an existing session with a complete new set of options.
      * @param {PlaybackApiReplacePlaybackSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -706,7 +706,7 @@ export interface PlaybackApiGetPlaybackSessionStreamRequest {
     readonly id: string
 
     /**
-     * The position, in ticks, playback should start from - a property of the moment a client asks to read, not of the session\&#39;s own planning decision (§2.2, option (i)).
+     * The position, in ticks, to start reading from. It belongs to this request, not to the session\&#39;s plan.
      * @type {number}
      * @memberof PlaybackApiGetPlaybackSessionStream
      */
@@ -806,7 +806,7 @@ export interface PlaybackApiSetSeriesTrackPreferenceRequest {
 export class PlaybackApi extends BaseAPI implements PlaybackApiInterface {
     /**
      * 
-     * @summary Creates (or, if Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest.PlaySessionId matches an existing session, replaces) a playback session.
+     * @summary Creates (or, if `CreatePlaybackSessionRequest.PlaySessionId` matches an existing session, replaces) a playback session.
      * @param {PlaybackApiCreatePlaybackSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -842,7 +842,7 @@ export class PlaybackApi extends BaseAPI implements PlaybackApiInterface {
 
     /**
      * 
-     * @summary PR117 (docs/pr116d-url-contract-design.md §2): resolves the executable URL for a session already planned via M:Tesserafin.Api.Controllers.PlaybackSessionsController.CreatePlaybackSession(Tesserafin.Api.Models.PlaybackSessionDtos.CreatePlaybackSessionRequest)/M:Tesserafin.Api.Controllers.PlaybackSessionsController.ReplacePlaybackSession(Tesserafin.Controller.MediaEncoding.PlaybackSessionId,Tesserafin.Api.Models.PlaybackSessionDtos.ReplacePlaybackSessionRequest). A read, not a decision (§2.2): re-projects `session.Plan`/`session.Request` that already exist, re-evaluating the kill switch/stop-threshold guard/plan resolution at THIS call (§3.1) - the same live-wiring decision the legacy `PlaybackInfo` path makes on every request, never cached from the original `POST`/`PUT`.
+     * @summary Gets where to read the stream of a planned session. This decides nothing: the plan is the one the session was created or last replaced with.
      * @param {PlaybackApiGetPlaybackSessionStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -866,7 +866,7 @@ export class PlaybackApi extends BaseAPI implements PlaybackApiInterface {
 
     /**
      * 
-     * @summary Fully re-plans an existing session with a complete new set of options. Decision v1 (PR92 §3): this replaces the misnamed `PATCH` the point-1 protocol shipped with, which already required a complete body — `PUT` states that honestly.
+     * @summary Fully re-plans an existing session with a complete new set of options.
      * @param {PlaybackApiReplacePlaybackSessionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

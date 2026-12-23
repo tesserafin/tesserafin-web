@@ -14,7 +14,7 @@
 
 
 /**
- * Class CountryInfo.
+ * A country and its codes.
  * @export
  * @interface CountryInfo
  */

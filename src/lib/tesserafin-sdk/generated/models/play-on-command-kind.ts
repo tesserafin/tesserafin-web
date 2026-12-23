@@ -14,7 +14,7 @@
 
 
 /**
- * A command a controller can send to a Play on receiver (RFC-0009 §4).
+ * A command a controller can send to a Play on receiver.
  * @export
  * @enum {string}
  */

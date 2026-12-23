@@ -20,7 +20,7 @@ import type { PlaybackDecisionMediaKind } from './playback-decision-media-kind';
 import type { PlaybackDecisionStreamingProtocol } from './playback-decision-streaming-protocol';
 
 /**
- * One target format the server can produce for this client when it must transcode, distinct from what the client can already read as-is (Tesserafin.Playback.Decision.DecodeCapabilities). A client can declare several of these on Tesserafin.Playback.Decision.ClientCapabilities.OutputProfiles; their list order is the client\'s preference order, most preferred first - PR102 exists precisely so that order survives from the legacy `TranscodingProfile` list all the way to the engine, instead of being collapsed into a flat capability set and replaced by hardcoded server-side preferences.
+ * One target format the server can produce for this client when it must transcode, distinct from what the client can already read as-is (`DecodeCapabilities`). A client can declare several of these on `ClientCapabilities.OutputProfiles`, most preferred first.
  * @export
  * @interface PlaybackDecisionPlaybackOutputProfile
  */
@@ -68,7 +68,7 @@ export interface PlaybackDecisionPlaybackOutputProfile {
      */
     'Type'?: PlaybackDecisionMediaKind;
     /**
-     * The target video codecs, in the client\'s preference order (index 0 = most preferred). Empty for an audio-only profile (Tesserafin.Playback.Decision.PlaybackOutputProfile.Type of Tesserafin.Playback.Decision.MediaKind.Audio).
+     * The target video codecs, in the client\'s preference order (index 0 = most preferred). Empty for an audio-only profile (`PlaybackOutputProfile.Type` of `MediaKind.Audio`).
      * @type {Array<string>}
      * @memberof PlaybackDecisionPlaybackOutputProfile
      */

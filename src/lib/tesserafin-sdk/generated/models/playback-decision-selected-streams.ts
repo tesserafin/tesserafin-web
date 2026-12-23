@@ -17,7 +17,7 @@
 import type { PlaybackDecisionSelectedSubtitle } from './playback-decision-selected-subtitle';
 
 /**
- * The video, audio, and subtitle streams selected for a Tesserafin.Playback.Decision.PlaybackDecision.
+ * The video, audio, and subtitle streams selected for a `PlaybackDecision`.
  * @export
  * @interface PlaybackDecisionSelectedStreams
  */

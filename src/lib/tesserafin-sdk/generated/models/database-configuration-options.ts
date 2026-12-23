@@ -20,7 +20,7 @@ import type { CustomDatabaseOptions } from './custom-database-options';
 import type { DatabaseLockingBehaviorTypes } from './database-locking-behavior-types';
 
 /**
- * Options to configure reefins managed database.
+ * The options of the server\'s database.
  * @export
  * @interface DatabaseConfigurationOptions
  */
@@ -32,13 +32,13 @@ export interface DatabaseConfigurationOptions {
      */
     'CustomProviderOptions'?: CustomDatabaseOptions | null;
     /**
-     * Gets or Sets the type of database reefin should use.
+     * Gets or sets the type of the database.
      * @type {string}
      * @memberof DatabaseConfigurationOptions
      */
     'DatabaseType': string;
     /**
-     * Gets or Sets the kind of locking behavior reefin should perform. Possible options are \"NoLock\", \"Pessimistic\", \"Optimistic\". Defaults to \"NoLock\".
+     * Gets or sets how writes to the database are locked: \"NoLock\", \"Pessimistic\" or \"Optimistic\". Defaults to \"NoLock\".
      * @type {DatabaseLockingBehaviorTypes}
      * @memberof DatabaseConfigurationOptions
      */
