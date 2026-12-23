@@ -297,7 +297,9 @@ for (const kind of Object.keys(KINDS) as Kind[]) {
                     .evaluate((node) =>
                         node.scrollBy({ left: -37, behavior: 'instant' })
                     );
-                await card.focus({ preventScroll: true });
+                await card.evaluate((link: HTMLElement) =>
+                    link.focus({ preventScroll: true })
+                );
                 // Short enough that the page itself scrolls, or a vertical restore would prove nothing.
                 await page.setViewportSize({
                     width: layout === 'mobile' ? 390 : 1440,
@@ -516,7 +518,7 @@ test('a resize and a density change keep the same card in view', async ({
     const wide = await page
         .locator(CARD)
         .first()
-        .evaluate((n) => n.offsetWidth);
+        .evaluate((n: HTMLElement) => n.offsetWidth);
     await page
         .getByRole('button', { name: /compact|comfortable|density/i })
         .first()
@@ -526,7 +528,7 @@ test('a resize and a density change keep the same card in view', async ({
             page
                 .locator(CARD)
                 .first()
-                .evaluate((n) => n.offsetWidth)
+                .evaluate((n: HTMLElement) => n.offsetWidth)
         )
         .not.toBe(wide);
     await expect
@@ -866,7 +868,9 @@ for (const change of ['narrower', 'denser'] as const) {
         expect(
             await card.evaluate((node) => node.getBoundingClientRect().left)
         ).toBeGreaterThan(900);
-        await card.focus({ preventScroll: true });
+        await card.evaluate((link: HTMLElement) =>
+            link.focus({ preventScroll: true })
+        );
         await page.keyboard.press('Enter');
         await expect(page.locator('#itemDetailPage')).toBeVisible();
         if (change === 'narrower') {

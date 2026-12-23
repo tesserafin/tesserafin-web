@@ -413,7 +413,9 @@ for (const { title, collection, kind, suffix } of SHELVES) {
             `.rf-library-continuous--shelf a[href*="id=${expected.ids[target]}"]`
         );
         await expect(opened).toHaveCount(1);
-        await opened.focus({ preventScroll: true });
+        await opened.evaluate((link: HTMLElement) =>
+            link.focus({ preventScroll: true })
+        );
         await page.waitForTimeout(150);
         const before = await opened.evaluate(
             (node) => node.getBoundingClientRect().left
@@ -490,7 +492,9 @@ test('real sign-out, real sign-in: the restricted account gets nothing of the fi
         `a[href*="id=${ids[Math.floor(ids.length * 0.6)]}"]`
     );
     await expect(opened).toHaveCount(1);
-    await opened.focus({ preventScroll: true });
+    await opened.evaluate((link: HTMLElement) =>
+        link.focus({ preventScroll: true })
+    );
     await page.keyboard.press('Enter');
     await expect(page.locator('#itemDetailPage')).toBeVisible();
     await page.goBack();
@@ -719,7 +723,9 @@ for (const layout of ['shelf', 'grid'] as const) {
         await scrollToFraction(hiddenIndex / ids.length);
         const opened = root.locator(`a[href*="id=${ids[hiddenIndex]}"]`);
         await expect(opened).toHaveCount(1);
-        await opened.focus({ preventScroll: true });
+        await opened.evaluate((link: HTMLElement) =>
+            link.focus({ preventScroll: true })
+        );
         await page.keyboard.press('Enter');
         await expect(page.locator('#itemDetailPage')).toBeVisible();
         await page.goBack();

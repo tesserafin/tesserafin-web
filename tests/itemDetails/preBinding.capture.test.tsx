@@ -24,6 +24,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ITEM_DETAILS_CASES } from '../fixtures/item-details/cases';
+import { CONTRACT_CLASSES as CLASSES } from '../fixtures/item-details/contract';
 import contract from '../fixtures/item-details/legacy-contract.json';
 import { createFailClosedApi, pick } from './support/failClosedApi';
 import {
@@ -160,15 +161,6 @@ const ENABLED = process.env.CAPTURE_PRE_BINDING === '1';
 
 /** Delta D14: the one recorded read the migrated route cannot touch. */
 const RETIRED_READS = ['serverId'];
-
-interface ContractClass {
-    id: string;
-    itemTypes: string[];
-    sections: string[];
-    reads: { legacy: string[]; sdk: string[] };
-}
-
-const CLASSES = contract.classes as unknown as ContractClass[];
 
 async function mountCase(caseId: string) {
     const testCase = ITEM_DETAILS_CASES.find((entry) => entry.id === caseId);

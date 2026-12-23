@@ -11,7 +11,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ITEM_DETAILS_CASES } from '../fixtures/item-details/cases';
-import contract from '../fixtures/item-details/legacy-contract.json';
+import { CONTRACT_CLASSES as CLASSES } from '../fixtures/item-details/contract';
 import { createFailClosedApi, pick } from './support/failClosedApi';
 import {
     createTestQueryClient,
@@ -111,7 +111,13 @@ vi.mock('../../src/components/playback/playbackmanager', () => ({
 
 const itemContextMenu = {
     getCommands: vi.fn(() => Promise.resolve(['delete'])),
-    show: vi.fn(() => Promise.resolve({}))
+    show: vi.fn(
+        (_options: {
+            item: { Id: string };
+            deleteItem: boolean;
+            play: boolean;
+        }) => Promise.resolve({})
+    )
 };
 vi.mock('../../src/components/itemContextMenu', () => ({
     default: itemContextMenu
@@ -122,11 +128,6 @@ vi.mock('../../src/hooks/useFetchItems', () => ({
     useToggleFavoriteMutation: () => ({ mutateAsync: vi.fn() })
 }));
 
-interface ContractClass {
-    id: string;
-    reads: { legacy: string[]; sdk: string[] };
-}
-const CLASSES = contract.classes as ContractClass[];
 const readsFor = (id: string) => {
     const found = CLASSES.find((entry) => entry.id === id);
     if (!found) throw new Error(`no class "${id}"`);
@@ -386,11 +387,7 @@ describe('migrated Item Details — the context menu targets the item', () => {
         await click(action(mounted.view, 'btnMoreCommands'));
 
         expect(itemContextMenu.show).toHaveBeenCalledTimes(1);
-        const options = itemContextMenu.show.mock.calls[0][0] as {
-            item: { Id: string };
-            deleteItem: boolean;
-            play: boolean;
-        };
+        const [options] = itemContextMenu.show.mock.calls[0];
         expect(options.item.Id).toBe('movie-1');
         // The permission boundary is unchanged: deletion is the ITEM's flag, not the user's role.
         expect(options.deleteItem).toBe(true);

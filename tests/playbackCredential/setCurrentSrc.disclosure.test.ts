@@ -191,26 +191,29 @@ const options = (extra: Record<string, unknown> = {}) => ({
 const PLAYER_LOAD_TIMEOUT_MS = 60000;
 const PLAYER_TEST_TIMEOUT_MS = 30000;
 
-let HtmlVideoPlayer: new () => {
-    setCurrentSrc: (
+interface VideoPlayer {
+    setCurrentSrc(
         elem: HTMLElement,
         options: Record<string, unknown>
-    ) => Promise<unknown>;
-};
-let HtmlAudioPlayer: new () => {
-    play: (options: Record<string, unknown>) => Promise<unknown>;
-};
+    ): Promise<unknown>;
+}
+interface AudioPlayer {
+    play(options: Record<string, unknown>): Promise<unknown>;
+}
+
+let HtmlVideoPlayer: new () => VideoPlayer;
+let HtmlAudioPlayer: new () => AudioPlayer;
 
 describe('playback url disclosure', () => {
     let watch: ConsoleWatch;
 
     beforeAll(async () => {
-        ({ HtmlVideoPlayer } = await import(
-            '../../src/plugins/htmlVideoPlayer/plugin'
-        ));
-        ({ default: HtmlAudioPlayer } = await import(
-            '../../src/plugins/htmlAudioPlayer/plugin'
-        ));
+        const video = await import('../../src/plugins/htmlVideoPlayer/plugin');
+        const audio = await import('../../src/plugins/htmlAudioPlayer/plugin');
+        // Both are JavaScript: the types see neither the private method nor the ones set in a constructor.
+        HtmlVideoPlayer =
+            video.HtmlVideoPlayer as unknown as new () => VideoPlayer;
+        HtmlAudioPlayer = audio.default as unknown as new () => AudioPlayer;
     }, PLAYER_LOAD_TIMEOUT_MS);
 
     beforeEach(() => {

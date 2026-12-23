@@ -78,7 +78,7 @@ const PROJECTOR_GLOBAL = 'RfProfiles';
 /** Turns interaction profiles on through the real projector, until `deactivateProfiles`. */
 export const activateProfiles = (
     page: Page,
-    active: Record<string, boolean>,
+    active: Partial<Record<string, boolean>>,
     mode: 'dark' | 'light' = 'dark'
 ) =>
     page.evaluate(

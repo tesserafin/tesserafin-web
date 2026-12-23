@@ -29,7 +29,10 @@ import React from 'react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import contract from '../fixtures/item-details/legacy-contract.json';
+import {
+    CONTRACT_CLASSES as CLASSES,
+    type ContractClass
+} from '../fixtures/item-details/contract';
 import { ITEM_DETAILS_CASES } from '../fixtures/item-details/cases';
 import { createFailClosedApi, pick } from './support/failClosedApi';
 import {
@@ -149,7 +152,10 @@ vi.mock('../../src/components/playback/playbackmanager', () => ({
 }));
 
 const itemContextMenu = {
-    getCommands: vi.fn(() => Promise.resolve(['delete'])),
+    getCommands: vi.fn(
+        (_options: { deleteItem: boolean; play: boolean; share: boolean }) =>
+            Promise.resolve(['delete'])
+    ),
     show: vi.fn(() => Promise.resolve({}))
 };
 vi.mock('../../src/components/itemContextMenu', () => ({
@@ -185,24 +191,6 @@ vi.mock('../../src/utils/reactUtils', async (importOriginal) => {
         }
     };
 });
-
-interface ContractClass {
-    id: string;
-    description: string;
-    itemTypes: string[];
-    routeParams: Record<string, string>;
-    sections: string[];
-    headings: string[];
-    actions: string[];
-    trackSelectors: string[];
-    userDataControls: string[];
-    reads: { legacy: string[]; sdk: string[] };
-    nestedReactRoots: number;
-    nestedReactRootsUnmounted: number;
-    platformDefaultComparison: string;
-}
-
-const CLASSES = contract.classes as ContractClass[];
 
 /**
  * Delta D14. The one recorded member the migrated route cannot touch.
@@ -653,11 +641,7 @@ describe('migrated Item Details — administrative and permission-dependent acti
         const mounted = await mountCase('movie');
         expect(renderedActions(mounted.view)).toContain('btnMoreCommands');
         expect(itemContextMenu.getCommands).toHaveBeenCalled();
-        const options = itemContextMenu.getCommands.mock.calls[0][0] as {
-            deleteItem: boolean;
-            play: boolean;
-            share: boolean;
-        };
+        const [options] = itemContextMenu.getCommands.mock.calls[0];
         // Deletion is gated on the item's own permission flag, not on the user's role.
         expect(options.deleteItem).toBe(true);
         expect(options.play).toBe(false);
@@ -666,9 +650,7 @@ describe('migrated Item Details — administrative and permission-dependent acti
 
     it('does not offer deletion for an item the server marked undeletable', async () => {
         await mountCase('photo');
-        const options = itemContextMenu.getCommands.mock.calls[0][0] as {
-            deleteItem: boolean;
-        };
+        const [options] = itemContextMenu.getCommands.mock.calls[0];
         expect(options.deleteItem).toBe(false);
     });
 

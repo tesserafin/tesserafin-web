@@ -219,8 +219,8 @@ export async function restrictedToken(api: APIRequestContext): Promise<string> {
     return String((await response.json()).AccessToken);
 }
 
-export function recordPlaying(page: Page): Promise<void> {
-    return page.addInitScript(() => {
+export async function recordPlaying(page: Page): Promise<void> {
+    await page.addInitScript(() => {
         document.addEventListener(
             'playing',
             (event) => {

@@ -31,7 +31,7 @@ export const ADMIN_USER: FixtureUser = {
     Policy: { IsAdministrator: true, EnableLiveTvManagement: true }
 };
 
-const base = (over: Record<string, unknown>) => ({
+const base = <T extends object>(over: T) => ({
     ServerId: SERVER_ID,
     ImageTags: {},
     ...over

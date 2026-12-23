@@ -20,6 +20,7 @@ import { describe, expect, it } from 'vitest';
 import { PLATFORM_DEFAULT_PRESENTATION } from '../../src/themes/platform/resolvePresentation';
 import { WEB_RENDERER_CAPABILITIES } from '../../src/themes/platform/contract';
 import { ITEM_DETAILS_CASES } from '../fixtures/item-details/cases';
+import { CONTRACT_CLASSES as CLASSES } from '../fixtures/item-details/contract';
 import contract from '../fixtures/item-details/legacy-contract.json';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
@@ -32,24 +33,6 @@ const DOCUMENT_PATH = join(
 const DOCUMENT = readFileSync(DOCUMENT_PATH, 'utf8');
 
 const VERDICTS = ['MATCH', 'MISMATCH', 'NOT APPLICABLE', 'AMBIGUOUS'];
-
-interface ContractClass {
-    id: string;
-    description: string;
-    itemTypes: string[];
-    routeParams: Record<string, string>;
-    sections: string[];
-    headings: string[];
-    actions: string[];
-    trackSelectors: string[];
-    userDataControls: string[];
-    reads: { legacy: string[]; sdk: string[] };
-    nestedReactRoots: number;
-    nestedReactRootsUnmounted: number;
-    platformDefaultComparison: string;
-}
-
-const CLASSES = contract.classes as ContractClass[];
 
 describe('legacy Item Details contract — fixture and document agree', () => {
     it('every equivalence class has a case fixture, and vice versa', () => {

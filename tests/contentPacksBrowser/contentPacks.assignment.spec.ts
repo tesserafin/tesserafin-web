@@ -124,7 +124,7 @@ test.describe('Item Details assignment', () => {
         await page.waitForSelector(DIALOG, { timeout: 45_000 });
 
         // Hold the write open, so the pending state is observable rather than a race.
-        let release: (() => void) | null = null;
+        let release = () => {};
         const gate = new Promise<void>((resolve) => {
             release = resolve;
         });
@@ -143,7 +143,7 @@ test.describe('Item Details assignment', () => {
         await expect(page.locator(toggleFor('pack-archive'))).toBeDisabled();
         await expect(page.locator(toggleFor('pack-weeknights'))).toBeDisabled();
 
-        release?.();
+        release();
         await expect(page.locator(toggleFor('pack-archive'))).toBeEnabled();
         expect(fixture.ledger.undeclared).toEqual([]);
     });

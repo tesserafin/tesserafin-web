@@ -62,7 +62,7 @@ test.describe('#153-A1 direct-play video revocation', () => {
         const a = await admin();
         const lifecycle: Lifecycle[] = [];
         const statuses: number[] = [];
-        let firstUrl: string | null = null;
+        let firstUrl = '';
         let redactedFirst = '';
         let replayStatus: number | null = null;
         let replayBytes: number | null = null;
@@ -82,7 +82,7 @@ test.describe('#153-A1 direct-play video revocation', () => {
                 )
             )
                 return;
-            if (firstUrl === null) {
+            if (!firstUrl) {
                 firstUrl = url;
                 redactedFirst = redact(url);
                 try {
@@ -199,10 +199,10 @@ test.describe('#153-A1 direct-play video revocation', () => {
             // The stop report and the server's revocation are two separate hops.
             await page.waitForTimeout(2_000);
 
-            expect(firstUrl, 'a direct-play url was captured').not.toBeNull();
+            expect(firstUrl, 'a direct-play url was captured').not.toBe('');
             const replay = await request.newContext();
             try {
-                const response = await replay.get(firstUrl as string, {
+                const response = await replay.get(firstUrl, {
                     headers: { Range: 'bytes=0-0' }
                 });
                 replayStatus = response.status();
