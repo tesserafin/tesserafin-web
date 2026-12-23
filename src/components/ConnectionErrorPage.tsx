@@ -5,6 +5,7 @@ import { appHost } from 'components/apphost';
 import Page from 'components/Page';
 import toast from 'components/toast/toast';
 import { AppFeature } from 'constants/appFeature';
+import Button from 'elements/emby-button/Button';
 import LinkButton from 'elements/emby-button/LinkButton';
 import globalize from 'lib/globalize';
 import { ConnectionState, ServerConnections } from 'lib/serverConnections';
@@ -12,6 +13,8 @@ import { ConnectionState, ServerConnections } from 'lib/serverConnections';
 interface ConnectionErrorPageProps {
     state: ConnectionState;
 }
+
+const retry = () => window.location.reload();
 
 const ConnectionErrorPage: FC<ConnectionErrorPageProps> = ({ state }) => {
     const [title, setTitle] = useState<string>();
@@ -81,6 +84,15 @@ const ConnectionErrorPage: FC<ConnectionErrorPageProps> = ({ state }) => {
                     />
                 )}
                 {message && <p style={{ maxWidth: '80ch' }}>{message}</p>}
+
+                {state === ConnectionState.Unavailable && (
+                    <Button
+                        type='button'
+                        className='raised'
+                        title={globalize.translate('Retry')}
+                        onClick={retry}
+                    />
+                )}
 
                 {appHost.supports(AppFeature.MultiServer) && (
                     <LinkButton className='raised' href='/selectserver'>

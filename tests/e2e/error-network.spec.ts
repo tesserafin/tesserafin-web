@@ -130,4 +130,27 @@ test.describe('unreachable server', () => {
             'the library must be browsable again after recovery'
         ).toBeAttached({ timeout: RECOVERY_BUDGET_MS });
     });
+
+    test('a server that is still starting does not end the session', async ({
+        page
+    }) => {
+        await signIn(page);
+
+        // It already says who it is, and cannot say yet whose session this is.
+        await page.route('**/System/Info', (route) =>
+            route.fulfill({ status: 503 })
+        );
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await expect(failureSurface(page)).toBeVisible({
+            timeout: RECOVERY_BUDGET_MS
+        });
+
+        await page.unroute('**/System/Info');
+        await page.getByRole('button', { name: /retry|réessayer/i }).click();
+
+        await expect(
+            navHome(page),
+            'the session must still be there once the server has started'
+        ).toBeVisible({ timeout: RECOVERY_BUDGET_MS });
+    });
 });

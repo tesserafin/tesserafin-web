@@ -290,29 +290,34 @@ export default class ConnectionManager {
             });
         }
 
-        function validateAuthentication(server, serverUrl) {
+        /**
+         * Asks the server about the saved session. Only a refusal ends it: no answer, because a reload
+         * cancelled the request or the server is still starting, says nothing about the session.
+         * @returns {Promise<boolean>} Whether the server answered.
+         */
+        async function validateAuthentication(server, serverUrl) {
             const api = createTesserafinApi(
                 serverUrl,
                 server.AccessToken,
                 { id: self.deviceId(), name: self.deviceName() },
                 { name: self.appName(), version: self.appVersion() }
             );
-            return ajax({
-                type: 'GET',
-                url: api.getUri('/System/Info'),
-                dataType: 'json',
-                headers: { Authorization: api.authorizationHeader }
-            }).then(
-                (systemInfo) => {
-                    updateServerInfo(server, systemInfo);
-                    return Promise.resolve();
-                },
-                () => {
-                    server.UserId = null;
-                    server.AccessToken = null;
-                    return Promise.resolve();
+            try {
+                const systemInfo = await ajax({
+                    type: 'GET',
+                    url: api.getUri('/System/Info'),
+                    dataType: 'json',
+                    headers: { Authorization: api.authorizationHeader }
+                });
+                updateServerInfo(server, systemInfo);
+            } catch (failure) {
+                if (failure?.status !== 401 && failure?.status !== 403) {
+                    return false;
                 }
-            );
+                server.UserId = null;
+                server.AccessToken = null;
+            }
+            return true;
         }
 
         this.logout = () => {
@@ -650,7 +655,11 @@ export default class ConnectionManager {
                 server.AccessToken = null;
             } else if (server.AccessToken && verifyLocalAuthentication) {
                 void validateAuthentication(server, serverUrl).then(
-                    function () {
+                    (answered) => {
+                        if (!answered) {
+                            resolve({ State: ConnectionState.Unavailable });
+                            return;
+                        }
                         onSuccessfulConnection(
                             server,
                             systemInfo,
