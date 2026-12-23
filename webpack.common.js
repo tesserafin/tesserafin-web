@@ -52,7 +52,9 @@ const config = {
         extensions: ['.tsx', '.ts', '.js'],
         modules: [
             path.resolve(__dirname, 'src'),
-            path.resolve(__dirname, 'node_modules')
+            // Not an absolute path: that would search the top-level folder only
+            // and ignore the versions npm nests under the packages that need them.
+            'node_modules'
         ]
     },
     plugins: [
