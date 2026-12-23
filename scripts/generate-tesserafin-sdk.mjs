@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Generates the typed Reefin API client (`src/lib/tesserafin-sdk/generated/`) from the OpenAPI spec
- * exposed by the `reefin` server, using the same tool/template @jellyfin/sdk itself is built with
- * (openapi-generator-cli, generator `typescript-axios`).
+ * Generates the typed Tesserafin API client (`src/lib/tesserafin-sdk/generated/`) from the OpenAPI
+ * contract of the Tesserafin server, using openapi-generator-cli (generator `typescript-axios`).
  *
  * See docs/tesserafin/design-tesserafin-api-layer.md (§4.1, §8 PR1) for the design this implements, and
  * src/lib/tesserafin-sdk/README.md for day-to-day usage.
@@ -10,9 +9,10 @@
  * Spec source resolution (first match wins):
  *   1. $TESSERAFIN_OPENAPI_SPEC        - explicit override, a local file path OR an http(s) URL
  *                                    (e.g. "http://localhost:8096/api-docs/openapi.json").
- *   2. The *canonical contract* committed in the `reefin` server repo at `openapi/openapi.json`,
- *      read straight out of git (`git show <ref>:openapi/openapi.json`, default ref
- *      `origin/master`) so the resolved bytes are attributable to an exact commit.
+ *   2. The *canonical contract* committed in the server repo at `openapi/openapi.json`, when a
+ *      checkout of it is found (see `findServerRepo()`). It is read straight out of git
+ *      (`git show <ref>:openapi/openapi.json`, default ref `origin/master`) so the resolved bytes
+ *      are attributable to an exact commit.
  *   3. A running dev server at $TESSERAFIN_DEV_SERVER_URL (default http://localhost:8096) -
  *      GET /api-docs/openapi.json.
  *   4. The last spec committed at src/lib/tesserafin-sdk/spec/openapi.json (regenerate-with-no-source
@@ -20,8 +20,7 @@
  *      contract, e.g. to re-apply a template/config change without a server around).
  *
  * HISTORY - why (2) reads git rather than a build output. This script used to resolve the spec
- * from `../reefin/tests/Reefin.Server.Integration.Tests/bin/{Debug,Release}/net10.0/openapi.json`,
- * an *integration-test build artifact*. That artifact is only as fresh as the last local `dotnet
+ * from an *integration-test build artifact*. That artifact is only as fresh as the last local `dotnet
  * build`, is not committed anywhere, and carries no provenance whatsoever - so a mirror generated
  * from a months-old `bin/` tree was indistinguishable from one generated from the real contract.
  * That is exactly how the mirror silently drifted to 395 schemas against a canonical 401 (6 schemas
@@ -100,19 +99,22 @@ export const SERVER_REPOSITORY = 'tesserafin/tesserafin';
 export const GENERATED_MANIFEST_ROOT = 'src/lib/tesserafin-sdk/generated';
 
 /**
- * Path of the canonical contract *inside* the `reefin` server repo. This is the file the server
+ * Path of the canonical contract *inside* the server repo. This is the file the server
  * lane generates and commits (with its own drift gate on that side); it is the only spec source
  * this repo treats as authoritative.
  */
 const CANONICAL_SPEC_PATH_IN_SERVER_REPO = 'openapi/openapi.json';
 
 /**
- * Where to look for a `reefin` server checkout, in order. `$TESSERAFIN_SERVER_REPO` wins when set.
- * The relative candidates cover both a plain sibling checkout (`../reefin`, the layout the old
- * artifact-based resolution assumed) and this repo being used from a git worktree nested one level
- * deeper (e.g. `.wt-web/<branch>/`), where the sibling is two levels up instead.
+ * Where to look for a server checkout, in order. `$TESSERAFIN_SERVER_REPO` wins when set.
+ * The relative candidates cover both a checkout next to this one and this repo being used from a
+ * git worktree nested deeper (e.g. `.wt-web/<branch>/`), where the server is further up. The
+ * directory name comes from `SERVER_REPOSITORY`: a name written here on its own outlived the last
+ * rename, and every lookup silently found nothing.
  */
-const SERVER_REPO_CANDIDATES = ['../reefin', '../../reefin', '../../../reefin'];
+const SERVER_REPO_CANDIDATES = ['..', '../..', '../../..'].map(
+    (up) => `${up}/${SERVER_REPOSITORY.split('/')[1]}`
+);
 
 /** Git ref to read the canonical contract at. Override to pin an older/newer contract. */
 const SPEC_REF = process.env.TESSERAFIN_SPEC_REF || 'origin/master';
@@ -120,7 +122,7 @@ const SPEC_REF = process.env.TESSERAFIN_SPEC_REF || 'origin/master';
 const DEV_SERVER_URL =
     process.env.TESSERAFIN_DEV_SERVER_URL || 'http://localhost:8096';
 
-/** @returns {string | null} absolute path to a reefin server checkout, or null if none found. */
+/** @returns {string | null} absolute path to a server checkout, or null if none found. */
 export function findServerRepo() {
     const explicit = process.env.TESSERAFIN_SERVER_REPO;
     const candidates = explicit
@@ -193,7 +195,7 @@ async function resolveSpec() {
         };
     }
     console.log(
-        '[generate-tesserafin-sdk] No reefin server checkout found ' +
+        '[generate-tesserafin-sdk] No server checkout found ' +
             `(looked for ${SERVER_REPO_CANDIDATES.join(', ')} relative to this repo; ` +
             'set $TESSERAFIN_SERVER_REPO to override), trying dev server.'
     );
@@ -224,7 +226,7 @@ async function resolveSpec() {
     throw new Error(
         'No OpenAPI spec source available. Provide one via:\n' +
             '  - TESSERAFIN_OPENAPI_SPEC=<path-or-url> npm run generate:tesserafin-sdk\n' +
-            '  - a `reefin` server checkout at ../reefin with a built openapi.json test artifact\n' +
+            `  - a server checkout at ${SERVER_REPO_CANDIDATES[0]}, or anywhere with TESSERAFIN_SERVER_REPO=<path>\n` +
             '  - a running dev server (default http://localhost:8096, override with TESSERAFIN_DEV_SERVER_URL)\n' +
             'See src/lib/tesserafin-sdk/README.md.'
     );
@@ -246,12 +248,12 @@ async function fetchText(url, timeoutMs = 10000) {
 }
 
 /**
- * Reefin's OpenAPI spec (Swashbuckle-generated, same generator stack Jellyfin upstream uses) emits
+ * The server's OpenAPI contract (Swashbuckle-generated, like Jellyfin's) emits
  * a redundant shape for enum-typed parameters/properties: both an inline `enum` array AND an
  * `allOf: [{ $ref }]` pointing at the named enum schema, on the same node. openapi-generator-cli's
  * typescript-axios template (7.11.0) mishandles that specific combination - it tries to import each
  * enum *value* as if it were a type name (`import type { 'Drop' } from '../models'`), which is not
- * valid TypeScript. 257 parameters in the current spec hit this. Dropping the inline `enum` and
+ * valid TypeScript. More than 200 parameters hit this. Dropping the inline `enum` and
  * keeping the `$ref` (which already carries the same enum) resolves it without touching generator
  * output - mirrors what @jellyfin/sdk's own `fix-schema` script does for its (very similar,
  * Swashbuckle-originated) spec quirks.
@@ -279,19 +281,6 @@ export function fixSchema(node) {
     }
 }
 
-/**
- * Reefin uses strongly-typed ID wrappers server-side (e.g. `PlaybackSessionId`, a struct/record
- * around a single `Guid`/`string` `Value`) with a custom JSON/route converter that serializes them
- * as a plain string on the wire - but Swashbuckle's schema reflection doesn't know about that
- * converter, so it describes the *C# type shape* instead: `{ type: 'object', properties: { Value:
- * {...} } }`. That's wrong for how the value actually travels (confirmed by reading the generated
- * `getPlaybackSession`/`exportFixture` parameter creators: `id` is interpolated straight into the
- * URL path via `String(id)`, which would stringify an object as `"[object Object]"`). Unwrapping
- * every single-`Value`-property object schema in `components.schemas` to that property's own
- * schema fixes every `$ref` site at once (4 in the current spec, all route path parameters) without
- * having to special-case `PlaybackSessionId` by name - any future single-field ID wrapper the
- * server adds gets the same treatment automatically.
- */
 /**
  * openapi-generator's typescript-axios template emits the **first** key of a `requestBody.content`
  * map as the literal request `Content-Type` header. It does not prefer a concrete media type, it
@@ -448,13 +437,10 @@ function stripEslintDisableHeaders(dir) {
 }
 
 /**
- * Explicit version bookkeeping: the spec is generated by (and versioned against) the `reefin`
- * *server*, which does not necessarily move in lockstep with `tesserafin-web` (this package).
- * Surfacing both, plus a computed skew note, makes a stale spec visible in version.json itself
- * rather than requiring readers to cross-reference package.json. Current known skew (see
- * docs/tesserafin/design-tesserafin-api-layer.md): the pinned spec comes from a 12.0.0 server while
- * tesserafin-web is 13.0.0 - tracked for resolution in W14.1, not something this script should paper
- * over by inventing a newer spec.
+ * Explicit version bookkeeping: the spec is generated by (and versioned against) the *server*,
+ * which does not necessarily move in lockstep with `tesserafin-web` (this package). Surfacing both,
+ * plus a computed skew note, makes a stale spec visible in version.json itself rather than
+ * requiring readers to cross-reference package.json.
  */
 function computeVersionSkew(info) {
     const webAppVersion = JSON.parse(
@@ -463,7 +449,7 @@ function computeVersionSkew(info) {
     const serverVersion = info['x-tesserafin-version'] ?? info.version ?? null;
     const versionSkewNote =
         serverVersion && webAppVersion && serverVersion !== webAppVersion
-            ? `Spec pinned at server ${serverVersion}; tesserafin-web is ${webAppVersion}. Upgrade tracked for W14.1.`
+            ? `Spec pinned at server ${serverVersion}; tesserafin-web is ${webAppVersion}.`
             : null;
     return { webAppVersion, serverVersion, versionSkewNote };
 }
@@ -478,7 +464,7 @@ const PINNED_STALE_SUFFIX = ' (pinned, stale)';
  * An absolute path is machine-specific (e.g. `/home/alex/Repos/tesserafin-web/...`) and pollutes the
  * committed `version.json` with information about whoever last regenerated the SDK. Normalize it
  * to a path relative to `REPO_ROOT` when possible; if it falls outside the repo (e.g. a sibling
- * `../reefin` checkout), keep it path-shaped but replace a home-directory prefix with `~` so it's
+ * server checkout), keep it path-shaped but replace a home-directory prefix with `~` so it's
  * at least not tied to a specific username/absolute layout.
  */
 function normalizeSourcePath(source) {

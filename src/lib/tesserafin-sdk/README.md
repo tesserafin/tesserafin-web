@@ -37,29 +37,29 @@ wins:
 
 1. `TESSERAFIN_OPENAPI_SPEC` env var - a local file path or an `http(s)://` URL
    (e.g. `TESSERAFIN_OPENAPI_SPEC=http://localhost:8096/api-docs/openapi.json npm run generate:tesserafin-sdk`).
-2. A `reefin` server checkout at `../reefin` (sibling to this repo), reading the integration test
-   artifact that `OpenApiSpecTests.GetSpec_ReturnsCorrectResponse` writes
-   (`tests/Reefin.Server.Integration.Tests/bin/{Debug,Release}/net10.0/openapi.json`, Debug
-   preferred when both exist since it's more likely to be fresh).
+2. A server checkout at `../tesserafin` (next to this repo, or further up when this is a nested
+   worktree), or wherever `TESSERAFIN_SERVER_REPO` points. The committed contract is read from git,
+   not from the working tree, at `origin/master` or at `TESSERAFIN_SPEC_REF`. For a contract that has
+   not landed yet, set `TESSERAFIN_SPEC_REF` to the server commit that carries it.
 3. A running dev server, default `http://localhost:8096` (override with `TESSERAFIN_DEV_SERVER_URL`),
    `GET /api-docs/openapi.json`.
 4. The previously pinned `spec/openapi.json` in this repo, so the command stays runnable offline
    (e.g. to re-apply a template/generator-flag change without a server around).
 
-Before generating, the script applies one fix to the spec (see `fixSchema()` in the script for the
-full rationale): it drops the inline `enum` array on any parameter/property that has **both**
-`enum` and `allOf: [{ $ref }]` pointing at the same named enum schema. Reefin's Swashbuckle output
-emits that redundant shape for every enum parameter (257 occurrences in the current spec) and
-`openapi-generator-cli`'s `typescript-axios` template (7.11.0) cannot parse it - it tries to import
-each enum literal as a type name, producing invalid TypeScript
-(`import type { 'Drop' } from '../models';`). This mirrors what `@jellyfin/sdk`'s own `fix-schema`
-script does for its own (very similar, Swashbuckle-originated) spec quirks - not a Reefin-specific
-workaround, a Swashbuckle/openapi-generator interaction.
+Before generating, the script works around two defects of `openapi-generator-cli`'s
+`typescript-axios` template (7.11.0). The full rationale is on each function in the script:
+
+- `fixSchema()` drops the inline `enum` array on any parameter/property that has **both** `enum` and
+  `allOf: [{ $ref }]` pointing at the same named enum schema. The server's Swashbuckle output emits
+  that shape for every enum parameter, and the template tries to import each enum literal as a type
+  name (`import type { 'Drop' } from '../models';`).
+- `demoteMediaRanges()` lists concrete media types before ranges such as `application/*+json` in each
+  request body. The template sends the first one as the literal `Content-Type`.
 
 Generator config: `openapitools.json` at the repo root pins the generator JAR version (`7.11.0`,
 under `generator-cli.version`). `@openapitools/openapi-generator-cli` itself is a pinned
-devDependency (`2.34.0` - the exact version `@jellyfin/sdk` uses to build itself), invoked through
-`npx` so it always resolves to that pinned local copy.
+devDependency (see `package.json`), invoked through `npx` so it always resolves to that pinned local
+copy.
 
 ### ID-object detection (`unwrapIdSchemas()`) - now a detector, not a rewrite
 
@@ -103,16 +103,10 @@ version is treated as a failure, not a silent gap. `generatedAt`/`source` churn 
 is expected on every run and is not part of the check (the file is reset to its committed content
 afterwards either way, so a run never leaves the working tree dirty as a side effect).
 
-**Version skew: resolved by the 1.0 epoch.** This package and the server both carry `1.0.0` now,
-so `serverVersion` and `webAppVersion` agree and `versionSkewNote` is null. The long-standing
-`12.0.0` / `13.0.0` skew recorded here previously was an artefact of the two inherited upstream
-version lines; both were reset to `1.0.0` when Tesserafin opened its public version epoch (see
-`docs/versioning-policy.md` in the server repository). The skew machinery is retained on purpose:
-`versionSkewNote` still records any future disagreement explicitly, and the check still prints it
-as an informational note rather than papering over it with a fabricated newer spec.
+**Version skew.** `versionSkewNote` is null while this package and the server carry the same version.
+When they disagree, it says so and the check prints it as an information, not as a failure.
 
-**Local Docker equivalent** (CI quota is currently exhausted - see
-`docs/tesserafin/design-tesserafin-api-layer.md` for the CI pipeline this substitutes for locally):
+**Without a JVM installed**, run the check in Docker:
 
 ```sh
 docker run --rm -v "$PWD":/workspace -w /workspace node:24-bookworm bash -c "
@@ -122,8 +116,11 @@ docker run --rm -v "$PWD":/workspace -w /workspace node:24-bookworm bash -c "
 "
 ```
 
-(`openapi-generator-cli` needs a JVM - `node:24-bookworm` doesn't ship one, hence the `apt-get`
-step; `node:24` per `.nvmrc`.)
+(`openapi-generator-cli` needs a JVM and `node:24-bookworm` doesn't ship one, hence the `apt-get`
+step.)
+
+No hosted check in this repository runs it. The server repository's `SDK Provenance` check does,
+against the web commit named in its `ci/web-pair.lock.json`.
 
 ## Provenance (schema 2)
 
