@@ -75,8 +75,8 @@ section creates an entitlement to a fix, a timeline, or a specific outcome.
 ## 4. What to include in a report
 
 * The **affected repository and component** — for example authentication or session
-  handling, the playback UI, a specific route or view, the service worker, or the
-  build/dependency chain.
+  handling, the playback UI, a specific route or view, or the build/dependency
+  chain.
 * The **version or exact commit**, and where relevant the web-assets image digest or
   the server build the client was talking to, so the report can be reproduced against
   the same artifact.

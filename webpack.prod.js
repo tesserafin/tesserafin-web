@@ -9,10 +9,6 @@ const {
 
 module.exports = merge(common, {
     mode: 'production',
-    entry: {
-        ...common.entry,
-        serviceworker: './serviceworker.js'
-    },
     plugins: [
         // For `npm run verify:delivery-budget`. Not in dist: nobody downloads it.
         new DeliveryStatsPlugin({

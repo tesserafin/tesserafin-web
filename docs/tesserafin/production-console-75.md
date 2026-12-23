@@ -20,9 +20,9 @@ This change does not close #75 or change the server's DS5/BoxSet behavior.
   verbose. Denied storage keeps production quiet. No global console override or
   bundler-wide console stripping is installed.
 - Router/view options and player-capability/state dumps are reduced to event
-  labels. Existing warnings/errors remain visible. Malformed socket JSON,
-  configuration getter failures and service-worker registration failures are
-  classified as warnings rather than routine `log` messages.
+  labels. Existing warnings/errors remain visible. Malformed socket JSON and
+  configuration getter failures are classified as warnings rather than routine
+  `log` messages.
 - The URL hygiene AST gate also recognizes the diagnostic helper's named import,
   including a renamed import. The existing syntactic/data-flow limitations and
   playback-credential runtime backstop still apply. Opt-in is not permission to
@@ -80,7 +80,7 @@ check, not long-duration playback or every optional plugin's acceptance.
 4. Install Chromium with `npx playwright install chromium`, then run
    `npm run test:console-production` from the Web checkout.
 
-The preflight hashes the served entry, lazy/vendor chunks and service worker
+The preflight hashes the served entry and the lazy/vendor chunks
 against the local production `dist/`, refusing an old bundle. The image reference
 is recorded caller-supplied provenance; the test does not independently inspect
 the container daemon. Keep the container launch/inspection evidence with the

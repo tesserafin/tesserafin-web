@@ -21,12 +21,12 @@ npm run generate:brand-assets
 npm run verify:brand-assets
 ```
 
-Commit both sources and generated outputs. The verification command compares all 19 exports
+Commit both sources and generated outputs. The verification command compares all 18 exports
 byte for byte, and is part of `validate:full`. Editing an export directly is temporary: edit
 the source and regenerate instead.
 
 `src/assets/branding/` contains the transparent full-color symbol, light/dark monochrome symbols,
-light/dark wordmarks and horizontal logos, and the notification PNG. Here `light` means light
+and light/dark wordmarks and horizontal logos. Here `light` means light
 foreground for a dark surface; `dark` means dark foreground for a light surface. Horizontal
 logos have a 20-unit gap between their 64-unit symbol and 50-unit-high lettering.
 

@@ -524,41 +524,6 @@
             }
         },
         {
-            "includes": ["src/serviceworker.js"],
-            "javascript": {
-                "globals": [
-                    "onnotificationclose",
-                    "onbackgroundfetchfail",
-                    "onactivate",
-                    "onerror",
-                    "onpaymentrequest",
-                    "onpushsubscriptionchange",
-                    "onbackgroundfetchabort",
-                    "onabortpayment",
-                    "onsync",
-                    "onpush",
-                    "onfetch",
-                    "oninstall",
-                    "onbackgroundfetchsuccess",
-                    "onmessage",
-                    "onperiodicsync",
-                    "oncanmakepayment",
-                    "oncookiechange",
-                    "onoffline",
-                    "onrejectionhandled",
-                    "onbackgroundfetchclick",
-                    "onmessageerror",
-                    "onunhandledrejection",
-                    "onnotificationclick",
-                    "ononline",
-                    "onlanguagechange"
-                ]
-            },
-            "linter": {
-                "rules": { "style": { "noRestrictedGlobals": "off" } }
-            }
-        },
-        {
             "includes": ["src/**/*.worker.ts"],
             "linter": {
                 "rules": { "style": { "noRestrictedGlobals": "off" } }

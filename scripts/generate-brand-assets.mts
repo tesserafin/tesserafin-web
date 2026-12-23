@@ -84,7 +84,6 @@ for (const size of [72, 114, 144, 180, 192, 512]) {
 }
 add('src/favicons/touchicon.png', png(appIcon(72), 180));
 add('src/favicons/maskable512.png', png(appIcon(56), 512));
-add(`${brand}/notification.png`, png(svg(mark.box, mark.body), 256));
 
 // ICO with PNG-encoded entries, supported by current browsers and OS shells.
 const iconSizes = [16, 32, 48, 64];

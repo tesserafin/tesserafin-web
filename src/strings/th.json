@@ -289,8 +289,6 @@
     "SelectServer": "เลือกเซิร์ฟเวอร์",
     "SendMessage": "ส่งข้อความ",
     "SeriesYearToPresent": "{0} - ปัจจุบัน",
-    "ServerNameIsRestarting": "เซิร์ฟเวอร์ {0} กำลังเริ่มระบบใหม่",
-    "ServerNameIsShuttingDown": "เซิร์ฟเวอร์ {0} กำลังปิดระบบ",
     "ServerRestartNeededAfterPluginInstall": "Jellyfin จะต้องทำการเริ่มระบบใหม่หลังติดตั้งปลั๊กอินเสร็จสิ้น",
     "ServerUpdateNeeded": "เซิร์ฟเวอร์นี้จะต้องทำการอัพเดท เพื่อที่จะดาวน์โหลดเวอร์ชั่นล่าสุด โปรดไปที่ {0}",
     "Settings": "การตั้งค่า",

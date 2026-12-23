@@ -15,10 +15,7 @@ export function watchConsole(page, origin) {
                     url.pathname.includes('/libraries/')
                 ) {
                     owner = 'dependency';
-                } else if (
-                    /\.(bundle|chunk)\.js$/.test(asset) ||
-                    asset === 'serviceworker.js'
-                ) {
+                } else if (/\.(bundle|chunk)\.js$/.test(asset)) {
                     owner = 'firstParty';
                 }
             }

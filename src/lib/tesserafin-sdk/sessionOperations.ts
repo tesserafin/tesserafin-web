@@ -240,7 +240,6 @@ export interface SessionOperations {
         file: File
     ): Promise<void>;
     uploadUserImage(userId: string, file: File): Promise<void>;
-    cancelPackageInstallation(id: string): Promise<void>;
 }
 
 type Operations = {
@@ -717,9 +716,6 @@ export const requestOperations: Operations = {
             undefined,
             { Id: id, LibraryOptions: libraryOptions }
         );
-    },
-    cancelPackageInstallation(id) {
-        return this.request('DELETE', `/Packages/Installing/${segment(id)}`);
     },
     restartServer() {
         return this.request('POST', '/System/Restart');

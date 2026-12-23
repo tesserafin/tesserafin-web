@@ -47,9 +47,8 @@ test.beforeAll(async ({ request }) => {
         createHash('sha256').update(bytes).digest('hex');
     // Include lazy and vendor chunks: matching just the entry could test a stale
     // image whose player/detail code differs from the candidate.
-    const assets = readdirSync(resolve('dist')).filter(
-        (name) =>
-            /\.(bundle|chunk)\.js$/.test(name) || name === 'serviceworker.js'
+    const assets = readdirSync(resolve('dist')).filter((name) =>
+        /\.(bundle|chunk)\.js$/.test(name)
     );
     expect(assets).toContain('main.tesserafin.bundle.js');
     for (const name of assets) {

@@ -77,7 +77,7 @@ const config = {
             template: 'index.html',
             // Append file hashes to bundle urls for cache busting
             hash: true,
-            chunks: ['main.tesserafin', 'serviceworker']
+            chunks: ['main.tesserafin']
         }),
         new CopyPlugin({
             patterns: [
@@ -119,10 +119,7 @@ const config = {
         // Webpack 5's own stale-output removal, replacing clean-webpack-plugin.
         // Scoped to output.path (dist/) and nothing above it.
         clean: true,
-        filename: (pathData) =>
-            pathData.chunk.name === 'serviceworker'
-                ? '[name].js'
-                : '[name].bundle.js',
+        filename: '[name].bundle.js',
         chunkFilename: '[name].[contenthash].chunk.js',
         assetModuleFilename: (pathData) => {
             if (pathData.filename === 'manifest.json') {

@@ -189,28 +189,6 @@ function loadPlatformFeatures() {
 
     if (!browser.tv && !browser.xboxOne) {
         import('./components/playback/playbackorientation');
-        registerServiceWorker();
-
-        if (window.Notification) {
-            import('./components/notifications/notifications');
-        }
-    }
-}
-
-function registerServiceWorker() {
-    if (
-        navigator.serviceWorker &&
-        window.appMode !== 'cordova' &&
-        window.appMode !== 'android'
-    ) {
-        navigator.serviceWorker
-            .register('serviceworker.js')
-            .then(() => debug('serviceWorker registered'))
-            .catch((error) =>
-                console.warn('error registering serviceWorker: ' + error)
-            );
-    } else {
-        console.warn('serviceWorker unsupported');
     }
 }
 
