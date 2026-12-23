@@ -5,6 +5,8 @@ import type {
 } from '@tanstack/react-query-persist-client';
 import { get, set, del } from 'idb-keyval';
 
+import { getHttpStatus } from 'utils/httpStatus';
+
 // TODO: Move this file to lib/query
 
 /** HTTP status code for unauthorized requests. */
@@ -16,36 +18,20 @@ const MAX_STALENESS = 60 * 1000;
 /** Maximum number of retries for failed queries. */
 const MAX_RETRIES = 2;
 
-// NOTE: queryClient needs to be defined before the QueryCache so that it can be used in the onError callback.
-export let queryClient: QueryClient;
+const isUnauthorized = (error: unknown) =>
+    getHttpStatus(error) === HTTP_UNAUTHORIZED;
 
-/** Query cache for handling query errors and side effects. */
 const queryCache = new QueryCache({
-    onError: (error, { queryKey }) => {
-        if (!queryClient) return;
-
-        const requestError = error as any;
-        const status =
-            requestError?.response?.status ||
-            requestError?.status ||
-            requestError?.statusCode;
-        if (status === HTTP_UNAUTHORIZED) {
-            try {
-                // If a query fails due to authorization, cancel it and remove it from the cache to prevent showing
-                // unauthorized data.
-                void queryClient.cancelQueries({ queryKey });
-                queryClient.setQueryData(queryKey, null);
-            } catch (e) {
-                console.warn(
-                    '[QueryCache] failed to remove unauthorized data',
-                    e
-                );
-            }
+    onError: (error, query) => {
+        // What an earlier request returned must not stay on screen once the server refuses it. The
+        // query stays failed, so the page shows an error and the next one asks again.
+        if (isUnauthorized(error)) {
+            query.setState({ data: undefined, dataUpdatedAt: 0 });
         }
     }
 });
 
-queryClient = new QueryClient({
+export const queryClient = new QueryClient({
     queryCache,
     defaultOptions: {
         mutations: {
@@ -55,16 +41,8 @@ queryClient = new QueryClient({
             gcTime: MAX_GC_TIME,
             networkMode: 'always', // network connection is not required if running on localhost
             staleTime: MAX_STALENESS,
-            retry: (failureCount, error) => {
-                const requestError = error as any;
-                const status =
-                    requestError?.response?.status ||
-                    requestError?.status ||
-                    requestError?.statusCode;
-                // Don't retry if unauthorized
-                if (status === HTTP_UNAUTHORIZED) return false;
-                return failureCount < MAX_RETRIES;
-            }
+            retry: (failureCount, error) =>
+                !isUnauthorized(error) && failureCount < MAX_RETRIES
         }
     }
 });
