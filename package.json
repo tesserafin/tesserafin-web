@@ -75,7 +75,7 @@
         "@tanstack/react-query": "5.108.9",
         "@tanstack/react-query-devtools": "5.108.9",
         "@tanstack/react-query-persist-client": "5.108.9",
-        "axios": "1.20.0",
+        "axios": "1.23.0",
         "blurhash": "2.0.5",
         "classnames": "2.5.1",
         "date-fns": "4.4.0",
@@ -112,9 +112,7 @@
         "sass-embedded": "1.100.0"
     },
     "overrides": {
-        "@stylistic/stylelint-plugin": {
-            "postcss-selector-parser": "7.1.6"
-        },
+        "css-select": "7.0.0",
         "css-what": "8.1.0",
         "epubjs": {
             "@xmldom/xmldom": "0.8.15"
@@ -125,6 +123,7 @@
         "html-loader": {
             "parse5": "8.1.1"
         },
+        "htmlparser2": "12.0.0",
         "react-is": "18.3.1",
         "sockjs": {
             "uuid": "11.1.1"
