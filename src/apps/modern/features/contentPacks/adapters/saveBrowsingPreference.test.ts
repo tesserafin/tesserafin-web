@@ -1,7 +1,7 @@
+import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ContentPackBrowsingPreference } from './browsingPreference';
 import { saveBrowsingPreference } from './saveBrowsingPreference';
 
 const SERVER_CONFIGURATION = {

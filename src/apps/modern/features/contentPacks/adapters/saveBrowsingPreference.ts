@@ -1,29 +1,18 @@
-/**
- * Writes the browsing arrangement. In its own module because it talks to the server, and only the
- * wizard step and the display preferences need that.
- */
+import type { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
 
-import type { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
-import type { UserConfiguration } from 'lib/tesserafin-sdk/generated/models/user-configuration';
-
-import { applyBrowsingPreference } from './browsingPreference';
-
 /**
- * Reads the caller's own configuration and writes the arrangement back through the ordinary
- * authenticated endpoints. Nothing here is administrator-only: `POST /Users/{userId}/Configuration`
- * is plain `[Authorize]`, so an ordinary household member can change their own arrangement.
+ * Saves whether content packs or the media libraries lead the navigation of a user. The server
+ * replaces the whole configuration, so everything else goes back as it came.
  */
-export const saveBrowsingPreference = async (
+export async function saveBrowsingPreference(
     apiClient: ApiClient,
     userId: string,
     preference: ContentPackBrowsingPreference
-): Promise<UserConfiguration> => {
-    const user = await apiClient.getUser(userId);
-    const next = applyBrowsingPreference(
-        (user.Configuration || {}) as UserConfiguration,
-        preference
-    );
-    await apiClient.updateUserConfiguration(userId, next);
-    return next;
-};
+) {
+    const { Configuration } = await apiClient.getUser(userId);
+    await apiClient.updateUserConfiguration(userId, {
+        ...Configuration,
+        ContentPackBrowsingPreference: preference
+    });
+}

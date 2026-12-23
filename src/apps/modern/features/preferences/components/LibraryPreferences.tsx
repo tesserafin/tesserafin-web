@@ -11,8 +11,7 @@ import Typography from '@mui/material/Typography';
 import React from 'react';
 
 import globalize from 'lib/globalize';
-
-import { ContentPackBrowsingPreference } from 'apps/modern/features/contentPacks/adapters/browsingPreference';
+import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
 

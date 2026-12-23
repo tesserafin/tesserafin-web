@@ -1,10 +1,10 @@
 import loading from 'components/loading/loading';
 import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/serverConnections';
+import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import Dashboard from 'utils/dashboard';
 
 import { createContentPack } from 'apps/modern/features/contentPacks/adapters/contentPacksApi';
-import { ContentPackBrowsingPreference } from 'apps/modern/features/contentPacks/adapters/browsingPreference';
 import { saveBrowsingPreference } from 'apps/modern/features/contentPacks/adapters/saveBrowsingPreference';
 import { SUGGESTED_CONTENT_PACK_NAMES } from 'apps/modern/features/contentPacks/constants/suggestedPacks';
 

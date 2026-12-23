@@ -13,11 +13,7 @@ import type { DisplaySettingsValues } from '../types/displaySettingsValues';
 import { useThemes } from 'hooks/useThemes';
 import { Theme } from 'types/webConfig';
 import { FALLBACK_THEME_ID } from 'hooks/useUserTheme';
-import {
-    ContentPackBrowsingPreference,
-    resolveBrowsingPreference
-} from 'apps/modern/features/contentPacks/adapters/browsingPreference';
-import type { UserConfiguration } from 'lib/tesserafin-sdk/generated/models/user-configuration';
+import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import events from 'utils/events';
 import { ServerConnections } from 'lib/serverConnections';
 
@@ -109,12 +105,9 @@ async function loadDisplaySettings({
     await settings.setUserInfo(userId, api);
 
     const displaySettings = {
-        // Absent, undefined and any unrecognised value all resolve to media-family-first, which is
-        // the arrangement every existing installation already has. That is what makes "existing
-        // users are not prompted" true without a migration.
-        contentPackBrowsingPreference: resolveBrowsingPreference(
-            user?.Configuration as UserConfiguration | undefined
-        ),
+        contentPackBrowsingPreference:
+            user?.Configuration?.ContentPackBrowsingPreference ??
+            ContentPackBrowsingPreference.MediaFamilyFirst,
         customCss: settings.customCss() || '',
         dashboardTheme:
             settings.dashboardTheme() || defaultTheme?.id || FALLBACK_THEME_ID,
@@ -211,13 +204,8 @@ async function saveDisplaySettings({
     if (user.Id && user.Configuration) {
         user.Configuration.DisplayMissingEpisodes =
             newDisplaySettings.displayMissingEpisodes;
-        // The whole configuration object the server last returned is sent back with one more key
-        // changed, so nothing else on it is lost. Changing your own arrangement needs no
-        // administrator right and no content-pack permission: this endpoint is plain `[Authorize]`.
-        (
-            user.Configuration as UserConfiguration
-        ).ContentPackBrowsingPreference =
-            newDisplaySettings.contentPackBrowsingPreference as ContentPackBrowsingPreference;
+        user.Configuration.ContentPackBrowsingPreference =
+            newDisplaySettings.contentPackBrowsingPreference;
         promises.push(api.updateUserConfiguration(user.Id, user.Configuration));
     }
 
