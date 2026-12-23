@@ -30,7 +30,7 @@
  */
 import type { Page } from '@playwright/test';
 
-import { REQUESTED_THEMES, waitForResolvedTheme } from './support/captureBody';
+import { REQUESTED_THEMES, waitForResolvedTheme } from './support/theme';
 import { administrator, installFixtureApi, USER_A } from './support/fixtureApi';
 import { DIST, expect, test } from './support/harness';
 

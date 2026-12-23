@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 import { signIn } from './support/b2';
-import { capturePath } from './support/captures';
 import { expect, test } from './support/origin-inventory';
 import { adminUserId, moviesLibraryId } from './support/server';
 
@@ -94,7 +93,7 @@ test.describe('theme: Tesserafin Glass', () => {
     //
     // The route-specific element each helper waits for is the readiness condition on its own: it
     // is something the route renders and the other route does not, so it proves both that the page
-    // is up and that the /home and /library captures cannot alias. No network-state wait sits in
+    // is up and that /home and /library cannot be mistaken for each other. No network-state wait sits in
     // front of it, since `networkidle` would only add a weaker gate that can time out while the
     // product is perfectly ready (see `signIn`).
     const gotoHome = async (page: Page) => {
@@ -122,15 +121,9 @@ test.describe('theme: Tesserafin Glass', () => {
 
         await gotoHome(page);
         await expectBlurToken(page, /^0(px)?$/);
-        await page.screenshot({
-            path: capturePath('glass-captures', 'classic-home.png')
-        });
 
         await gotoLibrary(page);
         await expectBlurToken(page, /^0(px)?$/);
-        await page.screenshot({
-            path: capturePath('glass-captures', 'classic-library.png')
-        });
     });
 
     test('Glass frosts the same surfaces on /home and /library', async ({
@@ -141,14 +134,8 @@ test.describe('theme: Tesserafin Glass', () => {
 
         await gotoHome(page);
         await expectBlurToken(page, /^16px$/);
-        await page.screenshot({
-            path: capturePath('glass-captures', 'glass-home.png')
-        });
 
         await gotoLibrary(page);
         await expectBlurToken(page, /^16px$/);
-        await page.screenshot({
-            path: capturePath('glass-captures', 'glass-library.png')
-        });
     });
 });

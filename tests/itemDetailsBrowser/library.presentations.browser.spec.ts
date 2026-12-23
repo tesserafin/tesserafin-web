@@ -3,7 +3,6 @@
  * around a mounted grid can do. Real production bundle and real routes over a same-origin fixture:
  * this proves client behaviour, and nothing about the real server's order.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { type Page, expect, test } from '@playwright/test';
 import { formatViolations, scanPage } from '../e2e/support/axe';
@@ -175,16 +174,6 @@ const firstVisibleName = (page: Page) =>
 
 const indexOf = (text: string) => Number(/\d{5}/.exec(text)?.[0] ?? -1);
 
-const measurements: unknown[] = [];
-test.afterAll(() => {
-    const out = resolve(__dirname, '../../test-results/library-browse');
-    mkdirSync(out, { recursive: true });
-    writeFileSync(
-        resolve(out, 'presentations.json'),
-        JSON.stringify(measurements, null, 2)
-    );
-});
-
 const PRESENTATIONS: {
     title: string;
     kind: Kind;
@@ -258,18 +247,6 @@ for (const presentation of PRESENTATIONS) {
                     const cachedPages = Number(
                         await root.getAttribute('data-rf-cached-pages')
                     );
-                    measurements.push({
-                        title,
-                        theme,
-                        layout,
-                        depth,
-                        mountedCards: hrefs.length,
-                        requestsSoFar: fixture.requests.length,
-                        cachedPages,
-                        domNodes: await page.evaluate(
-                            () => document.querySelectorAll('*').length
-                        )
-                    });
                     await expect(root).toHaveAttribute(
                         'data-rf-repeated-rows',
                         '0'
@@ -329,12 +306,6 @@ for (const presentation of PRESENTATIONS) {
                     )
                     .toBeLessThan(3);
                 expect(ledger.undeclared).toEqual([]);
-                await page.screenshot({
-                    path: resolve(
-                        __dirname,
-                        `../../test-results/library-browse/${kind}-${theme}-${layout}.png`
-                    )
-                });
             });
         }
     }
@@ -684,7 +655,6 @@ test('a long scroll leaves a bounded number of pages in the query cache', async 
             )
         );
     }
-    measurements.push({ title: 'cache after 30 jumps', peakCachedPages: peak });
     // 12 idle pages, plus what the viewport observes, plus the first request's page.
     expect(peak).toBeLessThanOrEqual(20);
 });

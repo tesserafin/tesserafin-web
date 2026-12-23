@@ -14,7 +14,6 @@ import {
     persistedState,
     renamePack,
     selectPack,
-    shot,
     submitPacks,
     test,
     USER_PAGE
@@ -97,7 +96,6 @@ test('the first administrator is created, signed in, and can seed packs', async 
     await renamePack(page, 'Movies and series', 'Film night');
     await selectPack(page, 'Movies and series');
     await addCustomPack(page, 'Grandad’s tapes');
-    await shot(page, 'onboarding-packs-populated');
 
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
@@ -168,7 +166,6 @@ test('selecting nothing issues no pack writes at all', async ({
     await expect(
         page.locator(`#wizardPacksPage .wizardPacksNoneSelected`)
     ).toBeVisible();
-    await shot(page, 'onboarding-packs-none-selected');
 
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });

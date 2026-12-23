@@ -8,20 +8,18 @@
  * profile) are replaced by fixtures. The worklet and the wasm are emitted
  * through the same `new URL(…, import.meta.url)` as in production.
  *
- * Separate from the production config, like `webpack.captures.js`, so no
- * test entry can move the shipped bundle. Output: `tests/oneampBrowser/dist/`
- * (gitignored).
+ * Output: `tests/oneampBrowser/dist/` (gitignored).
  */
 const path = require('node:path');
 const { NormalModuleReplacementPlugin } = require('webpack');
 const CopyPlugin = require('copy-webpack-plugin');
-const captures = require('./webpack.captures');
+const base = require('./webpack.harness');
 
 const harness = (name) =>
     path.resolve(__dirname, `tests/oneampBrowser/harness/${name}`);
 
 module.exports = {
-    ...captures,
+    ...base,
     entry: harness('entry.ts'),
     output: {
         path: path.resolve(__dirname, 'tests/oneampBrowser/dist'),

@@ -3,7 +3,6 @@
  * is a same-origin fixture: it proves client behaviour against a server honouring StartIndex/Limit,
  * and says nothing about the real server's ordering (see docs/ux/library-browsing.md).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { type Page, expect, test } from '@playwright/test';
 import {
@@ -179,16 +178,6 @@ const visibleNames = (page: Page) =>
             .map((card) => card.textContent ?? '')
     );
 
-const measurements: unknown[] = [];
-test.afterAll(() => {
-    const out = resolve(__dirname, '../../test-results/library-browse');
-    mkdirSync(out, { recursive: true });
-    writeFileSync(
-        resolve(out, 'measurements.json'),
-        JSON.stringify(measurements, null, 2)
-    );
-});
-
 for (const theme of ['official.classic', 'official.glass']) {
     for (const layout of ['desktop', 'mobile']) {
         test(`${theme} ${layout}: browse deep, open a film, Back to the same film`, async ({
@@ -225,16 +214,6 @@ for (const theme of ['official.classic', 'official.glass']) {
                         cards.map((c) => c.getAttribute('href'))
                     );
                 expect(new Set(allNames).size).toBe(allNames.length);
-                measurements.push({
-                    theme,
-                    layout,
-                    depth,
-                    mountedCards: seen,
-                    requestsSoFar: fixture.requests.length,
-                    domNodes: await page.evaluate(
-                        () => document.querySelectorAll('*').length
-                    )
-                });
                 // A viewport's worth of rows plus overscan, at any depth.
                 expect(seen).toBeLessThan(layout === 'mobile' ? 40 : 110);
             }
@@ -286,12 +265,6 @@ for (const theme of ['official.classic', 'official.glass']) {
                 )
             ).toBeLessThan(3);
             expect(ledger.undeclared).toEqual([]);
-            await page.screenshot({
-                path: resolve(
-                    __dirname,
-                    `../../test-results/library-browse/${theme}-${layout}-returned.png`
-                )
-            });
         });
     }
 }

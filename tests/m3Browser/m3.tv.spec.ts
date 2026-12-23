@@ -17,7 +17,6 @@ import {
     openPacksStep,
     openUserStep,
     PACKS_PAGE,
-    shot,
     test,
     USER_PAGE
 } from './support/harness';
@@ -107,8 +106,6 @@ test('the step is navigable and operable with a remote', async ({
     await page.locator('#radioContentPackFirst').focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#radioContentPackFirst')).toBeChecked();
-
-    await shot(page, 'tv-packs-populated');
 
     await page.locator(`${PACKS_PAGE} button[type="submit"]`).focus();
     await page.keyboard.press('Enter');

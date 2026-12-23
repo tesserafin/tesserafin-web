@@ -1168,7 +1168,7 @@ never a platform rule, and it is recorded in the evidence register as
 **`FACT`** These two documents live in `tesserafin-web` because both accepted native-client RFCs live
 there (T-01's repository field, and RFC-0008's). The chosen path
 `docs/tesserafin/native-wave-1/` follows the existing convention of subdirectories under
-`docs/tesserafin/` (`bench-hdr/`, `captures/`).
+`docs/tesserafin/` (`bench-hdr/`).
 
 **`FACT`** This **does not decide** the future source-code repository boundary, which RFC-0006 §2.1
 already settled in favour of `tesserafin-mobile` (T-02).

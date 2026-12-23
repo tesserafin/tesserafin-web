@@ -13,7 +13,6 @@ import {
     openPacksStep,
     openUserStep,
     PACKS_PAGE,
-    shot,
     submitPacks,
     test,
     USER_PAGE
@@ -116,7 +115,6 @@ test('the step is reachable and operable by touch, and nothing is clipped', asyn
         `${PACKS_PAGE} .checkboxContainer:has(#radioContentPackFirst) label`
     );
     await expect(page.locator('#radioContentPackFirst')).toBeChecked();
-    await shot(page, 'mobile-packs-populated');
 
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });

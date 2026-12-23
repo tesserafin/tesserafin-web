@@ -1,25 +1,14 @@
 #!/usr/bin/env node
 /**
- * Static server for the server-free capture suite.
- *
- * One origin, one directory: `tests/captures/dist/`, which holds the harness bundle, its HTML and
- * the two token sets. Nothing is fetched from anywhere else, which is what makes "these captures
- * needed no Tesserafin server and no network" a checkable claim rather than an assertion.
- *
- * Modelled on `tests/reader/serve.mjs`, deliberately: that file already established the pattern for
- * a server-free Playwright suite in this repo, and a second, differently-shaped static server would
- * be two things to keep correct.
+ * Static server of the component suites: one origin, one directory (`HARNESS_ROOT`), so that a
+ * page of theirs can reach nothing else.
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { dirname, join, normalize, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, normalize, resolve, sep } from 'node:path';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = process.env.CAPTURE_SUITE_ROOT
-    ? resolve(process.env.CAPTURE_SUITE_ROOT)
-    : join(HERE, 'dist');
-const PORT = Number(process.env.CAPTURE_SUITE_PORT || 4321);
+const ROOT = resolve(process.env.HARNESS_ROOT);
+const PORT = Number(process.env.HARNESS_PORT);
 
 const MIME = {
     '.html': 'text/html; charset=utf-8',
@@ -55,13 +44,11 @@ const server = createServer((request, response) => {
     const extension = target.slice(target.lastIndexOf('.'));
     response.writeHead(200, {
         'content-type': MIME[extension] ?? 'application/octet-stream',
-        // Never cache: a capture run rebuilds the bundle and rewrites the token files, and a stale
-        // 304 would produce a screenshot of the previous palette.
         'cache-control': 'no-store'
     });
     createReadStream(target).pipe(response);
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-    console.log(`[captures] serving ${ROOT} on http://127.0.0.1:${PORT}`);
+    console.log(`[harness] serving ${ROOT} on http://127.0.0.1:${PORT}`);
 });

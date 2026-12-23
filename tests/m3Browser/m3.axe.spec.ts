@@ -20,7 +20,7 @@ import {
     FROSTED,
     REQUESTED_THEMES,
     waitForResolvedTheme
-} from './support/captureBody';
+} from './support/theme';
 import {
     administrator,
     installFixtureApi,
@@ -116,7 +116,7 @@ async function signIn(page: Parameters<typeof installFixtureApi>[0]) {
 
 /**
  * Sign in, then reload with the setup still incomplete so the application resolves the user's
- * theme by itself — the same route `captureBody` takes. Before sign-in there is no user whose theme
+ * theme by itself. Before sign-in there is no user whose theme
  * could resolve, which is why the user step above is scanned in the default theme only.
  *
  * The surface variant is asserted as well as the theme id: a Glass scan that ran against an opaque

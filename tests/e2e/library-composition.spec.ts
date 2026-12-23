@@ -305,11 +305,6 @@ test.describe('Library page composition, against the live route', () => {
         ).toBeGreaterThan(0);
         await expect(page.locator('[data-rf-slot="media-grid"]')).toBeVisible();
 
-        await page.screenshot({
-            path: 'test-results/library-desktop-grid-inline.png',
-            fullPage: true
-        });
-
         // --- Apply ---------------------------------------------------------------------------
         await applyRecipeThroughStudio(page, {
             layout: 'shelf',
@@ -363,11 +358,6 @@ test.describe('Library page composition, against the live route', () => {
             'a recipe changed which items the reader received, or their order'
         ).toEqual(officialItems);
 
-        await page.screenshot({
-            path: 'test-results/library-desktop-shelf-drawer.png',
-            fullPage: true
-        });
-
         // --- The drawer, opened --------------------------------------------------------------
         const beforeOpen = await settledLedger(page, ledger);
         await page.locator('.rf-filter-drawer__trigger').click();
@@ -379,11 +369,6 @@ test.describe('Library page composition, against the live route', () => {
             'opening a drawer is not a data event'
         ).toEqual(beforeOpen);
         expect(await renderedItems(page)).toEqual(officialItems);
-
-        await page.screenshot({
-            path: 'test-results/library-desktop-drawer-open.png',
-            fullPage: true
-        });
 
         await page.keyboard.press('Escape');
         await expect(
@@ -492,11 +477,6 @@ test.describe('Library page composition, against the live route', () => {
             )
         ).toBe(true);
 
-        await page.screenshot({
-            path: 'test-results/library-mobile-drawer.png',
-            fullPage: false
-        });
-
         // … and no fixed panel pushed the document sideways.
         expect(
             await page.evaluate(
@@ -555,11 +535,6 @@ test.describe('Library page composition, against the live route', () => {
         await expect(
             page.locator('[data-rf-slot="filter-drawer"]')
         ).toBeVisible();
-
-        await page.screenshot({
-            path: 'test-results/library-shelf-keyboard-drawer.png',
-            fullPage: false
-        });
 
         await page.keyboard.press('Escape');
         await expect(

@@ -117,11 +117,6 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     await expect(records).toContainText('Smoke Test Movie');
     await expect(records).toContainText('Resume at 0:00:01');
 
-    await page.screenshot({
-        path: 'test-results/jellyfin-import-review.png',
-        fullPage: true
-    });
-
     // Import: the member's account needs a password and gets one library.
     const newAccount = page.locator(`[data-new-account="${MEMBER}"]`);
     await newAccount
@@ -235,10 +230,6 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
         .not.toBe(RESUME_TICKS);
     await memberContext.close();
     await member.api.dispose();
-    await page.screenshot({
-        path: 'test-results/jellyfin-import-report.png',
-        fullPage: true
-    });
 
     // Roll back: the admin's two records still hold what the import wrote and are restored; the member's
     // record changed in the player and is kept, and so is the account they used.

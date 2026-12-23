@@ -86,8 +86,7 @@
  * `data-rf-hero` is the one attribute a theme's hero choice reaches, and the rules below are the
  * whole of what it does: no treatment changes which images are built, which requests are issued or
  * which sections render. `backdrop` is deliberately UNSTYLED here — it is the platform default, so
- * leaving it to the base rules above is what keeps the default page byte-identical to the one that
- * shipped before the binding, which the committed captures confirm.
+ * leaving it to the base rules above is what keeps the default page as it is without a theme.
  *
  * `poster` drops the decorative band (the element is not rendered at all) and gives the poster the
  * space it frees. `minimal` goes further: a compact poster and tighter headings, for a page that

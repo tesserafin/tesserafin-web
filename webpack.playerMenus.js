@@ -1,7 +1,7 @@
 const path = require('node:path');
 const { NormalModuleReplacementPlugin } = require('webpack');
 const CopyPlugin = require('copy-webpack-plugin');
-const captures = require('./webpack.captures');
+const harness = require('./webpack.harness');
 
 const fixture = (name) =>
     path.resolve(__dirname, `tests/playerMenusBrowser/harness/${name}.ts`);
@@ -9,17 +9,17 @@ const fixture = (name) =>
 // Component browser rig, separate from the shipped graph. The real menu, adapters,
 // focusManager, keyboardNavigation and styles run against a fixture engine/API.
 module.exports = {
-    ...captures,
+    ...harness,
     entry: path.resolve(
         __dirname,
         'tests/playerMenusBrowser/harness/entry.tsx'
     ),
     output: {
-        ...captures.output,
+        ...harness.output,
         path: path.resolve(__dirname, 'tests/playerMenusBrowser/dist')
     },
     resolve: {
-        ...captures.resolve,
+        ...harness.resolve,
         alias: {
             'components/playback/playbackmanager$': fixture('engine'),
             'lib/serverConnections$': fixture('services'),
@@ -40,10 +40,7 @@ module.exports = {
         new CopyPlugin({
             patterns: [
                 {
-                    from: path.resolve(
-                        __dirname,
-                        'tests/captures/harness/index.html'
-                    ),
+                    from: path.resolve(__dirname, 'tests/harness/index.html'),
                     to: 'index.html'
                 }
             ]

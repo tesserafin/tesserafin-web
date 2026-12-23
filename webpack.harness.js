@@ -1,28 +1,16 @@
 /**
- * Build for the server-free capture harness (`tests/captures/`).
- *
- * A separate, self-contained config rather than an extension of `webpack.common.js`. Two reasons:
- *
- *   - the production graph carries the whole app — routers, the SDK, the legacy tree, the service
- *     worker — and none of it is needed to render one component. Extending it would make a capture
- *     run cost a full app build and couple screenshot evidence to unrelated build changes;
- *   - more importantly, the production config must not grow an entry that exists only for tests.
- *
- * Output goes to `tests/captures/dist/`, which is gitignored: captures are evidence, the bundle
- * that produced them is not.
+ * Shared build of the browser suites that mount real modules outside the application
+ * (`webpack.playerMenus.js`, `webpack.dialogFocus.js`, `webpack.oneamp.js`), so that the production
+ * config never grows an entry that exists only for tests.
  */
 const path = require('node:path');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
     mode: 'development',
-    // Inline source maps would double the bundle and are never read here — the harness is driven
-    // by Playwright, not debugged in a browser.
     devtool: false,
-    entry: path.resolve(__dirname, 'tests/captures/harness/entry.tsx'),
     output: {
-        path: path.resolve(__dirname, 'tests/captures/dist'),
-        filename: 'captures.bundle.js',
+        filename: 'harness.bundle.js',
         clean: true
     },
     resolve: {
@@ -77,10 +65,7 @@ module.exports = {
         new CopyPlugin({
             patterns: [
                 {
-                    from: path.resolve(
-                        __dirname,
-                        'tests/captures/harness/index.html'
-                    ),
+                    from: path.resolve(__dirname, 'tests/harness/index.html'),
                     to: 'index.html'
                 }
             ]

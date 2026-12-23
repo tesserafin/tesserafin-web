@@ -7,7 +7,6 @@
  * `scripts/verify-runtime-origins.mjs --expect-specs` fails if a listed spec stops importing this
  * module.
  */
-import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 
@@ -15,9 +14,6 @@ export { expect, test } from '../../e2e/support/origin-inventory';
 
 export const REPO_ROOT = resolve(__dirname, '..', '..', '..');
 export const DIST = join(REPO_ROOT, 'dist');
-export const ARTIFACTS = join(REPO_ROOT, 'test-results', 'm3-browser');
-
-mkdirSync(ARTIFACTS, { recursive: true });
 
 export const PACKS_PAGE = '#wizardPacksPage';
 export const USER_PAGE = '#wizardUserPage';
@@ -48,9 +44,6 @@ export async function openPacksStep(page: Page): Promise<void> {
         timeout: 45_000
     });
 }
-
-export const shot = (page: Page, name: string) =>
-    page.screenshot({ path: join(ARTIFACTS, `${name}.png`), fullPage: false });
 
 /** Every suggestion row, in document order, as `{ name, selected }`. */
 export function packRows(

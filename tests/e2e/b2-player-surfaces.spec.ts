@@ -15,7 +15,6 @@ import {
     signIn,
     useTheme
 } from './support/b2';
-import { capturePath } from './support/captures';
 
 /**
  * The player and its error dialog fit the screen and can be reached at every form factor.
@@ -84,12 +83,6 @@ test.describe('player controls and error dialog at every form factor', () => {
                     dialogLayout.horizontalOverflowPx,
                     `the terminal playback error dialog at ${factor} in ${theme} must not push the page sideways`
                 ).toBeLessThanOrEqual(1);
-                await page.screenshot({
-                    path: capturePath(
-                        'b2-captures',
-                        `${theme}-${factor}-player-error.png`
-                    )
-                });
 
                 // Its dismissal control must be present, named, and operable — the presentation
                 // half of B1's recovery clause. A dialog nobody can close is a dead end at any
@@ -131,12 +124,6 @@ test.describe('player controls and error dialog at every form factor', () => {
                     playerLayout.offscreenControls,
                     `the player at ${factor} in ${theme} must not leave a control outside the viewport`
                 ).toEqual([]);
-                await page.screenshot({
-                    path: capturePath(
-                        'b2-captures',
-                        `${theme}-${factor}-player.png`
-                    )
-                });
 
                 // A remote user must be able to put focus on a player control and see it.
                 await page.keyboard.press('Tab');

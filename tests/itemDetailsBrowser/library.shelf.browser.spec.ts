@@ -3,7 +3,6 @@
  * Real production bundle and real routes over a same-origin fixture: this proves client behaviour,
  * and nothing about the real server's order (see docs/ux/library-browsing.md).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { type Page, expect, test } from '@playwright/test';
 import { AXE_VERSION, formatViolations, scanPage } from '../e2e/support/axe';
@@ -191,16 +190,6 @@ const leftmost = (page: Page) =>
 
 const indexOf = (text: string) => Number(/\d{5}/.exec(text)?.[0] ?? -1);
 
-const measurements: unknown[] = [];
-test.afterAll(() => {
-    const out = resolve(__dirname, '../../test-results/library-browse');
-    mkdirSync(out, { recursive: true });
-    writeFileSync(
-        resolve(out, 'shelf.json'),
-        JSON.stringify(measurements, null, 2)
-    );
-});
-
 for (const kind of Object.keys(KINDS) as Kind[]) {
     const { total, opened, openedAt, url } = KINDS[kind];
     for (const theme of ['official.classic', 'official.glass']) {
@@ -260,19 +249,6 @@ for (const kind of Object.keys(KINDS) as Kind[]) {
                         .toBeLessThan(layout === 'mobile' ? 3 : 7);
                     await page.waitForTimeout(150);
                     const mounted = await page.locator(CARD).count();
-                    measurements.push({
-                        kind,
-                        theme,
-                        layout,
-                        depth,
-                        mountedCards: mounted,
-                        requestsSoFar: fixture.requests.length,
-                        cachedPages: Number(
-                            await page
-                                .locator(ROOT)
-                                .getAttribute('data-rf-cached-pages')
-                        )
-                    });
                     expect(mounted).toBeLessThan(layout === 'mobile' ? 14 : 24);
                     // Nothing outside the visible neighbourhood fetched pages it did not touch.
                     expect(fixture.requests.length).toBeLessThan(14);
@@ -341,12 +317,6 @@ for (const kind of Object.keys(KINDS) as Kind[]) {
                     )
                     .toBeLessThan(3);
                 expect(ledger.undeclared).toEqual([]);
-                await page.screenshot({
-                    path: resolve(
-                        __dirname,
-                        `../../test-results/library-browse/shelf-${kind}-${theme}-${layout}.png`
-                    )
-                });
             });
         }
     }
@@ -689,13 +659,6 @@ test('the shelf is a list that states each position and the total, and its space
         ),
         formatViolations(result)
     ).toEqual([]);
-    measurements.push({
-        axe: AXE_VERSION,
-        scope: ROOT,
-        passes: result.passCount,
-        incomplete: result.incompleteCount,
-        bySeverity: result.bySeverity
-    });
 });
 
 test.describe('touch, emulated', () => {
@@ -766,7 +729,6 @@ test.describe('touch, emulated', () => {
         await page.waitForTimeout(600);
         expect(await position()).toBe(rest);
         const { left } = await leftmost(page);
-        measurements.push({ touch: 'emulated', restingCardOffsetPx: left });
 
         // A tap opens the card, and Back returns to it and that offset.
         const card = page.locator(CARD).filter({ hasText: /Movie/ }).nth(3);
@@ -847,7 +809,6 @@ test('a long walk along the shelf leaves a bounded number of pages in the cache'
             )
         );
     }
-    measurements.push({ title: 'shelf, 30 jumps', peakCachedPages: peak });
     // 12 idle pages, plus what the window observes, plus the first request's page.
     expect(peak).toBeLessThanOrEqual(20);
 });

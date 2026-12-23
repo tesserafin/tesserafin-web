@@ -3,9 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * Server-free browser suite for the Content packs slice (#138).
  *
- * Like `playwright.itemDetails.config.ts`, `playwright.delivery.config.ts` and
- * `playwright.captures.config.ts`, and unlike `playwright.config.ts`, this needs **no Tesserafin
- * server**. It reuses `tests/reader/serve.mjs` to serve the production build at the origin root, and
+ * Unlike `playwright.config.ts`, this needs **no Tesserafin server**. It reuses `tests/reader/serve.mjs` to serve the production build at the origin root, and
  * each spec installs a same-origin fixture API on top — see `tests/contentPacksBrowser/support/
  * fixtureApi.ts` for why the API cannot live on another port.
  *
@@ -25,9 +23,6 @@ import { defineConfig, devices } from '@playwright/test';
  * projects rather than one project resizing itself so that a failure names the viewport it failed
  * at, and so the TV project can carry `hasTouch: false` honestly.
  *
- * One worker throughout: the screenshots written under `test-results/content-packs-browser/` are
- * evidence, and two workers capturing the same route at different moments would produce artifacts
- * that differ for reasons unrelated to the route.
  */
 const PORT = Number(process.env.CONTENT_PACKS_SUITE_PORT || 4325);
 const BASE_URL = `http://127.0.0.1:${PORT}`;
@@ -45,8 +40,6 @@ export default defineConfig({
         baseURL: BASE_URL,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
-        // Deterministic rendering, for the same reason the capture suite pins them: an artifact
-        // that moved between runs would be worthless as evidence.
         locale: 'en-GB',
         timezoneId: 'UTC'
     },

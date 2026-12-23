@@ -5,7 +5,6 @@ import {
     openPacksStep,
     openUserStep,
     selectPack,
-    shot,
     submitPacks,
     test,
     USER_PAGE
@@ -61,7 +60,6 @@ test('a failed account creation is never followed by a login attempt', async ({
 
     // Still on the user step. The wizard did not advance and did not fall into the ordinary app.
     expect(page.url()).toContain('/wizard/user');
-    await shot(page, 'failure-startup-user');
 });
 
 test('a failed sign-in keeps the operator on the step, and retry creates no second user', async ({
@@ -93,7 +91,6 @@ test('a failed sign-in keeps the operator on the step, and retry creates no seco
         ''
     );
     expect(page.url()).toContain('/wizard/user');
-    await shot(page, 'failure-authentication');
 
     // Retry, this time with a server that accepts the sign-in.
     fixture.profile.faults = {};
@@ -141,7 +138,6 @@ test('a partial seeding failure does not advance, and retry does not duplicate',
         'Music',
         'Podcasts'
     ]);
-    await shot(page, 'failure-partial-seeding');
 
     // Retry finishes the job instead of doubling it: one more write, for the one that failed.
     await submitPacks(page);

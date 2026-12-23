@@ -4,7 +4,7 @@ import {
     USER_A,
     USER_B
 } from './support/fixtureApi';
-import { DIST, expect, shot, test } from './support/harness';
+import { DIST, expect, test } from './support/harness';
 
 /**
  * The primary navigation: the bar's destination row (`navigation.shell: topbar`) or the persistent
@@ -107,7 +107,6 @@ test('an absent arrangement renders exactly today’s navigation', async ({
     expect(labels).toContain('Movies');
     expect(labels).toContain('Music');
     expect(labels).not.toContain('Content packs');
-    await shot(page, 'nav-media-family-first');
 });
 
 test('an unrecognised arrangement is treated as media-family-first', async ({
@@ -145,7 +144,6 @@ test('content-pack-first leads with packs and hides no media family', async ({
         .first()
         .getAttribute('href');
     expect(href).toContain('contentpacks');
-    await shot(page, 'nav-content-pack-first');
 });
 
 test('the arrangement survives a reload, from the server and not from a cache', async ({
@@ -224,7 +222,6 @@ test('the settings control moves the arrangement in both directions', async ({
         'input[name="contentPackBrowsingPreference"]'
     );
     await arrangement.waitFor({ state: 'attached', timeout: 45_000 });
-    await shot(page, 'settings-browsing-arrangement');
 
     // It starts on the resolved default, not on an empty control.
     await expect(arrangement).toHaveValue('MediaFamilyFirst');

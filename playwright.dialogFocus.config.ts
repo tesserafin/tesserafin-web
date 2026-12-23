@@ -20,12 +20,12 @@ export default defineConfig({
             env: { READER_SUITE_PORT: String(APP_PORT) }
         },
         {
-            command: 'node tests/captures/serve.mjs',
+            command: 'node tests/harness/serve.mjs',
             url: `http://127.0.0.1:${COMPONENT_PORT}/index.html`,
             reuseExistingServer: false,
             env: {
-                CAPTURE_SUITE_PORT: String(COMPONENT_PORT),
-                CAPTURE_SUITE_ROOT: 'tests/dialogFocusBrowser/dist'
+                HARNESS_PORT: String(COMPONENT_PORT),
+                HARNESS_ROOT: 'tests/dialogFocusBrowser/dist'
             }
         }
     ],

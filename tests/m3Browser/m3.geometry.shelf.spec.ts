@@ -9,10 +9,9 @@
  * and `MediaCard`'s 2px `:focus-visible` ring at `outline-offset: 2px`.
  *
  * WHY THIS IS A GEOMETRY SPEC AND NOT A MATERIAL ONE. Computed style reports the full `box-shadow`
- * and the full `outline` whether or not the pixels survive, so every existing assertion on this
- * screen — `m3.captures`' material records included — passed while the ring was invisible. The only
- * thing that can fail when the clip comes back is a comparison of BOXES: the scroller's box against
- * the card's, against what the card's own shadow and ring actually need.
+ * and the full `outline` whether or not the pixels survive. The only thing that can fail when the
+ * clip comes back is a comparison of BOXES: the scroller's box against the card's, against what the
+ * card's own shadow and ring actually need.
  *
  * WHY IT ALSO ASSERTS THE RESTING LAYOUT. The repair is vertical padding on the scroller cancelled
  * by an equal negative margin. That is only correct if the cards do not move, so the spec pins the
@@ -20,7 +19,7 @@
  * that was not cancelled shows up here as a card pushed down, not as a screenshot somebody has to
  * squint at.
  */
-import { REQUESTED_THEMES, waitForResolvedTheme } from './support/captureBody';
+import { REQUESTED_THEMES, waitForResolvedTheme } from './support/theme';
 import { administrator, installFixtureApi, USER_A } from './support/fixtureApi';
 import { DIST, expect, test } from './support/harness';
 

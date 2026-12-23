@@ -16,8 +16,7 @@ import { defineConfig, devices } from '@playwright/test';
  * the application reached the candidate server zero times.
  *
  * Three viewports, one project each, so a failure names the viewport it failed at and the TV project
- * can carry `hasTouch: false` honestly. One worker: the screenshots under
- * `test-results/m3-browser/` are evidence.
+ * can carry `hasTouch: false` honestly.
  */
 const PORT = Number(process.env.M3_SUITE_PORT || 4327);
 const BASE_URL = `http://127.0.0.1:${PORT}`;

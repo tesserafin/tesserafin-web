@@ -1,7 +1,7 @@
 const path = require('node:path');
 const { NormalModuleReplacementPlugin } = require('webpack');
 const CopyPlugin = require('copy-webpack-plugin');
-const captures = require('./webpack.captures');
+const harness = require('./webpack.harness');
 const adapters = path.resolve(
     __dirname,
     'tests/dialogFocusBrowser/harness/adapters.ts'
@@ -9,11 +9,11 @@ const adapters = path.resolve(
 // A production-mode component bundle, separate from the unmodified shipped app.
 // Keep real inputManager/focusManager/keyboardNavigation/browser/dialogHelper.
 module.exports = {
-    ...captures,
+    ...harness,
     mode: 'production',
     entry: path.resolve(__dirname, 'tests/dialogFocusBrowser/harness/entry.ts'),
     output: {
-        ...captures.output,
+        ...harness.output,
         path: path.resolve(__dirname, 'tests/dialogFocusBrowser/dist')
     },
     plugins: [
@@ -24,10 +24,7 @@ module.exports = {
         new CopyPlugin({
             patterns: [
                 {
-                    from: path.resolve(
-                        __dirname,
-                        'tests/captures/harness/index.html'
-                    ),
+                    from: path.resolve(__dirname, 'tests/harness/index.html'),
                     to: 'index.html'
                 }
             ]

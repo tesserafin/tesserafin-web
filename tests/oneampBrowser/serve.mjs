@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
  * Static server for the OneAmp browser suite: one origin, `tests/oneampBrowser/dist/`.
- * Unlike `tests/captures/serve.mjs` it answers byte ranges, because `<audio>` seeking needs
- * 206 responses. It also writes the WAV fixtures before listening, so the suite needs no
+ * It answers byte ranges, because `<audio>` seeking needs 206 responses. It also writes the WAV fixtures before listening, so the suite needs no
  * committed binaries.
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';

@@ -13,7 +13,7 @@ on:
       - 'src/components/htmlMediaHelper.js'
       - 'tests/oneampBrowser/**'
       - 'webpack.oneamp.js'
-      - 'webpack.captures.js'
+      - 'webpack.harness.js'
       - 'playwright.oneamp.config.ts'
       - '.github/workflows/ci-oneamp-browser.yml'
       - 'package.json'

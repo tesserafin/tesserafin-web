@@ -14,7 +14,6 @@ import {
     signIn,
     useTheme
 } from './support/b2';
-import { capturePath } from './support/captures';
 
 /**
  * Every primary page is usable at the three form factors, in both themes: the page does not scroll
@@ -60,13 +59,6 @@ test.describe('primary pages at every form factor', () => {
                         report.clippedDialogs,
                         `${label} at ${factor} in ${theme} must not clip a dialog`
                     ).toEqual([]);
-                    await page.screenshot({
-                        path: capturePath(
-                            'b2-captures',
-                            `${theme}-${factor}-${label}.png`
-                        ),
-                        fullPage: false
-                    });
                 };
 
                 // 1. HOME.

@@ -86,7 +86,7 @@ test('header positions, scroll materials and search share the active shell', asy
 
 test('Cinéma and Édition are selectable, persist, and render their own palette', async ({
     page
-}, testInfo) => {
+}) => {
     test.setTimeout(120000);
     const auth = page.waitForResponse(
         (response) =>
@@ -154,9 +154,6 @@ test('Cinéma and Édition are selectable, persist, and render their own palette
                     )
                     .toBe(900);
             }
-            await page.screenshot({
-                path: testInfo.outputPath(id + '-' + width + '.png')
-            });
         }
         await page.setViewportSize({ width: 1440, height: 900 });
     }

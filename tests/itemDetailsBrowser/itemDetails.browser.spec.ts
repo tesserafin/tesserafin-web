@@ -15,7 +15,6 @@
  * The route is now a code-split async route, so this suite also proves the delivery boundary from
  * the outside: the chunk is not fetched until a viewer navigates to an item.
  */
-import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { type Page, expect, test } from '@playwright/test';
@@ -25,9 +24,6 @@ import { SERVER_ID, installFixtureApi } from './support/fixtureApi';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
 const DIST = join(REPO_ROOT, 'dist');
-const ARTIFACTS = join(REPO_ROOT, 'test-results', 'item-details-browser');
-
-mkdirSync(ARTIFACTS, { recursive: true });
 
 const PAGE = '#itemDetailPage';
 
@@ -110,11 +106,6 @@ test.describe('migrated Item Details, in a real browser', () => {
 
         expect(ledger.undeclared, 'undeclared API requests').toEqual([]);
         expect(ledger.requests.join('\n')).toContain('/Items/movie-1');
-
-        await page.screenshot({
-            path: join(ARTIFACTS, 'movie.png'),
-            fullPage: true
-        });
     });
 
     /**
@@ -296,11 +287,6 @@ test.describe('migrated Item Details, in a real browser', () => {
             .allTextContents();
         expect(names).toEqual(['Episode 1', 'Episode 2', 'Episode 3']);
         expect(ledger.undeclared).toEqual([]);
-
-        await page.screenshot({
-            path: join(ARTIFACTS, 'season.png'),
-            fullPage: true
-        });
     });
 
     test('a series shows seasons and never an episode list', async ({
@@ -316,11 +302,6 @@ test.describe('migrated Item Details, in a real browser', () => {
             )
             .allTextContents();
         expect(names).toEqual(['Season 1']);
-
-        await page.screenshot({
-            path: join(ARTIFACTS, 'series.png'),
-            fullPage: true
-        });
     });
 
     /** Episodic navigation: a season's child card opens that episode's own details page. */
@@ -363,11 +344,6 @@ test.describe('migrated Item Details, in a real browser', () => {
         await expect(
             page.locator('[data-rf-slot="state-error"]')
         ).toBeVisible();
-
-        await page.screenshot({
-            path: join(ARTIFACTS, 'malformed-route.png'),
-            fullPage: true
-        });
     });
 
     /**
@@ -478,11 +454,6 @@ test.describe('migrated Item Details, narrow mobile', () => {
             result.violations.length,
             `accessibility violations on mobile:\n${formatViolations(result)}`
         ).toBe(0);
-
-        await page.screenshot({
-            path: join(ARTIFACTS, 'movie-mobile.png'),
-            fullPage: true
-        });
     });
 });
 
@@ -518,11 +489,6 @@ test.describe('migrated Item Details, TV viewport', () => {
                 `${action} was not reachable by Tab; reached: ${[...reached].join(', ')}`
             ).toBe(true);
         }
-
-        await page.screenshot({
-            path: join(ARTIFACTS, 'movie-tv.png'),
-            fullPage: true
-        });
     });
 });
 
@@ -555,40 +521,4 @@ test.describe('migrated Item Details, reduced motion', () => {
             `accessibility violations under reduced motion:\n${formatViolations(result)}`
         ).toBe(0);
     });
-});
-
-/**
- * Side-by-side captures for owner visual acceptance.
- *
- * These assert only that the route reached a rendered state — the picture is the deliverable, and
- * judging it is the owner's job, not a test's. The equivalence classes are the ones the fixture API
- * can serve; the remaining nineteen are covered by the jsdom suite against the frozen fixture.
- */
-test.describe('migrated Item Details, capture set', () => {
-    for (const [label, query] of [
-        ['movie', 'id=movie-1'],
-        ['series', 'id=series-1'],
-        ['season', 'id=season-1'],
-        ['episode', 'id=episode-1'],
-        ['music-album', 'id=album-1'],
-        ['person', 'id=person-1'],
-        ['series-timer', 'seriesTimerId=seriestimer-1']
-    ] as const) {
-        test(`captures ${label}`, async ({ page, baseURL }) => {
-            await installFixtureApi(page, baseURL as string, DIST);
-            await page.goto(`/#/details?${query}&serverId=${SERVER_ID}`);
-            await page.waitForSelector(
-                `${PAGE} [data-detail-section="nameContainer"] h1`,
-                { timeout: 30_000 }
-            );
-            await page.waitForTimeout(1500);
-
-            expect(await renderedSections(page)).toContain('nameContainer');
-
-            await page.screenshot({
-                path: join(ARTIFACTS, `capture-${label}.png`),
-                fullPage: true
-            });
-        });
-    }
 });

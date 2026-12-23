@@ -14,12 +14,12 @@ export default defineConfig({
         launchOptions: { executablePath: process.env.PLAYER_MENU_CHROMIUM }
     },
     webServer: {
-        command: 'node tests/captures/serve.mjs',
+        command: 'node tests/harness/serve.mjs',
         url: `http://127.0.0.1:${PORT}/index.html`,
         reuseExistingServer: false,
         env: {
-            CAPTURE_SUITE_PORT: String(PORT),
-            CAPTURE_SUITE_ROOT: 'tests/playerMenusBrowser/dist'
+            HARNESS_PORT: String(PORT),
+            HARNESS_ROOT: 'tests/playerMenusBrowser/dist'
         }
     },
     projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }]

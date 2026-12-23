@@ -1,22 +1,12 @@
 /**
- * #129 Step 2, Phase 7: both official Item Details recipes, in the real production bundle.
- *
- * The jsdom suites prove composition and the request ledger precisely; they never load the built
- * chunk, never lay anything out and never run an accessibility scan against real CSS. This drives
- * `/details` in a real Chromium, under Tesserafin Classic and under Frosted Glass, and produces
- * the pictures a maintainer needs to accept the change.
+ * Both official Item Details recipes, in the production bundle: every kind of item the fixture API
+ * serves renders and fits its viewport, the two themes order the same surfaces differently, and axe
+ * finds nothing.
  *
  * The recipe reaches the route the way the application delivers it: the applied-presentation record
- * in `localStorage`, written before the first navigation, read by `PresentationProvider`. No theme
- * id is set and no account is involved — a recipe is a local, per-browser document.
- *
- *     npm run build:production && npm run test:item-details-browser
- *
- * The assertions here are deliberately narrow — the route reached a rendered state, the two themes
- * differ in the order they render, both show the same set of surfaces, and axe finds nothing. The
- * PICTURE is the deliverable, and judging it is the maintainer's job, not a test's.
+ * in `localStorage`, read by `PresentationProvider`.
  */
-import { mkdirSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { type Page, expect, test } from '@playwright/test';
@@ -27,11 +17,8 @@ import glassManifest from '../../tesserafin-design/themes/glass/theme.json';
 import { SERVER_ID, installFixtureApi } from './support/fixtureApi';
 
 const DIST = resolve(__dirname, '../../dist');
-const ARTIFACTS = resolve(__dirname, '../../test-results/item-details-recipes');
 const PAGE = '.rf-item-details';
 const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
-
-mkdirSync(ARTIFACTS, { recursive: true });
 
 const THEMES = [
     {
@@ -48,7 +35,7 @@ const THEMES = [
     }
 ] as const;
 
-/** The semantic extremes Phase 7 asks for, limited to what the fixture API can serve. */
+/** The kinds of item the fixture API serves. */
 const SUBJECTS = [
     { id: 'movie', query: 'id=movie-1' },
     { id: 'series', query: 'id=series-1' },
@@ -87,22 +74,13 @@ function tokenTierFor(themeId: string): string | null {
 }
 
 /**
- * Dress the page in a theme — BOTH halves of it.
- *
- * The first cut of this suite wrote the applied-presentation record and nothing else. That
- * delivered the recipe and left the palette at the default, so the two themes differed only by
- * section order and a maintainer reasonably read them as "nearly identical". A capture that shows
- * less than a reader sees is not evidence.
- *
- * A theme reaches a reader as two things and this applies both:
+ * Dress the page in a theme, which reaches a reader as two things:
  *
  *   - its TOKENS — the emitted `[data-rf-theme]` tier above, plus the attribute that selects it;
  *   - its RECIPE — `presentation`, through the record `PresentationProvider` reads.
  *
- * The picker path (`userSettings.theme()` → `themeManager` → `THEME_CHANGE`) is deliberately not
- * driven here: it needs the authenticated settings round-trip this server-free fixture does not
- * reproduce, and it is not what #129 Step 2 changes. What is asserted below is that both halves
- * arrived — `data-rf-theme` is the requested id and `--rf-color-surface` differs between the two.
+ * The theme picker is not driven here: it needs the settings round-trip this fixture has no server
+ * for.
  */
 async function wearTheme(page: Page, themeId: string, presentation: unknown) {
     await page.addInitScript(
@@ -122,8 +100,7 @@ async function settleTheme(page: Page, themeId: string) {
     const tier = tokenTierFor(themeId);
     if (tier) await page.addStyleTag({ path: tier });
     await page.evaluate((id) => {
-        // `useAppTheme` writes this on mount from the default entry; the capture is of a reader
-        // who chose this theme, so it is set back afterwards.
+        // `useAppTheme` writes this on mount from the default entry; this reader chose the theme.
         document.documentElement.setAttribute('data-rf-theme', id as string);
     }, themeId);
     await page.waitForTimeout(300);
@@ -154,7 +131,7 @@ for (const theme of THEMES) {
     test.describe(`Item Details under ${theme.label}`, () => {
         for (const subject of SUBJECTS) {
             for (const viewport of VIEWPORTS) {
-                test(`captures ${subject.id} at ${viewport.id}`, async ({
+                test(`${subject.id} fits a ${viewport.id} viewport`, async ({
                     page,
                     baseURL
                 }) => {
@@ -164,14 +141,15 @@ for (const theme of THEMES) {
                         theme.themeId,
                         theme.manifest.presentation
                     );
-                    await installFixtureApi(page, baseURL as string, DIST);
+                    const ledger = await installFixtureApi(
+                        page,
+                        baseURL as string,
+                        DIST
+                    );
                     await open(page, subject.query);
                     await settleTheme(page, theme.themeId);
 
-                    expect(await sectionsOf(page)).toContain('nameContainer');
-
-                    // No horizontal overflow at any width — a reordered composition must stay
-                    // usable, not merely render.
+                    expect(ledger.undeclared).toEqual([]);
                     const overflow = await page.evaluate(
                         () =>
                             document.documentElement.scrollWidth >
@@ -180,14 +158,6 @@ for (const theme of THEMES) {
                     expect(overflow, 'the page scrolls horizontally').toBe(
                         false
                     );
-
-                    await page.screenshot({
-                        path: join(
-                            ARTIFACTS,
-                            `${theme.id}-${subject.id}-${viewport.id}.png`
-                        ),
-                        fullPage: true
-                    });
                 });
             }
         }
@@ -232,11 +202,6 @@ for (const theme of THEMES) {
                 );
             }
             expect(reached, 'no action was reachable by Tab').toBe('btnPlay');
-
-            await page.screenshot({
-                path: join(ARTIFACTS, `${theme.id}-movie-tv-focus.png`),
-                fullPage: false
-            });
         });
     });
 }
@@ -274,9 +239,7 @@ test.describe('the two official recipes are materially distinct', () => {
                     '[data-detail-backdrop]',
                     (nodes) => nodes.length
                 ),
-                // The palette arrives with the theme, not with the recipe. Recorded here because
-                // an earlier cut of this suite delivered the recipe alone and both themes rendered
-                // in the default colours — which is not what a reader sees.
+                // The palette arrives with the theme, not with the recipe.
                 rfTheme: await page.evaluate(() =>
                     document.documentElement.getAttribute('data-rf-theme')
                 ),
@@ -320,10 +283,6 @@ test.describe('the two official recipes are materially distinct', () => {
         await installFixtureApi(barePage, baseURL as string, DIST);
         await open(barePage, 'id=movie-1');
         const byDefault = await sectionsOf(barePage);
-        await barePage.screenshot({
-            path: join(ARTIFACTS, 'platform-default-movie-desktop.png'),
-            fullPage: true
-        });
         await bare.close();
 
         const themed = await browser.newContext();
