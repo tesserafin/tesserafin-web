@@ -32,6 +32,7 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
         useState<DisplaySettingsValues>();
     const { client, user: currentUser } = useApi();
     const { defaultTheme } = useThemes();
+    const currentUserId = currentUser?.Id;
 
     useEffect(() => {
         if (!userId || !currentUser || !client) {
@@ -57,7 +58,9 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
         return () => {
             setLoading(false);
         };
-    }, [client, currentUser, userId]);
+        // The id, not the user: saving publishes the same user again, and loading the settings again
+        // would replace the form with a spinner, which drops the focus and the scroll position.
+    }, [client, currentUserId, userId]);
 
     const saveSettings = useCallback(
         async (newSettings: DisplaySettingsValues) => {
