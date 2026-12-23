@@ -1,44 +1,13 @@
-import {
-    expect,
-    type Page,
-    type Request,
-    request,
-    test
-} from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
-import { AUTH_HEADER, BASE_URL, PASSWORD, signIn, USER } from './support/b2';
+import { signIn } from './support/b2';
+import { waitAuthenticatedOk } from './support/calls';
+import { moviesLibraryId } from './support/server';
 
 /**
- * Consolidation step 3 (#306): the legacy library tabs that `#/movies` and `#/tv`
- * still render (`apps/modern/features/libraries`: the Studios grid and the Playlists tab, with
- * their toolbar) call the generated Tesserafin SDK (`lib/tesserafin-sdk`) instead of
- * `@jellyfin/sdk`. These cases open them against a real server and assert that every item query
- * the page makes reaches the server authenticated and succeeds.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The library tabs that `#/movies` and `#/tv` still show themselves (Studios, Playlists), against a real
+ * server: every item query reaches it authenticated and succeeds.
  */
-
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-const waitAuthenticatedOk = (page: Page, pattern: RegExp, method = 'GET') =>
-    page
-        .waitForResponse((res) => matches(pattern, method)(res.request()), {
-            timeout: 20_000
-        })
-        .then(async (response) => {
-            const auth = await response.request().headerValue('authorization');
-            expect(
-                auth,
-                `${method} ${pattern} must carry the session token`
-            ).toMatch(/^MediaBrowser .*Token="[^"]+"/);
-            expect(
-                response.status(),
-                `${method} ${response.url()} must succeed`
-            ).toBeLessThan(300);
-            return response;
-        });
 
 /**
  * Lands on `hash` by a full reload, so that the only requests that follow are the target page's:
@@ -52,34 +21,7 @@ async function openRoute(page: Page, hash: string) {
     });
 }
 
-/** The id of the seeded Movies library. */
-async function moviesLibraryId() {
-    const api = await request.newContext();
-    try {
-        const auth = await api.post(`${BASE_URL}/Users/AuthenticateByName`, {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(auth.ok(), 'sign-in').toBeTruthy();
-        const { AccessToken, User } = (await auth.json()) as {
-            AccessToken: string;
-            User: { Id: string };
-        };
-        const views = await api.get(`${BASE_URL}/UserViews?userId=${User.Id}`, {
-            headers: { Authorization: `${AUTH_HEADER}, Token="${AccessToken}"` }
-        });
-        const { Items } = (await views.json()) as {
-            Items: { Id: string; CollectionType?: string }[];
-        };
-        const movies = Items.find((v) => v.CollectionType === 'movies');
-        expect(movies, 'the rig seeds a Movies library').toBeTruthy();
-        return movies!.Id;
-    } finally {
-        await api.dispose();
-    }
-}
-
-test.describe('legacy library tabs on the generated SDK', () => {
+test.describe('legacy library tabs', () => {
     test.beforeEach(async ({ page }) => {
         await signIn(page);
     });

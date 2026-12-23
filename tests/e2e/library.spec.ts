@@ -1,81 +1,34 @@
 import { expect, test } from './support/origin-inventory';
-import { devices, request } from '@playwright/test';
+import { devices } from '@playwright/test';
+import { signIn } from './support/b2';
+import {
+    librariesOf,
+    MOVIE_TITLE,
+    moviesLibraryId,
+    RESTRICTED_PASSWORD,
+    RESTRICTED_USER,
+    signInToApi,
+    withApi
+} from './support/server';
 
 /**
- * `/library/<libraryId>` E2E journey (RFC-0005 §11 WP-D, movies/tvshows v1 - see
- * `src/apps/modern/features/library/components/LibraryView.tsx`). Mirrors `home.spec.ts`'s
- * patterns: env-based creds, sign in through the real login form, role/label-first selectors,
- * `data-rf-slot` as a secondary hook, no invented `data-testid`s.
+ * The page of a library, `/library/<libraryId>`: `LibraryView.tsx`.
  *
- * The movies library id isn't known ahead of time, so it's discovered at run time through a
- * direct API login (`POST /Users/AuthenticateByName` with a standard `MediaBrowser ...`
- * `Authorization` header - same shape `src/lib/tesserafin-sdk/index.ts`'s `buildAuthorizationHeader`
- * produces) followed by a `/UserViews` lookup for the user's `movies`-`CollectionType` view.
- * This API login is independent from the UI login each test does
- * in `beforeEach`; it only exists to resolve `libraryId` once for the whole file.
- *
- * Pagination (`StartIndex` <-> page) is unit-tested in `utils/pagination.test.ts` (WP-C) and not
- * re-exercised here: the smoke-test movies library has 2 items, far under the default library
- * page size of 100 (`scripts/settings/userSettings.js`'s `libraryPageSize`), so there's no second
- * page to navigate to.
+ * The Movies library of the server under test has two items, far under a page of the library, so
+ * there is no second page to go to: `utils/pagination.test.ts` covers that.
  */
 
-const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
-const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123';
-const BASE_URL = process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
-
-const E2E_AUTH_HEADER =
-    'MediaBrowser Client="Tesserafin Web E2E", Device="Playwright", DeviceId="tesserafin-e2e-library", Version="0.0.0"';
-
-const MOVIE_TITLE = 'Smoke Test Movie';
 const OTHER_MOVIE_TITLE = 'Transcode Probe';
 
 test.describe('library', () => {
     let libraryId = '';
 
     test.beforeAll(async () => {
-        const api = await request.newContext({ baseURL: BASE_URL });
-
-        const authResponse = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: E2E_AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(authResponse.ok()).toBeTruthy();
-        const auth = await authResponse.json();
-
-        const viewsResponse = await api.get('/UserViews', {
-            params: { userId: auth.User.Id },
-            headers: {
-                Authorization: `${E2E_AUTH_HEADER}, Token="${auth.AccessToken}"`
-            }
-        });
-        expect(viewsResponse.ok()).toBeTruthy();
-        const views = await viewsResponse.json();
-
-        const moviesView = (
-            views.Items as Array<Record<string, unknown>>
-        )?.find((item) => item.CollectionType === 'movies');
-        if (!moviesView?.Id) {
-            throw new Error(
-                'No movies-type library found via /UserViews for the e2e user - cannot resolve libraryId'
-            );
-        }
-        libraryId = String(moviesView.Id);
-
-        await api.dispose();
+        libraryId = await moviesLibraryId();
     });
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-
-        if (page.url().includes('/login')) {
-            await page.locator('#txtManualName:visible').fill(USER);
-            await page.locator('#txtManualPassword:visible').fill(PASSWORD);
-            await page.locator('button[type="submit"]:visible').first().click();
-            await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        }
-        await page.waitForLoadState('networkidle');
+        await signIn(page);
     });
 
     test('shows the grid with both smoke-test movies', async ({ page }) => {
@@ -186,63 +139,13 @@ test.describe('library', () => {
     });
 });
 
-/**
- * `/library/:libraryId` **activation** journey (issue #15, L15b).
- *
- * Everything below drives the real app against a real Reefin server: no route is stubbed, no
- * response is mocked, and no `page.route` interception is used anywhere in this file. That is a
- * requirement of this lane rather than a stylistic preference — the thing under test *is* the
- * routing, so a mocked router would assert the test's own fixture instead of the product.
- *
- * The library id is discovered at run time by the `test.beforeAll` above.
- */
+/** How a user gets to a library, and what each kind of address leads to. */
 test.describe('library activation', () => {
     let libraryId = '';
 
     test.beforeAll(async () => {
-        const api = await request.newContext({ baseURL: BASE_URL });
-
-        const authResponse = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: E2E_AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(authResponse.ok()).toBeTruthy();
-        const auth = await authResponse.json();
-
-        const viewsResponse = await api.get('/UserViews', {
-            params: { userId: auth.User.Id },
-            headers: {
-                Authorization: `${E2E_AUTH_HEADER}, Token="${auth.AccessToken}"`
-            }
-        });
-        expect(viewsResponse.ok()).toBeTruthy();
-        const views = await viewsResponse.json();
-
-        const moviesView = (
-            views.Items as Array<Record<string, unknown>>
-        )?.find((item) => item.CollectionType === 'movies');
-        if (!moviesView?.Id) {
-            throw new Error(
-                'No movies-type library found via /UserViews for the e2e user - cannot resolve libraryId'
-            );
-        }
-        libraryId = String(moviesView.Id);
-
-        await api.dispose();
+        libraryId = await moviesLibraryId();
     });
-
-    const signIn = async (page: import('@playwright/test').Page) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-
-        if (page.url().includes('/login')) {
-            await page.locator('#txtManualName:visible').fill(USER);
-            await page.locator('#txtManualPassword:visible').fill(PASSWORD);
-            await page.locator('button[type="submit"]:visible').first().click();
-            await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        }
-        await page.waitForLoadState('networkidle');
-    };
 
     test.beforeEach(async ({ page }) => {
         await signIn(page);
@@ -412,20 +315,8 @@ test.describe('library activation', () => {
     });
 
     /**
-     * A stale bookmark to a library that no longer exists.
-     *
-     * The id matters, and picking it carelessly is how this test was wrong before. An earlier
-     * version used the all-zeros GUID, which is **not** a missing id at all:
-     * `UserLibraryController.GetItem` branches on `itemId.IsEmpty()` and answers `Guid.Empty` with
-     * the user's *root folder*, HTTP 200. Measured against this rig:
-     * `GET /Items/00000000000000000000000000000000` → 200 "Media Folders", while
-     * `GET /Items/ffffffffffffffffffffffffffffffff` → 404. So the old test was asserting the
-     * not-found state on a request that had succeeded, and the product was right to not show it.
-     * The empty-GUID case is now exercised for what it really is, in the test below.
-     *
-     * Tesserafin's `GET /Items/{itemId}` filters by user and answers 404 for both "gone" and "not
-     * visible to you" (see `utils/libraryAccess.ts`), so this is the state a user reaches in either
-     * case — and it offers no retry, because retrying a deleted library cannot succeed.
+     * A stale bookmark to a library that no longer exists. No retry is offered: it cannot succeed.
+     * An id of zeros would not do here, the server answers it with the user's root folder.
      */
     test('a library id that does not exist shows the not-found state, not a retry loop', async ({
         page
@@ -447,21 +338,8 @@ test.describe('library activation', () => {
     });
 
     /**
-     * The **outbound** half of the no-loop proof, against a real server response.
-     *
-     * The all-zeros GUID resolves — server-side — to the user's root folder, an item with no
-     * `CollectionType`. That is exactly the case `getLibraryRedirectPath` exists for: a real item
-     * this route does not render, which must leave for the mixed-content page and stay left. It is
-     * a better fixture than a synthetic one because the server produced it, and it is the outbound
-     * direction I previously had no way to exercise end to end.
-     *
-     * The settle check is the assertion that matters: if the inbound and outbound redirects
-     * overlapped, the URL would keep changing and the second read would differ from the first.
-     *
-     * **This is not an access-denied test, and nothing here should be read as one.** Reaching that
-     * branch needs a library that exists but is invisible to the e2e user, and this rig has no such
-     * fixture. Access-denied remains proven at unit level (`utils/libraryAccess.test.ts`, against
-     * synthetic 401/403) plus the grid's classification of `GET /Items`' real 401.
+     * The other direction: an item the server knows and this page does not show, here the root
+     * folder that an id of zeros names, leaves for the mixed content page and stays there.
      */
     test('a library this route cannot render leaves for its own page and stays left', async ({
         page
@@ -507,45 +385,16 @@ test.describe('library activation (mobile)', () => {
     let libraryId = '';
 
     test.beforeAll(async () => {
-        const api = await request.newContext({ baseURL: BASE_URL });
-        const authResponse = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: E2E_AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        const auth = await authResponse.json();
-        const viewsResponse = await api.get('/UserViews', {
-            params: { userId: auth.User.Id },
-            headers: {
-                Authorization: `${E2E_AUTH_HEADER}, Token="${auth.AccessToken}"`
-            }
-        });
-        const views = await viewsResponse.json();
-        libraryId = String(
-            (views.Items as Array<Record<string, unknown>>)?.find(
-                (item) => item.CollectionType === 'movies'
-            )?.Id ?? ''
-        );
-        await api.dispose();
-        expect(libraryId).not.toBe('');
+        libraryId = await moviesLibraryId();
     });
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-
-        if (page.url().includes('/login')) {
-            await page.locator('#txtManualName:visible').fill(USER);
-            await page.locator('#txtManualPassword:visible').fill(PASSWORD);
-            await page.locator('button[type="submit"]:visible').first().click();
-            await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        }
-        await page.waitForLoadState('networkidle');
+        await signIn(page);
     });
 
     /**
-     * Issue #17 one level deeper: `AppLayout` gates the hamburger on `isDrawerAvailable`, so a
-     * destination route the drawer does not recognise would strand a phone user with no way to
-     * another library. Asserted on a destination segment, not just on Browse.
+     * `AppLayout` shows the menu button when `isDrawerAvailable` knows the route: on a destination it did
+     * not know, a phone user would have no way to another library.
      */
     test('the drawer opens from a destination and navigates away', async ({
         page
@@ -605,59 +454,21 @@ test.describe('library activation (mobile)', () => {
 });
 
 /**
- * The four deliberate `null` cells of `utils/legacyLibraryRedirect.ts` — the tabs whose PRODUCT
- * DECISION is to stay on their legacy pages (issue #15, design §3.2):
+ * The tabs that `utils/legacyLibraryRedirect.ts` leaves on their own pages: Studios, whose address names
+ * no studio to filter by, and Playlists, which cross the libraries. `legacyLibraryRedirect.test.ts` covers
+ * the same two for series.
  *
- *   - bare Studios URLs (movies tab 5, tvshows tab 4): a bare Studios URL names no studio id, so
- *     redirecting it to Browse as `?studio=<id>` would lose its meaning;
- *   - Playlists (movies tab 6, tvshows tab 7): a playlist crosses libraries, out of library scope.
- *
- * These tests pin the movies pair against the real router. The tvshows pair rides the same
- * `UNREDIRECTED_LEGACY_TABS` table and the same `getLegacyLibraryRedirect` early-return — covered
- * at unit level (`legacyLibraryRedirect.test.ts`) — and this rig seeds no tvshows library to drive
- * a browser through.
- *
- * The settle-check mirrors the file's other no-bounce proofs (`a legacy #/movies URL redirects to
- * the canonical route without bouncing`): read the URL, give any would-be redirect ample time to
- * fire, read again. NOT a wait for readiness — a proof of absence.
+ * Nothing announces that no redirect comes: the address is read, and read again a moment later.
  */
 test.describe('library legacy holdouts (Studios/Playlists)', () => {
     let libraryId = '';
 
     test.beforeAll(async () => {
-        const api = await request.newContext({ baseURL: BASE_URL });
-        const auth = await (
-            await api.post('/Users/AuthenticateByName', {
-                headers: { Authorization: E2E_AUTH_HEADER },
-                data: { Username: USER, Pw: PASSWORD }
-            })
-        ).json();
-        const views = await (
-            await api.get('/UserViews', {
-                params: { userId: auth.User.Id },
-                headers: {
-                    Authorization: `${E2E_AUTH_HEADER}, Token="${auth.AccessToken}"`
-                }
-            })
-        ).json();
-        libraryId = String(
-            (views.Items as Array<Record<string, unknown>>).find(
-                (i) => i.CollectionType === 'movies'
-            )?.Id
-        );
-        await api.dispose();
+        libraryId = await moviesLibraryId();
     });
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-        if (page.url().includes('/login')) {
-            await page.locator('#txtManualName:visible').fill(USER);
-            await page.locator('#txtManualPassword:visible').fill(PASSWORD);
-            await page.locator('button[type="submit"]:visible').first().click();
-            await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        }
-        await page.waitForLoadState('networkidle');
+        await signIn(page);
     });
 
     for (const [tab, name] of [
@@ -681,90 +492,35 @@ test.describe('library legacy holdouts (Studios/Playlists)', () => {
 });
 
 /**
- * The access-restriction case `a library this route cannot render...` explicitly disclaims — now
- * exercisable because `ci/serve-e2e.sh` (reefin PR #68) seeds `smokerestricted`, a NON-admin user
- * granted the Movies library only, with "Codec Probes" existing but withheld.
- *
- * The server's REAL semantics, observed against this fixture and pinned here, are LAYERED:
- *
- *   - `GET /Items/{itemId}` — the info fetch this route makes FIRST — answers **404** for a
- *     withheld library, exactly as the not-found test's own header records ("404 for both 'gone'
- *     and 'not visible to you'"). The server deliberately masks EXISTENCE: a restricted user
- *     cannot distinguish a library they may not see from one that does not exist. That is a
- *     privacy semantics, and it is what the product reaches — so THAT is what this pins.
- *   - `GET /Items?parentId=...` — the grid listing — answers **401** ("is not permitted to
- *     access", `BaseItem.IsVisible`), observed on the rig's first green boot. The route never
- *     reaches it here (the 404 info fetch wins), so `classifyLibraryFailure`'s access-denied
- *     mapping of that layer stays covered at unit level (`libraryAccess.test.ts`), not invented
- *     into a screen the product never shows for this journey.
+ * A library the user may not open. The server hides that it exists: the first call of the page,
+ * `GET /Items/{itemId}`, answers 404 as for a library that is gone, and the page says the same.
  */
 test.describe('library access restriction (restricted user)', () => {
-    const RESTRICTED_USER =
-        process.env.TESSERAFIN_E2E_RESTRICTED_USER ?? 'smokerestricted';
-    const RESTRICTED_PASSWORD =
-        process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ?? 'restrictedpass123';
-
     let withheldId = '';
 
     test.beforeAll(async () => {
-        // The withheld library's id comes from the rig; re-derived and re-checked here through the
-        // real API so a drifted fixture fails THIS suite loudly instead of producing vacuous green.
-        const api = await request.newContext({ baseURL: BASE_URL });
-        const authResponse = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: E2E_AUTH_HEADER },
-            data: { Username: RESTRICTED_USER, Pw: RESTRICTED_PASSWORD }
-        });
-        // The status is read BEFORE the body is parsed. A rig that never seeded the restricted
-        // user answers 401 with the plain-text "Error processing request: Invalid username or
-        // password entered.", and calling .json() on it first turned a missing fixture into
-        // `SyntaxError: Unexpected token 'E'` — a message that names neither the user, nor the
-        // rig, nor authentication. Observed for real on the B1 image-backed run of 2026-07-27,
-        // where ci/verify-release-pair.sh's reduced seeder had not created this user.
-        expect(
-            authResponse.ok(),
-            `the restricted fixture user "${RESTRICTED_USER}" must authenticate; the rig answered ${authResponse.status()} — does this harness seed the restricted user and export TESSERAFIN_E2E_RESTRICTED_LIBRARY_ID? (${(await authResponse.text()).slice(0, 200)})`
-        ).toBe(true);
-        const auth = await authResponse.json();
-        expect(
-            auth.AccessToken,
-            'the restricted fixture user authenticated but the response carried no AccessToken'
-        ).toBeTruthy();
-
-        const views = await (
-            await api.get('/UserViews', {
-                params: { userId: auth.User.Id },
-                headers: {
-                    Authorization: `${E2E_AUTH_HEADER}, Token="${auth.AccessToken}"`
-                }
-            })
-        ).json();
-        const types = (views.Items as Array<Record<string, unknown>>).map(
-            (i) => i.CollectionType
+        const withheld = (await withApi(librariesOf)).find(
+            ({ CollectionType }) => CollectionType === 'homevideos'
         );
-        // The fixture's contract, re-asserted from the client side.
-        expect(types).toContain('movies');
-        expect(types).not.toContain('homevideos');
-
-        withheldId = process.env.TESSERAFIN_E2E_RESTRICTED_LIBRARY_ID ?? '';
         expect(
-            withheldId,
-            'TESSERAFIN_E2E_RESTRICTED_LIBRARY_ID must name the withheld library — exported by ci/serve-e2e.sh'
+            withheld,
+            'the server under test must have a home videos library'
         ).toBeTruthy();
-        await api.dispose();
+        withheldId = withheld!.Id;
+
+        const restricted = await signInToApi(
+            RESTRICTED_USER,
+            RESTRICTED_PASSWORD
+        );
+        const granted = await librariesOf(restricted);
+        await restricted.api.dispose();
+        expect(granted.map(({ CollectionType }) => CollectionType)).toEqual([
+            'movies'
+        ]);
     });
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-        if (page.url().includes('/login')) {
-            await page.locator('#txtManualName:visible').fill(RESTRICTED_USER);
-            await page
-                .locator('#txtManualPassword:visible')
-                .fill(RESTRICTED_PASSWORD);
-            await page.locator('button[type="submit"]:visible').first().click();
-            await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        }
-        await page.waitForLoadState('networkidle');
+        await signIn(page, RESTRICTED_USER, RESTRICTED_PASSWORD);
     });
 
     test("the withheld library is absent from the restricted user's home", async ({

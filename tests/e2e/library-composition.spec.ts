@@ -1,34 +1,16 @@
 import type { Page } from '@playwright/test';
-import { request } from '@playwright/test';
 
 import { signIn } from './support/b2';
 import { expect, test } from './support/origin-inventory';
+import { moviesLibraryId } from './support/server';
 
 /**
- * `presentation.page.library` against a REAL server, in a REAL browser.
+ * What Theme Studio applies to the library page changes how it looks, not what it asks for: the requests
+ * to the catalogue and the order of the items stay the same. It survives a reload, and a reset takes it
+ * back.
  *
- * `LibraryView.recipe.test.tsx` asserts the same behaviours under jsdom with the SDK stubbed. That
- * is fast and precise and it is NOT evidence that the live route works: it never loads the built
- * bundle, never authenticates, never receives a server response, and never lays anything out. The
- * claim of this vertical is
- *
- *     Theme Studio draft → explicit Apply → the live Library changes layout / card aspect /
- *     filter presentation → the catalogue request ledger and the ordered item set do NOT change
- *     → reload preserves → reset restores
- *
- * and the second arrow is the one no unit test can settle on its own: here the ledger is read off
- * the BROWSER'S OWN network activity, not off a mock. Every `/Items` request the page issues is
- * captured from Playwright's request events, normalised, and compared across recipes.
- *
- * Needs a seeded Tesserafin server (`tesserafin/ci/serve-e2e.sh`), whose Movies library holds two
- * items — enough for an ordered set that a broken recipe could reorder or truncate.
+ * `LibraryView.recipe.test.tsx` checks the same with a stubbed SDK; the requests here are the browser's own.
  */
-
-const BASE_URL = process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
-const USER = process.env.TESSERAFIN_E2E_USER ?? 'e2e';
-const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'e2e-password';
-const E2E_AUTH_HEADER =
-    'MediaBrowser Client="Tesserafin Web E2E", Device="Playwright", DeviceId="tesserafin-e2e-library-composition", Version="0.0.0"';
 
 const COMPOSITION = '[data-rf-slot="library-composition"]';
 const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
@@ -273,31 +255,7 @@ test.describe('Library page composition, against the live route', () => {
     let libraryId = '';
 
     test.beforeAll(async () => {
-        const api = await request.newContext({ baseURL: BASE_URL });
-        const authResponse = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: E2E_AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(authResponse.ok()).toBeTruthy();
-        const auth = await authResponse.json();
-
-        const viewsResponse = await api.get('/UserViews', {
-            params: { userId: auth.User.Id },
-            headers: {
-                Authorization: `${E2E_AUTH_HEADER}, Token="${auth.AccessToken}"`
-            }
-        });
-        const views = await viewsResponse.json();
-        const moviesView = (
-            views.Items as Array<Record<string, unknown>>
-        )?.find((item) => item.CollectionType === 'movies');
-        if (!moviesView?.Id) {
-            throw new Error(
-                'No movies-type library found via /UserViews — cannot resolve libraryId'
-            );
-        }
-        libraryId = String(moviesView.Id);
-        await api.dispose();
+        libraryId = await moviesLibraryId();
     });
 
     test('changes composition on Apply while the request ledger and the ordered item set stay identical', async ({

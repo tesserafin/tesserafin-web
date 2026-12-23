@@ -1,49 +1,12 @@
-import { expect, type Page, type Request, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { signIn } from './support/b2';
+import { expectAuthenticatedOk, openDashboardRoute } from './support/calls';
 
 /**
- * Consolidation step 3 (#306): the dashboard scheduled tasks pages and the dashboard home's
- * running-tasks widget call the generated Tesserafin SDK (`lib/tesserafin-sdk`) through
- * `useApi().api` instead of `@jellyfin/sdk`. These cases drive them against a real server and
- * assert that every call the migrated code makes reaches the server authenticated and succeeds.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The scheduled tasks pages of the dashboard and the running tasks on its home, against a real server:
+ * every call reaches it authenticated and succeeds.
  */
-
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-async function expectAuthenticatedOk(
-    page: Page,
-    pattern: RegExp,
-    method: string,
-    action: () => Promise<unknown>
-) {
-    const responsePromise = page.waitForResponse(
-        (res) => matches(pattern, method)(res.request()),
-        { timeout: 15_000 }
-    );
-    await action();
-    const response = await responsePromise;
-    const auth = await response.request().headerValue('authorization');
-    expect(auth, `${method} ${pattern} must carry the session token`).toMatch(
-        /^MediaBrowser .*Token="[^"]+"/
-    );
-    expect(
-        response.status(),
-        `${method} ${response.url()} must succeed`
-    ).toBeLessThan(300);
-    return response;
-}
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
 
 interface Task {
     Id: string;
@@ -55,7 +18,7 @@ interface Task {
 /** A short, harmless task every server registers. */
 const SAFE_TASK_KEY = 'CleanActivityLog';
 
-test.describe('dashboard scheduled tasks on the generated SDK', () => {
+test.describe('dashboard scheduled tasks', () => {
     test.beforeEach(async ({ page }) => {
         await signIn(page);
     });

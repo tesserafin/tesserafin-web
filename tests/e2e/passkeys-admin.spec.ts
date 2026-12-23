@@ -4,10 +4,9 @@ import {
     addVirtualAuthenticator,
     enablePasskeys,
     localhostBaseUrl,
-    PASSWORD,
-    signInWithPassword,
-    USER
+    signInWithPassword
 } from './support/passkeys';
+import { adminUserId } from './support/server';
 
 /**
  * RFC-0012 P5: what an administrator sees, in a real Chromium against a real server
@@ -17,19 +16,14 @@ import {
 
 test.describe.configure({ mode: 'serial' });
 
-const AUTH =
-    'MediaBrowser Client="Passkey e2e", Device="Playwright", DeviceId="passkey-e2e-admin-p5", Version="1.0.0"';
-
 test.describe('passkeys in the dashboard (RFC-0012 P5)', () => {
-    test.afterAll(async ({ request }) => {
-        await enablePasskeys(request, false);
-    });
+    test.afterAll(() => enablePasskeys(false));
 
     test('an administrator turns passkeys on for this address, with a live check, and the server keeps it', async ({
         page,
         request
     }) => {
-        await enablePasskeys(request, false);
+        await enablePasskeys(false);
         await signInWithPassword(page);
         await page.goto(`${localhostBaseUrl()}/web/#/dashboard/settings`);
         const enable = page.getByLabel('Let people sign in with passkeys');
@@ -71,10 +65,9 @@ test.describe('passkeys in the dashboard (RFC-0012 P5)', () => {
     });
 
     test("an administrator sees a user's passkeys and revokes them, which ends passkey sign-in", async ({
-        page,
-        request
+        page
     }) => {
-        await enablePasskeys(request);
+        await enablePasskeys();
         await addVirtualAuthenticator(page);
         await signInWithPassword(page);
         const addPasskey = async () => {
@@ -94,14 +87,7 @@ test.describe('passkeys in the dashboard (RFC-0012 P5)', () => {
             'This device already has a passkey for your account.'
         );
 
-        const auth = await request.post(
-            `${localhostBaseUrl()}/Users/AuthenticateByName`,
-            {
-                headers: { Authorization: AUTH },
-                data: { Username: USER, Pw: PASSWORD }
-            }
-        );
-        const userId = (await auth.json()).User.Id as string;
+        const userId = await adminUserId();
         const userPasskeys = `${localhostBaseUrl()}/web/#/dashboard/users/${userId}/passkeys`;
         const items = page.locator('.rf-user-passkeys [data-rf-passkey]');
 

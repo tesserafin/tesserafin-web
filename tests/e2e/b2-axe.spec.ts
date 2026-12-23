@@ -3,7 +3,7 @@ import { AXE_VERSION, formatViolations, scanPage } from './support/axe';
 import {
     MOVIE_TITLE,
     type ThemeName,
-    apiUserId,
+    adminUserId,
     navLibrary,
     navSearch,
     openPlayer,
@@ -13,29 +13,18 @@ import {
 } from './support/b2';
 
 /**
- * B2 (#55) — automated accessibility scans.
+ * Accessibility scans of the pages a signed-in user goes through. `m3.axe.spec.ts` scans the start-up
+ * wizard, without a server.
  *
- * #55's gate: "an a11y check (axe or equivalent) reports no critical violations on onboarding,
- * library, and player". Onboarding only exists before a server is set up: `m3.axe.spec.ts` scans it,
- * without a server. This file covers the two authenticated targets plus the item detail and search
- * pages the same flows pass through.
- *
- * WHAT "NO CRITICAL VIOLATIONS" MEANS HERE. axe grades each violation `minor`, `moderate`,
- * `serious` or `critical`. The gate #55 states is `critical`, and that is what fails a test.
- * Everything else is RECORDED — counted by severity and attached to the test — rather than
- * discarded, so the report cannot present a page with twelve serious violations as clean.
- *
- * NO BLANKET EXCLUSIONS. `scanPage` offers no exclusion parameter and disables no rule. The scan
- * runs the WCAG 2.0/2.1 A and AA tag sets plus axe's best-practice set over the whole document.
+ * A critical violation fails the test. The others are counted by severity and attached to it. No rule is
+ * turned off and no part of a page left out.
  */
 
 const CRITICAL = 'critical';
 
 /**
- * Non-critical rules this suite once reported and #306 fixed: zoom blocked by the viewport meta, the
- * player's never-filled `.osdTitle` heading, and content outside landmarks (a toolbar tooltip portaled
- * to `<body>` on detail, the player's `<body>`-level container). They fail by id so a regression is
- * not just a number creeping back into the summary below.
+ * Rules that are not critical but hold today and have to keep holding: the viewport allows zooming, no
+ * heading is empty, all content is in a landmark.
  */
 const FIXED_RULES = ['meta-viewport', 'empty-heading', 'region'];
 
@@ -112,12 +101,12 @@ async function scanAndRecord(
     return result;
 }
 
-test.describe('B2 accessibility: automated scans of the authenticated flows', () => {
+test.describe('accessibility scans of the pages of a signed-in user', () => {
     for (const theme of ['classic', 'glass'] as const) {
         test(`${theme}: home, library, search, detail and the player report no critical violations`, async ({
             page
         }, testInfo) => {
-            const userId = await apiUserId();
+            const userId = await adminUserId();
             await signIn(page);
             await useTheme(page, userId, theme);
 

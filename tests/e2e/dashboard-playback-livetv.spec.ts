@@ -1,82 +1,17 @@
-import {
-    expect,
-    type Page,
-    type Request,
-    request,
-    test
-} from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { AUTH_HEADER, BASE_URL, PASSWORD, signIn, USER } from './support/b2';
+import { signIn } from './support/b2';
+import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
+import { withApi } from './support/server';
 
 /**
- * The dashboard playback settings pages (resume, streaming, transcoding, trickplay), the Live TV
- * recording settings and the Live TV tuner and guide provider cards, driven against a real server:
- * every call they make must reach it authenticated and succeed.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The playback settings, the recording settings, and the tuner and guide provider cards of the dashboard,
+ * against a real server: every call reaches it authenticated and succeeds.
  */
-
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-const waitAuthenticatedOk = (page: Page, pattern: RegExp, method: string) =>
-    page
-        .waitForResponse((res) => matches(pattern, method)(res.request()), {
-            timeout: 15_000
-        })
-        .then(async (response) => {
-            const auth = await response.request().headerValue('authorization');
-            expect(
-                auth,
-                `${method} ${pattern} must carry the session token`
-            ).toMatch(/^MediaBrowser .*Token="[^"]+"/);
-            expect(
-                response.status(),
-                `${method} ${response.url()} must succeed`
-            ).toBeLessThan(300);
-            return response;
-        });
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
-
-/** Calls the server as the administrator, outside the page under test. */
-async function asAdministrator<T>(
-    call: (
-        post: (path: string, data: unknown) => Promise<unknown>
-    ) => Promise<T>
-) {
-    const api = await request.newContext();
-    try {
-        const auth = await api.post(`${BASE_URL}/Users/AuthenticateByName`, {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(auth.ok(), 'administrator sign-in').toBeTruthy();
-        const { AccessToken } = (await auth.json()) as { AccessToken: string };
-        return await call(async (path, data) => {
-            const response = await api.post(`${BASE_URL}${path}`, {
-                headers: {
-                    Authorization: `${AUTH_HEADER}, Token="${AccessToken}"`
-                },
-                data
-            });
-            expect(response.status(), `POST ${path}`).toBeLessThan(300);
-            return response.json();
-        });
-    } finally {
-        await api.dispose();
-    }
-}
 
 const SETTINGS_PAGES = [
     {
@@ -106,7 +41,7 @@ const SETTINGS_PAGES = [
     }
 ];
 
-test.describe('dashboard playback and Live TV on the generated SDK', () => {
+test.describe('dashboard playback and Live TV', () => {
     test.beforeEach(async ({ page }) => {
         await signIn(page);
     });
@@ -140,16 +75,20 @@ test.describe('dashboard playback and Live TV on the generated SDK', () => {
             '<?xml version="1.0" encoding="UTF-8"?>\n<tv><channel id="step3"><display-name>Step 3</display-name></channel></tv>\n'
         );
         try {
-            await asAdministrator(async (post) => {
-                await post('/LiveTv/TunerHosts', {
-                    Type: 'm3u',
-                    Url: playlist,
-                    FriendlyName: tunerName
+            await withApi(async ({ api }) => {
+                const addedTuner = await api.post('/LiveTv/TunerHosts', {
+                    data: {
+                        Type: 'm3u',
+                        Url: playlist,
+                        FriendlyName: tunerName
+                    }
                 });
-                await post('/LiveTv/ListingProviders?validateListings=false', {
-                    Type: 'xmltv',
-                    Path: guide
+                expect(addedTuner.status(), 'tuner').toBeLessThan(300);
+                const addedGuide = await api.post('/LiveTv/ListingProviders', {
+                    params: { validateListings: 'false' },
+                    data: { Type: 'xmltv', Path: guide }
                 });
+                expect(addedGuide.status(), 'guide').toBeLessThan(300);
             });
         } finally {
             rmSync(dir, { recursive: true, force: true });

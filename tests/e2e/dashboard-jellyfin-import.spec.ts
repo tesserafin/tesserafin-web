@@ -7,9 +7,11 @@
  */
 import { readFileSync } from 'node:fs';
 
-import { expect, type Page, type Response, test } from '@playwright/test';
+import { expect, type Response, test } from '@playwright/test';
 
-import { AUTH_HEADER, BASE_URL, signIn, USER } from './support/b2';
+import { signIn } from './support/b2';
+import { openDashboardRoute } from './support/calls';
+import { BASE_URL, signInToApi, USER } from './support/server';
 
 const JELLYFIN_URL = process.env.JELLYFIN_IMPORT_E2E_URL ?? '';
 const KEY_FILE = process.env.JELLYFIN_IMPORT_E2E_KEY_FILE ?? '';
@@ -21,33 +23,10 @@ const LIBRARY = process.env.JELLYFIN_IMPORT_E2E_LIBRARY ?? '';
 const RESUME_TICKS = 10_000_000; // the script seeds the member at 1 s on Jellyfin
 const TICKS_PER_SECOND = 10_000_000;
 
-/** The member signs in through the login form, as a person would. */
-const signInAs = async (page: Page, user: string, password: string) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const loginName = page.locator('#txtManualName:visible');
-    const manual = page.getByRole('button', { name: 'Manual Login' });
-    await expect(loginName.or(manual).first()).toBeVisible({ timeout: 25_000 });
-    if (!(await loginName.isVisible())) await manual.click();
-    await loginName.fill(user);
-    await page.locator('#txtManualPassword:visible').fill(password);
-    const accepted = page.waitForResponse(
-        (r) => /\/users\/authenticatebyname/i.test(r.url()) && r.status() < 400
-    );
-    await page.locator('button[type="submit"]:visible').first().click();
-    await accepted;
-    await page.waitForURL('**/#/home**', { timeout: 25_000 });
-};
-
 test.skip(!JELLYFIN_URL || !KEY_FILE, 'needs scripts/jellyfin-import-e2e.sh');
-
-const openRoute = (page: Page, route: string) =>
-    page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
 
 test('Import a real Jellyfin and roll it back, without the key or a password ever coming back', async ({
     page,
-    request,
     browser
 }) => {
     test.setTimeout(300_000);
@@ -60,7 +39,7 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     });
 
     await signIn(page);
-    await openRoute(page, 'jellyfin-import');
+    await openDashboardRoute(page, 'jellyfin-import');
     await expect(
         page.getByRole('heading', { name: 'Import from Jellyfin' })
     ).toBeVisible({ timeout: 15_000 });
@@ -175,15 +154,9 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     }
 
     // The member signs in with the password the administrator chose, and is no administrator.
-    const memberSignIn = await request.post(
-        `${BASE_URL}/Users/AuthenticateByName`,
-        {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: MEMBER, Pw: MEMBER_PASSWORD }
-        }
-    );
-    expect(memberSignIn.ok()).toBe(true);
-    const policy = (await memberSignIn.json()).User.Policy as {
+    const member = await signInToApi(MEMBER, MEMBER_PASSWORD);
+    const me = await member.api.get('/Users/Me');
+    const policy = (await me.json()).Policy as {
         IsAdministrator: boolean;
         EnableAllFolders: boolean;
         EnabledFolders: string[];
@@ -193,10 +166,7 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     expect(policy.EnabledFolders).toHaveLength(1);
 
     // Player resume: Tesserafin offers the member the imported position, and the real player starts there.
-    const memberAuth = `${AUTH_HEADER}, Token="${(await memberSignIn.json()).AccessToken as string}"`;
-    const resumeList = await request.get(`${BASE_URL}/UserItems/Resume`, {
-        headers: { Authorization: memberAuth }
-    });
+    const resumeList = await member.api.get('/UserItems/Resume');
     expect(resumeList.ok()).toBe(true);
     const resumable = (
         (await resumeList.json()).Items as {
@@ -223,7 +193,7 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
             true
         );
     });
-    await signInAs(player, MEMBER, MEMBER_PASSWORD);
+    await signIn(player, MEMBER, MEMBER_PASSWORD);
     await player.evaluate((id) => {
         window.location.hash = `#/details?id=${id}`;
     }, itemId);
@@ -255,11 +225,8 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     await expect
         .poll(
             async () => {
-                const data = await request.get(
-                    `${BASE_URL}/UserItems/${itemId}/UserData`,
-                    {
-                        headers: { Authorization: memberAuth }
-                    }
+                const data = await member.api.get(
+                    `/UserItems/${itemId}/UserData`
                 );
                 return (await data.json()).PlaybackPositionTicks as number;
             },
@@ -267,6 +234,7 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
         )
         .not.toBe(RESUME_TICKS);
     await memberContext.close();
+    await member.api.dispose();
     await page.screenshot({
         path: 'test-results/jellyfin-import-report.png',
         fullPage: true

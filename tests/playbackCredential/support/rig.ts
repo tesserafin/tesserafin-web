@@ -12,56 +12,27 @@
  * NOTHING HERE RETURNS A CREDENTIAL. `sessionToken` is read into memory so the probe can compare
  * console payloads against it; it is never printed, asserted on by value, or written to a file.
  */
-import {
-    expect,
-    request,
-    type APIRequestContext,
-    type Page
-} from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
-import {
-    AUTH_HEADER,
-    BASE_URL,
-    PASSWORD,
-    searchResultCard,
-    USER
-} from '../../e2e/support/b2';
+import { searchResultCard } from '../../e2e/support/b2';
+import { type ApiSession, signInToApi } from '../../e2e/support/server';
 
 /** The transcode fixture `ci/serve-e2e.sh` seeds: MPEG-4 Part 2 video + AC-3 audio. */
 export const TRANSCODE_TITLE = 'Transcode Probe';
 
-export interface Admin {
-    api: APIRequestContext;
-    token: string;
-    userId: string;
+export interface Admin extends ApiSession {
     dispose: () => Promise<void>;
 }
 
 /** Authenticate as the rig's admin through the ordinary public API. */
 export async function admin(): Promise<Admin> {
-    const api = await request.newContext({ baseURL: BASE_URL });
-    const auth = await api.post('/Users/AuthenticateByName', {
-        headers: { Authorization: AUTH_HEADER },
-        data: { Username: USER, Pw: PASSWORD }
-    });
-    expect(auth.ok(), 'the rig admin must authenticate').toBe(true);
-    const body = await auth.json();
-    return {
-        api,
-        token: String(body.AccessToken),
-        userId: String(body.User.Id),
-        dispose: () => api.dispose()
-    };
-}
-
-function authed(a: Admin) {
-    return { Authorization: `${AUTH_HEADER}, Token="${a.token}"` };
+    const session = await signInToApi();
+    return { ...session, dispose: () => session.api.dispose() };
 }
 
 /** Resolve an item by NAME, never by a captured id: every rig boot re-seeds fresh guids. */
 export async function itemIdByName(a: Admin, name: string): Promise<string> {
     const res = await a.api.get('/Items', {
-        headers: authed(a),
         params: {
             userId: a.userId,
             searchTerm: name,
@@ -94,7 +65,7 @@ export async function sessionFacts(
     a: Admin,
     itemName: string
 ): Promise<SessionFacts> {
-    const res = await a.api.get('/Sessions', { headers: authed(a) });
+    const res = await a.api.get('/Sessions');
     expect(res.ok(), 'sessions lookup').toBe(true);
     const sessions = (await res.json()) as Array<{
         NowPlayingItem?: { Name?: string };

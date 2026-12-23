@@ -1,51 +1,14 @@
-import { expect, type Page, type Request, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { signIn } from './support/b2';
+import { expectAuthenticatedOk, openDashboardRoute } from './support/calls';
 
 /**
- * Consolidation step 3 (#306): the dashboard API keys, server logs and activity pages call the
- * generated Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().api` instead of
- * `@jellyfin/sdk`. These cases drive each page against a real server and assert that every call the
- * migrated code makes reaches the server authenticated and succeeds.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The API keys, logs and activity pages of the dashboard, against a real server: every call reaches it
+ * authenticated and succeeds.
  */
 
-const authenticatedCall = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-async function expectAuthenticatedOk(
-    page: Page,
-    pattern: RegExp,
-    method: string,
-    action: () => Promise<unknown>
-) {
-    const responsePromise = page.waitForResponse(
-        (res) => authenticatedCall(pattern, method)(res.request()),
-        { timeout: 15_000 }
-    );
-    await action();
-    const response = await responsePromise;
-    const auth = await response.request().headerValue('authorization');
-    expect(auth, `${method} ${pattern} must carry the session token`).toMatch(
-        /^MediaBrowser .*Token="[^"]+"/
-    );
-    expect(
-        response.status(),
-        `${method} ${response.url()} must succeed`
-    ).toBeLessThan(300);
-    return response;
-}
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
-
-test.describe('dashboard pages on the generated SDK', () => {
+test.describe('dashboard keys, logs and activity', () => {
     test.beforeEach(async ({ page }) => {
         await signIn(page);
     });

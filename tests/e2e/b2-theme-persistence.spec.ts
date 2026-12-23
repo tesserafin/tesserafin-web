@@ -4,7 +4,7 @@ import {
     THEMES,
     USER,
     activeThemeHref,
-    apiUserId,
+    adminUserId,
     navLibrary,
     navSearch,
     signIn,
@@ -12,29 +12,18 @@ import {
 } from './support/b2';
 
 /**
- * B2 (#55) — theme availability, runtime switching, and persistence.
- *
- * WHAT WAS ALREADY PROVEN, and is not repeated here: `glass-activation.spec.ts` and
- * `theme-glass-selection.spec.ts` already prove that the picker offers both themes, that selecting
- * Glass frosts the app, that switching back to Classic restores flat surfaces, and that a RELOAD
- * restores the selection. `glass-interaction-profiles.spec.ts` already proves Classic emits a real
- * `backdrop-filter: none` rather than `blur(0px)`.
- *
- * WHAT THIS FILLS. #55 says the choice must persist "across navigation and reload". Reload was
- * covered; a client-side route change was not — and it is the one that can regress independently,
- * because a SPA route change re-mounts the tree without re-running the boot path that reads
- * storage. A theme that survives F5 but is dropped by clicking a nav entry passes the old test and
- * fails the clause.
+ * Switching themes, and keeping the choice across the pages of the app. A change of route mounts the tree
+ * again without the start-up code that reads the stored theme, so a reload alone does not prove it.
  */
 
 const CLASSIC_MARKER = /official\.classic/;
 const GLASS_MARKER = /official\.glass/;
 
-test.describe('B2 theme: runtime switching and persistence', () => {
+test.describe('theme switching and persistence', () => {
     test('both themes are selectable at runtime and the choice survives a client-side route change', async ({
         page
     }) => {
-        const userId = await apiUserId();
+        const userId = await adminUserId();
         await signIn(page);
 
         // Glass on, through the persisted user setting the product itself writes.
@@ -132,7 +121,7 @@ test.describe('B2 theme: runtime switching and persistence', () => {
     test('the choice also survives a full reload, for each of the two themes', async ({
         page
     }) => {
-        const userId = await apiUserId();
+        const userId = await adminUserId();
         await signIn(page);
 
         for (const theme of ['glass', 'classic'] as const) {

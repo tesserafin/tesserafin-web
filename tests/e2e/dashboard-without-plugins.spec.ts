@@ -1,25 +1,11 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { signIn } from './support/b2';
+import { openDashboardRoute } from './support/calls';
 
 /**
- * The server plugin administration UI was removed from the dashboard (plugin list, catalog,
- * repositories, configuration pages hosted from the server, the drawer section and the
- * `window.Dashboard` global they relied on). A sturdier plugin model will replace it later.
- *
- * These cases check that the dashboard no longer offers it, and that the legacy view container
- * (whose plugin-only branches were removed) still renders legacy dashboard views.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The dashboard offers no plugin administration, and the legacy view container still shows its views.
  */
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
 
 test.describe('dashboard without the plugin administration UI', () => {
     test.beforeEach(async ({ page }) => {

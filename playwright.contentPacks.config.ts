@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
  * Server-free browser suite for the Content packs slice (#138).
  *
  * Like `playwright.itemDetails.config.ts`, `playwright.delivery.config.ts` and
- * `playwright.captures.config.ts`, and unlike `playwright.config.ts`, this needs **no Reefin
+ * `playwright.captures.config.ts`, and unlike `playwright.config.ts`, this needs **no Tesserafin
  * server**. It reuses `tests/reader/serve.mjs` to serve the production build at the origin root, and
  * each spec installs a same-origin fixture API on top — see `tests/contentPacksBrowser/support/
  * fixtureApi.ts` for why the API cannot live on another port.

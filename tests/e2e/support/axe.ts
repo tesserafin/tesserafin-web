@@ -4,33 +4,13 @@ import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 
 /**
- * B2 (#55) — the accessibility engine.
+ * Puts axe on the page and scans it.
  *
- * #55's gate says "an a11y check (axe or equivalent) reports no critical violations on onboarding,
- * library, and player". This module is how axe gets onto the page.
- *
- * WHY THE ENGINE IS VENDORED rather than installed: see `tests/e2e/vendor/README.md`. In short, it
- * is injected into an already-built page and never reaches a shipped bundle, and the release-pair
- * gate treats any lockfile change as a production build input — so declaring it would put a 559 KB
- * browser library into the graph every build installs and permanently disqualify this commit from
- * being validated against an image built before it.
- *
- * PINNED BY CONTENT, NOT BY TRUST. The file is hashed before every injection and refused unless it
- * matches {@link AXE_SHA256}. Substituting or editing the engine is a test failure, not something a
- * reviewer has to spot in a 559 KB minified diff.
- *
- * NO BLANKET EXCLUSIONS. {@link scanPage} takes no `exclude` argument and sets no
- * `rules: { …: { enabled: false } }`. Anything a caller wants to leave out has to be expressed as a
- * narrowed `include` selector at the call site, where it is visible and has to be justified in the
- * test's own text. That is deliberate: #55 forbids unexplained waivers, and an option that makes
- * them convenient is how they arrive.
+ * The engine is a file of this repository, see `tests/e2e/vendor/README.md`, and is refused when its hash
+ * is not {@link AXE_SHA256}. No rule is turned off; a caller can only narrow the scan to a part of the page.
  */
 
-/**
- * Resolved from the repository root rather than from this module's own location: the suite is
- * transpiled to CommonJS, where `import.meta` does not exist, and `ci/verify-release-pair.sh`
- * always runs Playwright with the web checkout as the working directory.
- */
+/** From the root of the repository: the suite is compiled to CommonJS, which has no `import.meta`. */
 const AXE_PATH = resolve(process.cwd(), 'tests', 'e2e', 'vendor', 'axe.min.js');
 
 /** axe-core 4.12.1, `package/axe.min.js` from the official npm tarball. */

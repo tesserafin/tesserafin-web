@@ -1,47 +1,14 @@
-import { expect, type Page, type Request, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { signIn } from './support/b2';
+import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 
 /**
- * Consolidation step 3 (#306): the dashboard configuration pages (general settings, networking,
- * branding and splash screen, backups) and the dashboard home's item counts call the generated
- * Tesserafin SDK (`lib/tesserafin-sdk`) instead of `@jellyfin/sdk`. These cases drive them against
- * a real server and assert that every call the migrated code makes reaches the server
- * authenticated and succeeds.
+ * The configuration pages of the dashboard (general, networking, branding, backups) and the item counts
+ * of its home, against a real server: every call reaches it authenticated and succeeds.
  *
- * Restart, shutdown and backup restore are not driven: they would take the server down mid-run.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * Restart, shutdown and the restore of a backup are left out: they would stop the server.
  */
-
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-const waitAuthenticatedOk = (page: Page, pattern: RegExp, method: string) =>
-    page
-        .waitForResponse((res) => matches(pattern, method)(res.request()), {
-            timeout: 30_000
-        })
-        .then(async (response) => {
-            const auth = await response.request().headerValue('authorization');
-            expect(
-                auth,
-                `${method} ${pattern} must carry the session token`
-            ).toMatch(/^MediaBrowser .*Token="[^"]+"/);
-            expect(
-                response.status(),
-                `${method} ${response.url()} must succeed`
-            ).toBeLessThan(300);
-            return response;
-        });
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
 
 /** A 1x1 PNG. */
 const PNG = Buffer.from(
@@ -49,7 +16,7 @@ const PNG = Buffer.from(
     'base64'
 );
 
-test.describe('dashboard configuration pages on the generated SDK', () => {
+test.describe('dashboard configuration pages', () => {
     test.beforeEach(async ({ page }) => {
         await signIn(page);
     });

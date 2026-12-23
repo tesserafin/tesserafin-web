@@ -2,33 +2,20 @@ import { expect, test } from './support/origin-inventory';
 import { type Page } from '@playwright/test';
 
 import {
+    activateProfiles,
     buildFixtureHtml,
+    deactivateProfiles,
     PROBE_SELECTOR,
-    PROJECTOR_GLOBAL,
     SIDEBAR_ITEM_SELECTOR,
     SIDEBAR_SELECTOR
 } from './support/glassProfileFixture';
 
 /**
- * Tesserafin Glass light frosted mode and the floating sidebar — **computed-style** proof
- * (RFC-0005 §8.2, issue #18 / W13.8b).
+ * Glass in light mode and the floating sidebar, from the values Chromium computed and without a server,
+ * like `glass-interaction-profiles.spec.ts`.
  *
- * Same discipline as `./glass-interaction-profiles.spec.ts`, and for the same reason: a light
- * palette and a sidebar are both trivially "true in TypeScript", and the only question worth
- * asking is what Chromium actually resolved. So every assertion here reads `getComputedStyle`.
- *
- * Two claims are specific to this tranche and could not be checked before it:
- *
- *   - **Glass Light is still Glass.** `blur.md` is not per-mode in
- *     `tesserafin-design/themes/glass/tokens.json`, so light mode must paint the same `blur(16px)` the
- *     dark mode does, over a *translucent* light surface. A light mode that resolved to `none` or
- *     to an opaque surface would be a flat theme wearing Glass's name.
- *   - **The reduced-transparency profile works in light mode.** Before W13.8b the override carried
- *     only `color.dark`, and `toCustomProperties` projects only the active mode — so light mode
- *     would have zeroed the blur and kept a translucent surface, which is worse than the blur. That
- *     regression is pinned below by reading the resolved background color, not the token object.
- *
- * These specs need no Reefin server — they run against `page.setContent`.
+ * Light mode paints the same blur as dark mode, over a translucent light surface; the reduced-transparency
+ * profile makes that surface opaque instead of only taking the blur away.
  */
 
 interface SurfaceMeasurement {
@@ -52,35 +39,6 @@ const measureSurface = (page: Page): Promise<SurfaceMeasurement> =>
                 .trim()
         };
     }, PROBE_SELECTOR);
-
-const activate = (page: Page, active: Record<string, boolean>, mode: string) =>
-    page.evaluate(
-        ([globalName, state, paletteMode]) => {
-            const projector = (window as never as Record<string, never>)[
-                globalName as string
-            ] as unknown as {
-                applyProfilesToRoot: (
-                    root: HTMLElement,
-                    active: unknown,
-                    mode: string
-                ) => () => void;
-            };
-            (window as unknown as Record<string, unknown>).__rfRestore =
-                projector.applyProfilesToRoot(
-                    document.documentElement,
-                    state,
-                    paletteMode as string
-                );
-        },
-        [PROJECTOR_GLOBAL, active, mode] as const
-    );
-
-const deactivate = (page: Page): Promise<void> =>
-    page.evaluate(() => {
-        const restore = (window as unknown as Record<string, unknown>)
-            .__rfRestore as (() => void) | undefined;
-        restore?.();
-    });
 
 test.describe('Glass light frosted mode: computed styles', () => {
     test.beforeEach(async ({ page }) => {
@@ -127,7 +85,7 @@ test.describe('Glass light frosted mode: computed styles', () => {
         const before = await measureSurface(page);
         expect(before.backgroundColor).toBe('rgba(255, 255, 255, 0.55)');
 
-        await activate(page, { reducedTransparency: true }, 'light');
+        await activateProfiles(page, { reducedTransparency: true }, 'light');
         const during = await measureSurface(page);
 
         // `none`, not `blur(0px)`: zero blur would keep the compositing layer this profile exists
@@ -136,19 +94,19 @@ test.describe('Glass light frosted mode: computed styles', () => {
         // `rgb(...)` with no alpha channel — opacity verifiable from the computed value itself.
         expect(during.backgroundColor).toBe('rgb(247, 249, 252)');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         const after = await measureSurface(page);
         expect(after).toEqual(before);
     });
 
     test('lowPower and remote reach the light mode too', async ({ page }) => {
-        await activate(page, { lowPower: true }, 'light');
+        await activateProfiles(page, { lowPower: true }, 'light');
         expect((await measureSurface(page)).backdropFilter).toBe('blur(4px)');
-        await deactivate(page);
+        await deactivateProfiles(page);
 
-        await activate(page, { remote: true }, 'light');
+        await activateProfiles(page, { remote: true }, 'light');
         expect((await measureSurface(page)).backdropFilter).toBe('blur(10px)');
-        await deactivate(page);
+        await deactivateProfiles(page);
 
         expect((await measureSurface(page)).backdropFilter).toBe('blur(16px)');
     });
@@ -178,7 +136,7 @@ test.describe('Classic is unaffected by the light Glass tokens', () => {
         // The projector is theme-agnostic by design — `useInteractionProfiles` is what refuses to
         // call it for a non-Glass theme. Driving it directly here is therefore the *harsher* test:
         // even a projection that should never happen leaves Classic's blur at `none`.
-        await activate(
+        await activateProfiles(
             page,
             {
                 remote: true,
@@ -192,7 +150,7 @@ test.describe('Classic is unaffected by the light Glass tokens', () => {
         const during = await measureSurface(page);
         expect(during.backdropFilter).toBe('none');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await measureSurface(page)).toEqual(before);
     });
 });
@@ -269,7 +227,7 @@ test.describe('Floating sidebar: computed styles', () => {
             );
             expect(focus.outlineWidth, `outline width in ${mode}`).toBe('2px');
             // The ring is the theme's own focus token, resolved per mode — not a hardcoded color.
-            // Light is opaque since #111: at 0.45 alpha it measured 2.01:1 against the light rail.
+            // It is opaque in light mode: at 0.45 alpha its contrast with the light rail was 2.01:1.
             expect(focus.outlineColor, `outline color in ${mode}`).toBe(
                 mode === 'dark'
                     ? 'rgba(79, 209, 255, 0.45)'
@@ -294,12 +252,12 @@ test.describe('Floating sidebar: computed styles', () => {
 
         expect(await durationOf()).toBe('0.15s, 0.15s');
 
-        await activate(page, { reducedMotion: true }, 'dark');
+        await activateProfiles(page, { reducedMotion: true });
         // Zero *duration*, reached through the token the stylesheet already names — the component
         // contains no reduced-motion branch of its own.
         expect(await durationOf()).toBe('0s, 0s');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await durationOf()).toBe('0.15s, 0.15s');
     });
 
@@ -323,7 +281,7 @@ test.describe('Floating sidebar: computed styles', () => {
         expect(before.fontSize).toBe('16px');
         expect(before.paddingInlineStart).toBe('16px');
 
-        await activate(page, { remote: true }, 'dark');
+        await activateProfiles(page, { remote: true });
         const during = await metrics();
 
         // 3-metre sizing arrives entirely as tokens: `typography.fontSize.md` 1rem -> 1.125rem and
@@ -331,7 +289,7 @@ test.describe('Floating sidebar: computed styles', () => {
         expect(during.fontSize).toBe('18px');
         expect(during.paddingInlineStart).toBe('20px');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await metrics()).toEqual(before);
     });
 });

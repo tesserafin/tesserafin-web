@@ -23,6 +23,7 @@
 import { expect, request, test, type Page } from '@playwright/test';
 
 import { signIn } from '../e2e/support/b2';
+import { RESTRICTED_PASSWORD, RESTRICTED_USER } from '../e2e/support/server';
 import { liveSessions } from './support/filmSession';
 import {
     admin,
@@ -35,10 +36,6 @@ import {
 
 const FILM = 'Smoke Test Movie';
 const RESUME_TOLERANCE_SECONDS = 0.35;
-const RESTRICTED_USER =
-    process.env.TESSERAFIN_E2E_RESTRICTED_USER ?? 'smokerestricted';
-const RESTRICTED_PASSWORD =
-    process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ?? 'restrictedpass123';
 
 interface Traffic {
     playbackInfo: number;

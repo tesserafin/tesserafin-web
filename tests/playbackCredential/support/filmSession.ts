@@ -5,12 +5,8 @@
  */
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 
+import { RESTRICTED_PASSWORD, RESTRICTED_USER } from '../../e2e/support/server';
 import { openDetailByName, playControl, type Admin } from './rig';
-
-const RESTRICTED_USER =
-    process.env.TESSERAFIN_E2E_RESTRICTED_USER ?? 'smokerestricted';
-const RESTRICTED_PASSWORD =
-    process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ?? 'restrictedpass123';
 
 export interface Traffic {
     playbackInfo: number;

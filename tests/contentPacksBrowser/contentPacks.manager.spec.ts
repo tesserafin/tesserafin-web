@@ -289,7 +289,7 @@ test.describe('desktop manager', () => {
         expect(update[0].body).toMatchObject({ Name: 'Weeknight picks' });
 
         // And the LIST now shows the new name, from the same response.
-        await page.goto('/#/contentpacks');
+        await openList(page);
         await settled(page);
         expect(await cardTitles(page)).toEqual([
             'Weeknight picks',

@@ -1,44 +1,12 @@
-import { expect, type Page, type Request, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { signIn } from './support/b2';
+import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 
 /**
- * Consolidation step 3 (#306): the dashboard user pages (add, profile, access, parental control,
- * delete) call the generated Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().api`
- * instead of `@jellyfin/sdk`. This drives one user's whole lifecycle against a real server and
- * asserts that every call the migrated code makes reaches the server authenticated and succeeds.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * A user's whole life in the dashboard (add, profile, access, parental control, delete), against a real
+ * server: every call reaches it authenticated and succeeds.
  */
-
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-const waitAuthenticatedOk = (page: Page, pattern: RegExp, method: string) =>
-    page
-        .waitForResponse((res) => matches(pattern, method)(res.request()), {
-            timeout: 15_000
-        })
-        .then(async (response) => {
-            const auth = await response.request().headerValue('authorization');
-            expect(
-                auth,
-                `${method} ${pattern} must carry the session token`
-            ).toMatch(/^MediaBrowser .*Token="[^"]+"/);
-            expect(
-                response.status(),
-                `${method} ${response.url()} must succeed`
-            ).toBeLessThan(300);
-            return response;
-        });
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
 
 test('users: add, edit profile, access and parental control, then delete', async ({
     page

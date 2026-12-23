@@ -1,7 +1,7 @@
 import { expect, test } from './support/origin-inventory';
 import {
     MOVIE_TITLE,
-    apiUserId,
+    adminUserId,
     applyFormFactor,
     describeFocus,
     expectTvLayout,
@@ -12,24 +12,16 @@ import {
 } from './support/b2';
 
 /**
- * B2 (#55) — keyboard navigation, focus order, focus visibility, and roles/names.
- *
- * THE INPUT MODEL IS THE PROJECT'S. `theme-glass-selection.spec.ts` establishes what a remote is
- * in this codebase: arrow keys for D-pad movement, Enter to activate, and the `layout-tv` class on
- * `<html>` as the thing that puts the shell into its 10-foot presentation. Nothing here invents a
- * different remote abstraction.
- *
- * FOCUS VISIBILITY IS MEASURED, NOT ASSERTED BY SELECTOR. Checking that `:focus-visible` matches
- * proves the selector applies; it does not prove anything was painted. `describeFocus` reads the
- * computed outline width and box-shadow off the live element, so a rule that is present but
- * produces no visible ring fails.
+ * The primary flows from the keyboard and from a remote (arrows and Enter in the TV layout): the order of
+ * the focus, and a focus one can see. `describeFocus` measures the outline and the shadow that are
+ * painted, because a rule that applies can still paint nothing.
  */
 
-test.describe('B2 keyboard: focus order and visible focus on primary flows', () => {
+test.describe('keyboard: focus order and visible focus', () => {
     test('tabbing from the top of the shell reaches real controls, in order, each with visible focus', async ({
         page
     }) => {
-        const userId = await apiUserId();
+        const userId = await adminUserId();
         await signIn(page);
         await useTheme(page, userId, 'classic');
 
@@ -80,11 +72,11 @@ test.describe('B2 keyboard: focus order and visible focus on primary flows', () 
     test('primary shell controls carry a correct role and a non-empty accessible name', async ({
         page
     }) => {
-        const userId = await apiUserId();
+        const userId = await adminUserId();
         await signIn(page);
         await useTheme(page, userId, 'glass');
 
-        // The controls #55 calls primary: the shell's navigation, and Search.
+        // The primary controls: the shell's navigation, and Search.
         const homeTab = page.getByRole('tab', { name: /accueil|home/i });
         await expect(
             homeTab,
@@ -155,11 +147,11 @@ test.describe('B2 keyboard: focus order and visible focus on primary flows', () 
     });
 });
 
-test.describe('B2 TV: remote-style movement and activation with visible focus', () => {
+test.describe('TV: movement and activation with visible focus', () => {
     test('under the TV layout, arrow keys move focus between real controls and Enter activates one', async ({
         page
     }) => {
-        const userId = await apiUserId();
+        const userId = await adminUserId();
         await applyFormFactor(page, 'tv');
         await signIn(page);
         await useTheme(page, userId, 'glass');

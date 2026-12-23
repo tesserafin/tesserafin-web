@@ -1,6 +1,11 @@
-import { signIn } from './support/b2';
 import type { Page } from '@playwright/test';
+import { loginForm, signIn } from './support/b2';
 import { expect, test } from './support/origin-inventory';
+import {
+    moviesLibraryId,
+    RESTRICTED_PASSWORD,
+    RESTRICTED_USER
+} from './support/server';
 
 /**
  * Continuous Browse against a REAL server, in a REAL browser: the proof the fixture suite cannot
@@ -24,22 +29,7 @@ test('a large real library scrolls without pages and Back returns to the opened 
         });
     });
     await signIn(page);
-    const libraryId = await page.evaluate(async () => {
-        const stored = JSON.parse(
-            localStorage.getItem('jellyfin_credentials') ?? '{}'
-        );
-        const server = stored.Servers[0];
-        const response = await fetch(`/UserViews?userId=${server.UserId}`, {
-            headers: {
-                Authorization: `MediaBrowser Token="${server.AccessToken}"`
-            }
-        });
-        const views = await response.json();
-        return views.Items.find(
-            (view: { CollectionType?: string }) =>
-                view.CollectionType === 'movies'
-        ).Id as string;
-    });
+    const libraryId = await moviesLibraryId();
     await page.goto(
         `/#/library/${libraryId}?sort=ProductionYear&order=Descending`
     );
@@ -527,16 +517,9 @@ test('real sign-out, real sign-in: the restricted account gets nothing of the fi
     await expect(page.locator('form.rf-login__form')).toBeVisible({
         timeout: 20_000
     });
-    await page
-        .locator('#txtManualName')
-        .fill(process.env.TESSERAFIN_E2E_RESTRICTED_USER ?? 'smokerestricted');
-    await page
-        .locator('#txtManualPassword')
-        .fill(
-            process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ??
-                'restrictedpass123'
-        );
-    await page.locator('form.rf-login__form button[type="submit"]').click();
+    await loginForm(page).name.fill(RESTRICTED_USER);
+    await loginForm(page).password.fill(RESTRICTED_PASSWORD);
+    await loginForm(page).submit.click();
     await expect(page.locator('form.rf-login__form')).toBeHidden({
         timeout: 20_000
     });
@@ -674,13 +657,11 @@ for (const layout of ['shelf', 'grid'] as const) {
             });
             expect(saved.status).toBeLessThan(300);
         }
-        const restrictedName =
-            process.env.TESSERAFIN_E2E_RESTRICTED_USER ?? 'smokerestricted';
         const { json: users } = await api<{ Id: string; Name: string }[]>(
             page,
             '/Users'
         );
-        const restricted = users.find((user) => user.Name === restrictedName)!;
+        const restricted = users.find((user) => user.Name === RESTRICTED_USER)!;
         const { json: full } = await api<{ Policy: object }>(
             page,
             `/Users/${restricted.Id}`
@@ -763,14 +744,9 @@ for (const layout of ['shelf', 'grid'] as const) {
         await expect(page.locator('form.rf-login__form')).toBeVisible({
             timeout: 20_000
         });
-        await page.locator('#txtManualName').fill(restrictedName);
-        await page
-            .locator('#txtManualPassword')
-            .fill(
-                process.env.TESSERAFIN_E2E_RESTRICTED_PASSWORD ??
-                    'restrictedpass123'
-            );
-        await page.locator('form.rf-login__form button[type="submit"]').click();
+        await loginForm(page).name.fill(RESTRICTED_USER);
+        await loginForm(page).password.fill(RESTRICTED_PASSWORD);
+        await loginForm(page).submit.click();
         await expect(page.locator('form.rf-login__form')).toBeHidden({
             timeout: 20_000
         });

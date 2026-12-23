@@ -1,17 +1,11 @@
-import { expect, test } from './support/origin-inventory';
 import type { Browser, Page } from '@playwright/test';
+import { PASSWORD, USER } from './support/b2';
+import { expect, test } from './support/origin-inventory';
 
 /**
- * web#374 — the modern sign-in page, against a real server (`ci/serve-e2e.sh`).
- *
- * `auth-session.spec.ts` keeps the rejected-login contract (no session, visible error, nothing
- * echoed, recovery). This file proves what the page adds or moved: the user tiles and the manual
- * form, the show-password control, and a Quick Connect sign-in approved from a second browser
- * that is already signed in — the same journey a phone will make by scanning the code (slice 2).
+ * What the sign-in page offers: the users to pick from and the form, the password one can show, and a
+ * Quick Connect sign-in approved from another browser. `auth-session.spec.ts` covers a refused sign-in.
  */
-
-const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
-const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123';
 
 const gotoLogin = async (page: Page) => {
     await page.goto('/#/login', { waitUntil: 'domcontentloaded' });
@@ -39,7 +33,7 @@ const signIn = async (page: Page) => {
 const newPage = async (browser: Browser) =>
     (await browser.newContext()).newPage();
 
-test.describe('modern sign-in page (web#374)', () => {
+test.describe('sign-in page', () => {
     test('signs in from the manual form, with the fields a password manager expects', async ({
         page
     }) => {

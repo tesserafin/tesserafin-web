@@ -8,55 +8,22 @@ import {
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
+import { BASE_URL } from './server';
+
 /**
- * B1 (#54) — RUNTIME ORIGIN INVENTORY.
+ * Where the application goes at runtime. Every spec takes `test` from here: for the whole of each test, an
+ * automatic fixture records every request and every WebSocket of the browser context, workers included.
  *
- * `scripts/verify-no-runtime-jellyfin.mjs` is a STATIC gate: it reads the source and the
- * built bundle and refuses an upstream host in a request-shaped position. Its own header
- * says runtime evidence is not its job and must come from the image-backed browser run.
- * This is that evidence, and it does not replace the static gate — both run.
+ * An origin that is neither the tested server nor local to the browser fails the test that sees it, unless
+ * `runtime-origin-allowlist.json` declares it with a reason. `scripts/verify-runtime-origins.mjs` then
+ * prints the inventory of a run and checks that every spec file took part in it.
  *
- * WHAT IT DOES. Every spec in this directory imports `test` from here instead of from
- * `@playwright/test`. An automatic fixture subscribes to the browser context for the whole
- * of every test and records every destination the APPLICATION reaches for:
- *
- *   * HTTP and HTTPS requests of every resource type — documents, scripts, styles, XHR and
- *     fetch, IMAGES, MEDIA, and beacons (`navigator.sendBeacon` surfaces as an ordinary
- *     request of type `ping`/`beacon`);
- *   * WEBSOCKETS, via `page.on('websocket')` on every page in the context — these are not
- *     requests and would otherwise be invisible. Note the asymmetry: Playwright exposes
- *     `websocket` on Page ONLY, so this one subscription is per-page while the rest are on
- *     the context;
- *   * WORKERS — dedicated and service worker traffic reaches the context-level `request`
- *     event, which is why the request subscription is on the context and not on a page;
- *   * `data:` and `blob:` URLs, recorded and classified separately rather than silently
- *     dropped, because "no network origin" and "not observed at all" are different claims.
- *
- * FAIL-CLOSED, TWICE.
- *
- *   1. In-test: an origin that is neither the candidate server nor local browser
- *      infrastructure fails the test AT THE MOMENT IT IS OBSERVED, naming the URL. A new
- *      runtime dependency cannot be introduced and merely noticed later.
- *   2. After the run: `scripts/verify-runtime-origins.mjs` reduces the emitted records to a
- *      deterministic unique inventory, and additionally requires that EVERY spec file the
- *      run executed reported at least one origin. Without that second check, a spec that
- *      quietly stopped importing this module would contribute nothing and the gate would
- *      report a clean inventory it never actually collected.
- *
- * CLASSIFICATION. Deliberately narrow, so that "expected" cannot quietly widen:
- *
- *   candidate-server  — the origin of TESSERAFIN_E2E_BASE_URL. The image under test.
- *   local-infra       — 127.0.0.1/localhost/[::1] on another port, plus the schemes the
- *                       browser itself uses (about:, chrome:, devtools:). Playwright's own
- *                       harness, not the application.
- *   in-document       — data: and blob:. Never leaves the browser.
- *   EXTERNAL          — anything else. Recorded always; FAILS unless the origin is declared
- *                       in support/runtime-origin-allowlist.json with a reviewed reason.
- *                       Declaring an origin does not hide it — it still appears in the
- *                       inventory under `external`, which is what #54 asks to be surfaced.
+ * - `candidate-server`: the origin of `TESSERAFIN_E2E_BASE_URL`;
+ * - `local-infra`: this machine, a private address, or a scheme of the browser itself (`about:`…);
+ * - `in-document`: `data:` and `blob:`, which never leave the browser;
+ * - `external`: anything else.
  */
 
-const BASE_URL = process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
 const CANDIDATE_ORIGIN = new URL(BASE_URL).origin;
 
 /** Where the records land. Overridable so a rig can collect several runs side by side. */
@@ -67,18 +34,9 @@ const OUT_FILE =
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
 
 /**
- * Loopback is not the only way the rig's own server gets addressed.
- *
- * The image-backed run publishes the container on 127.0.0.1, but the SERVER advertises its
- * own container address in `/System/Info/Public`, and the client follows it — the release
- * run observed `http://172.17.0.4:8096/system/info/public`, which is the Docker bridge
- * address of the very container under test. Classifying that as `external` was wrong: it is
- * the candidate server, reached by a second address for the same host.
- *
- * So private and link-local address space counts as local infrastructure. These ranges are
- * not routable on the public internet (RFC 1918, RFC 3927, RFC 4193, RFC 4291), so nothing
- * classified here can be a dependency on someone else's service — which is the only thing
- * #54 actually forbids. A public origin still fails closed.
+ * A server in a container is also reached at the container's own address, the one it gives in
+ * `/System/Info/Public`. Nothing on a private or link-local address (RFC 1918, 3927, 4193, 4291) can be
+ * somebody else's service.
  */
 function isPrivateAddress(hostname: string): boolean {
     const host = hostname.replace(/^\[|\]$/g, '');
@@ -118,14 +76,7 @@ export type OriginClass =
 
 export interface OriginRecord {
     spec: string;
-    /**
-     * A coverage marker, emitted once per test BEFORE anything is observed. It records that
-     * this spec is instrumented at all, which is a different claim from "this spec reached
-     * no origin". A spec that never opens a page — an API-only contract spec, say —
-     * legitimately observes nothing, and without this marker the post-run gate could not
-     * tell it apart from a spec that quietly stopped importing this module. Markers are
-     * excluded from the printed inventory.
-     */
+    /** Written once per test before anything is seen: an instrumented spec may well reach no origin at all. */
     marker?: true;
     origin: string;
     class: OriginClass;
@@ -136,28 +87,10 @@ export interface OriginRecord {
     sample: string;
 }
 
-/**
- * Non-local origins the shipped client is DECLARED to reach, each with a reviewed reason.
- * An external origin that is not declared fails the test where it is observed. Declaring one
- * does not hide it: it is still recorded and still printed in the inventory under `external`.
- */
+/** The external origins that may be reached. They stay in the inventory. */
 let declaredCache: ReadonlySet<string> | null = null;
 
-/**
- * ONE declared-origin file, named the same way here and in the post-run gate.
- *
- * This used to resolve from `testInfo.project.testDir`, which was fine while the instrumented
- * `test` had exactly one caller. It stopped being fine the moment a SECOND suite
- * (`tests/contentPacksBrowser`) imported it: a testDir-relative lookup would have wanted a
- * second copy of the allowlist, and `scripts/verify-runtime-origins.mjs` reads only one — so
- * the two halves of this gate, which the file's own header says can never disagree, would
- * have been reading different declarations.
- *
- * The path below is the verifier's own default, spelled identically, and both halves honour
- * the same `TESSERAFIN_E2E_ORIGIN_ALLOWLIST` override. The cwd dependence is not new: the
- * verifier has always resolved its default against the working directory, and Playwright runs
- * every config in this repository from the repository root.
- */
+/** The same file, and the same override, as in `scripts/verify-runtime-origins.mjs`. */
 export const ORIGIN_ALLOWLIST_PATH =
     process.env.TESSERAFIN_E2E_ORIGIN_ALLOWLIST ??
     join(
@@ -203,8 +136,6 @@ export function classifyUrl(raw: string): {
         return { origin: url.origin, cls: 'candidate-server' };
     }
     // ws:// to the candidate host is the application's own socket, not a foreign origin.
-    // Private and link-local space covers both loopback and the container/LAN address the
-    // server advertises for itself — see isPrivateAddress().
     if (LOCAL_HOSTS.has(url.hostname) || isPrivateAddress(url.hostname)) {
         return { origin: url.origin, cls: 'local-infra' };
     }
@@ -282,11 +213,7 @@ function subscribe(context: BrowserContext, testInfo: TestInfo) {
         note(r.url(), 'request', r.resourceType())
     );
 
-    // WEBSOCKETS ARE A PAGE EVENT, NOT A CONTEXT EVENT. Playwright exposes `websocket` on
-    // Page only; subscribing on the context silently never fires, which would make the
-    // websocket half of this gate decorative — it would report a clean inventory having
-    // observed nothing. Verified empirically: a context-level subscription recorded zero
-    // websockets over a run in which the client's `/socket` connection was live.
+    // Only a page announces its WebSockets: the same subscription on the context never fires.
     const watchPage = (page: Page) =>
         page.on('websocket', (ws) => note(ws.url(), 'websocket'));
     context.pages().forEach(watchPage);

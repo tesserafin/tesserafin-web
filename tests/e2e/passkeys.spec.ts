@@ -6,6 +6,7 @@ import {
     localhostBaseUrl,
     signInWithPassword
 } from './support/passkeys';
+import { BASE_URL } from './support/server';
 
 /**
  * RFC-0012 — passkeys in a real Chromium against a real server (`ci/serve-e2e.sh`), with the browser's
@@ -16,13 +17,9 @@ import {
 test.describe.configure({ mode: 'serial' });
 
 test.describe('passkeys (RFC-0012)', () => {
-    test.beforeAll(async ({ request }) => {
-        await enablePasskeys(request);
-    });
+    test.beforeAll(() => enablePasskeys());
 
-    test.afterAll(async ({ request }) => {
-        await enablePasskeys(request, false);
-    });
+    test.afterAll(() => enablePasskeys(false));
 
     test('a person adds, renames and deletes a passkey from Settings → Passkeys', async ({
         page
@@ -149,8 +146,7 @@ test.describe('passkeys (RFC-0012)', () => {
     test('on an address that is not the passkey domain, the page explains instead of offering Add', async ({
         page
     }) => {
-        const ip =
-            process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://127.0.0.1:8096';
+        const ip = BASE_URL.replace('localhost', '127.0.0.1');
         await page.goto(`${ip}/web/#/login`, { waitUntil: 'domcontentloaded' });
         // The sign-in page shows nothing about passkeys there (RFC-0012 §5.1).
         await expect(page.locator('.rf-login')).toBeVisible({
@@ -159,18 +155,7 @@ test.describe('passkeys (RFC-0012)', () => {
         await expect(
             page.getByRole('button', { name: 'Sign in with a passkey' })
         ).toHaveCount(0);
-        const name = page.locator('#txtManualName');
-        const manual = page.getByRole('button', { name: 'Manual Login' });
-        await name.or(manual).first().waitFor({ timeout: 25_000 });
-        if (!(await name.isVisible())) await manual.click();
-        await name.fill(process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin');
-        await page
-            .locator('#txtManualPassword')
-            .fill(process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123');
-        await page
-            .getByRole('button', { name: 'Sign In', exact: true })
-            .click();
-        await page.waitForURL('**/#/home**', { timeout: 25_000 });
+        await signInWithPassword(page, ip);
 
         await page.goto(`${ip}/web/#/mypreferencespasskeys`);
         await expect(
@@ -181,6 +166,5 @@ test.describe('passkeys (RFC-0012)', () => {
         await expect(
             page.getByRole('button', { name: 'Add a passkey' })
         ).toHaveCount(0);
-        expect(localhostBaseUrl()).toContain('localhost');
     });
 });

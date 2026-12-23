@@ -1,40 +1,16 @@
-import { expect, test } from './support/origin-inventory';
-import { request } from '@playwright/test';
 import type { CDPSession, Page } from '@playwright/test';
+import { signIn } from './support/b2';
+import { expect, test } from './support/origin-inventory';
+import { adminUserId, withApi } from './support/server';
 
 /**
- * Tesserafin Glass selection journey (issue #18, slice G18b-1) against a real server.
+ * Picking Glass in the preferences, keeping it across a reload and going back to Classic; and its
+ * interaction profiles, which answer to real signals and only under Glass. Everything is read from the
+ * computed styles: `data-rf-theme` changes before the theme has painted anything.
  *
- * `theme-glass.spec.ts` proves what Glass *looks like* once applied, and applies it by writing the
- * persistence key directly — which was the only way to reach Glass while it was hidden. This spec
- * proves the thing that slice actually changed: that a user can **select Glass from the product's
- * own theme picker**, that the choice survives a reload, that they can get back to Classic, and
- * that Glass's interaction profiles engage under real platform signals and only under Glass.
- *
- * Every assertion reads **computed styles** out of Chromium's style engine, never just a DOM
- * attribute. `data-rf-theme` flips the moment the id changes — before Glass's lazily-imported
- * chunk has injected anything — so asserting it would pass against a theme that never actually
- * painted. The discriminator is `--rf-blur-md` on `<html>`: `0` under Classic (statically
- * bundled), `16px` under Glass, and moved to a profile's own value when a profile is active. Its
- * derived companion `--rf-backdrop-filter-md` is asserted alongside it, because that is the
- * property `_glass-surface.scss` actually reads and `blur(0)` is not `none`.
- *
- * ## Emulating the platform signals
- *
- * Playwright's `emulateMedia` covers `prefers-reduced-motion` but knows nothing about
- * `prefers-reduced-transparency` or `update`. Both are driven here through CDP
- * (`Emulation.setEmulatedMedia`), which is Chromium's own media-feature emulation — the same
- * mechanism `emulateMedia` is built on — so the browser resolves the query for real rather than
- * the page being told what to think. `remote` is not a media query at all: it is the `layout-tv`
- * class `components/layoutManager` writes on `<html>`, so the test writes exactly that.
+ * Playwright knows neither `prefers-reduced-transparency` nor `update`: Chromium emulates them through
+ * CDP. `remote` is the `layout-tv` class that `components/layoutManager` writes.
  */
-
-const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
-const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123';
-const BASE_URL = process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
-
-const AUTH_HEADER =
-    'MediaBrowser Client="Tesserafin Web E2E", Device="Playwright", DeviceId="tesserafin-e2e-glass-selection", Version="0.0.0"';
 
 const GLASS_ID = 'official.glass';
 const CLASSIC_ID = 'official.classic';
@@ -64,32 +40,10 @@ const SAVE_BUTTON = 'main button[type="submit"]';
 
 test.describe('theme: selecting Tesserafin Glass', () => {
     let userId = '';
-    let token = '';
 
     test.beforeAll(async () => {
-        const api = await request.newContext({ baseURL: BASE_URL });
-        const authResponse = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(authResponse.ok()).toBeTruthy();
-        const auth = await authResponse.json();
-        userId = auth.User.Id;
-        token = auth.AccessToken;
-        await api.dispose();
+        userId = await adminUserId();
     });
-
-    const signIn = async (page: Page) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-        if (page.url().includes('/login')) {
-            await page.locator('#txtManualName:visible').fill(USER);
-            await page.locator('#txtManualPassword:visible').fill(PASSWORD);
-            await page.locator('button[type="submit"]:visible').first().click();
-            await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        }
-        await page.waitForLoadState('networkidle');
-    };
 
     /** Reads a resolved custom property off `<html>` — the browser's own computed value. */
     const readVar = (page: Page, name: string): Promise<string> =>
@@ -130,19 +84,15 @@ test.describe('theme: selecting Tesserafin Glass', () => {
      * has **no saved theme preference**. The test then asserts a state it set up itself, instead of
      * inheriting one from a fresh browser context or a freshly provisioned server — so it holds on
      * a rig already dirtied by its own previous runs, in any order.
-     *
      */
     const establishUnsetThemePreference = async (page: Page) => {
-        const response = await page.request.post(
-            '/DisplayPreferences/theme?client=tesserafin',
-            {
-                headers: {
-                    Authorization: AUTH_HEADER + ', Token="' + token + '"'
-                },
+        await withApi(async ({ api }) => {
+            const cleared = await api.post('/DisplayPreferences/theme', {
+                params: { client: 'tesserafin' },
                 data: { CustomPrefs: {} }
-            }
-        );
-        expect(response.ok()).toBeTruthy();
+            });
+            expect(cleared.ok()).toBeTruthy();
+        });
         await page.evaluate(
             ([key]) => window.localStorage.removeItem(key),
             [`${userId}-appTheme`]

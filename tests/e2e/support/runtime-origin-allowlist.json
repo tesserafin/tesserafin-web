@@ -1,13 +1,7 @@
 {
     "$comment": [
-        "Declared non-local origins the browser suite is permitted to observe at runtime.",
-        "Enforced by tests/e2e/support/origin-inventory.ts and scripts/verify-runtime-origins.mjs.",
-        "An origin that is not listed here FAILS the test at the moment it is observed.",
-        "This file is the reviewed record of every destination the shipped client reaches",
-        "outside the candidate server. Adding an entry is a deliberate, explained decision -",
-        "the same discipline .github/jellyfin-boundary-allowlist.json applies to the static gate.",
-        "#54 forbids a runtime functional dependency on JELLYFIN infrastructure. An entry here",
-        "is not automatically acceptable under that rule; each one states why it is not one."
+        "The external origins the browser suites may reach, each with the reason why.",
+        "Read by tests/e2e/support/origin-inventory.ts and scripts/verify-runtime-origins.mjs."
     ],
     "entries": []
 }

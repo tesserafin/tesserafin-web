@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * Server-free browser suite for the M3 first-run slice (#139).
  *
- * Same shape and same reasons as `playwright.contentPacks.config.ts`: no Reefin server,
+ * Same shape and same reasons as `playwright.contentPacks.config.ts`: no Tesserafin server,
  * `tests/reader/serve.mjs` serves the production build at the origin root, and each spec installs a
  * same-origin fixture API on top — see `tests/m3Browser/support/fixtureApi.ts` for why the API
  * cannot live on another port.

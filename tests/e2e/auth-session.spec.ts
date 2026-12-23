@@ -1,84 +1,29 @@
+import type { Page } from '@playwright/test';
+import {
+    activeSpinner,
+    loginForm,
+    navHome,
+    PASSWORD,
+    USER
+} from './support/b2';
 import { expect, test } from './support/origin-inventory';
-import { request, type Page } from '@playwright/test';
+import { withApi } from './support/server';
 
 /**
- * B1 (#54) — authentication and session, through the real product UI.
+ * Signing in and out. A refused sign-in opens no session, says so in place of the spinner, writes the
+ * password neither to the console nor to the server's log, and does not stand in the way of the next one.
  *
- * #54's gate names "authentication (login/logout/session)" and "consistent error
- * handling (network/auth/playback failures surface actionable messages)". Before this
- * file the suite proved neither: every other spec signs in with GOOD credentials in a
- * `beforeEach` and never looks at the failure path, and nothing signs OUT at all.
- *
- * The four things B1 asks about a REJECTED login are each asserted separately, because
- * they fail independently:
- *
- *   1. no session is created           — the app stays on /login and an authenticated
- *                                        route still bounces back to it;
- *   2. a visible error replaces the    — the error is on screen AND the loading
- *      indefinite loading state          indicator is gone;
- *   3. the rejected credentials are    — neither the browser console nor the server's
- *      not echoed into diagnostics       own /System/Logs contains the password;
- *   4. recovery needs no manual        — the immediately following correct login, in
- *      storage clearing                  the SAME browser context, reaches /home.
- *
- * ON ASSERTION STYLE. The login error is shown under the password field by the modern sign-in
- * page (`apps/modern/features/login/LoginView.tsx`, web#374) as MUI helper text carrying
- * `role="alert"`, so it is announced and selectable by role. The TEXT is matched loosely and in
- * both shipped locales rather than pinned to a whole translated sentence: what B1 requires is that
- * the message identifies bad credentials, not that it keeps a particular wording.
- *
- * ON THE ABSENCE OF A `beforeEach` LOGIN. Every test in this file drives the login form
- * itself, because the login form is the subject. Playwright gives each test a fresh
- * browser context, so a test that signs out cannot leak that state into the next one.
+ * Every test fills the form itself: the form is the subject here.
  */
 
-const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
-const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123';
-const BASE_URL = process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
-
 /**
- * A password that is wrong, and recognisable. It is deliberately a single distinctive
- * token so the "must not be echoed" assertions below can search for it verbatim without
- * matching anything the server would legitimately write.
- *
- * It is assembled at runtime rather than written as one literal. The value is not a secret
- * — it is the negative half of a login test, and every use of it below asserts that
- * authentication *fails* — but as a single 27-character token it matched gitleaks'
- * `generic-api-key` rule, and it was the only finding standing between this repository and
- * a fail-closed secret-scanning gate. Suppressing the rule or allowlisting this path would
- * blind that gate to a real credential landing here later, so the fixture is fragmented
- * instead: each fragment is individually too short and too unremarkable to match, no
- * credential-shaped literal exists in this file's committed bytes, and the joined value is
- * byte-identical to what it has always been. Do not re-inline it.
- *
- * See tesserafin/tesserafin#172 and #174.
+ * A wrong password that can be searched for in the logs. It is put together here because a secret scanner
+ * takes the whole word for a key.
  */
 const WRONG_PASSWORD = ['zzq-b1', '-rejec', 'ted-se', 'cret-7', '413'].join('');
 
-const AUTH_HEADER =
-    'MediaBrowser Client="Tesserafin Web E2E", Device="Playwright", DeviceId="tesserafin-e2e-auth", Version="0.0.0"';
-
-/** The login form, as the modern sign-in page renders it (`LoginView.tsx`). */
-const loginForm = (page: Page) => ({
-    name: page.locator('#txtManualName:visible'),
-    password: page.locator('#txtManualPassword:visible'),
-    submit: page.locator('button[type="submit"]:visible').first()
-});
-
 /** The sign-in error — see the header for why a role. */
 const toast = (page: Page) => page.locator('.rf-login [role="alert"]');
-
-/**
- * The app's loading indicator, in its ACTIVE state.
- *
- * `components/loading/loading.ts` creates one `div.docspinner.mdl-spinner`, appends it to
- * the body and never removes it: `show()` adds `mdlSpinnerActive` and `hide()` removes it.
- * So the element's mere presence means nothing, and selecting on `.docspinner` alone finds
- * a spinner on every page forever. `mdlSpinnerActive` is the product's own "I am waiting"
- * state, and its absence is what "the indefinite loading was replaced" actually means.
- */
-const activeSpinner = (page: Page) =>
-    page.locator('.docspinner.mdlSpinnerActive');
 
 async function gotoLogin(page: Page) {
     const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -89,61 +34,35 @@ async function gotoLogin(page: Page) {
     ).toBeVisible({ timeout: 30_000 });
 }
 
-async function signIn(page: Page, user: string, password: string) {
+/** Fills the form that is on screen and sends it, whatever the answer will be. */
+async function submitLogin(page: Page, user: string, password: string) {
     const form = loginForm(page);
     await form.name.fill(user);
     await form.password.fill(password);
     await form.submit.click();
 }
 
-/**
- * The server's own account, read over the real `/System/Logs` API. Used only to prove an
- * ABSENCE (the rejected password), so a rig whose log endpoint is unavailable would make
- * this assertion vacuous — hence the status is asserted rather than tolerated.
- */
-async function readServerLog(): Promise<string> {
-    const api = await request.newContext({ baseURL: BASE_URL });
-    try {
-        const auth = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(
-            auth.ok(),
-            'the admin credentials must authenticate so the server log can be read'
-        ).toBe(true);
-        const token = `${AUTH_HEADER}, Token="${(await auth.json()).AccessToken}"`;
-
-        const list = await api.get('/System/Logs', {
-            headers: { Authorization: token }
-        });
-        expect(list.status(), 'GET /System/Logs must answer 200').toBe(200);
+/** The newest log file of the server. */
+const readServerLog = () =>
+    withApi(async ({ api }) => {
+        const list = await api.get('/System/Logs');
+        expect(list.status(), 'GET /System/Logs').toBe(200);
         const files = (await list.json()) as {
             Name: string;
             DateModified: string;
         }[];
-        expect(
-            files.length,
-            'the server must be writing at least one log file'
-        ).toBeGreaterThan(0);
-        const newest = [...files].sort((a, b) =>
-            String(a.DateModified).localeCompare(String(b.DateModified))
-        )[files.length - 1];
-        const content = await api.get('/System/Logs/Log', {
-            params: { name: newest.Name },
-            headers: { Authorization: token }
+        const newest = files
+            .sort((a, b) => a.DateModified.localeCompare(b.DateModified))
+            .at(-1);
+        expect(newest, 'the server must write a log file').toBeTruthy();
+        const log = await api.get('/System/Logs/Log', {
+            params: { name: newest!.Name }
         });
-        expect(
-            content.status(),
-            `GET /System/Logs/Log?name=${newest.Name} must answer 200`
-        ).toBe(200);
-        return await content.text();
-    } finally {
-        await api.dispose();
-    }
-}
+        expect(log.status(), `GET /System/Logs/Log, ${newest!.Name}`).toBe(200);
+        return log.text();
+    });
 
-test.describe('authentication failure (B1)', () => {
+test.describe('refused sign-in', () => {
     test('invalid credentials create no session, and an authenticated route still bounces to login', async ({
         page
     }) => {
@@ -155,7 +74,7 @@ test.describe('authentication failure (B1)', () => {
                 res.status() >= 400,
             { timeout: 20_000 }
         );
-        await signIn(page, USER, WRONG_PASSWORD);
+        await submitLogin(page, USER, WRONG_PASSWORD);
         const response = await rejected;
 
         // 401 is the contract for a bad password. Asserting the class rather than the exact
@@ -181,7 +100,7 @@ test.describe('authentication failure (B1)', () => {
         page
     }) => {
         await gotoLogin(page);
-        await signIn(page, USER, WRONG_PASSWORD);
+        await submitLogin(page, USER, WRONG_PASSWORD);
 
         const message = toast(page);
         await expect(
@@ -224,7 +143,7 @@ test.describe('authentication failure (B1)', () => {
                 res.status() >= 400,
             { timeout: 20_000 }
         );
-        await signIn(page, USER, WRONG_PASSWORD);
+        await submitLogin(page, USER, WRONG_PASSWORD);
         await rejected;
         await expect(toast(page)).toBeVisible({ timeout: 15_000 });
 
@@ -252,7 +171,7 @@ test.describe('authentication failure (B1)', () => {
         page
     }) => {
         await gotoLogin(page);
-        await signIn(page, USER, WRONG_PASSWORD);
+        await submitLogin(page, USER, WRONG_PASSWORD);
         await expect(toast(page)).toBeVisible({ timeout: 15_000 });
 
         // Same page, same browser context, nothing cleared: exactly what a real user does.
@@ -262,18 +181,18 @@ test.describe('authentication failure (B1)', () => {
                 res.status() < 400,
             { timeout: 20_000 }
         );
-        await signIn(page, USER, PASSWORD);
+        await submitLogin(page, USER, PASSWORD);
         await accepted;
 
         await page.waitForURL('**/#/home**', { timeout: 20_000 });
         await expect(
-            page.getByRole('tab', { name: /accueil|home/i }),
+            navHome(page),
             'the recovered login must reach the real home shell, not a blank route'
         ).toBeVisible({ timeout: 30_000 });
     });
 });
 
-test.describe('session lifecycle (B1)', () => {
+test.describe('signing out', () => {
     test('logout makes authenticated content inaccessible, and a fresh login restores the library', async ({
         page
     }) => {
@@ -284,12 +203,10 @@ test.describe('session lifecycle (B1)', () => {
                 res.status() < 400,
             { timeout: 20_000 }
         );
-        await signIn(page, USER, PASSWORD);
+        await submitLogin(page, USER, PASSWORD);
         await accepted;
         await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        await expect(
-            page.getByRole('tab', { name: /accueil|home/i })
-        ).toBeVisible({ timeout: 30_000 });
+        await expect(navHome(page)).toBeVisible({ timeout: 30_000 });
 
         // What the user can reach BEFORE signing out, re-checked identically afterwards.
         // Read from the real product surface — the library link the shell renders — rather
@@ -337,12 +254,10 @@ test.describe('session lifecycle (B1)', () => {
             { timeout: 20_000 }
         );
         await expect(loginForm(page).name).toBeVisible({ timeout: 20_000 });
-        await signIn(page, USER, PASSWORD);
+        await submitLogin(page, USER, PASSWORD);
         await reaccepted;
         await page.waitForURL('**/#/home**', { timeout: 20_000 });
-        await expect(
-            page.getByRole('tab', { name: /accueil|home/i })
-        ).toBeVisible({ timeout: 30_000 });
+        await expect(navHome(page)).toBeVisible({ timeout: 30_000 });
         await expect(
             moviesLink.first(),
             'the library present before signing out must still be present after signing back in'

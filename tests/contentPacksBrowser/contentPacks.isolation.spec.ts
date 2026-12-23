@@ -25,6 +25,7 @@ import {
     cardSubtitles,
     cardTitles,
     expect,
+    openList,
     sel,
     settled,
     test
@@ -55,10 +56,7 @@ test('each context renders its own projection, and nothing of the other', async 
     const b = await signedInPage(contextB, baseURL as string, MANAGER_B);
 
     for (const page of [a.page, b.page]) {
-        await page.goto('/#/contentpacks');
-        await page.waitForSelector(`${PAGE} ${sel('mosaic-heading')}`, {
-            timeout: 45_000
-        });
+        await openList(page);
         await settled(page);
     }
 

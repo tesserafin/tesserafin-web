@@ -2,28 +2,19 @@ import { expect, test } from './support/origin-inventory';
 import { type Page } from '@playwright/test';
 
 import {
+    activateProfiles,
     buildFixtureHtml,
-    PROBE_SELECTOR,
-    PROJECTOR_GLOBAL
+    deactivateProfiles,
+    PROBE_SELECTOR
 } from './support/glassProfileFixture';
 
 /**
- * Tesserafin Glass interaction profiles — **computed-style** proof (RFC-0005 §7.2, issue #18).
+ * The interaction profiles of Glass change what is painted: every value here is the one Chromium computed.
+ * `_glass-surface.scss` reads the derived `--rf-backdrop-filter-md`, so a profile that only changed the
+ * tokens would be true in TypeScript and invisible on the page.
  *
- * The defect this suite exists to pin down: a profile used to change `blur.*` in the resolved
- * `TesserafinTokens` object while the page kept painting the build-time blur, because
- * `_glass-surface.scss` reads the *derived* `--rf-backdrop-filter-md` and nothing re-derived it at
- * run time. An override was true in TypeScript and false in the browser.
- *
- * So every assertion below reads Chromium's own `getComputedStyle` — the resolved
- * `backdrop-filter`, the resolved background color, the resolved custom properties. Asserting on
- * the token object instead would re-certify exactly the half of the chain that was never broken.
- * Nothing about the CSSOM is stubbed; see `./support/glassProfileFixture.ts` for what the page is
- * made of (short version: the committed generated token CSS, the real `Surface.scss` compiled by
- * the project's sass, and the real `applyProfilesToRoot` bundled by esbuild).
- *
- * These specs need no Reefin server — unlike the rest of `tests/e2e/`, they run against
- * `page.setContent`.
+ * No server: `support/glassProfileFixture.ts` builds the page from the real style sheets and the real
+ * `applyProfilesToRoot`.
  */
 
 /** Everything the browser actually resolved, read in one round trip. */
@@ -71,37 +62,6 @@ const measure = (page: Page): Promise<Measurement> =>
         };
     }, PROBE_SELECTOR);
 
-/** Activates a profile state through the production projector, keeping its restore function. */
-const activate = (page: Page, active: Record<string, boolean>): Promise<void> =>
-    page.evaluate(
-        ([globalName, state]) => {
-            const projector = (window as never as Record<string, never>)[
-                globalName as string
-            ] as unknown as {
-                applyProfilesToRoot: (
-                    root: HTMLElement,
-                    active: unknown,
-                    mode: string
-                ) => () => void;
-            };
-            (window as unknown as Record<string, unknown>).__rfRestore =
-                projector.applyProfilesToRoot(
-                    document.documentElement,
-                    state,
-                    'dark'
-                );
-        },
-        [PROJECTOR_GLOBAL, active] as const
-    );
-
-/** Runs the restore function the projector returned — the reversibility path. */
-const deactivate = (page: Page): Promise<void> =>
-    page.evaluate(() => {
-        const restore = (window as unknown as Record<string, unknown>)
-            .__rfRestore as (() => void) | undefined;
-        restore?.();
-    });
-
 test.describe('Glass interaction profiles: computed styles', () => {
     test.beforeEach(async ({ page }) => {
         await page.setContent(await buildFixtureHtml('official.glass'));
@@ -127,7 +87,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
         const before = await measure(page);
         expect(before.backdropFilter).toBe('blur(16px)');
 
-        await activate(page, { lowPower: true });
+        await activateProfiles(page, { lowPower: true });
         const during = await measure(page);
 
         // The object-level override (`blur.md: "4px"`) reached the paint. This is the assertion
@@ -142,7 +102,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
         expect(during.fontSizeMd).toBe(before.fontSizeMd);
         expect(during.motionDurationNormal).toBe(before.motionDurationNormal);
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await measure(page)).toEqual(before);
     });
 
@@ -151,7 +111,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
     }) => {
         const before = await measure(page);
 
-        await activate(page, { reducedTransparency: true });
+        await activateProfiles(page, { reducedTransparency: true });
         const during = await measure(page);
 
         // `none`, not `blur(0px)`: a zero-radius blur still allocates a compositing layer, so
@@ -167,7 +127,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
         expect(during.surface).toBe('#141a22');
         expect(during.profileAttribute).toBe('reduced-transparency');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await measure(page)).toEqual(before);
     });
 
@@ -176,7 +136,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
     }) => {
         const before = await measure(page);
 
-        await activate(page, { remote: true });
+        await activateProfiles(page, { remote: true });
         const during = await measure(page);
 
         expect(during.density).toBe('spacious');
@@ -186,7 +146,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
         expect(during.backdropFilter).toBe('blur(10px)');
         expect(during.profileAttribute).toBe('remote');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await measure(page)).toEqual(before);
     });
 
@@ -195,7 +155,7 @@ test.describe('Glass interaction profiles: computed styles', () => {
     }) => {
         const before = await measure(page);
 
-        await activate(page, {
+        await activateProfiles(page, {
             remote: true,
             lowPower: true,
             reducedTransparency: true
@@ -213,14 +173,14 @@ test.describe('Glass interaction profiles: computed styles', () => {
         // One name only — the attribute cannot arbitrate a priority, so it publishes the winner.
         expect(during.profileAttribute).toBe('reduced-transparency');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await measure(page)).toEqual(before);
     });
 
     test('reducedMotion is an orthogonal axis, on its own attribute', async ({
         page
     }) => {
-        await activate(page, { remote: true, reducedMotion: true });
+        await activateProfiles(page, { remote: true, reducedMotion: true });
         const during = await measure(page);
 
         // Both apply in full: they describe different things (how the surface is composed vs. how
@@ -246,8 +206,8 @@ test.describe('Glass interaction profiles: computed styles', () => {
             { remote: true, lowPower: true },
             { reducedTransparency: true, reducedMotion: true }
         ]) {
-            await activate(page, active);
-            await deactivate(page);
+            await activateProfiles(page, active);
+            await deactivateProfiles(page);
             expect(await measure(page)).toEqual(before);
         }
     });
@@ -286,13 +246,13 @@ test.describe('Tesserafin Classic is untouched by Glass profiles', () => {
         // Deliberately calls the projector against Classic, which production code never does.
         // If this changed nothing, the "Classic is unaffected" guarantee above would be vacuous —
         // proving instead that it is the theme guard doing the work.
-        await activate(page, { reducedTransparency: true });
+        await activateProfiles(page, { reducedTransparency: true });
         const bypassed = await measure(page);
 
         expect(bypassed.backgroundColor).not.toBe(baseline.backgroundColor);
         expect(bypassed.backgroundColor).toBe('rgb(20, 26, 34)');
 
-        await deactivate(page);
+        await deactivateProfiles(page);
         expect(await measure(page)).toEqual(baseline);
     });
 });

@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * Server-free reader suite.
  *
- * Unlike playwright.config.ts, this one needs NO Reefin server: it starts a
+ * Unlike playwright.config.ts, this one needs NO Tesserafin server: it starts a
  * static file server over the production build in `dist/` plus project-owned
  * fixtures, and drives pdf.js / epub.js in a real Chromium against them. Run
  * `npm run build:production` first -- the whole point is that the worker under

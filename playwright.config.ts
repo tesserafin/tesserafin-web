@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * E2E tests run against a real Reefin server serving a production build of this
+ * E2E tests run against a real Tesserafin server serving a production build of this
  * repo (`npm run build:production` + server `--webdir <repo>/dist`) - see
  * docs/tesserafin/design-tesserafin-shell-and-routing.md §2.6/§5. There is deliberately
- * no `webServer` block: starting a Reefin server (dotnet + ffmpeg + media
+ * no `webServer` block: starting a Tesserafin server (dotnet + ffmpeg + media
  * library) is out of scope for the test runner. Point TESSERAFIN_E2E_BASE_URL at a
  * running instance; credentials come from TESSERAFIN_E2E_USER / TESSERAFIN_E2E_PASSWORD.
  */

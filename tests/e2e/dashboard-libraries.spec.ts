@@ -1,80 +1,28 @@
-import {
-    expect,
-    type Page,
-    type Request,
-    request,
-    test
-} from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
-import { AUTH_HEADER, BASE_URL, PASSWORD, signIn, USER } from './support/b2';
+import { signIn } from './support/b2';
+import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
+import { withApi } from './support/server';
 
 /**
- * Consolidation step 3 (#306): the dashboard library pages (library cards, rename and removal,
- * display, metadata and NFO settings) call the generated Tesserafin SDK (`lib/tesserafin-sdk`)
- * instead of `@jellyfin/sdk`. These cases drive them against a real server and assert that every
- * call the migrated code makes reaches the server authenticated and succeeds.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The library pages of the dashboard (cards, rename and removal, display, metadata and NFO settings),
+ * against a real server: every call reaches it authenticated and succeeds.
  */
 
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-const waitAuthenticatedOk = (page: Page, pattern: RegExp, method: string) =>
-    page
-        .waitForResponse((res) => matches(pattern, method)(res.request()), {
-            timeout: 15_000
-        })
-        .then(async (response) => {
-            const auth = await response.request().headerValue('authorization');
-            expect(
-                auth,
-                `${method} ${pattern} must carry the session token`
-            ).toMatch(/^MediaBrowser .*Token="[^"]+"/);
-            expect(
-                response.status(),
-                `${method} ${response.url()} must succeed`
-            ).toBeLessThan(300);
-            return response;
-        });
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
-
 /** Creates an empty library (no folder, no scan) as the administrator. */
-async function createEmptyLibrary(name: string) {
-    const api = await request.newContext();
-    try {
-        const auth = await api.post(`${BASE_URL}/Users/AuthenticateByName`, {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
+const createEmptyLibrary = (name: string) =>
+    withApi(async ({ api }) => {
+        const created = await api.post('/Library/VirtualFolders', {
+            params: { name, collectionType: 'movies', refreshLibrary: 'false' },
+            data: { LibraryOptions: {} }
         });
-        expect(auth.ok(), 'administrator sign-in').toBeTruthy();
-        const { AccessToken } = (await auth.json()) as { AccessToken: string };
-        const created = await api.post(
-            `${BASE_URL}/Library/VirtualFolders?name=${encodeURIComponent(name)}&collectionType=movies&refreshLibrary=false`,
-            {
-                headers: {
-                    Authorization: `${AUTH_HEADER}, Token="${AccessToken}"`
-                },
-                data: { LibraryOptions: {} }
-            }
-        );
         expect(created.status(), 'empty library creation').toBeLessThan(300);
-    } finally {
-        await api.dispose();
-    }
-}
+    });
 
 const libraryCard = (page: Page, name: string) =>
     page.locator('.MuiCard-root').filter({ hasText: name });
 
-test.describe('dashboard libraries on the generated SDK', () => {
+test.describe('dashboard libraries', () => {
     test.beforeEach(async ({ page }) => {
         await signIn(page);
     });

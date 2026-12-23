@@ -1,32 +1,15 @@
 import { expect, test } from './support/origin-inventory';
 import { type Page, type Route } from '@playwright/test';
+import { activeSpinner, navHome, PASSWORD, signIn } from './support/b2';
 
 /**
- * B1 (#54) — network/server failure, through the real product UI.
+ * The server cannot be reached while the app is loaded: a visible state within
+ * {@link RECOVERY_BUDGET_MS}, and a way back once it answers again.
  *
- * #54 requires that "network/auth/playback failures surface actionable messages". Nothing
- * in the suite exercised the network class before this file: every other spec runs against
- * a healthy server and would not notice an endless spinner.
- *
- * WHY REQUEST INTERCEPTION AND NOT A STOPPED CONTAINER. The rig's server is shared by the
- * whole single-worker suite; stopping it here would take every following spec down with
- * it. Interception is also the more precise instrument: it cuts the API and nothing else,
- * which is exactly the failure a user hits when the server goes away while their browser
- * still holds the loaded application. `route.abort('connectionrefused')` is the same
- * network error the browser raises for a server that is not listening.
- *
- * WHAT IS ALLOWED THROUGH. The SPA's own assets, so the failure under test is "the server
- * is unreachable", not "the page never loaded" — a blank page from a killed document is a
- * browser condition, not a product state, and asserting on it would prove nothing about
- * error handling.
- *
- * ON "BOUNDED". The assertion is a real deadline, not a courtesy: the visible state must
- * be reached within {@link RECOVERY_BUDGET_MS}. An indefinite spinner is precisely a state
- * that never arrives, so a generous-but-finite budget is what tells the two apart.
+ * The requests are refused in the browser, with the error it raises for a server that does not listen:
+ * the server itself is shared with the other specs. The files of the app still load, so that the failure
+ * under test is not a page that never loaded.
  */
-
-const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
-const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123';
 
 /** How long the product gets to reach a visible failure state before this spec calls it stuck. */
 const RECOVERY_BUDGET_MS = 45_000;
@@ -35,35 +18,13 @@ const RECOVERY_BUDGET_MS = 45_000;
 const STATIC_ASSET =
     /\.(js|mjs|css|html|png|jpe?g|svg|ico|woff2?|ttf|map|json)(\?|$)/i;
 
-const loginForm = (page: Page) => ({
-    name: page.locator('#txtManualName:visible'),
-    password: page.locator('#txtManualPassword:visible'),
-    submit: page.locator('button[type="submit"]:visible').first()
-});
-
-/** See auth-session.spec.ts: the element persists; only `mdlSpinnerActive` means "waiting". */
-const activeSpinner = (page: Page) =>
-    page.locator('.docspinner.mdlSpinnerActive');
-
-async function signIn(page: Page) {
-    const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
-    expect(response?.ok(), 'the server did not serve the SPA').toBeTruthy();
-    await expect(loginForm(page).name).toBeVisible({ timeout: 30_000 });
-    const accepted = page.waitForResponse(
-        (res) =>
-            /\/users\/authenticatebyname/i.test(res.url()) &&
-            res.status() < 400,
-        { timeout: 20_000 }
-    );
-    await loginForm(page).name.fill(USER);
-    await loginForm(page).password.fill(PASSWORD);
-    await loginForm(page).submit.click();
-    await accepted;
-    await page.waitForURL('**/#/home**', { timeout: 20_000 });
-    await expect(page.getByRole('tab', { name: /accueil|home/i })).toBeVisible({
-        timeout: 30_000
-    });
-}
+/** Whatever says that the server cannot be reached: a page of its own, or a state in the shell. */
+const failureSurface = (page: Page) =>
+    page
+        .locator('#connectionErrorPage')
+        .or(page.locator('[data-rf-slot="state-error"]'))
+        .or(page.locator('.toastContainer .toast'))
+        .first();
 
 /**
  * Cuts every API request.
@@ -86,7 +47,7 @@ const cutTheServer = (route: Route) => {
     return route.abort('connectionrefused');
 };
 
-test.describe('network/server failure (B1)', () => {
+test.describe('unreachable server', () => {
     test('an unreachable server reaches a bounded visible state, and never an endless spinner', async ({
         page
     }, testInfo) => {
@@ -98,13 +59,8 @@ test.describe('network/server failure (B1)', () => {
         // The product must SAY something. Which surface says it is the product's choice —
         // the standalone connection-error page, or an error state inside the shell — so the
         // assertion is on reaching a visible failure, not on one particular component.
-        const failureSurface = page
-            .locator('#connectionErrorPage')
-            .or(page.locator('[data-rf-slot="state-error"]'))
-            .or(page.locator('.toastContainer .toast'))
-            .first();
         await expect(
-            failureSurface,
+            failureSurface(page),
             'an unreachable server must produce a visible state within the budget, not an endless wait'
         ).toBeVisible({ timeout: RECOVERY_BUDGET_MS });
 
@@ -155,11 +111,7 @@ test.describe('network/server failure (B1)', () => {
         await page.route('**/*', cutTheServer);
         await page.reload({ waitUntil: 'domcontentloaded' });
         await expect(
-            page
-                .locator('#connectionErrorPage')
-                .or(page.locator('[data-rf-slot="state-error"]'))
-                .or(page.locator('.toastContainer .toast'))
-                .first(),
+            failureSurface(page),
             'the failure state must be reached before recovery can be claimed'
         ).toBeVisible({ timeout: RECOVERY_BUDGET_MS });
 
@@ -170,7 +122,7 @@ test.describe('network/server failure (B1)', () => {
         await page.goto('/#/home');
 
         await expect(
-            page.getByRole('tab', { name: /accueil|home/i }),
+            navHome(page),
             'recovery must reach the real home shell again without clearing browser data'
         ).toBeVisible({ timeout: RECOVERY_BUDGET_MS });
         await expect(

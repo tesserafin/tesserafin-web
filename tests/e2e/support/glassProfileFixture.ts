@@ -35,6 +35,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
+import type { Page } from '@playwright/test';
 import * as esbuild from 'esbuild';
 import * as sass from 'sass';
 
@@ -71,8 +72,42 @@ const REPO_ROOT = findRepoRoot();
 const readRepoFile = (relativePath: string): string =>
     readFileSync(resolve(REPO_ROOT, relativePath), 'utf-8');
 
-/** The global the bundled projector is exposed under, for the spec to drive from `page.evaluate`. */
-export const PROJECTOR_GLOBAL = 'RfProfiles';
+/** The global the bundled projector is exposed under. */
+const PROJECTOR_GLOBAL = 'RfProfiles';
+
+/** Turns interaction profiles on through the real projector, until `deactivateProfiles`. */
+export const activateProfiles = (
+    page: Page,
+    active: Record<string, boolean>,
+    mode: 'dark' | 'light' = 'dark'
+) =>
+    page.evaluate(
+        ([globalName, state, paletteMode]) => {
+            const scope = window as unknown as Record<string, unknown>;
+            const projector = scope[globalName] as {
+                applyProfilesToRoot: (
+                    root: HTMLElement,
+                    active: unknown,
+                    mode: string
+                ) => () => void;
+            };
+            scope.__rfRestore = projector.applyProfilesToRoot(
+                document.documentElement,
+                state,
+                paletteMode
+            );
+        },
+        [PROJECTOR_GLOBAL, active, mode] as const
+    );
+
+/** Runs what the projector returned to undo its work. */
+export const deactivateProfiles = (page: Page) =>
+    page.evaluate(() => {
+        const { __rfRestore } = window as unknown as {
+            __rfRestore?: () => void;
+        };
+        __rfRestore?.();
+    });
 
 /** The element the spec measures: the real `Surface` glass variant. */
 export const PROBE_SELECTOR = '#probe';

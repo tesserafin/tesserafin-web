@@ -1,12 +1,10 @@
-import { existsSync, mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
 import { expect, test } from './support/origin-inventory';
 import {
     type FormFactor,
     MOVIE_TITLE,
     type ThemeName,
     VIEWPORTS,
-    apiUserId,
+    adminUserId,
     applyFormFactor,
     expectTvLayout,
     measureLayoutStable,
@@ -16,49 +14,25 @@ import {
     signIn,
     useTheme
 } from './support/b2';
+import { capturePath } from './support/captures';
 
 /**
- * B2 (#55) — desktop, mobile and TV usability, in both shipped themes.
+ * Every primary page is usable at the three form factors, in both themes: the page does not scroll
+ * sideways, no control is out of reach, no dialog is cut. All of it is measured in the live document.
  *
- * NOT A PIXEL SNAPSHOT GATE. A screenshot comparison fails on a font hint and passes on a control
- * that scrolled off the right edge, so it is the wrong instrument for "usable at three
- * breakpoints". What this asserts instead are the three failures that actually make a form factor
- * unusable, each read from real layout boxes in the live document:
- *
- *   1. the page scrolls horizontally at all;
- *   2. a visible interactive control sits outside the viewport with no scrollable ancestor to
- *      reach it by;
- *   3. a visible dialog's box is not fully inside the viewport.
- *
- * Screenshots ARE captured, at every theme x form factor, because #55 asks for representative
- * Classic and Glass states to be inspectable. They are evidence for a human to look at, not the
- * assertion — nothing here passes or fails on an image comparison.
- *
- * WHY THESE THREE FORM FACTORS: see `tests/e2e/support/b2.ts`. They are the repository's existing
- * ones, and TV is a layout class, not a resolution.
+ * The screenshots are for people to look at: no test compares them.
  */
-
-const CAPTURE_DIR =
-    process.env.TESSERAFIN_E2E_CAPTURE_DIR ??
-    resolve(process.cwd(), 'test-results', 'b2-captures');
-
-const capturePath = (name: string): string => {
-    const path = resolve(CAPTURE_DIR, name);
-    const dir = dirname(path);
-    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-    return path;
-};
 
 const FORM_FACTORS: FormFactor[] = ['desktop', 'mobile', 'tv'];
 const THEME_NAMES: ThemeName[] = ['classic', 'glass'];
 
-test.describe('B2 responsive: primary flows are usable at all three form factors', () => {
+test.describe('primary pages at every form factor', () => {
     for (const factor of FORM_FACTORS) {
         for (const theme of THEME_NAMES) {
             test(`${theme} at ${factor} (${VIEWPORTS[factor].width}x${VIEWPORTS[factor].height}): home, library and detail lay out without overflow, unreachable controls or clipped dialogs`, async ({
                 page
             }, testInfo) => {
-                const userId = await apiUserId();
+                const userId = await adminUserId();
                 await applyFormFactor(page, factor);
                 await signIn(page);
                 await useTheme(page, userId, theme);
@@ -87,7 +61,10 @@ test.describe('B2 responsive: primary flows are usable at all three form factors
                         `${label} at ${factor} in ${theme} must not clip a dialog`
                     ).toEqual([]);
                     await page.screenshot({
-                        path: capturePath(`${theme}-${factor}-${label}.png`),
+                        path: capturePath(
+                            'b2-captures',
+                            `${theme}-${factor}-${label}.png`
+                        ),
                         fullPage: false
                     });
                 };

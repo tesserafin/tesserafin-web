@@ -2,55 +2,17 @@ import {
     type APIRequestContext,
     expect,
     type Page,
-    type Request,
     request,
     test
 } from '@playwright/test';
 
 import { BASE_URL, PASSWORD, signIn, USER } from './support/b2';
+import { expectAuthenticatedOk, openDashboardRoute } from './support/calls';
 
 /**
- * Consolidation step 3 (#306): the dashboard devices page and session cards call the generated
- * Tesserafin SDK (`lib/tesserafin-sdk`) through `useApi().api` instead of `@jellyfin/sdk`.
- * These cases drive them against a real server and assert that every call the migrated code makes
- * reaches the server authenticated and succeeds.
- *
- * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
- * Hosted CI does not run this spec.
+ * The devices page and the session cards of the dashboard, against a real server: every call reaches it
+ * authenticated and succeeds.
  */
-
-const matches = (pattern: RegExp, method: string) => (req: Request) =>
-    pattern.test(new URL(req.url()).pathname) && req.method() === method;
-
-async function expectAuthenticatedOk(
-    page: Page,
-    pattern: RegExp,
-    method: string,
-    action: () => Promise<unknown>
-) {
-    const responsePromise = page.waitForResponse(
-        (res) => matches(pattern, method)(res.request()),
-        { timeout: 15_000 }
-    );
-    await action();
-    const response = await responsePromise;
-    const auth = await response.request().headerValue('authorization');
-    expect(auth, `${method} ${pattern} must carry the session token`).toMatch(
-        /^MediaBrowser .*Token="[^"]+"/
-    );
-    expect(
-        response.status(),
-        `${method} ${response.url()} must succeed`
-    ).toBeLessThan(300);
-    return response;
-}
-
-async function openDashboardRoute(page: Page, route: string) {
-    // Same document: a hash-only navigation keeps the authenticated session alive.
-    await page.evaluate((hash) => {
-        window.location.hash = hash;
-    }, `#/dashboard/${route}`);
-}
 
 /** Signs in from a separate, API-only device so the browser's own device is never the target. */
 async function registerExtraDevice(
@@ -70,7 +32,7 @@ async function registerExtraDevice(
 const deviceRow = (page: Page, text: string) =>
     page.getByRole('row').filter({ hasText: text });
 
-test.describe('dashboard devices and sessions on the generated SDK', () => {
+test.describe('dashboard devices and sessions', () => {
     let api: APIRequestContext;
 
     test.beforeAll(async () => {
@@ -161,11 +123,14 @@ test.describe('dashboard devices and sessions on the generated SDK', () => {
         }
 
         // This browser's device survives: the server still lists it and the session still works.
+        // The page is left first: a deletion refreshes the list, and that answer could come last.
+        const address = page.url();
+        await page.goto('about:blank');
         const devices = await expectAuthenticatedOk(
             page,
             /\/Devices$/i,
             'GET',
-            () => page.reload()
+            () => page.goto(address)
         );
         const body = (await devices.json()) as { Items?: { Id?: string }[] };
         expect(body.Items?.map((d) => d.Id)).toContain(ownDeviceId);

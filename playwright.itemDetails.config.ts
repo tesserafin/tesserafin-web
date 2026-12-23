@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  * Step 1a).
  *
  * Like `playwright.reader.config.ts`, `playwright.captures.config.ts` and
- * `playwright.delivery.config.ts`, and unlike `playwright.config.ts`, this needs **no Reefin
+ * `playwright.delivery.config.ts`, and unlike `playwright.config.ts`, this needs **no Tesserafin
  * server**. It reuses `tests/reader/serve.mjs` to serve the production build at the origin root,
  * and the suite installs a same-origin fixture API on top — see
  * `tests/itemDetailsBrowser/support/fixtureApi.ts` for why the API cannot live on another port.

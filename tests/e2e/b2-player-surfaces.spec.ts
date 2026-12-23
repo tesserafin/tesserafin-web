@@ -1,12 +1,10 @@
-import { existsSync, mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
 import type { Route } from '@playwright/test';
 import { expect, test } from './support/origin-inventory';
 import {
     type FormFactor,
     MEDIA_BYTES,
     VIEWPORTS,
-    apiUserId,
+    adminUserId,
     applyFormFactor,
     describeFocus,
     expectTvLayout,
@@ -17,44 +15,22 @@ import {
     signIn,
     useTheme
 } from './support/b2';
+import { capturePath } from './support/captures';
 
 /**
- * B2 (#55) — the player surface and the terminal error dialog, at every form factor.
- *
- * B1 (#54, `error-playback.spec.ts`) already proves the BEHAVIOUR: an exhausted retry ladder
- * reaches a real translated error dialog, the dialog dismisses, the player is torn down, and
- * recovery needs no document reload. None of that is repeated here.
- *
- * What B2 adds is the PRESENTATION of those same surfaces at the three form factors. A dialog that
- * is correct but rendered half off a 390 px screen, or a player control that cannot be reached with
- * a remote, passes every B1 assertion and still fails #55. The failure mode is specific to a
- * viewport, so it has to be measured at each one.
- *
- * The playback failure is provoked exactly as B1 does it — by refusing media bytes while the
- * session itself stays healthy — so the dialog under measurement is the product's real terminal
- * error state, not a mock.
+ * The player and its error dialog fit the screen and can be reached at every form factor.
+ * `error-playback.spec.ts` proves what they do; the failure is provoked in the same way.
  */
-
-const CAPTURE_DIR =
-    process.env.TESSERAFIN_E2E_CAPTURE_DIR ??
-    resolve(process.cwd(), 'test-results', 'b2-captures');
-
-const capturePath = (name: string): string => {
-    const path = resolve(CAPTURE_DIR, name);
-    const dir = dirname(path);
-    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-    return path;
-};
 
 const FORM_FACTORS: FormFactor[] = ['desktop', 'mobile', 'tv'];
 
-test.describe('B2 player: controls and the terminal error dialog at every form factor', () => {
+test.describe('player controls and error dialog at every form factor', () => {
     for (const factor of FORM_FACTORS) {
         for (const theme of ['classic', 'glass'] as const) {
             test(`${theme} at ${factor} (${VIEWPORTS[factor].width}x${VIEWPORTS[factor].height}): player controls are reachable and the terminal error dialog fits the screen`, async ({
                 page
             }, testInfo) => {
-                const userId = await apiUserId();
+                const userId = await adminUserId();
 
                 await applyFormFactor(page, factor);
                 await signIn(page);
@@ -109,7 +85,10 @@ test.describe('B2 player: controls and the terminal error dialog at every form f
                     `the terminal playback error dialog at ${factor} in ${theme} must not push the page sideways`
                 ).toBeLessThanOrEqual(1);
                 await page.screenshot({
-                    path: capturePath(`${theme}-${factor}-player-error.png`)
+                    path: capturePath(
+                        'b2-captures',
+                        `${theme}-${factor}-player-error.png`
+                    )
                 });
 
                 // Its dismissal control must be present, named, and operable — the presentation
@@ -153,7 +132,10 @@ test.describe('B2 player: controls and the terminal error dialog at every form f
                     `the player at ${factor} in ${theme} must not leave a control outside the viewport`
                 ).toEqual([]);
                 await page.screenshot({
-                    path: capturePath(`${theme}-${factor}-player.png`)
+                    path: capturePath(
+                        'b2-captures',
+                        `${theme}-${factor}-player.png`
+                    )
                 });
 
                 // A remote user must be able to put focus on a player control and see it.

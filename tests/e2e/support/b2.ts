@@ -1,33 +1,23 @@
-import { expect, request, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+
+import {
+    itemIdByTitle,
+    MOVIE_TITLE,
+    PASSWORD,
+    signInToApi,
+    USER
+} from './server';
+
+export { adminUserId, BASE_URL, MOVIE_TITLE, PASSWORD, USER } from './server';
 
 /**
- * B2 (#55) — shared harness for the presentation / responsive / accessibility gate.
+ * What the specs that drive the whole app share: form factors, themes, sign-in and the ways to the
+ * places they visit.
  *
- * Everything here already existed somewhere in the suite; it is collected in one place so the B2
- * specs assert the same things about the same form factors rather than each re-deriving them.
- *
- * THE THREE FORM FACTORS ARE THE REPOSITORY'S, NOT NEW NUMBERS.
- *
- *   desktop 1440x900 — above MUI's `md` (900 px), which is the single breakpoint the shell
- *     branches on: `src/apps/modern/AppLayout.tsx` and `src/components/ResponsiveDrawer.tsx` both
- *     switch on `theme.breakpoints.up('md')`. Renders the permanent sidebar.
- *   mobile 390x844 — below `md`. Renders the temporary drawer.
- *   tv 1920x1080 PLUS `layout-tv` on `<html>` — TV is a layout, not a resolution.
- *     `components/layoutManager` publishes `layout-tv`, and `src/themes/interactionProfileSignals.ts`
- *     (`TV_LAYOUT_CLASS`) watches exactly that class to raise the `remote` interaction profile.
- *     Setting 1920x1080 alone renders the plain desktop layout, so calling that "TV" would label a
- *     desktop run as something it is not.
- *
- * The same three appear in `tests/e2e/glass-activation.spec.ts`, which is where they came from.
+ * Desktop and mobile stand on either side of MUI's `md` breakpoint (900 px), which decides between the
+ * permanent sidebar and the drawer. TV is a layout, not a size: 1920x1080 alone is a desktop, see
+ * `applyFormFactor`.
  */
-
-export const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
-export const PASSWORD = process.env.TESSERAFIN_E2E_PASSWORD ?? 'smokepass123';
-export const BASE_URL =
-    process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
-
-export const AUTH_HEADER =
-    'MediaBrowser Client="Tesserafin Web B2", Device="Playwright", DeviceId="tesserafin-e2e-b2", Version="0.0.0"';
 
 export const VIEWPORTS = {
     desktop: { width: 1440, height: 900 },
@@ -45,25 +35,6 @@ export const THEMES = {
 
 export type ThemeName = keyof typeof THEMES;
 
-/** The Movies fixture every rig seeds. See ci/verify-release-pair.sh "MEDIA FIXTURES". */
-export const MOVIE_TITLE = 'Smoke Test Movie';
-
-export async function apiUserId(): Promise<string> {
-    const api = await request.newContext({ baseURL: BASE_URL });
-    try {
-        const auth = await api.post('/Users/AuthenticateByName', {
-            headers: { Authorization: AUTH_HEADER },
-            data: { Username: USER, Pw: PASSWORD }
-        });
-        expect(auth.ok(), 'the admin fixture user must authenticate').toBe(
-            true
-        );
-        return String((await auth.json()).User.Id);
-    } finally {
-        await api.dispose();
-    }
-}
-
 /**
  * Puts a resume position on the seeded movie through the server's own API, and returns the undo.
  *
@@ -72,34 +43,20 @@ export async function apiUserId(): Promise<string> {
  * test about those sections has to bring the state it is about, or it asserts on an empty page.
  */
 export async function seedResumePosition(): Promise<() => Promise<void>> {
-    const api = await request.newContext({ baseURL: BASE_URL });
-    const auth = await api.post('/Users/AuthenticateByName', {
-        headers: { Authorization: AUTH_HEADER },
-        data: { Username: USER, Pw: PASSWORD }
-    });
-    expect(auth.ok(), 'the admin fixture user must authenticate').toBe(true);
-    const { AccessToken, User } = await auth.json();
-    const headers = { Authorization: `${AUTH_HEADER}, Token="${AccessToken}"` };
+    const session = await signInToApi();
+    const movie = await itemIdByTitle(session, MOVIE_TITLE);
+    const moveTo = (PlaybackPositionTicks: number) =>
+        session.api.post(`/UserItems/${movie}/UserData`, {
+            params: { userId: session.userId },
+            data: { PlaybackPositionTicks }
+        });
 
-    const found = await api.get(
-        `/Items?recursive=true&includeItemTypes=Movie&searchTerm=${encodeURIComponent(MOVIE_TITLE)}&userId=${User.Id}`,
-        { headers }
-    );
-    const movieId = (await found.json()).Items[0].Id as string;
-    const userData = `/UserItems/${movieId}/UserData?userId=${User.Id}`;
-
-    const saved = await api.post(userData, {
-        headers,
-        data: { PlaybackPositionTicks: 5_000_000 }
-    });
+    const saved = await moveTo(5_000_000);
     expect(saved.ok(), 'the resume position must be accepted').toBe(true);
 
     return async () => {
-        await api.post(userData, {
-            headers,
-            data: { PlaybackPositionTicks: 0 }
-        });
-        await api.dispose();
+        await moveTo(0);
+        await session.api.dispose();
     };
 }
 
@@ -188,11 +145,26 @@ export function searchResultCard(page: Page) {
         .first();
 }
 
-export async function signIn(page: Page) {
+/** The visible fields of the sign-in page. */
+export const loginForm = (page: Page) => ({
+    name: page.locator('#txtManualName:visible'),
+    password: page.locator('#txtManualPassword:visible'),
+    submit: page.locator('button[type="submit"]:visible').first()
+});
+
+/**
+ * The app's loading indicator while it is on. Its element stays in the page for good, so finding
+ * `.docspinner` alone says nothing.
+ */
+export const activeSpinner = (page: Page) =>
+    page.locator('.docspinner.mdlSpinnerActive');
+
+/** Opens the app and signs in through its form, unless the browser is signed in already. */
+export async function signIn(page: Page, user = USER, password = PASSWORD) {
     const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
     expect(response?.ok(), 'the server did not serve the SPA').toBeTruthy();
-    const loginName = page.locator('#txtManualName:visible');
-    await expect(loginName.or(navHome(page)).first()).toBeVisible({
+    const form = loginForm(page);
+    await expect(form.name.or(navHome(page)).first()).toBeVisible({
         timeout: 25_000
     });
     if (page.url().includes('/login')) {
@@ -202,9 +174,9 @@ export async function signIn(page: Page) {
                 res.status() < 400,
             { timeout: 15_000 }
         );
-        await loginName.fill(USER);
-        await page.locator('#txtManualPassword:visible').fill(PASSWORD);
-        await page.locator('button[type="submit"]:visible').first().click();
+        await form.name.fill(user);
+        await form.password.fill(password);
+        await form.submit.click();
         await accepted;
         await page.waitForURL('**/#/home**', { timeout: 15_000 });
     }
