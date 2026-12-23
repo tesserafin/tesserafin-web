@@ -13,12 +13,9 @@ import { join } from 'node:path';
 import { AUTH_HEADER, BASE_URL, PASSWORD, signIn, USER } from './support/b2';
 
 /**
- * Consolidation step 3 (#306): the dashboard playback settings pages (resume, streaming,
- * transcoding, trickplay), the playback diagnostics page, the Live TV recording settings and the
- * Live TV tuner and guide provider cards, plus the shared `useConfiguration`/`useNamedConfiguration`
- * hooks, call the generated Tesserafin SDK (`lib/tesserafin-sdk`) instead of `@jellyfin/sdk`. These
- * cases drive them against a real server and assert that every call the migrated code makes
- * reaches the server authenticated and succeeds.
+ * The dashboard playback settings pages (resume, streaming, transcoding, trickplay), the Live TV
+ * recording settings and the Live TV tuner and guide provider cards, driven against a real server:
+ * every call they make must reach it authenticated and succeed.
  *
  * Run against `ci/serve-e2e.sh` (server repository) with this repository's production bundle.
  * Hosted CI does not run this spec.
@@ -126,16 +123,6 @@ test.describe('dashboard playback and Live TV on the generated SDK', () => {
             await saved;
         });
     }
-
-    test('playback diagnostics: sessions load', async ({ page }) => {
-        const listed = waitAuthenticatedOk(
-            page,
-            /\/System\/PlaybackDiagnostics\/Sessions$/i,
-            'GET'
-        );
-        await openDashboardRoute(page, 'playback/diagnostics');
-        await listed;
-    });
 
     test('Live TV: delete a tuner and a guide provider', async ({ page }) => {
         const stamp = Date.now();

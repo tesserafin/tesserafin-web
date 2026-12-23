@@ -116,20 +116,19 @@ test.describe('B2 responsive: primary flows are usable at all three form factors
                             .first()
                     ).toBeVisible({ timeout: 15_000 });
                     await record('drawer-open');
-                    await page.keyboard.press('Escape');
                 } else {
                     await record('navigation');
                 }
 
-                // 3. LIBRARY.
+                // 3. LIBRARY, from that navigation: on a phone, the drawer that is still open.
                 const libraryLink = navLibrary(page);
-                if (await libraryLink.isVisible().catch(() => false)) {
-                    await libraryLink.click();
-                    await page.waitForURL(/#\/(movies|list|library)/, {
-                        timeout: 25_000
-                    });
-                    await record('library');
-                }
+                await expect(
+                    libraryLink,
+                    'the navigation must offer the seeded library'
+                ).toBeVisible({ timeout: 15_000 });
+                await libraryLink.click();
+                await page.waitForURL(/#\/library/, { timeout: 25_000 });
+                await record('library');
 
                 // 4. SEARCH, and then the item DETAIL page reached from it — the deepest
                 //    primary flow, and the one with the most content to overflow.

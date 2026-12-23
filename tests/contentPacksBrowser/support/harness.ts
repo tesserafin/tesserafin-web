@@ -36,10 +36,18 @@ export async function openList(page: Page): Promise<void> {
     });
 }
 
-/** Open one pack's detail route by its opaque id. */
+/**
+ * Open one pack's detail route by its opaque id.
+ *
+ * Both routes share one page element, so coming from the list the element is there before the pack
+ * is: the list has to be gone.
+ */
 export async function openPack(page: Page, packId: string): Promise<void> {
     await page.goto(`/#/contentpacks/${encodeURIComponent(packId)}`);
     await page.waitForSelector(PAGE, { timeout: 45_000 });
+    await page
+        .locator(sel('mosaic-heading'))
+        .waitFor({ state: 'detached', timeout: 45_000 });
 }
 
 /**

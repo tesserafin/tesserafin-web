@@ -106,7 +106,7 @@ test.describe('dashboard configuration pages on the generated SDK', () => {
         // The branding options are already cached: CustomCss loads them (same query key) at startup.
         await openDashboardRoute(page, 'branding');
         const brandingPage = page.locator('#brandingPage');
-        const enable = brandingPage.getByRole('checkbox', {
+        const enable = brandingPage.getByRole('switch', {
             name: 'Enable the splash screen image'
         });
         await expect(enable).toBeVisible({ timeout: 15_000 });

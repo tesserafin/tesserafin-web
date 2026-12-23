@@ -1,52 +1,25 @@
 import { expect, test } from './support/origin-inventory';
 import { request, type Page, type Route } from '@playwright/test';
-import { detailPlayControl } from './support/b2';
+import { MEDIA_BYTES, detailPlayControl } from './support/b2';
 
 /**
- * B1 (#54) — playback failure, through the real product UI.
+ * B1 (#54) — playback failure, through the real product UI: what a user is left with when playback
+ * fails for good.
  *
- * The suite already proves a great deal about playback SUCCEEDING, and
- * the attempt-id contract spec (removed with the V2 flag) proved that ONE failed media URL is
- * retried under the same attempt id. What nothing proved is what a user is left with when playback fails
- * for good: whether the retry ladder ends in a visible error or in silence, whether the
- * application is still usable afterwards, and whether the dead attempt leaves a transcode
- * running on the server.
+ * DETERMINISTIC BY CONSTRUCTION. The failure is produced by refusing every media-byte request in
+ * the browser — `route.abort('connectionrefused')` on `MEDIA_BYTES` — while the rest of the API
+ * stays healthy. So a real plan is made, a real session is created, and only the bytes never
+ * arrive. No external network, no timing window, no unplayable file that a future codec change
+ * might make playable.
  *
- * DETERMINISTIC BY CONSTRUCTION. The failure is produced by refusing every media-byte
- * request in the browser — `route.abort('connectionrefused')` on `/videos/**` — while
- * leaving `PlaybackInfo`, `/Playback/Sessions` and the rest of the API healthy. So a real
- * plan is made, a real session is created, and only the bytes never arrive. No external
- * network, no timing window, no unplayable file that a future codec change might make
- * playable.
+ * WHY NOT A BROKEN FIXTURE. A file the browser cannot decode does not fail the same way: the server
+ * transcodes it and playback succeeds. The failure B1 asks about is the one where the media itself
+ * cannot be obtained.
  *
- * WHY NOT A BROKEN FIXTURE. A file the browser cannot decode does not fail the same way:
- * the server transcodes it and playback succeeds. The failure B1 asks about is the one where
- * the media itself cannot be obtained.
- *
- * ────────────────────────────────────────────────────────────────────────────────────────
- * #67 — NO TEST IN THIS FILE IS DECLARED FAILING ANY MORE.
- *
- * "a media failure reaches a visible error state" used to carry a `test.fail()`. It recorded
- * a real defect found by writing it:
- *
- *   after the retry ladder exhausts, NOTHING appeared. No dialog, no toast, no error state,
- *   for at least 24 s. The player OSD stayed mounted over a <video> that would never play,
- *   and the user was given no indication that anything had gone wrong.
- *
- * The code always intended otherwise — `onPlaybackError` falls through to `onPlaybackStopped`
- * with a `displayErrorCode`, and `onPlaybackStopped` calls `showPlaybackInfoErrorMessage`,
- * which shows a real in-DOM dialog. What swallowed it was `onPlaybackStopped`'s in-flight
- * guard: `changeStreamToUrl()` sets `isChangingStream` and only clears it when
- * `player.play()` settles, and a fatal HLS error surfaces through the player's error event
- * instead — so the flag was still set when the terminal stop was dispatched and the whole
- * terminal path, error dialog included, was skipped.
- *
- * The annotation is gone and the assertion is an ordinary one. It is also wider than it was:
- * a visible surface alone is not what B1 asks for. The terminal failure must carry a real
- * translated message, must not sit behind an active spinner or a blank page, must tear the
- * player down rather than leave it over dead media, must be dismissable deterministically
- * without reloading the application, and must still release the server-side session.
- * ────────────────────────────────────────────────────────────────────────────────────────
+ * WHAT MUST HOLD (#67). A visible surface alone is not enough. The terminal failure must carry a
+ * real translated message, must not sit behind an active spinner or a blank page, must tear the
+ * player down rather than leave it over dead media, must be dismissable without reloading the
+ * application, and must still release the server-side session.
  */
 
 const USER = process.env.TESSERAFIN_E2E_USER ?? 'smokeadmin';
@@ -55,9 +28,6 @@ const BASE_URL = process.env.TESSERAFIN_E2E_BASE_URL ?? 'http://localhost:8096';
 
 const AUTH_HEADER =
     'MediaBrowser Client="Tesserafin Web E2E", Device="Playwright", DeviceId="tesserafin-e2e-playback-error", Version="0.0.0"';
-
-/** Every media-byte path the player can reach for. Nothing else is touched. */
-const MEDIA_BYTES = /\/videos\//i;
 
 /** See auth-session.spec.ts: the element persists; only `mdlSpinnerActive` means "waiting". */
 const activeSpinner = (page: Page) =>
@@ -215,8 +185,8 @@ test.describe('playback failure (B1)', () => {
             });
 
             // Wait for the terminal error surface before adjudicating anything about the
-            // screen. Since #67 the exhausted ladder ends in a real modal dialog, and it
-            // arrives asynchronously — so every step below has to be taken relative to it,
+            // screen. The exhausted ladder ends in a real modal dialog, and it arrives
+            // asynchronously — so every step below has to be taken relative to it,
             // not relative to the moment the media requests were refused. Its content is the
             // sibling test's subject; here it only has to have arrived.
             const surface = errorSurface(page);
@@ -310,11 +280,6 @@ test.describe('playback failure (B1)', () => {
     });
 
     test('a media failure reaches a visible error state', async ({ page }) => {
-        // #67: this was a declared `test.fail()` while the exhausted retry ladder ended in
-        // silence. It is an ordinary assertion now, and the assertions below were widened at
-        // the same time: "something visible appeared" was never the whole of what B1 asks —
-        // the terminal failure also has to end the attempt, release the server-side session
-        // and be dismissable deterministically.
         const a = await admin();
         try {
             const itemId = await firstMovieId(a);
@@ -371,9 +336,8 @@ test.describe('playback failure (B1)', () => {
                 'the page went blank instead of reporting the playback failure'
             ).toBeGreaterThan(0);
 
-            // 4. THE PLAYER MUST NOT BE LEFT MOUNTED OVER DEAD MEDIA. Before the fix the OSD
-            //    and the <video> stayed up indefinitely over media that would never play.
-            //    Polled, because teardown is asynchronous.
+            // 4. THE PLAYER MUST NOT BE LEFT MOUNTED OVER DEAD MEDIA. Polled, because teardown is
+            //    asynchronous.
             await expect
                 .poll(
                     () =>

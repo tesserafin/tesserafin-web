@@ -130,55 +130,23 @@ test.describe('library', () => {
             .toContain(MOVIE_TITLE);
     });
 
-    test('year filter round-trips through "All" without losing either card', async ({
+    test('the year filter narrows the list, and "All" brings every film back', async ({
         page
     }) => {
-        // Both smoke-test items are dated 2026 (mission fixture), so no single year value can
-        // exclude one of the two - a discriminating filter isn't exercisable here. Per the
-        // mission's documented fallback, this instead round-trips All -> a value -> All and
-        // checks the card count stays stable and the URL stays in sync throughout.
         await page.goto(`/#/library/${libraryId}`);
-        await page.waitForLoadState('networkidle');
-
-        const grid = page.locator('[data-rf-slot="media-grid"]');
-        await expect(grid.locator('[data-rf-slot="media-card"]')).toHaveCount(
-            2
+        const cards = page.locator(
+            '[data-rf-slot="media-grid"] [data-rf-slot="media-card"]'
         );
+        await expect(cards).toHaveCount(2);
 
-        const yearSelect = page.getByRole('combobox', {
-            name: /^year$|^année$/i
-        });
-        // `filtersQuery` (genre/year facets) resolves independently of `itemsQuery` (cards) and
-        // the select stays `disabled`/`'all'`-only until it does (`LibraryView.tsx`'s
-        // `disabled={filtersQuery.isPending}`) - wait for it explicitly so the option-value read
-        // below can't race a still-pending request into a spurious (silently green) `test.skip`.
-        await expect(yearSelect).toBeEnabled();
-        // Read option *values*, not labels: the "All" sentinel (`FILTER_ALL_VALUE`, `'all'`) and
-        // every year value (`String(year)`) are wire values, not localized text, so matching on
-        // them sidesteps both the locale guesswork and `selectOption({ label })`'s string-only
-        // (no `RegExp`) contract.
-        const yearOptionValues = await yearSelect
-            .locator('option')
-            .evaluateAll((options) =>
-                options.map((option) => (option as HTMLOptionElement).value)
-            );
-        const specificYear = yearOptionValues.find((value) => value !== 'all');
-        test.skip(
-            !specificYear,
-            'server returned no year facet for this library'
-        );
-
-        await yearSelect.selectOption(specificYear!);
-        await expect(page).toHaveURL(/year=\d+/);
-        await expect(grid.locator('[data-rf-slot="media-card"]')).toHaveCount(
-            2
-        );
+        const yearSelect = page.getByRole('combobox', { name: /^year$/i });
+        await yearSelect.selectOption('2020');
+        await expect(page).toHaveURL(/year=2020/);
+        await expect(cards).toHaveText([new RegExp(MOVIE_TITLE)]);
 
         await yearSelect.selectOption('all');
         await expect(page).not.toHaveURL(/year=/);
-        await expect(grid.locator('[data-rf-slot="media-card"]')).toHaveCount(
-            2
-        );
+        await expect(cards).toHaveCount(2);
     });
 
     test('density toggle switches the grid to compact and persists across reload', async ({

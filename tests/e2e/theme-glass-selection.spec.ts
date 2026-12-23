@@ -161,7 +161,17 @@ test.describe('theme: selecting Tesserafin Glass', () => {
         // By stable id, not display name: since G18b-2 the picker offers BOTH Glass modes and
         // "Tesserafin Glass" is a prefix of "Tesserafin Glass Light", so a name regex is ambiguous.
         await page.locator(`[role="option"][data-value="${themeId}"]`).click();
+        // The last write of a save: the theme and the layout it applies are in place by then. When
+        // the account already has this theme, nothing on screen tells that the save is done.
+        const saved = page.waitForResponse(
+            (response) =>
+                response.request().method() === 'POST' &&
+                /\/Users\/Configuration$/i.test(
+                    new URL(response.url()).pathname
+                )
+        );
         await page.locator(SAVE_BUTTON).click();
+        expect((await saved).ok()).toBeTruthy();
     };
 
     const setEmulatedFeatures = async (

@@ -16,9 +16,9 @@ import {
  * B2 (#55) — automated accessibility scans.
  *
  * #55's gate: "an a11y check (axe or equivalent) reports no critical violations on onboarding,
- * library, and player". Onboarding is pre-authentication and lives in `b2-onboarding.spec.ts`,
- * which needs a container whose startup wizard has not been completed; this file covers the two
- * authenticated targets plus the item detail and search pages the same flows pass through.
+ * library, and player". Onboarding only exists before a server is set up: `m3.axe.spec.ts` scans it,
+ * without a server. This file covers the two authenticated targets plus the item detail and search
+ * pages the same flows pass through.
  *
  * WHAT "NO CRITICAL VIOLATIONS" MEANS HERE. axe grades each violation `minor`, `moderate`,
  * `serious` or `critical`. The gate #55 states is `critical`, and that is what fails a test.

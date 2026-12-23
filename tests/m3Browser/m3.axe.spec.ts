@@ -15,6 +15,7 @@ import {
     scanPage,
     type AxeResult
 } from '../e2e/support/axe';
+import { measureLayoutStable, VIEWPORTS } from '../e2e/support/b2';
 import {
     FROSTED,
     REQUESTED_THEMES,
@@ -137,6 +138,31 @@ async function signInAs(
 test('the engine is the pinned one', () => {
     expect(AXE_VERSION).toBe('4.12.1');
 });
+
+for (const factor of ['desktop', 'mobile'] as const) {
+    test(`the first step fits, takes the focus and is clean at ${factor}`, async ({
+        page,
+        baseURL
+    }) => {
+        await page.setViewportSize(VIEWPORTS[factor]);
+        await fresh(page, baseURL!);
+        await page.goto('/');
+        await page.waitForURL(/#\/wizard\/start/, { timeout: 45_000 });
+        const next = page.locator('button[type="submit"]:visible').first();
+        await expect(next).toBeVisible({ timeout: 45_000 });
+
+        const layout = await measureLayoutStable(page);
+        expect(layout.horizontalOverflowPx).toBeLessThanOrEqual(1);
+        expect(layout.offscreenControls).toEqual([]);
+        expect(layout.clippedDialogs).toEqual([]);
+
+        // Setting a server up must not need a pointer.
+        await next.focus();
+        await expect(next).toBeFocused();
+
+        record(`wizard/start (${factor})`, await scanPage(page));
+    });
+}
 
 test('the user step is clean, including its failure state', async ({
     page,

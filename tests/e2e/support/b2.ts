@@ -249,6 +249,13 @@ export async function openItemDetail(page: Page) {
 }
 
 /**
+ * Every path the player reads media bytes from: the file, the HLS playlists and segments, and the
+ * progressive stream of its session. Subtitles and trickplay images are elsewhere, under `/Videos`.
+ */
+export const MEDIA_BYTES =
+    /\/Playback\/Sessions\/[^/]+\/(File|Hls\/|Progressive)/i;
+
+/**
  * The item page's primary play control, found the way a user finds it: the button in the action
  * bar whose accessible name is "Play", or "Resume" once the item has a position.
  *

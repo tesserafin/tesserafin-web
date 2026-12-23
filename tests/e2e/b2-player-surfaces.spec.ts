@@ -4,6 +4,7 @@ import type { Route } from '@playwright/test';
 import { expect, test } from './support/origin-inventory';
 import {
     type FormFactor,
+    MEDIA_BYTES,
     VIEWPORTS,
     apiUserId,
     applyFormFactor,
@@ -29,9 +30,9 @@ import {
  * a remote, passes every B1 assertion and still fails #55. The failure mode is specific to a
  * viewport, so it has to be measured at each one.
  *
- * The playback failure is provoked exactly as B1 does it — by refusing media bytes while
- * `PlaybackInfo` and the session endpoints stay healthy — so the dialog under measurement is the
- * product's real terminal error state, not a mock.
+ * The playback failure is provoked exactly as B1 does it — by refusing media bytes while the
+ * session itself stays healthy — so the dialog under measurement is the product's real terminal
+ * error state, not a mock.
  */
 
 const CAPTURE_DIR =
@@ -44,10 +45,6 @@ const capturePath = (name: string): string => {
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
     return path;
 };
-
-/** The media byte paths B1's error spec refuses. Session and PlaybackInfo stay healthy. */
-const MEDIA_BYTES =
-    /\/(videos|audio)\/[^/]+\/(stream|master\.m3u8|main\.m3u8|hls1)/i;
 
 const FORM_FACTORS: FormFactor[] = ['desktop', 'mobile', 'tv'];
 
@@ -75,7 +72,7 @@ test.describe('B2 player: controls and the terminal error dialog at every form f
                 // Ending the test inside the player costs nothing and removes both.
 
                 // 1. THE TERMINAL ERROR DIALOG, provoked the way B1 provokes it — every media byte
-                //    refused while PlaybackInfo and the session endpoints stay healthy.
+                //    refused while the session itself stays healthy.
                 await page.route('**/*', (route: Route) =>
                     MEDIA_BYTES.test(new URL(route.request().url()).pathname)
                         ? route.abort('connectionrefused')
@@ -88,10 +85,10 @@ test.describe('B2 player: controls and the terminal error dialog at every form f
                 ).toBeVisible({ timeout: 25_000 });
                 await playFailing.click();
 
+                // Visible ones only: the closed navigation drawer of a phone is a dialog too.
                 const dialog = page
-                    .locator(
-                        '[role="dialog"], [role="alertdialog"], .dialog:visible'
-                    )
+                    .locator('[role="dialog"], [role="alertdialog"], .dialog')
+                    .filter({ visible: true })
                     .first();
                 await expect(
                     dialog,

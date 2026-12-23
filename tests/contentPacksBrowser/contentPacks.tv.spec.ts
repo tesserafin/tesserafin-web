@@ -122,6 +122,8 @@ test.describe('TV / remote', () => {
             undefined,
             { timeout: 45_000 }
         );
+        // The address changes first: the pack's own page stays up until the list replaces it.
+        await expect(page.locator(sel('pack-name'))).toHaveCount(0);
         await settled(page);
         expect(await cardTitles(page)).toHaveLength(3);
     });
