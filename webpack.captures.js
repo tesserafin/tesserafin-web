@@ -67,6 +67,11 @@ module.exports = {
             {
                 test: /\.(sa|sc|c)ss$/i,
                 use: ['style-loader', 'css-loader', 'sass-loader']
+            },
+            // The official themes' stylesheets name the fonts of their packages.
+            {
+                test: /\.woff2$/,
+                type: 'asset/resource'
             }
         ]
     },
