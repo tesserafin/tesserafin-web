@@ -4,7 +4,6 @@ import globalize from '../../lib/globalize';
 import { appRouter } from '../router/appRouter';
 import itemHelper from '../itemHelper';
 import indicators from '../indicators/indicators';
-import 'material-design-icons-iconfont';
 import './mediainfo.scss';
 import '../guide/programs.scss';
 import '../../elements/emby-button/emby-button';

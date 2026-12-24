@@ -9,7 +9,6 @@ import actionSheet from 'components/actionSheet/actionSheet';
 import confirm from 'components/confirm/confirm';
 import dom from 'utils/dom';
 import browser from 'scripts/browser';
-import 'material-design-icons-iconfont';
 import 'styles/flexstyles.scss';
 import 'elements/emby-scroller/emby-scroller';
 import 'elements/emby-itemscontainer/emby-itemscontainer';

@@ -96,7 +96,7 @@ build: ${__JF_BUILD_VERSION__}`
         globalize.updateCurrentCulture
     );
 
-    import('material-design-icons-iconfont');
+    import('./styles/icons.scss');
 
     // Load iOS specific styles
     if (browser.iOS) {

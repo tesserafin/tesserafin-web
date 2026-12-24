@@ -9,7 +9,6 @@ import '../../elements/emby-input/emby-input';
 import '../../elements/emby-button/paper-icon-button-light';
 import '../../elements/emby-button/emby-button';
 import '../listview/listview.scss';
-import 'material-design-icons-iconfont';
 import '../formdialog.scss';
 
 export default class ChannelMapper {

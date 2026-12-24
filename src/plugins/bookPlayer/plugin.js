@@ -15,7 +15,6 @@ import { translateHtml } from '../../lib/globalize';
 import Events from '../../utils/events.ts';
 import { renderComponent } from '../../utils/reactUtils';
 
-import 'material-design-icons-iconfont';
 import '../../elements/emby-button/paper-icon-button-light';
 
 import html from './template.html';

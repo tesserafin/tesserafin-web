@@ -25,6 +25,3 @@ declare module '*.css?raw' {
     const css: string;
     export default css;
 }
-
-// Side-effect only CSS package (no type declarations, resolved by the bundler).
-declare module 'material-design-icons-iconfont';

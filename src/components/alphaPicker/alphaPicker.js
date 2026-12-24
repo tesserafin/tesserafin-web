@@ -9,7 +9,6 @@ import dom from '../../utils/dom';
 import globalize from '../../lib/globalize';
 import './style.scss';
 import '../../elements/emby-button/paper-icon-button-light';
-import 'material-design-icons-iconfont';
 
 const selectedButtonClass = 'alphaPickerButton-selected';
 

@@ -21,7 +21,6 @@ import dom from '../../utils/dom';
 
 import './guide.scss';
 import './programs.scss';
-import 'material-design-icons-iconfont';
 import '../../styles/scrollstyles.scss';
 import '../../elements/emby-programcell/emby-programcell';
 import '../../elements/emby-button/emby-button';

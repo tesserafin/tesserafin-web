@@ -14,7 +14,6 @@ import '../../elements/emby-input/emby-input';
 import '../../elements/emby-checkbox/emby-checkbox';
 import '../../elements/emby-button/paper-icon-button-light';
 import '../formdialog.scss';
-import 'material-design-icons-iconfont';
 import '../cardbuilder/card.scss';
 import template from './itemidentifier.template.html';
 import { parseSeriesSearch, seriesCatalogLink } from './seriesSearch';

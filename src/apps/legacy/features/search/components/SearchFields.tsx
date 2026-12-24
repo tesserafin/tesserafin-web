@@ -4,7 +4,6 @@ import Input from 'elements/emby-input/Input';
 import globalize from 'lib/globalize';
 import layoutManager from 'components/layoutManager';
 import browser from 'scripts/browser';
-import 'material-design-icons-iconfont';
 import 'styles/flexstyles.scss';
 import './searchfields.scss';
 

@@ -21,7 +21,6 @@ import 'components/listview/listview.scss';
 import 'elements/emby-button/emby-button';
 import 'elements/emby-button/paper-icon-button-light';
 import 'elements/emby-select/emby-select';
-import 'material-design-icons-iconfont';
 
 import 'styles/flexstyles.scss';
 

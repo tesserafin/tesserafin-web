@@ -10,7 +10,6 @@ import '../../elements/emby-button/emby-button';
 import '../../elements/emby-button/paper-icon-button-light';
 import '../../elements/emby-checkbox/emby-checkbox';
 import '../../elements/emby-select/emby-select';
-import 'material-design-icons-iconfont';
 import '../formdialog.scss';
 import toast from '../toast/toast';
 

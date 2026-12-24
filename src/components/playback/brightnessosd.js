@@ -4,7 +4,6 @@ import browser from '../../scripts/browser';
 import Events from '../../utils/events.ts';
 
 import './iconosd.scss';
-import 'material-design-icons-iconfont';
 
 let currentPlayer;
 let osdElement;
