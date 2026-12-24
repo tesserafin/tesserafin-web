@@ -5,8 +5,7 @@ import { adminUserId } from './support/server';
 
 /**
  * A user can get to Glass: the theme picker offers it, choosing it applies it, and it survives a
- * reload. `glass-interaction-profiles.spec.ts` and `glass-light-and-sidebar.spec.ts` prove what the
- * browser computes for it, without a server.
+ * reload.
  */
 
 test.describe('Tesserafin Glass: activation', () => {

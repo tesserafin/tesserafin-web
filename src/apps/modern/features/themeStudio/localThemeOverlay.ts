@@ -14,16 +14,9 @@
  * draft's `--rf-*` values are layered on top. The user's saved theme preference is untouched, so
  * clearing the overlay is complete and instant.
  *
- * ## Precedence, and why it is the right way round
- *
- * The overlay is a `<style>` element appended last in `<head>`, scoped to
- * `:root[data-rf-local-theme]`. Interaction profiles (`themes/useInteractionProfiles.ts`) write
- * their `--rf-*` overrides as INLINE styles on `<html>`, and inline styles beat any stylesheet — so
- * `reducedMotion` and `reducedTransparency` still win over whatever a draft sets.
- *
- * That is deliberate. Those two profiles exist because a user asked their operating system to reduce
- * motion or transparency, and a theme must not be able to override an accessibility preference
- * (RFC-0007 §6.1). Getting this precedence backwards would make every draft a way to defeat it.
+ * The overlay is a `<style>` element appended last in `<head>`, scoped to `:root[data-rf-local-theme]`.
+ * Reduced motion and reduced transparency still win over it (`ui/tokens/derived.css`): a theme must not
+ * be able to override what a person asked of their system (RFC-0007 §6.1).
  */
 
 import {
@@ -52,10 +45,8 @@ const ROOT_ATTRIBUTE = 'data-rf-local-theme';
 /**
  * Builds the overlay stylesheet text for a draft. Pure, so it is testable without a DOM.
  *
- * Projection goes through `ui/tokens/projectTokens.ts`, the same function the interaction-profile
- * runtime uses, rather than a second flattener living here: the `--rf-*` naming rule, the
- * mode-segment elision and the derived `--rf-backdrop-filter-*` companions are decisions that must
- * hold identically in both paths, and two implementations of them would drift.
+ * Projection goes through `ui/tokens/projectTokens.ts`, like the official themes: the names must be
+ * the same in both.
  */
 export function buildOverlayCss(
     draft: ThemeDraft,

@@ -7,11 +7,36 @@
  */
 
 // Full paths: the build of the official themes runs this module in Node.
+import {
+    compositeOver,
+    parseColor
+} from '../../../tesserafin-design/scripts/contrast.mjs';
 import { toCustomProperties } from '../../ui/tokens/projectTokens.ts';
-import type { TesserafinTokens } from '../../ui/tokens/types.ts';
-import type { ThemeManifest } from './contract.ts';
+import type {
+    TesserafinColorGroup,
+    TesserafinTokens,
+    TokensOverride
+} from '../../ui/tokens/types.ts';
+import type { ThemeManifest, ThemeMode, ThemeProfileName } from './contract.ts';
 
-export type ThemeMode = ThemeManifest['modes'][number];
+/**
+ * Where each profile applies. The order counts: the last one wins, so that what a person asked of
+ * their system is above what suits their screen. The widths are Android's window size classes.
+ */
+const PROFILES: Readonly<
+    Record<ThemeProfileName, { media?: string; root?: string }>
+> = {
+    pointer: { media: '(hover: hover) and (pointer: fine)' },
+    touch: { media: '(pointer: coarse)' },
+    compact: { media: '(width < 600px)' },
+    medium: { media: '(600px <= width < 840px)' },
+    expanded: { media: '(width >= 840px)' },
+    // The layout for a television, whatever chose it. `:where()`: no stronger than the others.
+    remote: { root: ':where(.layout-tv)' },
+    lowPower: { media: '(update: slow)' },
+    reducedTransparency: { media: '(prefers-reduced-transparency: reduce)' },
+    reducedMotion: { media: '(prefers-reduced-motion: reduce)' }
+};
 
 export const cssBlock = (
     selector: string,
@@ -25,25 +50,84 @@ export const cssBlock = (
 export const baseMode = (modes: readonly ThemeMode[]): ThemeMode =>
     modes.includes('dark') ? 'dark' : 'light';
 
+type Identity = Pick<ThemeManifest, 'id' | 'modes'>;
+
 /**
  * The first block holds everything that does not depend on a mode and the colours of the base mode,
- * the second one the colours of the other mode.
+ * the second one the colours of the other mode. A block with nothing to say is left out.
  */
+function modeBlocks(
+    { id, modes }: Identity,
+    tokens: TokensOverride,
+    root = ''
+): string[] {
+    const base = baseMode(modes);
+    const selector = `${root}[data-rf-theme="${id}"]`;
+    return [base, ...modes.filter((mode) => mode !== base)].flatMap((mode) => {
+        const properties = toCustomProperties(
+            mode === base ? tokens : { color: tokens.color },
+            mode
+        );
+        return Object.keys(properties).length === 0
+            ? []
+            : cssBlock(
+                  mode === base
+                      ? selector
+                      : `${selector}[data-rf-mode="${mode}"]`,
+                  properties
+              );
+    });
+}
+
+const SURFACES = ['surface', 'surfaceRaised', 'surfaceVariant'] as const;
+
+/**
+ * The translucent surfaces of a theme with the page mixed in: what they look like, without what is
+ * behind them.
+ */
+export function opaqueSurfaces(
+    color: TesserafinTokens['color']
+): TokensOverride['color'] {
+    const opaque = (colors: TesserafinColorGroup) =>
+        Object.fromEntries(
+            SURFACES.flatMap((name) => {
+                const surface = parseColor(colors[name]);
+                const page = parseColor(colors.background);
+                return !surface || !page || surface[3] === 1
+                    ? []
+                    : [
+                          [
+                              name,
+                              `rgb(${compositeOver(surface, page).slice(0, 3).map(Math.round).join(', ')})`
+                          ]
+                      ];
+            })
+        );
+    return Object.fromEntries(
+        Object.entries(color).map(([mode, colors]) => [mode, opaque(colors)])
+    );
+}
+
+/** The tokens of a theme, and what its profiles change in them. */
 export function tokenCss(
-    { id, modes }: Pick<ThemeManifest, 'id' | 'modes'>,
+    theme: Identity & Pick<ThemeManifest, 'profiles'>,
     tokens: TesserafinTokens
 ): string {
-    const base = baseMode(modes);
-    const selector = `[data-rf-theme="${id}"]`;
-    return [
-        cssBlock(selector, toCustomProperties(tokens, base)),
-        ...modes
-            .filter((mode) => mode !== base)
-            .map((mode) =>
-                cssBlock(
-                    `${selector}[data-rf-mode="${mode}"]`,
-                    toCustomProperties({ color: tokens.color }, mode)
+    const profiles = Object.entries(PROFILES).flatMap(
+        ([name, { media, root }]) =>
+            [
+                // What the theme says comes after what is worked out for it.
+                name === 'reducedTransparency'
+                    ? { color: opaqueSurfaces(tokens.color) }
+                    : {},
+                theme.profiles?.[name as ThemeProfileName] ?? {}
+            ]
+                .flatMap((override) => modeBlocks(theme, override, root))
+                .map((block) =>
+                    media
+                        ? `@media ${media} {\n${block.replace(/^(?=.)/gm, '    ')}}\n`
+                        : block
                 )
-            )
-    ].join('\n');
+    );
+    return [...modeBlocks(theme, tokens), ...profiles].join('\n');
 }

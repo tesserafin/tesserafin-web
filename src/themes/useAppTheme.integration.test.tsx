@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { EventType } from 'constants/eventType';
 import Events from 'utils/events';
@@ -36,7 +36,6 @@ afterEach(() => {
     for (const name of ['data-rf-theme', 'data-rf-mode']) {
         html.removeAttribute(name);
     }
-    vi.unstubAllGlobals();
 });
 
 describe('useAppTheme()', () => {
@@ -70,24 +69,5 @@ describe('useAppTheme()', () => {
         await change('official.removed-in-a-later-build');
         expect(container.textContent).toBe('official.classic');
         expect(html.dataset.rfTheme).toBe('official.classic');
-    });
-
-    it('stops listening to the system once Glass is left', async () => {
-        const listening: string[] = [];
-        vi.stubGlobal('matchMedia', (media: string) => ({
-            matches: false,
-            media,
-            addEventListener: () => listening.push(media),
-            removeEventListener: () =>
-                listening.splice(listening.indexOf(media), 1)
-        }));
-        await mount();
-        await change('official.glass');
-        expect(listening).not.toHaveLength(0);
-
-        await change('official.classic');
-        expect(listening).toHaveLength(0);
-        expect(html.dataset.rfProfile).toBeUndefined();
-        expect(html.style.cssText).toBe('');
     });
 });

@@ -92,9 +92,9 @@ export async function applyFormFactor(page: Page, factor: FormFactor) {
 /**
  * Asserts the TV layout is genuinely live, and fails loudly if it is not.
  *
- * Every TV claim in this suite depends on it: the `remote` interaction profile
- * (`src/themes/interactionProfileSignals.ts` watches this exact class), the 10-foot type and target
- * sizes, and the TV-specific CSS in `src/styles/librarybrowser.scss`. Without this check a TV test
+ * Every TV claim in this suite depends on it: the `remote` profile of a theme (this exact class, in
+ * `src/themes/platform/themeCss.ts`), the 10-foot type and target sizes, and the TV-specific CSS in
+ * `src/styles/librarybrowser.scss`. Without this check a TV test
  * that lost the layout would still pass, having proved something about desktop.
  */
 export async function expectTvLayout(page: Page) {
