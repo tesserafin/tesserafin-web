@@ -199,9 +199,7 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
                                 ...PLATFORM_DEFAULT_PRESENTATION.mediaCard,
                                 progressStyle: 'none'
                             }
-                        },
-                        fallbacks: [],
-                        activatable: true
+                        }
                     }}
                 >
                     <MediaCard
@@ -242,9 +240,7 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
                                 ...PLATFORM_DEFAULT_PRESENTATION.mediaCard,
                                 imageAspect: 'backdrop'
                             }
-                        },
-                        fallbacks: [],
-                        activatable: true
+                        }
                     }}
                 >
                     <MediaCard title='T' imageAspect='poster' />

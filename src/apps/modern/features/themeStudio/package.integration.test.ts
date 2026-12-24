@@ -44,7 +44,7 @@ function withPackage() {
 }
 
 describe('Theme Studio packages', () => {
-    it('names uploaded files by their use and declares the optional capabilities', () => {
+    it('names uploaded files by their use', () => {
         const { manifest, files } = withPackage().present;
         expect(manifest.assets).toEqual({ backdrop: 'assets/backdrop.png' });
         expect(manifest.fonts).toEqual([
@@ -54,16 +54,13 @@ describe('Theme Studio packages', () => {
                 file: 'fonts/newsreader-600.woff2'
             }
         ]);
-        expect(manifest.capabilities?.optional).toEqual(
-            expect.arrayContaining(['assets.roles', 'assets.fonts'])
-        );
         expect(Object.keys(files ?? {}).sort()).toEqual([
             'assets/backdrop.png',
             'fonts/newsreader-600.woff2'
         ]);
     });
 
-    it('drops a file and its capability when the last use goes', () => {
+    it('drops a file when its last use goes', () => {
         let history = withPackage();
         history = draftReducer(history, {
             type: 'set-asset',
@@ -77,12 +74,6 @@ describe('Theme Studio packages', () => {
         const { manifest, files } = history.present;
         expect(manifest.assets).toBeUndefined();
         expect(manifest.fonts).toBeUndefined();
-        expect(manifest.capabilities?.optional ?? []).not.toContain(
-            'assets.roles'
-        );
-        expect(manifest.capabilities?.optional ?? []).not.toContain(
-            'assets.fonts'
-        );
         expect(files).toEqual({});
     });
 

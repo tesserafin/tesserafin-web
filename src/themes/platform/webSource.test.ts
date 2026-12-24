@@ -5,7 +5,7 @@ import {
     WEB_SOURCE_MAX_LENGTH,
     compileWebSource,
     localThemeScope,
-    validateWebSource
+    validateWebCss
 } from './webSource';
 
 const SCOPE =
@@ -342,26 +342,15 @@ describe('scopes', () => {
     });
 });
 
-describe('validateWebSource', () => {
-    it('accepts no source and kind none', () => {
-        expect(validateWebSource(undefined)).toEqual([]);
-        expect(validateWebSource({ kind: 'none' })).toEqual([]);
-    });
-
+describe('validateWebCss', () => {
     it('reports issues with their line, under the manifest path', () => {
-        expect(
-            validateWebSource({ kind: 'css', css: '\n.x { color: red; }' })
-        ).toEqual([
+        expect(validateWebCss(undefined)).toEqual([]);
+        expect(validateWebCss('\n.x { color: red; }')).toEqual([
             {
-                path: '$.renderers.web.source.css',
+                path: '$.web.css',
                 message:
                     'Line 2: ".x": classes and ids are internal and may change; address a published slot instead.'
             }
         ]);
-    });
-
-    it('requires the CSS text for kind css, and refuses it for kind none', () => {
-        expect(validateWebSource({ kind: 'css' })).toHaveLength(1);
-        expect(validateWebSource({ kind: 'none', css: '' })).toHaveLength(1);
     });
 });

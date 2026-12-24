@@ -1,5 +1,3 @@
-import { resolvePresentation } from 'themes/platform/resolvePresentation';
-
 import {
     attachAppliedFiles,
     loadAppliedDraft,
@@ -16,7 +14,7 @@ import {
  */
 export async function restoreAppliedTheme(): Promise<void> {
     const applied = loadAppliedDraft();
-    if (!applied || !resolvePresentation(applied.manifest).activatable) return;
+    if (!applied) return;
     const withFiles = await attachAppliedFiles(applied);
     // The Studio may have applied or reverted a theme while the files were read.
     if (getAppliedLocalThemeId() || !loadAppliedDraft()) return;

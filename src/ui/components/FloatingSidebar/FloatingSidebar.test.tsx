@@ -238,9 +238,7 @@ describe('FloatingSidebar — theme presentation (RFC-0007 §4.6)', () => {
                     ...PLATFORM_DEFAULT_PRESENTATION.navigation,
                     ...navigation
                 }
-            },
-            fallbacks: [] as never[],
-            activatable: true
+            }
         };
     }
 

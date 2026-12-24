@@ -21,7 +21,6 @@ import {
 } from 'themes/platform/themePackage';
 
 import type {
-    ThemeCapability,
     ThemeManifest,
     ThemePresentation,
     ThemeTextSlots
@@ -64,12 +63,9 @@ export function createDraft(
     const { fonts, ...sourceManifest } = source.manifest;
     const carriesFonts =
         source.id !== DEFAULT_THEME_ID && Boolean(fonts?.length);
-    const base = carriesFonts
-        ? source.manifest
-        : withPackageCapability(sourceManifest, 'assets.fonts', false);
 
     const manifest: ThemeManifest = {
-        ...base,
+        ...(carriesFonts ? source.manifest : sourceManifest),
         id: `${LOCAL_THEME_NAMESPACE}.${slug}`,
         version: '0.1.0',
         name,
@@ -181,7 +177,7 @@ export function draftReducer(
         case 'set-source-css':
             return commit(history, {
                 ...history.present,
-                manifest: withSourceCss(history.present.manifest, action.css)
+                manifest: withWebCss(history.present.manifest, action.css)
             });
 
         case 'set-name':
@@ -245,33 +241,17 @@ export function draftReducer(
     }
 }
 
-/**
- * THEME-A2. Empty slots and empty slot maps are removed, so a reset text group disappears from the
- * exported manifest instead of lingering as `{}`. A theme with text declares `text.slots` among its
- * optional capabilities, so a renderer without it degrades to the application's wording knowingly.
- */
+/** Empty slots are removed, and the text group with them once none is left. */
 function withTextSlots(
-    manifest: ThemeManifest,
+    { text: _previous, ...manifest }: ThemeManifest,
     slots: ThemeTextSlots
 ): ThemeManifest {
-    const kept = Object.fromEntries(
-        Object.entries(slots).filter(
-            ([, entry]) => Object.keys(entry).length > 0
-        )
+    const kept = Object.entries(slots).filter(
+        ([, entry]) => Object.keys(entry).length > 0
     );
-    const { text: _previous, ...rest } = manifest;
-    if (Object.keys(kept).length === 0) return rest;
-    const optional = manifest.capabilities?.optional ?? [];
-    return {
-        ...rest,
-        text: { slots: kept },
-        capabilities: {
-            ...manifest.capabilities,
-            optional: optional.includes('text.slots')
-                ? optional
-                : [...optional, 'text.slots']
-        }
-    };
+    return kept.length > 0
+        ? { ...manifest, text: { slots: Object.fromEntries(kept) } }
+        : manifest;
 }
 
 export const canUndo = (history: DraftHistory) => history.past.length > 0;
@@ -279,48 +259,11 @@ export const canRedo = (history: DraftHistory) => history.future.length > 0;
 export const isDirty = (history: DraftHistory) =>
     history.present !== history.origin;
 
-/**
- * Sets the draft's own CSS (RFC-0007 §7). An empty source removes the layer entirely, so a draft
- * that never used it exports exactly as before. The capability is declared OPTIONAL: a renderer
- * without the layer still shows the theme, with its tokens and recipes.
- */
-export function withSourceCss(
-    manifest: ThemeManifest,
+/** Sets the draft's own CSS (RFC-0007 §7); without any, the draft exports as if it never had some. */
+export const withWebCss = (
+    { web: _previous, ...manifest }: ThemeManifest,
     css: string
-): ThemeManifest {
-    const { renderers, capabilities, ...rest } = manifest;
-    const { source: previous, ...webRest } = renderers?.web ?? {};
-    const { web: _web, ...otherRenderers } = renderers ?? {};
-    const { optional: previousOptional, ...otherCapabilities } =
-        capabilities ?? {};
-    const hasSource = css.trim() !== '';
-    // Emptied, a source that was declared goes back to "none" (official themes declare it), and a
-    // source that never was stays absent.
-    let web: NonNullable<ThemeManifest['renderers']>['web'] = webRest;
-    if (hasSource) web = { ...webRest, source: { kind: 'css', css } };
-    else if (previous) web = { ...webRest, source: { kind: 'none' } };
-    const optional: ThemeCapability[] = (previousOptional ?? []).filter(
-        (capability) => capability !== 'source.web.css'
-    );
-    if (hasSource) optional.push('source.web.css');
-    const nextRenderers =
-        web && Object.keys(web).length > 0
-            ? { ...otherRenderers, web }
-            : otherRenderers;
-    const nextCapabilities =
-        optional.length > 0
-            ? { ...otherCapabilities, optional }
-            : otherCapabilities;
-    return {
-        ...rest,
-        ...(Object.keys(nextRenderers).length > 0
-            ? { renderers: nextRenderers }
-            : {}),
-        ...(Object.keys(nextCapabilities).length > 0
-            ? { capabilities: nextCapabilities }
-            : {})
-    };
-}
+): ThemeManifest => (css.trim() ? { ...manifest, web: { css } } : manifest);
 
 /** Where an uploaded file goes in the package. Named by its use, so a replacement overwrites. */
 export const assetFilePath = (role: ThemeAssetRole, file: ThemePackageFile) =>
@@ -338,29 +281,6 @@ export const fontFilePath = (font: Omit<ThemeFont, 'file'>, part = 0) =>
 
 const faceOf = (font: Omit<ThemeFont, 'file'>) =>
     `${font.family}|${font.weight ?? 400}|${font.style ?? 'normal'}`;
-
-/** Keeps a package capability declared (as optional) exactly while the manifest uses it. */
-function withPackageCapability(
-    manifest: ThemeManifest,
-    capability: 'assets.roles' | 'assets.fonts',
-    used: boolean
-): ThemeManifest {
-    const optional = manifest.capabilities?.optional ?? [];
-    const required = manifest.capabilities?.required ?? [];
-    const has = optional.includes(capability) || required.includes(capability);
-    if (used === has) return manifest;
-    const nextOptional = used
-        ? [...optional, capability]
-        : optional.filter((c) => c !== capability);
-    return {
-        ...manifest,
-        capabilities: {
-            ...manifest.capabilities,
-            optional: nextOptional,
-            required: used ? required : required.filter((c) => c !== capability)
-        }
-    };
-}
 
 /** Only the files the manifest still names: a package never carries an unused file. */
 export function pruneFiles(
@@ -391,13 +311,9 @@ function withAsset(
         assets[role] = path;
         files[path] = { ...file, path };
     }
-    const hasAssets = Object.keys(assets).length > 0;
     const { assets: _assets, ...rest } = draft.manifest;
-    const manifest = withPackageCapability(
-        hasAssets ? { ...rest, assets } : rest,
-        'assets.roles',
-        hasAssets
-    );
+    const manifest =
+        Object.keys(assets).length > 0 ? { ...rest, assets } : rest;
     return { ...draft, manifest, files: pruneFiles(manifest, files) };
 }
 
@@ -423,11 +339,7 @@ function withFonts(
         ),
         ...declared
     ];
-    const manifest = withPackageCapability(
-        { ...draft.manifest, fonts },
-        'assets.fonts',
-        true
-    );
+    const manifest = { ...draft.manifest, fonts };
     return {
         ...draft,
         manifest,
@@ -443,11 +355,7 @@ function withoutFont(draft: ThemeDraft, index: number): ThemeDraft {
         (font) => faceOf(font) !== faceOf(removed)
     );
     const { fonts: _fonts, ...rest } = draft.manifest;
-    const manifest = withPackageCapability(
-        fonts.length > 0 ? { ...rest, fonts } : rest,
-        'assets.fonts',
-        fonts.length > 0
-    );
+    const manifest = fonts.length > 0 ? { ...rest, fonts } : rest;
     return {
         ...draft,
         manifest,

@@ -11,12 +11,11 @@ import { compileWebSource, officialThemeScope } from './webSource';
 
 /** Adds the theme's compiled CSS to the document, once. Its scope decides when it applies. */
 export function mountOfficialSource(manifest: ThemeManifest): void {
-    const source = manifest.renderers?.web?.source;
-    if (source?.kind !== 'css' || typeof document === 'undefined') return;
+    if (!manifest.web || typeof document === 'undefined') return;
     const id = `tesserafin-official-source-${manifest.id}`;
     if (document.getElementById(id)) return;
     const result = compileWebSource(
-        source.css,
+        manifest.web.css,
         officialThemeScope(manifest.id)
     );
     if (!result.ok) {

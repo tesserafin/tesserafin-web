@@ -48,7 +48,7 @@ may never cross, and §7 sets the compiler boundary the advanced source layer sh
 ## 2. Scope
 
 **In scope**: the theme manifest contract; the split between the universal layer and the platform
-renderer layer; capability declaration and fallback; the security and accessibility boundary; the
+renderer layer; what a client does with a theme it does not fully know; the security and accessibility boundary; the
 official-theme migration; the naming correction.
 
 **Out of scope**, explicitly: marketplace upload, payments, account identity, package signing,
@@ -81,12 +81,12 @@ The universal layer names **what a presentation means**: a surface, a media card
 shell, an accent colour, a motion duration. It never names a React component, a Compose modifier, a
 SwiftUI view or a CSS selector.
 
-The platform renderer layer is where everything platform-specific lives, under `renderers.<platform>`
-in the manifest. Adding the Android renderer adds a key there and changes nothing above it.
+The platform layer is where everything platform-specific lives: `web` in the manifest. Another
+platform would add a key beside it and change nothing in the universal layer.
 
 This is not decoration. It is the constraint that stops the contract from becoming Web-only the
 moment the advanced Web authoring layer arrives (§7): that layer is a *renderer* concern, declared
-under `renderers.web.source`, and nothing in the universal layer depends on it. If a future change
+under `web`, and nothing in the universal layer depends on it. If a future change
 would require the universal layer to know about CSS, that change is wrong and must be redesigned.
 
 ---
@@ -251,71 +251,19 @@ marketplace does not have to migrate every existing theme to acquire it.
 
 ---
 
-## 5. The platform renderer layer
+## 5. What a client does with a theme
 
-### 5.1 Renderer declarations
+A theme does not say what it needs of a client, and a client does not say what it supports. Each one
+reads the universal layer, applies what it knows, and draws its own default for the rest. An older
+client therefore shows a newer theme with fewer of its refinements, never broken and never refused.
 
-`renderers.web` declares what the Web renderer supports, plus the `source` layer
-(§7). `renderers.android`, `.ios` and `.tv` are reserved and accept only `supports`.
+The first version of this RFC had the opposite: a closed list of capabilities, a `required` and an
+`optional` half in every manifest, a `supports` list per renderer, and a resolver that compared
+them. No theme ever required anything, the Web client supported everything, and Android never read
+the lists. They cost a line in five places for every new choice, so they are gone.
 
-Every renderer key is optional. A manifest that declares no renderer at all is valid — it is a purely
-universal theme, and every renderer applies what it can.
-
-### 5.2 Capabilities
-
-The capability vocabulary is **closed**:
-
-| Capability | Meaning | Web renderer |
-|---|---|---|
-| `tokens.core` | The eight token groups | **implemented** |
-| `tokens.profiles` | Per-profile token overrides | **implemented** |
-| `assets.roles` | Asset roles (§4.5) | bound (2026-12-21, §7.3) |
-| `assets.fonts` | Theme fonts (§7.3) | bound (2026-12-21) |
-| `presentation.surface` | Surface variants | **implemented** |
-| `presentation.mediaCard` | Media-card variants | **implemented** |
-| `presentation.navigation` | Navigation presentation | **implemented** |
-| `presentation.page.home` | Home composition recipe | **implemented** |
-| `presentation.page.library` | Library composition recipe | **implemented** |
-| `presentation.page.itemDetails` | Item-details composition recipe | **implemented** |
-| `source.web.css` | Advanced Web source layer (§7) | bound (2026-12-21) |
-
-Closed rather than open on purpose: a theme that could claim an undefined capability would be asking
-a renderer to guarantee something nobody has specified. An unknown capability name is a validation
-error.
-
-A theme splits its capabilities into `required` and `optional`.
-
-### 5.3 Fallback, and why "defined but not bound" is stated out loud
-
-`src/themes/platform/resolvePresentation.ts` is the one place a theme's declaration and a renderer's
-declaration meet:
-
-- a **required** capability the renderer does not implement means the theme **must not activate**,
-  and the caller is told which capability is missing. Rendering it half-right and letting it look
-  broken is worse than refusing with a reason.
-- an **optional** capability the renderer does not implement means the theme's value for it is
-  replaced by the **platform default**, and the substitution is reported in `fallbacks`. Falling
-  back is a documented downgrade, not an error, and it is observable rather than invisible.
-- fallback is **per capability, never per key**. A renderer either speaks `presentation.mediaCard`
-  or it does not; partially honouring it would produce a presentation neither the theme author nor
-  the platform designed.
-
-**Amended 2026-08-05.** `assets.roles` was originally listed as implemented. It was not: a theme's
-`assets` block names a package-relative path, and there is no theme package — an official theme
-ships no asset files and a local draft is one JSON document with nothing attached. There was no file
-any loader could resolve. Binding it needs the package format (§9, deferred), not a loader, so the
-row was corrected rather than a loader written against nothing. `presentation.surface`,
-`.mediaCard` and `.navigation` moved the other way at the same time: declared before they were read,
-and now genuinely read by `Surface`, `MediaCard` and `FloatingSidebar`. **Amended 2026-12-21:**
-the package format now exists (§7.3), and `assets.roles` is bound through it.
-
-The "defined, not yet bound" rows this table once held (none remain) were the honest half of this design. The alternative —
-leaving page composition and the source layer out of the contract until they are implemented —
-would make the vocabulary look complete when it is not, and would force a breaking contract change
-later. Declaring them and letting them fall back says the true thing, and
-`resolvePresentation.test.ts` asserts the fallback actually happens.
-
----
+`web` holds what only the Web client reads: the theme's CSS (§7). Another client that needs a layer
+of its own adds a key beside it.
 
 ## 6. What a theme may never do
 
@@ -396,11 +344,6 @@ The list can only shrink. The Classic palette refresh is what shrinks it to empt
 
 ## 7. The advanced Web source layer
 
-> **Amended 2026-12-21.** Until this date the layer was reserved: the schema accepted only
-> `kind: "none"`. It is now open to plain CSS behind the compiler boundary below. The original
-> reasoning — no source layer before an isolated boundary exists — is unchanged; the boundary now
-> exists and is tested, so the layer opens on exactly the terms this section set.
-
 The product direction requires that community themes not be permanently confined to a token-only
 subset. Tokens and recipes stay the first, portable layer; the Web source layer is where a theme
 goes beyond them on the Web renderer.
@@ -408,13 +351,10 @@ goes beyond them on the Web renderer.
 ### 7.1 What a theme declares
 
 ```json
-"renderers": { "web": { "source": { "kind": "css", "css": "[data-rf-slot=\"media-card\"] { border-radius: 0; }" } } }
+"web": { "css": "[data-rf-slot=\"media-card\"] { … }" }
 ```
 
-Plain CSS only, at most 32 768 characters. SCSS, LESS and Sass are not accepted: each would need its
-own isolated compiler, and authors can compile before importing. A theme that uses the layer
-declares `source.web.css` — optional when it degrades to its tokens and recipes, required when it
-does not. The Theme Studio declares it optional.
+Plain CSS, at most 32 768 characters. Authors who write SCSS or Less compile it first.
 
 ### 7.2 The compiler boundary
 
@@ -514,8 +454,8 @@ and a light mode, offered as its own entry (`official.edition.light`); dark stay
 `ogee`, `ticket`, `scallop`, `slant`) cuts the artwork's outline. `page.home.shelves` gives each Home
 shelf a `layout` (`row`, `grid`, `mosaic`, `stagger`, `list`) and, if wanted, its own `shape`. Only
 `row` scrolls sideways. Both change how the same cards look, never which cards there are, their order
-or their links. They fall under the existing `presentation.mediaCard` and `presentation.page.home`
-capabilities, and a renderer that lacks a value uses `rectangle` and `row`. Édition 1.2.0, Cinéma
+or their links. A client that lacks a value
+uses `rectangle` and `row`. Édition 1.2.0, Cinéma
 2.1.0 and Glass 1.3.0 use them; Classic does not. `official.vibrant` 1.0.0, an Indian street-food
 stall, is the theme that shows most of them at once.
 
@@ -557,9 +497,6 @@ every field v2 added.
 **Accepted**: the manifest grew, and the schema is now the security boundary rather than merely a
 validation convenience — so loosening it anywhere is a security change and must be reviewed as one.
 `additionalProperties: false` is load-bearing, not stylistic.
-
-**Accepted**: three page-composition capabilities and the source layer are published as vocabulary
-before the Web renderer implements them. Callers must handle `fallbacks`.
 
 **Rejected**: a parallel v2 theme system beside the existing one. Two systems would mean two
 generators, two validators and two definitions of "valid theme", and the second would drift.

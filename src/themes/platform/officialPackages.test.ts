@@ -69,10 +69,9 @@ describe.each(readdirSync(THEMES))('official theme package: %s', (slug) => {
     });
 
     it('compiles its own CSS under a scope that yields to copies and protected surfaces', () => {
-        const source = manifest.renderers?.web?.source;
-        if (source?.kind !== 'css') return;
+        if (!manifest.web) return;
         const result = compileWebSource(
-            source.css,
+            manifest.web.css,
             officialThemeScope(manifest.id)
         );
         expect(result.ok).toBe(true);

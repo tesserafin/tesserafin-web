@@ -190,9 +190,8 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             const resolved = resolvePresentation({
                 presentation: applied ?? {}
             });
-            expect(resolved.fallbacks).toEqual([]);
-            expect(resolved.presentation.sectionTitle.align).toBe('center');
-            expect(resolved.presentation.grid.library).toBe('small');
+            expect(resolved.sectionTitle.align).toBe('center');
+            expect(resolved.grid.library).toBe('small');
 
             // A reload of the Studio reads the persisted draft back into the controls.
             act(() => {

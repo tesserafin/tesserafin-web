@@ -82,8 +82,8 @@ Not in the initial set:
 
 ### 3.1 In the theme document
 
-The manifest gets a new top-level `text` group. It sits outside `presentation` because wording is not
-appearance, and it has its own capability:
+The manifest has a top-level `text` group. It sits outside `presentation` because wording is not
+appearance:
 
 ```json
 {
@@ -98,13 +98,10 @@ appearance, and it has its own capability:
         "en-us": "New in {libraryName}"
       }
     }
-  },
-  "capabilities": { "optional": ["text.slots"] }
+  }
 }
 ```
 
-- The capability is `text.slots`. It is added to the closed vocabulary, and the Web renderer declares
-  it only in the commit that first reads a slot.
 - A language key is a locale from `src/lib/globalize/locales.ts`, normalised the way globalize
   normalises it: lower case, `_` read as `-`. The keys are exactly the supported ones: `fr`,
   `fr-ca`, `nl`, `en-us`, `en-gb`, `pt-br`, `es-419`… There is no bare `en`, because the

@@ -79,37 +79,6 @@
             }
         }
     },
-    "capabilities": {
-        "required": ["tokens.core"],
-        "optional": [
-            "tokens.profiles",
-            "presentation.surface",
-            "presentation.mediaCard",
-            "presentation.navigation",
-            "presentation.sectionTitle",
-            "presentation.page.home",
-            "presentation.page.library",
-            "presentation.page.itemDetails"
-        ]
-    },
-    "renderers": {
-        "web": {
-            "supports": [
-                "tokens.core",
-                "tokens.profiles",
-                "presentation.surface",
-                "presentation.mediaCard",
-                "presentation.navigation",
-                "presentation.sectionTitle",
-                "presentation.page.home",
-                "presentation.page.library",
-                "presentation.page.itemDetails"
-            ],
-            "source": {
-                "kind": "none"
-            }
-        }
-    },
     "lineage": {
         "remixable": true,
         "attribution": "Based on Tesserafin Glass by the Tesserafin Project."

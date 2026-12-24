@@ -63,7 +63,7 @@ The authenticated display preferences item `theme` uses client `tesserafin`.
 `CustomPrefs.themeId` identifies the built-in base. Optional `CustomPrefs.studio`
 contains a JSON string of up to 65,536 characters with `version` 1, `draft`,
 `mode` and an opaque `rgb` palette for devices without a CSS renderer.
-Web validates the draft and renderer capabilities before activation. Android
+Web validates the draft before activation. Android
 projects the supported choices, including library visibility on Home and the
 order and visibility of Overview and Media Info on Details. Navigation, playback
 actions and focus remain under each client's control.

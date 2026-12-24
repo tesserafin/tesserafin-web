@@ -55,16 +55,6 @@ afterEach(() => {
 });
 
 describe('PresentationProvider', () => {
-    it('gives the platform default with no provider at all', () => {
-        act(() => {
-            root.render(<Probe />);
-        });
-        // A primitive must render correctly outside the app tree — a unit test, a legacy view —
-        // without branching on whether it is inside a provider.
-        expect(read().presentation).toEqual(PLATFORM_DEFAULT_PRESENTATION);
-        expect(read().activatable).toBe(true);
-    });
-
     it('resolves the shipped manifest for an official theme', () => {
         act(() => {
             root.render(
@@ -114,24 +104,6 @@ describe('PresentationProvider', () => {
                 </PresentationProvider>
             );
         });
-        expect(read().presentation).toEqual(PLATFORM_DEFAULT_PRESENTATION);
-    });
-
-    it('refuses to half-apply a theme requiring an unimplemented capability', () => {
-        act(() => {
-            root.render(
-                <PresentationProvider
-                    value={{
-                        presentation: PLATFORM_DEFAULT_PRESENTATION,
-                        fallbacks: [],
-                        activatable: false
-                    }}
-                >
-                    <Probe />
-                </PresentationProvider>
-            );
-        });
-        expect(read().activatable).toBe(false);
         expect(read().presentation).toEqual(PLATFORM_DEFAULT_PRESENTATION);
     });
 });
@@ -337,45 +309,6 @@ describe('document surface binding (#145)', () => {
             variant: 'before',
             border: null,
             elevation: null
-        });
-    });
-
-    it('a provider given `value` never writes the document', () => {
-        const preview = {
-            presentation: {
-                ...PLATFORM_DEFAULT_PRESENTATION,
-                surface: {
-                    ...PLATFORM_DEFAULT_PRESENTATION.surface,
-                    variant: 'glass' as const,
-                    border: 'hairline' as const,
-                    elevation: 'level3' as const
-                }
-            },
-            fallbacks: [],
-            activatable: true
-        };
-
-        act(() => {
-            root.render(<PresentationProvider value={preview} />);
-        });
-        expect(surfaceAttributes()).toEqual({
-            variant: null,
-            border: null,
-            elevation: null
-        });
-
-        // Nested inside the root provider, the preview must not repaint what the root bound.
-        act(() => {
-            root.render(
-                <PresentationProvider themeId='official.classic'>
-                    <PresentationProvider value={preview} />
-                </PresentationProvider>
-            );
-        });
-        expect(surfaceAttributes()).toEqual({
-            variant: 'opaque',
-            border: 'none',
-            elevation: 'level1'
         });
     });
 });

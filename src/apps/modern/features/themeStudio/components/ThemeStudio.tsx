@@ -103,12 +103,7 @@ export const ThemeStudio: FC<{
     >();
     const publish = async () => {
         if (!onPublish) return;
-        if (
-            !state.draft ||
-            state.issues.length ||
-            !state.resolution?.activatable
-        )
-            return;
+        if (!state.draft || state.issues.length) return;
         setPublication('saving');
         try {
             const base = state.draft.basedOn.id;
@@ -402,61 +397,6 @@ export const ThemeStudio: FC<{
                                 </Alert>
                             )}
 
-                            {state.resolution &&
-                                !state.resolution.activatable && (
-                                    <Alert
-                                        severity='error'
-                                        data-testid='theme-studio-required-unsupported'
-                                    >
-                                        <AlertTitle>
-                                            This theme cannot be applied to the
-                                            Web renderer
-                                        </AlertTitle>
-                                        <p>
-                                            {`It lists ${state.resolution.missingRequired
-                                                .map(
-                                                    (capability) =>
-                                                        `"${capability}"`
-                                                )
-                                                .join(
-                                                    ', '
-                                                )} under "capabilities.required", and this renderer does not implement it. A required capability is a refusal, not a downgrade — falling back would render a theme its author did not design.`}
-                                        </p>
-                                        <p>
-                                            Move it to{' '}
-                                            <code>capabilities.optional</code>{' '}
-                                            to let it fall back to the platform
-                                            default here while still being
-                                            honoured by a renderer that
-                                            implements it.
-                                        </p>
-                                    </Alert>
-                                )}
-
-                            {(state.resolution?.fallbacks.length ?? 0) > 0 && (
-                                <Alert severity='info'>
-                                    <AlertTitle>
-                                        Some choices fall back on this renderer
-                                    </AlertTitle>
-                                    <ul>
-                                        {state.resolution?.fallbacks.map(
-                                            (fallback) => (
-                                                <li key={fallback.capability}>
-                                                    <code>
-                                                        {fallback.capability}
-                                                    </code>{' '}
-                                                    is defined by the theme
-                                                    contract but not yet
-                                                    implemented by the Web
-                                                    renderer, so the platform
-                                                    default is used.
-                                                </li>
-                                            )
-                                        )}
-                                    </ul>
-                                </Alert>
-                            )}
-
                             <Divider />
                             <TokenEditorLegend />
                             <TokenEditor
@@ -487,10 +427,7 @@ export const ThemeStudio: FC<{
                             />
                             <Divider />
                             <WebSourceEditor
-                                css={
-                                    state.draft.manifest.renderers?.web?.source
-                                        ?.css ?? ''
-                                }
+                                css={state.draft.manifest.web?.css ?? ''}
                                 onChange={(css) =>
                                     dispatch({ type: 'set-source-css', css })
                                 }
@@ -659,8 +596,7 @@ export const ThemeStudio: FC<{
                                         variant='outlined'
                                         disabled={
                                             publication === 'saving' ||
-                                            state.issues.length > 0 ||
-                                            !state.resolution?.activatable
+                                            state.issues.length > 0
                                         }
                                         onClick={publish}
                                     >
@@ -684,16 +620,14 @@ export const ThemeStudio: FC<{
                                     )}
                                 </Stack>
                             )}
-                            {state.resolution && (
+                            {state.presentation && (
                                 <ComponentPicker
                                     key={surface}
                                     surface={surface}
                                 >
                                     <PreviewCanvas
                                         draft={state.draft}
-                                        presentation={
-                                            state.resolution.presentation
-                                        }
+                                        presentation={state.presentation}
                                         profile={profile}
                                         mode={mode}
                                         reducedMotion={reducedMotion}
@@ -715,10 +649,7 @@ export const ThemeStudio: FC<{
                                 <Button
                                     variant='contained'
                                     onClick={apply}
-                                    disabled={
-                                        state.issues.length > 0 ||
-                                        state.resolution?.activatable === false
-                                    }
+                                    disabled={state.issues.length > 0}
                                     data-testid='theme-studio-apply'
                                 >
                                     Apply to Tesserafin

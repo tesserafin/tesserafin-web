@@ -87,8 +87,6 @@ function render(
             <PresentationProvider
                 value={{
                     presentation: PLATFORM_DEFAULT_PRESENTATION,
-                    fallbacks: [],
-                    activatable: true,
                     text: [local, theme]
                 }}
             >

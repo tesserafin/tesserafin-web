@@ -1,4 +1,3 @@
-import { resolvePresentation } from 'themes/platform/resolvePresentation';
 import { setAccountPresentation } from 'themes/platform/localPresentation';
 import {
     ACCOUNT_THEME_SCOPE,
@@ -38,11 +37,7 @@ export function readStudio(raw: string) {
         const { version, draft, mode } = JSON.parse(raw);
         if (version !== 1 || (mode !== 'light' && mode !== 'dark')) return null;
         const parsed = parseDraft(JSON.stringify(draft));
-        if (
-            !parsed.valid ||
-            !resolvePresentation(parsed.draft.manifest).activatable
-        )
-            return null;
+        if (!parsed.valid) return null;
         return { draft: parsed.draft, mode: mode as Mode };
     } catch {
         return null;
@@ -52,9 +47,9 @@ export function readStudio(raw: string) {
 // The account theme's own CSS (RFC-0007 §7), compiled under its scope. It comes from the wire, so it
 // is compiled again here rather than trusted because `readStudio` validated it.
 function accountSourceCss(draft: ThemeDraft): string {
-    const source = draft.manifest.renderers?.web?.source;
-    if (source?.kind !== 'css') return '';
-    const result = compileWebSource(source.css, ACCOUNT_THEME_SCOPE);
+    const css = draft.manifest.web?.css;
+    if (!css) return '';
+    const result = compileWebSource(css, ACCOUNT_THEME_SCOPE);
     return result.ok ? result.css : '';
 }
 

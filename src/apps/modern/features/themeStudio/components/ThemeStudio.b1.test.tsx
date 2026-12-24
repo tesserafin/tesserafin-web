@@ -157,12 +157,8 @@ describe('Theme Studio — THEME-B1 header settings are real', () => {
             const resolved = resolvePresentation({
                 presentation: applied ?? {}
             });
-            expect(resolved.fallbacks).toEqual([]);
             expect(
-                resolveHeader(
-                    resolved.presentation.header,
-                    resolved.presentation.surface.variant
-                )
+                resolveHeader(resolved.header, resolved.surface.variant)
             ).toMatchObject({
                 shape: 'floating',
                 separator: 'hairline',

@@ -181,8 +181,6 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
         // THEME-A2: the draft's text slots, the only layer the preview has.
         () => ({
             presentation,
-            fallbacks: [],
-            activatable: true,
             text: [textSlots]
         }),
         [presentation, textSlots]
@@ -190,14 +188,14 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
 
     // The draft's own CSS, scoped to this preview. Not on the sign-in surface: the real sign-in
     // page is protected and never receives theme CSS, and the preview must not suggest otherwise.
-    const source = draft.manifest.renderers?.web?.source;
+    const css = draft.manifest.web?.css;
     const sourceCss = useMemo(() => {
-        if (source?.kind !== 'css' || surface === 'login') return '';
-        const result = compileWebSource(source.css, PREVIEW_SCOPE, {
+        if (!css || surface === 'login') return '';
+        const result = compileWebSource(css, PREVIEW_SCOPE, {
             families
         });
         return result.ok ? result.css : '';
-    }, [source, surface, families]);
+    }, [css, surface, families]);
 
     const libraryCards = PREVIEW_LIBRARY_ITEMS.map((item) => (
         <MediaCard

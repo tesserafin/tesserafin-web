@@ -1,20 +1,8 @@
 /**
- * Capability resolution and graceful fallback (RFC-0007 §5.3).
+ * What the application draws for a theme: the theme's choices over the platform's defaults.
  *
- * A theme declares what it uses; a renderer declares what it implements. This module is the one
- * place those two lists meet, and it answers two questions:
- *
- *   1. May this theme activate at all? — only if every capability in `capabilities.required` is
- *      implemented by the renderer. A theme that *requires* something the renderer cannot do must
- *      be refused with a reason, not rendered half-right and left to look broken.
- *   2. What does the renderer actually apply? — the theme's presentation choices for supported
- *      capabilities, and the PLATFORM DEFAULT for every capability it does not support. Each such
- *      substitution is reported in `fallbacks`, so "it fell back" is observable rather than
- *      invisible.
- *
- * Fallback is per-capability, never per-key: a renderer either speaks `presentation.mediaCard` or
- * it does not. Partially honouring a capability would produce a presentation neither the theme
- * author nor the platform designed.
+ * A theme does not say what it needs of a client. What this client does not know is ignored, and
+ * its default drawn instead.
  */
 
 import {
@@ -81,7 +69,6 @@ import {
     SECTION_TITLE_WEIGHTS,
     type SectionTitlePresentation,
     type SurfacePresentation,
-    type ThemeCapability,
     type ThemeManifest,
     type ThemePresentation
 } from './contract';
@@ -245,39 +232,6 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
     }
 };
 
-/**
- * The Web renderer's capabilities, told by exception: everything in the closed vocabulary except
- * those it defines and does not bind (none today; see `WEB_RENDERER_CAPABILITIES`). Equivalent to
- * that list — `contract.parity.test.ts` holds them equal — and kept as a set of exceptions so the
- * start-up bundle does not carry the fifteen-name list just to default a parameter (THEME-B1 paid for its bytes so).
- */
-const UNBOUND_BY_WEB: ReadonlySet<ThemeCapability> = new Set([]);
-
-export const isBoundByWebRenderer = (capability: ThemeCapability) =>
-    !UNBOUND_BY_WEB.has(capability);
-
-export interface CapabilityFallback {
-    capability: ThemeCapability;
-    /** Why the platform default was used instead of the theme's value. */
-    reason: 'unsupported-by-renderer';
-}
-
-export interface PresentationResolution {
-    /** `false` when a REQUIRED capability is unsupported: the theme must not be activated. */
-    activatable: boolean;
-    /** Required capabilities the renderer does not implement. Empty when `activatable`. */
-    missingRequired: readonly ThemeCapability[];
-    /** Optional capabilities that were declared, used, and silently replaced by the default. */
-    fallbacks: readonly CapabilityFallback[];
-    /** What the renderer should actually apply. Always complete, even when the theme said nothing. */
-    presentation: ResolvedPresentation;
-}
-
-/**
- * Which capability governs which `presentation` key: `presentation.<key>`, and
- * `presentation.page.<key>` for a page recipe. Derived rather than tabled, and checked by the
- * compiler: a key whose derived name is not a published capability does not type-check.
- */
 type GroupKey =
     | 'surface'
     | 'mediaCard'
@@ -285,11 +239,6 @@ type GroupKey =
     | 'sectionTitle'
     | 'grid'
     | 'header';
-type PageKey = 'home' | 'library' | 'itemDetails' | 'login';
-const groupCapability = (key: GroupKey) =>
-    `presentation.${key}` as const satisfies ThemeCapability;
-const pageCapability = (key: PageKey) =>
-    `presentation.page.${key}` as const satisfies ThemeCapability;
 
 const HOME_SECTION_NAMES: ReadonlySet<string> = new Set(HOME_SECTIONS);
 const HOME_SHELF_DENSITY_NAMES: ReadonlySet<string> = new Set(
@@ -532,51 +481,19 @@ function sanitizeGroup(
     return pickEnums<object>(override, table);
 }
 
-/**
- * @param manifest The theme's v2 manifest.
- * @param rendererCapabilities What the *active* renderer implements. Defaults to the Web renderer.
- */
-export function resolvePresentation(
-    manifest: Pick<ThemeManifest, 'presentation' | 'capabilities'>,
-    rendererCapabilities?: readonly ThemeCapability[]
-): PresentationResolution {
-    const supportedSet = new Set(rendererCapabilities);
-    const supports = rendererCapabilities
-        ? (capability: ThemeCapability) => supportedSet.has(capability)
-        : isBoundByWebRenderer;
-
-    const missingRequired = (manifest.capabilities?.required ?? []).filter(
-        (capability) => !supports(capability)
-    );
-
-    const fallbacks: CapabilityFallback[] = [];
-    const themePresentation: ThemePresentation = manifest.presentation ?? {};
+/** What to draw for a theme. Always complete, even when the theme says nothing. */
+export function resolvePresentation({
+    presentation = {}
+}: Pick<ThemeManifest, 'presentation'>): ResolvedPresentation {
     const defaults = PLATFORM_DEFAULT_PRESENTATION;
+    const page: NonNullable<ThemePresentation['page']> =
+        presentation.page ?? {};
+    const group = <K extends GroupKey>(key: K): ResolvedPresentation[K] => ({
+        ...defaults[key],
+        ...sanitizeGroup(key, presentation[key])
+    });
 
-    const merge = <T extends object>(
-        groupDefaults: T,
-        override: object | undefined,
-        capability: ThemeCapability
-    ): T => {
-        if (!override || Object.keys(override).length === 0)
-            return groupDefaults;
-        if (!supports(capability)) {
-            // The theme asked for something this renderer cannot express. Record it and use the
-            // default — an unsupported capability is a documented downgrade, not an error.
-            fallbacks.push({ capability, reason: 'unsupported-by-renderer' });
-            return groupDefaults;
-        }
-        return { ...groupDefaults, ...override };
-    };
-    const group = <K extends GroupKey>(key: K): ResolvedPresentation[K] =>
-        merge(
-            defaults[key],
-            sanitizeGroup(key, themePresentation[key]),
-            groupCapability(key)
-        );
-
-    // Built in this order, which is also the order `fallbacks` reports in.
-    const presentation: ResolvedPresentation = {
+    return {
         surface: group('surface'),
         mediaCard: group('mediaCard'),
         navigation: group('navigation'),
@@ -584,36 +501,19 @@ export function resolvePresentation(
         grid: group('grid'),
         header: group('header'),
         page: {
-            home: merge(
-                defaults.page.home,
-                sanitizeHomeRecipe(themePresentation.page?.home),
-                pageCapability('home')
-            ),
-            library: merge(
-                defaults.page.library,
-                sanitizeLibraryRecipe(themePresentation.page?.library),
-                pageCapability('library')
-            ),
-            itemDetails: merge(
-                defaults.page.itemDetails,
-                sanitizeItemDetailsRecipe(themePresentation.page?.itemDetails),
-                pageCapability('itemDetails')
-            ),
-            login: merge(
-                defaults.page.login,
-                pickEnums<LoginRecipe>(
-                    themePresentation.page?.login,
-                    LOGIN_ENUMS
-                ),
-                pageCapability('login')
-            )
+            home: { ...defaults.page.home, ...sanitizeHomeRecipe(page.home) },
+            library: {
+                ...defaults.page.library,
+                ...sanitizeLibraryRecipe(page.library)
+            },
+            itemDetails: {
+                ...defaults.page.itemDetails,
+                ...sanitizeItemDetailsRecipe(page.itemDetails)
+            },
+            login: {
+                ...defaults.page.login,
+                ...pickEnums<LoginRecipe>(page.login, LOGIN_ENUMS)
+            }
         }
-    };
-
-    return {
-        activatable: missingRequired.length === 0,
-        missingRequired,
-        fallbacks,
-        presentation
     };
 }

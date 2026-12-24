@@ -92,10 +92,10 @@ function materialOf(
  * refusal means the source changed underneath, and inserting nothing is the fail-closed answer.
  */
 export function buildSourceCss(draft: ThemeDraft): string {
-    const source = draft.manifest.renderers?.web?.source;
+    const css = draft.manifest.web?.css;
     const scope = localThemeScope(draft.manifest.id);
-    if (source?.kind !== 'css' || !scope) return '';
-    const result = compileWebSource(source.css, scope, {
+    if (!css || !scope) return '';
+    const result = compileWebSource(css, scope, {
         families: familiesOf(draft.manifest.id, draft.manifest, draft.files)
     });
     return result.ok ? result.css : '';

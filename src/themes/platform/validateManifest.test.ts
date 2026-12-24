@@ -118,14 +118,6 @@ describe('validateThemePackage — closed vocabulary', () => {
         expect(result.valid).toBe(false);
     });
 
-    it('rejects an undefined capability name', () => {
-        const result = validateManifest({
-            ...base,
-            capabilities: { required: ['presentation.everything'] }
-        });
-        expect(result.valid).toBe(false);
-    });
-
     it('rejects a presentation value outside the published vocabulary', () => {
         const result = validateManifest({
             ...base,
@@ -134,33 +126,18 @@ describe('validateThemePackage — closed vocabulary', () => {
         expect(result.valid).toBe(false);
     });
 
-    it('rejects an advanced source kind before the compiler boundary exists', () => {
+    it('rejects anything but CSS in the web layer', () => {
         const result = validateManifest({
             ...base,
-            renderers: { web: { source: { kind: 'scss' } } }
+            web: { scss: '$a: 1;' }
         });
         expect(result.valid).toBe(false);
-    });
-
-    it('accepts the reserved source extension point at kind "none"', () => {
-        const result = validateManifest({
-            ...base,
-            renderers: { web: { source: { kind: 'none' } } }
-        });
-        expect(result.issues).toEqual([]);
     });
 
     it('accepts a CSS source the Web source compiler accepts', () => {
         const result = validateManifest({
             ...base,
-            renderers: {
-                web: {
-                    source: {
-                        kind: 'css',
-                        css: '[data-rf-slot="media-card"] { border-radius: 0; }'
-                    }
-                }
-            }
+            web: { css: '[data-rf-slot="media-card"] { border-radius: 0; }' }
         });
         expect(result.issues).toEqual([]);
     });
@@ -168,20 +145,15 @@ describe('validateThemePackage — closed vocabulary', () => {
     it('refuses the whole manifest when its CSS fails the compiler, naming the line', () => {
         const result = validateManifest({
             ...base,
-            renderers: {
-                web: {
-                    source: {
-                        kind: 'css',
-                        css: '[data-rf-slot="surface"] { color: red; }\n.MuiButton-root { display: none; }'
-                    }
-                }
+            web: {
+                css: '[data-rf-slot="surface"] { color: red; }\n.MuiButton-root { display: none; }'
             }
         });
         expect(result.valid).toBe(false);
         expect(result.issues).toEqual([
             expect.objectContaining({
                 code: 'invalid-web-source',
-                path: '$.renderers.web.source.css',
+                path: '$.web.css',
                 message: expect.stringContaining('Line 2:')
             })
         ]);

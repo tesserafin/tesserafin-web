@@ -120,8 +120,7 @@ describe('Theme Studio — Web source layer', () => {
             expect(previewStyle()).toContain(
                 '[data-rf-studio-preview] [data-rf-slot="media-card"] {\n    border-radius: 0;\n}'
             );
-            expect(loadDraft()?.manifest.renderers?.web?.source).toEqual({
-                kind: 'css',
+            expect(loadDraft()?.manifest.web).toEqual({
                 css: '[data-rf-slot="media-card"] { border-radius: 0; }'
             });
         },

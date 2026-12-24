@@ -63,36 +63,6 @@
             }
         }
     },
-    "capabilities": {
-        "required": ["tokens.core"],
-        "optional": [
-            "presentation.surface",
-            "presentation.mediaCard",
-            "presentation.navigation",
-            "presentation.page.home",
-            "presentation.page.library",
-            "presentation.page.itemDetails",
-            "assets.fonts"
-        ]
-    },
-    "renderers": {
-        "web": {
-            "supports": [
-                "tokens.core",
-                "tokens.profiles",
-                "presentation.surface",
-                "presentation.mediaCard",
-                "presentation.navigation",
-                "presentation.page.home",
-                "presentation.page.library",
-                "presentation.page.itemDetails",
-                "assets.fonts"
-            ],
-            "source": {
-                "kind": "none"
-            }
-        }
-    },
     "lineage": {
         "remixable": true,
         "attribution": "Based on Tesserafin Classic by the Tesserafin Project."
