@@ -14,9 +14,6 @@ import {
     submitUser
 } from './support/steps';
 
-// The steps sit in no landmark, and the button that removes a pack is too pale in the classic theme.
-const known = { except: ['region', 'color-contrast'] };
-
 for (const size of ['desktop', 'mobile'] as const) {
     test(`the first step fits, takes the focus and is accessible at ${size}`, async ({
         page,
@@ -35,7 +32,7 @@ for (const size of ['desktop', 'mobile'] as const) {
         expect(layout.clippedDialogs).toEqual([]);
         await next.focus();
         await expect(next).toBeFocused();
-        await expectAccessible(page, known);
+        await expectAccessible(page);
     });
 
     for (const theme of THEMES) {
@@ -55,10 +52,12 @@ for (const size of ['desktop', 'mobile'] as const) {
             );
 
             await openPacksStep(page);
-            await expectAccessible(page, known);
+            await expectAccessible(page);
             await selectPack(page, 'Music');
             await addCustomPack(page, 'Grandad’s tapes');
-            await expectAccessible(page, known);
+            await expectAccessible(page);
+            await page.locator('.btnRemoveCustomPack').hover();
+            await expectAccessible(page);
         });
     }
 }
@@ -70,8 +69,8 @@ test('the user step is accessible, with its error message too', async ({
     const { server } = await serveFirstRun(serve);
     server.refuse('POST /Users/AuthenticateByName', 401);
     await openUserStep(page);
-    await expectAccessible(page, known);
+    await expectAccessible(page);
     await submitUser(page);
     await expect(page.locator(`${USER_PAGE} .wizardUserError`)).toBeVisible();
-    await expectAccessible(page, known);
+    await expectAccessible(page);
 });

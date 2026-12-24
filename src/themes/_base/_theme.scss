@@ -114,6 +114,7 @@ a[data-role="button"],
     &:focus,
     &:hover {
         background: var(--jf-palette-Button-inheritContainedHoverBg, $button-inheritContainedHoverBg);
+        color: var(--jf-palette-text-primary, $text-primary);
     }
 }
 
@@ -124,6 +125,7 @@ a[data-role="button"],
     &:focus,
     &:hover {
         background: var(--jf-palette-primary-dark, $primary-dark);
+        color: var(--jf-palette-primary-contrastText, $primary-contrastText);
     }
 }
 
