@@ -236,6 +236,18 @@ function showSourceProblems(list, sources) {
             return row;
         })
     );
+    if (
+        problems.some(({ State }) =>
+            ['NotConfigured', 'KeyRejected'].includes(State)
+        )
+    ) {
+        const link = document.createElement('a');
+        link.href = '#/dashboard/libraries/providers';
+        link.textContent = globalize.translate('IdentifyConfigureProviders');
+        const row = document.createElement('li');
+        row.append(link);
+        list.append(row);
+    }
     list.hidden = !problems.length;
 }
 

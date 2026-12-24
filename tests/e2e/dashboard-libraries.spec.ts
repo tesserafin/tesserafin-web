@@ -100,6 +100,24 @@ test.describe('dashboard libraries', () => {
         await saved;
     });
 
+    test('metadata providers: a key is stored, never shown again, and removed', async ({
+        page
+    }) => {
+        await openDashboardRoute(page, 'libraries/providers');
+        const form = page.locator('#metadataProvidersPage');
+        const key = form.getByLabel('OMDb API key');
+        await key.fill('0000beef');
+        await form.getByRole('button', { name: 'Save' }).click();
+
+        const remove = form.getByLabel('Remove the OMDb key');
+        await expect(remove).toBeVisible({ timeout: 15_000 });
+        await expect(key).toHaveValue('');
+
+        await remove.check();
+        await form.getByRole('button', { name: 'Save' }).click();
+        await expect(remove).toHaveCount(0);
+    });
+
     test('NFO settings: Save writes the xbmcmetadata configuration', async ({
         page
     }) => {

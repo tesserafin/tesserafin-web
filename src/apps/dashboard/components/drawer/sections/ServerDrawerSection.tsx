@@ -23,7 +23,8 @@ const LIBRARY_PATHS = [
     '/dashboard/libraries',
     '/dashboard/libraries/display',
     '/dashboard/libraries/metadata',
-    '/dashboard/libraries/nfo'
+    '/dashboard/libraries/nfo',
+    '/dashboard/libraries/providers'
 ];
 
 const PLAYBACK_PATHS = [
@@ -133,6 +134,17 @@ const ServerDrawerSection = () => {
                         <ListItemText
                             inset
                             primary={globalize.translate('LabelMetadata')}
+                        />
+                    </ListItemLink>
+                    <ListItemLink
+                        to='/dashboard/libraries/providers'
+                        sx={{ pl: 4 }}
+                    >
+                        <ListItemText
+                            inset
+                            primary={globalize.translate(
+                                'HeaderMetadataProviders'
+                            )}
                         />
                     </ListItemLink>
                     <ListItemLink to='/dashboard/libraries/nfo' sx={{ pl: 4 }}>

@@ -267,7 +267,8 @@ describe('identify series', () => {
             expect(sources('.popupIdentifyForm')).toEqual([
                 'IdentifyProviderNotConfigured',
                 'IdentifyProviderKeyRejected',
-                'IdentifyProviderDisabled'
+                'IdentifyProviderDisabled',
+                'IdentifyConfigureProviders'
             ]);
 
             enterTitle('Lost again');

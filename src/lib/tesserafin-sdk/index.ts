@@ -24,6 +24,7 @@ import { LibraryApi } from './generated/api/library-api';
 import { LibraryStructureApi } from './generated/api/library-structure-api';
 import { LiveTvApi } from './generated/api/live-tv-api';
 import { LocalizationApi } from './generated/api/localization-api';
+import { PluginApi } from './generated/api/plugin-api';
 import { MovieApi } from './generated/api/movie-api';
 import { SessionApi } from './generated/api/session-api';
 import { ScheduledTaskApi } from './generated/api/scheduled-task-api';
@@ -111,6 +112,9 @@ export const getScheduledTaskApi = (api: TesserafinApi): ScheduledTaskApi =>
  * Added for the dashboard users feature (`apps/dashboard/features/users/`, consolidation step 3).
  * Reached only through the dashboard's async route chunks.
  */
+export const getPluginApi = (api: TesserafinApi): PluginApi =>
+    new PluginApi(api.configuration, undefined, api.axiosInstance);
+
 export const getUserApi = (api: TesserafinApi): UserApi =>
     new UserApi(api.configuration, undefined, api.axiosInstance);
 
