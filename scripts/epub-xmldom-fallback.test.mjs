@@ -29,12 +29,11 @@
  * `XMLHttpRequest`. Shimming those would manufacture a code path that exists in
  * neither environment and would prove nothing about either. The archive,
  * rendering and navigation behaviour of the real reader is proven where it
- * actually runs, by the Chromium suite in tests/reader - see
- * tests/reader/README.md. This file is the other half: the XML layer, in the
- * environment that reaches xmldom.
+ * actually runs, by the Chromium suite in tests/browser/readers. This file is
+ * the other half: the XML layer, in the environment that reaches xmldom.
  *
  * The documents parsed here are the *same bytes* the archive carries.
- * tests/reader/fixtures/make-fixtures.mjs emits both from one set of
+ * tests/browser/readers/fixtures/make-fixtures.mjs emits both from one set of
  * constants, so a fixture drift cannot silently decouple them.
  *
  * Usage:
@@ -51,7 +50,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FIXTURES = join(REPO_ROOT, 'tests', 'reader', 'fixtures', 'xml');
+const FIXTURES = join(REPO_ROOT, 'tests/browser/readers/fixtures/xml');
 
 const require = createRequire(import.meta.url);
 

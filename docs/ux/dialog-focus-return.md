@@ -46,10 +46,7 @@ acceptance needs. This bounded fix does not close the wider #306 tracker.
 
 ```sh
 npm run build:production
-npm run verify:delivery-budget
-npx webpack --config webpack.dialogFocus.js
-npx playwright install chromium
-npx playwright test --config playwright.dialogFocus.config.ts
+npm run test:browser -- dialogs
 ```
 
 The full-application layer has six cases (two official themes × desktop, mobile
@@ -64,9 +61,5 @@ playback/platform and settings adapters are substituted; these cases are compone
 evidence, not an end-to-end claim about a household server. Test hooks exist only
 in the separate fixture and never enter the shipped application graph.
 
-Local execution used Chromium Headless Shell 134.0.6998.35 on Linux with an explicit
-`DIALOG_FOCUS_CHROMIUM` executable override, because the repository-pinned browser
-CDN returned invalid archives. The dedicated CI workflow uses the repository-pinned
-Playwright browser and reports its own result. A TV CSS layout in a browser is not
-a physical TV/DPAD test, and this fixture does not certify screen-reader semantics
-or the whole responsive/theme acceptance matrix.
+A TV CSS layout in a browser is not a physical TV/DPAD test, and this fixture does
+not certify screen-reader semantics or the whole responsive/theme acceptance matrix.

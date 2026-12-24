@@ -1,10 +1,9 @@
-/// <reference types="vitest" />
 /// <reference types="vite/client" />
 import { readFileSync } from 'node:fs';
 
-import { type Plugin, defineConfig } from 'vite';
-import { configDefaults } from 'vitest/config';
+import type { Plugin } from 'vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
+import { defineConfig } from 'vitest/config';
 
 /**
  * Load `.html` as a default-exported string, the way webpack's `html-loader` does in
@@ -35,45 +34,8 @@ export default defineConfig({
             include: ['src']
         },
         environment: 'jsdom',
-        // Playwright specs live under tests/e2e (`npm run test:e2e`, needs a
-        // Tesserafin server), tests/reader (`npm run test:readers`, server-free
-        // but still Playwright), not vitest. Agent worktrees under .claude/
-        // carry their own copies of the tree and must never be collected here.
-        // scripts/ holds standalone Node control suites — dependency-audit
-        // spawns the evaluator as a real process and asserts its exit status,
-        // which is the whole point of it, so it runs via `npm run
-        // test:dependency-audit` rather than inside vitest.
-        exclude: [
-            ...configDefaults.exclude,
-            'tests/e2e/**',
-            'tests/playerMenusBrowser/**',
-            'tests/dialogFocusBrowser/**',
-            'tests/console/**/*.spec.ts',
-            'tests/reader/**',
-            // Server-free Item Details browser suite (`npm run test:item-details-browser`):
-            // Playwright, and it drives the built `dist/` rather than src.
-            'tests/itemDetailsBrowser/**',
-            // Server-free Content packs browser suite (`npm run test:content-packs-browser`):
-            // Playwright. It drives the built `dist/` through a same-origin
-            // transport fixture and is also the source of the runtime-origin inventory.
-            'tests/contentPacksBrowser/**',
-            'tests/m3Browser/**',
-            // Server-free OneAmp browser proof (`npm run test:oneamp-browser`): Playwright.
-            'tests/oneampBrowser/**',
-            // S4 playback-credential probe (`npx playwright test --config
-            // playwright.credential.config.ts`): Playwright, and it needs a real server serving the
-            // built `dist/`. Only the SPEC is excluded - the suite's vitest containment tests live
-            // in the same directory and must keep running here.
-            'tests/playbackCredential/**/*.spec.ts',
-            // #153-A1-R2 moved the pre-migration characterization probe into its own directory so
-            // the acceptance suite cannot resolve it (ci/verify-a1-acceptance-roster.mjs). It is a
-            // Playwright spec like the rest, and vitest must not collect it either.
-            'tests/playbackCredentialBaseline/**/*.spec.ts',
-            '**/.claude/**',
-            'scripts/**',
-            // Standalone node:test suite; CI first builds its pinned WASM fixture.
-            'tools/oneamp/**'
-        ],
+        // Playwright takes the `*.spec.ts` files, and node the tests of `scripts` and `tools`.
+        include: ['{src,tests,tesserafin-design}/**/*.test.{js,ts,tsx}'],
         restoreMocks: true
     }
 });

@@ -32,10 +32,14 @@
         "caniuse-lite"
     ],
     "webpack": {
-        "config": ["webpack.*.js"]
+        "config": ["webpack.*.js", "tests/browser/webpack.config.js"]
     },
     "playwright": {
-        "config": ["playwright.config.ts", "playwright.*.config.ts"]
+        "config": [
+            "playwright.config.ts",
+            "playwright.*.config.ts",
+            "tests/browser/{,oneamp/}playwright.config.ts"
+        ]
     },
     "vitest": {
         "config": ["vite.config.ts"]

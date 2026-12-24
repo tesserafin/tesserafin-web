@@ -70,7 +70,6 @@ jobs:
           - stylelint
           - build:check
           - test
-          - test:player-menu-browser
           - test:console-controls
           # #185 Group C: exercise the real boundary gate against exact and
           # misleading clone URLs, including distinct fetch/push URLs.
@@ -106,10 +105,6 @@ jobs:
 
       - name: Install dependencies 📦
         run: npm ci --no-audit
-
-      - name: Install Chromium for menu focus checks
-        if: matrix.command == 'test:player-menu-browser'
-        run: npx playwright install --with-deps chromium
 
       - name: Run ${{ matrix.command }} ⚙️
         run: npm run ${{ matrix.command }}

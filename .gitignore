@@ -58,11 +58,6 @@ id_rsa
 id_ecdsa
 id_ed25519
 
-# Server-free player-menu focus browser rig
-tests/playerMenusBrowser/dist/
-
 # Offline OneAmp experiment outputs (never part of the production bundle).
 /oneamp-dsp-out/
 /oneamp-dsp-repeat/
-tests/dialogFocusBrowser/dist/
-tests/oneampBrowser/dist/

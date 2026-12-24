@@ -31,13 +31,11 @@ content ranking or dependency is introduced.
   duplicate cards across rows, data arriving after Back, missing item, user cancellation,
   fresh navigation, server/user isolation, and refetch ownership. Utility controls cover
   section removal/reordering, empty fallback, cache bound, tab/history identity and signed RTL.
-- `npm run build:production && npx playwright test --config playwright.itemDetails.config.ts home.return.browser.spec.ts`
+- `npm run build:production && npm run test:browser -- home/back`
   runs the actual bundle and Item Details route with a deterministic same-origin API. It covers
   Classic/Frosted at desktop and phone sizes, keyboard activation, real touch activation, and
   removal followed by the actual query client's stale refetch. It asserts real geometry and focus;
-  jsdom's scroll stubs are not browser evidence. The dedicated read-only Actions workflow runs it
-  for relevant source changes. Its path-filtered context is advisory, not a proposed globally
-  required check.
+  jsdom's scroll stubs are not browser evidence.
 
 ## Scope and remaining evidence
 

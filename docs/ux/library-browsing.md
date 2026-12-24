@@ -82,7 +82,7 @@ Three levels, which prove different things:
 | Level | Data | Proves | Does not prove |
 | --- | --- | --- | --- |
 | SQLite relational tests (server repo) | 230 to 2,000 rows, heavily tied, NULLs | The sequence against Ids computed from the rows; the `ORDER BY` itself ends on Id | The HTTP or browser path |
-| Browser, simulated transport (`tests/itemDetailsBrowser`) | 3,000 to 12,000 synthetic items | Windowing, focus, errors, returns, cache | Anything about the server's order |
+| Browser, simulated transport (`tests/browser/library`) | 3,000 to 12,000 synthetic items | Windowing, focus, errors, returns, cache | Anything about the server's order |
 | Browser, real server (`tests/e2e/library-continuous.spec.ts`, `scripts/library-browse-real-server.py`) | 402 films, 150 series, 450 episodes, on SQLite | The real sequence through the production bundle | Scale, or other databases |
 
 On current master, SQLite happens to return tied rows of grouped queries (Films, Series, Episodes) in Id
@@ -125,7 +125,7 @@ Home.
 
 ## Changing account
 
-`tests/itemDetailsBrowser/library.account.browser.spec.ts` (grid and shelf, **fixture**, token-keyed): A
+`tests/browser/library/account.spec.ts` (grid and shelf, **fixture**, token-keyed): A
 goes deep, opens a fiche and returns; a page of A is held on the wire; A signs out through the toolbar's
 menu; B signs in through the login form, with different rights and at the same URL; A's held answer is
 then delivered. B sees only B: no card, total, position, focus or `no longer here`; going Back onto A's
@@ -211,7 +211,7 @@ built from #375 `75bd7e7f88`. The commit after it adds only this text.
 
 ```bash
 npm run build:production
-npx playwright test --config playwright.itemDetails.config.ts   # 159 passed, one worker, fixture
+npm run test:browser -- library                                # fixture
 npx vitest run                                                  # 3754 passed, 1 skipped
 npm run verify:delivery-budget                                  # no ceiling raised
 # real server, 402 films, 150 series, 450 episodes: 11 passed, script 48 cases, 0 failures

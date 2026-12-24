@@ -28,14 +28,12 @@ library destinations do not receive Browse's filtered-empty action.
   components with stubbed hooks, both shipped presentation recipes, focus recovery, multiple or
   unavailable studios, URL preservation and error/loading boundaries. A deliberately hidden summary
   fails the visible-filter regressions. Geometry is not qualified by jsdom.
-- `npm run build:production && npx playwright test --config playwright.itemDetails.config.ts library.filters.browser.spec.ts`:
+- `npm run build:production && npm run test:browser -- library/filters`:
   actual production route in Chromium, Classic/Frosted × desktop/mobile; keyboard removal, focus,
   both reset entry points, exact outgoing params, closed/reopened drawer, shared URL/reload and
   viewport overflow. The same-origin transport supplies authored result sets, not the server's
   filtering/authorization engine. WebSocket tickets receive an explicit fixture-only 503; live
   socket behavior is outside this suite.
-- The relevant-path read-only Actions workflow also checks unchanged delivery/bundle budgets.
-  Its path-filtered context is advisory, not a globally required merge context.
 
 English/French copy is included. Other locales use the existing translation fallback. This concerns
 the modern desktop/mobile library route; the legacy TV library and physical remote/screen-reader

@@ -6,17 +6,9 @@ import {
     deriveCodecProfiles
 } from './videoCodecProfiles';
 
-/**
- * PURE mapping tests for issue #29's `Profiles` half: a probe-result table in, an expected profile
- * list out. Nothing here touches a DOM - every `canPlayType` below is a lookup in an explicit
- * `Record<mimeString, 'probably' | 'maybe' | ''>`, so each case states, verbatim, which exact MIME
- * string answered what. The REAL browser side of the evidence lives in
- * `tests/e2e/video-codec-profiles-browser.spec.ts`, which runs these same strings through Chromium.
- */
+// `tests/browser/playback/codecs.spec.ts` asks these strings of real browsers.
 
-/** A `canPlayType` whose answer for any string NOT named in `answers` is `''` (unsupported). This
- * default is what makes "a generic probe proves no particular profile" testable: a case that lists
- * only the generic H.264 gate string gets `''` for every profile-specific string. */
+/** A `canPlayType` that answers `''` to any string `answers` does not name. */
 function table(answers: Record<string, string>): CanPlayType {
     return (type: string) => answers[type] ?? '';
 }
