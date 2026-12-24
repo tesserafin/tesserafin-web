@@ -6,7 +6,6 @@ import globalize from '../../lib/globalize';
 import '../listview/listview.scss';
 import '../../elements/emby-input/emby-input';
 import '../../elements/emby-button/paper-icon-button-light';
-import './directorybrowser.scss';
 import '../formdialog.scss';
 import '../../elements/emby-button/emby-button';
 import alert from '../alert';
