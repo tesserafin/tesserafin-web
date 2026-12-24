@@ -6,9 +6,8 @@
  * `src/themes/registry.ts` is the catalogue of themes Tesserafin Web *ships*: each entry names a
  * bundled or lazily-imported MUI colour scheme and a generated stylesheet that exists at build time.
  * A locally-authored draft has neither. Making the registry accept runtime entries would mean the
- * theme picker, the persisted `userSettings.theme()` value and the legacy `ThemeCss` path all had to
- * cope with an id that may vanish when the user deletes a draft — a large change to load-bearing
- * code, for an alpha.
+ * theme picker and the persisted `userSettings.theme()` value had to cope with an id that may vanish
+ * when the user deletes a draft — a large change to load-bearing code, for an alpha.
  *
  * So a draft is applied as a **token overlay over the official theme it was derived from**: the base
  * theme stays active and provides structure, MUI wiring and any lazily-loaded colour scheme, and the

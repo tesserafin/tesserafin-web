@@ -3,10 +3,10 @@ import {
     PASSWORD,
     THEMES,
     USER,
-    activeThemeHref,
     adminUserId,
     navLibrary,
     navSearch,
+    shownTheme,
     signIn,
     useTheme
 } from './support/b2';
@@ -15,9 +15,6 @@ import {
  * Switching themes, and keeping the choice across the pages of the app. A change of route mounts the tree
  * again without the start-up code that reads the stored theme, so a reload alone does not prove it.
  */
-
-const CLASSIC_MARKER = /official\.classic/;
-const GLASS_MARKER = /official\.glass/;
 
 test.describe('theme switching and persistence', () => {
     test('both themes are selectable at runtime and the choice survives a client-side route change', async ({
@@ -29,11 +26,11 @@ test.describe('theme switching and persistence', () => {
         // Glass on, through the persisted user setting the product itself writes.
         await useTheme(page, userId, 'glass');
         await expect
-            .poll(() => activeThemeHref(page), {
+            .poll(() => shownTheme(page), {
                 timeout: 20_000,
-                message: 'selecting Glass must load the Glass stylesheet'
+                message: 'selecting Glass must show Glass'
             })
-            .toMatch(GLASS_MARKER);
+            .toBe(THEMES.glass);
 
         // A CLIENT-SIDE route change, not a reload. Driving the real nav control is the point:
         // it is the path a user takes, and it is the one that re-mounts without re-reading
@@ -73,18 +70,18 @@ test.describe('theme switching and persistence', () => {
             .toBe('alive');
 
         expect(
-            await activeThemeHref(page),
+            await shownTheme(page),
             'the selected theme must survive a client-side route change'
-        ).toMatch(GLASS_MARKER);
+        ).toBe(THEMES.glass);
 
         // And back: Classic must equally survive one.
         await useTheme(page, userId, 'classic');
         await expect
-            .poll(() => activeThemeHref(page), {
+            .poll(() => shownTheme(page), {
                 timeout: 20_000,
-                message: 'switching back must load the Classic stylesheet'
+                message: 'switching back must show Classic'
             })
-            .toMatch(CLASSIC_MARKER);
+            .toBe(THEMES.classic);
 
         await page.evaluate(() => {
             (window as unknown as Record<string, unknown>).__b2ThemeMarker =
@@ -113,9 +110,9 @@ test.describe('theme switching and persistence', () => {
             )
             .toBe('alive-classic');
         expect(
-            await activeThemeHref(page),
+            await shownTheme(page),
             'Classic must equally survive a client-side route change'
-        ).toMatch(CLASSIC_MARKER);
+        ).toBe(THEMES.classic);
     });
 
     test('the choice also survives a full reload, for each of the two themes', async ({
@@ -126,27 +123,21 @@ test.describe('theme switching and persistence', () => {
 
         for (const theme of ['glass', 'classic'] as const) {
             await useTheme(page, userId, theme);
-            const href = await activeThemeHref(page);
-            expect(
-                href,
-                `${theme} must be the live stylesheet after the reload useTheme performs`
-            ).toContain(THEMES[theme].replace('official.', ''));
 
             // A second, independent reload — the stored value must still decide.
             //
-            // POLLED, NOT READ ONCE. `domcontentloaded` fires before the boot path has attached the
-            // themed stylesheet, so a single read can catch the window in which no `themes/` link
-            // exists yet and compare an empty string. That is what failed one round in three
-            // against the release candidate. Waiting on a shell control instead would be the same
-            // bet on a different element; the stylesheet is the thing under test, so it is the
-            // thing to wait for.
+            // POLLED, NOT READ ONCE. `domcontentloaded` fires before the boot path has read the
+            // stored theme, so a single read can catch the window before it. That is what failed
+            // one round in three against the release candidate. Waiting on a shell control instead
+            // would be the same bet on a different element; the theme is the thing under test, so it
+            // is the thing to wait for.
             await page.reload({ waitUntil: 'domcontentloaded' });
             await expect
-                .poll(() => activeThemeHref(page), {
+                .poll(() => shownTheme(page), {
                     timeout: 25_000,
                     message: `${theme} must still be live after a second reload`
                 })
-                .toBe(href);
+                .toBe(THEMES[theme]);
         }
 
         // The stored key is the product's own user-scoped one, not a test invention.

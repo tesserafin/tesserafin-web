@@ -4,6 +4,7 @@
 
 .collapseContent {
     border-width: 0;
+    background-color: var(--rf-color-surface);
     padding: 1.25em 1.25em;
     height: 0;
     transition-property: height;
@@ -17,8 +18,8 @@
     align-items: center;
     text-transform: none;
     width: 100%;
+    border: solid var(--rf-color-divider);
     border-width: 0 0 0.1em 0;
-    border-style: solid;
     padding-left: 0.1em;
     background: transparent;
     box-shadow: none;

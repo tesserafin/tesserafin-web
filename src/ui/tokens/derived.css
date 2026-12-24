@@ -1,0 +1,31 @@
+/*
+ * Colours worked out from a theme's own, once, for every component: a hovered row is a wash of the
+ * text colour and a selected one a wash of the primary colour, so both follow any palette.
+ *
+ * Declared on whatever carries a theme, not on `:root`: a custom property is computed where it is
+ * declared, and a theme shown in one part of the page needs its own.
+ */
+[data-rf-theme] {
+    --rf-state-hover: color-mix(in srgb, var(--rf-color-text) 8%, transparent);
+    --rf-state-focus: color-mix(in srgb, var(--rf-color-text) 12%, transparent);
+    --rf-state-selected: color-mix(in srgb, var(--rf-color-primary) 16%, transparent);
+    --rf-color-field: color-mix(in srgb, var(--rf-color-text) 9%, transparent);
+    --rf-color-text-disabled: color-mix(in srgb, var(--rf-color-text) 50%, transparent);
+    --rf-color-rating: var(--rf-color-warning);
+
+    /* The player is light on dark in both modes: the theme's colours, never too dark to see there. */
+    --rf-color-osd-accent: oklch(from var(--rf-color-primary) max(l, 0.72) c h);
+    --rf-color-osd-error: oklch(from var(--rf-color-error) max(l, 0.72) c h);
+
+    /* What a dialog, a drawer or a menu dims behind it. */
+    --rf-color-veil: color-mix(in srgb, var(--rf-color-scrim) 60%, transparent);
+
+    /* Away from the text on it: a hovered button reads better, never worse. */
+    --rf-color-primary-hover: color-mix(in oklab, var(--rf-color-primary), oklch(from var(--rf-color-on-primary) clamp(0, (0.6 / l - 1) * infinity, 1) 0 0) 14%);
+
+    /* Black or white, whichever has the better contrast on the colour. */
+    --rf-color-on-error: oklch(from var(--rf-color-error) clamp(0, (0.57 / l - 1) * infinity, 1) 0 0);
+    --rf-color-on-warning: oklch(from var(--rf-color-warning) clamp(0, (0.57 / l - 1) * infinity, 1) 0 0);
+    --rf-color-on-success: oklch(from var(--rf-color-success) clamp(0, (0.57 / l - 1) * infinity, 1) 0 0);
+    --rf-color-on-info: oklch(from var(--rf-color-info) clamp(0, (0.57 / l - 1) * infinity, 1) 0 0);
+}

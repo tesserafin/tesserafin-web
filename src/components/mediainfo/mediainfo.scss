@@ -12,6 +12,7 @@
 
 .mediaInfoText {
     padding: 0.22em 0.5em;
+    border: 1px solid;
     border-radius: 0.25em;
     font-size: 92%;
     display: flex;
@@ -49,7 +50,7 @@
     height: auto !important;
     font-size: 1.4em;
     margin-right: 0.125em;
-    color: #f2b01e;
+    color: var(--rf-color-rating);
 }
 
 .mediaInfoCriticRating {

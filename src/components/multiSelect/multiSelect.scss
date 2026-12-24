@@ -7,10 +7,13 @@
     right: 0;
     top: 0;
     background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--rf-color-primary);
     z-index: 99998;
 }
 
 .selectionCommandsPanel {
+    color: var(--rf-color-on-primary) !important;
+    background: var(--rf-color-primary);
     position: fixed;
     top: 0;
     left: 0;
@@ -23,6 +26,15 @@
     @include conditional-max(padding-left, 0.5em, env(safe-area-inset-left));
     @include conditional-max(padding-right, 0.5em, env(safe-area-inset-right));
     @include conditional-max(padding-top, 1em, env(safe-area-inset-top));
+
+    .paper-icon-button-light:not(:disabled) {
+        color: inherit;
+
+        &:hover,
+        &:focus {
+            background-color: var(--rf-color-primary-hover);
+        }
+    }
 }
 
 .itemSelectionCount {

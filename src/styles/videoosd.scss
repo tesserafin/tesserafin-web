@@ -226,24 +226,8 @@
 }
 
 .videoOsdBottom .osdControls {
-    --rf-osd-accent: var(--rf-color-primary, #00a4dc);
-
-    .mdl-slider-background-lower {
-        background-color: var(--rf-osd-accent);
-    }
-
-    .mdl-slider::-webkit-slider-thumb {
-        background: var(--rf-osd-accent);
-    }
-
-    .mdl-slider::-moz-range-thumb {
-        background: var(--rf-osd-accent);
-    }
-}
-
-// A light palette's primary is tuned for light pages and disappears on the dark scrim.
-:root[data-rf-mode='light'] .videoOsdBottom .osdControls {
-    --rf-osd-accent: #fff;
+    --rf-color-primary: var(--rf-color-osd-accent);
+    --rf-color-error: var(--rf-color-osd-error);
 }
 
 // A finger needs 44px, the bar gave 28: grow the hit band, not the visible track.

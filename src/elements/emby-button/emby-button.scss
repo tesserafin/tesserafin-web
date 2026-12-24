@@ -18,7 +18,7 @@
     padding: 0.9em 1em;
     vertical-align: middle;
     border: 0;
-    border-radius: 0.2em;
+    border-radius: var(--rf-shape-radius-sm);
     font-weight: 600;
 
     /* Disable webkit tap highlighting */
@@ -31,21 +31,21 @@
     transition: 0.2s;
 }
 
-.emby-button.show-focus:focus {
-    transform: scale(1.2);
-    z-index: 1;
-}
-
 .emby-button::-moz-focus-inner {
     border: 0;
 }
 
 .button-flat {
     background: transparent;
+
+    &:hover {
+        color: var(--rf-color-primary);
+    }
 }
 
 .button-link {
     background: transparent;
+    color: var(--rf-color-primary);
     cursor: pointer;
     margin: 0;
     padding: 0;
@@ -73,6 +73,36 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+.raised,
+.fab {
+    background: var(--rf-color-surface-variant);
+    color: var(--rf-color-text-muted);
+
+    &:focus,
+    &:hover {
+        background: color-mix(in srgb, var(--rf-color-surface-variant), var(--rf-color-text) 12%);
+        color: var(--rf-color-text);
+    }
+}
+
+.button-submit {
+    background: var(--rf-color-primary);
+    color: var(--rf-color-on-primary);
+
+    &:focus,
+    &:hover {
+        background: var(--rf-color-primary-hover);
+        color: var(--rf-color-on-primary);
+    }
+}
+
+.emby-button.show-focus:focus {
+    background: var(--rf-color-primary);
+    color: var(--rf-color-on-primary);
+    transform: scale(1.2);
+    z-index: 1;
 }
 
 .emby-button.block {
@@ -117,18 +147,31 @@
     transition: 0.2s;
 }
 
+.paper-icon-button-light:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .paper-icon-button-light:hover:not(:disabled) {
+        color: var(--rf-color-primary);
+        background-color: var(--rf-state-selected);
+    }
+}
+
+.paper-icon-button-light:active:not(:disabled) {
+    color: var(--rf-color-primary);
+    background-color: var(--rf-state-selected);
+}
+
 .paper-icon-button-light.show-focus:focus {
+    color: var(--rf-color-primary);
     transform: scale(1.3);
     z-index: 1;
 }
 
 .paper-icon-button-light::-moz-focus-inner {
     border: 0;
-}
-
-.paper-icon-button-light:disabled {
-    opacity: 0.3;
-    cursor: default;
 }
 
 .paper-icon-button-light > .material-icons {
@@ -160,7 +203,8 @@
 }
 
 .filterButtonBubble {
-    color: #fff;
+    color: var(--rf-color-on-primary);
+    background: var(--rf-color-primary);
     position: absolute;
     top: 0;
     right: 0;
@@ -172,7 +216,25 @@
     justify-content: center;
     font-size: 82%;
     border-radius: 100em;
-    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-    background: #03a9f4;
+    box-shadow: var(--rf-elevation-level1);
     font-weight: bold;
+}
+
+/* A favourite, a watched title, a mode that is on. */
+.ratingbutton-icon-withrating,
+.playstatebutton-icon-played {
+    color: var(--rf-color-error);
+}
+
+.buttonActive {
+    color: var(--rf-color-primary) !important;
+}
+
+/* `surface.buttons`: text buttons only, icon buttons stay round. `rounded` is the theme's radius. */
+:root[data-rf-surface-buttons='pill'] :is(.MuiButton-root, .raised, .button-flat) {
+    border-radius: var(--rf-shape-radius-full);
+}
+
+:root[data-rf-surface-buttons='square'] :is(.MuiButton-root, .raised, .button-flat) {
+    border-radius: 0;
 }

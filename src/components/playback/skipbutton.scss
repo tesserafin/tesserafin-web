@@ -14,10 +14,10 @@
     margin-right: 6rem;
     z-index: 10000;
     padding: 12px 20px;
-    background-color: #303030;
-    color: rgba(255, 255, 255, 0.87);
+    background-color: var(--rf-color-osd-background);
+    color: var(--rf-color-osd-text);
     border: none;
-    border-radius: 0.2em;
+    border-radius: var(--rf-shape-radius-sm);
     font-weight: bold;
     font-size: 1.2em;
     transition: opacity 200ms ease-out;

@@ -73,9 +73,9 @@ const PROHIBITED: readonly {
         match: (specifier) => specifier.includes('@jellyfin/ux-web')
     },
     {
-        id: 'legacy-theme-stylesheet',
+        id: 'theme-stylesheet',
         why: 'a route reaching a theme stylesheet directly bypasses the token pipeline',
-        match: (specifier) => /themes\/[a-z.]+\/theme\.scss$/.test(specifier)
+        match: (specifier) => /themes\/official\/.*\.css$/.test(specifier)
     },
     {
         id: 'mui-internals',

@@ -62,13 +62,30 @@
     margin-bottom: 0.25em;
 }
 
+.selectLabelFocused {
+    color: var(--rf-color-primary);
+}
+
 .trackSelections > .selectContainer {
     margin: 0.4em 0;
 }
 
+/* Opaque, unlike a field: the options open with the same colour. */
 .emby-select-withcolor {
     appearance: none;
-    border-radius: 0.2em;
+    color: inherit;
+    background: var(--rf-color-surface-raised);
+    border: 0.16em solid var(--rf-color-field);
+    border-radius: var(--rf-shape-radius-sm);
+
+    > option {
+        color: inherit;
+        background: var(--rf-color-surface-raised);
+    }
+
+    &:focus {
+        border-color: var(--rf-color-primary) !important;
+    }
 }
 
 .selectArrowContainer {

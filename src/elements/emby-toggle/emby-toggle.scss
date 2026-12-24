@@ -31,30 +31,30 @@
 }
 
 .mdl-switch__track {
-    background: rgba(128, 128, 128, 0.5);
+    background: color-mix(in srgb, var(--rf-color-text) 25%, transparent);
     height: 1em;
     border-radius: 1em;
     cursor: pointer;
 }
 
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
-    background: rgba(0, 164, 220, 0.5);
+    background: color-mix(in srgb, var(--rf-color-primary) 50%, transparent);
 }
 
 .mdl-switch__input[disabled] + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
-    background: rgba(0, 0, 0, 0.12);
+    background: var(--rf-state-focus);
     cursor: auto;
 }
 
 .mdl-switch__thumb {
-    background: #999;
+    background: color-mix(in oklab, var(--rf-color-background), var(--rf-color-text) 65%);
     position: absolute;
     top: -0.25em;
     height: 1.44em;
     width: 1.44em;
     border-radius: 50%;
     cursor: pointer;
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: var(--rf-elevation-level1);
     transition-duration: 0.28s;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-property: left;
@@ -72,13 +72,12 @@
 }
 
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
-    background: #00a4dc;
+    background: var(--rf-color-primary);
     left: 1.466em;
-    box-shadow: 0 3px 0.28em 0 rgba(0, 0, 0, 0.14), 0 3px 3px -2px rgba(0, 0, 0, 0.2), 0 1px 0.56em 0 rgba(0, 0, 0, 0.12);
 }
 
 .mdl-switch__input[disabled] + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
-    background: rgb(189, 189, 189);
+    background: color-mix(in oklab, var(--rf-color-background), var(--rf-color-text) 35%);
     cursor: auto;
 }
 
@@ -96,12 +95,12 @@
 }
 
 .mdl-switch__input:focus + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__focus-helper {
-    box-shadow: 0 0 0 1.39em rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0 0 1.39em var(--rf-state-focus);
 }
 
 .mdl-switch__input:checked:focus + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__focus-helper {
-    box-shadow: 0 0 0 1.39em rgba(0, 164, 220, 0.26);
-    background-color: rgba(0, 164, 220, 0.26);
+    box-shadow: 0 0 0 1.39em var(--rf-state-selected);
+    background-color: var(--rf-state-selected);
 }
 
 .mdl-switch__label {
@@ -113,6 +112,6 @@
 }
 
 .mdl-switch__input[disabled] .mdl-switch__label {
-    color: rgb(189, 189, 189);
+    color: var(--rf-color-text-disabled);
     cursor: auto;
 }

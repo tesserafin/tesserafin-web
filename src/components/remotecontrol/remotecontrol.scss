@@ -133,8 +133,8 @@
     right: 0;
     margin: 0 auto;
     width: 100%;
-    box-shadow: 0 0 1.9vh #000;
-    border-radius: 0.2em;
+    box-shadow: var(--rf-elevation-level3);
+    border-radius: var(--rf-shape-radius-md);
     user-select: none;
 }
 
@@ -144,6 +144,15 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     z-index: 0;
+}
+
+.playlistSectionButton {
+    color: var(--rf-color-text-muted);
+    background: var(--rf-color-surface-raised);
+}
+
+.nowPlayingPlaylist {
+    background-color: var(--rf-color-background);
 }
 
 .layout-mobile .playlistSectionButtonTransparent {

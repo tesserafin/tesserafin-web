@@ -469,11 +469,11 @@ div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
 }
 
 .searchfields-icon {
-    color: #aaa;
+    color: var(--rf-color-text-muted);
 }
 
 .button-accent-flat {
-    color: #00a4dc !important;
+    color: var(--rf-color-primary) !important;
 }
 
 .clearLink {

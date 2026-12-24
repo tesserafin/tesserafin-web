@@ -35,9 +35,21 @@
     }
 }
 
+/* The browser's own parts: form controls, the page behind an overscroll. */
+[data-rf-mode='dark'] {
+    color-scheme: dark;
+}
+
+[data-rf-mode='light'] {
+    color-scheme: light;
+}
+
 html {
     @include fullpage;
 
+    color: var(--rf-color-text-muted);
+    background-color: var(--rf-color-background);
+    scrollbar-color: var(--rf-color-scrollbar-thumb) var(--rf-color-scrollbar-track);
     font-family: var(--rf-typography-font-family-base, "Noto Sans", sans-serif);
     line-height: 1.35;
 }
@@ -53,18 +65,40 @@ body {
     height: 100%;
 }
 
+/* `surface.scrollbar`: the colours above are inherited, the width is not. */
+* {
+    scrollbar-width: thin;
+}
+
+:root[data-rf-surface-scrollbar='native'] {
+    scrollbar-color: auto;
+
+    * {
+        scrollbar-width: auto;
+    }
+}
+
+:root[data-rf-surface-scrollbar='hidden'] * {
+    scrollbar-width: none;
+}
+
 .material-icons {
     /* Fix font ligatures on older WebOS versions */
     font-feature-settings: "liga";
 }
 
 .backgroundContainer {
+    background-color: var(--rf-color-background);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
     contain: strict;
+
+    &.withBackdrop {
+        opacity: 0.86;
+    }
 }
 
 .layout-mobile,
@@ -85,6 +119,11 @@ div[data-role="page"] {
     outline: 0;
 }
 
+.fieldDescription,
+.secondaryText {
+    color: var(--rf-color-text-muted);
+}
+
 .fieldDescription {
     padding-left: 0.15em;
     font-weight: 400;
@@ -101,6 +140,13 @@ div[data-role="page"] {
     /* provides room for the music controls */
     padding-bottom: 5em !important;
     padding-bottom: calc(env(safe-area-inset-bottom) + 5em) !important;
+}
+
+.infoBanner {
+    padding: 1em;
+    color: var(--rf-color-on-info);
+    background: var(--rf-color-info);
+    border-radius: var(--rf-shape-radius-sm);
 }
 
 .readOnlyContent {

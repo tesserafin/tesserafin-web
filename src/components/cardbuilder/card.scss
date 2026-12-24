@@ -107,10 +107,15 @@ button::-moz-focus-inner {
     margin: 0.4em;
 }
 
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: var(--rf-color-focus) !important;
+}
+
 .card.show-focus:not(.show-animation) .cardBox.visualCardBox,
 .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
     border: 0.5em solid transparent;
-    border-radius: 0.7em; /* card border + card border-radius */
+    border-radius: calc(var(--rf-shape-radius-md) + 0.5em); /* flush with the card inside the ring */
 }
 
 .card.show-animation:focus > .cardBox {
@@ -155,9 +160,9 @@ button::-moz-focus-inner {
     width: 2em;
     height: 2em;
     border-radius: 50%;
-    color: #fff;
-    background: rgb(51, 136, 204);
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+    color: var(--rf-color-on-primary);
+    background: var(--rf-color-primary);
+    box-shadow: var(--rf-elevation-level1);
     z-index: 1;
 }
 
@@ -165,7 +170,7 @@ button::-moz-focus-inner {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
-    border-radius: 0.2em;
+    border-radius: var(--rf-shape-radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -191,7 +196,7 @@ button::-moz-focus-inner {
 }
 
 .textCardImageContainer {
-    background-color: #333;
+    background-color: var(--rf-color-surface-variant);
 }
 
 .cardContent {
@@ -201,7 +206,7 @@ button::-moz-focus-inner {
     left: 0;
     right: 0;
     bottom: 0;
-    border-radius: 0.2em;
+    border-radius: var(--rf-shape-radius-md);
 
     /* Needed in case this is a button */
     display: block;
@@ -225,6 +230,13 @@ button::-moz-focus-inner {
     display: flex;
 }
 
+/* No artwork: five tones of the theme's two colours, so a row of them does not read as one block. */
+@each $tone, $colour, $share in (1, primary, 35%), (2, accent, 35%), (3, primary, 20%), (4, accent, 20%), (5, primary, 50%) {
+    .defaultCardBackground#{$tone} {
+        background-color: color-mix(in oklab, var(--rf-color-surface-variant), var(--rf-color-#{$colour}) $share);
+    }
+}
+
 .cardContent:not(.defaultCardBackground) {
     background-color: transparent;
 }
@@ -234,17 +246,17 @@ button::-moz-focus-inner {
 }
 
 .cardBox:not(.visualCardBox) .cardPadder {
-    border-radius: 0.2em;
-    background-color: #242424;
+    border-radius: var(--rf-shape-radius-md);
+    background-color: var(--rf-color-surface-variant);
 }
 
 .blurhash-canvas {
-    border-radius: 0.2em;
+    border-radius: var(--rf-shape-radius-md);
 }
 
 .cardContent-shadow,
 .cardBox:not(.visualCardBox) .cardPadder {
-    box-shadow: 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37);
+    box-shadow: var(--rf-elevation-level1);
 }
 
 .cardImage {
@@ -274,8 +286,9 @@ button::-moz-focus-inner {
 }
 
 .visualCardBox {
-    box-shadow: 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37);
-    border-radius: 0.2em;
+    background-color: var(--rf-color-surface);
+    box-shadow: var(--rf-elevation-level1);
+    border-radius: var(--rf-shape-radius-md);
 }
 
 .innerCardFooter {
@@ -319,6 +332,7 @@ button::-moz-focus-inner {
 
 .cardText-secondary {
     font-size: 86%;
+    color: var(--rf-color-text-muted);
 }
 
 .cardText-first {
@@ -392,7 +406,7 @@ button::-moz-focus-inner {
 }
 
 .cardPadder .cardImageIcon {
-    color: #111;
+    color: var(--rf-color-text-muted);
     position: absolute;
     top: 50%;
     left: 50%;
@@ -438,7 +452,6 @@ button::-moz-focus-inner {
 
 .programAttributeIndicator {
     padding: 0.18em 0.5em;
-    color: #fff;
     font-weight: 500;
 }
 
@@ -825,7 +838,7 @@ button::-moz-focus-inner {
     bottom: 0;
     right: 0;
     user-select: none;
-    border-radius: 0.2em;
+    border-radius: var(--rf-shape-radius-md);
 
     /** Disable pointer events for the overlay container, but allow them for its children */
     pointer-events: none;

@@ -4,7 +4,7 @@
     width: 100%;
     overflow: auto;
     z-index: 100;
-    background: #fff;
+    background: var(--rf-color-background);
 
     .bookplayerButton {
         margin: 0.5vh;
@@ -26,14 +26,19 @@
 }
 
 #dialogToc {
-    background-color: white;
+    background-color: var(--rf-color-surface-raised);
     height: fit-content;
     width: fit-content;
     max-height: 80%;
     max-width: 60%;
 
     .bookplayerButtonIcon {
-        color: black;
+        color: var(--rf-color-text-muted);
+
+        &:active,
+        &:hover {
+            color: var(--rf-color-primary);
+        }
     }
 
     .toc {
@@ -57,13 +62,13 @@
         }
 
         a:link {
-            color: #000;
+            color: var(--rf-color-text-muted);
             text-decoration: none;
         }
 
         a:active,
         a:hover {
-            color: #00a4dc;
+            color: var(--rf-color-primary);
             text-decoration: none;
         }
     }
