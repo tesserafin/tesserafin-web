@@ -390,6 +390,12 @@ compiled in the browser by the code that builds the official ones (`themeCss.ts`
 nothing an official theme can do is out of its reach. That code is a chunk fetched only by those who
 have such a theme, or open the Studio.
 
+The page never shows another theme first. The last theme of the app is kept on the device (its name,
+its mode and its background; with its CSS if it is someone's own), and a short script in `index.html`
+puts it on `<html>` before the browser paints. The app starts from the same record, so the sign-in
+page and the first render have the theme too. The images and fonts of a package join it once the app
+has read them.
+
 Signing and distribution (#117, #118) stay separate and never gate local creation, import or export.
 
 ---

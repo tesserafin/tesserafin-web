@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="preload" dir="ltr">
+<html dir="ltr" data-rf-theme="official.classic" data-rf-mode="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
@@ -13,7 +13,23 @@
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
 
-    <meta id="themeColor" name="theme-color" content="#050e22">
+    <meta name="theme-color" content="#050e22">
+    <meta name="color-scheme" content="dark">
+    <style id="rf-theme"></style>
+    <script>
+        // The last theme shown on this device, before anything is painted: src/themes/shownTheme.ts
+        // keeps it. Without one, the page opens in the default theme, named above.
+        try {
+            const { id, mode, background, css = '' } = JSON.parse(
+                localStorage.getItem('tesserafin.theme')
+            );
+            document.documentElement.dataset.rfTheme = id;
+            document.documentElement.dataset.rfMode = mode;
+            document.querySelector('meta[name="theme-color"]').content = background;
+            document.querySelector('meta[name="color-scheme"]').content = mode;
+            document.getElementById('rf-theme').textContent = css;
+        } catch {}
+    </script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="./favicons/touchicon.png">
     <link rel="icon" type="image/svg+xml" href="./favicons/favicon.svg">
@@ -52,10 +68,6 @@
         .screensaver-noScroll.mouseIdle a,
         .screensaver-noScroll.mouseIdle label {
             cursor: none !important;
-        }
-
-        .preload {
-            background-color: #050e22;
         }
 
         .hide,

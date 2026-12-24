@@ -15,7 +15,7 @@
  * their bundle.
  */
 
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 import { PROTECTED_ATTRIBUTE } from './attributes';
 
@@ -35,7 +35,7 @@ export function enterProtectedSurface(doc: Document = document): () => void {
     };
 }
 
-/** Holds the document in its protected state for as long as the calling component is mounted. */
+/** Holds the document in its protected state from the first frame of the component to its last. */
 export function useProtectedSurface(): void {
-    useEffect(() => enterProtectedSurface(), []);
+    useLayoutEffect(() => enterProtectedSurface(), []);
 }
