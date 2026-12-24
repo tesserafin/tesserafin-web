@@ -150,7 +150,7 @@ requests
   getItems("user-1", { SortBy: "SortName", SortOrder: "Ascending", Recursive: true, Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount", CollapseBoxSetItems: false, GenreIds: "genre-1" })
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<genre-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<genre-1>], startPositionTicks: 0 })
 btnShuffle "Shuffle"
   playbackManager.shuffle(<genre-1>)
 btnUserRating "AddToFavorites"
@@ -479,7 +479,7 @@ requests
   getSimilarItems("album-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete", ExcludeArtistIds: "artist-1" })
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<album-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<album-1>], startPositionTicks: 0 })
 btnInstantMix "InstantMix"
   playbackManager.instantMix(<album-1>)
 btnShuffle "Shuffle"
@@ -511,7 +511,7 @@ requests
   getSimilarItems("artist-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<artist-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<artist-1>], startPositionTicks: 0 })
 btnInstantMix "InstantMix"
   playbackManager.instantMix(<artist-1>)
 btnShuffle "Shuffle"
@@ -541,7 +541,7 @@ requests
   getMusicGenre("Jazz", "user-1")
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<musicgenre-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<musicgenre-1>], startPositionTicks: 0 })
 btnInstantMix "InstantMix"
   playbackManager.instantMix(<musicgenre-1>)
 btnShuffle "Shuffle"
@@ -618,7 +618,7 @@ requests
   getSimilarItems("playlist-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<playlist-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<playlist-1>], startPositionTicks: 0 })
 btnShuffle "Shuffle"
   playbackManager.shuffle(<playlist-1>)
 btnUserRating "AddToFavorites"
@@ -737,7 +737,7 @@ requests
   getItemCollections({ itemId: "season-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<season-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<season-1>], startPositionTicks: 0 })
 btnShuffle "Shuffle"
   playbackManager.shuffle(<season-1>)
 btnPlaystate "MarkPlayed"
@@ -781,7 +781,7 @@ requests
   getSimilarItems("series-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
   subscribe(["UserDataChanged"], <function>)
 btnPlay "Play"
-  playbackManager.play({ items: [<series-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+  playbackManager.play({ items: [<series-1>], startPositionTicks: 0 })
 btnShuffle "Shuffle"
   playbackManager.shuffle(<series-1>)
 btnPlaystate "MarkPlayed"

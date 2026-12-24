@@ -2264,9 +2264,10 @@ export class PlaybackManager {
             }
 
             // Playing a series or season continues the viewer's next episode: from where they
-            // left it, not from its first second (WEB-UX-1). An explicit position still wins.
+            // left it, not from its first second (WEB-UX-1). Buttons and cards send 0 for a series,
+            // which has no position of its own: only a real position wins.
             if (!options.shuffle) {
-                options.startPositionTicks ??=
+                options.startPositionTicks ||=
                     episodesResult.Items[episodesResult.StartIndex]?.UserData
                         ?.PlaybackPositionTicks ?? 0;
             }

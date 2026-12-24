@@ -81,6 +81,22 @@ interface UseItemActionsArgs {
     refresh: () => void;
 }
 
+/**
+ * The version and tracks chosen on the page. A series or a season has none of
+ * its own: the episode that plays keeps its version and the user's preferences.
+ */
+function selectedMedia(tracks: TrackSelection) {
+    if (!tracks.selectedSourceId) {
+        return {};
+    }
+
+    return {
+        mediaSourceId: tracks.selectedSourceId,
+        audioStreamIndex: tracks.selectedAudioIndex || null,
+        subtitleStreamIndex: tracks.selectedSubtitleIndex
+    };
+}
+
 export function useItemActions({
     item,
     user,
@@ -108,9 +124,7 @@ export function useItemActions({
             playbackManager.play({
                 items: [item],
                 startPositionTicks,
-                mediaSourceId: tracks.selectedSourceId,
-                audioStreamIndex: tracks.selectedAudioIndex || null,
-                subtitleStreamIndex: tracks.selectedSubtitleIndex
+                ...selectedMedia(tracks)
             });
         },
         [item, tracks]

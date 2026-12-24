@@ -207,7 +207,8 @@ describe('ordered series playback', { timeout: 30000 }, () => {
     });
 
     it('resumes and autoplays all 130 episodes in order, with bounded requests and history', async () => {
-        await manager.play({ items: [series] });
+        // As the Play buttons call it: a series has no position of its own.
+        await manager.play({ items: [series], startPositionTicks: 0 });
         expect(manager.currentItem(player).Id).toBe('episode-1');
         expect(createSession.mock.calls[0][0]).toMatchObject({
             createPlaybackSessionRequest: {

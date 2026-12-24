@@ -54,6 +54,16 @@ const QueryClientEventHandler: FC = () => {
                 void queryClient.invalidateQueries({
                     queryKey: ['Home', user.Id]
                 });
+                // An item page is closed while its item plays, so it cannot hear this itself: it asks
+                // again when it is next shown. A page on screen refreshes itself, except for the
+                // next episode of a series, which another client may have moved.
+                void queryClient.invalidateQueries({
+                    queryKey: ['itemDetails'],
+                    refetchType: 'none'
+                });
+                void queryClient.invalidateQueries({
+                    queryKey: ['itemDetails', 'nextUp']
+                });
                 // Play state moves on every progress report; only a library change is worth
                 // re-asking for lists and views.
                 if (MessageType === ServerMessageType.LibraryChanged) {

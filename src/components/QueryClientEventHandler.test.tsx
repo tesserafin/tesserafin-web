@@ -46,6 +46,7 @@ beforeEach(() => {
         ['User', 'u1', 'Items', 'lib'],
         ['User', 'u1', 'Views'],
         ['Items', {}],
+        ['itemDetails', 'nextUp', 's1', 'series'],
         ['Home', 'someone-else', 'ResumeItems'],
         ['Configuration']
     ]) {
@@ -89,12 +90,15 @@ describe('QueryClientEventHandler', () => {
         expect(isInvalidated(['User', 'u1', 'Views'])).toBe(true);
     });
 
-    it('refreshes only the home page when play state changes', () => {
+    it('refreshes the home page and item pages, not lists, when play state changes', () => {
         serverSays({
             MessageType: ServerMessageType.UserDataChanged
         });
 
         expect(isInvalidated(['Home', 'u1', 'ResumeItems'])).toBe(true);
+        expect(isInvalidated(['itemDetails', 'nextUp', 's1', 'series'])).toBe(
+            true
+        );
         expect(isInvalidated(['User', 'u1', 'Items', 'lib'])).toBe(false);
         expect(isInvalidated(['User', 'u1', 'Views'])).toBe(false);
     });

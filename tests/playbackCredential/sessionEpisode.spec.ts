@@ -29,7 +29,7 @@ import {
     videoTime,
     watch
 } from './support/filmSession';
-import { admin, itemIdByName } from './support/rig';
+import { admin, itemIdByName, playControl } from './support/rig';
 
 const EPISODE1 = 'Probe Series S01E01';
 const EPISODE2 = 'Probe Series S01E02';
@@ -146,6 +146,42 @@ test.describe('local episodes on Playback/Sessions', () => {
                 .toBe(404);
             expect(traffic.playbackInfo).toBe(0);
             expect(traffic.legacyMedia).toEqual([]);
+        } finally {
+            await a.dispose();
+        }
+    });
+
+    // A series has no version or tracks of its own. Its Play button must leave
+    // them to the episode, or the server finds nothing to play.
+    test('plays an episode from the page of its series', async ({ page }) => {
+        const a = await admin();
+        try {
+            const series = await a.api.get('/Items', {
+                params: {
+                    userId: a.userId,
+                    includeItemTypes: 'Series',
+                    recursive: 'true'
+                }
+            });
+            const { Id, ServerId } = (await series.json()).Items.find(
+                (item: { Name: string }) => item.Name === 'Probe Series'
+            );
+            const traffic = await watch(page);
+            await signIn(page);
+            // Without a new document, which would drop the session.
+            await page.evaluate((hash) => {
+                window.location.hash = hash;
+            }, `#/details?id=${Id}&serverId=${ServerId}`);
+            await playControl(page).click();
+
+            await expect
+                .poll(() => videoTime(page), {
+                    timeout: 45_000,
+                    message: 'an episode must play'
+                })
+                .toBeGreaterThan(0.5);
+            expect(traffic.creates, 'one session').toHaveLength(1);
+            await stopPlayer(page, traffic);
         } finally {
             await a.dispose();
         }
