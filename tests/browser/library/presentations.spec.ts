@@ -297,6 +297,17 @@ test('?page=N reached while the grid is mounted moves the view, then leaves the 
     await expect.poll(() => page.url()).not.toContain('page=');
 });
 
+test('a ?page=N past the end opens the last items from the top, where nothing else moves the page', async ({
+    page,
+    serve
+}) => {
+    await openLibrary(page, serve, FILMS);
+    await page.evaluate(() => {
+        window.location.hash = '#/library/view-movies?page=99999';
+    });
+    await expect(cardNamed(page, nameOf('Movie', TOTAL - 1))).toBeInViewport();
+});
+
 test('switching list and grid at depth keeps the same item in view', async ({
     page,
     serve

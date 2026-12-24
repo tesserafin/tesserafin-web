@@ -342,7 +342,9 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         const target = pendingTarget.current;
         const rows = target
             ? (() => {
-                  const row = Math.floor(target.index / geometry.columns);
+                  // An old link can point past the end.
+                  const index = Math.min(target.index, total - 1);
+                  const row = Math.floor(index / geometry.columns);
                   return { first: row, last: row };
               })()
             : rowsInView(
