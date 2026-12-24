@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Freshness gate for the generated `--rf-*` web tokens (`src/ui/tokens/`), added for W13.6
+ * Freshness gate for the generated `--rf-*` web tokens (`src/themes/official/`), added for W13.6
  * "Design system v1".
  *
- * Regenerates `src/ui/tokens/` from the versioned theme sources
+ * Regenerates `src/themes/official/` from the versioned theme sources
  * (`tesserafin-design/themes/<id>/theme.json` + `tokens.json`) via
  * `npm run generate:tokens` (tesserafin-design/scripts/generate-web-tokens.mjs) and fails
  * (non-zero exit) if:
- *   - `src/ui/tokens/` has pending changes before the check even starts (ambiguous result -
+ *   - `src/themes/official/` has pending changes before the check even starts (ambiguous result -
  *     can't tell whether a subsequent diff comes from regeneration or from pre-existing edits);
  *   - regeneration itself fails;
- *   - regenerating from the committed theme sources produces any change under `src/ui/tokens/` -
+ *   - regenerating from the committed theme sources produces any change under `src/themes/official/` -
  *     via `git status --porcelain` rather than `git diff --stat`, so both modified *and* newly
  *     created (untracked) files count as a diff, not just changes to files git already tracks
  *     (generated tokens are stale, run `npm run generate:tokens` and commit).
@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
-const TOKENS_RELATIVE = 'src/ui/tokens';
+const TOKENS_RELATIVE = 'src/themes/official';
 
 function git(args) {
     return execFileSync('git', args, {

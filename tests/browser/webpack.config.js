@@ -45,7 +45,10 @@ const component = ({ name, entry, standIns, ...config }) => ({
             },
             {
                 test: /\.(sa|sc|c)ss$/,
-                use: ['style-loader', 'css-loader', 'sass-loader']
+                oneOf: [
+                    { resourceQuery: /raw/, type: 'asset/source' },
+                    { use: ['style-loader', 'css-loader', 'sass-loader'] }
+                ]
             },
             { test: /\.woff2$/, type: 'asset/resource' }
         ]

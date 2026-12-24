@@ -1,513 +1,198 @@
 #!/usr/bin/env node
 /**
- * Web token generator (RFC-0005 §3.2, §11 W13.6).
+ * Builds the official themes for the web client: `npm run generate:tokens`.
  *
- * Reads every theme directory under `tesserafin-design/themes/<id>/` (a `theme.json` + `tokens.json`
- * pair, RFC-0005 §7.3), validates both against `tesserafin-design/schema/*.schema.json`, and emits the
- * Web renderer's output into `src/ui/tokens/`:
+ * A theme is a folder of `tesserafin-design/themes/`: `theme.json`, `tokens.json`, and when it has
+ * them `theme.css` and `fonts/`. Everything is validated, then written to `src/themes/official/`:
  *
- *   - `src/ui/tokens/<themeId>.css` — `--rf-*` custom properties, scoped by `[data-rf-theme]` /
- *     `[data-rf-mode]` attributes (see the header comment of the generated file for the exact
- *     scoping rule).
- *   - `src/ui/tokens/<themeId>.ts` — the same tokens as a typed `TesserafinTokens` object
- *     (`src/ui/tokens/types.ts`), for MUI theme wiring.
- *   - for a theme that declares `fonts`, `src/ui/tokens/<themeId>.fonts.css` — its `@font-face`
- *     rules, kept apart from the tokens because televisions and `USE_SYSTEM_FONTS` builds skip web
- *     fonts — and `src/ui/tokens/<themeId>.files.ts` — package path → bundled URL, so the Theme
- *     Studio can put the files in a copy's package.
+ *   - `<id>.css`: the theme's tokens, its fonts and its own CSS, compiled like anyone's;
+ *   - `index.ts`: loads these stylesheets with the app, and says what it has to know of each theme;
+ *   - `sources.ts`: the themes as the Theme Studio copies them.
  *
- * This script is deterministic: given the same `theme.json`/`tokens.json` inputs, it produces
- * byte-identical output on every run (fixed key order, no timestamps, no environment-dependent
- * data). Re-running it after nothing changed produces zero diff.
- *
- * Usage:
- *   node tesserafin-design/scripts/generate-web-tokens.mjs
- *   npm run generate:tokens
+ * The output depends on nothing but these files, so `npm run verify:tokens-fresh` can tell whether
+ * it is up to date.
  */
 import {
     existsSync,
     mkdirSync,
     readdirSync,
     readFileSync,
-    statSync,
+    rmSync,
     writeFileSync
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tokenCss } from '../../src/themes/platform/themeCss.ts';
 import { withVocabulary } from '../../src/themes/platform/vocabulary.ts';
-import { toBackdropFilter } from '../web/backdrop-filter.mjs';
+import {
+    compileWebSource,
+    officialThemeScope
+} from '../../src/themes/platform/webSource.ts';
 import { assertValid } from './validate-schema.mjs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const TESSERAFIN_DESIGN_DIR = resolve(__dirname, '..');
-const REPO_ROOT = resolve(TESSERAFIN_DESIGN_DIR, '..');
-const THEMES_DIR = join(TESSERAFIN_DESIGN_DIR, 'themes');
-const SCHEMA_DIR = join(TESSERAFIN_DESIGN_DIR, 'schema');
-const OUTPUT_DIR = join(REPO_ROOT, 'src', 'ui', 'tokens');
+const DESIGN = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const THEMES = join(DESIGN, 'themes');
+const OUTPUT = resolve(DESIGN, '..', 'src', 'themes', 'official');
 
-/** The theme every installation loads, whatever theme is active. */
-const DEFAULT_THEME_ID = 'official.classic';
+/** In the order people choose from. The first one is shown where nobody chose. */
+const ORDER = ['classic', 'edition', 'cinema', 'vibrant', 'glass'];
 
-const COLOR_KEYS = [
-    'background',
-    'surface',
-    'surfaceVariant',
-    'text',
-    'textMuted',
-    'primary',
-    'onPrimary',
-    'accent',
-    'error',
-    'warning',
-    'success',
-    'focus',
-    'divider',
-    'info',
-    'onAccent',
-    'scrim',
-    'progressTrack',
-    'progressFill',
-    'scrollbarThumb',
-    'scrollbarTrack',
-    'osdBackground',
-    'osdText'
-];
-const FONT_SIZE_KEYS = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'];
-const FONT_WEIGHT_KEYS = ['regular', 'medium', 'bold'];
-const RADIUS_KEYS = ['sm', 'md', 'lg', 'full'];
-const SPACING_KEYS = ['xs', 'sm', 'md', 'lg', 'xl'];
-const ELEVATION_KEYS = ['level0', 'level1', 'level2', 'level3'];
-const DURATION_KEYS = ['fast', 'normal', 'slow'];
-const EASING_KEYS = ['standard', 'decelerate', 'accelerate'];
-const BLUR_KEYS = ['sm', 'md', 'lg'];
-const LINE_HEIGHT_KEYS = ['tight', 'normal', 'loose'];
-const FOCUS_KEYS = ['width', 'offset'];
-const SIZE_KEYS = [
-    'shelfItemWidth',
-    'gridItemMinWidth',
-    'progressBar',
-    'heroMaxHeight',
-    'heroViewportHeight'
-];
-const EFFECT_KEYS = ['ambientBrightness', 'ambientSaturation'];
+const readJson = (...path) => JSON.parse(readFileSync(join(...path), 'utf8'));
 
-function readJson(path) {
-    return JSON.parse(readFileSync(path, 'utf8'));
-}
-
-function toKebabCase(key) {
-    return key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-}
-
-function toCamelCase(id) {
-    return id
-        .split(/[^a-zA-Z0-9]+/)
-        .filter(Boolean)
-        .map((part, index) =>
-            index === 0
-                ? part.toLowerCase()
-                : part[0].toUpperCase() + part.slice(1).toLowerCase()
-        )
-        .join('');
-}
-
-function cssVarLine(name, value) {
-    return `    --rf-${name}: ${value};`;
-}
-
-/**
- * Normalises a colour to the spelling this repo's stylelint config requires.
- *
- * The generator used to copy token values through verbatim, which made a perfectly schema-valid
- * `tokens.json` able to produce a RED `npm run stylelint` — on a GENERATED file, where the obvious
- * fix (edit the file) is undone by the next `generate:tokens`. `#ffffff` tripping `color-hex-length`
- * is the case that actually happened.
- *
- * Two rules, both `color-hex-length: short` and `color-hex-case: lower`:
- *
- *   - lowercase the hex digits;
- *   - collapse `#rrggbb` to `#rgb` and `#rrggbbaa` to `#rgba` when every pair repeats.
- *
- * Only hex is touched. `rgb()`, `rgba()`, `hsl()` and `hsla()` are passed through unchanged: their
- * canonical spelling is a matter of taste rather than of a lint rule this repo enforces, and
- * rewriting them would change token values a theme author wrote deliberately.
- *
- * @param {string} value A colour matching tokens.schema.json's `colorValue`.
- * @returns {string} The same colour, spelled the way stylelint wants it.
- */
-export function normaliseColor(value) {
-    const match = /^#([0-9a-fA-F]+)$/.exec(value);
-    if (!match) return value;
-
-    const hex = match[1].toLowerCase();
-    if (hex.length !== 6 && hex.length !== 8) return `#${hex}`;
-
-    const pairs = hex.match(/../g) ?? [];
-    const collapsible = pairs.every((pair) => pair[0] === pair[1]);
-    return `#${collapsible ? pairs.map((pair) => pair[0]).join('') : hex}`;
-}
-
-function colorVarLines(colorGroup) {
-    return COLOR_KEYS.map((key) =>
-        cssVarLine(`color-${toKebabCase(key)}`, normaliseColor(colorGroup[key]))
-    );
-}
-
-function sharedVarLines(tokens) {
-    const lines = [];
-    lines.push(
-        cssVarLine(
-            'typography-font-family-base',
-            tokens.typography.fontFamily.base
-        )
-    );
-    if (tokens.typography.fontFamily.mono) {
-        lines.push(
-            cssVarLine(
-                'typography-font-family-mono',
-                tokens.typography.fontFamily.mono
-            )
-        );
-    }
-    lines.push(
-        cssVarLine(
-            'typography-font-family-serif',
-            tokens.typography.fontFamily.serif
-        )
-    );
-    for (const key of FONT_SIZE_KEYS) {
-        lines.push(
-            cssVarLine(
-                `typography-font-size-${key}`,
-                tokens.typography.fontSize[key]
-            )
-        );
-    }
-    for (const key of FONT_WEIGHT_KEYS) {
-        lines.push(
-            cssVarLine(
-                `typography-font-weight-${key}`,
-                tokens.typography.fontWeight[key]
-            )
-        );
-    }
-    for (const key of LINE_HEIGHT_KEYS) {
-        lines.push(
-            cssVarLine(
-                `typography-line-height-${key}`,
-                tokens.typography.lineHeight[key]
-            )
-        );
-    }
-    for (const key of RADIUS_KEYS) {
-        lines.push(cssVarLine(`shape-radius-${key}`, tokens.shape.radius[key]));
-    }
-    for (const key of SPACING_KEYS) {
-        lines.push(cssVarLine(`spacing-${key}`, tokens.spacing[key]));
-    }
-    for (const key of ELEVATION_KEYS) {
-        lines.push(cssVarLine(`elevation-${key}`, tokens.elevation[key]));
-    }
-    for (const key of DURATION_KEYS) {
-        lines.push(
-            cssVarLine(`motion-duration-${key}`, tokens.motion.duration[key])
-        );
-    }
-    for (const key of EASING_KEYS) {
-        lines.push(
-            cssVarLine(`motion-easing-${key}`, tokens.motion.easing[key])
-        );
-    }
-    for (const key of FOCUS_KEYS) {
-        lines.push(cssVarLine(`focus-${toKebabCase(key)}`, tokens.focus[key]));
-    }
-    for (const key of SIZE_KEYS) {
-        lines.push(cssVarLine(`size-${toKebabCase(key)}`, tokens.size[key]));
-    }
-    for (const key of EFFECT_KEYS) {
-        lines.push(
-            cssVarLine(`effect-${toKebabCase(key)}`, tokens.effect[key])
-        );
-    }
-    lines.push(cssVarLine('density', tokens.density));
-    for (const key of BLUR_KEYS) {
-        lines.push(cssVarLine(`blur-${key}`, tokens.blur[key]));
-        lines.push(
-            cssVarLine(
-                `backdrop-filter-${key}`,
-                toBackdropFilter(tokens.blur[key])
-            )
-        );
-    }
-    return lines;
-}
-
-/**
- * Scoping rule (documented here and repeated in the generated file's header comment):
- *
- *   - `[data-rf-theme="<id>"]` is the base tier: every mode-independent token (typography, shape,
- *     spacing, elevation, motion, density, blur), plus the color tokens for the DARK mode. Dark is
- *     the app-wide default mode (see `RootAppRouter.tsx`'s `defaultMode`), so it needs no extra
- *     `[data-rf-mode]` qualifier to apply — it wins by being the only color declaration unless a
- *     mode override matches too.
- *   - `[data-rf-theme="<id>"][data-rf-mode="<mode>"]` overrides the color tokens for every mode
- *     other than dark (in practice: light). Same selector specificity as the base tier plus one
- *     more attribute — it always wins over the base tier for the properties it redeclares, by CSS
- *     cascade order (it is emitted after the base tier in the same file).
- *
- * A theme that does not provide "dark" in `modes` falls back to its first listed mode as the base
- * tier; every other mode still gets an explicit `[data-rf-mode]` override block.
- */
-function generateCss(themeId, theme, tokens) {
-    const baseMode = theme.modes.includes('dark') ? 'dark' : theme.modes[0];
-    const overrideModes = theme.modes.filter((mode) => mode !== baseMode);
-
-    const header = `/**
- * GENERATED — do not edit by hand.
- * Source: tesserafin-design/themes/${themeSlugFromId(themeId)}/{theme,tokens}.json
- * Regenerate: npm run generate:tokens
- *
- * Scoping:
- *   - [data-rf-theme="${themeId}"] — base tier: mode-independent tokens plus the "${baseMode}"
- *     mode color tokens (the app-wide default mode).
- *   - [data-rf-theme="${themeId}"][data-rf-mode="<mode>"] — color token overrides for every other
- *     mode, layered on top of the base tier via CSS cascade order.
- */`;
-
-    const blocks = [header, ''];
-
-    const baseLines = [
-        ...sharedVarLines(tokens),
-        ...colorVarLines(tokens.color[baseMode])
-    ];
-    blocks.push(`[data-rf-theme="${themeId}"] {`, ...baseLines, '}');
-
-    for (const mode of overrideModes) {
-        blocks.push(
-            '',
-            `[data-rf-theme="${themeId}"][data-rf-mode="${mode}"] {`,
-            ...colorVarLines(tokens.color[mode]),
-            '}'
-        );
-    }
-
-    return `${blocks.join('\n')}\n`;
-}
-
-const generatedHeader = (themeId) => `/**
- * GENERATED — do not edit by hand.
- * Source: tesserafin-design/themes/${themeSlugFromId(themeId)}/theme.json
- * Regenerate: npm run generate:tokens
- */
-`;
-
-const packageUrl = (themeId, file) =>
-    `../../../tesserafin-design/themes/${themeSlugFromId(themeId)}/${file}`;
-
-/**
- * An official theme's fonts keep their own family names: the files ship with the app, so there is
- * nothing to isolate, and a theme based on this one finds the family wherever this one is loaded.
- */
-function generateFontsCss(themeId, fonts) {
-    const faces = fonts.map((font) =>
-        [
-            '@font-face {',
-            `    font-family: "${font.family}";`,
-            `    font-style: ${font.style ?? 'normal'};`,
-            `    font-weight: ${font.weight ?? 400};`,
-            '    font-display: swap;',
-            `    src: url("${packageUrl(themeId, font.file)}")`,
-            '        format("woff2");',
-            ...(font.unicodeRange
-                ? ['    unicode-range:', `        ${font.unicodeRange};`]
-                : []),
-            '}'
-        ].join('\n')
-    );
-    // Layout is the generator's: biome and stylelint want two different ones.
-    const disable =
-        '/* biome-ignore-all format: generated */\n/* stylelint-disable @stylistic/value-list-comma-newline-after, @stylistic/declaration-colon-newline-after, @stylistic/declaration-colon-space-after */';
-    return `${generatedHeader(themeId)}\n${disable}\n\n${faces.join('\n\n')}\n`;
-}
-
-function generateFilesTs(themeId, fonts) {
-    const imports = fonts.map(
-        (font, index) =>
-            `import file${index} from '${packageUrl(themeId, font.file)}';`
-    );
-    const entries = fonts.map(
-        (font, index) => `    '${font.file}': file${index}`
-    );
-    return `${generatedHeader(themeId)}${imports.join('\n')}
-
-const files: Readonly<Record<string, string>> = {
-${entries.join(',\n')}
+const schema = {
+    theme: withVocabulary(readJson(DESIGN, 'schema', 'theme.schema.json')),
+    tokens: readJson(DESIGN, 'schema', 'tokens.schema.json')
 };
 
-export default files;
-`;
-}
+const header = (source) =>
+    `/* Generated from ${source} by \`npm run generate:tokens\`: do not edit. */\n`;
 
-function jsonLiteral(value, indentLevel) {
-    const pad = '    '.repeat(indentLevel);
-    const childPad = '    '.repeat(indentLevel + 1);
+/** Where a file of a theme is, from the output folder. */
+const pathTo = (slug, file) =>
+    `../../../tesserafin-design/themes/${slug}/${file}`;
 
-    if (Array.isArray(value)) {
-        if (value.length === 0) return '[]';
-        const items = value.map(
-            (item) => `${childPad}${jsonLiteral(item, indentLevel + 1)}`
+function readTheme(slug) {
+    const folder = join(THEMES, slug);
+    const manifest = readJson(folder, 'theme.json');
+    const tokens = readJson(folder, 'tokens.json');
+    assertValid(schema.theme, manifest, `${slug}/theme.json`);
+    assertValid(schema.tokens, tokens, `${slug}/tokens.json`);
+    const missing = (manifest.fonts ?? []).filter(
+        ({ file }) => !existsSync(join(folder, file))
+    );
+    if (missing.length > 0) {
+        throw new Error(
+            `${slug}/theme.json names missing files: ${missing.map(({ file }) => file).join(', ')}`
         );
-        return `[\n${items.join(',\n')}\n${pad}]`;
     }
-
-    if (value !== null && typeof value === 'object') {
-        const keys = Object.keys(value);
-        if (keys.length === 0) return '{}';
-        const entries = keys.map(
-            (key) =>
-                `${childPad}${key}: ${jsonLiteral(value[key], indentLevel + 1)}`
-        );
-        return `{\n${entries.join(',\n')}\n${pad}}`;
-    }
-
-    if (typeof value === 'string') {
-        return `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
-    }
-
-    return String(value);
-}
-
-function generateTs(themeId, tokens) {
-    const constName = `${toCamelCase(themeId)}Tokens`;
-    const header = `/**
- * GENERATED — do not edit by hand.
- * Source: tesserafin-design/themes/${themeSlugFromId(themeId)}/{theme,tokens}.json
- * Regenerate: npm run generate:tokens
- */
-import type { TesserafinTokens } from './types';
-`;
-    const body = `export const ${constName}: TesserafinTokens = ${jsonLiteral(tokens, 0)};
-
-export default ${constName};
-`;
-    return `${header}\n${body}`;
-}
-
-function themeSlugFromId(themeId) {
-    // Directory name under tesserafin-design/themes/, independent of the manifest's dotted "id".
-    return themeDirById.get(themeId) ?? themeId;
-}
-
-const themeDirById = new Map();
-
-function loadSchemas() {
+    const css = join(folder, 'theme.css');
     return {
-        themeSchema: withVocabulary(
-            readJson(join(SCHEMA_DIR, 'theme.schema.json'))
-        ),
-        tokensSchema: readJson(join(SCHEMA_DIR, 'tokens.schema.json'))
+        slug,
+        manifest,
+        tokens,
+        css: existsSync(css) ? readFileSync(css, 'utf8') : ''
     };
 }
 
-function discoverThemeDirs() {
-    if (!existsSync(THEMES_DIR)) return [];
-    return readdirSync(THEMES_DIR)
-        .filter((entry) => statSync(join(THEMES_DIR, entry)).isDirectory())
-        .sort();
+/** The fonts keep their own names: these files ship with the app, and any theme may use them. */
+const fontFace = (slug, font) => `@font-face {
+    font-family: "${font.family}";
+    font-style: ${font.style ?? 'normal'};
+    font-weight: ${font.weight ?? 400};
+    font-display: swap;
+    src: url("${pathTo(slug, font.file)}") format("woff2");${
+        font.unicodeRange ? `\n    unicode-range: ${font.unicodeRange};` : ''
+    }
+}
+`;
+
+function stylesheet({ slug, manifest, tokens, css }) {
+    const compiled = compileWebSource(css, officialThemeScope(manifest.id));
+    if (!compiled.ok) {
+        const issues = compiled.issues.map(
+            ({ line, message }) => `${slug}/theme.css:${line}: ${message}`
+        );
+        throw new Error(issues.join('\n'));
+    }
+    return [
+        header(`tesserafin-design/themes/${slug}`),
+        tokenCss(manifest, tokens),
+        ...(manifest.fonts ?? []).map((font) => fontFace(slug, font)),
+        ...(compiled.css ? [compiled.css] : [])
+    ].join('\n');
 }
 
-function main() {
-    const { themeSchema, tokensSchema } = loadSchemas();
-    const themeDirs = discoverThemeDirs();
+const index = (themes) => `${header('tesserafin-design/themes')}
+${themes.map(({ manifest }) => `import './${manifest.id}.css';`).join('\n')}
 
-    if (themeDirs.length === 0) {
-        console.error(
-            `[generate:tokens] FAIL: no theme directories found under ${THEMES_DIR}`
-        );
-        process.exitCode = 1;
-        return;
-    }
+import type { ThemeSummary } from '../platform/contract';
 
-    mkdirSync(OUTPUT_DIR, { recursive: true });
+const THEMES: readonly ThemeSummary[] = ${JSON.stringify(
+    themes.map(({ manifest: { id, name, modes, presentation } }) => ({
+        id,
+        name,
+        modes,
+        presentation
+    })),
+    null,
+    4
+)};
 
-    const generated = [];
+export default THEMES;
+`;
 
-    for (const dirName of themeDirs) {
-        const themeDir = join(THEMES_DIR, dirName);
-        const themePath = join(themeDir, 'theme.json');
-        const tokensPath = join(themeDir, 'tokens.json');
-
-        if (!existsSync(themePath) || !existsSync(tokensPath)) {
-            console.error(
-                `[generate:tokens] FAIL: ${dirName} is missing theme.json or tokens.json`
-            );
-            process.exitCode = 1;
-            return;
-        }
-
-        const theme = readJson(themePath);
-        const tokens = readJson(tokensPath);
-
-        try {
-            assertValid(themeSchema, theme, `${dirName}/theme.json`);
-            assertValid(tokensSchema, tokens, `${dirName}/tokens.json`);
-        } catch (err) {
-            console.error(`[generate:tokens] FAIL:\n${err.message}`);
-            process.exitCode = 1;
-            return;
-        }
-
-        themeDirById.set(theme.id, dirName);
-
-        const cssPath = join(OUTPUT_DIR, `${theme.id}.css`);
-        const tsPath = join(OUTPUT_DIR, `${theme.id}.ts`);
-
-        writeFileSync(cssPath, generateCss(theme.id, theme, tokens));
-        writeFileSync(tsPath, generateTs(theme.id, tokens));
-
-        const fonts = theme.fonts ?? [];
-        const missing = fonts.filter(
-            (font) => !existsSync(join(themeDir, font.file))
-        );
-        if (missing.length > 0) {
-            console.error(
-                `[generate:tokens] FAIL: ${dirName}/theme.json names missing files: ${missing.map((font) => font.file).join(', ')}`
-            );
-            process.exitCode = 1;
-            return;
-        }
-        if (fonts.length > 0) {
-            writeFileSync(
-                join(OUTPUT_DIR, `${theme.id}.fonts.css`),
-                generateFontsCss(theme.id, fonts)
-            );
-            // The default theme's fonts are always loaded, so a copy of it carries none.
-            if (theme.id !== DEFAULT_THEME_ID) {
-                writeFileSync(
-                    join(OUTPUT_DIR, `${theme.id}.files.ts`),
-                    generateFilesTs(theme.id, fonts)
-                );
-            }
-        }
-        generated.push(theme.id);
-        console.log(
-            `[generate:tokens] OK: ${dirName} -> ${theme.id} (${cssPath.replace(REPO_ROOT + '/', '')}, ${tsPath.replace(REPO_ROOT + '/', '')})`
-        );
-    }
-
-    console.log(
-        `[generate:tokens] PASS. Generated ${generated.length} theme(s): ${generated.join(', ')}`
+function sources(themes) {
+    const name = ({ slug }, part) => `${slug}${part}`;
+    const files = themes.flatMap(({ slug, manifest }) =>
+        (manifest.fonts ?? []).map(({ file }, i) => ({
+            slug,
+            file,
+            name: `${slug}File${i}`
+        }))
     );
+    const imports = themes.flatMap((theme) => [
+        `import ${name(theme, 'Manifest')} from '${pathTo(theme.slug, 'theme.json')}';`,
+        `import ${name(theme, 'Tokens')} from '${pathTo(theme.slug, 'tokens.json')}';`,
+        ...(theme.css
+            ? [
+                  `import ${name(theme, 'Css')} from '${pathTo(theme.slug, 'theme.css?raw')}';`
+              ]
+            : [])
+    ]);
+    const entries = themes.map((theme) => {
+        const own = files.filter(({ slug }) => slug === theme.slug);
+        return `    {
+        manifest: ${name(theme, 'Manifest')} as ThemeManifest,
+        tokens: ${name(theme, 'Tokens')} as TesserafinTokens,
+        css: ${theme.css ? name(theme, 'Css') : "''"},
+        files: {${own.map((file) => `\n            '${file.file}': ${file.name}`).join(',')}${own.length > 0 ? '\n        ' : ''}}
+    }`;
+    });
+    return `${header('tesserafin-design/themes')}
+import type { TesserafinTokens } from 'ui/tokens/types';
+
+import type { ThemeManifest } from '../platform/contract';
+${imports.join('\n')}
+${files.map((file) => `import ${file.name} from '${pathTo(file.slug, file.file)}';`).join('\n')}
+
+export interface OfficialSource {
+    manifest: ThemeManifest;
+    tokens: TesserafinTokens;
+    /** The theme's own CSS, as its author wrote it. */
+    css: string;
+    /** Path in the theme's package to the address the app serves the file at. */
+    files: Readonly<Record<string, string>>;
 }
 
-/*
- * Only when run as a script. `normaliseColor` is exported and imported by the test suite, and an
- * unguarded `main()` would mean importing this module writes files as a side effect — a test that
- * merely wanted the pure function would silently regenerate `src/ui/tokens/`.
- */
-if (
-    process.argv[1] &&
-    resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
-    main();
+const SOURCES: readonly OfficialSource[] = [
+${entries.join(',\n')}
+];
+
+export default SOURCES;
+`;
+}
+
+/** File name in `src/themes/official/` to its text. Throws on the first theme that is not valid. */
+export function buildThemes() {
+    const themes = ORDER.map(readTheme);
+    return Object.fromEntries([
+        ...themes.map((theme) => [
+            `${theme.manifest.id}.css`,
+            stylesheet(theme)
+        ]),
+        ['index.ts', index(themes)],
+        ['sources.ts', sources(themes)]
+    ]);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+    const files = buildThemes();
+    mkdirSync(OUTPUT, { recursive: true });
+    for (const file of readdirSync(OUTPUT))
+        if (!(file in files)) rmSync(join(OUTPUT, file));
+    for (const [file, text] of Object.entries(files))
+        writeFileSync(join(OUTPUT, file), text);
+    console.log(
+        `[generate:tokens] ${Object.keys(files).length} files in ${OUTPUT}`
+    );
 }

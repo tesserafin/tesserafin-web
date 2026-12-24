@@ -1,4 +1,5 @@
 {
+    "ignoreFiles": ["src/themes/official/*.css"],
     "plugins": [
         "@stylistic/stylelint-plugin",
         "stylelint-no-browser-hacks/lib"

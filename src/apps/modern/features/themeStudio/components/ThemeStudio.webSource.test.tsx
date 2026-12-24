@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PROTECTED_ATTRIBUTE } from 'themes/platform/protectedSurface';
+import { PROTECTED_ATTRIBUTE } from 'themes/platform/attributes';
 
 import { loadDraft } from '../draftStorage';
 

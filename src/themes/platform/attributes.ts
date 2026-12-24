@@ -1,5 +1,8 @@
 import type { Presentation } from './contract';
 
+/** On `<html>` while a protected surface is shown: see `protectedSurface.ts`. */
+export const PROTECTED_ATTRIBUTE = 'data-rf-protected';
+
 const kebab = (key: string) =>
     key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 

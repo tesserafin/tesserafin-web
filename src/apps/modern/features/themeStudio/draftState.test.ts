@@ -9,6 +9,8 @@ import {
     initHistory,
     isDirty
 } from './draftState';
+import OFFICIAL_THEMES from 'themes/official';
+
 import { OFFICIAL_SOURCES, getOfficialSource } from './officialSources';
 import { getTokenValue } from './tokenModel';
 
@@ -26,29 +28,15 @@ function newDraft() {
 }
 
 describe('official sources', () => {
-    it('offers all official themes', () => {
-        expect(OFFICIAL_SOURCES.map((s) => s.id)).toEqual([
-            'official.classic',
-            'official.glass',
-            'official.edition',
-            'official.cinema',
-            'official.vibrant'
-        ]);
+    it('are the themes the app ships with, in the same order', () => {
+        expect(OFFICIAL_SOURCES.map(({ id, name }) => [id, name])).toEqual(
+            OFFICIAL_THEMES.map(({ id, name }) => [id, name])
+        );
     });
 
     it('exposes them frozen, so an edit cannot reach the shipped theme', () => {
         expect(Object.isFrozen(classic.tokens)).toBe(true);
         expect(Object.isFrozen(classic.tokens.color.dark)).toBe(true);
-    });
-
-    it('carries the Tesserafin display names', () => {
-        expect(OFFICIAL_SOURCES.map((s) => s.name)).toEqual([
-            'Tesserafin Classic',
-            'Tesserafin Glass',
-            'Tesserafin Édition',
-            'Cinéma',
-            'Vibrant'
-        ]);
     });
 });
 

@@ -1,12 +1,8 @@
-import 'ui/tokens/official.vibrant.css';
-import type { ThemeManifest } from 'themes/platform/contract';
-import { mountOfficialSource } from 'themes/platform/officialSource';
-import tokens from 'ui/tokens/official.vibrant';
-import manifest from '../../../tesserafin-design/themes/vibrant/theme.json?document';
-import { loadThemeFonts } from '../themeFonts';
+import type { TesserafinTokens } from 'ui/tokens/types';
+
+import tokens from '../../../tesserafin-design/themes/vibrant/tokens.json';
 import { tokenScheme } from '../tokenColorScheme';
 
-loadThemeFonts(() => import('ui/tokens/official.vibrant.fonts.css'));
-mountOfficialSource(manifest as ThemeManifest);
+const { color } = tokens as TesserafinTokens;
 
-export default tokenScheme(tokens.color.light!, 'light');
+export default tokenScheme(color.light!, 'light');

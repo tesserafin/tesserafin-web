@@ -19,7 +19,6 @@ import browser from './scripts/browser';
 import keyboardNavigation from './scripts/keyboardNavigation';
 import { getPlugins } from './scripts/settings/webSettings';
 import taskButton from './scripts/taskbutton';
-import { webFontsEnabled } from './themes/themeFonts';
 import { serverAddress } from './utils/dashboard';
 import { setServerName } from './utils/documentTitle';
 import Events from './utils/events';
@@ -42,6 +41,9 @@ import './scripts/mouseManager';
 import './scripts/screensavermanager';
 
 // Import site styles
+import './themes/official';
+import './styles/fonts.scss';
+import './styles/fonts.noto.scss';
 import './styles/site.scss';
 import './styles/flexstyles.scss';
 import './styles/scrollstyles.scss';
@@ -95,8 +97,6 @@ build: ${__JF_BUILD_VERSION__}`
         globalize.updateCurrentCulture
     );
 
-    // Load the font styles
-    loadFonts();
     import('material-design-icons-iconfont');
 
     // Load iOS specific styles
@@ -129,21 +129,6 @@ build: ${__JF_BUILD_VERSION__}`
     // Enable navigation controls
     keyboardNavigation.enable();
     autoFocuser.enable();
-}
-
-function loadFonts() {
-    if (browser.tv && !browser.android) {
-        import('./styles/fonts.sized.scss');
-    } else {
-        import('./styles/fonts.scss');
-    }
-
-    if (webFontsEnabled()) {
-        import('./styles/fonts.noto.scss');
-        // Figtree, the font of Classic: other themes, and copies of Classic
-        // made in the Theme Studio, count on it.
-        import('ui/tokens/official.classic.fonts.css');
-    }
 }
 
 async function loadPlugins() {

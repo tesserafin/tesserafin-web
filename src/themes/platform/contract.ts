@@ -132,5 +132,11 @@ export interface ThemeManifest {
     lineage?: ThemeLineage;
 }
 
+/** What the app has to know of a theme it ships with, besides its stylesheet. */
+export type ThemeSummary = Pick<
+    ThemeManifest,
+    'id' | 'name' | 'modes' | 'presentation'
+>;
+
 /** The contract version this build of Tesserafin Web speaks. */
 export const THEME_CONTRACT_VERSION = 2 as const;

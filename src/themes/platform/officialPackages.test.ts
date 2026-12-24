@@ -10,10 +10,8 @@ import {
     validatePackage
 } from './themePackage';
 import { validateManifest } from './validateManifest';
-import { compileWebSource, officialThemeScope } from './webSource';
 
 const THEMES = resolve(process.cwd(), 'tesserafin-design/themes');
-const TOKENS = resolve(process.cwd(), 'src/ui/tokens');
 
 const read = (slug: string) =>
     JSON.parse(
@@ -49,34 +47,10 @@ describe.each(readdirSync(THEMES))('official theme package: %s', (slug) => {
         expect(validatePackage(manifest, packageOf(slug))).toEqual([]);
     });
 
-    it('ships the licence of its fonts, and generated files that match', () => {
+    it('ships the licence of its fonts', () => {
         if (!manifest.fonts) return;
         expect(
             readFileSync(join(THEMES, slug, 'fonts/OFL.txt'), 'utf8')
         ).toContain('SIL OPEN FONT LICENSE');
-        const css = readFileSync(
-            join(TOKENS, `${manifest.id}.fonts.css`),
-            'utf8'
-        );
-        const isDefault = manifest.id === 'official.classic';
-        const files = isDefault
-            ? ''
-            : readFileSync(join(TOKENS, `${manifest.id}.files.ts`), 'utf8');
-        for (const { file } of manifest.fonts) {
-            expect(css).toContain(`/${slug}/${file}"`);
-            if (!isDefault) expect(files).toContain(`'${file}': file`);
-        }
-    });
-
-    it('compiles its own CSS under a scope that yields to copies and protected surfaces', () => {
-        if (!manifest.web) return;
-        const result = compileWebSource(
-            manifest.web.css,
-            officialThemeScope(manifest.id)
-        );
-        expect(result.ok).toBe(true);
-        expect(result.ok && result.css).toContain(
-            `:root[data-rf-theme="${manifest.id}"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected])`
-        );
     });
 });

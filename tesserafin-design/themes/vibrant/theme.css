@@ -1,0 +1,157 @@
+/* A street-food stall: sun rays, a striped awning, painted boards, truck-art edging. */
+[data-rf-slot="home-composition"] {
+    position: relative;
+    padding-top: 5.5rem;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 0,
+        rgba(255, 122, 0, 0.3) 0 5deg,
+        transparent 5deg 10deg
+    );
+}
+[data-rf-slot="home-composition"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4rem;
+    background: repeating-linear-gradient(
+        90deg,
+        #d6005a 0 3rem,
+        #fff4d9 3rem 6rem
+    );
+    mask:
+        linear-gradient(#000, #000) top / 100% 2.5rem no-repeat,
+        radial-gradient(circle at 50% 0, #000 1.45rem, transparent 1.5rem) 0
+        2.5rem / 3rem 1.5rem repeat-x;
+    pointer-events: none;
+}
+/* The signboard: painted panel on one side, the film in an archway on the other. */
+[data-rf-slot="home-hero"] {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+    border: 1rem solid;
+    border-image: repeating-linear-gradient(
+            45deg,
+            #d6005a 0 0.9rem,
+            #ffc52e 0.9rem 1.8rem,
+            #005a52 1.8rem 2.7rem,
+            #fff4d9 2.7rem 3.6rem
+        )
+        16;
+    border-radius: 0;
+    background:
+        radial-gradient(circle, #ffc52e 0.16rem, transparent 0.2rem) 0 0 /
+        1.5rem 1.5rem,
+        #00695f;
+    box-shadow: 0.6rem 0.6rem 0 #2a0f3d;
+}
+[data-rf-slot="home-hero"] > img {
+    position: relative;
+    order: 2;
+    inset: auto;
+    align-self: end;
+    justify-self: center;
+    width: 82%;
+    height: 90%;
+    max-height: 27rem;
+    border: 0.6rem solid #ffc52e;
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 0 0 0.6rem #d6005a;
+}
+[data-rf-slot="home-hero"] > div {
+    justify-content: center;
+    background: #b00048;
+    clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%);
+    padding-right: 14%;
+}
+[data-rf-slot="home-hero"] h2 {
+    color: #ffc52e;
+    font-family: "Yatra One", serif;
+    font-weight: 400;
+    font-size: clamp(2.25rem, 5.4vw, 5rem);
+    line-height: 1.02;
+    text-shadow: 0.05em 0.05em 0 #2a0f3d;
+}
+[data-rf-slot="home-hero"] p {
+    color: #fff4d9;
+}
+[data-rf-slot="home-hero"] button {
+    background: #ffc52e;
+    color: #2a0f3d;
+    font-size: 1.15rem;
+    box-shadow: 0.25rem 0.25rem 0 #2a0f3d;
+}
+/* Shelf titles are hand-painted boards, hung slightly askew. */
+[data-rf-slot="media-shelf"] h2,
+[data-rf-slot="media-shelf"] h3 {
+    padding: 0.35em 0.9em 0.2em;
+    background: #b00048;
+    color: #fff4d9;
+    font-family: "Yatra One", serif;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1.25;
+    box-shadow: 0.3rem 0.3rem 0 #2a0f3d;
+    transform: rotate(-1.2deg);
+}
+[data-rf-slot="media-shelf"]:nth-of-type(odd) h2,
+[data-rf-slot="media-shelf"]:nth-of-type(odd) h3 {
+    background: #005a52;
+    transform: rotate(1deg);
+}
+[data-rf-slot="media-shelf"] {
+    gap: 1.75rem;
+    margin-top: 1rem;
+}
+/* A cut-paper shadow that follows each outline. */
+[data-rf-slot="media-card"] > :first-child {
+    filter: drop-shadow(0.3rem 0.3rem 0 #2a0f3d);
+}
+[data-rf-slot="media-card"] > :first-child > span:first-child {
+    background:
+        radial-gradient(
+            circle,
+            transparent 57%,
+            #ffc52e 58% 61%,
+            transparent 62%
+        ),
+        #005a52;
+    color: #ffc52e;
+    font-size: 4.5rem;
+}
+[data-rf-slot="library-composition"] h1,
+[data-rf-slot="app-topnav"] a,
+[data-rf-slot="tab"] {
+    font-family: "Yatra One", serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+}
+[data-rf-slot="library-composition"] h1 {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+[data-rf-slot="library-composition"] {
+    min-height: 90vh;
+    background: repeating-conic-gradient(
+        from 0deg at 100% 0,
+        rgba(255, 122, 0, 0.3) 0 5deg,
+        transparent 5deg 10deg
+    );
+}
+@media (max-width: 40rem) {
+    [data-rf-slot="home-hero"] {
+        grid-template-columns: 1fr;
+        border-width: 0.6rem;
+    }
+    [data-rf-slot="home-hero"] > img {
+        order: 0;
+        height: auto;
+        margin-top: 1.5rem;
+    }
+    [data-rf-slot="home-hero"] > div {
+        clip-path: none;
+        padding: 1.25rem;
+    }
+}

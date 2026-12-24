@@ -1,0 +1,178 @@
+/* Generated from tesserafin-design/themes/edition by `npm run generate:tokens`: do not edit. */
+
+[data-rf-theme="official.edition"] {
+    --rf-color-background: #171613;
+    --rf-color-surface: #211f1b;
+    --rf-color-surface-variant: #302c25;
+    --rf-color-text: #fff6e5;
+    --rf-color-text-muted: #d4c7b4;
+    --rf-color-primary: #ffc46b;
+    --rf-color-on-primary: #241607;
+    --rf-color-accent: #ff9975;
+    --rf-color-error: #ff938a;
+    --rf-color-warning: #f5b82e;
+    --rf-color-success: #93d7b5;
+    --rf-color-focus: #ffda91;
+    --rf-color-divider: rgba(255, 246, 229, 0.21);
+    --rf-color-info: #8ec5ff;
+    --rf-color-on-accent: #241607;
+    --rf-color-scrim: rgba(0, 0, 0, 0.85);
+    --rf-color-progress-track: rgba(0, 0, 0, 0.4);
+    --rf-color-progress-fill: #ffc46b;
+    --rf-color-scrollbar-thumb: rgba(255, 246, 229, 0.24);
+    --rf-color-scrollbar-track: #171613;
+    --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    --rf-color-osd-text: #fff;
+    --rf-typography-font-family-base: "Figtree", "Noto Sans", sans-serif;
+    --rf-typography-font-family-mono: ui-monospace, monospace;
+    --rf-typography-font-family-serif: "Newsreader", Georgia, serif;
+    --rf-typography-font-size-xs: 0.72rem;
+    --rf-typography-font-size-sm: 0.82rem;
+    --rf-typography-font-size-md: 1rem;
+    --rf-typography-font-size-lg: 1.25rem;
+    --rf-typography-font-size-xl: 1.8rem;
+    --rf-typography-font-size-xxl: 2.5rem;
+    --rf-typography-font-weight-regular: 400;
+    --rf-typography-font-weight-medium: 500;
+    --rf-typography-font-weight-bold: 700;
+    --rf-typography-line-height-tight: 1.2;
+    --rf-typography-line-height-normal: 1.5;
+    --rf-typography-line-height-loose: 1.75;
+    --rf-shape-radius-sm: 2px;
+    --rf-shape-radius-md: 3px;
+    --rf-shape-radius-lg: 5px;
+    --rf-shape-radius-full: 999px;
+    --rf-spacing-xs: 0.5rem;
+    --rf-spacing-sm: 0.75rem;
+    --rf-spacing-md: 1rem;
+    --rf-spacing-lg: 1.5rem;
+    --rf-spacing-xl: 2rem;
+    --rf-elevation-level0: none;
+    --rf-elevation-level1: 0 1px 2px rgba(5, 14, 34, 0.32);
+    --rf-elevation-level2: 0 2px 10px rgba(5, 14, 34, 0.4);
+    --rf-elevation-level3: 0 8px 28px rgba(5, 14, 34, 0.48);
+    --rf-motion-duration-fast: 120ms;
+    --rf-motion-duration-normal: 200ms;
+    --rf-motion-duration-slow: 400ms;
+    --rf-motion-easing-standard: cubic-bezier(0.87, 0, 0.13, 1);
+    --rf-motion-easing-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+    --rf-motion-easing-accelerate: cubic-bezier(0.7, 0, 0.84, 0);
+    --rf-density: comfortable;
+    --rf-blur-sm: 0;
+    --rf-backdrop-filter-sm: none;
+    --rf-blur-md: 0;
+    --rf-backdrop-filter-md: none;
+    --rf-blur-lg: 0;
+    --rf-backdrop-filter-lg: none;
+    --rf-focus-width: 2px;
+    --rf-focus-offset: 2px;
+    --rf-size-shelf-item-width: 260px;
+    --rf-size-grid-item-min-width: 160px;
+    --rf-size-progress-bar: 4px;
+    --rf-size-hero-max-height: 34rem;
+    --rf-size-hero-viewport-height: 55;
+    --rf-effect-ambient-brightness: 0.3;
+    --rf-effect-ambient-saturation: 1;
+}
+
+[data-rf-theme="official.edition"][data-rf-mode="light"] {
+    --rf-color-background: #f4efe4;
+    --rf-color-surface: #fbf8f1;
+    --rf-color-surface-variant: #e9e1d1;
+    --rf-color-text: #1b1a17;
+    --rf-color-text-muted: #5a5345;
+    --rf-color-primary: #b03420;
+    --rf-color-on-primary: #fff;
+    --rf-color-accent: #8f3a12;
+    --rf-color-error: #b3261e;
+    --rf-color-warning: #8a5a00;
+    --rf-color-success: #0d7a76;
+    --rf-color-focus: #8c2413;
+    --rf-color-divider: rgba(27, 26, 23, 0.18);
+    --rf-color-info: #1d4f91;
+    --rf-color-on-accent: #fff;
+    --rf-color-scrim: rgba(0, 0, 0, 0.85);
+    --rf-color-progress-track: rgba(0, 0, 0, 0.25);
+    --rf-color-progress-fill: #b03420;
+    --rf-color-scrollbar-thumb: rgba(27, 26, 23, 0.24);
+    --rf-color-scrollbar-track: #f4efe4;
+    --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    --rf-color-osd-text: #fff;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../../../tesserafin-design/themes/edition/fonts/newsreader-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../../../tesserafin-design/themes/edition/fonts/newsreader-400-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../../../tesserafin-design/themes/edition/fonts/newsreader-500-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../../../tesserafin-design/themes/edition/fonts/newsreader-500-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../../../tesserafin-design/themes/edition/fonts/newsreader-400-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../../../tesserafin-design/themes/edition/fonts/newsreader-400-italic-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 400;
+    line-height: 1;
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] p {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--rf-typography-font-size-md);
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="media-shelf"] {
+    border-top: 2px solid var(--rf-color-text);
+    padding-top: 0.75rem;
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] {
+    border-radius: 0;
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] button,
+:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] > div > a {
+    border-radius: 0;
+    font-weight: 500;
+}

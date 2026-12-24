@@ -22,10 +22,9 @@ time (`webpack.common.js`):
 | Definition | Source | What it is |
 | --- | --- | --- |
 | `__JF_BUILD_VERSION__` | `JELLYFIN_VERSION`, or `"Dev Server"` under `WEBPACK_SERVE` | build label |
-| `__USE_SYSTEM_FONTS__` | `USE_SYSTEM_FONTS` | font strategy flag |
 | `__WEBPACK_SERVE__` | `WEBPACK_SERVE` | dev-server flag |
 
-All three are build metadata. None is a credential, and none may become one.
+Both are build metadata. Neither is a credential, and neither may become one.
 
 **The rule this table exists to state:** any environment variable read at build time ends up
 verbatim in `dist/`. There is no such thing as a "private" build-time variable in a browser

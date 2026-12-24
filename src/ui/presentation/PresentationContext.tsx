@@ -14,7 +14,7 @@ import {
     loadAppliedPresentation,
     subscribeAppliedPresentation
 } from 'themes/platform/localPresentation';
-import { getManifestForThemeId } from 'themes/platform/manifests';
+import { getThemeSummary } from 'themes/platform/manifests';
 import {
     DEFAULT_PRESENTATION,
     resolvePresentation
@@ -78,9 +78,7 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
         // (see `themes/platform/localPresentation.ts`), so reading it here costs no bundle.
         const presentation =
             localPresentation ??
-            (themeId
-                ? getManifestForThemeId(themeId)?.presentation
-                : undefined);
+            (themeId ? getThemeSummary(themeId)?.presentation : undefined);
         return presentation
             ? { presentation: resolvePresentation({ presentation }) }
             : DEFAULT_VALUE;

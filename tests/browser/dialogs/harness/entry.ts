@@ -1,7 +1,6 @@
 import dialogHelper from 'components/dialogHelper/dialogHelper';
 import keyboardNavigation from 'scripts/keyboardNavigation';
-import 'ui/tokens/official.classic.css';
-import 'ui/tokens/official.glass.css';
+import 'themes/official';
 import 'styles/focus-visible.scss';
 import './fixture.css';
 

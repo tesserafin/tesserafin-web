@@ -17,7 +17,7 @@
 
 import { useEffect } from 'react';
 
-export const PROTECTED_ATTRIBUTE = 'data-rf-protected';
+import { PROTECTED_ATTRIBUTE } from './attributes';
 
 let mounted = 0;
 

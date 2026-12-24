@@ -3,8 +3,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import officialClassic from './official.classic';
-import officialGlass from './official.glass';
+import classic from '../../../tesserafin-design/themes/classic/tokens.json';
+import glass from '../../../tesserafin-design/themes/glass/tokens.json';
 import {
     applyReducedMotion,
     CASCADE_OVERRIDES,
@@ -19,6 +19,9 @@ import {
     resolveTokensForProfiles
 } from './profiles';
 import type { TesserafinTokens } from './types';
+
+const officialClassic = classic as TesserafinTokens;
+const officialGlass = glass as TesserafinTokens;
 
 /**
  * Behavioural spec for interaction-profile *resolution*
