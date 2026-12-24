@@ -4,6 +4,8 @@
  */
 import type { Page } from '@playwright/test';
 
+import { openItem } from '../details/support/item';
+import { MOVIE, itemAnswers } from '../support/items';
 import { expect, test } from '../support/test';
 import { openHome, serveShell, testArrangement } from './support/navigation';
 
@@ -74,4 +76,43 @@ test.describe('with a remote', () => {
         await page.waitForURL(/#\/home$/);
         await focusInMain(page);
     });
+});
+
+test('a page stays at its top while the focus is on its first screen', async ({
+    page,
+    serve
+}) => {
+    const height = 480;
+    await page.setViewportSize({ width: 1280, height });
+    const overview = 'One more line of a long summary. '.repeat(200);
+    await serve({
+        layout: 'tv',
+        theme: 'official.cinema',
+        answers: [itemAnswers([{ ...MOVIE, Overview: overview }])]
+    });
+    await openItem(page, MOVIE.Id);
+    await focusInMain(page);
+
+    const focused = () =>
+        page.evaluate(() => {
+            const box = document.activeElement!.getBoundingClientRect();
+            return {
+                scrolled: window.scrollY,
+                middle: box.top + box.height / 2,
+                bottom: box.bottom
+            };
+        });
+    const first = await focused();
+    expect(first.scrolled).toBe(0);
+    // It is in the lower half: centred, it would push the title out of sight.
+    expect(first.middle).toBeGreaterThan(height / 2);
+    expect(first.bottom).toBeLessThanOrEqual(height);
+
+    // Further down, the page follows the focus.
+    for (let press = 0; press < 12; press++)
+        await page.keyboard.press('ArrowDown');
+    await expect
+        .poll(async () => (await focused()).scrolled)
+        .toBeGreaterThan(0);
+    expect((await focused()).bottom).toBeLessThanOrEqual(height);
 });
