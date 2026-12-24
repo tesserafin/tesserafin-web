@@ -11,6 +11,7 @@ import { toAsyncPageRoute } from './AsyncRoute';
 import ErrorBoundary from './ErrorBoundary';
 import FallbackRoute from './FallbackRoute';
 import { toViewManagerPageRoute } from './LegacyRoute';
+import PageTransition from './PageTransition';
 
 export const VIEWER_ROUTE: RouteObject = {
     path: '/*',
@@ -20,17 +21,27 @@ export const VIEWER_ROUTE: RouteObject = {
         {
             Component: ConnectionRequired,
             children: [
-                ...ASYNC_USER_ROUTES.map(toAsyncPageRoute),
-                ...LEGACY_USER_ROUTES.map(toViewManagerPageRoute)
+                {
+                    Component: PageTransition,
+                    children: [
+                        ...ASYNC_USER_ROUTES.map(toAsyncPageRoute),
+                        ...LEGACY_USER_ROUTES.map(toViewManagerPageRoute)
+                    ]
+                }
             ],
             ErrorBoundary
         },
         {
             element: <ConnectionRequired level='public' />,
             children: [
-                ...ASYNC_PUBLIC_ROUTES.map(toAsyncPageRoute),
-                ...LEGACY_PUBLIC_ROUTES.map(toViewManagerPageRoute),
-                { path: '*', Component: FallbackRoute }
+                {
+                    Component: PageTransition,
+                    children: [
+                        ...ASYNC_PUBLIC_ROUTES.map(toAsyncPageRoute),
+                        ...LEGACY_PUBLIC_ROUTES.map(toViewManagerPageRoute),
+                        { path: '*', Component: FallbackRoute }
+                    ]
+                }
             ]
         }
     ]

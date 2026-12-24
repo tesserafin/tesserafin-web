@@ -129,7 +129,9 @@ export const Component = () => {
                         sx={{
                             position: 'relative',
                             minWidth: 0,
-                            flexGrow: 1
+                            flexGrow: 1,
+                            // A page arrives from the side: it must not widen the window meanwhile.
+                            overflowX: 'clip'
                         }}
                     >
                         <AppBody>

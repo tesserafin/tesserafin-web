@@ -166,11 +166,12 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
                 ref={appBarRef}
                 position={anchor}
                 data-rf-header-anchor={recipe?.anchor}
-                style={
-                    inFlow && overlap
-                        ? { ...props.style, marginBottom: -height }
-                        : props.style
-                }
+                style={{
+                    // A layer of its own while pages change under it: see `pageTransition.scss`.
+                    viewTransitionName: 'rf-header',
+                    ...props.style,
+                    ...(inFlow && overlap && { marginBottom: -height })
+                }}
                 {...headerBarProps(
                     recipe,
                     scrollTrigger || pageScrolled,

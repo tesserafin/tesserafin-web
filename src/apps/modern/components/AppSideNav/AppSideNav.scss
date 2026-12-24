@@ -10,6 +10,8 @@
 @use '../../../../ui/styles/glass-surface' as glass;
 
 .rf-app-sidenav {
+    // Stays still while pages change beside it: see `components/router/pageTransition.scss`.
+    view-transition-name: rf-side-nav;
     position: sticky;
     z-index: 1;
     display: flex;
