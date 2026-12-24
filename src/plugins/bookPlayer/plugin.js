@@ -12,7 +12,6 @@ import dialogHelper from '../../components/dialogHelper/dialogHelper';
 import TableOfContents from './tableOfContents';
 import BookOsd from './BookOsd/BookOsd';
 import { translateHtml } from '../../lib/globalize';
-import * as userSettings from '../../scripts/settings/userSettings';
 import Events from '../../utils/events.ts';
 import { renderComponent } from '../../utils/reactUtils';
 
@@ -43,11 +42,10 @@ export class BookPlayer {
         this.id = 'bookplayer';
         this.priority = 1;
         this.THEMES = THEMES;
-        if (!userSettings.theme() || userSettings.theme() === 'dark') {
-            this.theme = 'dark';
-        } else {
-            this.theme = 'light';
-        }
+        this.theme =
+            document.documentElement.getAttribute('data-rf-mode') === 'light'
+                ? 'light'
+                : 'dark';
         this.fontSize = 'medium';
         this.onDialogClosed = this.onDialogClosed.bind(this);
         this.openTableOfContents = this.openTableOfContents.bind(this);

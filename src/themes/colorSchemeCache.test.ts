@@ -21,9 +21,7 @@ describe('getColorSchemes()', () => {
     it('starts with the synchronously bundled schemes only', () => {
         const schemes = getColorSchemes();
 
-        expect(Object.keys(schemes).sort()).toEqual(
-            ['dark', 'light', 'official.classic'].sort()
-        );
+        expect(Object.keys(schemes).sort()).toEqual(['official.classic']);
     });
 
     it.each([
@@ -55,10 +53,12 @@ describe('getColorSchemes()', () => {
 
 describe('ensureColorSchemeLoaded()', () => {
     it('reports an already-loaded id as available without touching the cache', async () => {
-        await expect(ensureColorSchemeLoaded('dark')).resolves.toBe(true);
-        expect(Object.keys(getColorSchemes()).sort()).toEqual(
-            ['dark', 'light', 'official.classic'].sort()
+        await expect(ensureColorSchemeLoaded('official.classic')).resolves.toBe(
+            true
         );
+        expect(Object.keys(getColorSchemes()).sort()).toEqual([
+            'official.classic'
+        ]);
     });
 
     // An id absent from the registry is unrenderable, so it must be reported as unavailable rather
@@ -69,9 +69,9 @@ describe('ensureColorSchemeLoaded()', () => {
         await expect(ensureColorSchemeLoaded('does-not-exist')).resolves.toBe(
             false
         );
-        expect(Object.keys(getColorSchemes()).sort()).toEqual(
-            ['dark', 'light', 'official.classic'].sort()
-        );
+        expect(Object.keys(getColorSchemes()).sort()).toEqual([
+            'official.classic'
+        ]);
     });
 
     it('treats an undefined id as "nothing requested, nothing missing"', async () => {
@@ -110,35 +110,35 @@ describe('ensureColorSchemeLoaded()', () => {
         expect(getColorSchemes()['official.glass']).toBeDefined();
     });
 
-    it('lazily loads and caches a legacy preset color scheme', async () => {
-        expect(getColorSchemes().appletv).toBeUndefined();
+    it('lazily loads and caches a color scheme', async () => {
+        expect(getColorSchemes()['official.vibrant']).toBeUndefined();
 
-        await ensureColorSchemeLoaded('appletv');
+        await ensureColorSchemeLoaded('official.vibrant');
 
         const schemes = getColorSchemes();
-        expect(schemes.appletv).toBeDefined();
-        expect(schemes.appletv?.palette?.mode).toBe('light');
+        expect(schemes['official.vibrant']).toBeDefined();
+        expect(schemes['official.vibrant']?.palette?.mode).toBe('light');
     });
 
     it('dedupes concurrent requests for the same id', async () => {
         const [a, b] = await Promise.all([
-            ensureColorSchemeLoaded('purplehaze'),
-            ensureColorSchemeLoaded('purplehaze')
+            ensureColorSchemeLoaded('official.edition'),
+            ensureColorSchemeLoaded('official.edition')
         ]);
 
         expect(a).toBe(true);
         expect(b).toBe(true);
-        expect(getColorSchemes().purplehaze).toBeDefined();
+        expect(getColorSchemes()['official.edition']).toBeDefined();
     });
 
     it('does not clobber a scheme already loaded by a concurrent request', async () => {
         await Promise.all([
-            ensureColorSchemeLoaded('wmc'),
-            ensureColorSchemeLoaded('wmc')
+            ensureColorSchemeLoaded('official.cinema'),
+            ensureColorSchemeLoaded('official.cinema')
         ]);
 
         const schemes = getColorSchemes();
-        expect(schemes.wmc).toBeDefined();
-        expect(schemes.wmc?.palette?.mode).toBe('dark');
+        expect(schemes['official.cinema']).toBeDefined();
+        expect(schemes['official.cinema']?.palette?.mode).toBe('dark');
     });
 });

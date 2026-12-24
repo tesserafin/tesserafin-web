@@ -1,7 +1,5 @@
 import type { ColorSystemOptions } from '@mui/material/styles';
 
-import darkColorScheme from './dark';
-import lightColorScheme from './light';
 import officialClassicColorScheme from './official.classic';
 
 /**
@@ -30,9 +28,8 @@ export interface ThemeRegistryEntry {
      *
      * It exists because a theme's *modes* and its *registry entries* are not one-to-one here. Mode
      * is a per-entry property (`defaultMode`), and nothing in the app toggles light/dark
-     * independently of theme identity — `dark` and `light` are themselves two separate entries. So
-     * a theme offering both modes offers them as two entries, and the second one needs to select
-     * the same generated stylesheet as the first: `official.glass.light` renders
+     * independently of theme identity. So a theme offering both modes offers them as two entries,
+     * and the second one needs to select the same generated stylesheet as the first: `official.glass.light` renders
      * `[data-rf-theme="official.glass"][data-rf-mode="light"]`, a tier
      * `tesserafin-design/scripts/generate-web-tokens.mjs` already emits for every mode in
      * `theme.json#modes`.
@@ -44,11 +41,6 @@ export interface ThemeRegistryEntry {
     tokenThemeId?: string;
     /** True for themes shipped and maintained by the Tesserafin project. */
     builtin: boolean;
-    /**
-     * True for the six themes inherited from Jellyfin: per RFC-0005 §8.1 these are no longer
-     * maintained as independent structural themes, only as color presets compatible with Classic.
-     */
-    legacyPreset?: boolean;
     /** True for the theme selected when the user has no saved preference. */
     default?: boolean;
     /**
@@ -61,8 +53,7 @@ export interface ThemeRegistryEntry {
     /**
      * Resolves this theme's MUI color scheme. Non-default themes use a dynamic `import()` (one
      * webpack chunk per theme) so they are not part of the main bundle (RFC-0005 §9.1) — only
-     * Tesserafin Classic and the two legacy presets it absorbs (`dark`, `light`) are bundled
-     * synchronously, since they back the default, no-loading-flash experience.
+     * Tesserafin Classic, the default, is bundled synchronously.
      */
     loadColorScheme: () => Promise<ColorSystemOptions>;
 }
@@ -166,80 +157,6 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
                     /* webpackChunkName: "theme-colorscheme-official-glass" */ './official.glass'
                 )
             ).light
-    },
-    {
-        id: 'dark',
-        name: 'Dark',
-        color: '#202020',
-        defaultMode: 'dark',
-        builtin: true,
-        legacyPreset: true,
-        loadColorScheme: () => Promise.resolve(darkColorScheme)
-    },
-    {
-        id: 'light',
-        name: 'Light',
-        color: '#303030',
-        defaultMode: 'light',
-        builtin: true,
-        legacyPreset: true,
-        loadColorScheme: () => Promise.resolve(lightColorScheme)
-    },
-    {
-        id: 'appletv',
-        name: 'Apple TV',
-        color: '#bcbcbc',
-        defaultMode: 'light',
-        builtin: true,
-        legacyPreset: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-appletv" */ './appletv'
-                )
-            ).default
-    },
-    {
-        id: 'blueradiance',
-        name: 'Blue Radiance',
-        color: '#011432',
-        defaultMode: 'dark',
-        builtin: true,
-        legacyPreset: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-blueradiance" */ './blueradiance'
-                )
-            ).default
-    },
-    {
-        id: 'purplehaze',
-        name: 'Purple Haze',
-        color: '#000420',
-        defaultMode: 'dark',
-        builtin: true,
-        legacyPreset: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-purplehaze" */ './purplehaze'
-                )
-            ).default
-    },
-    {
-        id: 'wmc',
-        name: 'WMC',
-        color: '#0c2450',
-        defaultMode: 'dark',
-        builtin: true,
-        legacyPreset: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-wmc" */ './wmc'
-                )
-            ).default
     }
 ] as const;
 
@@ -258,3 +175,6 @@ export const getSelectableThemeEntries = (): readonly ThemeRegistryEntry[] =>
 /** The theme applied when the user has no saved preference. */
 export const getDefaultThemeEntry = (): ThemeRegistryEntry =>
     THEME_REGISTRY.find((theme) => theme.default) ?? THEME_REGISTRY[0];
+
+/** Its id: what an unset or unknown preference stands for. */
+export const DEFAULT_THEME_ID = getDefaultThemeEntry().id;

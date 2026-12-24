@@ -83,19 +83,6 @@ describe('PresentationProvider', () => {
         expect(read().presentation.surface.variant).toBe('glass');
     });
 
-    it('gives a legacy colour preset the platform default', () => {
-        act(() => {
-            root.render(
-                <PresentationProvider themeId='blueradiance'>
-                    <Probe />
-                </PresentationProvider>
-            );
-        });
-        // A legacy preset declares no presentation, and the honest answer to "what does it declare"
-        // is the platform default rather than an invented manifest.
-        expect(read().presentation).toEqual(DEFAULT_PRESENTATION);
-    });
-
     it('gives an unknown theme id the platform default', () => {
         act(() => {
             root.render(
@@ -116,13 +103,6 @@ describe('getManifestForThemeId', () => {
     ])('maps %s to the %s manifest', (themeId, manifestId) => {
         expect(getManifestForThemeId(themeId)?.id).toBe(manifestId);
     });
-
-    it.each(['dark', 'light', 'appletv', 'blueradiance', 'purplehaze', 'wmc'])(
-        'has no manifest for the legacy preset %s',
-        (themeId) => {
-            expect(getManifestForThemeId(themeId)).toBeUndefined();
-        }
-    );
 });
 
 describe('an applied Theme Studio draft', () => {
