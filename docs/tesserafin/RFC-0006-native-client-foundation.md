@@ -73,8 +73,8 @@ Every claim in this RFC is traceable to a document or artefact in one of the two
 | RFC-0003 §9, §12 | universal client + administration centre; shared API/SDK contract across separate repositories; explicit anti-goals |
 | RFC-0004 | platform scope, the removal of embedded-TV targets, the generic-TV-UX commitment |
 | RFC-0005 §3, §3.1, §3.2, §5, §6 | "unify the language, not the interface"; the unify/native table; the shared design socle; the four-concept separation |
-| RFC-0007 §3, §4, §5, §6 | universal layer vs platform renderer layer; token and profile vocabulary; closed capability negotiation with required/optional fallback; the permanent theme boundary |
-| `docs/tesserafin/presentation-boundary.md` | composition is a renderer concern, not a server capability |
+| RFC-0007 §3, §4, §5, §6 | universal layer vs platform renderer layer; token and profile vocabulary; what a client does with a theme it does not fully know; the permanent theme boundary |
+| RFC-0007 §4.7 | composition is a renderer concern, not a server capability |
 | `tesserafin-design/` (`schema/tokens.schema.json`, `schema/theme.schema.json`, `README.md`) | the actual token groups and profile names, and the generator that already emits per-platform output |
 | `src/lib/tesserafin-sdk/README.md`, `scripts/generate-tesserafin-sdk.mjs` | how a generated client is produced, pinned and verified today |
 | `tesserafin/docs/openapi-contract.md`, `openapi/openapi.json`, `openapi/contract.lock.json` | the canonical contract, its `(version, sha256)` identity and its compatibility gate |
@@ -268,7 +268,7 @@ The rule is one sentence: **layer 3 may depend on layer 2, and layer 2 may never
 exists.**
 
 The Web renderer is the worked example that shows the split is real rather than aspirational.
-`docs/tesserafin/presentation-boundary.md` records that all three `presentation.page.*` capabilities
+RFC-0007 §4.7 records that all three `presentation.page.*` capabilities
 were bound **with no server change at all**, that composition is a client-side arrangement of data
 the client already has, and — the harder half — that a recipe may hide a section but must never stop
 its fetch, because a presentation choice that changed what the client asks the server for would

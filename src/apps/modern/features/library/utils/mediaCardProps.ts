@@ -80,9 +80,8 @@ const getItemHref = (item: ItemDto, fallbackServerId?: string): string => {
 };
 
 /**
- * @param imageAspect The shape the card is drawn at, resolved from
- * `presentation.page.library.cardAspect` by `utils/libraryRecipe.ts`. Required rather than
- * defaulted: a call site that forgot it would silently render the platform default under every
+ * @param imageAspect The shape the card is drawn at: `presentation.page.library.cardAspect`.
+ * Required rather than defaulted: a call site that forgot it would silently render the platform default under every
  * theme, which is the "control that does nothing" failure the binding exists to avoid.
  *
  * The aspect also picks which of the item's advertised artworks fills the box ({@link selectImage}):

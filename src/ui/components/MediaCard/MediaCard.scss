@@ -506,8 +506,7 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 
 /*
  * Card recipe (theme lot 2): corners, resting shadow, border, progress position and badges, each
- * read from the `mediaCard` presentation as a data attribute. `theme` corners and `none` shadow
- * reproduce the card as it was drawn before the keys existed.
+ * read from the `mediaCard` presentation as a data attribute.
  */
 .rf-media-card[data-rf-corners='none'] {
     border-radius: 0;

@@ -3,11 +3,11 @@ import { useSearchParams } from 'react-router-dom';
 
 import { useUserSettings } from 'hooks/useUserSettings';
 import globalize from 'lib/globalize';
+import type { LibraryRecipe } from 'themes/platform/contract';
 
 import { useLibraryCollections } from '../api/useLibraryDestinations';
 import { useCanonicalPage } from '../hooks/useCanonicalPage';
 import type { LibraryDensity } from '../utils/density';
-import type { ResolvedLibraryRecipe } from '../utils/libraryRecipe';
 import type { ImageApiClient } from '../utils/mediaCardProps';
 import {
     clampPage,
@@ -30,7 +30,7 @@ export interface CollectionsDestinationProps {
      * the same `LibraryItemsGrid`, so it honours `layout` and `cardAspect` exactly as Browse does —
      * one page, one recipe.
      */
-    recipe: ResolvedLibraryRecipe;
+    recipe: LibraryRecipe;
 }
 
 /**

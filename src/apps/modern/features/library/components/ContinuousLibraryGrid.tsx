@@ -18,16 +18,12 @@ import { plainCardNavigation } from 'apps/modern/utils/mediaCardNavigation';
 import { useApi } from 'hooks/useApi';
 import globalize from 'lib/globalize';
 import { LoadingState, MediaCard, MediaGrid, MediaShelf } from 'ui';
+import type { LibraryRecipe } from 'themes/platform/contract';
 
 import { useLibraryItemPages } from '../api/useLibraryItemPages';
 import type { LibraryItemsParams } from '../api/useLibraryItems';
 import type { LibraryViewMode } from '../constants/librarySections';
 import type { LibraryDensity } from '../utils/density';
-import {
-    type LibraryCardAspect,
-    type LibraryLayout,
-    toLibraryShelfDensity
-} from '../utils/libraryRecipe';
 import {
     forgetLibraryPosition,
     libraryOwner,
@@ -128,10 +124,10 @@ export interface ContinuousLibraryGridProps {
     /** A remembered return position takes precedence over this when the grid mounts. */
     legacyStart?: LegacyStart;
     /** `shelf` is the same list on its side: every card is a "row" of one, across a scroller. */
-    layout?: LibraryLayout;
+    layout?: LibraryRecipe['layout'];
     viewMode: LibraryViewMode;
     density: LibraryDensity;
-    cardAspect: LibraryCardAspect;
+    cardAspect: LibraryRecipe['cardAspect'];
     apiClient: ImageApiClient | undefined;
     label: string;
     onResetFilters?: () => void;
@@ -931,7 +927,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
             <MediaShelf
                 id={LIBRARY_SHELF_ID}
                 title={label}
-                density={toLibraryShelfDensity(density)}
+                density={density}
                 scrollerRole='list'
             >
                 {children}

@@ -8,7 +8,7 @@ import {
     getMetadataLink
 } from 'components/itemDetails/ItemDetailsMetadataList';
 import LinkButton from 'elements/emby-button/LinkButton';
-import type { ItemDetailsFacts } from 'themes/platform/contract';
+import type { ItemDetailsRecipe } from 'themes/platform/contract';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 import { inferContext } from '../utils/itemPredicates';
@@ -29,10 +29,10 @@ const METADATA_TYPES = [
  * The theme's `facts` lays it out: `table` gives each list a row with its label, `inline` runs the
  * values together under the title. The lists, their order and their links are the same in both.
  */
-const MetadataLists: FC<{ item: DetailItem; layout: ItemDetailsFacts }> = ({
-    item,
-    layout
-}) => {
+const MetadataLists: FC<{
+    item: DetailItem;
+    layout: ItemDetailsRecipe['facts'];
+}> = ({ item, layout }) => {
     const context = inferContext(item) ?? '';
     const groups = METADATA_TYPES.map((type) => ({
         type,

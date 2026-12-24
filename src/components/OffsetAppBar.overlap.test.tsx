@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import React, { act, type FC } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PLATFORM_DEFAULT_HEADER } from 'themes/platform/headerRecipe';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 
 import OffsetAppBar from './OffsetAppBar';
 import { useDeclareHeaderLead, useHeaderLead } from './toolbar/headerLead';
@@ -59,7 +59,9 @@ const html = document.documentElement;
 describe('OffsetAppBar overlap (THEME-B2)', () => {
     it('without overlap: spacer the header’s height, nothing published', () => {
         act(() =>
-            root.render(<OffsetAppBar dense recipe={PLATFORM_DEFAULT_HEADER} />)
+            root.render(
+                <OffsetAppBar dense recipe={DEFAULT_PRESENTATION.header} />
+            )
         );
         expect(spacer()?.style.height).toBe('48px');
         expect(html.hasAttribute('data-rf-header-overlap')).toBe(false);
@@ -69,7 +71,11 @@ describe('OffsetAppBar overlap (THEME-B2)', () => {
     it('with overlap: no spacer, the footprint published, and withdrawn on unmount', () => {
         act(() =>
             root.render(
-                <OffsetAppBar dense recipe={PLATFORM_DEFAULT_HEADER} overlap />
+                <OffsetAppBar
+                    dense
+                    recipe={DEFAULT_PRESENTATION.header}
+                    overlap
+                />
             )
         );
         expect(spacer()?.style.height).toBe('0px');
@@ -82,7 +88,9 @@ describe('OffsetAppBar overlap (THEME-B2)', () => {
         ).toBe('hero');
 
         act(() =>
-            root.render(<OffsetAppBar dense recipe={PLATFORM_DEFAULT_HEADER} />)
+            root.render(
+                <OffsetAppBar dense recipe={DEFAULT_PRESENTATION.header} />
+            )
         );
         expect(html.hasAttribute('data-rf-header-overlap')).toBe(false);
         expect(html.style.getPropertyValue('--rf-header-footprint')).toBe('');
@@ -91,7 +99,11 @@ describe('OffsetAppBar overlap (THEME-B2)', () => {
     it('follows the header when it wraps or gains its library row', () => {
         act(() =>
             root.render(
-                <OffsetAppBar dense recipe={PLATFORM_DEFAULT_HEADER} overlap />
+                <OffsetAppBar
+                    dense
+                    recipe={DEFAULT_PRESENTATION.header}
+                    overlap
+                />
             )
         );
         bottom = 152; // main row wrapped onto a second line, plus the library toolbar

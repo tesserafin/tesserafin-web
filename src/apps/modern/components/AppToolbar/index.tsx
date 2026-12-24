@@ -10,7 +10,7 @@ import { HeaderActionTooltip } from 'components/toolbar/HeaderActionButton';
 import HeaderTooltip from 'components/toolbar/HeaderTooltip';
 import ServerButton from 'components/toolbar/ServerButton';
 import globalize from 'lib/globalize';
-import { effectiveHeader, resolveHeader } from 'themes/platform/headerRecipe';
+import { effectiveHeader } from 'themes/platform/headerRecipe';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
 import RemotePlayButton from './RemotePlayButton';
@@ -38,11 +38,7 @@ const AppToolbar: FC<AppToolbarProps> = ({
     isViewNavInBar = true
 }) => {
     const location = useLocation();
-    const presentation = usePresentation();
-    const header = resolveHeader(
-        presentation.header,
-        presentation.surface.variant
-    );
+    const { header } = usePresentation();
     const compact = !useMediaQuery((t: Theme) => t.breakpoints.up('md'));
     const { layout, labels } = effectiveHeader(header, {
         compact,

@@ -14,16 +14,15 @@ import React, {
  * dependencies of the Theme Studio's lazy chunk, and ~24 KB the MAIN bundle has no use for. A
  * barrel import here would have dragged all of it in for two functions.
  */
-import type { ThemeTextSlots } from 'themes/platform/contract';
+import type { Presentation, ThemeTextSlots } from 'themes/platform/contract';
 import {
     loadAppliedPresentation,
     subscribeAppliedPresentation
 } from 'themes/platform/localPresentation';
 import { getManifestForThemeId } from 'themes/platform/manifests';
 import {
-    PLATFORM_DEFAULT_PRESENTATION,
-    resolvePresentation,
-    type ResolvedPresentation
+    DEFAULT_PRESENTATION,
+    resolvePresentation
 } from 'themes/platform/resolvePresentation';
 
 /**
@@ -33,7 +32,7 @@ import {
  *
  * Every primitive must render correctly with no provider above it — a unit test, a Storybook-style
  * harness, or a legacy view mounted outside the modern tree. Defaulting to
- * {@link PLATFORM_DEFAULT_PRESENTATION} means "no provider" and "a theme that declares nothing"
+ * {@link DEFAULT_PRESENTATION} means "no provider" and "a theme that declares nothing"
  * produce the same, complete presentation, so a primitive never has to branch on whether it is
  * inside the app.
  *
@@ -45,7 +44,7 @@ import {
  * *vocabulary* and never the *themes*.
  */
 export interface PresentationContextValue {
-    presentation: ResolvedPresentation;
+    presentation: Presentation;
     /**
      * THEME-A2 text slot layers, for a provider given `value` (the Theme Studio preview, tests).
      * The app root never sets it: `useSlotText` reads the applied draft's text itself, so the
@@ -55,7 +54,7 @@ export interface PresentationContextValue {
 }
 
 const DEFAULT_VALUE: PresentationContextValue = {
-    presentation: PLATFORM_DEFAULT_PRESENTATION
+    presentation: DEFAULT_PRESENTATION
 };
 
 const PresentationContext =
@@ -160,7 +159,7 @@ export const usePresentationContext = (): PresentationContextValue =>
     useContext(PresentationContext);
 
 /** Just the resolved presentation — what a primitive almost always wants. */
-export const usePresentation = (): ResolvedPresentation =>
+export const usePresentation = (): Presentation =>
     useContext(PresentationContext).presentation;
 
 export default PresentationProvider;

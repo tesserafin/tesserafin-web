@@ -8,12 +8,10 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 
-import {
-    resolvePresentation,
-    type ResolvedPresentation,
-    type ThemeValidationIssue
-} from 'themes/platform';
-import { validateManifest } from 'themes/platform';
+import type { Presentation } from 'themes/platform/contract';
+import { resolvePresentation } from 'themes/platform/resolvePresentation';
+import type { ThemeValidationIssue } from 'themes/platform/validateManifest';
+import { validateManifest } from 'themes/platform/validateManifest';
 import { validatePackage } from 'themes/platform/themePackage';
 import { validateTokens } from 'themes/platform/validateTokens';
 
@@ -47,7 +45,7 @@ export interface StudioState {
     draft: ThemeDraft | null;
     issues: readonly ThemeValidationIssue[];
     /** What the current draft draws. */
-    presentation: ResolvedPresentation | null;
+    presentation: Presentation | null;
     canUndo: boolean;
     canRedo: boolean;
     dirty: boolean;

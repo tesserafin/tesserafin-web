@@ -25,7 +25,7 @@ import vibrantTokens from 'ui/tokens/official.vibrant';
 import editionTokens from 'ui/tokens/official.edition';
 import cinemaTokens from 'ui/tokens/official.cinema';
 import glassManifest from '../../../../../tesserafin-design/themes/glass/theme.json?document';
-import type { ThemeManifest } from 'themes/platform';
+import type { ThemeManifest } from 'themes/platform/contract';
 import classicTokens from 'ui/tokens/official.classic';
 import glassTokens from 'ui/tokens/official.glass';
 import type { TesserafinTokens } from 'ui/tokens/types';

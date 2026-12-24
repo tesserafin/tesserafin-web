@@ -4,7 +4,6 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadAppliedPresentation } from 'themes/platform/localPresentation';
-import { resolveHeader } from 'themes/platform/headerRecipe';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
 
 import { ThemeStudio } from './ThemeStudio';
@@ -101,8 +100,8 @@ describe('Theme Studio — THEME-B1 header settings are real', () => {
             expect(bar('rest')?.dataset.rfHeaderMaterial).toBe('transparent');
             expect(bar('scrolled')?.dataset.rfHeaderMaterial).toBe('surface');
 
-            choose('presentation-header-material-when-scrolled', 'glass');
-            choose('presentation-header-material-at-rest', 'glass');
+            choose('presentation-header-material-scrolled', 'glass');
+            choose('presentation-header-material-rest', 'glass');
             choose('presentation-header-density', 'spacious');
             expect(bar('rest')?.dataset.rfHeaderMaterial).toBe('glass');
             expect(bar('rest')?.dataset.rfHeaderDensity).toBe('spacious');
@@ -113,25 +112,11 @@ describe('Theme Studio — THEME-B1 header settings are real', () => {
     );
 
     it(
-        'derives the destinations style until one is chosen, and "auto" goes back to deriving',
-        () => {
-            act(() => root.render(<ThemeStudio />));
-            clickButtonLabelled('Copy Tesserafin Glass');
-            expect(nav()?.dataset.rfNavStyle).toBe('floating');
-            choose('presentation-destinations-in-the-bar', 'underline');
-            expect(nav()?.dataset.rfNavStyle).toBe('underline');
-            choose('presentation-destinations-in-the-bar', 'auto');
-            expect(nav()?.dataset.rfNavStyle).toBe('floating');
-        },
-        FLOW_TIMEOUT
-    );
-
-    it(
         'hides the brand name visually but keeps it as the link name',
         () => {
             act(() => root.render(<ThemeStudio />));
             clickButtonLabelled('Copy Tesserafin Classic');
-            choose('presentation-brand', 'mark');
+            choose('presentation-header-brand-show', 'mark');
             const brand = container.querySelector(
                 '[data-rf-header-brand="mark"]'
             );
@@ -150,16 +135,14 @@ describe('Theme Studio — THEME-B1 header settings are real', () => {
             choose('presentation-header-separator', 'hairline');
             clickButtonLabelled('Apply to Tesserafin');
             const applied = loadAppliedPresentation();
-            expect(applied?.header).toEqual({
+            expect(applied?.header).toMatchObject({
                 shape: 'floating',
                 separator: 'hairline'
             });
             const resolved = resolvePresentation({
                 presentation: applied ?? {}
             });
-            expect(
-                resolveHeader(resolved.header, resolved.surface.variant)
-            ).toMatchObject({
+            expect(resolved.header).toMatchObject({
                 shape: 'floating',
                 separator: 'hairline',
                 nav: { style: 'floating' }

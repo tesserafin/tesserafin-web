@@ -61,9 +61,7 @@ async function applyRecipeThroughStudio(
     await page.goto('/#/themestudio', { waitUntil: 'domcontentloaded' });
 
     const start = page.getByRole('button', { name: /Copy Tesserafin Glass/i });
-    const editor = page.locator(
-        '[data-testid="theme-studio-home-composition"]'
-    );
+    const editor = page.locator('[data-testid="theme-studio-page-home"]');
 
     /*
      * Wait for the Studio to have RENDERED one of its two states before deciding which one it is
@@ -90,12 +88,11 @@ async function applyRecipeThroughStudio(
     }
 
     await editor
-        .locator('..')
-        .getByLabel('Shelf density')
-        .click()
-        .catch(() => undefined);
-    const option = page.getByRole('option', { name: density, exact: true });
-    if (await option.isVisible().catch(() => false)) await option.click();
+        .locator(
+            '[role="combobox"][aria-labelledby~="presentation-page-home-shelf-density"]'
+        )
+        .click();
+    await page.locator(`[role="option"][data-value="${density}"]`).click();
 
     await page.getByRole('button', { name: /Apply to Tesserafin/i }).click();
 
@@ -148,7 +145,7 @@ test.describe('Home page composition, against the live route', () => {
         // --- Apply ---------------------------------------------------------------------------
         await applyRecipeThroughStudio(
             page,
-            ['Hero', 'Continue watching', 'Next up'],
+            ['Featured title', 'Continue watching', 'Next up'],
             'spacious'
         );
 

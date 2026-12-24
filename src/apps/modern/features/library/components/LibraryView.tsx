@@ -44,7 +44,6 @@ import {
     getLibraryRedirectPath,
     isSupportedLibraryCollectionType
 } from '../utils/libraryRedirect';
-import { resolveLibraryCardAspect } from '../utils/libraryRecipe';
 
 import BrowseDestination from './BrowseDestination';
 import CollectionsDestination from './CollectionsDestination';
@@ -123,7 +122,7 @@ const LibraryView: FC = () => {
      */
     const presentation = usePresentation();
     const recipe = presentation.page.library;
-    const cardAspect = resolveLibraryCardAspect(presentation);
+    const cardAspect = presentation.page.library.cardAspect;
 
     const infoQuery = useLibraryInfo(libraryId);
     const collectionType = infoQuery.data?.CollectionType;
@@ -329,8 +328,7 @@ const LibraryView: FC = () => {
                 {/*
                  * Genres takes no recipe on purpose. Its cards are AGGREGATES — a genre name, no
                  * artwork — so `cardAspect` has nothing to shape, and `layout` composes an item
-                 * list this destination does not have. Recorded in `utils/libraryRecipe.ts` and
-                 * stated in the Theme Studio control, rather than passed through and ignored.
+                 * list this destination does not have.
                  */}
                 {destination === 'genres' && (
                     <GenresDestination

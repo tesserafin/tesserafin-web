@@ -15,10 +15,8 @@ import HeaderSearch from 'components/toolbar/HeaderSearch';
 import HeaderActionButton from 'components/toolbar/HeaderActionButton';
 import { HeaderBrand } from 'components/toolbar/HeaderBrand';
 import HeaderRow from 'components/toolbar/HeaderRow';
-import {
-    effectiveHeader,
-    type ResolvedHeader
-} from 'themes/platform/headerRecipe';
+import type { HeaderRecipe } from 'themes/platform/contract';
+import { effectiveHeader } from 'themes/platform/headerRecipe';
 
 /** Long on purpose: the bar must hold a real household's server name without losing an action. */
 const SAMPLE_SERVER = 'Médiathèque du salon de Marguerite';
@@ -29,7 +27,7 @@ const noop = () => undefined;
 
 /** One bar of the preview, in one state. */
 const PreviewBar: FC<{
-    header: ResolvedHeader;
+    header: HeaderRecipe;
     state: 'rest' | 'scrolled';
     labelled: boolean;
     centered: boolean;
@@ -177,7 +175,7 @@ const PreviewBar: FC<{
  * scrolled one shows an active session. Under `overlap: hero` the resting bar stands over a sample artwork with the renderer's scrim.
  */
 export const HeaderPreview: FC<{
-    header: ResolvedHeader;
+    header: HeaderRecipe;
     compact?: boolean;
 }> = ({ header, compact = false }) => {
     const { layout, labels, overlap } = effectiveHeader(header, {

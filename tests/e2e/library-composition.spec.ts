@@ -207,9 +207,7 @@ async function applyRecipeThroughStudio(
     await page.goto('/#/themestudio', { waitUntil: 'domcontentloaded' });
 
     const start = page.getByRole('button', { name: /Copy Tesserafin Glass/i });
-    const editor = page.locator(
-        '[data-testid="theme-studio-library-composition"]'
-    );
+    const editor = page.locator('[data-testid="theme-studio-page-library"]');
 
     await expect(start.or(editor).first()).toBeVisible({ timeout: 30_000 });
     if (await start.isVisible().catch(() => false)) {
@@ -222,19 +220,17 @@ async function applyRecipeThroughStudio(
 
     // The controls themselves, not a storage write: this proves the CONTROL is wired to the same
     // recipe the route reads.
-    /*
-     * `getByRole('combobox')`, not `getByLabel`: a MUI `Select` renders a hidden `<input>` AND a
-     * `div[role="combobox"]`, both associated with the label, so `getByLabel` is ambiguous. Nothing
-     * here is wrapped in a `catch` — if the control cannot be driven, the claim that the Studio is
-     * really wired to the live recipe is false, and that must be a red.
-     */
-    for (const [label, value] of [
-        ['Layout', recipe.layout],
-        ['Card aspect', recipe.cardAspect],
-        ['Filter controls', recipe.filters]
+    for (const [setting, value] of [
+        ['layout', recipe.layout],
+        ['card-aspect', recipe.cardAspect],
+        ['filters', recipe.filters]
     ] as const) {
-        await editor.getByRole('combobox', { name: label }).click();
-        await page.getByRole('option', { name: value, exact: true }).click();
+        await editor
+            .locator(
+                `[role="combobox"][aria-labelledby~="presentation-page-library-${setting}"]`
+            )
+            .click();
+        await page.locator(`[role="option"][data-value="${value}"]`).click();
     }
 
     await page.getByRole('button', { name: /Apply to Tesserafin/i }).click();

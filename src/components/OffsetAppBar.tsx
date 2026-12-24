@@ -8,7 +8,7 @@ import React, {
     type PropsWithChildren
 } from 'react';
 
-import type { ResolvedHeader } from 'themes/platform/headerRecipe';
+import type { HeaderRecipe } from 'themes/platform/contract';
 
 import './OffsetAppBar.scss';
 
@@ -28,7 +28,7 @@ interface OffsetAppBarProps extends AppBarProps {
      * The theme's header recipe (THEME-B1), for the modern shell only. Absent — the dashboard —
      * the bar is exactly what it always was.
      */
-    recipe?: ResolvedHeader;
+    recipe?: HeaderRecipe;
     /**
      * THEME-B2 `overlap: hero`, already decided by the shell (recipe, wide window, a page that
      * declares a compatible lead image): no spacer, and the header's whole footprint published as
@@ -47,7 +47,7 @@ interface OffsetAppBarProps extends AppBarProps {
  * draws the same bar unscrolled and scrolled side by side.
  */
 export function headerBarProps(
-    recipe: ResolvedHeader | undefined,
+    recipe: HeaderRecipe | undefined,
     scrolled: boolean,
     elevation: number
 ) {

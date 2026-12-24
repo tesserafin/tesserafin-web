@@ -12,15 +12,11 @@ import {
     MediaShelf,
     Pagination
 } from 'ui';
+import type { LibraryRecipe } from 'themes/platform/contract';
 
 import type { LibraryViewMode } from '../constants/librarySections';
 import type { LibraryDensity } from '../utils/density';
 import { classifyLibraryFailure } from '../utils/libraryAccess';
-import {
-    type LibraryCardAspect,
-    type LibraryLayout,
-    toLibraryShelfDensity
-} from '../utils/libraryRecipe';
 import {
     type ImageApiClient,
     toMediaCardPropsArray
@@ -51,9 +47,9 @@ export interface LibraryItemsGridProps {
      * same pagination beneath it. In particular it does not reach `limit`, which is
      * `useUserSettings().libraryPageSize` under both values.
      */
-    layout?: LibraryLayout;
+    layout?: LibraryRecipe['layout'];
     /** Resolved `presentation.page.library.cardAspect`. */
-    cardAspect: LibraryCardAspect;
+    cardAspect: LibraryRecipe['cardAspect'];
     apiClient: ImageApiClient | undefined;
     /** Accessible name for the grid region. */
     label: string;
@@ -193,10 +189,7 @@ export const LibraryItemsGrid: FC<LibraryItemsGridProps> = ({
     return (
         <>
             {layout === 'shelf' ? (
-                <MediaShelf
-                    title={label}
-                    density={toLibraryShelfDensity(density)}
-                >
+                <MediaShelf title={label} density={density}>
                     {cards}
                 </MediaShelf>
             ) : (

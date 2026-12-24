@@ -36,12 +36,15 @@ vi.mock('utils/events', () => ({
         }
     }
 }));
-vi.mock('ui/presentation/PresentationContext', () => ({
-    usePresentation: () => ({
-        header: state.header,
-        surface: { variant: 'opaque' }
-    })
-}));
+vi.mock('ui/presentation/PresentationContext', async () => {
+    const { resolvePresentation } = await import(
+        'themes/platform/resolvePresentation'
+    );
+    return {
+        usePresentation: () =>
+            resolvePresentation({ presentation: { header: state.header } })
+    };
+});
 vi.mock('components/router/appRouter', () => ({
     appRouter: { canGoBack: () => false },
     PUBLIC_PATHS: ['/login']

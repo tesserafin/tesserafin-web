@@ -35,16 +35,8 @@ function item(
 }
 
 /**
- * One synthetic shelf per Home recipe section the Web renderer draws, keyed by the CONTRACT's
- * section token rather than by a preview-only id.
- *
- * Keyed that way on purpose: `PreviewCanvas` orders these with the same
- * `toRenderedHomeSections()` the live Home route uses, so the preview cannot end up understanding
- * a recipe differently from the app. A separate preview-only shelf list is precisely how the two
- * would drift.
- *
- * `hero` has no shelf — it previews {@link PREVIEW_HERO_ITEM}, the same "first resumable item"
- * shape the live hero composes from Continue Watching.
+ * One made-up shelf per section of Home, under the section's own name: the preview orders them with
+ * the same choice Home reads. `hero` has none; it shows {@link PREVIEW_HERO_ITEM}.
  */
 export const PREVIEW_HOME_SHELVES = {
     continueWatching: {

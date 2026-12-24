@@ -4,9 +4,9 @@ import React, { FC } from 'react';
 import visuallyHidden from '@mui/utils/visuallyHidden';
 import { Link } from 'react-router-dom';
 
-import type { ResolvedHeader } from 'themes/platform/headerRecipe';
+import type { HeaderRecipe } from 'themes/platform/contract';
 
-export type Brand = ResolvedHeader['brand'];
+export type Brand = HeaderRecipe['brand'];
 
 const MARK_SIZE: Record<Brand['size'], string> = {
     small: '1em',

@@ -24,7 +24,10 @@ import { validate } from '../../../tesserafin-design/scripts/validate-schema.mjs
 import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 import { THEME_CONTRACT_VERSION, type ThemeManifest } from './contract';
 import { validateTextSlots } from './textSlots';
+import { withVocabulary } from './vocabulary';
 import { validateWebCss } from './webSource';
+
+const SCHEMA = withVocabulary(themeSchema);
 
 export type ThemeValidationCode =
     | 'not-an-object'
@@ -142,7 +145,7 @@ export function validateManifest(
         };
     }
 
-    const schemaErrors: string[] = validate(themeSchema, candidate);
+    const schemaErrors: string[] = validate(SCHEMA, candidate);
     if (schemaErrors.length > 0) {
         return {
             valid: false,

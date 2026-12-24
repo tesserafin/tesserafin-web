@@ -24,7 +24,7 @@ import type {
     ThemeManifest,
     ThemePresentation,
     ThemeTextSlots
-} from 'themes/platform';
+} from 'themes/platform/contract';
 import type { ThemeAssetRole, ThemeFont } from 'themes/platform/contract';
 
 /** The theme every installation loads, whatever theme is active. */

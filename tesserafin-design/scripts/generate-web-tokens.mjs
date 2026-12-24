@@ -34,6 +34,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withVocabulary } from '../../src/themes/platform/vocabulary.ts';
 import { toBackdropFilter } from '../web/backdrop-filter.mjs';
 import { assertValid } from './validate-schema.mjs';
 
@@ -401,7 +402,9 @@ const themeDirById = new Map();
 
 function loadSchemas() {
     return {
-        themeSchema: readJson(join(SCHEMA_DIR, 'theme.schema.json')),
+        themeSchema: withVocabulary(
+            readJson(join(SCHEMA_DIR, 'theme.schema.json'))
+        ),
         tokensSchema: readJson(join(SCHEMA_DIR, 'tokens.schema.json'))
     };
 }

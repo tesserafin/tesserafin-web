@@ -3,8 +3,8 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform';
-import type { LoginRecipe } from 'themes/platform/contract';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
+import type { Presentation } from 'themes/platform/contract';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 
 import { LoginView, type LoginUser, type LoginViewProps } from './LoginView';
@@ -42,13 +42,16 @@ afterEach(() => {
     container.remove();
 });
 
-const render = (props: Partial<LoginViewProps> = {}, login?: LoginRecipe) => {
+const render = (
+    props: Partial<LoginViewProps> = {},
+    login?: Partial<Presentation['page']['login']>
+) => {
     const onSignIn = vi.fn();
     const presentation = {
-        ...PLATFORM_DEFAULT_PRESENTATION,
+        ...DEFAULT_PRESENTATION,
         page: {
-            ...PLATFORM_DEFAULT_PRESENTATION.page,
-            login: { ...PLATFORM_DEFAULT_PRESENTATION.page.login, ...login }
+            ...DEFAULT_PRESENTATION.page,
+            login: { ...DEFAULT_PRESENTATION.page.login, ...login }
         }
     };
     act(() => {

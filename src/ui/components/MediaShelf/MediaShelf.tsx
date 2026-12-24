@@ -1,6 +1,6 @@
 import React, { type FC, type ReactNode, type Ref } from 'react';
 
-import type { ShelfLayout } from 'themes/platform/contract';
+import type { ShelfRecipe } from 'themes/platform/contract';
 
 import { SectionTitle } from '../SectionTitle/SectionTitle';
 
@@ -24,7 +24,7 @@ export interface MediaShelfProps {
     /** Maps to `--rf-spacing-*` gap/padding between cards. */
     density?: MediaShelfDensity;
     /** Only `row`, the default, scrolls sideways. */
-    layout?: ShelfLayout;
+    layout?: ShelfRecipe['layout'];
     /** `MediaCard` elements (or any content) to lay out in the horizontal scroller. */
     children: ReactNode;
     className?: string;

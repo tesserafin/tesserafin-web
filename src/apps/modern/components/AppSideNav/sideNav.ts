@@ -1,4 +1,4 @@
-import type { NavigationShell } from 'themes/platform/contract';
+import type { Presentation } from 'themes/platform/contract';
 
 /**
  * Whether the destinations move from the application bar into the persistent column
@@ -10,7 +10,7 @@ import type { NavigationShell } from 'themes/platform/contract';
  * no theme can overrule that. Exactly one of the two places holds the links at any width.
  */
 export const isSideNavShown = (options: {
-    shell: NavigationShell;
+    shell: Presentation['navigation']['shell'];
     isMediumScreen: boolean;
     isNavigationRoute: boolean;
     isSignedIn: boolean;

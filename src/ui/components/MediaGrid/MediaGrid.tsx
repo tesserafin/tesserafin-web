@@ -1,6 +1,6 @@
 import React, { type CSSProperties, type FC, type ReactNode } from 'react';
 
-import type { GridContext } from 'themes/platform/contract';
+import type { Presentation } from 'themes/platform/contract';
 
 import { usePresentation } from '../../presentation/PresentationContext';
 
@@ -22,7 +22,7 @@ export interface MediaGridProps {
      * `presentation.grid.<context>` size then scales the minimum column width — `minItemWidth` or
      * the density default alike — within bounds. Omitted, the grid is drawn at its own size.
      */
-    context?: GridContext;
+    context?: keyof Presentation['grid'];
     className?: string;
     id?: string;
     /** Accessible name for the grid region when no visible heading already labels it. */

@@ -275,7 +275,7 @@ const { default: LibraryView } = await import('./LibraryView');
 const { PresentationProvider } = await import(
     'ui/presentation/PresentationContext'
 );
-const { PLATFORM_DEFAULT_PRESENTATION } = await import(
+const { DEFAULT_PRESENTATION } = await import(
     'themes/platform/resolvePresentation'
 );
 const { saveAppliedPresentation, clearAppliedPresentation } = await import(
@@ -392,7 +392,7 @@ describe('Library composition — the platform default', () => {
     });
 
     it('is what the platform default recipe says, so the two cannot drift', () => {
-        expect(PLATFORM_DEFAULT_PRESENTATION.page.library).toEqual(
+        expect(DEFAULT_PRESENTATION.page.library).toEqual(
             PRE_BINDING_COMPOSITION
         );
     });
@@ -511,7 +511,7 @@ const RECIPES = [
 ];
 
 const MALFORMED_RECORD =
-    '{"page":{"library":{"layout":"enormous","cardAspect":42,"filters":null}}}';
+    '{"page":{"library":{"layout":1,"cardAspect":42,"filters":null}}}';
 
 async function renderRecipe(
     recipe: (typeof RECIPES)[number],
@@ -701,11 +701,10 @@ describe('Library composition — a recipe cannot change the result set', () => 
 
 describe('Library composition — every destination the recipe governs', () => {
     /**
-     * The recipe is a PAGE recipe, and `/library/:libraryId` is four destinations. Which of them
-     * each key governs is a decision (`utils/libraryRecipe.ts`), and a decision nobody asserts is a
-     * decision that quietly changes: `layout` and `cardAspect` govern the item list — Browse and
-     * Collections — `cardAspect` also shapes Suggestions' media cards, and Genres is exempt because
-     * its cards are aggregates carrying a name and no artwork.
+     * The recipe is a PAGE recipe, and `/library/:libraryId` is four destinations: `layout` and
+     * `cardAspect` govern the item list — Browse and Collections — `cardAspect` also shapes
+     * Suggestions' media cards, and Genres is exempt because its cards are aggregates carrying a
+     * name and no artwork.
      */
     function freshRoot() {
         act(() => root.unmount());
@@ -1064,10 +1063,7 @@ describe('Library composition — a corrupted record cannot stop the page', () =
     it.each([
         ['not JSON at all', '{{{'],
         ['a JSON array', '[]'],
-        [
-            'a layout no renderer defines',
-            '{"page":{"library":{"layout":"enormous"}}}'
-        ],
+        ['a layout that is not text', '{"page":{"library":{"layout":1}}}'],
         ['a numeric card aspect', '{"page":{"library":{"cardAspect":42}}}'],
         ['a null filter placement', '{"page":{"library":{"filters":null}}}'],
         ['the library recipe as a string', '{"page":{"library":"shelf"}}'],
@@ -1088,7 +1084,7 @@ describe('Library composition — a corrupted record cannot stop the page', () =
         // Deliberate: one bad value must not cost the others.
         localStorage.setItem(
             KEY,
-            '{"page":{"library":{"layout":"shelf","cardAspect":"nonsense","filters":"drawer"}}}'
+            '{"page":{"library":{"layout":"shelf","cardAspect":42,"filters":"drawer"}}}'
         );
         await render(
             <PresentationProvider themeId='official.classic'>

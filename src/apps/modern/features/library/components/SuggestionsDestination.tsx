@@ -8,6 +8,7 @@ import { BaseItemKind, CollectionType } from 'lib/tesserafin-sdk';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { ItemDtoQueryResult } from 'types/base/models/item-dto-query-result';
 import { EmptyState, LoadingState, MediaCard, MediaShelf } from 'ui';
+import type { LibraryRecipe } from 'themes/platform/contract';
 
 import {
     useLibraryLatestItems,
@@ -18,7 +19,6 @@ import {
 } from '../api/useLibraryDestinations';
 import { getSuggestionsShelves } from '../constants/librarySections';
 import type { LibraryDensity } from '../utils/density';
-import type { LibraryCardAspect } from '../utils/libraryRecipe';
 import {
     type ImageApiClient,
     toMediaCardPropsArray
@@ -36,7 +36,7 @@ export interface SuggestionsDestinationProps {
      * like Browse's, and a recipe that shaped one and not the other would be a recipe the route
      * half-applies.
      */
-    cardAspect: LibraryCardAspect;
+    cardAspect: LibraryRecipe['cardAspect'];
 }
 
 /** Section name (`types/sections.ts` `SectionType` values) → its shelf heading. */
@@ -66,7 +66,7 @@ interface ShelfProps {
     query: UseQueryResult<ItemDtoQueryResult | undefined, Error>;
     density: LibraryDensity;
     apiClient: ImageApiClient | undefined;
-    cardAspect: LibraryCardAspect;
+    cardAspect: LibraryRecipe['cardAspect'];
 }
 
 /**

@@ -8,11 +8,9 @@ import React, {
 
 import { useSlotText } from 'hooks/useSlotText';
 
-import { resolveHeader } from 'themes/platform/headerRecipe';
-
 import { HeaderPreview } from './HeaderPreview';
 
-import type { ResolvedPresentation } from 'themes/platform';
+import type { Presentation } from 'themes/platform/contract';
 import { MediaCard } from 'ui/components/MediaCard/MediaCard';
 import { MediaGrid } from 'ui/components/MediaGrid/MediaGrid';
 import {
@@ -36,7 +34,6 @@ import {
 import { compileWebSource } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 
-import { toRenderedHomeSections } from 'apps/modern/features/home/utils/homeRecipe';
 import { LoginView } from 'apps/modern/features/login/LoginView';
 
 import type { ThemeDraft } from '../draftFormat';
@@ -60,7 +57,7 @@ export type PreviewSurface = 'home' | 'library' | 'itemDetails' | 'login';
 
 export interface PreviewCanvasProps {
     draft: ThemeDraft;
-    presentation: ResolvedPresentation;
+    presentation: Presentation;
     profile: PreviewProfile;
     mode: 'light' | 'dark';
     reducedMotion: boolean;
@@ -158,14 +155,12 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
      * `comfortable` there — the library recipe is not bound yet, and widening a second primitive is
      * not this change's business.
      */
-    const { shelfDensity: density, shelves } = presentation.page.home;
+    const {
+        sections: homeSections,
+        shelfDensity: density,
+        shelves
+    } = presentation.page.home;
     const gridDensity = density === 'compact' ? 'compact' : 'comfortable';
-
-    // The SAME function the live Home route calls, deliberately. A preview that ordered sections
-    // its own way would be a picture of a Home that does not exist.
-    const homeSections = toRenderedHomeSections(
-        presentation.page.home.sections
-    );
 
     // Built once, above the layout branch — the same construction the live route uses, and the
     // reason grid and shelf preview the same set of cards at the same aspect.
@@ -243,10 +238,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
 
                 <HeaderPreview
                     compact={profile === 'touch'}
-                    header={resolveHeader(
-                        presentation.header,
-                        presentation.surface.variant
-                    )}
+                    header={presentation.header}
                 />
 
                 <div className='rf-studio-preview__body'>

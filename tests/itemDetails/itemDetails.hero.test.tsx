@@ -4,10 +4,8 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
-    ITEM_DETAILS_HEROES,
-    type ItemDetailsHero
-} from '../../src/themes/platform/contract';
+import type { ItemDetailsRecipe } from '../../src/themes/platform/contract';
+import { VOCABULARY } from '../../src/themes/platform/vocabulary';
 import {
     actionsOf,
     imagesOf,
@@ -16,6 +14,10 @@ import {
     sectionsOf
 } from './support/harness';
 import { calls } from './support/outside';
+
+const HEROES = Object.keys(
+    VOCABULARY.fields.page.fields.itemDetails.fields.hero.options
+) as ItemDetailsRecipe['hero'][];
 
 const viewer = vi.hoisted(() => ({ wantsBackdrops: true }));
 vi.mock('../../src/scripts/settings/userSettings', async (importOriginal) => ({
@@ -34,7 +36,7 @@ const ALL_ARTWORK = {
 };
 
 const mountWith = async (
-    hero: ItemDetailsHero,
+    hero: ItemDetailsRecipe['hero'],
     item: Record<string, unknown>,
     kind = 'movie',
     options: MountOptions = {}
@@ -58,7 +60,7 @@ describe.each([
 ])('an item with %s', (_name, item) => {
     it('keeps its poster, sections, actions and image addresses in every layout', async () => {
         const pages = [];
-        for (const hero of ITEM_DETAILS_HEROES) {
+        for (const hero of HEROES) {
             const view = await mountWith(hero, item);
             const poster = view.querySelector('[data-detail-image="poster"]');
             pages.push({
@@ -102,7 +104,7 @@ it.each([
 
 describe('the backdrop', () => {
     it.each(['person', 'book'])('is never the one of a %s', async (kind) => {
-        for (const hero of ITEM_DETAILS_HEROES) {
+        for (const hero of HEROES) {
             const view = await mountWith(hero, ALL_ARTWORK, kind);
             expect(imagesOf(view), hero).not.toContain('backdrop');
             expect(imagesOf(view), hero).toContain('poster');

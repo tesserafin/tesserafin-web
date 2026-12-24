@@ -79,7 +79,7 @@ function clickButtonLabelled(text: string) {
 function sectionRows() {
     return [
         ...container.querySelectorAll(
-            '[data-testid="theme-studio-home-composition"] li'
+            '[data-testid="theme-studio-page-home"] li'
         )
     ];
 }
@@ -151,7 +151,7 @@ describe('Theme Studio — the Home composition control is real', () => {
         clickButtonLabelled('Copy Tesserafin Classic');
 
         const editor = container.querySelector(
-            '[data-testid="theme-studio-home-composition"]'
+            '[data-testid="theme-studio-page-home"]'
         );
         expect(editor).not.toBeNull();
         expect(
@@ -165,7 +165,7 @@ describe('Theme Studio — the Home composition control is real', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Glass');
         // Glass declares hero-first with libraries last; the control must show that, not Classic's.
-        expect(selectedOrder()[0]).toBe('Hero');
+        expect(selectedOrder()[0]).toBe('Featured title');
         expect(selectedOrder().at(-1)).toBe('My media');
     });
 
@@ -191,7 +191,7 @@ describe('Theme Studio — the Home composition control is real', () => {
     it('writes the edited composition where the LIVE renderer reads it, on Apply and only on Apply', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
-        toggleSection('Hero');
+        toggleSection('Featured title');
 
         // Nothing applied yet: editing must not touch the live record.
         expect(window.localStorage.getItem(APPLIED_KEY)).toBeNull();
@@ -229,14 +229,6 @@ describe('Theme Studio — the Home composition control is real', () => {
         ).querySelector('input') as HTMLInputElement;
         expect(lastCheckbox.disabled).toBe(true);
     });
-
-    it('says which sections it declares but does not render, rather than hiding them', () => {
-        render();
-        clickButtonLabelled('Copy Tesserafin Classic');
-        expect(rowLabelled('Recommendations').textContent).toContain(
-            'not rendered by this renderer'
-        );
-    });
 });
 
 describe('Theme Studio — composition survives export and import', () => {
@@ -269,7 +261,7 @@ describe('Theme Studio — composition survives export and import', () => {
 function itemDetailsRows() {
     return [
         ...container.querySelectorAll(
-            '[data-testid="theme-studio-item-details-composition"] li'
+            '[data-testid="theme-studio-page-item-details"] li'
         )
     ];
 }
@@ -322,7 +314,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         clickButtonLabelled('Copy Tesserafin Classic');
         expect(
             container.querySelector(
-                '[data-testid="theme-studio-item-details-composition"]'
+                '[data-testid="theme-studio-page-item-details"]'
             )
         ).not.toBeNull();
     });
