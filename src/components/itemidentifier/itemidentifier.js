@@ -243,6 +243,8 @@ function showSourceProblems(list, sources) {
     ) {
         const link = document.createElement('a');
         link.href = '#/dashboard/libraries/providers';
+        // The search stays open here, to run again once the key is stored.
+        link.target = '_blank';
         link.textContent = globalize.translate('IdentifyConfigureProviders');
         const row = document.createElement('li');
         row.append(link);
