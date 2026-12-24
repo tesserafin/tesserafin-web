@@ -114,6 +114,18 @@ export function canSelectMediaSource(item: DetailItem): boolean {
     );
 }
 
+/** For whoever may identify it, when a series carries no catalog ID yet. */
+export function needsIdentification(
+    item: DetailItem,
+    user: DetailUser
+): boolean {
+    return (
+        item.Type === 'Series' &&
+        !Object.values(item.ProviderIds ?? {}).some(Boolean) &&
+        itemHelper.canIdentify(user, item)
+    );
+}
+
 /** For administrators, when the item has a version that was grouped with it. */
 export function canSplitVersions(item: DetailItem, user: DetailUser): boolean {
     const sources = (item.MediaSources ?? []) as { Type?: string }[];

@@ -29,6 +29,7 @@ import {
     canPlayTrailer,
     canRate,
     canSplitVersions,
+    needsIdentification,
     playbackGates
 } from '../utils/itemPredicates';
 
@@ -272,6 +273,13 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
                     {globalize.translate('RestoreContinueWatching')}
                 </button>
             )}
+            {needsIdentification(item, user) ? (
+                <ActionButton
+                    name='btnIdentify'
+                    label={globalize.translate('Identify')}
+                    onClick={actions.identify}
+                />
+            ) : null}
             {canSplitVersions(item, user) ? (
                 <ActionButton
                     name='btnSplitVersions'

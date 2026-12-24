@@ -58,6 +58,7 @@ export type DetailActionName =
     | 'btnUserRating'
     | 'btnWatchlist'
     | 'btnRestoreResume'
+    | 'btnIdentify'
     | 'btnSplitVersions'
     | 'btnContentPacks'
     | 'btnMoreCommands';

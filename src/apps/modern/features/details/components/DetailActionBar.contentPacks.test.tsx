@@ -81,6 +81,7 @@ const ACTIONS = {
     shuffle: vi.fn(),
     playTrailer: vi.fn(),
     showContextMenu: vi.fn(),
+    identify: vi.fn(),
     splitVersions: vi.fn(),
     cancelTimer: vi.fn(),
     cancelSeriesTimer: vi.fn(),

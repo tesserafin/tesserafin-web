@@ -66,6 +66,7 @@ export interface ItemActions {
     shuffle: () => void;
     playTrailer: () => void;
     showContextMenu: (anchor: HTMLElement) => void;
+    identify: () => void;
     splitVersions: () => void;
     cancelTimer: () => void;
     cancelSeriesTimer: () => void;
@@ -161,6 +162,14 @@ export function useItemActions({
         [item, refresh, user]
     );
 
+    /** The dialog rejects when it is closed without a match. */
+    const identify = useCallback(() => {
+        import('components/itemidentifier/itemidentifier')
+            .then(({ show }) => show(item.Id, serverId))
+            .then(refresh)
+            .catch(() => {});
+    }, [item.Id, refresh, serverId]);
+
     /** Administrator-only. The confirmation is preserved. */
     const splitVersions = useCallback(() => {
         const client = getDetailsApiClient(serverId);
@@ -228,6 +237,7 @@ export function useItemActions({
         shuffle,
         playTrailer,
         showContextMenu,
+        identify,
         splitVersions,
         cancelTimer,
         cancelSeriesTimer,
