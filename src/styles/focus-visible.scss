@@ -2,7 +2,7 @@
  * B2 (#55) — a visible keyboard focus indicator on the MUI-based shell controls.
  *
  * WHY THIS FILE EXISTS. The design system's own components already paint one:
- * `src/ui/components/Tabs/Tabs.scss`, `MediaCard.scss`, `FloatingSidebar.scss`, `Pagination.scss`,
+ * `src/ui/components/Tabs/Tabs.scss`, `MediaCard.scss`, `Pagination.scss`,
  * `SortSelect.scss` and `states.scss` all declare the same
  * `outline: 2px solid var(--rf-color-focus, …); outline-offset: 2px` on `:focus-visible`.
  *
