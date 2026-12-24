@@ -38,23 +38,6 @@
     border: 0;
 }
 
-.selectContainer-inline > .emby-select {
-    font-size: inherit;
-
-    [dir="ltr"] & {
-        padding: 0.3em 1.9em 0.3em 0.5em;
-    }
-
-    [dir="rtl"] & {
-        padding: 0.3em 0.5em 0.3em 1.9em;
-    }
-}
-
-.selectContainer-inline > .emby-select[disabled] {
-    padding-left: 0;
-    padding-right: 0;
-}
-
 .emby-select-focusscale {
     transition: transform 180ms ease-out !important;
     transform-origin: center center;
@@ -74,21 +57,9 @@
     position: relative;
 }
 
-.selectContainer-inline {
-    display: inline-flex;
-    margin-bottom: 0;
-    align-items: center;
-}
-
 .selectLabel {
     display: block;
     margin-bottom: 0.25em;
-}
-
-.selectContainer-inline > .selectLabel {
-    margin-bottom: 0;
-    margin-right: 0.5em;
-    flex-shrink: 0;
 }
 
 .trackSelections > .selectContainer {
@@ -113,12 +84,6 @@
     [dir="rtl"] & {
         left: 0.3em;
     }
-}
-
-.selectContainer-inline > .selectArrowContainer {
-    top: initial;
-    bottom: 0.24em;
-    font-size: 90%;
 }
 
 .emby-select[disabled] + .selectArrowContainer {

@@ -50,7 +50,6 @@ import './styles/scrollstyles.scss';
 import './styles/focus-visible.scss';
 import './styles/livetv.scss';
 import './styles/dashboard.scss';
-import './styles/detailtable.scss';
 import './styles/librarybrowser.scss';
 
 async function init() {

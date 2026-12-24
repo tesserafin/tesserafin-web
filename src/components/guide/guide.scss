@@ -26,17 +26,6 @@
     display: flex;
 }
 
-.tvProgramSectionHeader {
-    margin: 0;
-}
-
-.tvProgram {
-    display: block;
-    text-decoration: none;
-    white-space: nowrap;
-    position: relative;
-}
-
 .guideProgramIndicator {
     text-transform: uppercase;
     border-radius: 0.25em;
@@ -88,11 +77,6 @@
 
 .timeslotHeadersInner {
     position: relative;
-}
-
-.guideSpacer {
-    width: 0.3em;
-    flex-shrink: 0;
 }
 
 .channelPrograms,
@@ -212,15 +196,10 @@
     font-size: 1.5em !important;
 }
 
-.selectDateIcon {
-    flex-shrink: 0;
-}
-
 @media all and (max-width: 50em) {
     .newTvProgram,
     .liveTvProgram,
-    .premiereTvProgram,
-    .guideHdIcon {
+    .premiereTvProgram {
         display: none;
     }
 }
@@ -420,13 +399,6 @@
     .tvGuideHeader {
         padding-left: 0;
     }
-}
-
-.guideRequiresUnlock {
-    margin: 1em auto;
-    text-align: center;
-    padding: 1em;
-    flex-shrink: 0;
 }
 
 .noRubberBanding {

@@ -25,19 +25,3 @@ $mui-bp-xl: 1536px;
 .libraryPage.itemDetailPage {
     padding-top: 0 !important;
 }
-
-.layout-mobile {
-    .itemBackdrop {
-        // Fix backdrop position on mobile item details page
-        margin-top: -48px !important;
-
-        // Add a subtle gradient over the backdrop to ensure the app bar buttons are visible
-        &::before {
-            display: block;
-            content: "";
-            height: 100%;
-            width: 100%;
-            background: linear-gradient(180deg, rgba(32, 32, 32, 0.6) 0%, rgba(32, 32, 32, 0.2) 4rem, rgba(0, 0, 0, 0) 50%);
-        }
-    }
-}

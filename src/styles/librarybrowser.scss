@@ -67,7 +67,6 @@
     }
 }
 
-.itemLinks,
 .listPaging,
 .viewSettings {
     text-align: center;
@@ -168,180 +167,8 @@
     margin: 0 0 0.25em;
 }
 
-.listTopPaging,
-.viewControls {
-    display: inline-block;
-}
-
-.viewControls + .listTopPaging {
-    [dir="ltr"] & {
-        margin-left: 0.5em !important;
-    }
-
-    [dir="rtl"] & {
-        margin-right: 0.5em !important;
-    }
-}
-
-.criticReview {
-    margin: 1.5em 0;
-    background: #222;
-    border-radius: 0.3em;
-    position: relative;
-
-    [dir="ltr"] & {
-        padding: 0.8em 0.8em 0.8em 3em;
-    }
-
-    [dir="rtl"] & {
-        padding: 0.8em 3em 0.8em 0.8em;
-    }
-}
-
-.detailLogo {
-    width: 25vw;
-    height: 16vh;
-    position: absolute;
-    top: 10vh;
-    right: 25vw;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center center;
-
-    [dir="rtl"] & {
-        left: 25vw;
-        right: unset;
-    }
-
-    .layout-mobile &,
-    .layout-tv & {
-        display: none;
-    }
-
-    @media all and (max-width: 68.75em) {
-        display: none;
-    }
-}
-
-.criticReview:first-child {
-    margin-top: 0.5em;
-}
-
-.criticReview img {
-    width: 2.4em;
-}
-
-.criticRatingScore {
-    margin-bottom: 0.5em;
-}
-
-.itemTag {
-    display: inline-block;
-    margin-right: 1em;
-}
-
 .itemOverview {
     white-space: pre-wrap;
-}
-
-.itemLinks {
-    padding: 0;
-}
-
-.itemLinks p {
-    margin: 0.5em 0;
-}
-
-.reviewLink,
-.reviewerName {
-    margin-top: 0.5em;
-}
-
-.reviewerName {
-    color: #ccc;
-}
-
-.reviewDate {
-    [dir="ltr"] & {
-        margin-left: 1em;
-    }
-
-    [dir="rtl"] & {
-        margin-right: 1em;
-    }
-}
-
-.reviewScore {
-    position: absolute;
-
-    [dir="ltr"] & {
-        left: 0.8em;
-    }
-
-    [dir="rtl"] & {
-        right: 0.8em;
-    }
-}
-
-.itemBackdrop {
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-attachment: fixed;
-    height: 40vh;
-    position: relative;
-    animation: backdrop-fadein 800ms ease-in normal both;
-
-    .layout-mobile & {
-        background-attachment: initial;
-        background-position: top center;
-        margin-top: 3rem;
-
-        @media all and (orientation: portrait) and (max-width: 40em) {
-            height: 30vh;
-        }
-    }
-
-    .layout-tv & {
-        display: none;
-    }
-}
-
-.detailSectionContent a {
-    color: inherit;
-}
-
-.personBackdrop {
-    background-size: contain;
-}
-
-.itemBackdropProgressBar {
-    position: absolute !important;
-    bottom: 0;
-    left: 0;
-    right: 0;
-}
-
-.desktopMiscInfoContainer {
-    position: absolute;
-    bottom: 0.75em;
-}
-
-.parentName {
-    display: block;
-    margin: 0 0 0;
-}
-
-.layout-mobile .parentName {
-    margin: 0.6em 0 0;
-}
-
-.musicParentName {
-    margin: 0.15em 0 0.2em;
-}
-
-.layout-mobile .musicParentName {
-    margin: -0.25em 0 0.25em;
 }
 
 .mainDetailButtons {
@@ -363,33 +190,8 @@
     }
 }
 
-.itemName.originalTitle {
-    margin: 0.2em 0 0.2em;
-}
-
-.itemName.parentNameLast {
-    margin: 0 0 0;
-}
-
-.layout-mobile .itemName.parentNameLast {
-    margin: 0.4em 0 0.4em;
-}
-
-.layout-mobile h1.itemName,
-.layout-mobile h1.parentName {
+.layout-mobile h1.itemName {
     font-size: 1.6em;
-}
-
-.itemName.parentNameLast.withOriginalTitle {
-    margin: 0 0 0;
-}
-
-.layout-mobile .itemName.parentNameLast.withOriginalTitle {
-    margin: 0.6em 0 0;
-}
-
-.layout-mobile .itemName.originalTitle {
-    margin: 0.5em 0 0.5em;
 }
 
 .nameContainer {
@@ -398,7 +200,6 @@
     flex-wrap: wrap;
 }
 
-.layout-mobile .parentName,
 .layout-mobile .itemName,
 .layout-mobile .mainDetailButtons {
     align-items: center;
@@ -447,185 +248,6 @@
     padding-left: 0; // Reset padding for focused button since 'margin-left' is 0
 }
 
-.detailRibbon {
-    display: flex;
-    align-items: center;
-    align-content: center;
-    z-index: 2;
-
-    .layout-mobile & {
-        display: block;
-        position: relative;
-        padding: 0.5rem 5%;
-    }
-
-    .layout-desktop & {
-        position: relative;
-        margin-top: -7.2em;
-        height: 7.2em;
-    }
-
-    .layout-tv & {
-        display: block;
-    }
-
-    .layout-desktop [dir="rtl"] &,
-    .layout-tv [dir="rtl"] & {
-        padding-right: 32.45vw;
-    }
-
-    .layout-desktop [dir="ltr"] &,
-    .layout-tv [dir="ltr"] & {
-        padding-left: 32.45vw;
-    }
-}
-
-.infoWrapper {
-    min-width: 0;
-    max-width: 100%;
-    flex: 1 0 0;
-
-    .layout-mobile & {
-        @media all and (max-width: 32em) {
-            position: relative;
-        }
-    }
-
-    .layout-mobile [dir="ltr"] & {
-        @include header-poster-padding;
-    }
-
-    .layout-mobile [dir="rtl"] & {
-        @include header-poster-padding-rtl;
-    }
-}
-
-.infoText {
-    min-width: 0;
-    max-width: 100%;
-}
-
-.detailPagePrimaryContainer {
-    position: relative;
-}
-
-.detailPageSecondaryContainer {
-    padding-top: 1.25em;
-
-    .layout-desktop & {
-        flex-grow: 1;
-    }
-
-    .layout-mobile & {
-        padding-top: 1em;
-    }
-}
-
-.detailImageContainer .card {
-    position: relative;
-    float: left;
-    top: 20%;
-    max-width: 25vw;
-    max-height: 80vh;
-    z-index: 3;
-
-    .cardBox {
-        margin: 0;
-    }
-
-    .layout-mobile & {
-        position: absolute;
-        top: auto;
-        left: 5%;
-        bottom: 1rem;
-        max-width: 30vw;
-        filter: drop-shadow(0 0 0.5rem #000);
-
-        @media all and (max-width: 32em) {
-            left: 0;
-            bottom: 0;
-        }
-
-        &.backdropCard {
-            top: 1.6em;
-        }
-    }
-
-    .layout-desktop & {
-        left: 3.3%;
-        // ribbon height (7.2em) * 1.8
-        top: -12.96em;
-        margin-bottom: -12.96em; // match top offset
-        width: 25vw;
-        // FIXME: the fixed width + max height cause the card to be cropped this needs a proper fix
-        max-height: none;
-    }
-
-    .layout-tv & {
-        left: 5%;
-        top: 0;
-        width: 25vw;
-        // match the width
-        margin-right: -25vw;
-    }
-
-    [dir="rtl"] & {
-        left: unset;
-        float: right;
-
-        .layout-mobile &,
-        .layout-tv & {
-            right: 5%;
-        }
-
-        .layout-desktop & {
-            right: 3.3%;
-        }
-    }
-}
-
-.detailPagePrimaryContent {
-    position: relative;
-    padding-top: 1.25em;
-
-    [dir="ltr"] & {
-        padding-left: 32.45vw;
-    }
-
-    [dir="rtl"] & {
-        padding-right: 32.45vw;
-    }
-
-    .layout-mobile & {
-        padding-left: 5% !important;
-        padding-right: 5% !important;
-    }
-
-    &::after {
-        content: "";
-        display: table;
-        clear: both;
-    }
-}
-
-.itemDetailImage {
-    width: 100% !important;
-    box-shadow: 0 0.1em 0.5em 0 rgba(0, 0, 0, 0.75);
-
-    [dir="rtl"] & {
-        box-shadow: 0 0 0.5em 0.1em rgba(0, 0, 0, 0.75);
-    }
-}
-
-div.itemDetailGalleryLink.defaultCardBackground {
-    text-align: center;
-}
-
-.itemDetailGalleryLink.defaultCardBackground {
-    /* Dirty hack to get it to look somewhat square. Less than ideal. */
-    height: 23vw;
-}
-
 .sectionTitleTextButton > .material-icons {
     font-size: 1.5em;
     margin-bottom: 0.35em;
@@ -637,74 +259,14 @@ div.itemDetailGalleryLink.defaultCardBackground {
     padding-top: 0.5em;
 }
 
-.itemDetailGalleryLink.defaultCardBackground > .material-icons {
-    font-size: 15vw;
-    margin-top: 50%;
-    transform: translateY(-50%);
-}
-
 @media all and (max-width: 62.5em) {
-    .detailPageWrapperContainer {
-        position: relative;
-    }
-
-    .layout-desktop .itemBackdrop {
-        height: 40vh;
-    }
-
-    .layout-desktop .detailPageWrapperContainer,
-    .layout-tv .detailPageWrapperContainer {
-        margin-top: 0.1em;
-    }
-
-    .layout-desktop .detailImageContainer .card,
-    .layout-tv .detailImageContainer .card {
-        top: 10%;
-    }
-
-    .btnPlaySimple {
-        display: none !important;
-    }
-}
-
-@media all and (max-width: 75em) {
-    .lnkSibling {
-        display: none !important;
-    }
-}
-
-@media all and (max-width: 62.5em) {
-    .parentName {
-        margin-bottom: 0;
-    }
-
     .itemDetailPage {
         padding-top: 0 !important;
     }
 }
 
-@media all and (min-width: 31.25em) {
-    .mobileDetails {
-        display: none;
-    }
-}
-
-@media all and (max-width: 31.25em) {
-    .desktopDetails {
-        display: none !important;
-    }
-}
-
 .empty {
     margin: 0;
-}
-
-.detailCollapsibleSection:not(.hide) + .detailCollapsibleSection {
-    margin-top: -2em;
-}
-
-.detailPageCollabsible {
-    margin-top: 0;
 }
 
 .recordingFields button {
@@ -725,17 +287,7 @@ div.itemDetailGalleryLink.defaultCardBackground {
     margin-top: 1.5em !important;
 }
 
-.detailImageProgressContainer {
-    bottom: 0;
-    margin-top: -0.4vw;
-    width: 100%;
-}
-
 @media all and (min-width: 100em) {
-    .personBackdrop {
-        display: none !important;
-    }
-
     .mainDetailButtons {
         font-size: 108%;
         margin: 1.25em 0;
@@ -744,31 +296,6 @@ div.itemDetailGalleryLink.defaultCardBackground {
     .layout-tv .mainDetailButtons {
         font-size: 108%;
         margin: 1em 0 1.25em;
-    }
-}
-
-@media all and (max-width: 50em) {
-    .editorMenuLink {
-        display: none;
-    }
-}
-
-.detailVerticalSection .emby-scrollbuttons {
-    padding-top: 0.4em;
-}
-
-.layout-tv .detailVerticalSection {
-    margin-bottom: 3.4em !important;
-}
-
-.detailPageWrapperContainer {
-    border-spacing: 0;
-    border-collapse: collapse;
-
-    .layout-desktop & {
-        display: flex;
-        flex-direction: column;
-        min-height: 60vh;
     }
 }
 
@@ -808,48 +335,13 @@ div.itemDetailGalleryLink.defaultCardBackground {
     }
 }
 
-.recordingProgressBar::-moz-progress-bar {
-    background-color: #c33;
-}
-
-.recordingProgressBar::-webkit-progress-value {
-    background-color: #c33;
-}
-
-.recordingProgressBar[aria-valuenow]::before {
-    background-color: #c33;
-}
-
-.timelineHeader {
-    margin-bottom: 0.25em;
-    line-height: 1.25em;
-    line-height: initial;
-}
-
 .itemsContainer {
     margin: 0 auto;
-}
-
-@media all and (max-height: 31.25em) {
-    .itemBackdrop {
-        height: 52vh;
-    }
 }
 
 .listViewUserDataButtons {
     display: flex;
     align-items: center;
-}
-
-.bulletSeparator {
-    margin: 0 0.35em;
-}
-
-.mediaInfoIcons {
-    display: flex;
-    align-items: center;
-    margin: 1em 0;
-    flex-wrap: wrap;
 }
 
 .verticalSection-extrabottompadding {
@@ -858,13 +350,6 @@ div.itemDetailGalleryLink.defaultCardBackground {
 
 .layout-mobile .verticalSection-extrabottompadding {
     margin-bottom: 1em;
-}
-
-.sectionTitleButton,
-.sectionTitleIconButton {
-    margin-right: 0 !important;
-    display: inline-flex;
-    vertical-align: middle;
 }
 
 .sectionTitleContainer {
@@ -895,6 +380,9 @@ div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
 }
 
 .sectionTitleButton {
+    margin-right: 0 !important;
+    display: inline-flex;
+    vertical-align: middle;
     flex-shrink: 0;
 
     [dir="ltr"] & {
@@ -914,24 +402,6 @@ div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
     [dir="rtl"] & {
         margin-right: 0.5em !important;
     }
-}
-
-.sectionTitleIconButton {
-    flex-shrink: 0;
-    font-size: 84% !important;
-    padding: 0.5em !important;
-
-    [dir="ltr"] & {
-        margin-left: 1.5em !important;
-    }
-
-    [dir="rtl"] & {
-        margin-right: 1.5em !important;
-    }
-}
-
-.horizontalItemsContainer {
-    display: flex;
 }
 
 .sectionTitleTextButton {
@@ -1075,38 +545,7 @@ div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
     flex-basis: 4.5em;
 }
 
-.trackSelections .selectContainer .detailTrackSelect {
-    font-size: inherit;
-    padding: 0;
-    overflow: hidden;
-}
-
 .trackSelections .selectContainer .selectArrowContainer .selectArrow {
     margin-top: 0;
     font-size: 1.4em;
-}
-
-.overview-controls {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.detail-clamp-text {
-    overflow: hidden;
-
-    /* NOTE: line clamping is non-standard and requires vendor-prefixed rules to function */
-    display: -webkit-box; /* stylelint-disable-line value-no-vendor-prefix */
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 12;
-}
-
-@media all and (min-width: 40em) {
-    .detail-clamp-text {
-        -webkit-line-clamp: 6;
-    }
-}
-
-.lyricsLineContainer {
-    margin: 0;
-    width: fit-content;
 }

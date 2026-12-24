@@ -32,14 +32,10 @@
     justify-content: center;
 }
 
-.mediaButton,
-.nowPlayingBarUserDataButtons .btnUserItemRating {
+.mediaButton {
     vertical-align: middle;
     margin: 0;
     text-align: center;
-}
-
-.mediaButton {
     font-size: 120%;
 }
 
@@ -201,8 +197,7 @@
 }
 
 @media all and (max-width: 24em) {
-    .nowPlayingBar .muteButton,
-    .nowPlayingBar .unmuteButton {
+    .nowPlayingBar .muteButton {
         display: none;
     }
 }
