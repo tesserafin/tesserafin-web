@@ -355,7 +355,10 @@ models/remote-access-publication-policy.ts
 models/remote-image-info.ts
 models/remote-image-result.ts
 models/remote-lyric-info-dto.ts
+models/remote-search-response.ts
 models/remote-search-result.ts
+models/remote-search-source-state.ts
+models/remote-search-source.ts
 models/remote-subtitle-info.ts
 models/rename-passkey-request.ts
 models/reorder-content-packs-request.ts

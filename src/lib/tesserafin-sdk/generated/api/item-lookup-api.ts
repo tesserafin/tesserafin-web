@@ -39,6 +39,8 @@ import type { PersonLookupInfoRemoteSearchQuery } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
+import type { RemoteSearchResponse } from '../models';
+// @ts-ignore
 import type { RemoteSearchResult } from '../models';
 // @ts-ignore
 import type { SeriesIdentificationPreview } from '../models';
@@ -427,6 +429,7 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
          * @summary Get series remote search.
          * @param {SeriesInfoRemoteSearchQuery} seriesInfoRemoteSearchQuery Remote search query.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getSeriesRemoteSearchResults: async (seriesInfoRemoteSearchQuery: SeriesInfoRemoteSearchQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -537,6 +540,45 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(remoteSearchResult, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Search the providers of a series, and report what each of them answered.
+         * @param {SeriesInfoRemoteSearchQuery} seriesInfoRemoteSearchQuery Remote search query.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchSeriesMatches: async (seriesInfoRemoteSearchQuery: SeriesInfoRemoteSearchQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'seriesInfoRemoteSearchQuery' is not null or undefined
+            assertParamExists('searchSeriesMatches', 'seriesInfoRemoteSearchQuery', seriesInfoRemoteSearchQuery)
+            const localVarPath = `/Items/RemoteSearch/SeriesMatches`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(seriesInfoRemoteSearchQuery, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -679,6 +721,7 @@ export const ItemLookupApiFp = function(configuration?: Configuration) {
          * @summary Get series remote search.
          * @param {SeriesInfoRemoteSearchQuery} seriesInfoRemoteSearchQuery Remote search query.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getSeriesRemoteSearchResults(seriesInfoRemoteSearchQuery: SeriesInfoRemoteSearchQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RemoteSearchResult>>> {
@@ -712,6 +755,19 @@ export const ItemLookupApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.previewSeriesIdentification(itemId, remoteSearchResult, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ItemLookupApi.previewSeriesIdentification']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Search the providers of a series, and report what each of them answered.
+         * @param {SeriesInfoRemoteSearchQuery} seriesInfoRemoteSearchQuery Remote search query.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchSeriesMatches(seriesInfoRemoteSearchQuery: SeriesInfoRemoteSearchQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RemoteSearchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchSeriesMatches(seriesInfoRemoteSearchQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ItemLookupApi.searchSeriesMatches']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -819,6 +875,7 @@ export const ItemLookupApiFactory = function (configuration?: Configuration, bas
          * @summary Get series remote search.
          * @param {ItemLookupApiGetSeriesRemoteSearchResultsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getSeriesRemoteSearchResults(requestParameters: ItemLookupApiGetSeriesRemoteSearchResultsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<RemoteSearchResult>> {
@@ -843,6 +900,16 @@ export const ItemLookupApiFactory = function (configuration?: Configuration, bas
          */
         previewSeriesIdentification(requestParameters: ItemLookupApiPreviewSeriesIdentificationRequest, options?: RawAxiosRequestConfig): AxiosPromise<SeriesIdentificationPreview> {
             return localVarFp.previewSeriesIdentification(requestParameters.itemId, requestParameters.remoteSearchResult, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Search the providers of a series, and report what each of them answered.
+         * @param {ItemLookupApiSearchSeriesMatchesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchSeriesMatches(requestParameters: ItemLookupApiSearchSeriesMatchesRequest, options?: RawAxiosRequestConfig): AxiosPromise<RemoteSearchResponse> {
+            return localVarFp.searchSeriesMatches(requestParameters.seriesInfoRemoteSearchQuery, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -948,6 +1015,7 @@ export interface ItemLookupApiInterface {
      * @summary Get series remote search.
      * @param {ItemLookupApiGetSeriesRemoteSearchResultsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof ItemLookupApiInterface
      */
@@ -972,6 +1040,16 @@ export interface ItemLookupApiInterface {
      * @memberof ItemLookupApiInterface
      */
     previewSeriesIdentification(requestParameters: ItemLookupApiPreviewSeriesIdentificationRequest, options?: RawAxiosRequestConfig): AxiosPromise<SeriesIdentificationPreview>;
+
+    /**
+     * 
+     * @summary Search the providers of a series, and report what each of them answered.
+     * @param {ItemLookupApiSearchSeriesMatchesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ItemLookupApiInterface
+     */
+    searchSeriesMatches(requestParameters: ItemLookupApiSearchSeriesMatchesRequest, options?: RawAxiosRequestConfig): AxiosPromise<RemoteSearchResponse>;
 
 }
 
@@ -1179,6 +1257,20 @@ export interface ItemLookupApiPreviewSeriesIdentificationRequest {
 }
 
 /**
+ * Request parameters for searchSeriesMatches operation in ItemLookupApi.
+ * @export
+ * @interface ItemLookupApiSearchSeriesMatchesRequest
+ */
+export interface ItemLookupApiSearchSeriesMatchesRequest {
+    /**
+     * Remote search query.
+     * @type {SeriesInfoRemoteSearchQuery}
+     * @memberof ItemLookupApiSearchSeriesMatches
+     */
+    readonly seriesInfoRemoteSearchQuery: SeriesInfoRemoteSearchQuery
+}
+
+/**
  * ItemLookupApi - object-oriented interface
  * @export
  * @class ItemLookupApi
@@ -1298,6 +1390,7 @@ export class ItemLookupApi extends BaseAPI implements ItemLookupApiInterface {
      * @summary Get series remote search.
      * @param {ItemLookupApiGetSeriesRemoteSearchResultsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof ItemLookupApi
      */
@@ -1327,6 +1420,18 @@ export class ItemLookupApi extends BaseAPI implements ItemLookupApiInterface {
      */
     public previewSeriesIdentification(requestParameters: ItemLookupApiPreviewSeriesIdentificationRequest, options?: RawAxiosRequestConfig) {
         return ItemLookupApiFp(this.configuration).previewSeriesIdentification(requestParameters.itemId, requestParameters.remoteSearchResult, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Search the providers of a series, and report what each of them answered.
+     * @param {ItemLookupApiSearchSeriesMatchesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ItemLookupApi
+     */
+    public searchSeriesMatches(requestParameters: ItemLookupApiSearchSeriesMatchesRequest, options?: RawAxiosRequestConfig) {
+        return ItemLookupApiFp(this.configuration).searchSeriesMatches(requestParameters.seriesInfoRemoteSearchQuery, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

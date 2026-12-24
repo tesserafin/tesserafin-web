@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const lookup = vi.hoisted(() => ({
     getExternalIdInfos: vi.fn(),
-    getSeriesRemoteSearchResults: vi.fn(),
+    searchSeriesMatches: vi.fn(),
     previewSeriesIdentification: vi.fn(),
     applySearchCriteria: vi.fn()
 }));
@@ -96,11 +96,13 @@ describe('identify series', () => {
     afterEach(() => document.body.replaceChildren());
 
     it('searches a pasted link by exact ID, keeps the query on back, and applies a selected match', async () => {
-        lookup.getSeriesRemoteSearchResults.mockResolvedValue({
-            data: [
-                { Name: 'Other Lost', ProviderIds: { Imdb: 'tt1234567' } },
-                lost
-            ]
+        lookup.searchSeriesMatches.mockResolvedValue({
+            data: {
+                Results: [
+                    { Name: 'Other Lost', ProviderIds: { Imdb: 'tt1234567' } },
+                    lost
+                ]
+            }
         });
         lookup.applySearchCriteria.mockResolvedValue({});
         const closed = show('series-id', 'server-id');
@@ -119,7 +121,7 @@ describe('identify series', () => {
                 )
             ).toHaveLength(1)
         );
-        expect(lookup.getSeriesRemoteSearchResults).toHaveBeenCalledWith(
+        expect(lookup.searchSeriesMatches).toHaveBeenCalledWith(
             {
                 seriesInfoRemoteSearchQuery: {
                     ItemId: 'series-id',
@@ -178,7 +180,7 @@ describe('identify series', () => {
 
     it('deduplicates an in-flight submission and ignores a response after the query changes', async () => {
         let firstResponse;
-        lookup.getSeriesRemoteSearchResults
+        lookup.searchSeriesMatches
             .mockImplementationOnce(
                 () =>
                     new Promise((resolve) => {
@@ -186,10 +188,12 @@ describe('identify series', () => {
                     })
             )
             .mockResolvedValueOnce({
-                data: [
-                    { ...lost, Name: 'Current match' },
-                    { ...lost, Name: 'Another match' }
-                ]
+                data: {
+                    Results: [
+                        { ...lost, Name: 'Current match' },
+                        { ...lost, Name: 'Another match' }
+                    ]
+                }
             });
         const closed = show('series-id', 'server-id').catch(() => undefined);
 
@@ -199,9 +203,8 @@ describe('identify series', () => {
         enterTitle('first');
         submit('.popupIdentifyForm');
         submit('.popupIdentifyForm');
-        expect(lookup.getSeriesRemoteSearchResults).toHaveBeenCalledTimes(1);
-        const [, firstOptions] =
-            lookup.getSeriesRemoteSearchResults.mock.calls[0];
+        expect(lookup.searchSeriesMatches).toHaveBeenCalledTimes(1);
+        const [, firstOptions] = lookup.searchSeriesMatches.mock.calls[0];
 
         enterTitle('second');
         expect(firstOptions.signal.aborted).toBe(true);
@@ -213,7 +216,7 @@ describe('identify series', () => {
                 )
             ).toHaveLength(2)
         );
-        firstResponse({ data: [lost] });
+        firstResponse({ data: { Results: [lost] } });
         await Promise.resolve();
         expect(
             document.querySelector('.identificationSearchResultList')
@@ -225,5 +228,82 @@ describe('identify series', () => {
         document.querySelector('.btnCancel').click();
         document.querySelector('.btnCancel').click();
         await closed;
+    });
+
+    describe('when a provider has no match to give', () => {
+        const sources = (selector) =>
+            [
+                ...document.querySelectorAll(`${selector} .identifySources li`)
+            ].map((row) => row.textContent);
+
+        async function search(data) {
+            lookup.searchSeriesMatches.mockResolvedValue({ data });
+            void show('series-id', 'server-id').catch(() => undefined);
+            await vi.waitFor(() =>
+                expect(document.querySelector('#txtLookupName')).not.toBeNull()
+            );
+            enterTitle('Lost');
+            submit('.popupIdentifyForm');
+            await vi.waitFor(() =>
+                expect(
+                    document.querySelector('.popupIdentifyForm button').disabled
+                ).toBe(false)
+            );
+        }
+
+        it('says that none could be searched, and why', async () => {
+            await search({
+                Results: [],
+                Sources: [
+                    { Name: 'TMDb', State: 'NotConfigured' },
+                    { Name: 'OMDb', State: 'KeyRejected' },
+                    { Name: 'TVmaze', State: 'Disabled' }
+                ]
+            });
+
+            expect(document.querySelector('.identifyStatus').textContent).toBe(
+                'IdentifyNoProviderAnswered'
+            );
+            expect(sources('.popupIdentifyForm')).toEqual([
+                'IdentifyProviderNotConfigured',
+                'IdentifyProviderKeyRejected',
+                'IdentifyProviderDisabled'
+            ]);
+
+            enterTitle('Lost again');
+            expect(sources('.popupIdentifyForm')).toEqual([]);
+        });
+
+        it('says that nothing matched once a provider answered', async () => {
+            await search({
+                Results: [],
+                Sources: [{ Name: 'TVmaze', State: 'Answered' }]
+            });
+
+            expect(document.querySelector('.identifyStatus').textContent).toBe(
+                'IdentifyNoMatches'
+            );
+            expect(sources('.popupIdentifyForm')).toEqual([]);
+        });
+
+        it('keeps the matches of the others and names the one that failed', async () => {
+            await search({
+                Results: [lost],
+                Sources: [
+                    { Name: 'TVmaze', State: 'Answered' },
+                    { Name: 'TMDb', State: 'RateLimited' },
+                    { Name: 'OMDb', State: 'Disabled' }
+                ]
+            });
+
+            expect(
+                document.querySelectorAll(
+                    '.identificationSearchResultList button'
+                )
+            ).toHaveLength(1);
+            expect(sources('.identificationSearchResults')).toEqual([
+                'IdentifyProviderRateLimited'
+            ]);
+        });
     });
 });

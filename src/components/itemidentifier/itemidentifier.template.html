@@ -24,6 +24,7 @@
                 <div class="identifyProviderIds"></div>
             </div>
             <p class="identifyStatus" role="status" aria-atomic="true" hidden></p>
+            <ul class="identifySources" aria-live="polite" hidden></ul>
 
             <div class="formDialogFooter">
                 <button is="emby-button" type="submit" class="raised button-submit block formDialogFooterItem">
@@ -34,6 +35,7 @@
 
         <div class="identificationSearchResults hide">
             <h4 tabindex="-1">${SearchResults}</h4>
+            <ul class="identifySources" aria-live="polite" hidden></ul>
             <div class="identificationSearchResultList itemsContainer vertical-wrap"></div>
             <div class="formDialogFooter">
                 <button is="emby-button" class="raised block formDialogFooterItem btnEditSearch" type="button">

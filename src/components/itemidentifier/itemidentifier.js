@@ -55,11 +55,13 @@ const remoteSearch = {
             { personLookupInfoRemoteSearchQuery: query },
             options
         ),
-    Series: (api, query, options) =>
-        api.getSeriesRemoteSearchResults(
+    Series: async (api, query, options) => {
+        const { data } = await api.searchSeriesMatches(
             { seriesInfoRemoteSearchQuery: query },
             options
-        ),
+        );
+        return { data: data.Results ?? [], sources: data.Sources ?? [] };
+    },
     Trailer: (api, query, options) =>
         api.getTrailerRemoteSearchResults(
             { trailerInfoRemoteSearchQuery: query },
@@ -217,6 +219,26 @@ function renderSeriesPreview(panel, preview) {
     panel.append(list);
 }
 
+const SOURCE_PROBLEMS = {
+    Disabled: 'IdentifyProviderDisabled',
+    NotConfigured: 'IdentifyProviderNotConfigured',
+    KeyRejected: 'IdentifyProviderKeyRejected',
+    RateLimited: 'IdentifyProviderRateLimited',
+    Failed: 'IdentifyProviderFailed'
+};
+
+function showSourceProblems(list, sources) {
+    const problems = sources.filter(({ State }) => SOURCE_PROBLEMS[State]);
+    list.replaceChildren(
+        ...problems.map(({ Name, State }) => {
+            const row = document.createElement('li');
+            row.textContent = globalize.translate(SOURCE_PROBLEMS[State], Name);
+            return row;
+        })
+    );
+    list.hidden = !problems.length;
+}
+
 function addExternalIds(container, idList) {
     for (const { Key, Name, Type } of idList) {
         if (!Key || !Name) continue;
@@ -244,10 +266,12 @@ function initializeDialog(dialog, item, lookup, library) {
     const year = dialog.querySelector('#txtLookupYear');
     const searchButton = form.querySelector('button[type=submit]');
     const status = form.querySelector('.identifyStatus');
+    const searchSources = form.querySelector('.identifySources');
     const resultsPanel = dialog.querySelector('.identificationSearchResults');
     const resultList = resultsPanel.querySelector(
         '.identificationSearchResultList'
     );
+    const resultSources = resultsPanel.querySelector('.identifySources');
     const confirm = dialog.querySelector('.identifyOptionsForm');
     const applyButton = confirm.querySelector('.btnSubmit');
     const applyStatus = confirm.querySelector('.identifyApplyStatus');
@@ -393,6 +417,7 @@ function initializeDialog(dialog, item, lookup, library) {
         searchRequest = undefined;
         searchButton.disabled = false;
         setStatus(status);
+        showSourceProblems(searchSources, []);
     }
 
     form.addEventListener('input', cancelSearch);
@@ -436,11 +461,14 @@ function initializeDialog(dialog, item, lookup, library) {
         searchRequest = request;
         searchButton.disabled = true;
         setStatus(status, 'IdentifySearching');
+        showSourceProblems(searchSources, []);
 
         try {
-            const { data } = await remoteSearch[item.Type](lookup, query, {
-                signal: request.signal
-            });
+            const { data, sources = [] } = await remoteSearch[item.Type](
+                lookup,
+                query,
+                { signal: request.signal }
+            );
             if (searchRequest !== request) return;
 
             const results = parsed?.catalog
@@ -454,12 +482,15 @@ function initializeDialog(dialog, item, lookup, library) {
                   )
                 : data;
             if (!results.length) {
-                setStatus(
-                    status,
-                    series && hasIds
-                        ? 'IdentifySeriesExactMatchEmpty'
-                        : 'IdentifyNoMatches'
-                );
+                const answered =
+                    !series ||
+                    sources.some(({ State }) => State === 'Answered');
+                let message = 'IdentifyNoMatches';
+                if (!answered) message = 'IdentifyNoProviderAnswered';
+                else if (series && hasIds)
+                    message = 'IdentifySeriesExactMatchEmpty';
+                setStatus(status, message);
+                showSourceProblems(searchSources, sources);
                 return;
             }
 
@@ -492,6 +523,11 @@ function initializeDialog(dialog, item, lookup, library) {
                 })
             );
             setStatus(status);
+            // The matches are usable: a provider turned off on purpose is no news.
+            showSourceProblems(
+                resultSources,
+                sources.filter(({ State }) => State !== 'Disabled')
+            );
             showPanel(
                 resultsPanel,
                 layoutManager.tv
