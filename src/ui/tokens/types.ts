@@ -12,6 +12,8 @@
 export interface TesserafinColorGroup {
     background: string;
     surface: string;
+    /** Menus, dialogs, drawers: what opens over the page. Opaque, or whatever is behind shows. */
+    surfaceRaised: string;
     surfaceVariant: string;
     text: string;
     textMuted: string;

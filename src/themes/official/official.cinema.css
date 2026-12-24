@@ -3,6 +3,7 @@
 [data-rf-theme="official.cinema"] {
     --rf-color-background: #0d0a0b;
     --rf-color-surface: #1a1113;
+    --rf-color-surface-raised: #26151a;
     --rf-color-surface-variant: #321820;
     --rf-color-text: #f6efe6;
     --rf-color-text-muted: #d3c5b4;

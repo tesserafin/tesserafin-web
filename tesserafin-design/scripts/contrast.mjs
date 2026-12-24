@@ -191,7 +191,17 @@ export const CONTRAST_REQUIREMENTS = [
     // Theme lot 4: the roles lot 1 added. `onAccent` is text on an accent fill; `info` carries
     // meaning like the other status colours.
     { foreground: 'onAccent', background: 'accent', min: 4.5, sc: '1.4.3' },
-    { foreground: 'info', background: 'background', min: 3, sc: '1.4.11' }
+    { foreground: 'info', background: 'background', min: 3, sc: '1.4.11' },
+    // Menus, dialogs and drawers, and the highlighted rows inside them.
+    { foreground: 'text', background: 'surfaceRaised', min: 4.5, sc: '1.4.3' },
+    {
+        foreground: 'textMuted',
+        background: 'surfaceRaised',
+        min: 4.5,
+        sc: '1.4.3'
+    },
+    { foreground: 'text', background: 'surfaceVariant', min: 4.5, sc: '1.4.3' },
+    { foreground: 'focus', background: 'surfaceRaised', min: 3, sc: '1.4.11' }
 ];
 
 /**

@@ -498,6 +498,9 @@
                 "surface": {
                     "$ref": "#/$defs/colorValue"
                 },
+                "surfaceRaised": {
+                    "$ref": "#/$defs/colorValue"
+                },
                 "surfaceVariant": {
                     "$ref": "#/$defs/colorValue"
                 },

@@ -18,7 +18,7 @@
  * That is the opposite of a snapshot: a snapshot absorbs any change, this absorbs none. The list
  * can only shrink, and the Classic palette refresh is what shrinks it to empty.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -32,7 +32,7 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const THEMES_DIR = join(__dirname, '..', 'themes');
-const THEME_SLUGS = ['classic', 'glass', 'edition', 'cinema'] as const;
+const THEME_SLUGS = readdirSync(THEMES_DIR);
 
 /**
  * Pairs that do not meet their WCAG threshold today, each with the reason and the work that
@@ -79,8 +79,8 @@ describe('palette contrast', () => {
     const measurements = measureAll();
 
     it('measures every requirement for every mode of every shipped theme', () => {
-        // 2 themes x 2 modes x the requirement list — a theme that stopped declaring a mode, or a
-        // requirement that stopped being measured, would silently shrink the gate otherwise.
+        // Every theme has both modes: one that lost a mode, or a requirement that stopped being
+        // measured, would silently shrink the gate otherwise.
         expect(measurements).toHaveLength(
             THEME_SLUGS.length * 2 * CONTRAST_REQUIREMENTS.length
         );

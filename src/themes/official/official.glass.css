@@ -3,6 +3,7 @@
 [data-rf-theme="official.glass"] {
     --rf-color-background: #0b0e14;
     --rf-color-surface: rgba(22, 27, 38, 0.55);
+    --rf-color-surface-raised: #161b26;
     --rf-color-surface-variant: rgba(30, 37, 52, 0.6);
     --rf-color-text: #eaf0ff;
     --rf-color-text-muted: rgba(234, 240, 255, 0.65);
@@ -78,6 +79,7 @@
 [data-rf-theme="official.glass"][data-rf-mode="light"] {
     --rf-color-background: #eef2f8;
     --rf-color-surface: rgba(255, 255, 255, 0.55);
+    --rf-color-surface-raised: #fff;
     --rf-color-surface-variant: rgba(214, 224, 240, 0.6);
     --rf-color-text: #0b1220;
     --rf-color-text-muted: rgba(11, 18, 32, 0.68);
