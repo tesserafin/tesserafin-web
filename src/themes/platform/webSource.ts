@@ -30,8 +30,8 @@
  * - **No invented text.** `content` accepts only an empty string, `none` or `normal`: decoration,
  *   never words a user could mistake for the app's own.
  * - **Accessibility.** Focus rules may not touch `outline*` (the renderer owns the focus ring);
- *   `!important` is refused, so the interaction profiles' inline overrides keep winning; and every
- *   `animation*` / `transition*` declaration is emitted only under
+ *   `!important` is refused, so what a person asked of their system stays above the theme
+ *   (`ui/tokens/derived.css`); and every `animation*` / `transition*` declaration is emitted only under
  *   `@media (prefers-reduced-motion: no-preference)` and outside `[data-rf-reduced-motion]`.
  * - **Bounded.** {@link WEB_SOURCE_MAX_LENGTH} characters, {@link MAX_RULES} rules, at-rules nested
  *   {@link MAX_DEPTH} deep.

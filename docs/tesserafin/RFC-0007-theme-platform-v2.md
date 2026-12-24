@@ -114,9 +114,24 @@ and a theme whose target version is unknown cannot be safely applied.
 
 ### 4.3 Modes and profiles
 
-`modes` lists the colour modes the theme provides (`light`, `dark`). `profiles` carries per-profile
-token overrides for `pointer`, `touch`, `remote`, `compact`, `medium`, `expanded`, `reducedMotion`,
-`reducedTransparency` and `lowPower`.
+`modes` lists the colour modes the theme provides (`light`, `dark`). `profiles` carries the tokens
+that change with the screen, or with what a person asked of their system. On the web they are CSS
+alone, compiled with the rest of the theme (`src/themes/platform/themeCss.ts`): nothing listens for
+them, and they are right from the first paint. From the weakest to the strongest:
+
+| Profile | On the web |
+| --- | --- |
+| `pointer`, `touch` | `(hover: hover) and (pointer: fine)`, `(pointer: coarse)` |
+| `compact`, `medium`, `expanded` | under 600px, under 840px, from 840px: Android's window size classes |
+| `remote` | the television layout (`.layout-tv`) |
+| `lowPower` | `(update: slow)` |
+| `reducedTransparency` | `(prefers-reduced-transparency: reduce)` |
+| `reducedMotion` | `(prefers-reduced-motion: reduce)` |
+
+A theme does not have to provide for the last two, and cannot get in their way. With reduced motion
+every duration is zero, with reduced transparency nothing is blurred: `src/ui/tokens/derived.css` says
+so above any theme. The translucent surfaces of a theme are then opaque, with the page's colour mixed
+in, unless its own `reducedTransparency` gives others.
 
 **v2 change**: v1 typed a profile override as `additionalProperties: true`. That let an imported
 theme carry arbitrary keys inside a profile, which is exactly the hole the "themes cannot execute
@@ -307,7 +322,7 @@ disagree about what applies.
 | Scoped | Every rule is prefixed with the theme's scope, so it applies only while that theme is active. The `<html>` attributes the scope owns cannot be selected. |
 | Security-relevant surfaces | See protected surfaces, below. |
 | No invented text | `content` accepts only `""`, `none` or `normal`, and only on `::before`/`::after`. |
-| Accessibility | Focus rules may not set `outline*`, and the focus tokens (`--rf-color-focus`, `--rf-focus-*`) cannot be overridden from CSS; `!important` is refused, so the interaction profiles' inline overrides keep winning; every `animation*`/`transition*` declaration is emitted only under `@media (prefers-reduced-motion: no-preference)` and outside `[data-rf-reduced-motion]`. |
+| Accessibility | Focus rules may not set `outline*`, and the focus tokens (`--rf-color-focus`, `--rf-focus-*`) cannot be overridden from CSS; `!important` is refused, so what a person asked of their system stays above the theme (§4.3); every `animation*`/`transition*` declaration is emitted only under `@media (prefers-reduced-motion: no-preference)` and outside `[data-rf-reduced-motion]`. |
 | Bounded | 32 768 characters, 1 000 rules, at-rules (`@media`, `@supports`, `@container`, `@keyframes`) nested three deep. Keyframes are renamed `rft-*` so they cannot replace the app's own. |
 
 **Protected surfaces.** Sign-in, passkeys, the Theme Studio and the administration dashboard set
@@ -402,9 +417,8 @@ registry, both theme pickers, and the comments that describe current behaviour.
 deferred branding. They have moved to its **denylist**, so the correction cannot silently regress.
 That is a strengthening of that gate: nothing it matched before is unmatched now.
 
-Genuinely historical references are preserved and marked as such — `reefin#39` in
-`src/ui/tokens/profiles.ts` is a real issue link under the project's former name, and RFC-0001
-through RFC-0005 are accepted history and are not rewritten. This RFC supersedes RFC-0005 §7/§8 in
+Genuinely historical references are preserved: RFC-0001 through RFC-0005 are accepted history and are
+not rewritten. This RFC supersedes RFC-0005 §7/§8 in
 the open, by existing, rather than by editing it.
 
 ### 8.4 Why 0007 and not 0006

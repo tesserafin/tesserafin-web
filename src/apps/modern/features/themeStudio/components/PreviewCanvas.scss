@@ -130,7 +130,7 @@
 
 /*
  * The remote profile is a real ten-foot rendering, not a scaled screenshot: larger base type and a
- * thicker focus ring, which is what `data-rf-profile="remote"` already means everywhere else.
+ * thicker focus ring.
  */
 .rf-studio-preview--remote {
     font-size: var(--rf-typography-font-size-lg);

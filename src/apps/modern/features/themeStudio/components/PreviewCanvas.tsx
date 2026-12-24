@@ -22,10 +22,6 @@ import { SectionTitle } from 'ui/components/SectionTitle/SectionTitle';
 import { Tabs } from 'ui/components/Tabs/Tabs';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 import {
-    getProfileAttribute,
-    resolveTokensForProfiles
-} from 'ui/tokens/profiles';
-import {
     familiesOf,
     fontTokensOf,
     mountPackage,
@@ -37,6 +33,7 @@ import { toCustomProperties } from 'ui/tokens/projectTokens';
 import { LoginView } from 'apps/modern/features/login/LoginView';
 
 import type { ThemeDraft } from '../draftFormat';
+import { previewTokens } from '../previewTokens';
 import {
     PREVIEW_DETAIL,
     PREVIEW_HERO_ITEM,
@@ -83,9 +80,8 @@ const PROFILE_WIDTH: Record<PreviewProfile, string> = {
  * real theme. That is what makes the preview live and side-effect-free at the same time: nothing
  * outside this element changes, and no Apply has happened.
  *
- * Profile and mode resolution goes through `ui/tokens/profiles.ts` — the same cascade the running
- * app uses — rather than a preview-only approximation. A preview that resolved profiles its own way
- * would be a picture of a theme that does not exist.
+ * The profiles are simulated by `previewTokens.ts`: the page has them from media queries, which this
+ * part of it cannot set for itself.
  *
  * The primitives are the real `MediaCard`, `MediaShelf`, `MediaGrid`, `Surface` and `Tabs`, not
  * look-alikes. A mock preview would be exactly the "decorative fake" this feature is required not
@@ -100,16 +96,6 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
     reducedTransparency,
     surface
 }) => {
-    const activeProfiles = useMemo(
-        () => ({
-            remote: profile === 'remote',
-            reducedTransparency,
-            reducedMotion,
-            lowPower: false
-        }),
-        [profile, reducedTransparency, reducedMotion]
-    );
-
     // The draft's fonts, under their registered names. None on the sign-in surface, which is
     // protected in the real app: there the declared names resolve to nothing, as they do here.
     const families = useMemo(
@@ -121,13 +107,19 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
     );
 
     const style = useMemo(() => {
-        const resolved = resolveTokensForProfiles(draft.tokens, activeProfiles);
-        const properties = toCustomProperties(resolved, mode);
+        const properties = toCustomProperties(
+            previewTokens(draft, {
+                remote: profile === 'remote',
+                reducedTransparency,
+                reducedMotion
+            }),
+            mode
+        );
         for (const [name, stack] of Object.entries(fontTokensOf(properties))) {
             properties[name] = rewriteFontStack(stack, families);
         }
         return properties as React.CSSProperties;
-    }, [draft.tokens, activeProfiles, mode, families]);
+    }, [draft, profile, reducedTransparency, reducedMotion, mode, families]);
 
     // The draft's images and fonts, mounted for the preview and released with it.
     const [packageCss, setPackageCss] = useState('');
@@ -211,7 +203,6 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                 style={{ ...style, maxWidth: PROFILE_WIDTH[profile] }}
                 data-rf-theme={draft.basedOn.id}
                 data-rf-mode={mode}
-                data-rf-profile={getProfileAttribute(activeProfiles)}
                 data-rf-reduced-motion={reducedMotion ? 'true' : undefined}
                 data-rf-studio-preview=''
                 data-testid='theme-studio-preview'

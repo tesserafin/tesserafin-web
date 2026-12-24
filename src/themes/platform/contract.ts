@@ -3,7 +3,7 @@
  * it. What a theme can choose about the interface is in `vocabulary.ts`.
  */
 
-import type { TesserafinTokens } from 'ui/tokens/types';
+import type { TokensOverride } from 'ui/tokens/types';
 
 import type { Chosen, VOCABULARY } from './vocabulary';
 
@@ -26,15 +26,6 @@ export type ItemDetailsRecipe = Presentation['page']['itemDetails'];
 export type ItemDetailsSection = ItemDetailsRecipe['sections'][number];
 export type LibraryRecipe = Presentation['page']['library'];
 export type ShelfRecipe = HomeRecipe['shelves'][keyof HomeRecipe['shelves']];
-
-/** A deep-partial of the token set: the shape of every `profiles.<name>` override. */
-export type ThemeTokensPartial = {
-    [K in keyof TesserafinTokens]?: NonNullable<
-        TesserafinTokens[K]
-    > extends object
-        ? { [P in keyof TesserafinTokens[K]]?: unknown }
-        : TesserafinTokens[K];
-};
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -123,7 +114,7 @@ export interface ThemeManifest {
         tv?: string;
     };
     modes: readonly ThemeMode[];
-    profiles?: Partial<Record<ThemeProfileName, ThemeTokensPartial>>;
+    profiles?: Partial<Record<ThemeProfileName, TokensOverride>>;
     assets?: Partial<Record<ThemeAssetRole, string>>;
     fonts?: readonly ThemeFont[];
     presentation?: ThemePresentation;

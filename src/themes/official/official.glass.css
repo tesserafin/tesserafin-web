@@ -101,3 +101,58 @@
     --rf-color-osd-background: rgba(8, 8, 8, 0.45);
     --rf-color-osd-text: #fff;
 }
+
+:where(.layout-tv)[data-rf-theme="official.glass"] {
+    --rf-blur-sm: 6px;
+    --rf-backdrop-filter-sm: blur(6px);
+    --rf-blur-md: 10px;
+    --rf-backdrop-filter-md: blur(10px);
+    --rf-blur-lg: 14px;
+    --rf-backdrop-filter-lg: blur(14px);
+    --rf-density: spacious;
+    --rf-spacing-md: 20px;
+    --rf-spacing-lg: 32px;
+    --rf-spacing-xl: 44px;
+    --rf-typography-font-size-md: 1.125rem;
+    --rf-typography-font-size-lg: 1.375rem;
+    --rf-typography-font-size-xl: 1.75rem;
+}
+
+@media (update: slow) {
+    [data-rf-theme="official.glass"] {
+        --rf-blur-sm: 2px;
+        --rf-backdrop-filter-sm: blur(2px);
+        --rf-blur-md: 4px;
+        --rf-backdrop-filter-md: blur(4px);
+        --rf-blur-lg: 6px;
+        --rf-backdrop-filter-lg: blur(6px);
+        --rf-elevation-level2: 0 1px 3px rgba(0, 0, 0, 0.28);
+        --rf-elevation-level3: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    [data-rf-theme="official.glass"] {
+        --rf-color-surface: rgb(17, 21, 30);
+        --rf-color-surface-variant: rgb(22, 28, 39);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    [data-rf-theme="official.glass"][data-rf-mode="light"] {
+        --rf-color-surface: rgb(247, 249, 252);
+        --rf-color-surface-variant: rgb(224, 231, 243);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    [data-rf-theme="official.glass"] {
+        --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    [data-rf-theme="official.glass"][data-rf-mode="light"] {
+        --rf-color-osd-background: rgba(8, 8, 8, 0.85);
+    }
+}

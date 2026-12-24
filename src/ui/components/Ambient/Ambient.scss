@@ -8,9 +8,8 @@
  * background of its own, under the fades, and stands just above `.backgroundContainer`: next to it in
  * the document, on the same level.
  *
- * Dropped under two profiles: `reducedTransparency` zeroes `--rf-blur-lg`, which would leave a
- * sharp picture behind the text, and `lowPower` is exactly the device a viewport-sized blurred
- * layer costs most.
+ * Not with reduced transparency: nothing is blurred then, and a sharp picture would be behind the text.
+ * Nor on a slow screen, where a blurred layer as large as the window costs the most.
  */
 .rf-ambient-layer {
     position: fixed;
@@ -19,7 +18,7 @@
     background: var(--rf-color-background, #050e22);
     pointer-events: none;
 
-    :is([data-rf-profile='reduced-transparency'], [data-rf-profile='low-power']) & {
+    @media (prefers-reduced-transparency: reduce), (update: slow) {
         display: none;
     }
 }

@@ -9,7 +9,7 @@
  * not.
  */
 
-import type { TesserafinTokensOverride } from './profiles';
+import type { TokensOverride } from './types';
 
 /** The `--rf-*` names and the values to write. */
 export type CustomProperties = Record<string, string>;
@@ -27,7 +27,7 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 
 /** The custom properties of a set of tokens, whole or partial, in one mode. */
 export const toCustomProperties = (
-    override: TesserafinTokensOverride,
+    tokens: TokensOverride,
     mode: 'dark' | 'light' = 'dark'
 ): CustomProperties => {
     const properties: CustomProperties = {};
@@ -59,29 +59,6 @@ export const toCustomProperties = (
         }
     };
 
-    walk(override, []);
+    walk(tokens, []);
     return properties;
-};
-
-/** Writes the properties on an element, and returns what puts the element back as it was. */
-export const applyCustomProperties = (
-    element: HTMLElement,
-    properties: CustomProperties
-): (() => void) => {
-    const previous = new Map<string, string>();
-
-    for (const [name, value] of Object.entries(properties)) {
-        previous.set(name, element.style.getPropertyValue(name));
-        element.style.setProperty(name, value);
-    }
-
-    return () => {
-        for (const [name, priorValue] of previous) {
-            if (priorValue === '') {
-                element.style.removeProperty(name);
-            } else {
-                element.style.setProperty(name, priorValue);
-            }
-        }
-    };
 };

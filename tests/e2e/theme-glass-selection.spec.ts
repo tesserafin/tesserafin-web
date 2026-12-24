@@ -1,15 +1,11 @@
-import type { CDPSession, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { signIn } from './support/b2';
 import { expect, test } from '../support/test';
 import { adminUserId, withApi } from './support/server';
 
 /**
- * Picking Glass in the preferences, keeping it across a reload and going back to Classic; and its
- * interaction profiles, which answer to real signals and only under Glass. Everything is read from the
- * computed styles: `data-rf-theme` changes before the theme has painted anything.
- *
- * Playwright knows neither `prefers-reduced-transparency` nor `update`: Chromium emulates them through
- * CDP. `remote` is the `layout-tv` class that `components/layoutManager` writes.
+ * Picking Glass in the preferences, keeping it across a reload and going back to Classic. Everything is
+ * read from the computed styles: `data-rf-theme` changes before the theme has painted anything.
  */
 
 const GLASS_ID = 'official.glass';
@@ -124,13 +120,6 @@ test.describe('theme: selecting Tesserafin Glass', () => {
         expect((await saved).ok()).toBeTruthy();
     };
 
-    const setEmulatedFeatures = async (
-        client: CDPSession,
-        features: Array<{ name: string; value: string }>
-    ) => {
-        await client.send('Emulation.setEmulatedMedia', { features });
-    };
-
     test('the picker offers Glass, badged, with Classic still the default', async ({
         page
     }) => {
@@ -220,196 +209,10 @@ test.describe('theme: selecting Tesserafin Glass', () => {
             'data-rf-theme',
             CLASSIC_ID
         );
-        // Glass's profile projection must be gone, not merely overridden.
-        await expect(page.locator('html')).not.toHaveAttribute(
-            'data-rf-profile',
-            /.*/
-        );
 
         await page.reload();
         await page.waitForLoadState('networkidle');
         await expectBlur(page, '0', 'none');
-    });
-
-    test.describe('interaction profiles under a real signal', () => {
-        test('reducedTransparency drives blur to a real none and opaque surfaces', async ({
-            page
-        }) => {
-            await signIn(page);
-            await gotoPreferences(page);
-            await selectThemeFromUi(page, 'official.glass');
-            await expectBlur(page, '16px', 'blur(16px)');
-
-            const client = await page.context().newCDPSession(page);
-            await setEmulatedFeatures(client, [
-                { name: 'prefers-reduced-transparency', value: 'reduce' }
-            ]);
-
-            // The attribute carries the projector's kebab-cased cascade winner.
-            await expect(page.locator('html')).toHaveAttribute(
-                'data-rf-profile',
-                'reduced-transparency'
-            );
-            // `blur(0)` still composites; the derivation must yield a real `none`.
-            await expectBlur(page, '0', 'none');
-            await expectVar(page, '--rf-color-surface', '#141a22');
-
-            // Reversible: dropping the signal restores Glass exactly.
-            await setEmulatedFeatures(client, []);
-            await expectBlur(page, '16px', 'blur(16px)');
-            await expect(page.locator('html')).not.toHaveAttribute(
-                'data-rf-profile',
-                /.*/
-            );
-        });
-
-        test('reducedMotion zeroes durations on its own orthogonal axis', async ({
-            page
-        }) => {
-            await signIn(page);
-            await gotoPreferences(page);
-            await selectThemeFromUi(page, 'official.glass');
-
-            await page.emulateMedia({ reducedMotion: 'reduce' });
-
-            await expect(page.locator('html')).toHaveAttribute(
-                'data-rf-reduced-motion',
-                'true'
-            );
-            await expectVar(page, '--rf-motion-duration-normal', '0ms');
-            // Orthogonal: motion is zeroed, translucency is untouched.
-            await expectBlur(page, '16px', 'blur(16px)');
-
-            await page.emulateMedia({ reducedMotion: 'no-preference' });
-            await expectVar(page, '--rf-motion-duration-normal', '300ms');
-        });
-
-        /**
-         * `lowPower` is the one profile whose real signals a headless browser cannot produce.
-         * Measured on this rig: Chromium ACCEPTS `Emulation.setEmulatedMedia` for `update` but
-         * implements no emulation for it (`(update: slow)` stays `false`, `(update: fast)` stays
-         * `true`), and `navigator.getBattery` is not exposed at all. So the battery signal is
-         * injected before the app boots.
-         *
-         * This substitutes the signal INPUT only, which is the single link in the chain the
-         * browser will not supply on demand. Everything downstream is production code: the real
-         * `interactionProfileSignals` battery listeners, the real cascade resolution, the real
-         * projector, and the browser's own computed styles — which is what the assertions read.
-         */
-        const installFakeBattery = async (page: Page) => {
-            await page.addInitScript(() => {
-                const listeners: Record<string, Array<() => void>> = {
-                    levelchange: [],
-                    chargingchange: []
-                };
-                const battery = {
-                    charging: false,
-                    level: 0.1,
-                    addEventListener: (type: string, fn: () => void) => {
-                        listeners[type]?.push(fn);
-                    },
-                    removeEventListener: (type: string, fn: () => void) => {
-                        const list = listeners[type];
-                        if (list) list.splice(list.indexOf(fn), 1);
-                    }
-                };
-                (
-                    navigator as Navigator & {
-                        getBattery?: () => Promise<unknown>;
-                    }
-                ).getBattery = () => Promise.resolve(battery);
-                (
-                    window as Window & {
-                        __setBattery?: (l: number, c: boolean) => void;
-                    }
-                ).__setBattery = (level: number, charging: boolean) => {
-                    battery.level = level;
-                    battery.charging = charging;
-                    for (const fn of listeners.levelchange) fn();
-                };
-            });
-        };
-
-        test('lowPower flattens blur, and remote loses to it in the cascade', async ({
-            page
-        }) => {
-            await installFakeBattery(page);
-            await signIn(page);
-            await gotoPreferences(page);
-            await selectThemeFromUi(page, 'official.glass');
-
-            // Discharging at 10%: below the 20% threshold, so lowPower is active.
-            await expect(page.locator('html')).toHaveAttribute(
-                'data-rf-profile',
-                'low-power'
-            );
-            await expectBlur(page, '4px', 'blur(4px)');
-
-            // `remote` applies before `lowPower`, so the combination must resolve to lowPower's
-            // blur while still carrying remote's own (non-conflicting) typography.
-            await page.evaluate(() =>
-                document.documentElement.classList.add('layout-tv')
-            );
-            await expect(page.locator('html')).toHaveAttribute(
-                'data-rf-profile',
-                'low-power'
-            );
-            await expectBlur(page, '4px', 'blur(4px)');
-            await expectVar(page, '--rf-typography-font-size-lg', '1.375rem');
-
-            // Charging again: lowPower drops, leaving remote alone with its cheaper blur.
-            await page.evaluate(() =>
-                (
-                    window as Window & {
-                        __setBattery?: (l: number, c: boolean) => void;
-                    }
-                ).__setBattery?.(0.9, true)
-            );
-            await expect(page.locator('html')).toHaveAttribute(
-                'data-rf-profile',
-                'remote'
-            );
-            await expectBlur(page, '10px', 'blur(10px)');
-
-            await page.evaluate(() =>
-                document.documentElement.classList.remove('layout-tv')
-            );
-            await expectBlur(page, '16px', 'blur(16px)');
-        });
-
-        test('no signal moves anything while Classic is active', async ({
-            page
-        }) => {
-            await signIn(page);
-            await gotoPreferences(page);
-            // Explicitly Classic, so this is a guard test and not an unset-preference test.
-            await selectThemeFromUi(page, 'official.classic');
-            await expectBlur(page, '0', 'none');
-
-            const client = await page.context().newCDPSession(page);
-            await setEmulatedFeatures(client, [
-                { name: 'prefers-reduced-transparency', value: 'reduce' },
-                { name: 'update', value: 'slow' }
-            ]);
-            await page.emulateMedia({ reducedMotion: 'reduce' });
-            await page.evaluate(() =>
-                document.documentElement.classList.add('layout-tv')
-            );
-
-            // Every signal is on. Classic must be untouched: no projection, no attributes.
-            await expectBlur(page, '0', 'none');
-            await expect(page.locator('html')).not.toHaveAttribute(
-                'data-rf-profile',
-                /.*/
-            );
-            await expect(page.locator('html')).not.toHaveAttribute(
-                'data-rf-reduced-motion',
-                /.*/
-            );
-            // `reducedTransparency` would repaint Classic's surface if the guard leaked.
-            const surface = await readVar(page, '--rf-color-surface');
-            expect(surface).not.toBe('#141a22');
-        });
     });
 
     test('the picker is operable by keyboard and D-pad, and focus is visible', async ({

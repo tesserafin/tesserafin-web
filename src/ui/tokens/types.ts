@@ -1,11 +1,6 @@
 /**
- * Hand-written TypeScript mirror of `tesserafin-design/schema/tokens.schema.json` (RFC-0005 §7.1,
- * §7.3). This is the type consumed by `src/ui/` components and by MUI theme wiring; the generated
- * per-theme token files under this directory (e.g. `official.classic.ts`) are typed against it.
- *
- * Keep this in sync by hand when `tokens.schema.json` changes — it is not generated, since it is
- * the hand-authored contract the generator (`tesserafin-design/scripts/generate-web-tokens.mjs`)
- * targets, not an output of it.
+ * The tokens of a theme, as `tesserafin-design/schema/tokens.schema.json` accepts them. Written by hand:
+ * change both together.
  */
 
 /** Semantic color tokens for a single mode (light or dark). */
@@ -156,3 +151,14 @@ export interface TesserafinTokens {
     size: TesserafinSizeTokens;
     effect: TesserafinEffectTokens;
 }
+
+type DeepPartial<T> = {
+    // An optional group is `T | undefined`, which is not an object: without `NonNullable` its keys
+    // would all be required.
+    [K in keyof T]?: NonNullable<T[K]> extends object
+        ? DeepPartial<NonNullable<T[K]>>
+        : T[K];
+};
+
+/** Any part of a set of tokens. */
+export type TokensOverride = DeepPartial<TesserafinTokens>;

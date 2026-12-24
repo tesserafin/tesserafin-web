@@ -8,7 +8,6 @@ import {
     getDefaultThemeEntry,
     getThemeEntry
 } from './registry';
-import { useInteractionProfiles } from './useInteractionProfiles';
 
 /**
  * The id of the theme to show, once `<html>` names it: its tokens are scoped by those attributes.
@@ -29,8 +28,6 @@ export function useAppTheme(): string {
         root.setAttribute('data-rf-theme', entry.tokenThemeId ?? entry.id);
         root.setAttribute('data-rf-mode', entry.defaultMode);
     }, [entry]);
-
-    useInteractionProfiles(entry.id);
 
     return entry.id;
 }
