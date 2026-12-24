@@ -29,7 +29,7 @@ import {
  *
  * It is the *token* theme id (`registry.ts#tokenThemeId`), not the registry entry id, so both Glass
  * entries — `official.glass` and `official.glass.light` — are covered by one predicate while every
- * non-Glass theme, including the legacy `light` preset, provably is not. Keying on the entry id
+ * other theme provably is not. Keying on the entry id
  * would silently drop profiles for Glass Light, whose frosted surface needs them exactly as much.
  */
 export const PROFILE_THEME_ID = 'official.glass';

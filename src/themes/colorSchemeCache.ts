@@ -1,24 +1,19 @@
 import type { ColorSystemOptions } from '@mui/material/styles';
 
-import darkColorScheme from './dark';
-import lightColorScheme from './light';
 import officialClassicColorScheme from './official.classic';
 import { getThemeEntry } from './registry';
 
 export type ColorSchemeMap = Record<string, ColorSystemOptions>;
 
 /**
- * Color schemes bundled synchronously with the main chunk (RFC-0005 §9.1): these back Reefin
- * Classic and the legacy "dark"/"light" presets it absorbs (RFC-0005 §8.1), so they must be ready
- * before the first paint. Every other theme is added to this same module-level cache lazily, via
+ * The color scheme bundled synchronously with the main chunk (RFC-0005 §9.1): Tesserafin Classic, the
+ * default, must be ready before the first paint. Every other theme is added to this same module-level cache lazily, via
  * `ensureColorSchemeLoaded` below — mutated in place (not replaced) since callers only need to know
  * *when* their id has been loaded (`themes/useAppTheme.ts` reacts to the resolved promise, not to
  * cache identity), not to be notified of loads they did not ask for.
  */
 const cache: ColorSchemeMap = {
-    'official.classic': officialClassicColorScheme,
-    dark: darkColorScheme,
-    light: lightColorScheme
+    'official.classic': officialClassicColorScheme
 };
 const pending = new Map<string, Promise<boolean>>();
 
@@ -81,7 +76,7 @@ export const ensureColorSchemeLoaded = (
 /** Test-only: resets the module-level cache back to its initial state. */
 export const __resetColorSchemeCacheForTests = (): void => {
     for (const id of Object.keys(cache)) {
-        if (id !== 'official.classic' && id !== 'dark' && id !== 'light') {
+        if (id !== 'official.classic') {
             delete cache[id];
         }
     }

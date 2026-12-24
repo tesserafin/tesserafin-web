@@ -8,11 +8,9 @@ import { AppFeature } from 'constants/appFeature';
 import { useApi } from 'hooks/useApi';
 import themeManager from 'scripts/themeManager';
 import { currentSettings, UserSettings } from 'scripts/settings/userSettings';
+import { DEFAULT_THEME_ID } from 'themes/registry';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
-import { useThemes } from 'hooks/useThemes';
-import { Theme } from 'types/webConfig';
-import { FALLBACK_THEME_ID } from 'hooks/useUserTheme';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import events from 'utils/events';
 import { ServerConnections } from 'lib/serverConnections';
@@ -27,7 +25,6 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
     const [displaySettings, setDisplaySettings] =
         useState<DisplaySettingsValues>();
     const { client, user: currentUser } = useApi();
-    const { defaultTheme } = useThemes();
     const currentUserId = currentUser?.Id;
 
     useEffect(() => {
@@ -41,8 +38,7 @@ export function useDisplaySettings({ userId }: UseDisplaySettingsParams) {
             const loadedSettings = await loadDisplaySettings({
                 api: client,
                 currentUser,
-                userId,
-                defaultTheme
+                userId
             });
 
             setDisplaySettings(loadedSettings.displaySettings);
@@ -84,14 +80,12 @@ interface LoadDisplaySettingsParams {
     currentUser: UserDto;
     userId?: string;
     api: ApiClient;
-    defaultTheme?: Theme;
 }
 
 async function loadDisplaySettings({
     currentUser,
     userId,
-    api,
-    defaultTheme
+    api
 }: LoadDisplaySettingsParams) {
     const settings =
         !userId || userId === currentUser?.Id
@@ -109,8 +103,7 @@ async function loadDisplaySettings({
             user?.Configuration?.ContentPackBrowsingPreference ??
             ContentPackBrowsingPreference.MediaFamilyFirst,
         customCss: settings.customCss() || '',
-        dashboardTheme:
-            settings.dashboardTheme() || defaultTheme?.id || FALLBACK_THEME_ID,
+        dashboardTheme: settings.dashboardTheme() || DEFAULT_THEME_ID,
         dateTimeLocale: settings.dateTimeLocale() || 'auto',
         disableCustomCss: Boolean(settings.disableCustomCss()),
         displayMissingEpisodes:
@@ -134,10 +127,7 @@ async function loadDisplaySettings({
         backdropScreensaverInterval: settings.backdropScreensaverInterval(),
         slideshowInterval: settings.slideshowInterval(),
         localTheme: settings.themes?.local || '',
-        theme:
-            settings.themes?.beginEdit() ||
-            defaultTheme?.id ||
-            FALLBACK_THEME_ID
+        theme: settings.themes?.beginEdit() || DEFAULT_THEME_ID
     };
 
     return {

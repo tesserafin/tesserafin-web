@@ -10,8 +10,6 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('hooks/useApi', () => ({ useApi: () => mocks.api }));
-vi.mock('hooks/useThemes', () => ({ useThemes: () => ({}) }));
-vi.mock('hooks/useUserTheme', () => ({ FALLBACK_THEME_ID: 'classic' }));
 vi.mock('components/apphost', () => ({ appHost: { supports: () => false } }));
 vi.mock('components/layoutManager', () => ({
     default: { getSavedLayout: () => '' }
@@ -64,7 +62,7 @@ describe('useDisplaySettings', () => {
 
     it('loads the settings once', () => {
         expect(seen.at(-1)?.loading).toBe(false);
-        expect(seen.at(-1)?.displaySettings?.theme).toBe('classic');
+        expect(seen.at(-1)?.displaySettings?.theme).toBe('official.classic');
         expect(mocks.setUserInfo).toHaveBeenCalledTimes(1);
     });
 

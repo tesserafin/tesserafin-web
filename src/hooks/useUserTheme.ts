@@ -1,14 +1,12 @@
-import { useThemes } from './useThemes';
-import { useUserSettings } from './useUserSettings';
+import { DEFAULT_THEME_ID } from 'themes/registry';
 
-export const FALLBACK_THEME_ID = 'dark';
+import { useUserSettings } from './useUserSettings';
 
 export function useUserTheme() {
     const { theme, dashboardTheme } = useUserSettings();
-    const { defaultTheme } = useThemes();
 
     return {
-        theme: theme || defaultTheme?.id || FALLBACK_THEME_ID,
-        dashboardTheme: dashboardTheme || defaultTheme?.id || FALLBACK_THEME_ID
+        theme: theme || DEFAULT_THEME_ID,
+        dashboardTheme: dashboardTheme || DEFAULT_THEME_ID
     };
 }

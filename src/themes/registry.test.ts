@@ -24,7 +24,6 @@ describe('THEME_REGISTRY', () => {
         expect(glass).toBeDefined();
         expect(glass?.builtin).toBe(true);
         expect(glass?.defaultMode).toBe('dark');
-        expect(glass?.legacyPreset).toBeUndefined();
         expect(glass?.default).toBeUndefined();
     });
 
@@ -33,7 +32,6 @@ describe('THEME_REGISTRY', () => {
         expect(glassLight).toBeDefined();
         expect(glassLight?.builtin).toBe(true);
         expect(glassLight?.defaultMode).toBe('light');
-        expect(glassLight?.legacyPreset).toBeUndefined();
         expect(glassLight?.default).toBeUndefined();
     });
 
@@ -71,27 +69,6 @@ describe('THEME_REGISTRY', () => {
                 theme.experimental,
                 `"${theme.id}" should not be experimental`
             ).toBeUndefined();
-        }
-    });
-
-    it('includes the six legacy themes, marked as legacy presets', () => {
-        const legacyIds = [
-            'dark',
-            'light',
-            'appletv',
-            'blueradiance',
-            'purplehaze',
-            'wmc'
-        ];
-
-        for (const id of legacyIds) {
-            const entry = getThemeEntry(id);
-            expect(
-                entry,
-                `expected a registry entry for "${id}"`
-            ).toBeDefined();
-            expect(entry?.legacyPreset).toBe(true);
-            expect(entry?.builtin).toBe(true);
         }
     });
 
@@ -144,7 +121,7 @@ describe('getThemeEntry()', () => {
     });
 
     it('returns the matching entry for a known id', () => {
-        expect(getThemeEntry('wmc')?.name).toBe('WMC');
+        expect(getThemeEntry('official.cinema')?.name).toBe('Cinéma');
     });
 });
 

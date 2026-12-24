@@ -1,5 +1,5 @@
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
-import { getThemeEntry } from 'themes/registry';
+import { DEFAULT_THEME_ID, getThemeEntry } from 'themes/registry';
 
 import appSettings from './appSettings';
 
@@ -7,7 +7,6 @@ import appSettings from './appSettings';
 // custom dictionary. Sharing "usersettings" would erase unrelated settings.
 const ITEM = 'theme';
 const CLIENT = 'tesserafin';
-const DEFAULT = 'official.classic';
 
 export class AccountTheme {
     private revision = 0;
@@ -38,7 +37,8 @@ export class AccountTheme {
                 : 'appTheme.' + api.serverId();
         this.cacheKey = 'accountTheme.' + api.serverId();
         this.account =
-            this.known(appSettings.get(this.cacheKey, userId)) || DEFAULT;
+            this.known(appSettings.get(this.cacheKey, userId)) ||
+            DEFAULT_THEME_ID;
         this.studio = appSettings.get(this.cacheKey + '.studio', userId) || '';
         this.formValue = this.selection;
     }
@@ -78,7 +78,7 @@ export class AccountTheme {
         const account = this.known(prefs.CustomPrefs?.themeId);
         const studio = prefs.CustomPrefs?.studio;
         this.cache(
-            account || DEFAULT,
+            account || DEFAULT_THEME_ID,
             account && studio && studio.length <= 65536 ? studio : ''
         );
     }

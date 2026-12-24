@@ -2,7 +2,7 @@
  * The presentation of the official themes, by registry id (RFC-0007 §4.6).
  *
  * A registry entry is not one-to-one with a theme: `official.glass.light` is a second entry for
- * Glass, and the old colour presets have no manifest, so they get the platform's defaults.
+ * Glass.
  *
  * The documents are imported statically because the first paint needs them. Only `id` and
  * `presentation` are read, by static property access: that lets webpack drop the rest of each one
@@ -42,7 +42,7 @@ const MANIFESTS: Readonly<Record<string, RuntimeManifest>> = Object.fromEntries(
 /**
  * The manifest backing a registry theme id, or `undefined` when the entry has none.
  *
- * @param themeId A registry id, e.g. `official.classic`, `official.glass.light`, `blueradiance`.
+ * @param themeId A registry id, e.g. `official.classic`, `official.glass.light`.
  */
 export function getManifestForThemeId(
     themeId: string

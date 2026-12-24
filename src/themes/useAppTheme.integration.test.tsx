@@ -122,17 +122,19 @@ describe('useAppTheme() driven by the legacy THEME_CHANGE bus (RootAppRouter.tsx
         });
 
         // Simulate scripts/themeManager.js switching the theme (e.g. from the display preferences).
-        // "appletv"'s color scheme is NOT yet loaded at this point, exercising the exact race
+        // "official.vibrant"'s color scheme is NOT yet loaded at this point, exercising the exact race
         // useAppTheme.ts's AppTheme.activeThemeId doc describes.
         await act(async () => {
-            Events.trigger(document, EventType.THEME_CHANGE, ['appletv']);
+            Events.trigger(document, EventType.THEME_CHANGE, [
+                'official.vibrant'
+            ]);
         });
 
         // Wait for the actual dynamic import() to resolve (this is the same cache useAppTheme.ts
         // reads from), then give React a few more flushes so the resulting re-render — theme
         // rebuild -> new setColorScheme identity -> ColorSchemeSync's effect retry — settles.
         await act(async () => {
-            await ensureColorSchemeLoaded('appletv');
+            await ensureColorSchemeLoaded('official.vibrant');
         });
         for (let i = 0; i < 5; i++) {
             // eslint-disable-next-line no-await-in-loop
@@ -142,15 +144,15 @@ describe('useAppTheme() driven by the legacy THEME_CHANGE bus (RootAppRouter.tsx
         }
 
         expect(document.documentElement.getAttribute('data-theme')).toBe(
-            'appletv'
+            'official.vibrant'
         );
         expect(document.documentElement.getAttribute('data-rf-theme')).toBe(
-            'appletv'
+            'official.vibrant'
         );
         expect(document.documentElement.getAttribute('data-rf-mode')).toBe(
             'light'
         );
-        expect(seen[seen.length - 1]).toBe('appletv');
+        expect(seen[seen.length - 1]).toBe('official.vibrant');
     });
 });
 
