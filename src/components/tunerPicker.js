@@ -6,7 +6,6 @@ import loading from './loading/loading';
 import browser from '../scripts/browser';
 import focusManager from './focusManager';
 import scrollHelper from '../scripts/scrollHelper';
-import 'material-design-icons-iconfont';
 import './formdialog.scss';
 import '../elements/emby-button/emby-button';
 import '../elements/emby-itemscontainer/emby-itemscontainer';

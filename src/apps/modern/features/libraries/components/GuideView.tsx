@@ -1,7 +1,6 @@
 import React, { FC, useCallback, useEffect, useRef } from 'react';
 import Box from '@mui/material/Box';
 import Guide from 'components/guide/guide';
-import 'material-design-icons-iconfont';
 import 'elements/emby-programcell/emby-programcell';
 import 'elements/emby-button/emby-button';
 import 'elements/emby-button/paper-icon-button-light';

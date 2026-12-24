@@ -17,7 +17,6 @@ import '../../elements/emby-collapse/emby-collapse';
 import '../../elements/emby-input/emby-input';
 import '../formdialog.scss';
 import './recordingcreator.scss';
-import 'material-design-icons-iconfont';
 import { playbackManager } from '../playback/playbackmanager';
 import template from './recordingcreator.template.html';
 

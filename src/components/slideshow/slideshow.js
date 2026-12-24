@@ -18,7 +18,6 @@ import { appHost } from '../apphost';
 import dom from '../../utils/dom';
 
 import './style.scss';
-import 'material-design-icons-iconfont';
 import '../../elements/emby-button/paper-icon-button-light';
 
 /**
