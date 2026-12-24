@@ -396,6 +396,11 @@ puts it on `<html>` before the browser paints. The app starts from the same reco
 page and the first render have the theme too. The images and fonts of a package join it once the app
 has read them.
 
+A splash covers the app until its first page has its texts, fonts and pictures, or for 800 ms at most.
+It is a surface of the theme like any other: its CSS draws it through the slots `splash` and
+`splash-logo`, and how it goes away under `[data-rf-leaving]`. The app removes it when those
+animations have ended, and after two seconds in any case.
+
 Signing and distribution (#117, #118) stay separate and never gate local creation, import or export.
 
 ---

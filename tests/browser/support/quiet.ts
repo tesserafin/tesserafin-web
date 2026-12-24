@@ -1,7 +1,13 @@
 import type { Page } from '@playwright/test';
 
-/** Waits until the page has asked the server for nothing during 300 ms, however many requests it makes. */
+/**
+ * Waits until the page has asked the server for nothing during 300 ms, however many requests it makes,
+ * and is no longer under the splash.
+ */
 export async function quiet(page: Page): Promise<void> {
+    await page.waitForSelector('[data-rf-slot="splash"]', {
+        state: 'detached'
+    });
     let last = Date.now();
     const note = () => {
         last = Date.now();

@@ -8,7 +8,7 @@ import { ServerConnections } from 'lib/serverConnections';
 
 import { appHost } from './components/apphost';
 import autoFocuser from './components/autoFocuser';
-import loading from 'components/loading/loading';
+import { uncoverFirstPage } from 'components/splash/splash';
 import { pluginManager } from './components/pluginManager';
 import { appRouter } from './components/router/appRouter';
 import { AppFeature } from 'constants/appFeature';
@@ -120,7 +120,7 @@ build: ${__JF_BUILD_VERSION__}`
     initializeServerConnections();
 
     // Render the app
-    await renderApp();
+    renderApp();
 
     // Load platform specific features
     loadPlatformFeatures();
@@ -176,15 +176,9 @@ function loadPlatformFeatures() {
     }
 }
 
-async function renderApp() {
-    const container = document.getElementById('reactRoot');
-    // Remove the splash logo
-    container.innerHTML = '';
-
-    loading.show();
-
-    const root = createRoot(container);
-    root.render(<RootApp />);
+function renderApp() {
+    uncoverFirstPage();
+    createRoot(document.getElementById('reactRoot')).render(<RootApp />);
 }
 
 init();

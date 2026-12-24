@@ -81,8 +81,10 @@
     </style>
 </head>
 <body dir="ltr">
-    <div id="reactRoot">
-        <div class="splashLogo"></div>
+    <div id="reactRoot"></div>
+    <!-- Until the first page is ready: src/components/splash/splash.ts -->
+    <div class="rf-splash" data-rf-slot="splash" aria-hidden="true">
+        <div class="rf-splash__logo" data-rf-slot="splash-logo"></div>
     </div>
 </body>
 </html>
