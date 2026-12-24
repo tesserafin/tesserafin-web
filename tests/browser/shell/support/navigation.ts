@@ -104,14 +104,15 @@ export const testArrangement = (layout: 'desktop' | 'mobile' | 'tv') =>
         await openHome(page);
         const others = (names: string[]) =>
             names.filter((name) => name !== PACKS);
-        const after = await destinations(page);
-        expect(after[0]).toBe(PACKS);
-        expect(others(after)).toEqual(others(before));
+        // The answer to the save changes them, not the way to this page.
+        await expect
+            .poll(() => destinations(page))
+            .toEqual([PACKS, ...others(before)]);
 
         await choose(page, 'By media type', 'ContentPackFirst');
         await expect.poll(saved, { timeout: 30_000 }).toMatchObject({
             ContentPackBrowsingPreference: 'MediaFamilyFirst'
         });
         await openHome(page);
-        expect(await destinations(page)).toEqual(before);
+        await expect.poll(() => destinations(page)).toEqual(before);
     });

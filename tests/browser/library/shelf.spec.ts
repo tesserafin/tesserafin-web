@@ -585,8 +585,21 @@ test.describe('touch, emulated', () => {
         const card = page.locator(CARD).filter({ hasText: /Movie/ }).nth(3);
         const href = await card.getAttribute('href');
         await page.locator(`${CARD}[href="${href}"]`).scrollIntoViewIfNeeded();
-        const settled = await position();
+        // Read with the click: to reach the card, the tap itself can move the shelf.
+        const opened = page
+            .locator(SCROLLER)
+            .evaluate(
+                (node) =>
+                    new Promise<number>((resolve) =>
+                        node.addEventListener(
+                            'click',
+                            () => resolve(node.scrollLeft),
+                            { capture: true, once: true }
+                        )
+                    )
+            );
         await page.locator(`${CARD}[href="${href}"]`).tap();
+        const settled = await opened;
         await expect(page.locator('#itemDetailPage')).toBeVisible();
         await page.goBack();
         const returned = page.locator(`${CARD}[href="${href}"]`);
