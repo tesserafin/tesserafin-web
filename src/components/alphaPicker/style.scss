@@ -29,6 +29,8 @@
 }
 
 .alphaPickerButton {
+    color: var(--rf-color-text-muted);
+    background-color: transparent;
     border: 0 !important;
     cursor: pointer;
     outline: none !important;
@@ -39,10 +41,16 @@
     margin: 0;
     padding: 0.1em 0.4em;
     width: auto;
-    border-radius: 0.1em;
+    border-radius: var(--rf-shape-radius-sm);
     font-weight: normal;
     flex-shrink: 0;
     flex-grow: 1;
+}
+
+.alphaPickerButton-selected,
+.alphaPickerButton-tv:focus {
+    color: var(--rf-color-on-primary);
+    background-color: var(--rf-color-primary);
 }
 
 @media all and (max-height: 50em) {

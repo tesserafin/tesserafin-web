@@ -4,7 +4,9 @@
     position: relative;
 }
 
+/* The header and the footer are opaque: the content scrolls under them. */
 .formDialogHeader {
+    background-color: var(--rf-color-surface-raised);
     padding: 1em 0.5em;
     display: flex;
     align-items: center;
@@ -57,6 +59,7 @@
 }
 
 .formDialogFooter {
+    background-color: var(--rf-color-surface-raised);
     bottom: 0;
     left: 0;
     right: 0;
@@ -69,6 +72,12 @@
     align-items: flex-end;
     justify-content: center;
     flex-wrap: wrap;
+}
+
+.formDialogHeader-clear,
+.formDialogFooter-clear,
+.layout-tv .formDialogFooter {
+    background-color: transparent;
 }
 
 .layout-tv .formDialogFooter {

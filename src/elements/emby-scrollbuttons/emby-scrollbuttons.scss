@@ -7,7 +7,7 @@
     min-height: 24px;
     padding-top: 0.85em;
     z-index: 1;
-    color: #fff;
+    color: var(--rf-color-text-muted);
     display: flex;
 
     [dir="ltr"] & {

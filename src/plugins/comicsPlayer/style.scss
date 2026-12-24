@@ -1,5 +1,5 @@
 #comicsPlayer {
-    background: #fff;
+    background: var(--rf-color-background);
 
     .slideshowSwiperContainer {
         height: 100%;
@@ -20,12 +20,11 @@
 
     .swiper-pagination {
         width: max-content;
-        background: #fff;
-        color: #000;
+        background: var(--rf-color-background);
+        color: var(--rf-color-text);
         padding: 2px 5px 2px 5px;
         left: 50%;
         transform: translate(-50%, 0%);
-        text-shadow: 0 0 20px #fff;
     }
 
     .actionButtons {
@@ -36,7 +35,7 @@
     }
 
     .actionButtonIcon {
-        color: #000;
+        color: var(--rf-color-text);
         opacity: 0.7;
     }
 }

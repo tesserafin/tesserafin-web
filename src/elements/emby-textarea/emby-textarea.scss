@@ -13,6 +13,9 @@
     font-weight: inherit;
     color: inherit;
     padding: 0.35em 0.25em;
+    background: var(--rf-color-field);
+    border: 0.16em solid var(--rf-color-field);
+    border-radius: var(--rf-shape-radius-sm);
 
     /* Prevent padding from causing width overflow */
     box-sizing: border-box;
@@ -24,6 +27,10 @@
     min-height: 2.5em;
 }
 
+.emby-textarea:focus {
+    border-color: var(--rf-color-primary);
+}
+
 .emby-textarea::-moz-focus-inner {
     border: 0;
 }
@@ -32,6 +39,11 @@
     display: inline-block;
     transition: all 0.2s ease-out;
     margin-bottom: 0.25em;
+    color: var(--rf-color-text-muted);
+}
+
+.textareaLabelFocused {
+    color: var(--rf-color-primary);
 }
 
 .emby-textarea + .fieldDescription {

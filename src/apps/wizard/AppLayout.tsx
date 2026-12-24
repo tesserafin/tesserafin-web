@@ -8,7 +8,6 @@ import { Outlet } from 'react-router-dom';
 
 import AppBody from 'components/AppBody';
 import CustomCss from 'components/CustomCss';
-import ThemeCss from 'components/ThemeCss';
 
 import './wizardMaterial.scss';
 
@@ -20,7 +19,6 @@ export function Component() {
                     <Outlet />
                 </AppBody>
             </main>
-            <ThemeCss />
             <CustomCss />
         </>
     );

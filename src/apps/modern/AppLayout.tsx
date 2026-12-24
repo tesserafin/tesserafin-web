@@ -7,7 +7,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import AppBody from 'components/AppBody';
 import CustomCss from 'components/CustomCss';
 import OffsetAppBar from 'components/OffsetAppBar';
-import ThemeCss from 'components/ThemeCss';
 import { useApi } from 'hooks/useApi';
 import { useHeaderLead } from 'components/toolbar/headerLead';
 import { effectiveHeader } from 'themes/platform/headerRecipe';
@@ -135,7 +134,6 @@ export const Component = () => {
                     </Box>
                 </Box>
             </Box>
-            <ThemeCss />
             <CustomCss />
         </LibraryProvider>
     );

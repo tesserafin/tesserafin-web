@@ -29,7 +29,7 @@
 }
 
 .jstree-wholerow-hovered {
-    background: #38c !important;
+    background: var(--rf-state-hover) !important;
     border-radius: 0 !important;
     box-shadow: none !important;
 }
@@ -38,14 +38,15 @@
     background: 0 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    color: #fff !important;
+    color: var(--rf-color-text) !important;
 }
 
 .jstree-default .jstree-wholerow-clicked {
-    background: #00a4dc !important;
+    background: var(--rf-state-selected) !important;
 }
 
 .metadataSidebarIcon {
+    color: var(--rf-color-primary);
     margin-right: 0.4em;
 }
 
@@ -59,12 +60,12 @@
 
         [dir="ltr"] & {
             left: 0;
-            border-right: 1px solid #555;
+            border-right: 1px solid var(--rf-color-divider);
         }
 
         [dir="rtl"] & {
             right: 0;
-            border-left: 1px solid #555;
+            border-left: 1px solid var(--rf-color-divider);
         }
     }
 

@@ -144,8 +144,6 @@
 }
 
 .rf-item-details__fact-link {
-    color: inherit;
-
     &:focus-visible {
         outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
         outline-offset: var(--rf-focus-offset, 2px);

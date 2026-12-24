@@ -68,7 +68,7 @@
     contain: strict;
     display: flex;
     flex-direction: column;
-    border-style: solid;
+    border: solid var(--rf-color-divider);
     border-width: 1px 0 1px 0;
     white-space: nowrap;
     position: relative;
@@ -142,8 +142,8 @@
 }
 
 .guide-channelHeaderCell {
+    border: solid var(--rf-color-divider);
     border-width: 1px 1px 1px 0;
-    border-style: solid;
     width: 100%;
     height: 4.42em;
     contain: strict;
@@ -228,7 +228,7 @@
 .programCell {
     color: inherit;
     background: transparent;
-    border-style: solid;
+    border: solid var(--rf-color-divider);
     border-width: 0 0 0 1px;
     padding: 0 !important;
     cursor: pointer;
@@ -252,6 +252,23 @@
     margin: 0 !important;
 }
 
+/* What is on now, and the four kinds a viewer may ask to have coloured. */
+.programCell-active {
+    background: var(--rf-color-surface-variant) !important;
+}
+
+@each $kind, $colour in (sports: info, movie: accent, kids: warning, news: success) {
+    .programCell-#{$kind} {
+        background: color-mix(in oklab, var(--rf-color-surface), var(--rf-color-#{$colour}) 30%) !important;
+    }
+}
+
+.guide-channelHeaderCell:focus,
+.programCell:focus {
+    color: var(--rf-color-on-primary) !important;
+    background-color: var(--rf-color-primary) !important;
+}
+
 .guideProgramName {
     padding: 0 0.7em 0;
     overflow: hidden;
@@ -263,6 +280,11 @@
     contain: layout style paint;
 
     /* transition: transform 60ms ease-out; */
+}
+
+.guide-programNameCaret,
+.programSecondaryTitle {
+    color: var(--rf-color-text-muted);
 }
 
 .guide-programNameCaret {
@@ -289,7 +311,7 @@
     height: 1em;
     width: 1em;
     font-size: 1.6em;
-    color: #ddd;
+    color: var(--rf-color-text-muted);
     flex-shrink: 0;
     flex-grow: 0;
 
@@ -303,6 +325,8 @@
 }
 
 .guide-programTextIcon {
+    color: var(--rf-color-background);
+    background: var(--rf-color-text-muted);
     font-weight: bold;
     font-size: 0.9em;
     padding: 0.16em 0.3em;
@@ -381,7 +405,7 @@
 
 .timerIcon,
 .seriesTimerIcon {
-    color: #c33 !important;
+    color: var(--rf-color-error) !important;
 }
 
 .seriesTimerIcon-inactive {
@@ -417,10 +441,17 @@
 }
 
 .guide-date-tab-button.emby-tab-button-active {
+    color: var(--rf-color-primary);
     border-color: transparent !important;
 }
 
-.guide-date-tab-button.show-focus:focus {
-    border-radius: 0.15em !important;
+.emby-tab-button.guide-date-tab-button.show-focus:focus {
+    color: var(--rf-color-on-primary);
+    background: var(--rf-color-primary);
+    border-radius: var(--rf-shape-radius-sm) !important;
     transform: none !important;
+}
+
+.timeslotHeaders-desktop::-webkit-scrollbar {
+    height: 0.7em;
 }

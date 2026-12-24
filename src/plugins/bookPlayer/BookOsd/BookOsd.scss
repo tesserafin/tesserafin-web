@@ -13,7 +13,8 @@
     align-items: center;
     height: 5vh;
     padding: 0 0.8vw;
-    background-color: var(--jf-palette-AppBar-defaultBg);
+    color: var(--rf-color-text);
+    background-color: var(--rf-color-surface-raised);
 }
 
 // TODO disable landscape on mobile devices

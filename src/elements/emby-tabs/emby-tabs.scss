@@ -19,12 +19,22 @@
     border-radius: 0;
     overflow: hidden;
     font-weight: 600;
+    color: var(--rf-color-text-muted);
+}
+
+.emby-tab-button-active {
+    color: var(--rf-color-text);
+}
+
+.emby-tab-button:hover {
+    color: var(--rf-color-primary);
 }
 
 .emby-tab-button.show-focus:focus {
     /* these buttons are small so scale larger than usual */
     transform: scale(1.3) !important;
-    background: 0 !important;
+    background: none;
+    color: var(--rf-color-primary);
 }
 
 .emby-tabs-slider {

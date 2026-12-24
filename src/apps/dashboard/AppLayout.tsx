@@ -12,7 +12,6 @@ import AppToolbar from 'components/toolbar/AppToolbar';
 import ServerButton from 'components/toolbar/ServerButton';
 import { DRAWER_WIDTH } from 'components/ResponsiveDrawer';
 import { appRouter } from 'components/router/appRouter';
-import ThemeCss from 'components/ThemeCss';
 import { useApi } from 'hooks/useApi';
 import { useLocale } from 'hooks/useLocale';
 import { enterProtectedSurface } from 'themes/platform/protectedSurface';
@@ -117,7 +116,6 @@ export const Component: FC = () => {
                     </AppBody>
                 </Box>
             </Box>
-            <ThemeCss dashboard />
         </LocalizationProvider>
     );
 };

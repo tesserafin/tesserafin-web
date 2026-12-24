@@ -287,21 +287,22 @@ export async function openPlayer(page: Page) {
     });
 }
 
-/** The href of the live main-theme stylesheet — the product's own evidence of which theme is on. */
-export async function activeThemeHref(page: Page): Promise<string> {
+/** The theme whose tokens the page is using: its id counts only once a colour comes with it. */
+export async function shownTheme(page: Page): Promise<string> {
     return page.evaluate(() => {
-        const links = Array.from(
-            document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')
+        const root = document.documentElement;
+        const colour = getComputedStyle(root).getPropertyValue(
+            '--rf-color-background'
         );
-        return links.find((l) => /themes\//.test(l.href))?.href ?? '';
+        return (colour && root.dataset.rfTheme) || '';
     });
 }
 
 /**
  * Selects a theme the way the product persists it — the user-scoped `<userId>-appTheme` key
- * `appSettings` owns — and reloads so the stylesheet is applied by the real boot path.
+ * `appSettings` owns — and reloads so the theme is applied by the real boot path.
  *
- * The settled state waited on is THE STYLESHEET, not the Home tab. Waiting on the Home tab would
+ * The settled state waited on is THE THEME, not the Home tab. Waiting on the Home tab would
  * make this helper only usable on the home route, and a caller that switched theme after
  * navigating elsewhere would fail on the helper's assumption rather than on its own subject.
  */
@@ -311,14 +312,13 @@ export async function useTheme(page: Page, userId: string, theme: ThemeName) {
         [`${userId}-appTheme`, THEMES[theme]] as const
     );
     await page.reload({ waitUntil: 'domcontentloaded' });
-    const marker = THEMES[theme].replace('official.', '');
     await expect
-        .poll(() => activeThemeHref(page), {
+        .poll(() => shownTheme(page), {
             timeout: 25_000,
-            message: `the ${theme} stylesheet must be the live main theme after the reload`
+            message: `the ${theme} theme must be shown after the reload`
         })
-        .toContain(marker);
-    // The stylesheet can be live before the shell has rendered, and a caller that navigated
+        .toBe(THEMES[theme]);
+    // The theme can be live before the shell has rendered, and a caller that navigated
     // immediately afterwards found no Search control. The app bar's Search entry is present on
     // every route in both shells, so it is the settle condition that does not assume a route.
     await expect(

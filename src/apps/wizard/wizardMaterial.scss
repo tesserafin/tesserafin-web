@@ -16,11 +16,6 @@
     border-radius: var(--rf-shape-radius-lg, 0);
 }
 
-/* The inner step forms must not paint over the card's material. */
-:root[data-rf-surface-variant] .wizardContent form {
-    background: none;
-}
-
 :root[data-rf-surface-variant='opaque'] .wizardContent {
     background: var(--rf-color-surface, #202020);
 }

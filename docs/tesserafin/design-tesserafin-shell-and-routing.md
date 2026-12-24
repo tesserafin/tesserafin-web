@@ -165,7 +165,7 @@ configuration livrée sans test qui la justifie, et sans date de mise en usage r
 `apps/modern/AppLayout.tsx` structure déjà le chrome cible : `Box` flex colonne pleine hauteur,
 `OffsetAppBar` contenant `AppToolbar` (+ `LibraryToolbar` conditionnelle si `isLibraryPath`),
 `AppDrawer` conditionnel (`isDrawerPath(location.pathname) && Boolean(user) && !isMediumScreen`),
-puis `AppBody` contenant l'`Outlet` des routes enfants. `ThemeCss`/`CustomCss` et `LibraryProvider`
+puis `AppBody` contenant l'`Outlet` des routes enfants. `CustomCss` et `LibraryProvider`
 englobent l'ensemble.
 
 - **`AppToolbar`** (`apps/modern/components/AppToolbar/index.tsx`) : masqué sur `/video` (OSD plein

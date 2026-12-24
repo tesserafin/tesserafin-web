@@ -12,7 +12,8 @@
             "!src/lib/tesserafin-sdk/generated",
             "!src/themes/official",
             "!tests/e2e/vendor",
-            "!**/*.scss"
+            "!**/*.scss",
+            "!src/**/*.css"
         ]
     },
     "formatter": {

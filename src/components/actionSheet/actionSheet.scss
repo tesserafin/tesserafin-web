@@ -4,7 +4,7 @@
     padding: 0;
     border: none;
     max-height: 84%;
-    border-radius: 0.1em !important;
+    border-radius: var(--rf-shape-radius-md) !important;
 }
 
 .actionsheet-not-fullscreen {
@@ -98,6 +98,7 @@
 
 .actionsheetDivider {
     height: 0.07em;
+    background: var(--rf-color-divider);
     margin: 0.25em 0;
     flex-shrink: 0;
 }

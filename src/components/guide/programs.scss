@@ -1,19 +1,20 @@
+/* The badges of a programme. */
 .newTvProgram {
-    background: #38c;
-    color: #fff;
+    color: var(--rf-color-on-info);
+    background: var(--rf-color-info);
 }
 
 .liveTvProgram {
-    background: #c33;
-    color: #fff;
+    color: var(--rf-color-on-error);
+    background: var(--rf-color-error);
 }
 
 .premiereTvProgram {
-    background: #ef6c00;
-    color: #fff;
+    color: var(--rf-color-on-warning);
+    background: var(--rf-color-warning);
 }
 
 .repeatTvProgram {
-    background: #009688;
-    color: #fff;
+    color: var(--rf-color-on-success);
+    background: var(--rf-color-success);
 }

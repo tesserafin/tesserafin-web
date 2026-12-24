@@ -5,6 +5,7 @@ import TrackMenus from 'apps/modern/features/playerTracks/TrackMenus';
 import { setTrackMenuHost } from 'apps/modern/features/playerTracks/playerTracks';
 import keyboardNavigation from 'scripts/keyboardNavigation';
 import 'themes/official';
+import 'ui/tokens/derived.css';
 import 'styles/focus-visible.scss';
 
 import { commands, removeTrigger, stopPlayback } from './engine';

@@ -1,4 +1,3 @@
-const fg = require('fast-glob');
 const path = require('path');
 const CopyPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
@@ -20,7 +19,6 @@ const Assets = [
     'hls.js/dist/hls.worker.js'
 ];
 
-const DEV_MODE = process.env.NODE_ENV !== 'production';
 let COMMIT_SHA = '';
 try {
     COMMIT_SHA = require('child_process')
@@ -33,20 +31,11 @@ try {
 
 const NODE_MODULES_REGEX = /[\\/]node_modules[\\/]/;
 
-const THEMES = fg.globSync('themes/**/*.scss', {
-    cwd: path.resolve(__dirname, 'src')
-});
-const THEMES_BY_ID = THEMES.reduce((acc, theme) => {
-    acc[theme.substring(0, theme.lastIndexOf('/'))] = `./${theme}`;
-    return acc;
-}, {});
-
 const config = {
     context: path.resolve(__dirname, 'src'),
     target: 'browserslist',
     entry: {
-        'main.tesserafin': './index.jsx',
-        ...THEMES_BY_ID
+        'main.tesserafin': './index.jsx'
     },
     resolve: {
         extensions: ['.tsx', '.ts', '.js'],
@@ -73,8 +62,7 @@ const config = {
             filename: 'index.html',
             template: 'index.html',
             // Append file hashes to bundle urls for cache busting
-            hash: true,
-            chunks: ['main.tesserafin']
+            hash: true
         }),
         new CopyPlugin({
             patterns: [
@@ -103,12 +91,7 @@ const config = {
             contextRegExp: /libarchive.js/
         }),
         new MiniCssExtractPlugin({
-            filename: (pathData) => {
-                if (pathData.chunk?.name?.startsWith('themes/')) {
-                    return '[name]/theme.css';
-                }
-                return '[name].[contenthash].css';
-            },
+            filename: '[name].[contenthash].css',
             chunkFilename: '[name].[contenthash].css'
         })
     ],
@@ -124,8 +107,7 @@ const config = {
             }
             if (
                 pathData.filename.startsWith('assets/') ||
-                pathData.filename.startsWith('favicons/') ||
-                pathData.filename.startsWith('themes/')
+                pathData.filename.startsWith('favicons/')
             ) {
                 return '[path][base][query]';
             }
@@ -370,35 +352,9 @@ const config = {
                     // The Theme Studio edits the CSS of a theme, as text.
                     { resourceQuery: /raw/, type: 'asset/source' },
                     {
-                        // Themes always need to use the MiniCssExtractPlugin since they are loaded directly
-                        test: /[\\/]theme\.scss$/,
                         use: [
-                            {
-                                loader: MiniCssExtractPlugin.loader,
-                                options: {
-                                    publicPath: '../../'
-                                }
-                            },
-                            'css-loader',
-                            {
-                                loader: 'postcss-loader',
-                                options: {
-                                    postcssOptions: {
-                                        config: path.resolve(
-                                            __dirname,
-                                            'postcss.config.js'
-                                        )
-                                    }
-                                }
-                            },
-                            'sass-loader'
-                        ]
-                    },
-                    {
-                        use: [
-                            DEV_MODE
-                                ? 'style-loader'
-                                : MiniCssExtractPlugin.loader,
+                            // Files in development too: the page is dressed before it is drawn.
+                            MiniCssExtractPlugin.loader,
                             'css-loader',
                             {
                                 loader: 'postcss-loader',

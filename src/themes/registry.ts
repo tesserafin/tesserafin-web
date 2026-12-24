@@ -11,9 +11,8 @@ import officialClassicColorScheme from './official.classic';
  */
 export interface ThemeRegistryEntry {
     /**
-     * Stable identifier. Used as the persisted `userSettings.theme()` value, the MUI color scheme
-     * key (`data-theme` attribute, `[data-theme="%s"]` selector), and the legacy CSS folder name
-     * consumed by `components/ThemeCss.tsx` (`themes/<id>/theme.css`).
+     * Stable identifier. Used as the persisted `userSettings.theme()` value and the MUI color scheme
+     * key (`data-theme` attribute, `[data-theme="%s"]` selector).
      */
     id: string;
     /** Display name shown in theme pickers. */

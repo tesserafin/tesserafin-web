@@ -4,7 +4,11 @@
     margin-bottom: 0 !important;
     font-family: inherit;
     font-weight: inherit;
+    color: inherit;
     padding: 0.4em 0.25em;
+    background: var(--rf-color-field);
+    border: 0.16em solid var(--rf-color-field);
+    border-radius: var(--rf-shape-radius-sm);
 
     /* must the 16px or larger to prevent iOS page zoom on focus */
     font-size: 110%;
@@ -14,6 +18,10 @@
     outline: none !important;
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     width: 100%;
+}
+
+.emby-input:focus {
+    border-color: var(--rf-color-primary);
 }
 
 .emby-input[type=color] {
@@ -61,6 +69,11 @@
 .inputLabel {
     display: inline-block;
     margin-bottom: 0.25em;
+    color: var(--rf-color-text-muted);
+}
+
+.inputLabelFocused {
+    color: var(--rf-color-primary);
 }
 
 .emby-input + .fieldDescription {

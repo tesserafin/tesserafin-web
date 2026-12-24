@@ -53,7 +53,7 @@
     margin: 0;
     overflow: hidden;
     border: 0.14em solid currentcolor;
-    border-radius: 0.14em;
+    border-radius: min(var(--rf-shape-radius-sm), 0.4em);
     z-index: 2;
     display: flex;
     align-items: center;
@@ -62,7 +62,7 @@
 
 .checkboxIcon {
     font-size: 1.6em;
-    color: #fff;
+    color: var(--rf-color-on-primary);
 }
 
 .checkboxIcon-checked,
@@ -70,18 +70,29 @@
     display: none;
 }
 
+.emby-checkbox[disabled] + span + .checkboxOutline {
+    opacity: 0.5;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    border-color: var(--rf-color-primary);
+    background-color: var(--rf-color-primary);
+}
+
+.emby-checkbox:focus + span + .checkboxOutline {
+    border-color: var(--rf-color-text);
+}
+
+.emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+    border-color: var(--rf-color-primary);
+}
+
 .emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
-    /* background color set by theme */
     display: flex !important;
 }
 
 .emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-unchecked {
-    /* background color set by theme */
     display: none !important;
-}
-
-.emby-checkbox:checked[disabled] + span + .checkboxOutline > .checkboxIcon {
-    background-color: rgba(0, 0, 0, 0.26);
 }
 
 .checkboxLabel {
@@ -116,6 +127,7 @@
 
 .checkboxListLabel {
     margin-bottom: 0.25em;
+    color: var(--rf-color-text-muted);
 }
 
 @keyframes repaintChrome {

@@ -42,6 +42,7 @@ import './scripts/screensavermanager';
 
 // Import site styles
 import './themes/official';
+import './ui/tokens/derived.css';
 import './styles/fonts.scss';
 import './styles/fonts.noto.scss';
 import './styles/site.scss';

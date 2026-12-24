@@ -5,7 +5,7 @@
     background: transparent;
     user-select: none;
     outline: 0;
-    color: #00a4dc;
+    color: var(--rf-color-primary);
     align-self: center;
     z-index: 1;
     cursor: pointer;
@@ -58,7 +58,7 @@
     height: 1.08em;
     box-sizing: border-box;
     border-radius: 50%;
-    background: #00a4dc;
+    background: var(--rf-color-primary);
     border: none;
     transition: 0.2s;
     pointer-events: none;
@@ -78,7 +78,7 @@
     height: 1.08em;
     box-sizing: border-box;
     border-radius: 50%;
-    background: #00a4dc;
+    background: var(--rf-color-primary);
     background-image: none;
     border: none;
     transition: 0.2s;
@@ -98,7 +98,7 @@
     height: 1.4em;
     box-sizing: border-box;
     border-radius: 50%;
-    background: #00a4dc;
+    background: var(--rf-color-primary);
     border: none;
     transform: scale(0.771429);
     transition: 0.2s;
@@ -149,7 +149,8 @@
 }
 
 .mdl-slider-background-flex {
-    background: rgba(255, 255, 255, 0.3);
+    /* The text around it: light on the player, the theme's own on a page. */
+    background: color-mix(in srgb, currentcolor 30%, transparent);
     height: 0.2em;
     margin-top: -0.1em;
     width: 100%;
@@ -179,7 +180,7 @@
     width: 0;
     top: 0;
     bottom: 0;
-    background-color: #00a4dc;
+    background-color: var(--rf-color-primary);
 
     [dir="ltr"] & {
         left: 0;
@@ -196,8 +197,7 @@
 
 .mdl-slider-background-upper {
     /* transition: left 0.18s cubic-bezier(0.4, 0, 0.2, 1), width 0.18s cubic-bezier(0.4, 0, 0.2, 1); */
-    background: #666;
-    background: rgba(255, 255, 255, 0.4);
+    background: color-mix(in srgb, currentcolor 40%, transparent);
     position: absolute;
     left: 0;
     width: 0;
@@ -217,8 +217,10 @@
     top: 0;
     left: 0;
     transform: translate3d(-50%, -120%, 0);
-    background: #282828;
-    color: #fff;
+    background: var(--rf-color-surface-raised);
+    color: var(--rf-color-text);
+    border-radius: var(--rf-shape-radius-sm);
+    box-shadow: var(--rf-elevation-level2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -260,9 +262,9 @@
 }
 
 .sliderMarker.unwatched {
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: color-mix(in srgb, currentcolor 30%, transparent);
 }
 
 .sliderMarker.watched {
-    background-color: #00a4dc;
+    background-color: var(--rf-color-primary);
 }

@@ -62,8 +62,8 @@
 .listItem-border {
     margin: 0;
     padding: 0;
+    border: solid var(--rf-color-divider);
     border-width: 0 0 0.1em 0;
-    border-style: solid;
     border-radius: 0;
 }
 
@@ -170,8 +170,8 @@
 }
 
 .listItemImageButton:hover {
-    color: #00a4dc;
-    background: rgba(0, 164, 220, 0.2);
+    color: var(--rf-color-primary);
+    background: var(--rf-state-selected);
     transform: scale(1.2, 1.2);
 }
 
@@ -242,8 +242,8 @@
 }
 
 .listItemIcon:not(.listItemIcon-transparent) {
-    background-color: #00a4dc;
-    color: #fff;
+    background-color: var(--rf-color-primary);
+    color: var(--rf-color-on-primary);
     padding: 0.5em;
     border-radius: 100em;
 
@@ -263,8 +263,17 @@
     right: 0;
 }
 
+.listItem .secondary {
+    color: var(--rf-color-text-muted);
+}
+
+.listItem:hover {
+    background-color: var(--rf-state-hover);
+}
+
 .listItem:focus {
-    border-radius: 0.2em;
+    background-color: var(--rf-state-focus);
+    border-radius: var(--rf-shape-radius-sm);
 }
 
 .listItem:focus .secondary {
@@ -281,6 +290,12 @@
 
 .paperList {
     margin: 0.5em auto;
+    background-color: var(--rf-color-surface);
+    border-radius: var(--rf-shape-radius-md);
+}
+
+.paperListLabel {
+    color: var(--rf-color-text-muted);
 }
 
 .listGroupHeader-first {

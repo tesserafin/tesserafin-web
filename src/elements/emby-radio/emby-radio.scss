@@ -60,16 +60,17 @@
     }
 }
 
+.mdl-radio__button:checked + .mdl-radio__circles {
+    color: var(--rf-color-primary);
+}
+
 .mdl-radio__button:disabled + .mdl-radio__circles {
+    color: var(--rf-color-text-disabled);
     cursor: auto;
 }
 
-.mdl-radio__button:disabled + .mdl-radio__circles .mdl-radio__outer-circle {
-    color: rgba(0, 0, 0, 0.26);
-}
-
-.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle {
-    color: #00a4dc;
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles {
+    color: var(--rf-color-primary);
 }
 
 .mdl-radio__inner-circle {
@@ -83,14 +84,6 @@
     transform: scale(1);
 }
 
-.mdl-radio__button:disabled + .mdl-radio__circles .mdl-radio__inner-circle {
-    color: rgba(0, 0, 0, 0.26);
-}
-
-.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle {
-    color: #00a4dc;
-}
-
 .mdl-radio__focus-circle {
     position: absolute;
     top: 0;
@@ -100,7 +93,7 @@
     height: 100%;
     margin: 0;
     border-radius: 50%;
-    background: #00a4dc;
+    background: var(--rf-color-primary);
     opacity: 0.26;
     transition-duration: 0.2s;
     transition-property: transform;
@@ -116,6 +109,6 @@
 }
 
 .mdl-radio__button:disabled + .mdl-radio__label {
-    color: rgba(0, 0, 0, 0.26);
+    color: var(--rf-color-text-disabled);
     cursor: auto;
 }
