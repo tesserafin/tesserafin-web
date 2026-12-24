@@ -158,20 +158,11 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
     // reason grid and shelf preview the same set of cards at the same aspect.
     /*
      * The primitives below read the presentation from context, like everywhere else in the app.
-     * Without this provider they read the APPLIED theme's — the preview then showed a draft's tokens
-     * with the live theme's cards, tabs and headings, and a recipe edit could look inert here while
-     * working after Apply. `value` is the provider's documented escape hatch for a nested,
-     * local presentation: it never repaints the document behind it.
+     * Without this provider they would read those of the theme the application shows, and a choice
+     * could look inert here while working after Apply.
      */
-    const textSlots = draft.manifest.text?.slots;
-    const context = useMemo(
-        // THEME-A2: the draft's text slots, the only layer the preview has.
-        () => ({
-            presentation,
-            text: [textSlots]
-        }),
-        [presentation, textSlots]
-    );
+    const text = draft.manifest.text?.slots;
+    const theme = useMemo(() => ({ presentation, text }), [presentation, text]);
 
     // The draft's own CSS, scoped to this preview. Not on the sign-in surface: the real sign-in
     // page is protected and never receives theme CSS, and the preview must not suggest otherwise.
@@ -197,7 +188,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
     ));
 
     return (
-        <PresentationProvider value={context}>
+        <PresentationProvider theme={theme}>
             <div
                 className={`rf-studio-preview rf-studio-preview--${profile}`}
                 style={{ ...style, maxWidth: PROFILE_WIDTH[profile] }}

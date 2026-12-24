@@ -645,6 +645,7 @@
     "LabelAccountTheme": "Thème du compte",
     "LabelLocalTheme": "Thème sur cet appareil",
     "FollowAccountTheme": "Suivre le thème du compte",
+    "FollowAppTheme": "Le même que l’application",
     "LabelTheme": "Thème",
     "LabelTime": "Heure",
     "LabelTimeLimitHours": "Limite de temps (heures)",

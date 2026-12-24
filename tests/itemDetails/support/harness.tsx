@@ -9,7 +9,6 @@ import { afterEach, beforeEach, expect, vi } from 'vitest';
 
 import ItemDetailsPage from '../../../src/apps/modern/features/details/components/ItemDetailsPage';
 import type { ThemePresentation } from '../../../src/themes/platform/contract';
-import { resolvePresentation } from '../../../src/themes/platform/resolvePresentation';
 import { PresentationProvider } from '../../../src/ui/presentation/PresentationContext';
 import { ITEM_DETAILS_CASES } from './cases';
 import {
@@ -42,8 +41,6 @@ export interface MountOptions {
     answers?: Answers;
     /** The theme's presentation. Without one, the page is mounted with no provider at all. */
     presentation?: ThemePresentation;
-    /** Reads the presentation from the record the application keeps in `localStorage`. */
-    fromStorage?: boolean;
 }
 
 export interface Mounted {
@@ -68,17 +65,11 @@ export async function settle(turns = 12): Promise<void> {
 
 function withPresentation(
     page: React.ReactElement,
-    { presentation, fromStorage }: MountOptions
+    { presentation }: MountOptions
 ): React.ReactElement {
-    if (!presentation && !fromStorage) return page;
+    if (!presentation) return page;
     return (
-        <PresentationProvider
-            value={
-                presentation && {
-                    presentation: resolvePresentation({ presentation })
-                }
-            }
-        >
+        <PresentationProvider theme={{ presentation }}>
             {page}
         </PresentationProvider>
     );

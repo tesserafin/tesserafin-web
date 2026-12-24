@@ -3,12 +3,12 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
 
 import { serialiseDraft, parseDraft } from '../draftFormat';
 import { createDraft } from '../draftState';
 import { getOfficialSource } from '../officialSources';
+import { appliedManifest } from '../testing/applied';
 
 import { ThemeStudio } from './ThemeStudio';
 
@@ -42,15 +42,13 @@ vi.mock('lib/globalize', async () => {
  *
  * The requirement it exists to satisfy is negative and easy to fake: "there must be no control that
  * appears functional but only changes PreviewCanvas". So the assertions here deliberately reach
- * past the preview — they check the record the LIVE renderer reads
- * (`themes/platform/localPresentation`), the exported document, and the same resolver the app uses.
+ * past the preview — they check the draft the application shows once applied, the exported
+ * document, and the same resolver the app uses.
  * A control that only moved the preview would pass none of them.
  */
 
 let container: HTMLDivElement;
 let root: Root;
-
-const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
 
 function requireSource(id: string) {
     const source = getOfficialSource(id);
@@ -128,8 +126,6 @@ function selectedOrder(): string[] {
 
 beforeEach(() => {
     window.localStorage.clear();
-    document.getElementById('tesserafin-local-theme-overlay')?.remove();
-    document.documentElement.removeAttribute('data-rf-local-theme');
     container = document.createElement('div');
     document.body.appendChild(container);
     act(() => {
@@ -194,25 +190,15 @@ describe('Theme Studio — the Home composition control is real', () => {
         toggleSection('Featured title');
 
         // Nothing applied yet: editing must not touch the live record.
-        expect(window.localStorage.getItem(APPLIED_KEY)).toBeNull();
+        expect(appliedManifest()).toBeUndefined();
 
         clickButtonLabelled('Apply to Tesserafin');
 
-        const applied = loadAppliedPresentation();
+        const applied = appliedManifest()?.presentation;
         expect(applied?.page?.home?.sections).toContain('hero');
         // And the live renderer resolves it — the same call `PresentationProvider` makes.
         const resolved = resolvePresentation({ presentation: applied ?? {} });
         expect(resolved.page.home.sections).toContain('hero');
-    });
-
-    it('clears the composition again on reset, so tokens and composition cannot disagree', () => {
-        render();
-        clickButtonLabelled('Copy Tesserafin Classic');
-        clickButtonLabelled('Apply to Tesserafin');
-        expect(window.localStorage.getItem(APPLIED_KEY)).not.toBeNull();
-
-        clickButtonLabelled('Stop using this theme');
-        expect(loadAppliedPresentation()).toBeNull();
     });
 
     it('refuses to empty the recipe, because the schema requires at least one section', () => {
@@ -365,7 +351,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         clickInItemDetailsRow('Cast and crew', 'Move Cast and crew up');
         clickButtonLabelled('Apply to Tesserafin');
 
-        const applied = loadAppliedPresentation();
+        const applied = appliedManifest()?.presentation;
         expect(applied?.page?.itemDetails?.sections).toEqual([
             'overview',
             'mediaInfo',
@@ -386,7 +372,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         clickButtonLabelled('Copy Tesserafin Glass');
         clickButtonLabelled('Apply to Tesserafin');
 
-        const applied = loadAppliedPresentation();
+        const applied = appliedManifest()?.presentation;
         expect(applied?.page?.itemDetails?.hero).toBe('immersive');
         expect(applied?.page?.itemDetails?.facts).toBe('inline');
 
@@ -405,7 +391,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         clickInItemDetailsRow('Next up', 'Move Next up up');
         clickButtonLabelled('Apply to Tesserafin');
 
-        const applied = loadAppliedPresentation();
+        const applied = appliedManifest()?.presentation;
         expect(applied?.page?.home?.backdrop).toBe('ambient');
         expect(applied?.page?.itemDetails?.backdrop).toBe('ambient');
         const resolved = resolvePresentation({ presentation: applied ?? {} });
@@ -425,7 +411,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
         toggleItemDetailsFamily('Scenes');
-        expect(window.localStorage.getItem(APPLIED_KEY)).toBeNull();
+        expect(appliedManifest()).toBeUndefined();
     });
 
     it('survives a reload of the Studio, because the draft is persisted', () => {
@@ -444,20 +430,6 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         render();
 
         expect(selectedItemDetailsOrder()).toEqual(edited);
-    });
-
-    it('restores the official recipe on reset', () => {
-        render();
-        clickButtonLabelled('Copy Tesserafin Classic');
-        clickButtonLabelled('Apply to Tesserafin');
-        expect(loadAppliedPresentation()?.page?.itemDetails).toBeDefined();
-
-        clickButtonLabelled('Stop using this theme');
-        expect(loadAppliedPresentation()).toBeNull();
-
-        // With nothing applied, the resolver hands back the platform default.
-        const resolved = resolvePresentation({ presentation: {} });
-        expect(resolved.page.itemDetails.hero).toBe('backdrop');
     });
 
     // Re-renders the whole Studio once per family: about 2 s alone, over the default 5 s on a busy machine.
@@ -510,6 +482,8 @@ describe('Theme Studio — the Item Details composition control is real', () => 
             'Move Related and collections up'
         );
         clickButtonLabelled('Apply to Tesserafin');
-        expect(loadAppliedPresentation()?.page?.itemDetails).toBeDefined();
+        expect(
+            appliedManifest()?.presentation?.page?.itemDetails
+        ).toBeDefined();
     });
 });

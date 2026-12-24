@@ -1,4 +1,5 @@
 import type { ApiClient } from 'lib/tesserafin-sdk/sessionClient';
+import { APPLIED_DRAFT } from 'themes/chosenTheme';
 import { DEFAULT_THEME_ID, getThemeEntry } from 'themes/registry';
 
 import appSettings from './appSettings';
@@ -47,12 +48,18 @@ export class AccountTheme {
         return id && getThemeEntry(id) ? id : '';
     }
 
-    get local() {
-        return this.known(appSettings.get(this.localKey, this.userId));
+    private knownHere(id?: string | null) {
+        return id === APPLIED_DRAFT ? id : this.known(id);
     }
 
-    get effective() {
-        return this.local || this.account;
+    /** This device's own choice. Without one, it follows the account. */
+    get local() {
+        return this.knownHere(appSettings.get(this.localKey, this.userId));
+    }
+
+    set local(id: string) {
+        if (id && !this.knownHere(id)) throw new Error('Unknown theme');
+        appSettings.set(this.localKey, id, this.userId);
     }
 
     beginEdit() {
@@ -108,7 +115,7 @@ export class AccountTheme {
     async save(account: string, local: string) {
         if (
             (account !== this.selection && !this.known(account)) ||
-            (local && !this.known(local))
+            (local && !this.knownHere(local))
         )
             throw new Error('Unknown theme');
         if (account !== this.selection) {
@@ -122,7 +129,6 @@ export class AccountTheme {
             ++this.revision;
             this.cache(account, '');
         }
-        if (this.local !== local)
-            appSettings.set(this.localKey, local, this.userId);
+        if (this.local !== local) this.local = local;
     }
 }

@@ -10,6 +10,8 @@ import { resolve, sep } from 'node:path';
 
 import type { Page, Request } from '@playwright/test';
 
+import { ownTheme } from '../../support/ownTheme';
+
 const DIST = resolve(__dirname, '../../../dist');
 
 /** What the production build serves itself. */
@@ -135,7 +137,7 @@ export interface ServerOptions {
     ready?: boolean;
     theme?: string;
     layout?: 'desktop' | 'mobile' | 'tv';
-    /** The presentation a theme or the Theme Studio applied. */
+    /** The presentation of a theme of their own, which every user applied here. */
     presentation?: unknown;
     /** The first table with an answer wins. What every page asks is behind them. */
     answers?: Answers[];
@@ -181,12 +183,18 @@ export class Server {
             },
             {
                 session: credentials(signedIn ? user : undefined),
-                preferences: Object.entries({
-                    [`${user.id}-appTheme`]: theme,
-                    layout,
-                    'tesserafin.themeStudio.appliedPresentation':
-                        presentation && JSON.stringify(presentation)
-                }).filter((entry): entry is [string, string] => !!entry[1])
+                preferences: [
+                    ...Object.entries({
+                        [`${user.id}-appTheme`]: theme,
+                        layout
+                    }).filter((entry): entry is [string, string] => !!entry[1]),
+                    ...(presentation
+                        ? ownTheme(
+                              presentation,
+                              server.users.map(({ id }) => id)
+                          )
+                        : [])
+                ]
             }
         );
         await page.route('**/*', async (route) => {

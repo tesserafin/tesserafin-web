@@ -100,19 +100,16 @@ it('no theme brings the recording controls to a user who may not record', async 
     }
 });
 
-it('the page follows the theme applied in the Theme Studio, less what is wrong in it', async () => {
-    localStorage.setItem(
-        'tesserafin.themeStudio.appliedPresentation',
-        JSON.stringify({
-            page: {
-                itemDetails: {
-                    hero: 42,
-                    sections: ['cast', 'mainDetailButtons', 'overview', 'cast']
-                }
+it('the page leaves out what is wrong in a theme', async () => {
+    const presentation = {
+        page: {
+            itemDetails: {
+                hero: 42,
+                sections: ['cast', 'mainDetailButtons', 'overview', 'cast']
             }
-        })
-    );
-    expect(namesOf(await pageOf('movie', { fromStorage: true }))).toEqual([
+        }
+    } as unknown as ThemePresentation;
+    expect(namesOf(await pageOf('movie', { presentation }))).toEqual([
         'nameContainer',
         'mainDetailButtons',
         'trackSelections',

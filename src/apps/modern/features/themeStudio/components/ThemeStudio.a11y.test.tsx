@@ -118,8 +118,6 @@ afterEach(() => {
         root.unmount();
     });
     container.remove();
-    document.getElementById('tesserafin-local-theme-overlay')?.remove();
-    document.documentElement.removeAttribute('data-rf-local-theme');
 });
 
 describe('Theme Studio — automated accessibility scan', () => {

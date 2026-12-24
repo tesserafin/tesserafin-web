@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import OFFICIAL_THEMES from './official';
 import {
     THEME_REGISTRY,
     getDefaultThemeEntry,
     getSelectableThemeEntries,
-    getThemeEntry
+    getThemeEntry,
+    officialTheme
 } from './registry';
 
 describe('THEME_REGISTRY', () => {
@@ -136,5 +138,29 @@ describe('getSelectableThemeEntries()', () => {
             (theme) => theme.default
         );
         expect(defaults.map((theme) => theme.id)).toEqual(['official.classic']);
+    });
+});
+
+describe('officialTheme()', () => {
+    it('gives one object per theme, so that showing it again changes nothing', () => {
+        for (const { id } of THEME_REGISTRY)
+            expect(officialTheme(id)).toBe(officialTheme(id));
+    });
+
+    it('gives the light entry of a theme its colours, in light, and its presentation', () => {
+        const light = officialTheme('official.glass.light');
+        expect(light).toMatchObject({ id: 'official.glass', mode: 'light' });
+        expect(light.presentation?.surface?.variant).toBe('glass');
+    });
+
+    it('stands the default theme for an id this build does not have', () => {
+        expect(officialTheme('not.a-theme')).toBe(officialTheme());
+        expect(officialTheme().id).toBe('official.classic');
+    });
+
+    it('offers every theme that was built, and only those', () => {
+        expect(
+            new Set(THEME_REGISTRY.map(({ id }) => officialTheme(id).id))
+        ).toEqual(new Set(OFFICIAL_THEMES.map(({ id }) => id)));
     });
 });

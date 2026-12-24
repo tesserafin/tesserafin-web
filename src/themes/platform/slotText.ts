@@ -4,10 +4,10 @@
  * validation messages and the recommendations live in `textSlots.ts`, which only validation and the
  * Theme Studio load.
  *
- * A call site names its slot, its default translation key and its variables. Overrides are tried in
- * order — the locally applied draft, then the active theme — each for the culture and then for its
- * language, and the first template that is valid FOR THESE VARIABLES wins. An invalid one is skipped,
- * never thrown: a hand-edited record degrades per slot and per language and never blocks start-up.
+ * A call site names its slot, its default translation key and its variables. The theme's words are
+ * tried for the culture and then for its language, and the first template that is valid FOR THESE
+ * VARIABLES wins. An invalid one is skipped, never thrown: a hand-edited record degrades per slot and
+ * per language and never blocks start-up.
  */
 
 import type { ThemeTextSlots } from './contract';
@@ -69,11 +69,11 @@ export function fillTemplate(
 }
 
 /**
- * The first valid override for `slot`, from `layers` in order, for `culture` and then its language.
- * `undefined` when no layer has one: the caller then uses the application's translation.
+ * The first valid words of the theme for `slot`, for `culture` and then its language. `undefined`
+ * when it has none: the caller then uses the application's translation.
  */
 export function resolveOverride(
-    layers: readonly (ThemeTextSlots | null | undefined)[],
+    slots: ThemeTextSlots | undefined,
     slot: string,
     culture: string,
     variables: Readonly<Record<string, string>>,
@@ -81,13 +81,11 @@ export function resolveOverride(
 ): SlotText | undefined {
     const language = culture.split('-')[0];
     const locales = language === culture ? [culture] : [culture, language];
-    for (const layer of layers) {
-        const entry = layer?.[slot];
-        if (!entry || typeof entry !== 'object') continue;
-        for (const locale of locales) {
-            const text = fillTemplate(entry[locale], variables, kind);
-            if (text !== null) return { text, lang: locale };
-        }
+    const entry = slots?.[slot];
+    if (!entry || typeof entry !== 'object') return undefined;
+    for (const locale of locales) {
+        const text = fillTemplate(entry[locale], variables, kind);
+        if (text !== null) return { text, lang: locale };
     }
     return undefined;
 }

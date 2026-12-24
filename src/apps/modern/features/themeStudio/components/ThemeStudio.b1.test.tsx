@@ -3,8 +3,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
+
+import { appliedManifest } from '../testing/applied';
 
 import { ThemeStudio } from './ThemeStudio';
 
@@ -134,7 +135,7 @@ describe('Theme Studio — THEME-B1 header settings are real', () => {
             choose('presentation-header-shape', 'floating');
             choose('presentation-header-separator', 'hairline');
             clickButtonLabelled('Apply to Tesserafin');
-            const applied = loadAppliedPresentation();
+            const applied = appliedManifest()?.presentation;
             expect(applied?.header).toMatchObject({
                 shape: 'floating',
                 separator: 'hairline'

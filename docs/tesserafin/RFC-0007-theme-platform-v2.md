@@ -310,9 +310,8 @@ Plain CSS, at most 32 768 characters. Authors who write SCSS or Less compile it 
 `src/themes/platform/webSource.ts` is a pure function from untrusted text to insertable CSS. It is
 an **allow-list compiler, not a sanitiser**: output is rebuilt from pieces that each passed a check,
 and one failed check rejects the whole source with a line-numbered issue. It runs in the importer
-(`validateManifest`), in the Studio editor as the author types, and again in each renderer before
-insertion (`localThemeOverlay.ts`, `accountStudio.ts`, the Studio preview), so the three cannot
-disagree about what applies.
+(`validateManifest`), in the Studio editor as the author types, and again before a page shows the
+theme (`ownThemes.ts`, the Studio preview), so the three cannot disagree about what applies.
 
 | §6.1 boundary | How the compiler holds it |
 |---|---|
@@ -365,7 +364,7 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
 6. **Official themes** are packages too: a folder of `tesserafin-design/themes/` with a manifest,
    the tokens, and when they need them a `theme.css`, fonts and their licence. `npm run
    generate:tokens` turns each one into a single stylesheet of the app (`src/themes/official/`),
-   with its CSS compiled by §7.2's compiler under a scope that yields to a local or account theme.
+   with its CSS compiled by §7.2's compiler.
    Their fonts keep their own family names, because they ship with the app: any theme may use them,
    and a browser only downloads those of the text it draws. A Studio copy gets the same files and CSS
    in its own package; a copy of Classic carries no font, since Figtree is always there.
@@ -377,8 +376,19 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
    files, and a package holds sixteen. The download happens on an explicit click, beside a notice
    that Google sees the author's IP address, without cookie or referrer. This does not relax §6.1:
    applying, previewing, exporting or importing a theme makes no request.
-8. **Start-up.** An applied local theme is restored on every page load by a chunk fetched only when
-   there is one.
+
+### 7.4 One way onto the page
+
+Every theme is shown the same way, whoever made it. `themes/chosenTheme.ts` goes from what a person
+chose (on this device, then for the account, then the default) to a `ShownTheme`: an id, a mode, the
+presentation, the words and, for a theme of their own, its CSS. `themes/shownTheme.ts` holds the one
+the page shows, and the dashboard's if it has its own; `drawTheme` writes it on `<html>` as
+`data-rf-theme`, `data-rf-mode`, one attribute per choice, and one `<style>`.
+
+An official theme brings no CSS: the stylesheet of the app holds them all. Someone's own theme is
+compiled in the browser by the code that builds the official ones (`themeCss.ts`, `webSource.ts`), so
+nothing an official theme can do is out of its reach. That code is a chunk fetched only by those who
+have such a theme, or open the Studio.
 
 Signing and distribution (#117, #118) stay separate and never gate local creation, import or export.
 

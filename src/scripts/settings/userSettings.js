@@ -3,6 +3,7 @@ import { getUserQuery } from 'hooks/api/useUser';
 import { QUERY_KEY } from 'hooks/useUsers';
 import { ServerConnections } from 'lib/serverConnections';
 import { StillWatchingOptions } from 'plugins/stillWatching/constants';
+import { APPLIED_DRAFT, showChosenThemes } from 'themes/chosenTheme';
 import Events from 'utils/events';
 import { queryClient } from 'utils/query/queryClient';
 import { toBoolean } from 'utils/string';
@@ -78,25 +79,6 @@ const defaultComicsPlayerSettings = {
     pagesPerView: 1
 };
 
-/**
- * Puts a theme applied from the Theme Studio back after a page load. Its code is only fetched when
- * there is one, and never delays sign-in.
- */
-function restoreLocalTheme() {
-    let applied = null;
-    try {
-        applied = window.localStorage.getItem('tesserafin.themeStudio.applied');
-    } catch {
-        // Storage can be disabled.
-    }
-    if (!applied) return;
-    import('apps/modern/features/themeStudio/restoreAppliedTheme')
-        .then(({ restoreAppliedTheme }) => restoreAppliedTheme())
-        .catch((err) => {
-            console.warn('[themes] could not restore the local theme', err);
-        });
-}
-
 export class UserSettings {
     /**
      * Bind UserSettings instance to user.
@@ -108,8 +90,6 @@ export class UserSettings {
             clearTimeout(this.saveTimeout);
         }
 
-        this.clearStudio?.();
-        this.clearStudio = undefined;
         this.currentUserId = userId;
         this.currentApiClient = apiClient;
         this.themes = userId ? new AccountTheme(apiClient, userId) : null;
@@ -127,7 +107,7 @@ export class UserSettings {
                 userId
             })
         );
-        return Promise.all([prefs, this.refreshTheme()]).then(([result]) => {
+        return Promise.all([prefs, this.readTheme()]).then(([result]) => {
             if (
                 this.currentUserId !== userId ||
                 this.currentApiClient !== apiClient
@@ -135,6 +115,7 @@ export class UserSettings {
                 return;
             result.CustomPrefs = result.CustomPrefs || {};
             this.displayPrefs = result;
+            return this.showThemes();
         });
     }
 
@@ -501,58 +482,50 @@ export class UserSettings {
         return this.get('skin', false);
     }
 
-    /**
-     * Get or set main theme.
-     * @return {string | undefined} Main theme.
-     */
-    theme() {
-        return this.themes?.effective;
+    /** Asks the server which theme this account has. Never fails: the last known one stands. */
+    async readTheme() {
+        try {
+            await this.themes?.refresh();
+        } catch (err) {
+            console.warn(
+                '[themes] could not read the theme of the account',
+                err
+            );
+        }
+    }
+
+    /** Shows the themes this person chose. Another person's settings can be open for editing. */
+    async showThemes() {
+        if (this !== currentSettings || !this.themes) return;
+        const { local, account, studio } = this.themes;
+        await showChosenThemes({
+            local,
+            account,
+            studio,
+            dashboard: this.dashboardTheme()
+        });
     }
 
     async refreshTheme() {
-        const themes = this.themes;
-        if (!themes) return;
-        restoreLocalTheme();
-        const before = themes.effective;
-        try {
-            await themes.refresh();
-        } catch {
-            // A theme read must never prevent sign-in. Keep the last known account theme.
-        }
-        // The optional renderer may be unavailable offline. Do not block sign-in.
-        await this.renderStudio(themes).catch(() => this.clearStudio?.());
-        if (themes === this.themes && before !== themes.effective)
-            Events.trigger(this, 'change', ['appTheme']);
+        await this.readTheme();
+        await this.showThemes();
     }
 
-    async renderStudio(themes) {
-        if (this !== currentSettings || themes !== this.themes) return;
-        const studio =
-            themes.studio && !themes.local
-                ? await import('apps/modern/features/themeStudio/accountStudio')
-                : null;
-        if (themes !== this.themes) return;
-        this.clearStudio?.();
-        this.clearStudio =
-            studio && !themes.local
-                ? studio.showStudio(themes.studio)
-                : undefined;
-    }
-
+    /** Gives the account a theme made in the Theme Studio, over an official one. */
     async publishTheme(base, raw) {
-        const themes = this.themes;
-        await themes.publish(base, raw);
-        await this.renderStudio(themes);
-        if (themes === this.themes)
-            Events.trigger(this, 'change', ['appTheme']);
+        await this.themes.publish(base, raw);
+        await this.showThemes();
+    }
+
+    /** Shows the draft applied on this device, or what the account has again. */
+    async applyDraft(applied) {
+        this.themes.local = applied ? APPLIED_DRAFT : '';
+        await this.showThemes();
     }
 
     async saveThemes(account, local) {
-        const themes = this.themes;
-        await themes.saveForm(account, local);
-        await this.renderStudio(themes);
-        if (themes === this.themes)
-            Events.trigger(this, 'change', ['appTheme']);
+        await this.themes.saveForm(account, local);
+        await this.showThemes();
     }
 
     /**
@@ -906,7 +879,6 @@ export const skipForwardLength =
 export const dashboardTheme =
     currentSettings.dashboardTheme.bind(currentSettings);
 export const skin = currentSettings.skin.bind(currentSettings);
-export const theme = currentSettings.theme.bind(currentSettings);
 export const screensaver = currentSettings.screensaver.bind(currentSettings);
 export const backdropScreensaverInterval =
     currentSettings.backdropScreensaverInterval.bind(currentSettings);

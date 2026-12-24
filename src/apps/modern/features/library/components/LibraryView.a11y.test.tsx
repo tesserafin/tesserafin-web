@@ -18,6 +18,7 @@ import React, { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { officialTheme } from 'themes/registry';
 
 (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -137,9 +138,6 @@ const { default: LibraryView } = await import('./LibraryView');
 const { PresentationProvider } = await import(
     'ui/presentation/PresentationContext'
 );
-const { saveAppliedPresentation } = await import(
-    'themes/platform/localPresentationWrite'
-);
 
 let container: HTMLDivElement;
 let root: Root;
@@ -178,8 +176,9 @@ async function render(recipe?: {
     cardAspect: 'poster' | 'backdrop' | 'square';
     filters: 'inline' | 'drawer';
 }) {
-    if (recipe) saveAppliedPresentation({ page: { library: recipe } });
-
+    const theme = recipe
+        ? { presentation: { page: { library: recipe } } }
+        : officialTheme('official.classic');
     const client = new QueryClient({
         defaultOptions: { queries: { retry: false, gcTime: 0 } }
     });
@@ -191,7 +190,7 @@ async function render(recipe?: {
                         <Route
                             path='/library/:libraryId'
                             element={
-                                <PresentationProvider themeId='official.classic'>
+                                <PresentationProvider theme={theme}>
                                     <LibraryView />
                                 </PresentationProvider>
                             }

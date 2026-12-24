@@ -27,12 +27,26 @@ it('keeps an override on this device while fetching account changes', async () =
         'one',
         'tesserafin'
     );
-    expect(settings.effective).toBe('official.edition');
-    expect(new AccountTheme(api, 'one').effective).toBe('official.edition');
-    expect(new AccountTheme(api, 'two').effective).toBe('official.classic');
+    const here = new AccountTheme(api, 'one');
+    expect([here.local, here.account]).toEqual([
+        'official.edition',
+        'official.glass'
+    ]);
+    const other = new AccountTheme(api, 'two');
+    expect([other.local, other.account]).toEqual(['', 'official.classic']);
     await settings.save('official.glass', '');
-    expect(settings.effective).toBe('official.glass');
+    expect(settings.local).toBe('');
     expect(api.updateDisplayPreferences).toHaveBeenCalledTimes(1);
+});
+
+it('takes the applied draft for a choice of this device, and nothing it does not know', () => {
+    const settings = new AccountTheme(fixture(), 'one');
+    settings.local = 'draft';
+    expect(new AccountTheme(fixture(), 'one').local).toBe('draft');
+    expect(() => {
+        settings.local = 'unknown';
+    }).toThrow();
+    expect(settings.local).toBe('draft');
 });
 
 it('ignores a stale read, rejects unknown IDs and keeps the previous theme on write failure', async () => {

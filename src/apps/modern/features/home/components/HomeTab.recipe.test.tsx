@@ -3,6 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React, { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ShownTheme } from 'themes/platform/contract';
+import { officialTheme } from 'themes/registry';
 
 /**
  * The Home page-composition vertical, asserted on the REAL route component.
@@ -154,9 +156,6 @@ const { PresentationProvider } = await import(
 const { DEFAULT_PRESENTATION } = await import(
     'themes/platform/resolvePresentation'
 );
-const { saveAppliedPresentation, clearAppliedPresentation } = await import(
-    'themes/platform/localPresentationWrite'
-);
 
 let container: HTMLDivElement;
 let root: Root;
@@ -248,7 +247,7 @@ describe('Home composition — the platform default', () => {
 describe('Home composition — two shipped themes, two compositions', () => {
     it('renders Classic in the default order, with no hero', async () => {
         await render(
-            <PresentationProvider themeId='official.classic'>
+            <PresentationProvider theme={officialTheme('official.classic')}>
                 <HomeTab />
             </PresentationProvider>
         );
@@ -260,7 +259,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
 
     it('renders Glass hero-first, with libraries last', async () => {
         await render(
-            <PresentationProvider themeId='official.glass'>
+            <PresentationProvider theme={officialTheme('official.glass')}>
                 <HomeTab />
             </PresentationProvider>
         );
@@ -285,7 +284,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
             return null;
         };
         await render(
-            <PresentationProvider themeId='official.glass'>
+            <PresentationProvider theme={officialTheme('official.glass')}>
                 <Probe />
                 <HomeTab />
             </PresentationProvider>
@@ -299,7 +298,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
     it('opens Cinéma on a recent film for a new viewer without another library request', async () => {
         freshAccount = true;
         await render(
-            <PresentationProvider themeId='official.cinema'>
+            <PresentationProvider theme={officialTheme('official.cinema')}>
                 <HomeTab />
             </PresentationProvider>
         );
@@ -321,7 +320,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
 
     it('plays the Glass hero from its saved position, and says so', async () => {
         await render(
-            <PresentationProvider themeId='official.glass'>
+            <PresentationProvider theme={officialTheme('official.glass')}>
                 <HomeTab />
             </PresentationProvider>
         );
@@ -338,7 +337,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
 
     it('gives Glass its declared shelf density, through the real resolver', async () => {
         await render(
-            <PresentationProvider themeId='official.glass'>
+            <PresentationProvider theme={officialTheme('official.glass')}>
                 <HomeTab />
             </PresentationProvider>
         );
@@ -394,9 +393,14 @@ describe('Home composition — a recipe cannot change data access', () => {
     it.each(recipes)(
         'issues the same requests under "$name"',
         async ({ presentation }) => {
-            if (presentation) saveAppliedPresentation(presentation);
             await render(
-                <PresentationProvider themeId='official.classic'>
+                <PresentationProvider
+                    theme={
+                        presentation
+                            ? { presentation }
+                            : officialTheme('official.classic')
+                    }
+                >
                     <HomeTab />
                 </PresentationProvider>
             );
@@ -412,11 +416,14 @@ describe('Home composition — a recipe cannot change data access', () => {
     );
 
     it('renders only the section the recipe kept', async () => {
-        saveAppliedPresentation({
-            page: { home: { sections: ['continueWatching'] } }
-        });
         await render(
-            <PresentationProvider themeId='official.classic'>
+            <PresentationProvider
+                theme={{
+                    presentation: {
+                        page: { home: { sections: ['continueWatching'] } }
+                    }
+                }}
+            >
                 <HomeTab />
             </PresentationProvider>
         );
@@ -424,112 +431,32 @@ describe('Home composition — a recipe cannot change data access', () => {
     });
 });
 
-describe('Home composition — apply, reload, reset', () => {
-    const applied = {
-        page: {
-            home: {
-                sections: ['nextUp', 'libraries'] as const,
-                shelfDensity: 'compact' as const
+it('the page follows the theme while it is open', async () => {
+    const show = (theme: Pick<ShownTheme, 'presentation'>) =>
+        render(
+            <PresentationProvider theme={theme}>
+                <HomeTab />
+            </PresentationProvider>
+        );
+    const classic = officialTheme('official.classic');
+    await show(classic);
+    expect(headings()).toEqual(PRE_BINDING_ORDER);
+
+    await show({
+        presentation: {
+            page: {
+                home: {
+                    sections: ['nextUp', 'libraries'],
+                    shelfDensity: 'compact'
+                }
             }
         }
-    };
-
-    it('changes the live composition as soon as a draft is applied', async () => {
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(PRE_BINDING_ORDER);
-
-        // What `applyLocalThemeOverlay` does on Apply. No reload, no remount.
-        await act(async () => {
-            saveAppliedPresentation(applied);
-        });
-
-        expect(headings()).toEqual(['NextUp', 'HeaderMyMedia']);
     });
+    expect(headings()).toEqual(['NextUp', 'HeaderMyMedia']);
+    expect(
+        container.querySelector('.rf-media-shelf__scroller--compact')
+    ).not.toBeNull();
 
-    it('survives a reload, because the record is read at mount too', async () => {
-        saveAppliedPresentation(applied);
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(['NextUp', 'HeaderMyMedia']);
-        expect(
-            container.querySelector('.rf-media-shelf__scroller--compact')
-        ).not.toBeNull();
-    });
-
-    it('restores the official composition on reset', async () => {
-        saveAppliedPresentation(applied);
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(['NextUp', 'HeaderMyMedia']);
-
-        await act(async () => {
-            clearAppliedPresentation();
-        });
-
-        expect(headings()).toEqual(PRE_BINDING_ORDER);
-    });
-});
-
-describe('Home composition — a corrupted record cannot stop the page', () => {
-    const KEY = 'tesserafin.themeStudio.appliedPresentation';
-
-    it.each([
-        ['not JSON at all', '{{{'],
-        ['a JSON array', '[]'],
-        [
-            'sections as a string',
-            '{"page":{"home":{"sections":"latestMedia"}}}'
-        ],
-        ['an empty sections array', '{"page":{"home":{"sections":[]}}}'],
-        ['a shelf density of no kind', '{"page":{"home":{"shelfDensity":3}}}']
-    ])('boots and falls back with %s', async (_name, raw) => {
-        localStorage.setItem(KEY, raw);
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(PRE_BINDING_ORDER);
-    });
-
-    it('keeps the good half of a half-corrupt record', async () => {
-        // Deliberate: one bad key must not cost the other. `sections` survives, the impossible
-        // density falls back.
-        localStorage.setItem(
-            KEY,
-            '{"page":{"home":{"sections":["nextUp"],"shelfDensity":3}}}'
-        );
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(['NextUp']);
-        expect(
-            container.querySelector('.rf-media-shelf__scroller--comfortable')
-        ).not.toBeNull();
-    });
-
-    it('drops a duplicated section rather than rendering it twice', async () => {
-        localStorage.setItem(
-            KEY,
-            '{"page":{"home":{"sections":["nextUp","nextUp","libraries"]}}}'
-        );
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(['NextUp', 'HeaderMyMedia']);
-    });
+    await show(classic);
+    expect(headings()).toEqual(PRE_BINDING_ORDER);
 });

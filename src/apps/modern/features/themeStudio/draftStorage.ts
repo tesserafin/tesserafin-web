@@ -13,6 +13,7 @@
 
 import { del as idbDel, get as idbGet, set as idbSet } from 'idb-keyval';
 
+import type { ThemeMode } from 'themes/platform/contract';
 import {
     type ThemePackageFiles,
     toPackageFile
@@ -24,9 +25,6 @@ import { withOfficialFiles } from './officialFiles';
 
 const DRAFT_KEY = 'tesserafin.themeStudio.draft';
 const APPLIED_KEY = 'tesserafin.themeStudio.applied';
-const APPLIED_MODE_KEY = 'tesserafin.themeStudio.appliedMode';
-
-type AppliedMode = 'light' | 'dark';
 
 function safeStorage(): Storage | null {
     try {
@@ -137,23 +135,32 @@ export function clearDraft(): void {
     void writeFiles(DRAFT_KEY, {});
 }
 
-export const loadAppliedDraft = () => read(APPLIED_KEY);
-export const saveAppliedDraft = (draft: ThemeDraft, mode: AppliedMode) => {
-    try {
-        safeStorage()?.setItem(APPLIED_MODE_KEY, mode);
-    } catch {
-        // Full storage: `write` below reports it.
-    }
-    return write(APPLIED_KEY, draft);
-};
+/** The draft applied on this device, as `accountStudio.ts` reads it. Its files are apart. */
+export const loadAppliedDraft = (): string | null =>
+    safeStorage()?.getItem(APPLIED_KEY) ?? null;
 
-/** The mode the applied draft was applied in. */
-export const loadAppliedMode = (): AppliedMode =>
-    safeStorage()?.getItem(APPLIED_MODE_KEY) === 'light' ? 'light' : 'dark';
+/** Resolves once everything is written, to whether it could be. */
+export async function saveAppliedDraft(
+    { files, ...draft }: ThemeDraft,
+    mode: ThemeMode
+): Promise<boolean> {
+    try {
+        const storage = safeStorage();
+        if (!storage) return false;
+        // The date tells two applications apart when only the content of a file changed.
+        storage.setItem(
+            APPLIED_KEY,
+            JSON.stringify({ version: 1, draft, mode, date: Date.now() })
+        );
+    } catch {
+        return false;
+    }
+    await writeFiles(APPLIED_KEY, files ?? {});
+    return true;
+}
 
 export function clearAppliedDraft(): void {
     safeStorage()?.removeItem(APPLIED_KEY);
-    safeStorage()?.removeItem(APPLIED_MODE_KEY);
     void writeFiles(APPLIED_KEY, {});
 }
 

@@ -10,7 +10,6 @@ import { MediaShelf } from 'ui/components/MediaShelf/MediaShelf';
 import { SectionTitle } from 'ui/components/SectionTitle/SectionTitle';
 import { Tabs } from 'ui/components/Tabs/Tabs';
 import type { ThemePresentation } from 'themes/platform/contract';
-import { resolvePresentation } from 'themes/platform/resolvePresentation';
 
 import { PresentationProvider } from './PresentationContext';
 
@@ -35,17 +34,12 @@ afterEach(() => {
         root.unmount();
     });
     container.remove();
-    window.localStorage.removeItem(APPLIED_KEY);
 });
-
-const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
 
 function renderWith(presentation: ThemePresentation, node: ReactNode) {
     act(() => {
         root.render(
-            <PresentationProvider
-                value={{ presentation: resolvePresentation({ presentation }) }}
-            >
+            <PresentationProvider theme={{ presentation }}>
                 {node}
             </PresentationProvider>
         );
@@ -112,24 +106,6 @@ describe('SectionTitle', () => {
         expect(heading?.id).toBe('next-heading');
         expect(heading?.classList.contains('rf-media-shelf__title')).toBe(true);
         expect(heading?.dataset.rfTitleSize).toBe('large');
-    });
-
-    it('follows an applied Studio draft after a reload', () => {
-        // Apply writes this record; a reload is a fresh provider reading it back.
-        window.localStorage.setItem(
-            APPLIED_KEY,
-            JSON.stringify({ sectionTitle: { size: 'small' } })
-        );
-        act(() => {
-            root.render(
-                <PresentationProvider themeId='official.classic'>
-                    <SectionTitle>Next up</SectionTitle>
-                </PresentationProvider>
-            );
-        });
-        expect(container.querySelector('h2')?.dataset.rfTitleSize).toBe(
-            'small'
-        );
     });
 });
 

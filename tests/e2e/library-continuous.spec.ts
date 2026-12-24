@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { loginForm, signIn } from './support/b2';
+import { loginForm, signIn, useOwnTheme } from './support/b2';
 import { expect, test } from '../support/test';
 import {
     moviesLibraryId,
@@ -236,11 +236,11 @@ for (const { title, collection, kind, suffix } of PRESENTATIONS) {
     });
 }
 
-const SHELF_RECIPE = JSON.stringify({
+const SHELF_RECIPE = {
     page: {
         library: { layout: 'shelf', cardAspect: 'poster', filters: 'inline' }
     }
-});
+};
 
 /**
  * The shelf against the same real server, on the same library: the server's sequence across several
@@ -322,12 +322,7 @@ for (const { title, collection, kind, suffix } of SHELVES) {
         page
     }) => {
         test.setTimeout(300_000);
-        await page.addInitScript((recipe) => {
-            localStorage.setItem(
-                'tesserafin.themeStudio.appliedPresentation',
-                recipe
-            );
-        }, SHELF_RECIPE);
+        await useOwnTheme(page, SHELF_RECIPE);
         await signIn(page);
         const expected = await expectedSequence(page, collection, kind);
         test.skip(expected.ids.length <= 100, 'library not seeded');
@@ -444,12 +439,7 @@ test('real sign-out, real sign-in: the restricted account gets nothing of the fi
     page
 }) => {
     test.setTimeout(180_000);
-    await page.addInitScript((recipe) => {
-        localStorage.setItem(
-            'tesserafin.themeStudio.appliedPresentation',
-            recipe
-        );
-    }, SHELF_RECIPE);
+    await useOwnTheme(page, SHELF_RECIPE);
     await signIn(page);
     const { parentId, ids } = await expectedSequence(page, 'movies', 'Movie');
     test.skip(ids.length <= 100, 'library not seeded');
@@ -626,19 +616,11 @@ for (const layout of ['shelf', 'grid'] as const) {
         page
     }) => {
         test.setTimeout(300_000);
-        await page.addInitScript(
-            (recipe) => {
-                localStorage.setItem(
-                    'tesserafin.themeStudio.appliedPresentation',
-                    recipe
-                );
-            },
-            JSON.stringify({
-                page: {
-                    library: { layout, cardAspect: 'poster', filters: 'inline' }
-                }
-            })
-        );
+        await useOwnTheme(page, {
+            page: {
+                library: { layout, cardAspect: 'poster', filters: 'inline' }
+            }
+        });
         await signIn(page);
         const adminId = await currentUserId(page);
         const { parentId, ids } = await expectedSequence(

@@ -7,6 +7,7 @@ import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import { PresentationProvider } from '../../presentation/PresentationContext';
 
 import { Surface } from './Surface';
+import { officialTheme } from 'themes/registry';
 
 let container: HTMLDivElement;
 let root: Root;
@@ -62,7 +63,7 @@ describe('Surface', () => {
     it('takes its variant from the active theme when inside a provider', () => {
         act(() => {
             root.render(
-                <PresentationProvider themeId='official.glass'>
+                <PresentationProvider theme={officialTheme('official.glass')}>
                     <Surface>content</Surface>
                 </PresentationProvider>
             );
@@ -79,7 +80,7 @@ describe('Surface', () => {
     it('lets an explicit prop win over the theme', () => {
         act(() => {
             root.render(
-                <PresentationProvider themeId='official.glass'>
+                <PresentationProvider theme={officialTheme('official.glass')}>
                     <Surface variant='opaque'>content</Surface>
                 </PresentationProvider>
             );
@@ -94,7 +95,7 @@ describe('Surface', () => {
     it('projects the theme border and elevation choices as attributes', () => {
         act(() => {
             root.render(
-                <PresentationProvider themeId='official.glass'>
+                <PresentationProvider theme={officialTheme('official.glass')}>
                     <Surface>content</Surface>
                 </PresentationProvider>
             );

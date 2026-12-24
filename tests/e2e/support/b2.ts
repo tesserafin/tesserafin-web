@@ -1,11 +1,14 @@
 import { expect, type Page } from '@playwright/test';
 
+import { ownTheme } from '../../support/ownTheme';
+
 import {
     itemIdByTitle,
     MOVIE_TITLE,
     PASSWORD,
     signInToApi,
-    USER
+    USER,
+    withApi
 } from './server';
 
 export { adminUserId, BASE_URL, MOVIE_TITLE, PASSWORD, USER } from './server';
@@ -296,6 +299,28 @@ export async function shownTheme(page: Page): Promise<string> {
         );
         return (colour && root.dataset.rfTheme) || '';
     });
+}
+
+/**
+ * Gives whoever signs in on this page a theme of their own with this presentation, from the next
+ * document on. The last one given is the one shown.
+ */
+export async function useOwnTheme(page: Page, presentation: unknown) {
+    const users = await withApi(async ({ api }) => {
+        const answer = await api.get('/Users');
+        expect(answer.status(), 'GET /Users').toBe(200);
+        return (await answer.json()) as { Id: string }[];
+    });
+    await page.addInitScript(
+        (entries) => {
+            for (const [key, value] of entries)
+                localStorage.setItem(key, value);
+        },
+        ownTheme(
+            presentation,
+            users.map(({ Id }) => Id)
+        )
+    );
 }
 
 /**

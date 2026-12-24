@@ -36,7 +36,6 @@ import './elements/emby-button/paper-icon-button-light';
 import './components/playback/displayMirrorManager';
 import './components/playback/playerSelectionMenu';
 import './components/themeMediaPlayer';
-import './scripts/autoThemes';
 import './scripts/mouseManager';
 import './scripts/screensavermanager';
 

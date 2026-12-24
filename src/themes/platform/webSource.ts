@@ -81,9 +81,6 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
 const SCOPE_ATTRIBUTES: ReadonlySet<string> = new Set([
     'data-rf-theme',
     'data-rf-mode',
-    'data-rf-local-theme',
-    'data-rf-account-theme',
-    'data-rf-profile',
     'data-rf-reduced-motion',
     PROTECTED_ATTRIBUTE
 ]);
@@ -303,7 +300,7 @@ interface CompiledSelectors {
  * Compiles a theme's CSS for insertion under `scope`.
  *
  * @param source Untrusted CSS text.
- * @param scope A trusted selector the caller builds (see {@link localThemeScope}). Every rule is
+ * @param scope A trusted selector the caller builds (see {@link themeScope}). Every rule is
  *   nested under it; a `:root` rule compiles to the scope itself.
  */
 export function compileWebSource(
@@ -314,22 +311,12 @@ export function compileWebSource(
     return new Compiler(source, scope, families).run();
 }
 
-/** The scope of an applied local draft. `null` when the id could not be a manifest id. */
-export function localThemeScope(themeId: string): string | null {
-    if (!/^[a-z][a-z0-9-]*\.[a-z][a-z0-9-]*$/.test(themeId)) return null;
-    return `:root[data-rf-local-theme="${themeId}"]:not([${PROTECTED_ATTRIBUTE}])`;
+/** Where the CSS of a theme applies: while it is shown, outside the protected surfaces. */
+export function themeScope(id: string): string {
+    if (!/^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/.test(id))
+        throw new Error(`Not the id of a theme: ${id}`);
+    return `:root[data-rf-theme="${id}"]:not([${PROTECTED_ATTRIBUTE}])`;
 }
-
-/**
- * The scope of an official theme's own CSS. Off as soon as a local or account theme covers it: a
- * copy carries its own CSS, and the two must not add up.
- */
-export function officialThemeScope(themeId: string): string {
-    return `:root[data-rf-theme="${themeId}"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([${PROTECTED_ATTRIBUTE}])`;
-}
-
-/** The scope of the account theme, which only applies when no local draft is applied. */
-export const ACCOUNT_THEME_SCOPE = `:root[data-rf-theme]:not([data-rf-local-theme])[data-rf-account-theme]:not([${PROTECTED_ATTRIBUTE}])`;
 
 /** The scope that validation compiles against. Validation never inserts its output. */
 const VALIDATION_SCOPE = ':root[data-rf-validation]';

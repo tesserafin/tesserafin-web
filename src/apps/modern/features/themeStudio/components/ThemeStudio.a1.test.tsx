@@ -3,11 +3,11 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
 
 import { parseDraft, serialiseDraft } from '../draftFormat';
 import { loadDraft } from '../draftStorage';
+import { appliedManifest } from '../testing/applied';
 
 import { ThemeStudio } from './ThemeStudio';
 
@@ -47,8 +47,6 @@ let root: Root;
 
 beforeEach(() => {
     window.localStorage.clear();
-    document.getElementById('tesserafin-local-theme-overlay')?.remove();
-    document.documentElement.removeAttribute('data-rf-local-theme');
     container = document.createElement('div');
     document.body.appendChild(container);
     act(() => {
@@ -151,25 +149,6 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
     );
 
     it(
-        'previews the DRAFT, not the applied theme',
-        () => {
-            // The applied record asks for pills; the Classic draft being edited does not. Before
-            // THEME-A1 the preview's primitives read the applied record and showed pills anyway.
-            window.localStorage.setItem(
-                'tesserafin.themeStudio.appliedPresentation',
-                JSON.stringify({ navigation: { tabs: 'pills' } })
-            );
-            render();
-            clickButtonLabelled('Copy Tesserafin Classic');
-            choose('studio-surface', 'library');
-            expect(
-                preview()?.querySelector('[data-rf-slot="tabs"]')?.className
-            ).toContain('rf-tabs--underline');
-        },
-        FLOW_TIMEOUT
-    );
-
-    it(
         'reaches the live record on Apply, survives a reload, and round-trips on export',
         () => {
             render();
@@ -178,7 +157,7 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             choose('presentation-grid-library', 'small');
             clickButtonLabelled('Apply to Tesserafin');
 
-            const applied = loadAppliedPresentation();
+            const applied = appliedManifest()?.presentation;
             // The edited keys, and Glass's own A1 keys kept beside them.
             expect(applied?.sectionTitle).toEqual({
                 size: 'large',

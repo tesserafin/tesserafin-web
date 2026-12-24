@@ -126,8 +126,21 @@ export interface ThemeManifest {
 /** What the app has to know of a theme it ships with, besides its stylesheet. */
 export type ThemeSummary = Pick<
     ThemeManifest,
-    'id' | 'name' | 'modes' | 'presentation'
+    'id' | 'name' | 'modes' | 'presentation' | 'text'
 >;
+
+/** A theme ready to be on the page, whoever made it. */
+export interface ShownTheme {
+    /** What its rules name it by: `data-rf-theme`. */
+    id: string;
+    mode: ThemeMode;
+    presentation?: ThemePresentation;
+    text?: ThemeTextSlots;
+    /** Its stylesheet, when the application's own does not hold it. */
+    css?: string;
+    /** Gives its images and fonts back to the browser. */
+    release?: () => void;
+}
 
 /** The contract version this build of Tesserafin Web speaks. */
 export const THEME_CONTRACT_VERSION = 2 as const;

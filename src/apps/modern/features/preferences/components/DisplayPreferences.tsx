@@ -19,6 +19,7 @@ import { LayoutMode } from 'constants/layoutMode';
 import { useApi } from 'hooks/useApi';
 import { useThemes } from 'hooks/useThemes';
 import globalize from 'lib/globalize';
+import { APPLIED_DRAFT } from 'themes/chosenTheme';
 import type { Theme } from 'types/webConfig';
 
 import { useScreensavers } from '../hooks/useScreensavers';
@@ -154,6 +155,11 @@ export function DisplayPreferences({
                         <MenuItem value='account'>
                             {globalize.translate('FollowAccountTheme')}
                         </MenuItem>
+                        {values.localTheme === APPLIED_DRAFT && (
+                            <MenuItem value={APPLIED_DRAFT}>
+                                Theme Studio
+                            </MenuItem>
+                        )}
                         {themes.map(renderThemeOption)}
                     </Select>
                 </FormControl>
@@ -220,9 +226,12 @@ export function DisplayPreferences({
                         }}
                         labelId='display-settings-dashboard-theme-label'
                         onChange={onChange}
-                        value={values.dashboardTheme}
+                        value={values.dashboardTheme || 'app'}
                     >
-                        {...themes.map(renderThemeOption)}
+                        <MenuItem value='app'>
+                            {globalize.translate('FollowAppTheme')}
+                        </MenuItem>
+                        {themes.map(renderThemeOption)}
                     </Select>
                 </FormControl>
             )}

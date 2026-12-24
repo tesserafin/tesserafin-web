@@ -4,7 +4,6 @@ import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MediaShelf } from 'ui/components/MediaShelf/MediaShelf';
-import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import type { ThemeTextSlots } from 'themes/platform/contract';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 
@@ -77,21 +76,10 @@ const Probe: React.FC<{
     return <output lang={result.langAttribute}>{result.text}</output>;
 };
 
-function render(
-    node: React.ReactNode,
-    local?: ThemeTextSlots,
-    theme?: ThemeTextSlots
-) {
+function render(node: React.ReactNode, text?: ThemeTextSlots) {
     act(() => {
         root.render(
-            <PresentationProvider
-                value={{
-                    presentation: DEFAULT_PRESENTATION,
-                    text: [local, theme]
-                }}
-            >
-                {node}
-            </PresentationProvider>
+            <PresentationProvider theme={{ text }}>{node}</PresentationProvider>
         );
     });
 }
@@ -143,15 +131,6 @@ describe('useSlotText (THEME-A2 §5, §6)', () => {
         );
         expect(output()?.textContent).toBe('Upcoming');
         expect(output()?.getAttribute('lang')).toBe('en-us');
-    });
-
-    it('applies the local draft before the theme', () => {
-        render(
-            <Probe slot='home.nextUp.title' textKey='NextUp' />,
-            { 'home.nextUp.title': { fr: 'Local' } },
-            { 'home.nextUp.title': { fr: 'Thème' } }
-        );
-        expect(output()?.textContent).toBe('Local');
     });
 
     it('fills variables for an override and for the application text alike', () => {

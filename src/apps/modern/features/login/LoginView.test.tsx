@@ -3,7 +3,6 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import type { Presentation } from 'themes/platform/contract';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 
@@ -47,16 +46,9 @@ const render = (
     login?: Partial<Presentation['page']['login']>
 ) => {
     const onSignIn = vi.fn();
-    const presentation = {
-        ...DEFAULT_PRESENTATION,
-        page: {
-            ...DEFAULT_PRESENTATION.page,
-            login: { ...DEFAULT_PRESENTATION.page.login, ...login }
-        }
-    };
     act(() => {
         root.render(
-            <PresentationProvider value={{ presentation }}>
+            <PresentationProvider theme={{ presentation: { page: { login } } }}>
                 <LoginView
                     users={USERS}
                     onSignIn={onSignIn}
