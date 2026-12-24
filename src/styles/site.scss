@@ -4,37 +4,6 @@
     height: 100%;
 }
 
-@keyframes fadein {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-.splashLogo {
-    animation: fadein 0.5s;
-    width: 30%;
-    height: 30%;
-    background-image: url(assets/branding/mark.svg);
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-@media screen
-    and (min-device-width: 992px) {
-    .splashLogo {
-        background-image: url(assets/branding/logo-light.svg);
-    }
-}
-
 /* The browser's own parts: form controls, the page behind an overscroll. */
 [data-rf-mode='dark'] {
     color-scheme: dark;

@@ -1,0 +1,60 @@
+/*
+ * The splash (`index.html`). A theme can draw its own through the slots `splash` and `splash-logo`, and
+ * its exit under `[data-rf-leaving]`: the splash is there until its animations have ended.
+ */
+
+.rf-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999999;
+    display: grid;
+    place-items: center;
+    background-color: var(--rf-color-background);
+}
+
+.rf-splash__logo {
+    inline-size: min(60vw, 20rem);
+    aspect-ratio: 6;
+    background: url(assets/branding/logo-light.svg) center / contain no-repeat;
+    // For those who wait: the start is slow, not stuck.
+    animation: rf-splash-wait 1.2s ease-in-out 1.5s infinite alternate;
+
+    [data-rf-mode='light'] & {
+        background-image: url(assets/branding/logo-dark.svg);
+    }
+}
+
+.rf-splash[data-rf-leaving] {
+    pointer-events: none;
+    animation: rf-splash-leave var(--rf-motion-duration-normal) var(--rf-motion-easing-decelerate) var(--rf-motion-duration-fast) forwards;
+
+    // First, so that it is never over the text of the page.
+    .rf-splash__logo {
+        animation: rf-splash-logo-leave var(--rf-motion-duration-fast) var(--rf-motion-easing-accelerate) forwards;
+    }
+}
+
+@keyframes rf-splash-wait {
+    to {
+        opacity: 0.4;
+    }
+}
+
+@keyframes rf-splash-leave {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes rf-splash-logo-leave {
+    to {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rf-splash__logo {
+        animation: none;
+    }
+}
