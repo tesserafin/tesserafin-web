@@ -92,10 +92,13 @@ function artistLinks(item: DetailItem): ParentLink[] {
  */
 const ParentAnchor: FC<{ link: ParentLink }> = ({ link }) => (
     <Link
-        to={appRouter.getRouteUrl(
-            { Id: link.id, Type: link.type, ServerId: link.serverId },
-            { itemType: link.type, serverId: link.serverId }
-        )}
+        // `getRouteUrl` answers an address for an `href`, a router link wants the path in it.
+        to={appRouter
+            .getRouteUrl(
+                { Id: link.id, Type: link.type, ServerId: link.serverId },
+                { itemType: link.type, serverId: link.serverId }
+            )
+            .substring(1)}
         data-id={link.id}
         data-type={link.type}
         data-serverid={link.serverId}

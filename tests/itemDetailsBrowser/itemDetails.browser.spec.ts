@@ -323,6 +323,22 @@ test.describe('migrated Item Details, in a real browser', () => {
         expect(page.url()).toContain('id=episode-1');
     });
 
+    test('an episode leads back to its season, and a season to its series', async ({
+        page,
+        baseURL
+    }) => {
+        await installFixtureApi(page, baseURL as string, DIST);
+        await openDetails(page, 'episode-1');
+
+        const name = page.locator(
+            `${PAGE} [data-detail-section="nameContainer"]`
+        );
+        await name.getByRole('link', { name: 'Season 1' }).click();
+        await expect(name.locator('h1')).toHaveText('Season 1');
+        await name.getByRole('link', { name: 'Fixture Series' }).click();
+        await expect(name.locator('h1')).toHaveText('Fixture Series');
+    });
+
     /**
      * `SUSPECT` #1, fixed. A `/details` URL with no recognised parameter left the legacy route
      * showing a spinner forever, because `getPromise` threw past its own `.catch`.
