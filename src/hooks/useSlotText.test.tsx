@@ -4,7 +4,7 @@ import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MediaShelf } from 'ui/components/MediaShelf/MediaShelf';
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import type { ThemeTextSlots } from 'themes/platform/contract';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 
@@ -86,7 +86,7 @@ function render(
         root.render(
             <PresentationProvider
                 value={{
-                    presentation: PLATFORM_DEFAULT_PRESENTATION,
+                    presentation: DEFAULT_PRESENTATION,
                     text: [local, theme]
                 }}
             >

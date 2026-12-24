@@ -28,6 +28,11 @@
             "position": "start",
             "tabs": "pills"
         },
+        "header": {
+            "nav": {
+                "style": "floating"
+            }
+        },
         "sectionTitle": {
             "size": "large",
             "weight": "bold"

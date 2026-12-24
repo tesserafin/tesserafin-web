@@ -1,24 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { ITEM_DETAILS_HEROES } from 'themes/platform/contract';
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
-
 import { placeFamilies, resolveHeroLayout } from './itemDetailsRecipe';
 
 describe('placeFamilies', () => {
-    it('keeps the order of the recipe, each family once', () => {
-        expect(
-            placeFamilies(['related', 'cast', 'related', 'overview']).map(
-                ({ family }) => family
-            )
-        ).toEqual(['related', 'cast', 'overview']);
-    });
-
-    it('gives a recipe that names no family the default one', () => {
-        const { sections } = PLATFORM_DEFAULT_PRESENTATION.page.itemDetails;
-        expect(placeFamilies([]).map(({ family }) => family)).toEqual(sections);
-    });
-
     it('puts the text beside the poster, until a family takes the full width', () => {
         expect(placeFamilies(['mediaInfo', 'overview', 'cast'])).toEqual([
             { family: 'mediaInfo', column: 'hero' },
@@ -35,7 +19,12 @@ describe('placeFamilies', () => {
 
 describe('resolveHeroLayout', () => {
     it('renders the backdrop only under the backdrop and immersive treatments', () => {
-        for (const treatment of ITEM_DETAILS_HEROES) {
+        for (const treatment of [
+            'backdrop',
+            'poster',
+            'minimal',
+            'immersive'
+        ] as const) {
             const layout = resolveHeroLayout({
                 treatment,
                 itemSupportsBackdrop: true,
@@ -78,7 +67,12 @@ describe('resolveHeroLayout', () => {
     });
 
     it('lets the item outrank the theme', () => {
-        for (const treatment of ITEM_DETAILS_HEROES) {
+        for (const treatment of [
+            'backdrop',
+            'poster',
+            'minimal',
+            'immersive'
+        ] as const) {
             expect(
                 resolveHeroLayout({
                     treatment,

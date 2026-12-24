@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { NAVIGATION_SHELLS } from 'themes/platform/contract';
-
 import { isSideNavShown } from './sideNav';
 
 const everywhere = {
@@ -28,7 +26,7 @@ describe('isSideNavShown — where the destinations live (THEME-IDENTITY-1)', ()
         ['on a route without primary navigation', { isNavigationRoute: false }],
         ['when signed out', { isSignedIn: false }]
     ])('never shows the column %s', (_, override) => {
-        for (const shell of NAVIGATION_SHELLS) {
+        for (const shell of ['topbar', 'sidebar', 'rail'] as const) {
             expect(
                 isSideNavShown({ shell, ...everywhere, ...override }),
                 shell

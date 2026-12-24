@@ -4,11 +4,11 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import {
-    ITEM_DETAILS_SECTIONS,
-    type ItemDetailsSection,
-    type ThemePresentation
+import type {
+    ItemDetailsSection,
+    ThemePresentation
 } from '../../src/themes/platform/contract';
+import { DEFAULT_PRESENTATION } from '../../src/themes/platform/resolvePresentation';
 import classic from '../../tesserafin-design/themes/classic/theme.json';
 import glass from '../../tesserafin-design/themes/glass/theme.json';
 import {
@@ -21,6 +21,8 @@ import {
 } from './support/harness';
 import { calls } from './support/outside';
 
+const SECTIONS = DEFAULT_PRESENTATION.page.itemDetails.sections;
+
 const showing = (sections: ItemDetailsSection[]): ThemePresentation => ({
     page: { itemDetails: { sections } }
 });
@@ -28,11 +30,9 @@ const showing = (sections: ItemDetailsSection[]): ThemePresentation => ({
 const THEMES: Record<string, ThemePresentation> = {
     'Tesserafin Classic': classic.presentation as ThemePresentation,
     'Frosted Glass': glass.presentation as ThemePresentation,
-    'every family, backwards': showing([...ITEM_DETAILS_SECTIONS].reverse()),
+    'every family, backwards': showing([...SECTIONS].reverse()),
     'neither cast nor related': showing(
-        ITEM_DETAILS_SECTIONS.filter(
-            (family) => family !== 'cast' && family !== 'related'
-        )
+        SECTIONS.filter((family) => family !== 'cast' && family !== 'related')
     )
 };
 

@@ -136,108 +136,38 @@ was added, removed or retyped. That is what makes migration parity assertable ra
 scheme and no `//`, so `https://…`, `data:…` and `javascript:…` are unrepresentable — a theme can
 only name a file it ships. A renderer with no asset for a role uses its built-in one.
 
-### 4.6 Semantic component variants
+### 4.6 What a theme can choose
 
-`presentation.surface`, `presentation.mediaCard` and `presentation.navigation` select among
-**published** variants of the presentation primitives in `src/ui/` — the ones that already carry a
-`data-rf-slot` attribute. Each value is a closed enum.
+`presentation` holds a theme's choices about the interface: how surfaces, cards, titles, the header
+and the navigation look, and how each page is laid out. Everything a theme can choose is in one
+table, `src/themes/platform/vocabulary.ts`, with the words the Theme Studio shows for it. The
+TypeScript types, the JSON Schema a theme is checked against and the Studio's form are read from that
+table, so they cannot disagree. This document does not repeat it.
 
-A theme selects a variant. It does not supply a selector, a class name or a DOM structure. The
-reason is §6.2: the moment a theme could target `.MuiPaper-root` or an internal wrapper `<div>`, the
-generated MUI class names and the internal DOM would become public API, and no refactor of `src/ui/`
-would ever be safe again.
+The application's own choice for each of them is `DEFAULT_PRESENTATION`, in
+`resolvePresentation.ts`. A theme states only what it changes.
 
-`presentation.navigation` governs how navigation **looks** — shell form, label policy, side. It
-never governs what navigation **contains**: which destinations exist is authorization and library
-state.
+A theme names a choice. It does not supply a DOM structure, a class name or a component: the day a
+theme could target `.MuiPaper-root` or an inner `<div>`, neither could change again. Its CSS (§7)
+addresses the same published slots.
 
-The modern Web shell reads `shell` since THEME-IDENTITY-1. `topbar` keeps the destinations in the
-application bar; `sidebar` and `rail` move the same destinations into a persistent column beside the
-page, on wide screens only — below the `md` breakpoint every shell uses the menu drawer, because a
-persistent column on a phone costs the content it organises. The destinations are in exactly one
-place at any width. `labels` and `position` apply to the column. Binding `shell` corrected the
-platform default from `sidebar` to `topbar`, the bar every user had always seen: a default must
-reproduce current behaviour (the rule Home's and Item Details' defaults were corrected under), and
-a theme that wants the column — Tesserafin Classic — declares it.
+### 4.7 Page composition
 
-### 4.7 Declarative composition recipes
+`presentation.page` orders, selects and lays out what a page holds. Three rules bound it, and the
+page's tests hold each of them:
 
-`presentation.page.home`, `.library` and `.itemDetails` order and select **published** sections. The
-section vocabulary is a closed enum, so a recipe can reorder `continueWatching` before `nextUp`, or
-drop `recommendations`, but it cannot introduce a section the renderer does not implement.
+- **It never changes what is requested.** A page asks the server for the same data under every
+  theme. A section a theme leaves out is loaded and not shown; otherwise a theme would decide what
+  the client asks for.
+- **It never changes what a section holds**: neither its items, nor their order, nor their links.
+  Showing the featured title does not take it out of its shelf.
+- **It cannot name what must always be there.** The name of an item, its playback, its tracks, its
+  favourite and watched controls, its recording controls, its warnings, and the loading, empty and
+  error states are not in the vocabulary, so no theme can hide or move them.
 
-All three are now **implemented by the Web renderer**. Each moved from "defined" to "implemented"
-in the commit where its route began reading the resolved recipe, and never before — Home in #127,
-Library in #128, Item Details in #129 Step 2.
-
-#### The Item Details vocabulary
-
-`presentation.page.itemDetails` has six keys: `hero`, `backdrop`, `facts`, `controls`, `people` and `sections`.
-
-`hero` — `backdrop` | `poster` | `minimal` | `immersive` — selects an artwork **layout treatment**.
-It is not a data decision, and four things are true of it under every value: it causes no additional
-image or API request, it never overrides the reader's own backdrop setting, a `Person` and a `Book`
-never gain a backdrop, and the poster is rendered.
-
-`immersive` (THEME-IDENTITY-1) makes the backdrop the page's lead: a full-width band with the
-identity, the facts, the actions and the track selectors set over its foot, and the poster as an
-inset. It reads the backdrop `backdrop` already reads. Because its geometry is built on the band, it
-is laid out as `poster` wherever the band cannot render — no backdrop artwork, a `Person` or a
-`Book`, or the reader's details banner turned off.
-
-`facts` — `table` | `inline` — groups the people, studio and genre lists. `table` gives each list a
-labelled row; `inline` runs the values together on one line, labels kept for assistive technology.
-Neither changes which lists exist, their order, their labels or their links. The default is `table`,
-which is what the route rendered before the key existed.
-
-`controls` — `form` | `pill` — dresses the FIXED action bar and track selectors. `form` is a
-labelled form (rectangular buttons, a label column beside each selector); `pill` is a player's
-controls (a large play pill with a play glyph, outlined secondary pills, round icon toggles, and one
-row of selector chips with the label inside each). It is a presentation of the fixed region, not a
-decision about it: the same controls, order, labels, states and keyboard behaviour exist under both,
-which is what keeps it inside RFC-0007 §6.1. Default `form`.
-
-`people` — `cards` | `portraits` — draws cast and crew as poster cards or as round head-shots with
-initials standing in for a missing picture. Same people, order, names, roles and links. Default
-`cards`.
-
-`sections` orders and selects **content families**:
-
-| Token | The content family it names |
-|---|---|
-| `overview` | Descriptive prose about the item — its tagline and its synopsis |
-| `mediaInfo` | The item's factual panel: dates, birthplace, broadcast day, tags, outward reference links, and the genre/studio/crew lists |
-| `nextUp` | The next thing to play |
-| `episodes` | What the item contains — episodes, tracks, playlist entries, collection members, the further parts of a multi-part video |
-| `lyrics` | Song lyrics |
-| `moreFrom` | Other items from the same artist or the same season |
-| `cast` | The people in it, including guest appearances |
-| `schedule` | What is going to air — a channel's programme guide, a series timer's recordings, a series' upcoming broadcasts |
-| `extras` | Bonus material shipped with the item, and its music videos |
-| `chapters` | An index into the item's own timeline |
-| `related` | Other items connected to this one, and the collections it belongs to |
-
-The enum widened from five names to eleven in #129 Step 2. `overview`, `cast`, `episodes`,
-`related` and `mediaInfo` are **retained verbatim**, so every manifest that was valid before remains
-valid; widening a closed enum is backward-compatible, renaming a member is not. Two of the retained
-names are wider than they sound — `episodes` covers any contained children, `mediaInfo` covers the
-whole fact panel — and that is a cost of compatibility, paid once and documented rather than fixed
-by a rename.
-
-The **private** identifiers the Web renderer's own route uses to name its surfaces are deliberately
-not this vocabulary. They serve its style sheet and its tests; publishing them would make a Web DOM
-detail into cross-platform theme vocabulary, and every other renderer would inherit a shape it has
-no reason to have.
-
-#### What no recipe can reach
-
-There is no token for the item's identity or its required primary information, for the playback,
-resume and replay controls, for the media-source, audio, subtitle and video selectors, for the
-played/favourite/rating controls, for permission and administrator gates, for destructive and
-context-menu actions, for recording controls and editors, for required warnings, for the loading,
-empty, error and authorization states, or for keyboard and focus behaviour. These are **fixed
-regions** (§6.1). The mechanism is structural rather than advisory: the vocabulary cannot name
-them, so a recipe cannot select, hide, reorder or enable one.
+The sections of an item's page are families: `episodes` is whatever the item contains, tracks and
+collection members included, and `mediaInfo` is the whole panel of facts. A theme never sees the
+names the page uses for its own parts.
 
 ### 4.8 Lineage
 

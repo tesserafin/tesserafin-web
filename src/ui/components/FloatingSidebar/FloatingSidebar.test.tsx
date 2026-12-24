@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import { PresentationProvider } from '../../presentation/PresentationContext';
 
 import { FloatingSidebar, type FloatingSidebarItem } from './FloatingSidebar';
@@ -227,15 +227,13 @@ describe('FloatingSidebar — theme presentation (RFC-0007 §4.6)', () => {
     ];
 
     function withNavigation(
-        navigation: Partial<
-            (typeof PLATFORM_DEFAULT_PRESENTATION)['navigation']
-        >
+        navigation: Partial<(typeof DEFAULT_PRESENTATION)['navigation']>
     ) {
         return {
             presentation: {
-                ...PLATFORM_DEFAULT_PRESENTATION,
+                ...DEFAULT_PRESENTATION,
                 navigation: {
-                    ...PLATFORM_DEFAULT_PRESENTATION.navigation,
+                    ...DEFAULT_PRESENTATION.navigation,
                     ...navigation
                 }
             }

@@ -4,12 +4,12 @@ import React, { act } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { PLATFORM_DEFAULT_HEADER } from 'themes/platform/headerRecipe';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 
 import OffsetAppBar, { headerBarProps } from './OffsetAppBar';
 import { HeaderBrand } from './toolbar/HeaderBrand';
 
-const DEFAULT = PLATFORM_DEFAULT_HEADER;
+const DEFAULT = DEFAULT_PRESENTATION.header;
 
 describe('headerBarProps (THEME-B1)', () => {
     it('keeps MUI’s own path for the default recipe, identical to no recipe at all', () => {

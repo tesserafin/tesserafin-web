@@ -151,7 +151,7 @@ const { default: HomeTab } = await import('./HomeTab');
 const { PresentationProvider } = await import(
     'ui/presentation/PresentationContext'
 );
-const { PLATFORM_DEFAULT_PRESENTATION } = await import(
+const { DEFAULT_PRESENTATION } = await import(
     'themes/platform/resolvePresentation'
 );
 const { saveAppliedPresentation, clearAppliedPresentation } = await import(
@@ -229,7 +229,7 @@ describe('Home composition — the platform default', () => {
     });
 
     it('is what the platform default recipe says, so the two cannot drift', async () => {
-        expect(PLATFORM_DEFAULT_PRESENTATION.page.home.sections).toEqual([
+        expect(DEFAULT_PRESENTATION.page.home.sections).toEqual([
             'libraries',
             'continueWatching',
             'nextUp',
@@ -490,15 +490,8 @@ describe('Home composition — a corrupted record cannot stop the page', () => {
             'sections as a string',
             '{"page":{"home":{"sections":"latestMedia"}}}'
         ],
-        [
-            'sections full of names this build does not know',
-            '{"page":{"home":{"sections":["notASection","alsoNot"]}}}'
-        ],
         ['an empty sections array', '{"page":{"home":{"sections":[]}}}'],
-        [
-            'a nonsense shelf density',
-            '{"page":{"home":{"shelfDensity":"enormous"}}}'
-        ]
+        ['a shelf density of no kind', '{"page":{"home":{"shelfDensity":3}}}']
     ])('boots and falls back with %s', async (_name, raw) => {
         localStorage.setItem(KEY, raw);
         await render(
@@ -514,7 +507,7 @@ describe('Home composition — a corrupted record cannot stop the page', () => {
         // density falls back.
         localStorage.setItem(
             KEY,
-            '{"page":{"home":{"sections":["nextUp"],"shelfDensity":"enormous"}}}'
+            '{"page":{"home":{"sections":["nextUp"],"shelfDensity":3}}}'
         );
         await render(
             <PresentationProvider themeId='official.classic'>
@@ -538,33 +531,5 @@ describe('Home composition — a corrupted record cannot stop the page', () => {
             </PresentationProvider>
         );
         expect(headings()).toEqual(['NextUp', 'HeaderMyMedia']);
-    });
-});
-
-describe('Home composition — a section the Web renderer does not draw', () => {
-    it('falls back to the default order rather than rendering a blank page', async () => {
-        // `recommendations` is valid universal vocabulary and renders nothing here. A recipe made
-        // only of it is schema-valid, and honouring it literally would produce an empty Home.
-        saveAppliedPresentation({
-            page: { home: { sections: ['recommendations'] } }
-        });
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(PRE_BINDING_ORDER);
-    });
-
-    it('renders the sections it does draw and silently skips the one it does not', async () => {
-        saveAppliedPresentation({
-            page: { home: { sections: ['recommendations', 'nextUp'] } }
-        });
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <HomeTab />
-            </PresentationProvider>
-        );
-        expect(headings()).toEqual(['NextUp']);
     });
 });

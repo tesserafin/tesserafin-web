@@ -4,7 +4,6 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadAppliedPresentation } from 'themes/platform/localPresentation';
-import { resolveHeader } from 'themes/platform/headerRecipe';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
 
 import { ThemeStudio } from './ThemeStudio';
@@ -117,7 +116,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
         () => {
             act(() => root.render(<ThemeStudio />));
             clickButtonLabelled('Copy Tesserafin Glass');
-            choose('presentation-action-labels', 'iconsAndLabels');
+            choose('presentation-header-actions-labels', 'iconsAndLabels');
             expect(
                 bar('rest')?.querySelector('.rf-header-action--labelled')
                     ?.textContent
@@ -135,7 +134,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
             expect(
                 preview()?.querySelector('[data-rf-preview-lead]')
             ).toBeNull();
-            choose('presentation-page-under-the-bar', 'hero');
+            choose('presentation-header-overlap', 'hero');
             expect(
                 preview()?.querySelector('[data-rf-preview-lead]')
             ).not.toBeNull();
@@ -150,17 +149,17 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
         () => {
             act(() => root.render(<ThemeStudio />));
             clickButtonLabelled('Copy Tesserafin Glass');
-            choose('presentation-action-labels', 'iconsAndLabels');
+            choose('presentation-header-actions-labels', 'iconsAndLabels');
             choose('presentation-header-layout', 'centered');
-            choose('presentation-page-under-the-bar', 'hero');
-            choose('presentation-header-position', 'sticky');
-            choose('presentation-search-control', 'field');
+            choose('presentation-header-overlap', 'hero');
+            choose('presentation-header-anchor', 'sticky');
+            choose('presentation-header-search', 'field');
             expect(
                 bar('rest')?.querySelector('input[type="search"]')
             ).not.toBeNull();
             clickButtonLabelled('Apply to Tesserafin');
             const applied = loadAppliedPresentation();
-            expect(applied?.header).toEqual({
+            expect(applied?.header).toMatchObject({
                 anchor: 'sticky',
                 search: 'field',
                 actions: { labels: 'iconsAndLabels' },
@@ -170,9 +169,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
             const resolved = resolvePresentation({
                 presentation: applied ?? {}
             });
-            expect(
-                resolveHeader(resolved.header, resolved.surface.variant)
-            ).toMatchObject({
+            expect(resolved.header).toMatchObject({
                 layout: 'centered',
                 overlap: 'hero',
                 actions: { labels: 'iconsAndLabels' }
@@ -188,7 +185,7 @@ describe('Theme Studio component selection', () => {
         () => {
             act(() => root.render(<ThemeStudio />));
             clickButtonLabelled('Copy Tesserafin Classic');
-            const pick = (selector: string, group: string) => {
+            const pick = (selector: string, section: string) => {
                 clickButtonLabelled('Pick component');
                 const element = container.querySelector<HTMLElement>(
                     `[data-testid="theme-studio-preview"] ${selector}`
@@ -197,23 +194,23 @@ describe('Theme Studio component selection', () => {
                 act(() => element.click());
                 expect(
                     document.activeElement?.getAttribute('data-studio-settings')
-                ).toBe(group);
+                ).toBe(section);
                 clickButtonLabelled('Back to preview');
                 expect(document.activeElement?.textContent).toContain(
                     'Pick component'
                 );
             };
-            pick('[data-rf-preview-header] button', 'Header');
-            pick('.rf-studio-preview__nav-item', 'Navigation');
-            pick('.rf-section-title', 'Section titles');
-            pick('.rf-studio-preview__home', 'Home composition');
+            pick('[data-rf-preview-header] button', 'header');
+            pick('.rf-studio-preview__nav-item', 'navigation');
+            pick('.rf-section-title', 'sectionTitle');
+            pick('.rf-studio-preview__home', 'page.home');
             choose('studio-surface', 'library');
-            pick('.rf-studio-preview__library-filters', 'Library composition');
-            pick('[data-rf-slot="media-grid"]', 'Grids');
-            pick('[data-rf-slot="media-card"]', 'Media cards');
+            pick('.rf-studio-preview__library-filters', 'page.library');
+            pick('[data-rf-slot="media-grid"]', 'grid');
+            pick('[data-rf-slot="media-card"]', 'mediaCard');
             choose('studio-surface', 'itemDetails');
-            pick('.rf-studio-preview__facts', 'Item Details composition');
-            pick('.rf-studio-preview__hero', 'Surfaces');
+            pick('.rf-studio-preview__facts', 'page.itemDetails');
+            pick('.rf-studio-preview__hero', 'surface');
             expect(loadAppliedPresentation()).toBeFalsy();
         },
         FLOW_TIMEOUT

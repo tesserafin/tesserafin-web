@@ -5,24 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The ratchet behind `docs/tesserafin/presentation-boundary.md`.
+ * Keeps the pages a theme can shape free of what a theme must never have to target: old card markup,
+ * generated class names, HTML built as text.
  *
- * The inventory document is only worth writing if it cannot quietly go stale, and the way it goes
- * stale is that a modern route regains an inherited dependency nobody notices. So this test reads
- * each route slice's own source and asserts the prohibited dependencies it declares against a
- * RECORDED BASELINE.
- *
- * Two directions, both deliberate:
- *
- *   - a route that gains a prohibited dependency fails, because the found set must be a subset of
- *     the baseline;
- *   - a baseline entry that no longer occurs ALSO fails, so the baseline can only shrink and cannot
- *     accumulate stale permissions. Removing a dependency is a two-line change here, which is the
- *     right cost; leaving a lie in the document is free, which is the wrong one.
- *
- * The Home vertical has an empty baseline and must keep it. That is the claim the page-composition
- * work rests on: a theme composes Home through published `src/ui` primitives and the resolved
- * recipe, and there is no legacy selector or generated MUI class it could target instead.
+ * Each slice has a recorded baseline, and both directions fail: a slice that gains such a dependency,
+ * and an entry that no longer occurs. The baseline can only shrink.
  *
  * ## Why this scans a SLICE and not a transitive closure
  *
@@ -42,8 +29,7 @@ import { describe, expect, it } from 'vitest';
  * depend on a legacy presentation mechanism? So the scan is the slice's own source files and their
  * DIRECT import specifiers. Regaining a prohibited dependency means writing that import inside the
  * slice, which is exactly the event this must catch. Bundle-graph reachability is a separate
- * concern with a separate gate (`verify:delivery-budget`), and the inventory document says so rather
- * than implying this test covers it.
+ * concern with a separate gate (`verify:delivery-budget`).
  */
 
 /*
@@ -63,10 +49,8 @@ const SRC = resolve(HERE, '../../src');
  *
  * Each is on this list because it would leak into the THEME CONTRACT if a route relied on it — a
  * theme would end up having to target a Jellyfin class, an undocumented DOM shape or a generated
- * MUI class name to shape that route. Inherited dependencies that cannot leak that way (the app
- * shell's `components/Page`) are recorded in the inventory document and deliberately NOT here: they
- * are not theming surfaces, and widening this list to cover them would turn a bounded gate into
- * whole-application modernisation.
+ * MUI class name to shape that route. Inherited dependencies that cannot leak that way, such as the
+ * shell's `components/Page`, are deliberately NOT here.
  */
 const PROHIBITED: readonly {
     id: string;
@@ -186,12 +170,7 @@ function scanSlice(directory: string): string[] {
     return [...found].sort();
 }
 
-/**
- * The recorded state of the boundary, one entry per modern route family.
- *
- * These are the exact findings `docs/tesserafin/presentation-boundary.md` reports. When one
- * changes, both change together — that is the whole point of keeping the inventory next to a test.
- */
+/** The recorded state of the boundary, one entry per modern route family. */
 const BASELINE: Readonly<Record<string, readonly string[]>> = {
     // The bound page-composition vertical. Empty, and it must stay empty: this is the claim that
     // a theme can compose Home entirely through published `src/ui` primitives.

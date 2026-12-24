@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import { PresentationProvider } from '../../presentation/PresentationContext';
 
 import { Surface } from './Surface';
@@ -39,7 +39,7 @@ describe('Surface', () => {
 
     /**
      * The no-prop, no-provider variant is now the PLATFORM DEFAULT rather than a literal baked into
-     * the component (RFC-0007 §4.6). Asserted against `PLATFORM_DEFAULT_PRESENTATION` rather than
+     * the component (RFC-0007 §4.6). Asserted against `DEFAULT_PRESENTATION` rather than
      * against `'opaque'`, so this test states the rule — "the default comes from the platform
      * default" — instead of restating today's value and having to be edited when it changes.
      *
@@ -55,7 +55,7 @@ describe('Surface', () => {
 
         const surface = container.querySelector('[data-rf-slot="surface"]');
         expect(surface?.className).toContain(
-            `rf-surface--${PLATFORM_DEFAULT_PRESENTATION.surface.variant}`
+            `rf-surface--${DEFAULT_PRESENTATION.surface.variant}`
         );
     });
 

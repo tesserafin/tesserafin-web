@@ -2,7 +2,7 @@ import React, { type FC } from 'react';
 
 import { MediaCard, MediaGrid } from 'ui';
 
-import type { ItemDetailsPeople } from 'themes/platform/contract';
+import type { ItemDetailsRecipe } from 'themes/platform/contract';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 
@@ -10,7 +10,7 @@ interface PeopleGridProps {
     people: DetailItem[];
     serverId?: string;
     /** `presentation.page.itemDetails.people`. */
-    layout?: ItemDetailsPeople;
+    layout?: ItemDetailsRecipe['people'];
 }
 
 /** Up to two initials, by code point — a portrait with no picture still names its person. */

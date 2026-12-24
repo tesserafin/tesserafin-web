@@ -18,12 +18,12 @@ test('pick a preview component, edit, return and undo without applying', async (
     await expect(card).toHaveAttribute('data-studio-highlight', '');
     await card.click();
     await expect(
-        page.locator('[data-studio-settings="Media cards"]')
+        page.locator('[data-studio-settings="mediaCard"]')
     ).toBeFocused();
     await expect(button('Undo')).toBeDisabled();
     await page
         .locator(
-            '[role="combobox"][aria-labelledby~="presentation-title-placement"]'
+            '[role="combobox"][aria-labelledby~="presentation-media-card-title-placement"]'
         )
         .click();
     await page.locator('[role="option"][data-value="overlay"]').click();
@@ -37,7 +37,7 @@ test('pick a preview component, edit, return and undo without applying', async (
     await page.keyboard.press('Escape');
     await expect(picker).toBeFocused();
     await page.getByLabel('Go to settings').selectOption({ label: 'Header' });
-    await expect(page.locator('[data-studio-settings="Header"]')).toBeFocused();
+    await expect(page.locator('[data-studio-settings="header"]')).toBeFocused();
     await button('Back to preview').click();
     await expect(picker).toBeInViewport();
 });

@@ -120,8 +120,8 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             render();
             clickButtonLabelled('Copy Tesserafin Classic');
 
-            choose('presentation-title-size', 'small');
-            choose('presentation-title-lines', '3');
+            choose('presentation-section-title-size', 'small');
+            choose('presentation-media-card-title-lines', '3');
             // Home: the shelves' headings and cards.
             expect(
                 preview()
@@ -133,13 +133,13 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
                     ?.className
             ).toContain('rf-media-card--title-3');
 
-            choose('presentation-tabs', 'pills');
+            choose('presentation-navigation-tabs', 'pills');
             choose('studio-surface', 'library');
             expect(
                 preview()?.querySelector('[data-rf-slot="tabs"]')?.className
             ).toContain('rf-tabs--pills');
 
-            choose('presentation-people-grid', 'large');
+            choose('presentation-grid-people', 'large');
             choose('studio-surface', 'itemDetails');
             expect(
                 preview()
@@ -174,8 +174,8 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
         () => {
             render();
             clickButtonLabelled('Copy Tesserafin Glass');
-            choose('presentation-title-alignment', 'center');
-            choose('presentation-library-grid', 'small');
+            choose('presentation-section-title-align', 'center');
+            choose('presentation-grid-library', 'small');
             clickButtonLabelled('Apply to Tesserafin');
 
             const applied = loadAppliedPresentation();
@@ -200,9 +200,9 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             });
             render();
             const combobox = container.querySelector(
-                '[role="combobox"][aria-labelledby~="presentation-title-alignment"]'
+                '[role="combobox"][aria-labelledby~="presentation-section-title-align"]'
             );
-            expect(combobox?.textContent).toBe('center');
+            expect(combobox?.textContent).toBe('Centre');
 
             const stored = loadDraft();
             if (!stored) throw new Error('the draft must be persisted');

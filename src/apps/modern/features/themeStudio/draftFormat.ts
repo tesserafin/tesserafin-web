@@ -12,12 +12,12 @@
  * touching the theme contract, and the contract can go to v3 without invalidating every saved draft.
  */
 
+import type { ThemeManifest } from 'themes/platform/contract';
 import {
-    type ThemeManifest,
     type ThemeValidationIssue,
     assertNoExecutableSurface,
     validateManifest
-} from 'themes/platform';
+} from 'themes/platform/validateManifest';
 import {
     type ThemePackageFile,
     type ThemePackageFiles,

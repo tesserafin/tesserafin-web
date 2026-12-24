@@ -10,7 +10,7 @@ import OffsetAppBar from 'components/OffsetAppBar';
 import ThemeCss from 'components/ThemeCss';
 import { useApi } from 'hooks/useApi';
 import { useHeaderLead } from 'components/toolbar/headerLead';
-import { effectiveHeader, resolveHeader } from 'themes/platform/headerRecipe';
+import { effectiveHeader } from 'themes/platform/headerRecipe';
 import { usePresentation } from 'ui';
 
 import AppSideNav from './components/AppSideNav/AppSideNav';
@@ -28,8 +28,7 @@ import './surfaceMaterial.scss';
 export const Component = () => {
     const [isDrawerActive, setIsDrawerActive] = useState(false);
     const [appBarHeight, setAppBarHeight] = useState(48);
-    const presentation = usePresentation();
-    const navigationShell = presentation.navigation.shell;
+    const { header, navigation } = usePresentation();
     const { user } = useApi();
     const location = useLocation();
     const mainRef = useRef<HTMLElement>(null);
@@ -45,16 +44,12 @@ export const Component = () => {
      * them, and nowhere else. Narrower than `md` the drawer serves every shell.
      */
     const sideNav = isSideNavShown({
-        shell: navigationShell,
+        shell: navigation.shell,
         isMediumScreen,
         isNavigationRoute: isDrawerPath(location.pathname),
         isSignedIn: Boolean(user)
     });
 
-    const header = resolveHeader(
-        presentation.header,
-        presentation.surface.variant
-    );
     // THEME-B2 `overlap: hero`: the recipe asks, the page must declare a lead image, and a compact
     // window always keeps the spacer.
     const hasLead = useHeaderLead();

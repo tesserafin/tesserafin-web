@@ -1,9 +1,8 @@
 /** How the Item Details page follows the theme: the order of its sections, and its artwork. */
 import type {
-    ItemDetailsHero,
+    ItemDetailsRecipe,
     ItemDetailsSection
 } from 'themes/platform/contract';
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 
 import type { DetailSectionColumn } from '../constants/sections';
 
@@ -18,16 +17,12 @@ export interface FamilyPlace {
     column: DetailSectionColumn;
 }
 
-/** The families to show, in order, each in its column. A recipe that names none gets the default. */
+/** The families to show, in order, each in its column. */
 export function placeFamilies(
     sections: readonly ItemDetailsSection[]
 ): FamilyPlace[] {
-    const families = sections.length
-        ? new Set(sections)
-        : PLATFORM_DEFAULT_PRESENTATION.page.itemDetails.sections;
-
     let besideThePoster = true;
-    return [...families].map((family) => {
+    return sections.map((family) => {
         besideThePoster &&= BESIDE_THE_POSTER.has(family);
         return { family, column: besideThePoster ? 'hero' : 'full' };
     });
@@ -35,7 +30,7 @@ export function placeFamilies(
 
 /** What is drawn around the poster, which is always there. */
 export interface HeroLayout {
-    treatment: ItemDetailsHero;
+    treatment: ItemDetailsRecipe['hero'];
     backdrop: boolean;
     logo: boolean;
 }
@@ -50,7 +45,7 @@ export function resolveHeroLayout({
     userWantsBackdrop,
     itemHasBackdropImage = true
 }: {
-    treatment: ItemDetailsHero;
+    treatment: ItemDetailsRecipe['hero'];
     itemSupportsBackdrop: boolean;
     userWantsBackdrop: boolean;
     itemHasBackdropImage?: boolean;

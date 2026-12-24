@@ -10,29 +10,22 @@ import React, {
     type ReactNode
 } from 'react';
 
+import { SECTIONS } from '../sections';
 import type { PreviewSurface } from './PreviewCanvas';
 
-// Only Studio-owned markup and published component slots. The nearest match wins
-// so a card inside a grid opens card settings, while the gap opens grid settings.
-const targets = {
-    Header: '[data-rf-preview-header]',
-    Navigation: '.rf-studio-preview__nav, [data-rf-slot="tabs"]',
-    'Media cards': '[data-rf-slot="media-card"]',
-    'Section titles': '.rf-section-title',
-    Grids: '[data-rf-slot="media-grid"]',
-    Surfaces: '.rf-studio-preview__hero',
-    'Home composition': '.rf-studio-preview__home',
-    'Library composition': '[data-rf-library-layout]',
-    'Item Details composition': '.rf-studio-preview__detail',
-    'Sign-in page': '[data-rf-preview-login]'
-};
-type Group = keyof typeof targets;
-const groups = Object.keys(targets) as Group[];
-const composition: Record<PreviewSurface, Group> = {
-    home: 'Home composition',
-    library: 'Library composition',
-    itemDetails: 'Item Details composition',
-    login: 'Sign-in page'
+// What opens which part of the form. The nearest match wins, so a card inside a grid opens the
+// cards' settings, while the gap opens the grid's.
+const targets: Record<string, string> = {
+    header: '[data-rf-preview-header]',
+    navigation: '.rf-studio-preview__nav, [data-rf-slot="tabs"]',
+    mediaCard: '[data-rf-slot="media-card"]',
+    sectionTitle: '.rf-section-title',
+    grid: '[data-rf-slot="media-grid"]',
+    surface: '.rf-studio-preview__hero',
+    'page.home': '.rf-studio-preview__home',
+    'page.library': '[data-rf-library-layout]',
+    'page.itemDetails': '.rf-studio-preview__detail',
+    'page.login': '[data-rf-preview-login]'
 };
 const selector = Object.values(targets).join(', ');
 function targetOf(node: EventTarget | null) {
@@ -45,8 +38,8 @@ function reveal(node: HTMLElement) {
 }
 
 interface Inspector {
-    selected?: Group;
-    edit: (group: Group) => void;
+    selected?: string;
+    edit: (section: string) => void;
     back: () => void;
     picker: React.RefObject<HTMLButtonElement | null>;
 }
@@ -56,13 +49,13 @@ const InspectorContext = createContext<Inspector | null>(null);
 export function StudioLayout({ children }: { children: ReactNode }) {
     const layout = useRef<HTMLDivElement>(null);
     const picker = useRef<HTMLButtonElement>(null);
-    const [selected, setSelected] = useState<Group>();
-    const edit = (group: Group) => {
+    const [selected, setSelected] = useState<string>();
+    const edit = (section: string) => {
         const heading = layout.current?.querySelector<HTMLElement>(
-            `[data-studio-settings="${group}"]`
+            `[data-studio-settings="${section}"]`
         );
         if (!heading) return;
-        setSelected(group);
+        setSelected(section);
         reveal(heading);
     };
     const back = () => {
@@ -79,7 +72,7 @@ export function StudioLayout({ children }: { children: ReactNode }) {
     );
 }
 
-export function SettingsTitle({ title }: { title: Group }) {
+export function SettingsTitle({ section }: { section: string }) {
     const inspector = useContext(InspectorContext);
     return (
         <Stack
@@ -90,11 +83,11 @@ export function SettingsTitle({ title }: { title: Group }) {
                 variant='h3'
                 component='h3'
                 tabIndex={-1}
-                data-studio-settings={title}
+                data-studio-settings={section}
             >
-                {title}
+                {SECTIONS.get(section)?.label}
             </Typography>
-            {inspector?.selected === title && (
+            {inspector?.selected === section && (
                 <Button onClick={inspector.back}>Back to preview</Button>
             )}
         </Stack>
@@ -134,9 +127,9 @@ export function ComponentPicker({
     }, [picking, inspector?.picker]);
 
     if (!inspector) return children;
-    const open = (group: Group) => {
+    const open = (section: string) => {
         setPicking(false);
-        inspector.edit(group);
+        inspector.edit(section);
     };
     return (
         <Stack spacing={1}>
@@ -153,19 +146,21 @@ export function ComponentPicker({
                     className='rf-theme-studio__jump'
                     aria-label='Go to settings'
                     value=''
-                    onChange={(event) => open(event.target.value as Group)}
+                    onChange={(event) => open(event.target.value)}
                 >
                     <option disabled value=''>
                         Go to settings…
                     </option>
-                    {groups
+                    {[...SECTIONS]
                         .filter(
-                            (group) =>
-                                !group.endsWith(' composition') ||
-                                group === composition[surface]
+                            ([section]) =>
+                                !section.startsWith('page.') ||
+                                section === `page.${surface}`
                         )
-                        .map((group) => (
-                            <option key={group}>{group}</option>
+                        .map(([section, { label }]) => (
+                            <option key={section} value={section}>
+                                {label}
+                            </option>
                         ))}
                 </select>
             </Stack>
@@ -189,10 +184,10 @@ export function ComponentPicker({
                               event.preventDefault();
                               event.stopPropagation();
                               const node = targetOf(event.target);
-                              const group = groups.find((key) =>
+                              const section = Object.keys(targets).find((key) =>
                                   node?.matches(targets[key])
                               );
-                              if (group) open(group);
+                              if (section) open(section);
                           }
                         : undefined
                 }

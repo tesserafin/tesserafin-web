@@ -27,6 +27,7 @@ import {
     SortSelect,
     type SortSelectOption
 } from 'ui';
+import type { LibraryRecipe } from 'themes/platform/contract';
 
 import { useLibraryFilters } from '../api/useLibraryFilters';
 import { useLibraryStudios } from '../api/useLibraryDestinations';
@@ -46,7 +47,6 @@ import {
 } from '../constants/librarySections';
 import { useCanonicalPage } from '../hooks/useCanonicalPage';
 import type { LibraryDensity } from '../utils/density';
-import type { ResolvedLibraryRecipe } from '../utils/libraryRecipe';
 import type { ImageApiClient } from '../utils/mediaCardProps';
 import {
     clampPage,
@@ -112,7 +112,7 @@ export interface BrowseDestinationProps {
      * The resolved `presentation.page.library` recipe, handed down from `LibraryView`. Semantic
      * values only — this component has no idea which theme produced them, and no way to find out.
      */
-    recipe: ResolvedLibraryRecipe;
+    recipe: LibraryRecipe;
 }
 
 interface PagedBrowseResultsProps

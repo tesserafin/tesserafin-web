@@ -5,9 +5,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import {
     MANIFEST_THEME_IDS,
-    PLATFORM_DEFAULT_PRESENTATION,
     getManifestForThemeId
-} from 'themes/platform';
+} from 'themes/platform/manifests';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import { THEME_REGISTRY, getThemeEntry } from 'themes/registry';
 import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import {
@@ -30,7 +30,7 @@ function Probe() {
 }
 
 function read(): {
-    presentation: typeof PLATFORM_DEFAULT_PRESENTATION;
+    presentation: typeof DEFAULT_PRESENTATION;
     fallbacks: { capability: string }[];
     activatable: boolean;
 } {
@@ -93,7 +93,7 @@ describe('PresentationProvider', () => {
         });
         // A legacy preset declares no presentation, and the honest answer to "what does it declare"
         // is the platform default rather than an invented manifest.
-        expect(read().presentation).toEqual(PLATFORM_DEFAULT_PRESENTATION);
+        expect(read().presentation).toEqual(DEFAULT_PRESENTATION);
     });
 
     it('gives an unknown theme id the platform default', () => {
@@ -104,7 +104,7 @@ describe('PresentationProvider', () => {
                 </PresentationProvider>
             );
         });
-        expect(read().presentation).toEqual(PLATFORM_DEFAULT_PRESENTATION);
+        expect(read().presentation).toEqual(DEFAULT_PRESENTATION);
     });
 });
 
@@ -162,7 +162,7 @@ describe('an applied Theme Studio draft', () => {
             );
         });
         expect(read().presentation.mediaCard).toEqual(
-            PLATFORM_DEFAULT_PRESENTATION.mediaCard
+            DEFAULT_PRESENTATION.mediaCard
         );
     });
 
@@ -281,7 +281,7 @@ describe('document surface binding (#145)', () => {
             root.render(<PresentationProvider themeId='blueradiance' />);
         });
         const { variant, border, elevation, scrollbar, buttons } =
-            PLATFORM_DEFAULT_PRESENTATION.surface;
+            DEFAULT_PRESENTATION.surface;
         expect(surfaceAttributes()).toEqual({ variant, border, elevation });
         // Every surface key reaches <html>, the lot-2 keys included.
         expect(html.getAttribute('data-rf-surface-scrollbar')).toBe(scrollbar);

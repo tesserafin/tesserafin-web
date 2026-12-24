@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { PLATFORM_DEFAULT_PRESENTATION } from 'themes/platform';
+import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
 import { PresentationProvider } from '../../presentation/PresentationContext';
 
 import { MediaCard } from './MediaCard';
@@ -194,9 +194,9 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
                 <PresentationProvider
                     value={{
                         presentation: {
-                            ...PLATFORM_DEFAULT_PRESENTATION,
+                            ...DEFAULT_PRESENTATION,
                             mediaCard: {
-                                ...PLATFORM_DEFAULT_PRESENTATION.mediaCard,
+                                ...DEFAULT_PRESENTATION.mediaCard,
                                 progressStyle: 'none'
                             }
                         }
@@ -235,9 +235,9 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
                 <PresentationProvider
                     value={{
                         presentation: {
-                            ...PLATFORM_DEFAULT_PRESENTATION,
+                            ...DEFAULT_PRESENTATION,
                             mediaCard: {
-                                ...PLATFORM_DEFAULT_PRESENTATION.mediaCard,
+                                ...DEFAULT_PRESENTATION.mediaCard,
                                 imageAspect: 'backdrop'
                             }
                         }

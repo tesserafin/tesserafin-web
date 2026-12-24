@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { withVocabulary } from '../../src/themes/platform/vocabulary';
 import { validate } from '../scripts/validate-schema.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -11,8 +12,8 @@ function readJson(path: string) {
     return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-const themeSchema = readJson(
-    join(TESSERAFIN_DESIGN_DIR, 'schema', 'theme.schema.json')
+const themeSchema = withVocabulary(
+    readJson(join(TESSERAFIN_DESIGN_DIR, 'schema', 'theme.schema.json'))
 );
 const tokensSchema = readJson(
     join(TESSERAFIN_DESIGN_DIR, 'schema', 'tokens.schema.json')

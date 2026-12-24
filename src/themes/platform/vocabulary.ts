@@ -1,0 +1,442 @@
+/**
+ * Everything a theme can choose, in one table. The types, the schema a theme is checked against and
+ * the Theme Studio's form are all read from it.
+ *
+ * To add a choice: a line here, its default in `resolvePresentation.ts`, and what draws it.
+ *
+ * A choice changes how something looks, never what a viewer may reach, what is requested from the
+ * server or what a screen reader is told (RFC-0007 §6.1).
+ *
+ * Only the Studio and the validator load this file. The application imports its types.
+ */
+
+/** The values a theme may choose, with the words the Studio shows for them. */
+type Options = Readonly<Record<string | number, string>>;
+
+interface Labelled {
+    label: string;
+    /** What the label does not say: where it applies, or what still wins over it. */
+    help?: string;
+}
+
+/** One value. */
+export interface Choice<O extends Options = Options> extends Labelled {
+    type: 'choice';
+    options: O;
+}
+
+/** Several values, in an order. */
+export interface Order<O extends Options = Options> extends Labelled {
+    type: 'order';
+    options: O;
+}
+
+export interface Group<F extends Fields = Fields> extends Labelled {
+    type: 'group';
+    fields: F;
+}
+
+export type Field = Choice | Order | Group;
+
+export interface Fields {
+    readonly [key: string]: Field;
+}
+
+const choice = <const O extends Options>(
+    label: string,
+    options: O,
+    help?: string
+): Choice<O> => ({ type: 'choice', label, options, help });
+
+const order = <const O extends Options>(
+    label: string,
+    options: O,
+    help?: string
+): Order<O> => ({ type: 'order', label, options, help });
+
+const group = <F extends Fields>(
+    label: string,
+    fields: F,
+    help?: string
+): Group<F> => ({ type: 'group', label, fields, help });
+
+const HAIRLINE = { none: 'None', hairline: 'Hairline' } as const;
+
+const ELEVATION = {
+    level0: 'Flat',
+    level1: 'Low',
+    level2: 'Medium',
+    level3: 'High'
+} as const;
+
+const ASPECT = {
+    poster: 'Poster',
+    backdrop: 'Wide',
+    square: 'Square'
+} as const;
+
+/** Every outline but the rectangle is cut out of the artwork alone. */
+const SHAPE = {
+    rectangle: 'Rectangle',
+    circle: 'Circle',
+    arch: 'Arch',
+    ogee: 'Ogee arch',
+    ticket: 'Ticket',
+    scallop: 'Scallop',
+    slant: 'Slant'
+} as const;
+
+const SIZE = { small: 'Small', medium: 'Medium', large: 'Large' } as const;
+
+const DENSITY = {
+    compact: 'Compact',
+    comfortable: 'Comfortable',
+    spacious: 'Spacious'
+} as const;
+
+const BACKDROP = choice(
+    'Backdrop',
+    { none: 'Plain colour', ambient: 'Blurred artwork' },
+    'Blurred artwork is a picture the page already shows, enlarged behind it.'
+);
+
+const shelf = (label: string) =>
+    group(label, {
+        layout: choice('Layout', {
+            row: 'Row that scrolls',
+            grid: 'Grid',
+            mosaic: 'Mosaic, the first one large',
+            stagger: 'Staggered grid',
+            list: 'List'
+        }),
+        shape: choice('Card shape', {
+            theme: 'Same as other cards',
+            ...SHAPE
+        })
+    });
+
+export const VOCABULARY = group('Presentation', {
+    surface: group('Surfaces', {
+        variant: choice('Material', {
+            opaque: 'Opaque',
+            glass: 'Frosted glass'
+        }),
+        border: choice('Border', HAIRLINE),
+        elevation: choice('Shadow', ELEVATION),
+        scrollbar: choice('Scrollbars', {
+            thin: 'Thin',
+            hidden: 'Hidden',
+            native: "The system's own"
+        }),
+        buttons: choice('Buttons', {
+            rounded: 'Rounded',
+            pill: 'Pill',
+            square: 'Square'
+        })
+    }),
+
+    mediaCard: group(
+        'Media cards',
+        {
+            shape: choice(
+                'Shape',
+                SHAPE,
+                'Corners, shadow and border only apply to rectangles. The title of another shape is always below.'
+            ),
+            imageAspect: choice('Artwork', ASPECT),
+            titlePlacement: choice('Title', {
+                below: 'Below',
+                overlay: 'Over the artwork'
+            }),
+            titleLines: choice(
+                'Title length',
+                { 1: 'One line', 2: 'Two lines', 3: 'Three lines' },
+                'Search results and titles over the artwork always get two.'
+            ),
+            hoverEffect: choice('When pointed at', {
+                none: 'Nothing',
+                lift: 'Lift',
+                zoom: 'Zoom'
+            }),
+            corners: choice('Corners', {
+                none: 'Square',
+                small: 'Small',
+                medium: 'Medium',
+                large: 'Large'
+            }),
+            shadow: choice('Shadow', {
+                none: 'None',
+                level1: 'Low',
+                level2: 'Medium',
+                level3: 'High'
+            }),
+            border: choice('Border', HAIRLINE),
+            progressStyle: choice('Progress', { bar: 'Bar', none: 'Hidden' }),
+            progressPosition: choice('Progress position', {
+                bottom: 'Bottom',
+                top: 'Top'
+            }),
+            badges: choice(
+                'Watched badges',
+                { visible: 'Visible', hidden: 'Hidden' },
+                'Hidden badges are still read out by screen readers.'
+            )
+        },
+        'A page may set its own artwork or card shape below.'
+    ),
+
+    navigation: group(
+        'Navigation',
+        {
+            shell: choice(
+                'Place',
+                { topbar: 'In the header', sidebar: 'Sidebar', rail: 'Rail' },
+                'A narrow window always uses the menu.'
+            ),
+            labels: choice('Rail and sidebar labels', {
+                always: 'Always',
+                active: 'Current page only',
+                never: 'Icons only'
+            }),
+            position: choice('Side', { start: 'Start', end: 'End' }),
+            tabs: choice('Tabs in a page', {
+                underline: 'Underlined',
+                pills: 'Pills'
+            })
+        },
+        'How the navigation looks. What it lists depends on the account and its libraries.'
+    ),
+
+    header: group(
+        'Header',
+        {
+            anchor: choice('When scrolling', {
+                fixed: 'Stays, over the page',
+                sticky: 'Stays, above the page',
+                static: 'Scrolls away'
+            }),
+            search: choice('Search', { button: 'Button', field: 'Field' }),
+            density: choice('Height', DENSITY),
+            shape: choice('Shape', {
+                bar: 'Full width',
+                floating: 'Floating'
+            }),
+            material: group('Material', {
+                rest: choice('At the top of a page', {
+                    transparent: 'Transparent',
+                    surface: 'Opaque',
+                    glass: 'Frosted glass'
+                }),
+                scrolled: choice('Once scrolled', {
+                    surface: 'Opaque',
+                    glass: 'Frosted glass'
+                })
+            }),
+            separator: choice('Lower edge', {
+                none: 'None',
+                hairline: 'Hairline',
+                shadow: 'Shadow'
+            }),
+            brand: group('Brand', {
+                show: choice('Shows', {
+                    markAndName: 'Logo and name',
+                    mark: 'Logo',
+                    name: 'Name'
+                }),
+                size: choice('Size', SIZE),
+                label: choice('Name', {
+                    server: "The server's",
+                    product: 'Tesserafin'
+                })
+            }),
+            nav: group('Destinations', {
+                style: choice('Style', {
+                    plain: 'Plain',
+                    underline: 'Underlined',
+                    segmented: 'Segmented',
+                    floating: 'Floating pill'
+                })
+            }),
+            layout: choice('Destinations are', {
+                start: 'At the start',
+                centered: 'Centred'
+            }),
+            actions: group('Actions', {
+                labels: choice('Shown as', {
+                    icons: 'Icons',
+                    iconsAndLabels: 'Icons and labels'
+                })
+            }),
+            overlap: choice(
+                'Large artwork',
+                {
+                    none: 'Starts below the header',
+                    hero: 'Runs under the header'
+                },
+                'For pages that open on a large picture.'
+            )
+        },
+        'A narrow window keeps the header simple: full width, at the start, icons only.'
+    ),
+
+    sectionTitle: group('Section titles', {
+        family: choice('Typeface', {
+            inherit: 'Same as the text',
+            serif: 'Serif',
+            sans: 'Sans serif'
+        }),
+        size: choice('Size', { auto: "The page's own", ...SIZE }),
+        weight: choice('Weight', {
+            auto: "The page's own",
+            regular: 'Regular',
+            medium: 'Medium',
+            bold: 'Bold'
+        }),
+        align: choice('Alignment', { start: 'Start', center: 'Centre' }),
+        case: choice('Case', { none: 'As written', uppercase: 'Capitals' }),
+        spacing: choice('Space around', { normal: 'Normal', loose: 'Loose' })
+    }),
+
+    grid: group(
+        'Grids',
+        {
+            library: choice('Libraries', SIZE),
+            people: choice('People', SIZE),
+            episodes: choice('Episodes', SIZE),
+            chapters: choice('Chapters', SIZE)
+        },
+        "The size of the cards. A viewer's compact view still makes them smaller."
+    ),
+
+    page: group('Pages', {
+        home: group('Home', {
+            sections: order('Sections', {
+                hero: 'Featured title',
+                continueWatching: 'Continue watching',
+                nextUp: 'Next up',
+                latestMedia: 'Latest from each library',
+                libraries: 'My media'
+            }),
+            shelfDensity: choice('Space between cards', DENSITY),
+            backdrop: BACKDROP,
+            shelves: group('Shelves', {
+                continueWatching: shelf('Continue watching'),
+                nextUp: shelf('Next up'),
+                latestMedia: shelf('Latest from each library'),
+                libraries: shelf('My media')
+            })
+        }),
+        library: group('Library', {
+            layout: choice('Layout', {
+                grid: 'Grid',
+                shelf: 'Row that scrolls'
+            }),
+            cardAspect: choice('Artwork', ASPECT),
+            filters: choice('Filters', {
+                inline: 'In the page',
+                drawer: 'In a drawer'
+            })
+        }),
+        itemDetails: group(
+            'Details',
+            {
+                hero: choice(
+                    'Artwork',
+                    {
+                        backdrop: 'Banner and poster',
+                        poster: 'Poster only',
+                        minimal: 'Small poster',
+                        immersive: 'Full-width picture'
+                    },
+                    'A title without a large picture, and a viewer who turned it off, get the poster.'
+                ),
+                backdrop: BACKDROP,
+                facts: choice('Facts', {
+                    table: 'Table',
+                    inline: 'On one line'
+                }),
+                controls: choice('Buttons and tracks', {
+                    form: 'Form',
+                    pill: 'Player controls'
+                }),
+                people: choice('Cast and crew', {
+                    cards: 'Cards',
+                    portraits: 'Round portraits'
+                }),
+                sections: order('Sections', {
+                    overview: 'Overview and tagline',
+                    mediaInfo: 'Details, tags and links',
+                    nextUp: 'Next up',
+                    episodes:
+                        'Contents — episodes, tracks and collection items',
+                    lyrics: 'Lyrics',
+                    moreFrom: 'More from this artist or season',
+                    cast: 'Cast and crew',
+                    schedule: 'Schedule and programme guide',
+                    extras: 'Extras and music videos',
+                    chapters: 'Scenes',
+                    related: 'Related and collections'
+                })
+            },
+            'The name, the play button, the tracks and every warning are always there.'
+        ),
+        login: group(
+            'Sign-in',
+            {
+                layout: choice('Layout', {
+                    centered: 'Centred',
+                    panel: 'Panel',
+                    split: 'Panel at the edge'
+                }),
+                users: choice('People', {
+                    cards: 'Cards',
+                    avatars: 'Round pictures',
+                    list: 'List'
+                })
+            },
+            'Every way to sign in stays available.'
+        )
+    })
+});
+
+/** What a theme has chosen, once every choice is made. */
+export type Chosen<F> =
+    F extends Group<infer G>
+        ? { readonly [K in keyof G]: Chosen<G[K]> }
+        : F extends Order<infer O>
+          ? readonly (keyof O)[]
+          : F extends Choice<infer O>
+            ? keyof O
+            : never;
+
+/** The values of a field, as a theme writes them: a number is a number. */
+export const valuesOf = ({ options }: Choice | Order): (string | number)[] =>
+    Object.keys(options).map((key) => (/^\d+$/.test(key) ? Number(key) : key));
+
+/** The JSON Schema of a field. Closed: a key or a value that is not in the table is refused. */
+export function toSchema(field: Field): object {
+    if (field.type === 'group') {
+        return {
+            type: 'object',
+            additionalProperties: false,
+            properties: Object.fromEntries(
+                Object.entries(field.fields).map(([key, child]) => [
+                    key,
+                    toSchema(child)
+                ])
+            )
+        };
+    }
+    const value = { enum: valuesOf(field) };
+    return field.type === 'choice'
+        ? value
+        : { type: 'array', minItems: 1, uniqueItems: true, items: value };
+}
+
+/** `theme.schema.json`, which leaves the presentation out, with this table in its place. */
+export const withVocabulary = <S extends { properties: object }>(
+    schema: S
+) => ({
+    ...schema,
+    properties: { ...schema.properties, presentation: toSchema(VOCABULARY) }
+});
