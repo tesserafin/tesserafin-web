@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-
+import { expect, test } from '../../support/test';
 import { FIXTURE_PDF, HARNESS_PDF, watchOrigin } from './support/origin';
 
 /**
@@ -103,19 +102,6 @@ test.describe('PDF reader against the production build', () => {
         expect(await page.evaluate(() => window.harness.isClosed())).toBe(true);
 
         // -- nothing went wrong, and nothing left this origin ---------------
-        origin.assertClean();
-    });
-
-    test('never reaches a remote origin', async ({ page }) => {
-        const origin = watchOrigin(page);
-
-        await page.goto(HARNESS_PDF);
-        await page.waitForFunction(() => window.harnessReady === true);
-        await page.evaluate((url) => window.harness.open(url), FIXTURE_PDF);
-        await page.evaluate(() => window.harness.loadPage(1));
-        await page.evaluate(() => window.harness.close());
-
-        expect(origin.remoteRequests()).toEqual([]);
         origin.assertClean();
     });
 });

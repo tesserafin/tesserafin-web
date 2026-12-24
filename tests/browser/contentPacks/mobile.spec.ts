@@ -6,17 +6,16 @@
  * !isMediumScreen`, so a desktop viewport has no drawer at all and a "drawer destination is
  * reachable" assertion at 1440px would be asserting against something else.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
     cardTitles,
-    expect,
     formDialog,
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { MANAGER_A, clone } from './support/profiles';

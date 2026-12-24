@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { loginForm, signIn } from './support/b2';
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import {
     moviesLibraryId,
     RESTRICTED_PASSWORD,

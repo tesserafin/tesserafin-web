@@ -1,6 +1,7 @@
 /** Home → real Item Details → browser Back, against the production build. */
 import { resolve } from 'node:path';
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from '../../support/test';
 import {
     MOVIE,
     SERVER_ID,

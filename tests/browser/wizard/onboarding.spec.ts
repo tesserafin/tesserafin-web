@@ -4,10 +4,10 @@ import {
     installFixtureApi,
     type InstalledFixture
 } from '../support/setupApi';
+import { expect, test } from '../../support/test';
 import {
     addCustomPack,
     DIST,
-    expect,
     openPacksStep,
     openUserStep,
     packRows,
@@ -15,7 +15,6 @@ import {
     renamePack,
     selectPack,
     submitPacks,
-    test,
     USER_PAGE
 } from './support/harness';
 

@@ -5,7 +5,7 @@
  * application agrees it is in TV layout before it asserts anything else.
  */
 import { MODERN_TV, proveArrangementReach } from './support/arrangement';
-import { expect, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
 
 test(`the arrangement reaches ${MODERN_TV.label}`, async ({
     page,

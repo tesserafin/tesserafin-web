@@ -9,26 +9,18 @@
  * The fixture does NOT evaluate authorization. User B's absent pack is absent because B's authored
  * response does not contain it — exactly as a server that had filtered it would have answered. A
  * fixture that filtered would be proving its own filter.
- *
- * ## A note on the runtime-origin inventory
- *
- * The instrumented `test` subscribes to the fixture-provided `context`. The SECOND context created
- * here is outside that subscription, so its traffic is not in the inventory. That is not a hole in
- * the gate: user B's page reaches the same origins as user A's, and every one of them is already
- * recorded from the first context. The coverage marker for this spec is emitted regardless.
  */
 import type { BrowserContext, Page } from '@playwright/test';
 
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
     cardSubtitles,
     cardTitles,
-    expect,
     openList,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi, type FixtureProfile } from '../support/packsApi';
 import { MANAGER_A, MANAGER_B, clone } from './support/profiles';

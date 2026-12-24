@@ -1,5 +1,5 @@
 import type { Route } from '@playwright/test';
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import {
     type FormFactor,
     MEDIA_BYTES,

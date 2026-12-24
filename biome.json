@@ -305,7 +305,26 @@
             "javascript": { "globals": [] },
             "linter": { "rules": { "style": { "noCommonJs": "off" } } }
         },
-        { "includes": ["scripts/**/*.{js,mjs,ts}"], "linter": { "rules": {} } },
+        {
+            "includes": ["tests/**/*.spec.ts"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "paths": {
+                                    "@playwright/test": {
+                                        "importNames": ["test", "expect"],
+                                        "message": "Take them from tests/support/test.ts, which refuses foreign addresses."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         {
             "includes": ["src/**/*.{js,jsx,ts,tsx}"],
             "javascript": {

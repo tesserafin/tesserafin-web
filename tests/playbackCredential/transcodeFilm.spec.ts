@@ -20,8 +20,9 @@
  * tracks differ (1000 Hz French, 440 Hz English, the default). Their indices are the server's
  * (the external subtitle is listed first) and are read from it, not assumed.
  */
-import { expect, request, test, type Page } from '@playwright/test';
+import { request, type Page } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import {
     adminHeaders,

@@ -5,14 +5,13 @@
  * Everything else in this directory builds on this, so when the harness itself breaks this is the
  * spec that says so.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     cardSubtitles,
     cardTitles,
-    expect,
     openList,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { MANAGER_A, clone } from './support/profiles';

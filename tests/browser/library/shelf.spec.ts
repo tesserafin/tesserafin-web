@@ -4,7 +4,8 @@
  * and nothing about the real server's order (see docs/ux/library-browsing.md).
  */
 import { resolve } from 'node:path';
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from '../../support/test';
 import { AXE_VERSION, formatViolations, scanPage } from '../../e2e/support/axe';
 import {
     EPISODE,

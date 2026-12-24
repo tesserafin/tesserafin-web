@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-
+import { expect, test } from '../../support/test';
 import { FIXTURE_EPUB, HARNESS_EPUB, watchOrigin } from './support/origin';
 
 /**
@@ -164,23 +163,6 @@ test.describe('EPUB reader against the installed EPUB.js', () => {
             'EPUB.js constructed the page XMLSerializer'
         ).toBeGreaterThan(0);
 
-        origin.assertClean();
-    });
-
-    test('never reaches a remote origin', async ({ page }) => {
-        const origin = watchOrigin(page);
-
-        await page.goto(HARNESS_EPUB);
-        await page.waitForFunction(() => window.harnessReady === true);
-        await page.evaluate(
-            (url) => window.epubHarness.open(url),
-            FIXTURE_EPUB
-        );
-        await page.evaluate(() => window.epubHarness.render());
-        await page.evaluate(() => window.epubHarness.next());
-        await page.evaluate(() => window.epubHarness.close());
-
-        expect(origin.remoteRequests()).toEqual([]);
         origin.assertClean();
     });
 });

@@ -1,11 +1,6 @@
-import {
-    type APIRequestContext,
-    expect,
-    type Page,
-    request,
-    test
-} from '@playwright/test';
+import { type APIRequestContext, type Page, request } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { BASE_URL, PASSWORD, signIn, USER } from './support/b2';
 import { expectAuthenticatedOk, openDashboardRoute } from './support/calls';
 

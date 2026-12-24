@@ -1,4 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../../support/test';
 
 type Fixture = {
     removeTrigger: (kind: 'audio' | 'subtitles', remaining?: number) => void;

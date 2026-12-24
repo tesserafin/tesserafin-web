@@ -32,8 +32,7 @@ verbatim in `dist/`. There is no such thing as a "private" build-time variable i
 application. If a future feature appears to need one, it does not need a build-time variable —
 it needs a server endpoint.
 
-The bundle is also audited for content that does not belong in it by the existing
-`scripts/verify-runtime-origins.mjs` and `scripts/verify-no-runtime-jellyfin.mjs` gates.
+`scripts/verify-no-runtime-jellyfin.mjs` also looks for content that does not belong in the bundle.
 
 ## 2. Local `.env` files
 

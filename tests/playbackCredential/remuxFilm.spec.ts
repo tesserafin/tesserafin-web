@@ -17,8 +17,9 @@
  * keyframe every second) with a SubRip sidecar. "Remux Probe" is a `Video` of a homevideos library
  * and proves nothing about the film journey.
  */
-import { expect, request, test } from '@playwright/test';
+import { request } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import {
     adminHeaders,

@@ -11,16 +11,15 @@
  * way — so this spec also proves the browse half still works, which is the thing a heavy-handed
  * gate would break.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
     cardTitles,
-    expect,
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { ADMIN_WITHOUT_CAPABILITY, VIEWER_A, clone } from './support/profiles';

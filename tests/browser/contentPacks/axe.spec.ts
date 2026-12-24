@@ -28,15 +28,14 @@ import {
     scanPage,
     type AxeResult
 } from '../../e2e/support/axe';
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
-    expect,
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi, type FixtureProfile } from '../support/packsApi';
 import { MANAGER_A, MANAGER_EMPTY, VIEWER_A, clone } from './support/profiles';

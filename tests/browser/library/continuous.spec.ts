@@ -4,7 +4,8 @@
  * and says nothing about the real server's ordering (see docs/ux/library-browsing.md).
  */
 import { resolve } from 'node:path';
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from '../../support/test';
 import {
     MOVIE,
     SERVER_ID,

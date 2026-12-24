@@ -4,7 +4,8 @@ import {
     USER_A,
     USER_B
 } from '../support/setupApi';
-import { DIST, expect, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
+import { DIST } from '../wizard/support/harness';
 
 /**
  * The primary navigation: the bar's destination row (`navigation.shell: topbar`) or the persistent

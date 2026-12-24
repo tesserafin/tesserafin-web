@@ -11,7 +11,8 @@ import {
     MOVIES_VIEW_ID,
     USER_A
 } from '../support/setupApi';
-import { DIST, expect, PACKS_PAGE, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
+import { DIST, PACKS_PAGE } from '../wizard/support/harness';
 import { CLASSIC, FROSTED, waitForResolvedTheme } from '../support/theme';
 
 const PREFERENCES = `/#/mypreferencesdisplay?userId=${USER_A}`;

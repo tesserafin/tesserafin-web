@@ -6,7 +6,7 @@ import {
     PASSWORD,
     USER
 } from './support/b2';
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import { withApi } from './support/server';
 
 /**

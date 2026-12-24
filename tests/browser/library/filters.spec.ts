@@ -1,6 +1,7 @@
 /** Real production Library route; only the same-origin transport is a fixture. */
 import { resolve } from 'node:path';
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from '../../support/test';
 import {
     administrator,
     installFixtureApi,

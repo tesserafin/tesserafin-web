@@ -2,8 +2,9 @@
  * What Chromium and Firefox answer to the strings of `VIDEO_CODEC_PROFILE_PROBES`. jsdom answers `''`
  * to everything, so `videoCodecProfiles.test.ts` would pass with a table full of typos.
  */
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
+import { expect, test } from '../../support/test';
 import {
     VIDEO_CODEC_PROFILE_PROBES,
     deriveCodecProfiles

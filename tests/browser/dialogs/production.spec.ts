@@ -1,6 +1,7 @@
 /** Unmodified production application, real router/input/history; only API transport is a fixture. */
 import { resolve } from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from '../../support/test';
 import { installFixtureApi, SERVER_ID, USER_ID } from '../support/itemsApi';
 const DIST = resolve(__dirname, '../../../dist');
 const MORE = '[data-detail-action="btnMoreCommands"]';

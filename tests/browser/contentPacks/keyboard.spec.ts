@@ -5,19 +5,18 @@
  * and every dialog is entered, operated and dismissed without a pointer. A control that can only be
  * reached by mouse fails here rather than in somebody's hands.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
     cardTitles,
     deleteDialog,
-    expect,
     focusedMarker,
     formDialog,
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { MANAGER_A, clone } from './support/profiles';

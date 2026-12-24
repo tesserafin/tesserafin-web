@@ -1,7 +1,0 @@
-{
-    "$comment": [
-        "The external origins the browser suites may reach, each with the reason why.",
-        "Read by tests/e2e/support/origin-inventory.ts and scripts/verify-runtime-origins.mjs."
-    ],
-    "entries": []
-}

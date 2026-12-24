@@ -6,15 +6,14 @@
  * resized desktop cannot honestly report.
  */
 import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
+import { expect, test } from '../../support/test';
 import {
     addCustomPack,
     DIST,
-    expect,
     openPacksStep,
     openUserStep,
     PACKS_PAGE,
     submitPacks,
-    test,
     USER_PAGE
 } from './support/harness';
 

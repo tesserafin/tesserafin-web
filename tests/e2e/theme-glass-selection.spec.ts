@@ -1,6 +1,6 @@
 import type { CDPSession, Page } from '@playwright/test';
 import { signIn } from './support/b2';
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import { adminUserId, withApi } from './support/server';
 
 /**

@@ -1,4 +1,4 @@
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import {
     MOVIE_TITLE,
     adminUserId,

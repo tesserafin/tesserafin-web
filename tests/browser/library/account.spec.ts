@@ -4,7 +4,8 @@
  * involved, so this proves the client's isolation and says nothing about the server's authorisation.
  */
 import { resolve } from 'node:path';
-import { type Page, type Route, expect, test } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
+import { expect, test } from '../../support/test';
 import {
     MOVIE,
     SERVER_ID,

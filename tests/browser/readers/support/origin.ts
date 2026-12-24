@@ -3,8 +3,7 @@ import { expect, type Page } from '@playwright/test';
 /**
  * Shared instrumentation for the server-free reader suite.
  *
- * Every claim this suite makes about "no console error", "no failed request"
- * and "no remote network request" is checked here rather than restated in each
+ * "No console error" and "no failed request" are checked here rather than in each
  * spec, so a spec cannot forget one of them.
  */
 
@@ -21,7 +20,6 @@ interface SeenResponse {
 
 export interface OriginWatch {
     responseFor(pathname: string): SeenResponse | undefined;
-    remoteRequests(): string[];
     consoleErrors(): string[];
     pageErrors(): string[];
     failedRequests(): string[];
@@ -43,14 +41,12 @@ const SANDBOX_NOTICE =
 
 export function watchOrigin(page: Page): OriginWatch {
     const responses: SeenResponse[] = [];
-    const requested: string[] = [];
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
     const failed: string[] = [];
     const aborted: string[] = [];
     const sandboxNotices: string[] = [];
 
-    page.on('request', (request) => requested.push(request.url()));
     page.on('response', (response) => {
         responses.push({
             url: response.url(),
@@ -80,18 +76,9 @@ export function watchOrigin(page: Page): OriginWatch {
     });
     page.on('pageerror', (error) => pageErrors.push(String(error)));
 
-    const isLocal = (url: string) =>
-        url.startsWith('http://127.0.0.1:') ||
-        url.startsWith('http://localhost:') ||
-        url.startsWith('blob:') ||
-        url.startsWith('data:');
-
     return {
         responseFor(pathname) {
             return responses.find((r) => new URL(r.url).pathname === pathname);
-        },
-        remoteRequests() {
-            return requested.filter((url) => !isLocal(url));
         },
         consoleErrors: () => [...consoleErrors],
         pageErrors: () => [...pageErrors],
@@ -105,10 +92,6 @@ export function watchOrigin(page: Page): OriginWatch {
             expect(
                 responses.filter((r) => r.status >= 400).map((r) => r.url),
                 'responses with a 4xx/5xx status'
-            ).toEqual([]);
-            expect(
-                requested.filter((url) => !isLocal(url)),
-                'requests that left this origin'
             ).toEqual([]);
         }
     };

@@ -12,7 +12,7 @@
  * Each case sets the layout it names, and asserts that the application agrees it is in that layout
  * before asserting anything else.
  */
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 import {
     administrator,
@@ -22,7 +22,7 @@ import {
     type InstalledFixture,
     USER_A
 } from '../../support/setupApi';
-import { DIST, expect } from '../../wizard/support/harness';
+import { DIST } from '../../wizard/support/harness';
 
 /**
  * Which surface IS the primary navigation in this layout.

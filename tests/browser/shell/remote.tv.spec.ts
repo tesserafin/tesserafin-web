@@ -15,7 +15,7 @@ import {
     openHome,
     signedIn
 } from './support/arrangement';
-import { expect, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
 
 interface Focus {
     inMain: boolean;

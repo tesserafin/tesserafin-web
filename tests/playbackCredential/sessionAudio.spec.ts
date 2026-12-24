@@ -16,8 +16,8 @@
  * route, under the same assertions (the playlist and its segments instead of the file route). An
  * audiobook plays the same way as a music track.
  */
-import { expect, test } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import { liveSessions, watch } from './support/filmSession';
 import { mediaItemIdByName, seedAudioLibrary } from './support/fixtures';

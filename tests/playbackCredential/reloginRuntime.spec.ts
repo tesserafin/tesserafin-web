@@ -22,8 +22,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { PASSWORD, signIn, USER } from '../e2e/support/b2';
 import { mediaItemIdByName, seedAudioLibrary } from './support/fixtures';
 import { admin, playControl, sessionToken } from './support/rig';

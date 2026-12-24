@@ -20,8 +20,9 @@
  * at the playback manager. OUTPUT SAFETY: urls are kept in memory; reports carry paths and status
  * codes, never a query value.
  */
-import { expect, request, test, type Page } from '@playwright/test';
+import { request, type Page } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import { RESTRICTED_PASSWORD, RESTRICTED_USER } from '../e2e/support/server';
 import { liveSessions } from './support/filmSession';

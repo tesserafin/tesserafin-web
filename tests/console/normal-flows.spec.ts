@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { BASE_URL, MOVIE_TITLE, navLibrary, signIn } from '../e2e/support/b2';
 import {
     admin,

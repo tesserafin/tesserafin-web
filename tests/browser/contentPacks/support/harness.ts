@@ -1,16 +1,6 @@
-/**
- * The navigation and artifact helpers every Content packs browser spec shares.
- *
- * `test` is re-exported from `tests/e2e/support/origin-inventory.ts` and NOT from
- * `@playwright/test`. That is what makes this suite part of the runtime-origin gate: the automatic
- * fixture emits a coverage marker for every spec and records every destination the application
- * reaches for, and `scripts/verify-runtime-origins.mjs --expect-specs` fails if any spec listed
- * there stopped importing this module.
- */
+/** What the content pack specs share: opening a page, and naming what is on it. */
 import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
-
-export { expect, test } from '../../../e2e/support/origin-inventory';
 
 export const DIST = resolve(__dirname, '../../../../dist');
 

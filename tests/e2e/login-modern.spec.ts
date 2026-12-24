@@ -1,6 +1,6 @@
 import type { Browser, Page } from '@playwright/test';
 import { PASSWORD, USER } from './support/b2';
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 
 /**
  * What the sign-in page offers: the users to pick from and the form, the password one can show, and a

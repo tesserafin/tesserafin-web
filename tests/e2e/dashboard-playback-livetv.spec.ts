@@ -1,9 +1,8 @@
-import { expect, test } from '@playwright/test';
-
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { expect, test } from '../support/test';
 import { signIn } from './support/b2';
 import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 import { withApi } from './support/server';

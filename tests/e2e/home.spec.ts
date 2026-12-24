@@ -1,5 +1,5 @@
 import { signIn } from './support/b2';
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 
 /** The home page: its sections, and its tab strip from the keyboard and in the address. */
 test.describe('home', () => {

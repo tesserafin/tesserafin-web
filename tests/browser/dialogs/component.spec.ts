@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../../support/test';
 
 test.beforeAll(async ({ browser, browserName }) => {
     console.log(`[dialog-focus component] ${browserName} ${browser.version()}`);

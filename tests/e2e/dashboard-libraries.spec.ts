@@ -1,5 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from './support/b2';
 import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 import { withApi } from './support/server';

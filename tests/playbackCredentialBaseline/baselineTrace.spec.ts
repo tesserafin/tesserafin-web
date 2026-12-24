@@ -29,8 +29,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { expect, test } from '@playwright/test';
-
+import { expect, test } from '../support/test';
 import { MOVIE_TITLE, signIn } from '../e2e/support/b2';
 import {
     expectPlaybackAdvances,

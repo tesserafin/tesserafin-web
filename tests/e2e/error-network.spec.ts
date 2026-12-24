@@ -1,4 +1,4 @@
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import { type Page, type Route } from '@playwright/test';
 import { activeSpinner, navHome, PASSWORD, signIn } from './support/b2';
 

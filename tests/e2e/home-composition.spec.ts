@@ -1,4 +1,4 @@
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import { AXE_VERSION, formatViolations, scanPage } from './support/axe';
 import { seedResumePosition, signIn } from './support/b2';
 import type { Page } from '@playwright/test';

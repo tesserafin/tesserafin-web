@@ -5,7 +5,8 @@
  * that `ContentPacksApi` is NOT in the `item-details` chunk: the module is fetched when the button
  * is pressed, not when the route is opened.
  */
-import { DIST, expect, sel, test } from './support/harness';
+import { expect, test } from '../../support/test';
+import { DIST, sel } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { quiet } from '../support/quiet';
 import { MANAGER_A, clone } from './support/profiles';

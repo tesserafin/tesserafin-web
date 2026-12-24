@@ -1,16 +1,6 @@
-/**
- * Navigation and artifact helpers shared by the M3 browser specs (#139).
- *
- * `test` is re-exported from `tests/e2e/support/origin-inventory.ts`, not from `@playwright/test`.
- * That is what puts this suite inside the runtime-origin gate: the automatic fixture emits a
- * coverage marker per spec and records every destination the application reaches for, and
- * `scripts/verify-runtime-origins.mjs --expect-specs` fails if a listed spec stops importing this
- * module.
- */
+/** What the wizard specs share: opening a step, and the rows of the pack step. */
 import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
-
-export { expect, test } from '../../../e2e/support/origin-inventory';
 
 export const DIST = resolve(__dirname, '../../../../dist');
 

@@ -11,13 +11,12 @@
  * reads before the app boots, and the spec asserts that it took before driving anything.
  */
 import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
+import { expect, test } from '../../support/test';
 import {
     DIST,
-    expect,
     openPacksStep,
     openUserStep,
     PACKS_PAGE,
-    test,
     USER_PAGE
 } from './support/harness';
 

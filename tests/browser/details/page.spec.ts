@@ -6,8 +6,9 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
+import { expect, test } from '../../support/test';
 import { AXE_VERSION, formatViolations, scanPage } from '../../e2e/support/axe';
 import { SERVER_ID, installFixtureApi } from '../support/itemsApi';
 import { quiet } from '../support/quiet';

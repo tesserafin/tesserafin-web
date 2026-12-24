@@ -5,16 +5,15 @@
  * race between two pack ids. Each is a distinct thing the viewer is being told, and the bug this
  * spec exists to catch is being told two of them at once.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
     cardTitles,
-    expect,
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { MANAGER_A, MANAGER_EMPTY, clone } from './support/profiles';

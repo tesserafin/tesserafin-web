@@ -7,6 +7,7 @@
  * with every response coming from the transport fixture and nothing about authorization,
  * membership, counts, ordering or artwork decided by the client.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
@@ -16,7 +17,6 @@ import {
     deleteCancel,
     deleteConfirm,
     deleteDialog,
-    expect,
     focusedMarker,
     formCancel,
     formDialog,
@@ -25,8 +25,7 @@ import {
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { MANAGER_A, clone } from './support/profiles';

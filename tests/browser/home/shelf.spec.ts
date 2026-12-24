@@ -21,7 +21,8 @@
  */
 import { REQUESTED_THEMES, waitForResolvedTheme } from '../support/theme';
 import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
-import { DIST, expect, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
+import { DIST } from '../wizard/support/harness';
 
 const HOME = '[data-rf-slot="home-composition"]';
 const SCROLLER = `${HOME} .rf-media-shelf__scroller`;

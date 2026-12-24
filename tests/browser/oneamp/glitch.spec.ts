@@ -1,4 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../../support/test';
 
 /**
  * OneAmp demonstrator, audio interruptions (contract §9.3 step 6, §9.5 last item before the

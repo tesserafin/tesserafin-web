@@ -10,9 +10,6 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env.BROWSER_SUITE_PORT || 4320);
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
-// The server under test, for `tests/e2e/support/origin-inventory.ts`.
-process.env.TESSERAFIN_E2E_BASE_URL = BASE_URL;
-
 export default defineConfig({
     outputDir: '../../test-results/browser',
     timeout: 120_000,

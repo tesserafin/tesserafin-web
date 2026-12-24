@@ -7,8 +7,9 @@
  */
 import { readFileSync } from 'node:fs';
 
-import { expect, type Response, test } from '@playwright/test';
+import type { Response } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from './support/b2';
 import { openDashboardRoute } from './support/calls';
 import { BASE_URL, signInToApi, USER } from './support/server';

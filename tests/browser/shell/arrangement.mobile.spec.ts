@@ -5,7 +5,7 @@
  * window: reflow and touch are the two things a resized desktop cannot report honestly.
  */
 import { MODERN_MOBILE, proveArrangementReach } from './support/arrangement';
-import { expect, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
 
 test(`the arrangement reaches ${MODERN_MOBILE.label}`, async ({
     page,

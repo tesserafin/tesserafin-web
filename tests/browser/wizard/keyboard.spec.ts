@@ -1,11 +1,10 @@
 import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
+import { expect, test } from '../../support/test';
 import {
     DIST,
-    expect,
     openPacksStep,
     openUserStep,
     PACKS_PAGE,
-    test,
     USER_PAGE
 } from './support/harness';
 

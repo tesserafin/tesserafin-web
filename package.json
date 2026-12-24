@@ -152,7 +152,6 @@
         "verify:no-runtime-jellyfin": "node scripts/verify-no-runtime-jellyfin.mjs",
         "verify:legacy-sdk-imports": "node scripts/verify-legacy-sdk-imports.mjs",
         "test:no-runtime-jellyfin-origin": "node --test scripts/no-runtime-jellyfin-origin.test.mjs",
-        "verify:runtime-origins": "node scripts/verify-runtime-origins.mjs",
         "verify:console-url-hygiene": "node scripts/verify-console-url-hygiene.mjs",
         "verify:console-url-hygiene:bundle": "node scripts/verify-console-url-hygiene.mjs --dist dist",
         "verify:tokens-fresh": "node scripts/verify-tokens-fresh.mjs",

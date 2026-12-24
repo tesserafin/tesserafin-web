@@ -9,8 +9,9 @@
 import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { type Page, expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
+import { expect, test } from '../../support/test';
 import { AXE_VERSION, formatViolations, scanPage } from '../../e2e/support/axe';
 import classicManifest from '../../../tesserafin-design/themes/classic/theme.json';
 import glassManifest from '../../../tesserafin-design/themes/glass/theme.json';

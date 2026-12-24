@@ -1,4 +1,4 @@
-import { expect, test } from './support/origin-inventory';
+import { expect, test } from '../support/test';
 import { devices } from '@playwright/test';
 import { signIn } from './support/b2';
 import {

@@ -17,8 +17,8 @@
  * (H.264 + AC-3 in Matroska, 20 s) and episode 2 (H.264 + AAC in MPEG-TS, 20 s), both resolved as
  * `Episode`s of one series.
  */
-import { expect, test } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import {
     ffmpegLogs,

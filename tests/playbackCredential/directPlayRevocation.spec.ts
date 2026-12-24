@@ -24,8 +24,9 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { expect, request, test } from '@playwright/test';
+import { request } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import { admin, openDetailByName, playControl } from './support/rig';
 

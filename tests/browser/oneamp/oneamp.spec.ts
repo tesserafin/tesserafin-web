@@ -1,4 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../../support/test';
 
 /**
  * OneAmp demonstrator, browser proof (contract §9.3 step 5, §9.5). The real player plays WAV

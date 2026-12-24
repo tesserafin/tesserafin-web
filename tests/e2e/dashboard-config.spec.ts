@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-
+import { expect, test } from '../support/test';
 import { signIn } from './support/b2';
 import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 

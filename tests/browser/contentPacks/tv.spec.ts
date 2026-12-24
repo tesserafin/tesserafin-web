@@ -11,19 +11,18 @@
  * (`appSettings.get('layout')`, un-namespaced) before the app boots, and the specs below drive
  * ArrowUp/ArrowDown/Enter/Escape through `inputManager` exactly as a remote does.
  */
+import { expect, test } from '../../support/test';
 import {
     DIST,
     PAGE,
     cardTitles,
     deleteDialog,
-    expect,
     focusedMarker,
     formDialog,
     openList,
     openPack,
     sel,
-    settled,
-    test
+    settled
 } from './support/harness';
 import { installFixtureApi } from '../support/packsApi';
 import { MANAGER_A, clone } from './support/profiles';

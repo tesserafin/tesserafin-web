@@ -27,15 +27,14 @@ import {
     MOVIES_VIEW_ID,
     USER_A
 } from '../support/setupApi';
+import { expect, test } from '../../support/test';
 import {
     addCustomPack,
     DIST,
-    expect,
     openPacksStep,
     openUserStep,
     PACKS_PAGE,
     selectPack,
-    test,
     USER_PAGE
 } from './support/harness';
 

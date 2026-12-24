@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/test';
 import { signIn } from './support/b2';
 
 test('pick a preview component, edit, return and undo without applying', async ({

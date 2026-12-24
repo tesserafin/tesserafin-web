@@ -9,8 +9,8 @@
  *  - one names an endless body with no known length: the server refuses it with a 422 and a
  *    reason, and the browser says that reason - it does not try another chain.
  */
-import { expect, test } from '@playwright/test';
 
+import { expect, test } from '../support/test';
 import { signIn } from '../e2e/support/b2';
 import { videoTime, watch } from './support/filmSession';
 import { mediaItemIdByName, seedStrmLibrary } from './support/fixtures';

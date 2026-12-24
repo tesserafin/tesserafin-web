@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-
+import { expect, test } from '../support/test';
 import {
     addVirtualAuthenticator,
     enablePasskeys,
@@ -10,8 +9,7 @@ import { BASE_URL } from './support/server';
 
 /**
  * RFC-0012 — passkeys in a real Chromium against a real server (`ci/serve-e2e.sh`), with the browser's
- * virtual authenticator. Uses the plain Playwright `test`: the page is on `localhost`, not on the
- * `127.0.0.1` address the origin inventory is keyed to.
+ * virtual authenticator. The page is on `localhost`: a passkey cannot belong to an address.
  */
 
 test.describe.configure({ mode: 'serial' });

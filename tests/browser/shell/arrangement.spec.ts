@@ -7,7 +7,7 @@
  * server-owned preference" is one executable statement.
  */
 import { MODERN_DESKTOP, proveArrangementReach } from './support/arrangement';
-import { expect, test } from '../wizard/support/harness';
+import { expect, test } from '../../support/test';
 
 test(`the arrangement reaches ${MODERN_DESKTOP.label}`, async ({
     page,
