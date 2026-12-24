@@ -1,3 +1,5 @@
+@use '../../ui/styles/focus';
+
 .mdl-switch {
     position: relative;
     z-index: 1;
@@ -81,26 +83,10 @@
     cursor: auto;
 }
 
-.mdl-switch__focus-helper {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    display: inline-block;
-    box-sizing: border-box;
-    width: 0.6em;
-    height: 0.6em;
-    border-radius: 50%;
-    background-color: transparent;
-}
+.mdl-switch__input:focus-visible + .mdl-switch__label + .mdl-switch__trackContainer {
+    border-radius: 1em;
 
-.mdl-switch__input:focus + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__focus-helper {
-    box-shadow: 0 0 0 1.39em var(--rf-state-focus);
-}
-
-.mdl-switch__input:checked:focus + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__focus-helper {
-    box-shadow: 0 0 0 1.39em var(--rf-state-selected);
-    background-color: var(--rf-state-selected);
+    @include focus.ring;
 }
 
 .mdl-switch__label {

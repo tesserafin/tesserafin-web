@@ -114,14 +114,15 @@
 
 .programCell,
 .guide-channelHeaderCell {
-    outline: none !important;
+    --rf-focus-ring: none;
 }
 
 .guide-channelHeaderCell,
 .guide-channelTimeslotHeader {
     padding: 0 !important;
     cursor: pointer;
-    outline: none !important;
+
+    --rf-focus-ring: none;
     width: 100%;
     vertical-align: middle;
     font-family: inherit;
@@ -232,7 +233,8 @@
     border-width: 0 0 0 1px;
     padding: 0 !important;
     cursor: pointer;
-    outline: none !important;
+
+    --rf-focus-ring: none;
     width: 100%;
     vertical-align: middle;
     font-family: inherit;

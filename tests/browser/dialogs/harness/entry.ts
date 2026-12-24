@@ -2,7 +2,7 @@ import dialogHelper from 'components/dialogHelper/dialogHelper';
 import keyboardNavigation from 'scripts/keyboardNavigation';
 import 'themes/official';
 import 'ui/tokens/derived.css';
-import 'styles/focus-visible.scss';
+import 'styles/focus.scss';
 import './fixture.css';
 
 const params = new URLSearchParams(window.location.search);

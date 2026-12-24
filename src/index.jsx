@@ -47,7 +47,7 @@ import './styles/fonts.noto.scss';
 import './styles/site.scss';
 import './styles/flexstyles.scss';
 import './styles/scrollstyles.scss';
-import './styles/focus-visible.scss';
+import './styles/focus.scss';
 import './styles/livetv.scss';
 import './styles/dashboard.scss';
 import './styles/librarybrowser.scss';

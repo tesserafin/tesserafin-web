@@ -23,12 +23,6 @@
         min-height: 44px;
         text-transform: none;
     }
-
-    a:focus-visible,
-    button:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 }
 
 /*

@@ -15,7 +15,10 @@
 
     /* prevent padding from causing width overflow */
     box-sizing: border-box;
-    outline: none !important;
+
+    /* The border shows it. */
+    --rf-focus-ring: none;
+
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     width: 100%;
 }

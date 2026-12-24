@@ -7,6 +7,7 @@
  * link element and the label span `UserViewNav` owns.
  */
 
+@use '../../../../ui/styles/focus';
 @use '../../../../ui/styles/glass-surface' as glass;
 
 .rf-app-sidenav {
@@ -31,6 +32,8 @@
     border-inline-end: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
 
     a {
+        @include focus.inside;
+
         justify-content: flex-start;
         width: 100%;
         min-height: 2.75rem;
@@ -47,11 +50,6 @@
         background: var(--rf-color-surface-variant, rgba(255, 255, 255, 0.08));
         box-shadow: inset 3px 0 0 var(--rf-color-primary, #00a4dc);
         font-weight: var(--rf-typography-font-weight-medium, 500);
-    }
-
-    a:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-        outline-offset: -2px;
     }
 }
 

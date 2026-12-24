@@ -7,8 +7,9 @@ import { MATERIAL_THEME } from './material';
 /**
  * What wins over what: the bare elements, then Material, then every rule that names no layer, which
  * are ours and those of the themes. Whichever component a rule reaches, it is enough to write it.
+ * The focus ring is `!important`, which counts the other way round: from the first layer it wins.
  */
-const LAYERS = '@layer base, mui;';
+const LAYERS = '@layer focus, base, mui;';
 
 interface MaterialProviderProps {
     /** In a React root of its own: the root of the application has written the variables. */

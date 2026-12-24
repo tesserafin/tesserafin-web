@@ -53,16 +53,6 @@ $rf-content-pack-touch-target: 44px;
         opacity: 0.45;
         cursor: default;
     }
-
-    /*
-     * `:focus-visible` and not `:focus`: a pointer press must not leave a ring behind, but a
-     * keyboard or remote MUST show one. At TV distance this is the only thing telling the viewer
-     * where the cursor is.
-     */
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, currentcolor);
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 }
 
 /*

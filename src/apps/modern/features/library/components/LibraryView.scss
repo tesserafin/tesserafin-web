@@ -48,11 +48,6 @@
         border-color: var(--rf-color-text, #fff);
     }
 
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
-
     &[aria-pressed='true'] {
         color: var(--rf-color-on-primary, #fff);
         background: var(--rf-color-primary, #00a4dc);
@@ -152,13 +147,6 @@
     font-family: var(--rf-typography-font-family-base, sans-serif);
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
     cursor: pointer;
-
-    /* Ordered least-specific first: `no-descending-specificity` wants `:focus-visible` and
-       `:disabled` declared before the more specific `:hover:not(:disabled)`. */
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 
     &:disabled {
         cursor: default;
