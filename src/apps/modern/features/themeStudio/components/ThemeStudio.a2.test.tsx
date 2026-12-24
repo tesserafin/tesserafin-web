@@ -217,9 +217,6 @@ describe('Theme Studio — THEME-A2 texts are real', () => {
                     'en-us': 'Coming soon'
                 }
             });
-            expect(
-                again.valid && again.draft.manifest.capabilities?.optional
-            ).toContain('text.slots');
         },
         FLOW_TIMEOUT
     );
@@ -230,7 +227,7 @@ describe('draftReducer set-text', () => {
     if (!source) throw new Error('Glass must be a source');
     const history = initHistory(createDraft(source, 'Copy', 'Author'));
 
-    it('drops empty slot maps and the group itself, and adds the capability once', () => {
+    it('drops empty slot maps and the group itself', () => {
         const set = draftReducer(history, {
             type: 'set-text',
             slots: {
@@ -241,10 +238,6 @@ describe('draftReducer set-text', () => {
         expect(set?.present.manifest.text).toEqual({
             slots: { 'home.nextUp.title': { fr: 'À suivre' } }
         });
-        const optional = set?.present.manifest.capabilities?.optional ?? [];
-        expect(optional.filter((entry) => entry === 'text.slots')).toHaveLength(
-            1
-        );
 
         const cleared = draftReducer(set, {
             type: 'set-text',

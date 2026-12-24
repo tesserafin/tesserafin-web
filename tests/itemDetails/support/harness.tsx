@@ -73,7 +73,11 @@ function withPresentation(
     if (!presentation && !fromStorage) return page;
     return (
         <PresentationProvider
-            value={presentation && resolvePresentation({ presentation })}
+            value={
+                presentation && {
+                    presentation: resolvePresentation({ presentation })
+                }
+            }
         >
             {page}
         </PresentationProvider>

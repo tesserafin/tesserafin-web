@@ -337,38 +337,15 @@ export const ACCOUNT_THEME_SCOPE = `:root[data-rf-theme]:not([data-rf-local-them
 /** The scope that validation compiles against. Validation never inserts its output. */
 const VALIDATION_SCOPE = ':root[data-rf-validation]';
 
-/**
- * What `validateManifest` asks: is this manifest's Web source acceptable? Returns issues shaped
- * for the Theme Studio, with the line in the source.
- */
-export function validateWebSource(
-    source: { kind: string; css?: unknown } | undefined
+/** What the compiler refuses in a theme's CSS, shaped as issues for the Theme Studio. */
+export function validateWebCss(
+    css: string | undefined
 ): { path: string; message: string }[] {
-    if (!source) return [];
-    const path = '$.renderers.web.source';
-    if (source.kind === 'none') {
-        return source.css === undefined
-            ? []
-            : [
-                  {
-                      path: `${path}.css`,
-                      message: 'Source CSS is only read when kind is "css".'
-                  }
-              ];
-    }
-    if (typeof source.css !== 'string') {
-        return [
-            {
-                path: `${path}.css`,
-                message: 'A "css" source needs its CSS text.'
-            }
-        ];
-    }
-    const result = compileWebSource(source.css, VALIDATION_SCOPE);
-    return result.ok
+    const result = css ? compileWebSource(css, VALIDATION_SCOPE) : undefined;
+    return !result || result.ok
         ? []
         : result.issues.map((issue) => ({
-              path: `${path}.css`,
+              path: '$.web.css',
               message: `Line ${issue.line}: ${issue.message}`
           }));
 }

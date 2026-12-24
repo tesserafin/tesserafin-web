@@ -41,15 +41,10 @@ afterEach(() => {
 const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
 
 function renderWith(presentation: ThemePresentation, node: ReactNode) {
-    const resolution = resolvePresentation({ presentation });
     act(() => {
         root.render(
             <PresentationProvider
-                value={{
-                    presentation: resolution.presentation,
-                    fallbacks: resolution.fallbacks,
-                    activatable: resolution.activatable
-                }}
+                value={{ presentation: resolvePresentation({ presentation }) }}
             >
                 {node}
             </PresentationProvider>

@@ -24,7 +24,7 @@ import { validate } from '../../../tesserafin-design/scripts/validate-schema.mjs
 import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 import { THEME_CONTRACT_VERSION, type ThemeManifest } from './contract';
 import { validateTextSlots } from './textSlots';
-import { validateWebSource } from './webSource';
+import { validateWebCss } from './webSource';
 
 export type ThemeValidationCode =
     | 'not-an-object'
@@ -171,7 +171,7 @@ export function validateManifest(
     }
 
     // RFC-0007 §7: the theme's CSS passes the Web source compiler, or the theme is refused whole.
-    const sourceIssues = validateWebSource(manifest.renderers?.web?.source);
+    const sourceIssues = validateWebCss(manifest.web?.css);
     if (sourceIssues.length > 0) {
         return {
             valid: false,

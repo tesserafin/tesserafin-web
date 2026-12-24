@@ -93,10 +93,8 @@ import {
     type HeaderPresentation,
     type LibraryRecipe,
     type SectionTitlePresentation,
-    type ThemeCapability,
     type ThemePresentation
 } from 'themes/platform';
-import { isBoundByWebRenderer } from 'themes/platform/resolvePresentation';
 
 import { SettingsTitle } from './ComponentPicker';
 
@@ -115,18 +113,11 @@ export interface PresentationEditorProps {
  * field, not a class name, not a selector. That is the contract's boundary made visible: an author
  * picks among variants the renderer has agreed to implement, and cannot reach past them into the
  * DOM or into generated MUI classes.
- *
- * Groups whose capability the Web renderer does not implement yet are shown, disabled, with the
- * reason. Hiding them would misrepresent the contract as smaller than it is; showing them enabled
- * would misrepresent the renderer as more capable than it is.
  */
 export const PresentationEditor: FC<PresentationEditorProps> = ({
     presentation,
     onChange
 }) => {
-    const supports = (capability: ThemeCapability) =>
-        isBoundByWebRenderer(capability);
-
     const setSurface = (key: string, value: string) =>
         onChange({
             ...presentation,
@@ -391,48 +382,24 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
             </Section>
 
             <Section title='Home composition'>
-                {supports('presentation.page.home') ? (
-                    <HomeCompositionEditor
-                        recipe={presentation.page?.home}
-                        onChange={setHome}
-                    />
-                ) : (
-                    <Alert severity='warning' variant='outlined'>
-                        The Home composition recipe is defined by the contract
-                        and <strong>not bound</strong> by this renderer, so
-                        editing it here is disabled.
-                    </Alert>
-                )}
+                <HomeCompositionEditor
+                    recipe={presentation.page?.home}
+                    onChange={setHome}
+                />
             </Section>
 
             <Section title='Library composition'>
-                {supports('presentation.page.library') ? (
-                    <LibraryCompositionEditor
-                        recipe={presentation.page?.library}
-                        onChange={setLibrary}
-                    />
-                ) : (
-                    <Alert severity='warning' variant='outlined'>
-                        The Library composition recipe is defined by the
-                        contract and <strong>not bound</strong> by this
-                        renderer, so editing it here is disabled.
-                    </Alert>
-                )}
+                <LibraryCompositionEditor
+                    recipe={presentation.page?.library}
+                    onChange={setLibrary}
+                />
             </Section>
 
             <Section title='Item Details composition'>
-                {supports('presentation.page.itemDetails') ? (
-                    <ItemDetailsCompositionEditor
-                        recipe={presentation.page?.itemDetails}
-                        onChange={setItemDetails}
-                    />
-                ) : (
-                    <Alert severity='warning' variant='outlined'>
-                        The Item Details composition recipe is defined by the
-                        contract and <strong>not bound</strong> by this
-                        renderer, so editing it here is disabled.
-                    </Alert>
-                )}
+                <ItemDetailsCompositionEditor
+                    recipe={presentation.page?.itemDetails}
+                    onChange={setItemDetails}
+                />
             </Section>
 
             <Section title='Sign-in page'>

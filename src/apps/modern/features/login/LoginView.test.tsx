@@ -53,9 +53,7 @@ const render = (props: Partial<LoginViewProps> = {}, login?: LoginRecipe) => {
     };
     act(() => {
         root.render(
-            <PresentationProvider
-                value={{ presentation, fallbacks: [], activatable: true }}
-            >
+            <PresentationProvider value={{ presentation }}>
                 <LoginView
                     users={USERS}
                     onSignIn={onSignIn}

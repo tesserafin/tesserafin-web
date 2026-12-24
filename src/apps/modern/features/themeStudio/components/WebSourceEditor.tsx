@@ -8,7 +8,7 @@ import React, { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
     PUBLISHED_SLOTS,
     WEB_SOURCE_MAX_LENGTH,
-    validateWebSource
+    validateWebCss
 } from 'themes/platform/webSource';
 
 /** How long typing may pause before the CSS becomes a draft change (one undo step, not one per key). */
@@ -31,13 +31,7 @@ export const WebSourceEditor: FC<{
     useEffect(() => setValue(css), [css]);
     useEffect(() => () => clearTimeout(pending.current), []);
 
-    const issues = useMemo(
-        () =>
-            value.trim() === ''
-                ? []
-                : validateWebSource({ kind: 'css', css: value }),
-        [value]
-    );
+    const issues = useMemo(() => validateWebCss(value.trim()), [value]);
 
     const update = (next: string) => {
         setValue(next);

@@ -37,19 +37,17 @@ export type {
     SectionTitlePresentation,
     SurfacePresentation,
     ThemeAssetRole,
-    ThemeCapability,
     PageBackdrop,
     ThemeLineage,
     ThemeManifest,
     ThemeMode,
     ThemePresentation,
     ThemeProfileName,
-    ThemeRendererDeclaration,
     TextSlotId,
     ThemeText,
     ThemeTextSlots,
     ThemeTokensPartial,
-    WebRendererDeclaration
+    ThemeWeb
 } from './contract';
 export {
     GRID_CONTEXTS,
@@ -95,16 +93,10 @@ export {
     SECTION_TITLE_SIZES,
     SECTION_TITLE_SPACINGS,
     SECTION_TITLE_WEIGHTS,
-    THEME_CAPABILITIES,
-    THEME_CONTRACT_VERSION,
-    WEB_RENDERER_CAPABILITIES
+    THEME_CONTRACT_VERSION
 } from './contract';
 
-export type {
-    CapabilityFallback,
-    PresentationResolution,
-    ResolvedPresentation
-} from './resolvePresentation';
+export type { ResolvedPresentation } from './resolvePresentation';
 export {
     PLATFORM_DEFAULT_PRESENTATION,
     resolvePresentation

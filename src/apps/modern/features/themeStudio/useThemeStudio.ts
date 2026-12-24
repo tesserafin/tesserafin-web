@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 
 import {
     resolvePresentation,
+    type ResolvedPresentation,
     type ThemeValidationIssue
 } from 'themes/platform';
 import { validateManifest } from 'themes/platform';
@@ -45,8 +46,8 @@ import { getOfficialSource, OFFICIAL_SOURCES } from './officialSources';
 export interface StudioState {
     draft: ThemeDraft | null;
     issues: readonly ThemeValidationIssue[];
-    /** Capability resolution for the current draft — drives the preview and the fallback notice. */
-    resolution: ReturnType<typeof resolvePresentation> | null;
+    /** What the current draft draws. */
+    presentation: ResolvedPresentation | null;
     canUndo: boolean;
     canRedo: boolean;
     dirty: boolean;
@@ -129,7 +130,7 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         ];
     }, [draft]);
 
-    const resolution = useMemo(
+    const presentation = useMemo(
         () => (draft ? resolvePresentation(draft.manifest) : null),
         [draft]
     );
@@ -168,20 +169,11 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         // Guarded rather than merely discouraged: applying a draft that fails validation would put
         // values the contract rejects onto the live document.
         if (!draft || issues.length > 0) return false;
-        /*
-         * A draft that REQUIRES a capability this renderer does not implement must not activate —
-         * the same rule `PresentationProvider` enforces for an official theme's manifest, applied
-         * here because the applied-presentation record carries no `capabilities` block and so
-         * cannot be re-checked on the read side. `ThemeStudio` turns this into an actionable
-         * message naming the missing capabilities; returning `false` alone would look like a dead
-         * button.
-         */
-        if (resolution && !resolution.activatable) return false;
         applyLocalThemeOverlay(draft, mode);
         saveAppliedDraft(draft, mode);
         setAppliedThemeId(draft.manifest.id);
         return true;
-    }, [draft, issues, mode, resolution]);
+    }, [draft, issues, mode]);
 
     const revert = useCallback(() => {
         clearLocalThemeOverlay();
@@ -200,7 +192,7 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         state: {
             draft,
             issues,
-            resolution,
+            presentation,
             canUndo: history ? canUndo(history) : false,
             canRedo: history ? canRedo(history) : false,
             dirty: history ? isDirty(history) : false,

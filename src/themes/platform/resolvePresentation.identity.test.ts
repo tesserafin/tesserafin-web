@@ -8,8 +8,7 @@ import {
 } from './resolvePresentation';
 
 const resolve = (presentation: unknown) =>
-    resolvePresentation({ presentation: presentation as ThemePresentation })
-        .presentation;
+    resolvePresentation({ presentation: presentation as ThemePresentation });
 
 describe('navigation, now that the shell reads it (THEME-IDENTITY-1)', () => {
     it('defaults to the bar the shell always rendered', () => {
@@ -70,10 +69,10 @@ describe('itemDetails.facts and the immersive hero', () => {
 describe('official themes — structurally distinct', () => {
     const classic = resolvePresentation(
         getManifestForThemeId('official.classic') ?? {}
-    ).presentation;
+    );
     const glass = resolvePresentation(
         getManifestForThemeId('official.glass') ?? {}
-    ).presentation;
+    );
 
     it.each([
         [
@@ -115,15 +114,5 @@ describe('official themes — structurally distinct', () => {
     ])('%s', (_, read, classicValue, glassValue) => {
         expect(read(classic)).toBe(classicValue);
         expect(read(glass)).toBe(glassValue);
-    });
-
-    it('resolves both without a fallback', () => {
-        for (const id of ['official.classic', 'official.glass']) {
-            const manifest = getManifestForThemeId(id);
-            expect(manifest, id).toBeDefined();
-            expect(resolvePresentation(manifest ?? {}).fallbacks, id).toEqual(
-                []
-            );
-        }
     });
 });

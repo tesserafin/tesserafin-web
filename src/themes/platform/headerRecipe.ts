@@ -4,7 +4,7 @@
  *
  * Only the header itself (the modern shell's lazy chunk) and the Theme Studio need any of it, so it
  * stays out of the start-up bundle: `resolvePresentation` passes the theme's `header` group through
- * untouched — still reporting a capability fallback — and the bar resolves it here when it renders.
+ * untouched, and the bar resolves it here when it renders.
  * Kept out of `contract.ts` on purpose: everything exported from there ships at start-up.
  */
 

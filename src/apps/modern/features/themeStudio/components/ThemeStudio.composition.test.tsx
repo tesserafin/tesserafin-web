@@ -17,35 +17,6 @@ import { ThemeStudio } from './ThemeStudio';
  * chain needs the app host, so it is replaced by the shipped English dictionary, interpolated the
  * way `translate` does.
  */
-/*
- * The Web renderer binds every capability the contract defines, so "a required capability this
- * renderer lacks" needs a renderer that lacks one: here, one without `assets.fonts`. Only the
- * default renderer set changes; explicit sets pass through untouched.
- */
-vi.mock('themes/platform/resolvePresentation', async (importOriginal) => {
-    const actual =
-        await importOriginal<
-            typeof import('themes/platform/resolvePresentation')
-        >();
-    const { WEB_RENDERER_CAPABILITIES } = await import(
-        'themes/platform/contract'
-    );
-    const withoutFonts = WEB_RENDERER_CAPABILITIES.filter(
-        (capability) => capability !== 'assets.fonts'
-    );
-    return {
-        ...actual,
-        isBoundByWebRenderer: (capability: string) =>
-            capability !== 'assets.fonts' &&
-            actual.isBoundByWebRenderer(capability as never),
-        resolvePresentation: (
-            ...[manifest, capabilities]: Parameters<
-                typeof actual.resolvePresentation
-            >
-        ) => actual.resolvePresentation(manifest, capabilities ?? withoutFonts)
-    };
-});
-
 vi.mock('lib/globalize', async () => {
     const dictionary = (await import('../../../../../strings/en-us.json'))
         .default as Record<string, string>;
@@ -175,7 +146,7 @@ afterEach(() => {
 });
 
 describe('Theme Studio — the Home composition control is real', () => {
-    it('offers the control enabled, because the renderer implements the capability', () => {
+    it('offers the control enabled', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
 
@@ -231,8 +202,7 @@ describe('Theme Studio — the Home composition control is real', () => {
         expect(applied?.page?.home?.sections).toContain('hero');
         // And the live renderer resolves it — the same call `PresentationProvider` makes.
         const resolved = resolvePresentation({ presentation: applied ?? {} });
-        expect(resolved.presentation.page.home.sections).toContain('hero');
-        expect(resolved.fallbacks).toEqual([]);
+        expect(resolved.page.home.sections).toContain('hero');
     });
 
     it('clears the composition again on reset, so tokens and composition cannot disagree', () => {
@@ -295,90 +265,6 @@ describe('Theme Studio — composition survives export and import', () => {
     });
 });
 
-describe('Theme Studio — a required capability this renderer lacks', () => {
-    /**
-     * The other half of capability negotiation. An OPTIONAL unsupported capability falls back and
-     * says so; a REQUIRED one must stop activation outright, with a message that names the
-     * capability and says what to do — a disabled button with no explanation is not an actionable
-     * error.
-     */
-    function startDraftRequiring(capability: string) {
-        const draft = createDraft(
-            requireSource('official.classic'),
-            'Needs more',
-            'Someone'
-        );
-        draft.manifest.capabilities = {
-            required: [
-                ...(draft.manifest.capabilities?.required ?? []),
-                capability as 'assets.fonts'
-            ]
-        };
-        window.localStorage.setItem(
-            'tesserafin.themeStudio.draft',
-            serialiseDraft(draft)
-        );
-    }
-
-    it('refuses to apply, and names the capability and the fix', () => {
-        /*
-         * A capability the Web renderer still does not implement. It was
-         * `presentation.page.library` until that route read a recipe, then
-         * `presentation.page.itemDetails` until #129 Step 2 bound that one; using a bound
-         * capability here would make this test assert nothing.
-         *
-         * Theme packages then bound `assets.roles` and `assets.fonts`, leaving none: the mock at
-         * the top of this file stands in a renderer without `assets.fonts`.
-         */
-        startDraftRequiring('assets.fonts');
-        render();
-
-        const alert = container.querySelector(
-            '[data-testid="theme-studio-required-unsupported"]'
-        );
-        expect(alert?.textContent).toContain('assets.fonts');
-        expect(alert?.textContent).toContain('capabilities.optional');
-
-        const apply = [...container.querySelectorAll('button')].find((button) =>
-            button.textContent?.includes('Apply to Tesserafin')
-        ) as HTMLButtonElement;
-        expect(apply.disabled).toBe(true);
-
-        // And even if the button were reachable, nothing is written.
-        expect(window.localStorage.getItem(APPLIED_KEY)).toBeNull();
-        expect(
-            document.documentElement.getAttribute('data-rf-local-theme')
-        ).toBeNull();
-    });
-
-    it('applies normally when the same capability is optional instead', () => {
-        const draft = createDraft(
-            requireSource('official.classic'),
-            'Optional only',
-            'Someone'
-        );
-        draft.manifest.capabilities = {
-            required: ['tokens.core'],
-            optional: ['presentation.page.itemDetails']
-        };
-        window.localStorage.setItem(
-            'tesserafin.themeStudio.draft',
-            serialiseDraft(draft)
-        );
-        render();
-
-        expect(
-            container.querySelector(
-                '[data-testid="theme-studio-required-unsupported"]'
-            )
-        ).toBeNull();
-        clickButtonLabelled('Apply to Tesserafin');
-        expect(
-            document.documentElement.getAttribute('data-rf-local-theme')
-        ).not.toBeNull();
-    });
-});
-
 /** The Item Details editor's per-family rows, in the order it lists them. */
 function itemDetailsRows() {
     return [
@@ -431,7 +317,7 @@ function selectedItemDetailsOrder(): string[] {
  * the resolver the application itself calls.
  */
 describe('Theme Studio — the Item Details composition control is real', () => {
-    it('offers the control enabled, because the renderer implements the capability', () => {
+    it('offers the control enabled', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
         expect(
@@ -514,9 +400,8 @@ describe('Theme Studio — the Item Details composition control is real', () => 
 
         // And the live renderer resolves it — the same call `PresentationProvider` makes.
         const resolved = resolvePresentation({ presentation: applied ?? {} });
-        expect(resolved.presentation.page.itemDetails.hero).toBe('immersive');
-        expect(resolved.presentation.page.itemDetails.facts).toBe('inline');
-        expect(resolved.fallbacks).toEqual([]);
+        expect(resolved.page.itemDetails.hero).toBe('immersive');
+        expect(resolved.page.itemDetails.facts).toBe('inline');
     });
 
     // THEME-PRESENTATION-1. Both editors rebuilt their recipe object from the keys they own, so
@@ -532,8 +417,8 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         expect(applied?.page?.home?.backdrop).toBe('ambient');
         expect(applied?.page?.itemDetails?.backdrop).toBe('ambient');
         const resolved = resolvePresentation({ presentation: applied ?? {} });
-        expect(resolved.presentation.page.home.backdrop).toBe('ambient');
-        expect(resolved.presentation.page.itemDetails.backdrop).toBe('ambient');
+        expect(resolved.page.home.backdrop).toBe('ambient');
+        expect(resolved.page.itemDetails.backdrop).toBe('ambient');
         // THEME-IDENTITY-1: the same holds for the keys this slice added — a section edit must
         // not quietly turn Glass's immersive, inline-facts page back into Classic's.
         expect(applied?.page?.itemDetails?.hero).toBe('immersive');
@@ -580,7 +465,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
 
         // With nothing applied, the resolver hands back the platform default.
         const resolved = resolvePresentation({ presentation: {} });
-        expect(resolved.presentation.page.itemDetails.hero).toBe('backdrop');
+        expect(resolved.page.itemDetails.hero).toBe('backdrop');
     });
 
     // Re-renders the whole Studio once per family: about 2 s alone, over the default 5 s on a busy machine.

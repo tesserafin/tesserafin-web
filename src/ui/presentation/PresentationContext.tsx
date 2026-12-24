@@ -23,7 +23,6 @@ import { getManifestForThemeId } from 'themes/platform/manifests';
 import {
     PLATFORM_DEFAULT_PRESENTATION,
     resolvePresentation,
-    type CapabilityFallback,
     type ResolvedPresentation
 } from 'themes/platform/resolvePresentation';
 
@@ -47,10 +46,6 @@ import {
  */
 export interface PresentationContextValue {
     presentation: ResolvedPresentation;
-    /** Capabilities the theme used that this renderer does not implement. Empty in the normal case. */
-    fallbacks: readonly CapabilityFallback[];
-    /** `false` when the active theme requires a capability the renderer lacks; it must not be applied. */
-    activatable: boolean;
     /**
      * THEME-A2 text slot layers, for a provider given `value` (the Theme Studio preview, tests).
      * The app root never sets it: `useSlotText` reads the applied draft's text itself, so the
@@ -60,9 +55,7 @@ export interface PresentationContextValue {
 }
 
 const DEFAULT_VALUE: PresentationContextValue = {
-    presentation: PLATFORM_DEFAULT_PRESENTATION,
-    fallbacks: [],
-    activatable: true
+    presentation: PLATFORM_DEFAULT_PRESENTATION
 };
 
 const PresentationContext =
@@ -125,34 +118,14 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
         // A locally applied Theme Studio draft wins over the official theme's manifest, because
         // that is what "Apply" means. It is a presentation-only record rather than the whole draft
         // (see `themes/platform/localPresentation.ts`), so reading it here costs no bundle.
-        const manifest = themeId ? getManifestForThemeId(themeId) : undefined;
-
-        if (localPresentation) {
-            const resolution = resolvePresentation({
-                presentation: localPresentation,
-                capabilities: manifest?.capabilities
-            });
-            return {
-                presentation: resolution.presentation,
-                fallbacks: resolution.fallbacks,
-                activatable: resolution.activatable
-            };
-        }
-
-        if (!manifest) return DEFAULT_VALUE;
-
-        const resolution = resolvePresentation(manifest);
-        // A theme requiring a capability this renderer lacks must not be half-applied: fall all the
-        // way back to the platform default rather than render a presentation nobody designed.
-        // `resolvePresentation` reports it; honouring the report is this provider's job.
-        if (!resolution.activatable) {
-            return { ...DEFAULT_VALUE, activatable: false };
-        }
-        return {
-            presentation: resolution.presentation,
-            fallbacks: resolution.fallbacks,
-            activatable: true
-        };
+        const presentation =
+            localPresentation ??
+            (themeId
+                ? getManifestForThemeId(themeId)?.presentation
+                : undefined);
+        return presentation
+            ? { presentation: resolvePresentation({ presentation }) }
+            : DEFAULT_VALUE;
     }, [themeId, value, localPresentation]);
 
     const { variant, border, elevation, scrollbar, buttons } =
@@ -182,7 +155,7 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
     );
 };
 
-/** The full context value, including fallback reporting. */
+/** The full context value. */
 export const usePresentationContext = (): PresentationContextValue =>
     useContext(PresentationContext);
 

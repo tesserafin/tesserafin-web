@@ -2,7 +2,7 @@
  * Keeps `contract.ts` and `theme.schema.json` from drifting.
  *
  * `contract.ts` is hand-written, so nothing forces it to match the schema. The parts where a
- * mismatch would actually break something are the closed vocabularies: a capability name or a
+ * mismatch would actually break something are the closed vocabularies: a
  * presentation value that exists in one and not the other would either be accepted by the app and
  * rejected by the generator, or offered in the Theme Studio and refused on import. Both are worse
  * than a compile error, because both only show up with a real theme in hand.
@@ -31,40 +31,16 @@ import {
     ITEM_DETAILS_SECTIONS,
     LIBRARY_CARD_ASPECTS,
     LIBRARY_FILTER_PRESENTATIONS,
-    LIBRARY_LAYOUTS,
-    THEME_CAPABILITIES,
-    WEB_RENDERER_CAPABILITIES
+    LIBRARY_LAYOUTS
 } from './contract';
-import { isBoundByWebRenderer } from './resolvePresentation';
 
 const defs = themeSchema.$defs as Record<string, Record<string, unknown>>;
 
 describe('contract.ts <-> theme.schema.json', () => {
-    it('declares exactly the schema capability vocabulary', () => {
-        expect([...THEME_CAPABILITIES].sort()).toEqual(
-            [...(defs.capabilityName.enum as string[])].sort()
-        );
-    });
-
-    it('never claims a Web renderer capability the vocabulary does not define', () => {
-        for (const capability of WEB_RENDERER_CAPABILITIES) {
-            expect(THEME_CAPABILITIES).toContain(capability);
-        }
-    });
-
     // The not-yet-bound list is empty since theme packages bound `assets.roles` and `assets.fonts`
     // (RFC-0007 §7.3). Each name left it only when code read it: the Home, Library and Item Details
     // routes for their recipes (#129 Step 2), `webSource.ts` and the overlays for `source.web.css`,
     // `packageRuntime.ts`, the app shell and `MediaCard` for the asset roles and fonts.
-
-    it('names every capability as either implemented or not-yet-bound, with none unaccounted for', () => {
-        // A new capability added to the vocabulary and to neither list would be invisible: no
-        // renderer support, no record that it is pending. This forces the choice to be made.
-        const notYetBound: string[] = [];
-        expect([...WEB_RENDERER_CAPABILITIES, ...notYetBound].sort()).toEqual(
-            [...THEME_CAPABILITIES].sort()
-        );
-    });
 
     it.each([
         ['surfaceVariant', 'variant', ['glass', 'opaque']],
@@ -202,19 +178,11 @@ describe('contract.ts <-> theme.schema.json', () => {
         }
     });
 
-    it("opens the Web source layer to plain CSS only, within the compiler's own length limit", () => {
-        const web = defs.webRenderer.properties as Record<string, never>;
-        const source = web.source as unknown as {
-            properties: {
-                kind: { enum: string[] };
-                css: { maxLength: number };
-            };
-        };
-        // "css" only: a preprocessor would need its own isolated boundary, so authors compile first.
-        expect(source.properties.kind.enum).toEqual(['none', 'css']);
-        // The schema and the compiler must refuse the same length, or an import could pass one and
-        // fail the other.
-        expect(source.properties.css.maxLength).toBe(WEB_SOURCE_MAX_LENGTH);
+    it("limits a theme's CSS to the compiler's own length", () => {
+        // An import must not pass one of the two and fail the other.
+        expect(themeSchema.properties.web.properties.css.maxLength).toBe(
+            WEB_SOURCE_MAX_LENGTH
+        );
     });
 
     it('publishes the THEME-A1 vocabulary as runtime lists identical to the schema', () => {
@@ -249,21 +217,6 @@ describe('contract.ts <-> theme.schema.json', () => {
         );
         expect([...GRID_CONTEXTS]).toEqual(
             Object.keys(defs.gridVariant.properties as object)
-        );
-    });
-
-    it('tells the Web renderer apart by its unbound capabilities, equal to the published list', () => {
-        for (const capability of THEME_CAPABILITIES) {
-            expect(isBoundByWebRenderer(capability), capability).toBe(
-                WEB_RENDERER_CAPABILITIES.includes(capability)
-            );
-        }
-    });
-
-    it('keeps every renderer optional, so the universal layer is never Web-only', () => {
-        expect(themeSchema.required).not.toContain('renderers');
-        expect(Object.keys(defs.reservedRenderer.properties as object)).toEqual(
-            ['supports']
         );
     });
 });

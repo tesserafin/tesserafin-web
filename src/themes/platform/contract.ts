@@ -4,17 +4,18 @@
  *
  * Hand-written, like `src/ui/tokens/types.ts` is for `tokens.schema.json`, and for the same reason:
  * the schema is the published contract and this file is the in-app view of it, not a build output.
- * `contract.parity.test.ts` fails if the two drift on the parts a mismatch would actually break —
- * the capability enum and the presentation vocabularies.
+ * `contract.parity.test.ts` fails if the two drift on the part a mismatch would actually break —
+ * the presentation vocabularies.
  *
  * The split this file encodes is the whole point of v2:
  *
- *   - the UNIVERSAL layer (`ThemeManifest` minus `renderers`) is platform-neutral. It names
+ *   - the UNIVERSAL layer (`ThemeManifest` minus `web`) is platform-neutral. It names
  *     semantic colour, type, spacing, shape, elevation, blur, density, motion, asset roles,
  *     component variants and page composition — concepts every renderer can honour;
- *   - the PLATFORM RENDERER layer (`renderers`) is where anything platform-specific lives. Adding
- *     the Android or Apple renderer adds a key there and changes nothing above it, which is what
- *     stops the universal contract from quietly becoming Web-only.
+ *   - `web` holds what only the Web client reads: the theme's CSS.
+ *
+ * A theme does not say what it needs of a client. A client applies what it knows of the universal
+ * layer, and draws its default for the rest.
  */
 
 import type { TesserafinTokens } from 'ui/tokens/types';
@@ -27,80 +28,6 @@ export type ThemeTokensPartial = {
         ? { [P in keyof TesserafinTokens[K]]?: unknown }
         : TesserafinTokens[K];
 };
-
-/**
- * The closed capability vocabulary (RFC-0007 §5.2).
- *
- * Closed, not open, on purpose: a theme that could claim an undefined capability would be asking
- * a renderer to guarantee something nobody has specified. An unknown name is a validation error.
- */
-export const THEME_CAPABILITIES = [
-    'tokens.core',
-    'tokens.profiles',
-    'assets.roles',
-    'assets.fonts',
-    'presentation.surface',
-    'presentation.mediaCard',
-    'presentation.navigation',
-    'presentation.sectionTitle',
-    'presentation.grid',
-    'presentation.header',
-    'presentation.page.home',
-    'presentation.page.library',
-    'presentation.page.itemDetails',
-    'presentation.page.login',
-    'text.slots',
-    'source.web.css'
-] as const;
-
-export type ThemeCapability = (typeof THEME_CAPABILITIES)[number];
-
-/**
- * What the WEB renderer implements today.
- *
- * Allowed to be narrower than {@link THEME_CAPABILITIES}: a capability DEFINED by the contract
- * and NOT YET BOUND by this renderer is left out of this list (none is, today), and the honest way
- * to say that is to leave it out of this list and let the resolver fall back, rather than to omit them from the
- * contract and pretend the vocabulary is smaller than the product direction requires.
- *
- * `assets.roles` and `assets.fonts` joined it with theme packages (`themePackage.ts`,
- * `packageRuntime.ts`, RFC-0007 §7.3): a role's image is exposed as `--rf-asset-<role>` and read
- * by the app shell and `MediaCard`, and a declared font is registered from the package and mapped
- * wherever the theme's tokens or CSS name it.
- *
- * `presentation.page.home` joined this list once the modern Home route actually read the resolved
- * recipe (`apps/modern/features/home`), and not before. `presentation.page.library` joined it on the
- * same terms: `apps/modern/features/library` now reads `page.library` through `usePresentation()`
- * and composes the route from it. `presentation.page.itemDetails` joined it last, on exactly those
- * terms and no others: `apps/modern/features/details` reads `page.itemDetails` through
- * `usePresentation()` and composes the route from it (#129 Step 2). It was off this list for as
- * long as the route was a legacy `controller` + `view.html` view, then for as long as the migrated
- * route rendered a fixed composition, and it moved in the same commit the route began reading a
- * recipe — never before.
- *
- * `source.web.css` joined this list with the compiler boundary that makes it safe
- * (`themes/platform/webSource.ts`, RFC-0007 §7): a theme's CSS is accepted only after that
- * allow-list compiler has rebuilt and scoped it, and it is applied by the same overlay as the
- * theme's tokens (`features/themeStudio/localThemeOverlay.ts`, `accountStudio.ts`).
- */
-export const WEB_RENDERER_CAPABILITIES: readonly ThemeCapability[] = [
-    'tokens.core',
-    'tokens.profiles',
-    'assets.roles',
-    'assets.fonts',
-    'presentation.surface',
-    'presentation.mediaCard',
-    'presentation.navigation',
-    'presentation.sectionTitle',
-    'presentation.grid',
-    'presentation.header',
-    'presentation.page.home',
-    'presentation.page.library',
-    'presentation.page.itemDetails',
-    'presentation.page.login',
-    'text.slots',
-    'source.web.css'
-] as const;
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -628,20 +555,10 @@ export interface ThemeFont {
     file: string;
 }
 
-export interface ThemeRendererDeclaration {
-    supports?: readonly ThemeCapability[];
-}
-
-export type ThemeWebSource =
-    | { kind: 'none'; css?: undefined }
-    | { kind: 'css'; css: string };
-
-export interface WebRendererDeclaration extends ThemeRendererDeclaration {
-    /**
-     * The Web source layer (RFC-0007 §7): the theme's own CSS, compiled by
-     * `themes/platform/webSource.ts` before anything inserts it.
-     */
-    source?: ThemeWebSource;
+/** What only the Web client reads (RFC-0007 §7). */
+export interface ThemeWeb {
+    /** The theme's own CSS, compiled by `webSource.ts` before anything inserts it. */
+    css: string;
 }
 
 export interface ThemeLineage {
@@ -672,16 +589,7 @@ export interface ThemeManifest {
     fonts?: readonly ThemeFont[];
     presentation?: ThemePresentation;
     text?: ThemeText;
-    capabilities?: {
-        required?: readonly ThemeCapability[];
-        optional?: readonly ThemeCapability[];
-    };
-    renderers?: {
-        web?: WebRendererDeclaration;
-        android?: ThemeRendererDeclaration;
-        ios?: ThemeRendererDeclaration;
-        tv?: ThemeRendererDeclaration;
-    };
+    web?: ThemeWeb;
     lineage?: ThemeLineage;
 }
 

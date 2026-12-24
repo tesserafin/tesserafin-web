@@ -11,7 +11,7 @@ import {
     createDraft,
     draftReducer,
     initHistory,
-    withSourceCss
+    withWebCss
 } from './draftState';
 import { buildOverlayCss, buildSourceCss } from './localThemeOverlay';
 import { getOfficialSource } from './officialSources';
@@ -23,36 +23,12 @@ const draft = createDraft(glass, 'Source test', 'Local author');
 const CSS =
     '[data-rf-slot="media-card"] { border-radius: 0; transition: transform 300ms; }';
 
-describe('withSourceCss', () => {
-    it('adds the source and declares the capability as optional', () => {
-        const manifest = withSourceCss(draft.manifest, CSS);
-        expect(manifest.renderers?.web?.source).toEqual({
-            kind: 'css',
-            css: CSS
-        });
-        expect(manifest.capabilities?.optional).toContain('source.web.css');
+describe('withWebCss', () => {
+    it('adds the CSS, and leaves no trace of it once emptied', () => {
+        const manifest = withWebCss(draft.manifest, CSS);
+        expect(manifest.web).toEqual({ css: CSS });
         expect(validateManifest(manifest).issues).toEqual([]);
-    });
-
-    it('returns the manifest to what it was when the CSS is emptied', () => {
-        const manifest = withSourceCss(
-            withSourceCss(draft.manifest, CSS),
-            '  '
-        );
-        // Glass declares `source: { kind: "none" }`, so that is what comes back.
-        expect(manifest.renderers?.web?.source).toEqual({ kind: 'none' });
-        expect(manifest.capabilities?.optional ?? []).not.toContain(
-            'source.web.css'
-        );
-        expect(manifest).toEqual(draft.manifest);
-    });
-
-    it('leaves a manifest that never declared a source without one, and a cleared one valid', () => {
-        const { renderers: _renderers, ...bare } = draft.manifest;
-        expect(withSourceCss(bare, '')).toEqual(bare);
-        const cleared = withSourceCss(withSourceCss(bare, CSS), '');
-        expect(cleared.renderers?.web?.source).toEqual({ kind: 'none' });
-        expect(validateManifest(cleared).issues).toEqual([]);
+        expect(withWebCss(manifest, '  ')).toEqual(draft.manifest);
     });
 
     it('is one undoable draft change', () => {
@@ -60,7 +36,7 @@ describe('withSourceCss', () => {
             type: 'set-source-css',
             css: CSS
         });
-        expect(history?.present.manifest.renderers?.web?.source?.css).toBe(CSS);
+        expect(history?.present.manifest.web?.css).toBe(CSS);
         expect(
             history && draftReducer(history, { type: 'undo' })?.present
         ).toBe(draft);
@@ -68,7 +44,7 @@ describe('withSourceCss', () => {
 });
 
 describe('the local overlay', () => {
-    const withCss = { ...draft, manifest: withSourceCss(draft.manifest, CSS) };
+    const withCss = { ...draft, manifest: withWebCss(draft.manifest, CSS) };
 
     it('appends the compiled CSS under the draft scope, outside protected surfaces', () => {
         const css = buildOverlayCss(withCss, 'dark');
@@ -83,14 +59,7 @@ describe('the local overlay', () => {
             ...draft,
             manifest: {
                 ...draft.manifest,
-                renderers: {
-                    web: {
-                        source: {
-                            kind: 'css' as const,
-                            css: '.x { color: red; }'
-                        }
-                    }
-                }
+                web: { css: '.x { color: red; }' }
             }
         };
         expect(buildSourceCss(tampered)).toBe('');
@@ -102,10 +71,10 @@ describe('the account theme', () => {
     it('round-trips a draft with CSS through the account package', () => {
         const withCss = {
             ...draft,
-            manifest: withSourceCss(draft.manifest, CSS)
+            manifest: withWebCss(draft.manifest, CSS)
         };
         const studio = readStudio(packageStudio(withCss, 'dark'));
-        expect(studio?.draft.manifest.renderers?.web?.source?.css).toBe(CSS);
+        expect(studio?.draft.manifest.web?.css).toBe(CSS);
     });
 
     it('refuses an account package whose CSS fails the compiler', () => {
@@ -116,14 +85,7 @@ describe('the account theme', () => {
                 ...draft,
                 manifest: {
                     ...draft.manifest,
-                    renderers: {
-                        web: {
-                            source: {
-                                kind: 'css',
-                                css: 'body { display: none; }'
-                            }
-                        }
-                    }
+                    web: { css: 'body { display: none; }' }
                 }
             }
         });

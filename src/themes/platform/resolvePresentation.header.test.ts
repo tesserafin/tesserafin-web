@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import themeSchema from '../../../tesserafin-design/schema/theme.schema.json';
 
-import { type ThemePresentation, WEB_RENDERER_CAPABILITIES } from './contract';
+import type { ThemePresentation } from './contract';
 import {
     HEADER_ACTION_LABELS,
     HEADER_BRAND_LABELS,
@@ -28,13 +28,13 @@ import { resolvePresentation } from './resolvePresentation';
 const resolve = (presentation: unknown) => {
     const resolved = resolvePresentation({
         presentation: presentation as ThemePresentation
-    }).presentation;
+    });
     return { header: resolveHeader(resolved.header, resolved.surface.variant) };
 };
 const officialHeader = (themeId: string) => {
     const manifest = getManifestForThemeId(themeId);
     if (!manifest) throw new Error(themeId);
-    const resolved = resolvePresentation(manifest).presentation;
+    const resolved = resolvePresentation(manifest);
     return resolveHeader(resolved.header, resolved.surface.variant);
 };
 
@@ -122,19 +122,6 @@ describe('header recipe sanitising', () => {
         });
         expect(header.material).toEqual(PLATFORM_DEFAULT_HEADER.material);
         expect(header.nav.style).toBe('plain');
-    });
-
-    it('falls back as one capability on a renderer that lacks it', () => {
-        const resolution = resolvePresentation(
-            { presentation: { header: { density: 'spacious' } } },
-            WEB_RENDERER_CAPABILITIES.filter(
-                (entry) => entry !== 'presentation.header'
-            )
-        );
-        expect(resolution.presentation.header).toEqual({});
-        expect(resolution.fallbacks.map((entry) => entry.capability)).toEqual([
-            'presentation.header'
-        ]);
     });
 
     it('publishes the header keys, and the same lists as the schema', () => {
