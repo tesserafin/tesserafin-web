@@ -10,6 +10,7 @@
             "!.idea",
             "!.vscode",
             "!src/lib/tesserafin-sdk/generated",
+            "!src/themes/official",
             "!tests/e2e/vendor",
             "!**/*.scss"
         ]
@@ -342,7 +343,6 @@
                     "__JF_BUILD_VERSION__",
                     "__PACKAGE_JSON_NAME__",
                     "__PACKAGE_JSON_VERSION__",
-                    "__USE_SYSTEM_FONTS__",
                     "__WEBPACK_SERVE__",
                     "onanimationend",
                     "ongamepadconnected",

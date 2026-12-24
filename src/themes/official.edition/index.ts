@@ -1,13 +1,9 @@
-import 'ui/tokens/official.edition.css';
-import type { ThemeManifest } from 'themes/platform/contract';
-import { mountOfficialSource } from 'themes/platform/officialSource';
-import tokens from 'ui/tokens/official.edition';
-import manifest from '../../../tesserafin-design/themes/edition/theme.json?document';
-import { loadThemeFonts } from '../themeFonts';
+import type { TesserafinTokens } from 'ui/tokens/types';
+
+import tokens from '../../../tesserafin-design/themes/edition/tokens.json';
 import { tokenScheme } from '../tokenColorScheme';
 
-loadThemeFonts(() => import('ui/tokens/official.edition.fonts.css'));
-mountOfficialSource(manifest as ThemeManifest);
+const { color } = tokens as TesserafinTokens;
 
-export default tokenScheme(tokens.color.dark, 'dark');
-export const light = tokenScheme(tokens.color.light!, 'light');
+export default tokenScheme(color.dark, 'dark');
+export const light = tokenScheme(color.light!, 'light');

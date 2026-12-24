@@ -141,7 +141,7 @@
         "build:development": "webpack --config webpack.dev.js",
         "build:production": "cross-env NODE_ENV=\"production\" webpack --config webpack.prod.js",
         "build:check": "npm run typecheck",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "tsc",
         "typecheck:watch": "tsc --noEmit --watch",
         "generate:tesserafin-sdk": "node scripts/generate-tesserafin-sdk.mjs",
         "update:google-fonts": "node scripts/update-google-fonts.mjs && biome format --write src/apps/modern/features/themeStudio/googleFonts.catalogue.json",

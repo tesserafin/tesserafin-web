@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { toTokenFields } from 'apps/modern/features/themeStudio/tokenModel';
-import { officialClassicTokens as officialClassic } from 'ui/tokens/official.classic';
+import type { TesserafinTokens } from 'ui/tokens/types';
+
+import classic from '../../../tesserafin-design/themes/classic/tokens.json';
 
 import { explainTokenValue, validateTokens } from './validateTokens';
+
+const officialClassic = classic as TesserafinTokens;
 
 describe('explainTokenValue', () => {
     it.each([

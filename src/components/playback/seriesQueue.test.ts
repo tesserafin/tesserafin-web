@@ -9,7 +9,6 @@ import {
 } from './__testSupport/livetvHarness';
 
 vi.stubGlobal('__WEBPACK_SERVE__', false);
-vi.stubGlobal('__USE_SYSTEM_FONTS__', false);
 vi.stubGlobal('__JF_BUILD_VERSION__', 'test');
 
 const seriesId = 'series';

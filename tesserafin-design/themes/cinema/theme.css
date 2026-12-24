@@ -1,0 +1,78 @@
+/* A darkened auditorium: marquee lettering, brass, velvet. */
+[data-rf-slot="home-hero"] h2 {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 7vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+[data-rf-slot="media-shelf"] h2,
+[data-rf-slot="media-shelf"] h3 {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+[data-rf-slot="home-composition"] {
+    background-image: radial-gradient(
+        120% 60rem at 50% 0,
+        rgba(74, 18, 32, 0.55),
+        transparent 70%
+    );
+}
+[data-rf-slot="media-card"][data-rf-shape="rectangle"] {
+    box-shadow: 0 0.75rem 2.25rem rgba(0, 0, 0, 0.5);
+}
+[data-rf-slot="tab"] {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+/* The screen: square, centred, between two curtains. */
+[data-rf-slot="home-hero"] {
+    border-radius: 0;
+}
+[data-rf-slot="home-hero"] > div {
+    align-items: center;
+    text-align: center;
+    padding-inline: clamp(1.5rem, 14vw - 4.5rem, 13.5rem);
+}
+[data-rf-slot="home-hero"]::before,
+[data-rf-slot="home-hero"]::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    width: clamp(0rem, 14vw - 6rem, 12rem);
+    background: repeating-linear-gradient(
+        90deg,
+        #4a1220 0 1.4rem,
+        #2f0b14 1.4rem 2.25rem
+    );
+    pointer-events: none;
+}
+[data-rf-slot="home-hero"]::before {
+    left: 0;
+}
+[data-rf-slot="home-hero"]::after {
+    right: 0;
+}
+[data-rf-slot="home-hero"] button,
+[data-rf-slot="home-hero"] > div > a {
+    align-self: center;
+    border-radius: 0;
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+[data-rf-slot="app-topnav"] a {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}

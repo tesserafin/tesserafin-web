@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { validateManifest } from 'themes/platform/validateManifest';
-import {
-    enterProtectedSurface,
-    PROTECTED_ATTRIBUTE
-} from 'themes/platform/protectedSurface';
+import { PROTECTED_ATTRIBUTE } from 'themes/platform/attributes';
+import { enterProtectedSurface } from 'themes/platform/protectedSurface';
 
 import { packageStudio, readStudio } from './accountStudio';
 import {

@@ -347,14 +347,13 @@ The CSS layer still accepts no image and no font; both arrive with the **theme p
 5. **Account themes** carry no package: display preferences hold 64 KB. The account copy keeps
    tokens, recipes, texts and CSS, and drops `assets` and `fonts`, so other devices degrade exactly
    as a renderer without packages does.
-6. **Official themes** are packages too (2026-12-21). Their files and licences live in
-   `tesserafin-design/themes/<id>/fonts/`; `generate:tokens` turns the manifest's `fonts` into
-   `@font-face` rules (`ui/tokens/<id>.fonts.css`), loaded with the theme and skipped on televisions
-   and in `USE_SYSTEM_FONTS` builds. They keep their own family names: the files ship with the app,
-   so there is nothing to isolate. Figtree belongs to Classic, the default theme, and is declared
-   for every theme. Their CSS is their manifest's `source.css`, compiled by §7.2's compiler under a
-   scope that yields to a local or account theme. A Studio copy gets the same files and CSS in its
-   own package; a copy of Classic carries no font, since Figtree is always there.
+6. **Official themes** are packages too: a folder of `tesserafin-design/themes/` with a manifest,
+   the tokens, and when they need them a `theme.css`, fonts and their licence. `npm run
+   generate:tokens` turns each one into a single stylesheet of the app (`src/themes/official/`),
+   with its CSS compiled by §7.2's compiler under a scope that yields to a local or account theme.
+   Their fonts keep their own family names, because they ship with the app: any theme may use them,
+   and a browser only downloads those of the text it draws. A Studio copy gets the same files and CSS
+   in its own package; a copy of Classic carries no font, since Figtree is always there.
 7. **Google Fonts, at authoring time only.** The Studio can download a face of any Google Fonts
    family into the draft's package: Latin, plus one other script the author picks. The catalogue
    ships with the app, because Google's cannot be read from a browser; `npm run

@@ -4,8 +4,7 @@ import { createRoot } from 'react-dom/client';
 import TrackMenus from 'apps/modern/features/playerTracks/TrackMenus';
 import { setTrackMenuHost } from 'apps/modern/features/playerTracks/playerTracks';
 import keyboardNavigation from 'scripts/keyboardNavigation';
-import 'ui/tokens/official.classic.css';
-import 'ui/tokens/official.glass.css';
+import 'themes/official';
 import 'styles/focus-visible.scss';
 
 import { commands, removeTrigger, stopPlayback } from './engine';

@@ -37,10 +37,9 @@
  *   {@link MAX_DEPTH} deep.
  */
 
-import { PROTECTED_ATTRIBUTE } from './protectedSurface';
-import { rewriteFontStack } from './themePackage';
-
-export { PROTECTED_ATTRIBUTE };
+// Full paths: the build of the official themes runs this module in Node.
+import { PROTECTED_ATTRIBUTE } from './attributes.ts';
+import { rewriteFontStack } from './themePackage.ts';
 
 export const WEB_SOURCE_MAX_LENGTH = 32768;
 const MAX_RULES = 1000;
@@ -285,11 +284,11 @@ const FORBIDDEN_CHARACTER: Readonly<Record<string, string>> = {
 };
 
 class StructuralError extends Error {
-    constructor(
-        message: string,
-        readonly offset: number
-    ) {
+    readonly offset: number;
+
+    constructor(message: string, offset: number) {
         super(message);
+        this.offset = offset;
     }
 }
 
@@ -353,14 +352,20 @@ export function validateWebCss(
 class Compiler {
     private readonly issues: WebSourceIssue[] = [];
     private readonly keyframes = new Set<string>();
+    private readonly source: string;
+    private readonly scope: string;
+    private readonly families: ReadonlyMap<string, string>;
     private readonly motionScope: string;
     private rules = 0;
 
     constructor(
-        private readonly source: string,
-        private readonly scope: string,
-        private readonly families: ReadonlyMap<string, string>
+        source: string,
+        scope: string,
+        families: ReadonlyMap<string, string>
     ) {
+        this.source = source;
+        this.scope = scope;
+        this.families = families;
         this.motionScope = `${scope}:not([data-rf-reduced-motion])`;
     }
 

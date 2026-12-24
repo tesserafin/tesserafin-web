@@ -11,19 +11,9 @@ import {
     type ThemePackageFiles,
     toPackageFile
 } from 'themes/platform/themePackage';
-import cinema from 'ui/tokens/official.cinema.files';
-import edition from 'ui/tokens/official.edition.files';
-import vibrant from 'ui/tokens/official.vibrant.files';
 
 import type { ThemeDraft } from './draftFormat';
-
-const OFFICIAL_FILES: Readonly<
-    Record<string, Readonly<Record<string, string>>>
-> = {
-    'official.edition': edition,
-    'official.cinema': cinema,
-    'official.vibrant': vibrant
-};
+import { getOfficialSource } from './officialSources';
 
 async function readFile(
     path: string,
@@ -48,7 +38,7 @@ export async function withOfficialFiles(
     draft: ThemeDraft,
     files: ThemePackageFiles
 ): Promise<ThemePackageFiles> {
-    const shipped = OFFICIAL_FILES[draft.basedOn.id] ?? {};
+    const shipped = getOfficialSource(draft.basedOn.id)?.files ?? {};
     const missing = (draft.manifest.fonts ?? []).filter(
         ({ file }) => !files[file] && typeof shipped[file] === 'string'
     );

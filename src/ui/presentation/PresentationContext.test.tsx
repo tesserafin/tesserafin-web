@@ -3,12 +3,10 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import {
-    MANIFEST_THEME_IDS,
-    getManifestForThemeId
-} from 'themes/platform/manifests';
+import OFFICIAL_THEMES from 'themes/official';
+import { getThemeSummary } from 'themes/platform/manifests';
 import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
-import { THEME_REGISTRY, getThemeEntry } from 'themes/registry';
+import { THEME_REGISTRY } from 'themes/registry';
 import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import {
     clearAppliedPresentation,
@@ -63,7 +61,7 @@ describe('PresentationProvider', () => {
                 </PresentationProvider>
             );
         });
-        const manifest = getManifestForThemeId('official.classic');
+        const manifest = getThemeSummary('official.classic');
         expect(read().presentation.surface.variant).toBe(
             manifest?.presentation?.surface?.variant
         );
@@ -95,13 +93,13 @@ describe('PresentationProvider', () => {
     });
 });
 
-describe('getManifestForThemeId', () => {
+describe('getThemeSummary', () => {
     it.each([
         ['official.classic', 'official.classic'],
         ['official.glass', 'official.glass'],
         ['official.glass.light', 'official.glass']
-    ])('maps %s to the %s manifest', (themeId, manifestId) => {
-        expect(getManifestForThemeId(themeId)?.id).toBe(manifestId);
+    ])('maps %s to the theme %s', (themeId, id) => {
+        expect(getThemeSummary(themeId)?.id).toBe(id);
     });
 });
 
@@ -273,27 +271,10 @@ describe("the theme's choices on <html>", () => {
     });
 });
 
-describe('manifest / registry parity', () => {
-    it('every manifest still resolves through the registry', () => {
-        // `getManifestForThemeId` keys on `tokenThemeId ?? id`. A registry rename would silently
-        // orphan a manifest — the theme would keep its palette and quietly lose its presentation,
-        // with nothing failing. This is what makes that impossible.
-        for (const manifestId of MANIFEST_THEME_IDS) {
-            expect(getThemeEntry(manifestId)).toBeDefined();
-            expect(getManifestForThemeId(manifestId)?.id).toBe(manifestId);
-        }
-    });
-
-    it('covers every official theme the registry offers', () => {
-        // Any `official.*` entry must resolve to a manifest. A new official theme added to the
-        // registry without one would fall back to the platform default and look like a design
-        // decision rather than an omission.
-        const officialIds = THEME_REGISTRY.filter((entry) =>
-            entry.id.startsWith('official.')
-        ).map((entry) => entry.id);
-        expect(officialIds.length).toBeGreaterThan(0);
-        for (const id of officialIds) {
-            expect(getManifestForThemeId(id)).toBeDefined();
-        }
+describe('the registry and the official themes', () => {
+    it('name the same ones', () => {
+        expect(
+            new Set(THEME_REGISTRY.map(({ id }) => getThemeSummary(id)?.id))
+        ).toEqual(new Set(OFFICIAL_THEMES.map(({ id }) => id)));
     });
 });

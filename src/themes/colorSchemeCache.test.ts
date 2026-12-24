@@ -5,11 +5,11 @@ import {
     ensureColorSchemeLoaded,
     getColorSchemes
 } from './colorSchemeCache';
-import classic from 'ui/tokens/official.classic';
-import glassTokens from 'ui/tokens/official.glass';
-import cinema from 'ui/tokens/official.cinema';
-import edition from 'ui/tokens/official.edition';
-import vibrant from 'ui/tokens/official.vibrant';
+import cinema from '../../tesserafin-design/themes/cinema/tokens.json';
+import classic from '../../tesserafin-design/themes/classic/tokens.json';
+import edition from '../../tesserafin-design/themes/edition/tokens.json';
+import glassTokens from '../../tesserafin-design/themes/glass/tokens.json';
+import vibrant from '../../tesserafin-design/themes/vibrant/tokens.json';
 import { getThemeEntry } from './registry';
 
 afterEach(() => {

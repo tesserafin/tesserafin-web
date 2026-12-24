@@ -2,7 +2,7 @@
  * Unit coverage for the token → custom-property projection (`./projectTokens.ts`).
  *
  * The load-bearing tests here are the ones that pin projected property **names** against the
- * generated stylesheet (`./official.glass.css`). A projection that writes `--rf-fontSize-md` or
+ * generated stylesheet (`themes/official/official.glass.css`). A projection that writes `--rf-fontSize-md` or
  * `--rf-color-dark-surface` instead of the generated name is not an error anywhere — it is a
  * perfectly valid custom property that simply nothing reads. It would leave the whole bridge a
  * silent no-op while every object-level assertion still passed, which is precisely the class of
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { officialGlassTokens } from './official.glass';
+import glass from '../../../tesserafin-design/themes/glass/tokens.json';
 import {
     CASCADE_OVERRIDES,
     PROFILE_CASCADE,
@@ -31,9 +31,15 @@ import {
     type ActiveProfiles
 } from './profiles';
 import { applyCustomProperties, toCustomProperties } from './projectTokens';
+import type { TesserafinTokens } from './types';
+
+const officialGlassTokens = glass as TesserafinTokens;
 
 const GLASS_CSS = readFileSync(
-    resolve(dirname(fileURLToPath(import.meta.url)), 'official.glass.css'),
+    resolve(
+        dirname(fileURLToPath(import.meta.url)),
+        '../../themes/official/official.glass.css'
+    ),
     'utf-8'
 );
 

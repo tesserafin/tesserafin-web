@@ -1,0 +1,23 @@
+/* A printed film journal: serif headlines, rules instead of boxes. */
+[data-rf-slot="home-hero"] h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 400;
+    line-height: 1;
+}
+[data-rf-slot="home-hero"] p {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--rf-typography-font-size-md);
+}
+[data-rf-slot="media-shelf"] {
+    border-top: 2px solid var(--rf-color-text);
+    padding-top: 0.75rem;
+}
+[data-rf-slot="home-hero"] {
+    border-radius: 0;
+}
+[data-rf-slot="home-hero"] button,
+[data-rf-slot="home-hero"] > div > a {
+    border-radius: 0;
+    font-weight: 500;
+}

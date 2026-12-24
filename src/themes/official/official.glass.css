@@ -1,16 +1,28 @@
-/**
- * GENERATED — do not edit by hand.
- * Source: tesserafin-design/themes/glass/{theme,tokens}.json
- * Regenerate: npm run generate:tokens
- *
- * Scoping:
- *   - [data-rf-theme="official.glass"] — base tier: mode-independent tokens plus the "dark"
- *     mode color tokens (the app-wide default mode).
- *   - [data-rf-theme="official.glass"][data-rf-mode="<mode>"] — color token overrides for every other
- *     mode, layered on top of the base tier via CSS cascade order.
- */
+/* Generated from tesserafin-design/themes/glass by `npm run generate:tokens`: do not edit. */
 
 [data-rf-theme="official.glass"] {
+    --rf-color-background: #0b0e14;
+    --rf-color-surface: rgba(22, 27, 38, 0.55);
+    --rf-color-surface-variant: rgba(30, 37, 52, 0.6);
+    --rf-color-text: #eaf0ff;
+    --rf-color-text-muted: rgba(234, 240, 255, 0.65);
+    --rf-color-primary: #4fd1ff;
+    --rf-color-on-primary: #03121a;
+    --rf-color-accent: #8a7dff;
+    --rf-color-error: #ff6b6b;
+    --rf-color-warning: #ffb454;
+    --rf-color-success: #5ee6a8;
+    --rf-color-focus: rgba(79, 209, 255, 0.45);
+    --rf-color-divider: rgba(234, 240, 255, 0.12);
+    --rf-color-info: #4fd1ff;
+    --rf-color-on-accent: #0b0e14;
+    --rf-color-scrim: rgba(0, 0, 0, 0.85);
+    --rf-color-progress-track: rgba(0, 0, 0, 0.4);
+    --rf-color-progress-fill: #4fd1ff;
+    --rf-color-scrollbar-thumb: rgba(234, 240, 255, 0.24);
+    --rf-color-scrollbar-track: rgba(11, 14, 20, 0.6);
+    --rf-color-osd-background: rgba(8, 8, 8, 0.45);
+    --rf-color-osd-text: #fff;
     --rf-typography-font-family-base: "Noto Sans", sans-serif;
     --rf-typography-font-family-mono: ui-monospace, monospace;
     --rf-typography-font-family-serif: Georgia, "Noto Serif", serif;
@@ -45,6 +57,13 @@
     --rf-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --rf-motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
     --rf-motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+    --rf-density: comfortable;
+    --rf-blur-sm: 8px;
+    --rf-backdrop-filter-sm: blur(8px);
+    --rf-blur-md: 16px;
+    --rf-backdrop-filter-md: blur(16px);
+    --rf-blur-lg: 28px;
+    --rf-backdrop-filter-lg: blur(28px);
     --rf-focus-width: 2px;
     --rf-focus-offset: 2px;
     --rf-size-shelf-item-width: 260px;
@@ -54,35 +73,6 @@
     --rf-size-hero-viewport-height: 55;
     --rf-effect-ambient-brightness: 0.3;
     --rf-effect-ambient-saturation: 1;
-    --rf-density: comfortable;
-    --rf-blur-sm: 8px;
-    --rf-backdrop-filter-sm: blur(8px);
-    --rf-blur-md: 16px;
-    --rf-backdrop-filter-md: blur(16px);
-    --rf-blur-lg: 28px;
-    --rf-backdrop-filter-lg: blur(28px);
-    --rf-color-background: #0b0e14;
-    --rf-color-surface: rgba(22, 27, 38, 0.55);
-    --rf-color-surface-variant: rgba(30, 37, 52, 0.6);
-    --rf-color-text: #eaf0ff;
-    --rf-color-text-muted: rgba(234, 240, 255, 0.65);
-    --rf-color-primary: #4fd1ff;
-    --rf-color-on-primary: #03121a;
-    --rf-color-accent: #8a7dff;
-    --rf-color-error: #ff6b6b;
-    --rf-color-warning: #ffb454;
-    --rf-color-success: #5ee6a8;
-    --rf-color-focus: rgba(79, 209, 255, 0.45);
-    --rf-color-divider: rgba(234, 240, 255, 0.12);
-    --rf-color-info: #4fd1ff;
-    --rf-color-on-accent: #0b0e14;
-    --rf-color-scrim: rgba(0, 0, 0, 0.85);
-    --rf-color-progress-track: rgba(0, 0, 0, 0.4);
-    --rf-color-progress-fill: #4fd1ff;
-    --rf-color-scrollbar-thumb: rgba(234, 240, 255, 0.24);
-    --rf-color-scrollbar-track: rgba(11, 14, 20, 0.6);
-    --rf-color-osd-background: rgba(8, 8, 8, 0.45);
-    --rf-color-osd-text: #fff;
 }
 
 [data-rf-theme="official.glass"][data-rf-mode="light"] {

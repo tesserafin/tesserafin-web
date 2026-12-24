@@ -17,7 +17,7 @@
  * the assertions read `getComputedStyle` out of Chromium's own style engine:
  *
  *   - the token custom properties are the committed generated files
- *     (`src/ui/tokens/official.{glass,classic}.css`), read from disk verbatim;
+ *     (`src/themes/official/official.{glass,classic}.css`), read from disk verbatim;
  *   - the consuming rule is `src/ui/components/Surface/Surface.scss` compiled by the project's own
  *     `sass` dependency — the real `.rf-surface--glass` rule, which `@include`s the real
  *     `_glass-surface.scss` mixin, so the property it reads is whatever the mixin actually reads;
@@ -52,7 +52,7 @@ const findRepoRoot = (): string => {
     while (true) {
         if (
             existsSync(
-                resolve(dir, 'tesserafin-design/web/backdrop-filter.mjs')
+                resolve(dir, 'tesserafin-design/schema/tokens.schema.json')
             )
         ) {
             return dir;
@@ -179,8 +179,8 @@ export const buildFixtureHtml = async (
 <html data-rf-theme="${themeId}" data-rf-mode="${mode}">
 <head>
 <meta charset="utf-8">
-<style>${readRepoFile('src/ui/tokens/official.classic.css')}</style>
-<style>${readRepoFile('src/ui/tokens/official.glass.css')}</style>
+<style>${readRepoFile('src/themes/official/official.classic.css')}</style>
+<style>${readRepoFile('src/themes/official/official.glass.css')}</style>
 <style>${surfaceCss}</style>
 <style>${sidebarCss}</style>
 <style>
