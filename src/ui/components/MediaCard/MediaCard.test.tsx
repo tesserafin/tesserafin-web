@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { DEFAULT_PRESENTATION } from 'themes/platform/resolvePresentation';
+import { officialTheme } from 'themes/registry';
 import { PresentationProvider } from '../../presentation/PresentationContext';
 
 import { MediaCard } from './MediaCard';
@@ -160,7 +160,7 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
     it('projects the active theme hover and title-placement choices', () => {
         act(() => {
             root.render(
-                <PresentationProvider themeId='official.classic'>
+                <PresentationProvider theme={officialTheme('official.classic')}>
                     <MediaCard title='T' imageAspect='poster' />
                 </PresentationProvider>
             );
@@ -175,7 +175,7 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
     it("takes the theme's shape unless its shelf states one", () => {
         act(() => {
             root.render(
-                <PresentationProvider themeId='official.vibrant'>
+                <PresentationProvider theme={officialTheme('official.vibrant')}>
                     <MediaCard title='A' imageAspect='poster' />
                     <MediaCard title='B' imageAspect='poster' shape='circle' />
                 </PresentationProvider>
@@ -192,14 +192,8 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
         act(() => {
             root.render(
                 <PresentationProvider
-                    value={{
-                        presentation: {
-                            ...DEFAULT_PRESENTATION,
-                            mediaCard: {
-                                ...DEFAULT_PRESENTATION.mediaCard,
-                                progressStyle: 'none'
-                            }
-                        }
+                    theme={{
+                        presentation: { mediaCard: { progressStyle: 'none' } }
                     }}
                 >
                     <MediaCard
@@ -233,14 +227,8 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
         act(() => {
             root.render(
                 <PresentationProvider
-                    value={{
-                        presentation: {
-                            ...DEFAULT_PRESENTATION,
-                            mediaCard: {
-                                ...DEFAULT_PRESENTATION.mediaCard,
-                                imageAspect: 'backdrop'
-                            }
-                        }
+                    theme={{
+                        presentation: { mediaCard: { imageAspect: 'backdrop' } }
                     }}
                 >
                     <MediaCard title='T' imageAspect='poster' />

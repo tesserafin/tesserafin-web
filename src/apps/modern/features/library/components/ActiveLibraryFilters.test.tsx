@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { officialTheme } from 'themes/registry';
 
 (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -123,7 +124,7 @@ async function render(theme = 'official.classic', params = query) {
     await act(async () => {
         root.render(
             <QueryClientProvider client={client}>
-                <PresentationProvider themeId={theme}>
+                <PresentationProvider theme={officialTheme(theme)}>
                     <RouterProvider router={router} />
                 </PresentationProvider>
             </QueryClientProvider>

@@ -3,14 +3,11 @@
  * be a stable, cross-route API — components and their prop types, never MUI internals.
  */
 
-export type {
-    PresentationContextValue,
-    PresentationProviderProps
-} from './presentation/PresentationContext';
+export type { PresentationProviderProps } from './presentation/PresentationContext';
 export {
     PresentationProvider,
     usePresentation,
-    usePresentationContext
+    useThemeText
 } from './presentation/PresentationContext';
 export type { EmptyStateProps } from './components/states/EmptyState';
 export { EmptyState } from './components/states/EmptyState';

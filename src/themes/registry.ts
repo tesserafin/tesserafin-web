@@ -1,13 +1,16 @@
+import OFFICIAL_THEMES from './official';
+import type { ShownTheme } from './platform/contract';
+
 /**
  * Single source of truth for the themes Tesserafin Web ships with (RFC-0005 §7.4).
  *
  * `src/hooks/useThemes.ts` offers the themes of `getSelectableThemeEntries()` (below), and
- * `src/scripts/settings/webSettings.js` resolves a stored id against `THEME_REGISTRY`.
- * `experimental` entries are offered too, carrying a badge — see that field's doc.
+ * `officialTheme()` resolves a stored id. `experimental` entries are offered too, carrying a badge:
+ * see that field's doc.
  */
 export interface ThemeRegistryEntry {
     /**
-     * Stable identifier: the persisted `userSettings.theme()` value.
+     * Stable identifier: what a person's choice of theme is stored as.
      */
     id: string;
     /** Display name shown in theme pickers. */
@@ -30,7 +33,7 @@ export interface ThemeRegistryEntry {
      *
      * Declared explicitly rather than derived by stripping a `.light` suffix: a naming convention
      * that load-bearing would be an unpublished resolution rule, and this field is readable at the
-     * one place it is decided. `themes/useAppTheme.ts` is the only consumer.
+     * one place it is decided. `officialTheme()` is the only consumer.
      */
     tokenThemeId?: string;
     /** True for themes shipped and maintained by the Tesserafin project. */
@@ -127,3 +130,26 @@ export const getDefaultThemeEntry = (): ThemeRegistryEntry =>
 
 /** Its id: what an unset or unknown preference stands for. */
 export const DEFAULT_THEME_ID = getDefaultThemeEntry().id;
+
+const SHOWN: ReadonlyMap<string, ShownTheme> = new Map(
+    THEME_REGISTRY.map((entry) => {
+        const id = entry.tokenThemeId ?? entry.id;
+        const theme = OFFICIAL_THEMES.find((official) => official.id === id);
+        return [
+            entry.id,
+            {
+                id,
+                mode: entry.defaultMode,
+                presentation: theme?.presentation,
+                text: theme?.text?.slots
+            }
+        ];
+    })
+);
+
+/**
+ * An official theme as the page shows it, always the same object for the same id. An id this build
+ * does not have, for one stored by another version, stands for the default theme.
+ */
+export const officialTheme = (id: string = DEFAULT_THEME_ID): ShownTheme =>
+    (SHOWN.get(id) ?? SHOWN.get(DEFAULT_THEME_ID))!;

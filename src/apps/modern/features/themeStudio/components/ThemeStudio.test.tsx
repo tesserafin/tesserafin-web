@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { serialiseDraft } from '../draftFormat';
 import { createDraft } from '../draftState';
 import { getOfficialSource } from '../officialSources';
+import { appliedManifest } from '../testing/applied';
 
 import { ThemeStudio } from './ThemeStudio';
 
@@ -68,8 +69,6 @@ function findButton(text: string) {
 
 beforeEach(() => {
     window.localStorage.clear();
-    document.getElementById('tesserafin-local-theme-overlay')?.remove();
-    document.documentElement.removeAttribute('data-rf-local-theme');
     container = document.createElement('div');
     document.body.appendChild(container);
     act(() => {
@@ -116,9 +115,7 @@ describe('Theme Studio — the whole path', () => {
                 .querySelector('[data-testid="theme-studio-preview"]')
                 ?.getAttribute('data-rf-theme')
         ).toBe('official.cinema');
-        expect(
-            document.documentElement.hasAttribute('data-rf-local-theme')
-        ).toBe(false);
+        expect(appliedManifest()).toBeUndefined();
     }, 15000);
 
     it('creates a draft, previews it, and does not touch the live document', () => {
@@ -133,33 +130,28 @@ describe('Theme Studio — the whole path', () => {
         ).not.toBeNull();
 
         // The whole point of "explicit Apply": creating and previewing a draft changes nothing.
-        expect(
-            document.documentElement.getAttribute('data-rf-local-theme')
-        ).toBeNull();
-        expect(
-            document.getElementById('tesserafin-local-theme-overlay')
-        ).toBeNull();
+        expect(document.documentElement.getAttributeNames()).toEqual([
+            'data-rf-protected'
+        ]);
+        expect(appliedManifest()).toBeUndefined();
     });
 
-    it('applies only when asked, and reverts completely', () => {
-        render();
+    it('applies only when asked, and stops when asked', async () => {
+        const onApply = vi.fn(async () => undefined);
+        const click = (text: string) =>
+            act(async () => findButton(text)?.click());
+        act(() => root.render(<ThemeStudio onApply={onApply} />));
         clickButtonLabelled('Copy Tesserafin Classic');
-        clickButtonLabelled('Apply to Tesserafin');
+        expect(findButton('Stop using this theme')).toBeUndefined();
 
-        expect(
-            document.documentElement.getAttribute('data-rf-local-theme')
-        ).toBe('local.my-theme');
-        expect(
-            document.getElementById('tesserafin-local-theme-overlay')
-        ).not.toBeNull();
+        await click('Apply to Tesserafin');
+        expect(appliedManifest()?.id).toBe('local.my-theme');
+        expect(onApply).toHaveBeenLastCalledWith(true);
 
-        clickButtonLabelled('Stop using this theme');
-        expect(
-            document.documentElement.getAttribute('data-rf-local-theme')
-        ).toBeNull();
-        expect(
-            document.getElementById('tesserafin-local-theme-overlay')
-        ).toBeNull();
+        act(() => root.render(<ThemeStudio applied onApply={onApply} />));
+        await click('Stop using this theme');
+        expect(onApply).toHaveBeenLastCalledWith(false);
+        expect(appliedManifest()).toBeUndefined();
     });
 
     it('persists the draft and restores it on remount', () => {

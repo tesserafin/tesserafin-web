@@ -6,7 +6,6 @@ import { appHost } from 'components/apphost';
 import layoutManager from 'components/layoutManager';
 import { AppFeature } from 'constants/appFeature';
 import { useApi } from 'hooks/useApi';
-import themeManager from 'scripts/themeManager';
 import { currentSettings, UserSettings } from 'scripts/settings/userSettings';
 import { DEFAULT_THEME_ID } from 'themes/registry';
 
@@ -103,7 +102,7 @@ async function loadDisplaySettings({
             user?.Configuration?.ContentPackBrowsingPreference ??
             ContentPackBrowsingPreference.MediaFamilyFirst,
         customCss: settings.customCss() || '',
-        dashboardTheme: settings.dashboardTheme() || DEFAULT_THEME_ID,
+        dashboardTheme: settings.dashboardTheme() || '',
         dateTimeLocale: settings.dateTimeLocale() || 'auto',
         disableCustomCss: Boolean(settings.disableCustomCss()),
         displayMissingEpisodes:
@@ -155,7 +154,11 @@ async function saveDisplaySettings({
         userSettings.language(normalizeValue(newDisplaySettings.language));
     }
     userSettings.customCss(normalizeValue(newDisplaySettings.customCss));
-    userSettings.dashboardTheme(newDisplaySettings.dashboardTheme);
+    userSettings.dashboardTheme(
+        newDisplaySettings.dashboardTheme === 'app'
+            ? ''
+            : newDisplaySettings.dashboardTheme
+    );
     userSettings.dateTimeLocale(
         normalizeValue(newDisplaySettings.dateTimeLocale)
     );
@@ -189,17 +192,13 @@ async function saveDisplaySettings({
 
     layoutManager.setLayout(normalizeValue(newDisplaySettings.layout));
 
-    const promises = [themeManager.setTheme(userSettings.theme())];
-
     if (user.Id && user.Configuration) {
         user.Configuration.DisplayMissingEpisodes =
             newDisplaySettings.displayMissingEpisodes;
         user.Configuration.ContentPackBrowsingPreference =
             newDisplaySettings.contentPackBrowsingPreference;
-        promises.push(api.updateUserConfiguration(user.Id, user.Configuration));
+        await api.updateUserConfiguration(user.Id, user.Configuration);
     }
-
-    await Promise.all(promises);
 
     /*
      * Re-read the user and publish it on the same event the sign-in path uses.

@@ -13,7 +13,6 @@ import { moviesLibraryId } from './support/server';
  */
 
 const COMPOSITION = '[data-rf-slot="library-composition"]';
-const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
 
 /** The catalogue-shaping parameters. Everything else on the URL is transport or cache-busting. */
 const LEDGER_PARAMS = [
@@ -235,16 +234,10 @@ async function applyRecipeThroughStudio(
 
     await page.getByRole('button', { name: /Apply to Tesserafin/i }).click();
 
-    await expect
-        .poll(
-            async () =>
-                page.evaluate(
-                    (key) => window.localStorage.getItem(key),
-                    APPLIED_KEY
-                ),
-            { timeout: 10_000, message: 'Apply never reached the live record' }
-        )
-        .not.toBeNull();
+    // The Studio says so once the page shows the theme.
+    await expect(
+        page.getByRole('button', { name: /Stop using this theme/i })
+    ).toBeVisible({ timeout: 10_000 });
 }
 
 test.describe('Library page composition, against the live route', () => {

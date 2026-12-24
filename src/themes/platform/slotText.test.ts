@@ -60,66 +60,52 @@ describe('fillTemplate (THEME-A2 §4)', () => {
 
 describe('resolveOverride (THEME-A2 §5)', () => {
     const slot = 'library.suggestions.upcomingEpisodes.title';
+    const resolve = (words: Record<string, unknown>, culture: string) =>
+        resolveOverride(
+            { [slot]: words as Record<string, string> },
+            slot,
+            culture,
+            {},
+            'title'
+        );
 
     it('never shows an override in another language', () => {
-        const layers = [{ [slot]: { fr: 'Prochains épisodes' } }];
-        expect(
-            resolveOverride(layers, slot, 'nl', {}, 'title')
-        ).toBeUndefined();
-        expect(
-            resolveOverride(layers, slot, 'en-us', {}, 'title')
-        ).toBeUndefined();
+        const words = { fr: 'Prochains épisodes' };
+        expect(resolve(words, 'nl')).toBeUndefined();
+        expect(resolve(words, 'en-us')).toBeUndefined();
     });
 
     it('applies a language override under its regions, not the reverse', () => {
-        expect(
-            resolveOverride(
-                [{ [slot]: { fr: 'À venir' } }],
-                slot,
-                'fr-ca',
-                {},
-                'title'
-            )
-        ).toEqual({ text: 'À venir', lang: 'fr' });
-        expect(
-            resolveOverride(
-                [{ [slot]: { 'fr-ca': 'À venir (CA)' } }],
-                slot,
-                'fr',
-                {},
-                'title'
-            )
-        ).toBeUndefined();
+        expect(resolve({ fr: 'À venir' }, 'fr-ca')).toEqual({
+            text: 'À venir',
+            lang: 'fr'
+        });
+        expect(resolve({ 'fr-ca': 'À venir (CA)' }, 'fr')).toBeUndefined();
     });
 
-    it('prefers the region over the language, and the local draft over the theme', () => {
-        const local = { [slot]: { fr: 'Local' } };
-        const theme = { [slot]: { 'fr-ca': 'Thème CA', fr: 'Thème' } };
-        expect(
-            resolveOverride([null, theme], slot, 'fr-ca', {}, 'title')
-        ).toEqual({
+    it('prefers the region over the language', () => {
+        expect(resolve({ 'fr-ca': 'Thème CA', fr: 'Thème' }, 'fr-ca')).toEqual({
             text: 'Thème CA',
             lang: 'fr-ca'
         });
-        expect(
-            resolveOverride([local, theme], slot, 'fr-ca', {}, 'title')?.text
-        ).toBe('Local');
     });
 
-    it('skips an invalid value to the next one, per slot and per language', () => {
-        const local = { [slot]: { 'fr-ca': '', fr: 7 as unknown as string } };
-        const theme = { [slot]: { fr: 'Thème' } };
-        expect(
-            resolveOverride([local, theme], slot, 'fr-ca', {}, 'title')?.text
-        ).toBe('Thème');
+    it('skips an invalid value to the next language', () => {
+        expect(resolve({ 'fr-ca': '', fr: 'Thème' }, 'fr-ca')?.text).toBe(
+            'Thème'
+        );
+        expect(resolve({ 'fr-ca': '', fr: 7 }, 'fr-ca')).toBeUndefined();
     });
 
-    it('ignores a slot entry that is not an object', () => {
+    it('has nothing to say for a theme without words, or with words that are no object', () => {
+        expect(
+            resolveOverride(undefined, slot, 'fr', {}, 'title')
+        ).toBeUndefined();
         const broken = {
             [slot]: 'Prochains' as unknown as Record<string, string>
         };
         expect(
-            resolveOverride([broken], slot, 'fr', {}, 'title')
+            resolveOverride(broken, slot, 'fr', {}, 'title')
         ).toBeUndefined();
     });
 });

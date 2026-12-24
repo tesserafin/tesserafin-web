@@ -3,8 +3,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadAppliedPresentation } from 'themes/platform/localPresentation';
 import { resolvePresentation } from 'themes/platform/resolvePresentation';
+
+import { appliedManifest } from '../testing/applied';
 
 import { ThemeStudio } from './ThemeStudio';
 
@@ -158,7 +159,7 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
                 bar('rest')?.querySelector('input[type="search"]')
             ).not.toBeNull();
             clickButtonLabelled('Apply to Tesserafin');
-            const applied = loadAppliedPresentation();
+            const applied = appliedManifest()?.presentation;
             expect(applied?.header).toMatchObject({
                 anchor: 'sticky',
                 search: 'field',
@@ -211,7 +212,7 @@ describe('Theme Studio component selection', () => {
             choose('studio-surface', 'itemDetails');
             pick('.rf-studio-preview__facts', 'page.itemDetails');
             pick('.rf-studio-preview__hero', 'surface');
-            expect(loadAppliedPresentation()).toBeFalsy();
+            expect(appliedManifest()).toBeUndefined();
         },
         FLOW_TIMEOUT
     );

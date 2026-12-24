@@ -1,15 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-    ACCOUNT_THEME_SCOPE,
     WEB_SOURCE_MAX_LENGTH,
     compileWebSource,
-    localThemeScope,
+    themeScope,
     validateWebCss
 } from './webSource';
 
-const SCOPE =
-    ':root[data-rf-local-theme="community.test"]:not([data-rf-protected])';
+const SCOPE = themeScope('community.test');
 
 function compile(css: string) {
     return compileWebSource(css, SCOPE);
@@ -328,17 +326,15 @@ describe('compileWebSource: the boundary', () => {
     });
 });
 
-describe('scopes', () => {
-    it('builds the local scope only from a manifest-shaped id', () => {
-        expect(localThemeScope('community.abyss')).toBe(
-            ':root[data-rf-local-theme="community.abyss"]:not([data-rf-protected])'
+describe('themeScope', () => {
+    it('holds while the theme is shown, outside the protected surfaces', () => {
+        expect(themeScope('community.abyss')).toBe(
+            ':root[data-rf-theme="community.abyss"]:not([data-rf-protected])'
         );
-        expect(localThemeScope('x"] body, [y')).toBeNull();
     });
 
-    it('keeps protected surfaces out of the account scope', () => {
-        expect(ACCOUNT_THEME_SCOPE).toContain(':not([data-rf-protected])');
-        expect(ACCOUNT_THEME_SCOPE).toContain(':not([data-rf-local-theme])');
+    it('refuses what is not the id of a theme', () => {
+        expect(() => themeScope('x"] body, [y')).toThrow();
     });
 });
 

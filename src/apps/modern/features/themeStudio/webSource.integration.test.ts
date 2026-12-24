@@ -11,7 +11,6 @@ import {
     initHistory,
     withWebCss
 } from './draftState';
-import { buildOverlayCss, buildSourceCss } from './localThemeOverlay';
 import { getOfficialSource } from './officialSources';
 
 const glass = getOfficialSource('official.glass');
@@ -38,30 +37,6 @@ describe('withWebCss', () => {
         expect(
             history && draftReducer(history, { type: 'undo' })?.present
         ).toBe(draft);
-    });
-});
-
-describe('the local overlay', () => {
-    const withCss = { ...draft, manifest: withWebCss(draft.manifest, CSS) };
-
-    it('appends the compiled CSS under the draft scope, outside protected surfaces', () => {
-        const css = buildOverlayCss(withCss, 'dark');
-        expect(css).toContain(
-            ':root[data-rf-local-theme="local.source-test"]:not([data-rf-protected]) [data-rf-slot="media-card"] {\n    border-radius: 0;\n}'
-        );
-        expect(css).toContain('@media (prefers-reduced-motion: no-preference)');
-    });
-
-    it('inserts nothing when the source no longer compiles', () => {
-        const tampered = {
-            ...draft,
-            manifest: {
-                ...draft.manifest,
-                web: { css: '.x { color: red; }' }
-            }
-        };
-        expect(buildSourceCss(tampered)).toBe('');
-        expect(buildSourceCss(draft)).toBe('');
     });
 });
 

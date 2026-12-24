@@ -100,11 +100,6 @@ const PROHIBITED: readonly {
             specifier.includes('elements/emby-scroller') ||
             specifier.includes('elements/emby-itemscontainer') ||
             /is=["'](?:emby-scroller|emby-itemscontainer)["']/.test(source)
-    },
-    {
-        id: 'legacy-theme-event-bus',
-        why: 'the legacy themeManager event path predates PresentationContext and cannot report fallbacks',
-        match: (specifier) => specifier.includes('scripts/themeManager')
     }
 ];
 

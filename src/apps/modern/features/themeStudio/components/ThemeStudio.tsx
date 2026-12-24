@@ -20,6 +20,7 @@ import { ContrastReport } from './ContrastReport';
 import {
     attachCopyFiles,
     deleteCopy,
+    clearAppliedDraft,
     saveCopy,
     savedCopies
 } from '../draftStorage';
@@ -61,12 +62,16 @@ const SURFACES: { id: PreviewSurface; label: string }[] = [
  * three interaction profiles and four accessibility states → validate → export or import → apply
  * explicitly.
  *
- * Drafts stay on this device. Apply activates the local overlay. Publishing explicitly
- * shares a validated snapshot with other devices on this account.
+ * Drafts stay on this device. Apply shows one here, publishing shares a validated snapshot with the
+ * other devices of the account.
  */
 export const ThemeStudio: FC<{
+    /** Whether this device shows the draft that was applied. */
+    applied?: boolean;
+    /** Shows the draft that was just applied on this device, or stops showing it. */
+    onApply?: (applied: boolean) => Promise<void>;
     onPublish?: (base: string, snapshot: string) => Promise<void>;
-}> = ({ onPublish }) => {
+}> = ({ applied, onApply, onPublish }) => {
     // The Studio removes a broken theme, so no theme CSS may reach it (RFC-0007 §7.2).
     useProtectedSurface();
     const [mode, setMode] = useState<'light' | 'dark'>('dark');
@@ -88,9 +93,16 @@ export const ThemeStudio: FC<{
         importDraft,
         exportDraft,
         apply,
-        revert,
         discard
     } = useThemeStudio(mode);
+
+    const applyHere = async () => {
+        if (await apply()) await onApply?.(true);
+    };
+    const stopApplying = async () => {
+        await onApply?.(false);
+        clearAppliedDraft();
+    };
 
     // Stable, so the memoised text editor does not re-render on every token or recipe edit.
     const onTextChange = useCallback(
@@ -648,14 +660,14 @@ export const ThemeStudio: FC<{
                             >
                                 <Button
                                     variant='contained'
-                                    onClick={apply}
+                                    onClick={applyHere}
                                     disabled={state.issues.length > 0}
                                     data-testid='theme-studio-apply'
                                 >
                                     Apply to Tesserafin
                                 </Button>
-                                {state.appliedThemeId && (
-                                    <Button onClick={revert}>
+                                {applied && (
+                                    <Button onClick={stopApplying}>
                                         Stop using this theme
                                     </Button>
                                 )}
@@ -665,9 +677,9 @@ export const ThemeStudio: FC<{
                                         color: 'text.secondary'
                                     }}
                                 >
-                                    {state.appliedThemeId
-                                        ? `Applied: ${state.appliedThemeId}`
-                                        : 'No local overlay applied.'}
+                                    {applied
+                                        ? 'This device shows the theme you applied.'
+                                        : 'This device follows your settings.'}
                                 </Typography>
                             </Stack>
                         </Stack>

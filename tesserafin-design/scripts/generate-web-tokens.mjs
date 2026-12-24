@@ -26,7 +26,7 @@ import { tokenCss } from '../../src/themes/platform/themeCss.ts';
 import { withVocabulary } from '../../src/themes/platform/vocabulary.ts';
 import {
     compileWebSource,
-    officialThemeScope
+    themeScope
 } from '../../src/themes/platform/webSource.ts';
 import { assertValid } from './validate-schema.mjs';
 
@@ -87,7 +87,7 @@ const fontFace = (slug, font) => `@font-face {
 `;
 
 function stylesheet({ slug, manifest, tokens, css }) {
-    const compiled = compileWebSource(css, officialThemeScope(manifest.id));
+    const compiled = compileWebSource(css, themeScope(manifest.id));
     if (!compiled.ok) {
         const issues = compiled.issues.map(
             ({ line, message }) => `${slug}/theme.css:${line}: ${message}`
@@ -108,11 +108,12 @@ ${themes.map(({ manifest }) => `import './${manifest.id}.css';`).join('\n')}
 import type { ThemeSummary } from '../platform/contract';
 
 const THEMES: readonly ThemeSummary[] = ${JSON.stringify(
-    themes.map(({ manifest: { id, name, modes, presentation } }) => ({
+    themes.map(({ manifest: { id, name, modes, presentation, text } }) => ({
         id,
         name,
         modes,
-        presentation
+        presentation,
+        text
     })),
     null,
     4

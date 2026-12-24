@@ -2,7 +2,7 @@
  * The Theme Studio's state: one draft, its edit history, its validation, and the explicit apply.
  *
  * Kept out of the components so the whole model is testable without rendering anything — the parts
- * most likely to be wrong (history semantics, import recovery, apply/revert) are the parts a DOM
+ * most likely to be wrong (history semantics, import recovery, apply) are the parts a DOM
  * test proves least directly.
  */
 
@@ -26,19 +26,12 @@ import {
     type DraftHistory
 } from './draftState';
 import {
-    attachAppliedFiles,
     attachDraftFiles,
-    clearAppliedDraft,
     clearDraft,
-    loadAppliedDraft,
     loadDraft,
     saveAppliedDraft,
     saveDraft
 } from './draftStorage';
-import {
-    applyLocalThemeOverlay,
-    clearLocalThemeOverlay
-} from './localThemeOverlay';
 import { getOfficialSource, OFFICIAL_SOURCES } from './officialSources';
 
 export interface StudioState {
@@ -49,7 +42,6 @@ export interface StudioState {
     canUndo: boolean;
     canRedo: boolean;
     dirty: boolean;
-    appliedThemeId: string | null;
     /** Set when the last storage write failed (quota, private browsing). */
     persistenceFailed: boolean;
     /** Set when the last import was rejected; cleared by the next successful action. */
@@ -69,7 +61,6 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         }
     );
 
-    const [appliedThemeId, setAppliedThemeId] = useState<string | null>(null);
     const [persistenceFailed, setPersistenceFailed] = useState(false);
     const [importIssues, setImportIssues] = useState<
         readonly ThemeValidationIssue[]
@@ -77,24 +68,7 @@ export function useThemeStudio(mode: 'light' | 'dark') {
 
     const draft = history?.present ?? null;
 
-    // Re-apply a previously applied draft on mount, so Apply survives a reload the way a theme
-    // preference does. Explicit at the time it was chosen; restoring it is not a second decision.
-    // Its files come from IndexedDB, so the overlay goes on once they are back.
-    useEffect(() => {
-        const applied = loadAppliedDraft();
-        if (!applied) return undefined;
-        let cancelled = false;
-        void attachAppliedFiles(applied).then((withFiles) => {
-            if (cancelled) return;
-            applyLocalThemeOverlay(withFiles, mode);
-            setAppliedThemeId(withFiles.manifest.id);
-        });
-        return () => {
-            cancelled = true;
-        };
-    }, [mode]);
-
-    // The restored draft's files, likewise: attached once, outside the edit history.
+    // The restored draft's files come from IndexedDB: attached once, outside the edit history.
     const needsFiles = Boolean(draft && !draft.files);
     useEffect(() => {
         if (!needsFiles || !draft) return;
@@ -163,21 +137,15 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         return serialiseDraft(draft);
     }, [draft]);
 
-    const apply = useCallback(() => {
+    /** Keeps the draft as the one this device shows. Tells whether it could be. */
+    const apply = useCallback(async () => {
         // Guarded rather than merely discouraged: applying a draft that fails validation would put
         // values the contract rejects onto the live document.
         if (!draft || issues.length > 0) return false;
-        applyLocalThemeOverlay(draft, mode);
-        saveAppliedDraft(draft, mode);
-        setAppliedThemeId(draft.manifest.id);
-        return true;
+        const saved = await saveAppliedDraft(draft, mode);
+        setPersistenceFailed(!saved);
+        return saved;
     }, [draft, issues, mode]);
-
-    const revert = useCallback(() => {
-        clearLocalThemeOverlay();
-        clearAppliedDraft();
-        setAppliedThemeId(null);
-    }, []);
 
     const discard = useCallback(() => {
         clearDraft();
@@ -194,7 +162,6 @@ export function useThemeStudio(mode: 'light' | 'dark') {
             canUndo: history ? canUndo(history) : false,
             canRedo: history ? canRedo(history) : false,
             dirty: history ? isDirty(history) : false,
-            appliedThemeId,
             persistenceFailed,
             importIssues
         } satisfies StudioState,
@@ -203,7 +170,6 @@ export function useThemeStudio(mode: 'light' | 'dark') {
         importDraft,
         exportDraft,
         apply,
-        revert,
         discard
     };
 }

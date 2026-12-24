@@ -1,6 +1,11 @@
 import { ThemeProvider } from '@mui/material/styles';
-import React from 'react';
-import { RouterProvider, createHashRouter, Outlet } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect } from 'react';
+import {
+    Outlet,
+    RouterProvider,
+    createHashRouter,
+    useLocation
+} from 'react-router-dom';
 
 import { DASHBOARD_APP_ROUTES } from 'apps/dashboard/routes/routes';
 import { WIZARD_APP_ROUTES } from 'apps/wizard/routes/routes';
@@ -9,8 +14,9 @@ import BangRedirect from 'components/router/BangRedirect';
 import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
 import { withPageMotion } from 'components/router/navigationMotion';
 import { createRouterHistory } from 'components/router/routerHistory';
+import { currentSettings } from 'scripts/settings/userSettings';
 import { MATERIAL_THEME } from 'themes/material';
-import { useAppTheme } from 'themes/useAppTheme';
+import { drawTheme, useShownTheme } from 'themes/shownTheme';
 import { AmbientLayer } from 'ui/components/Ambient/Ambient';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 
@@ -43,7 +49,22 @@ export default function RootAppRouter() {
 
 /** What every page is shown in: the theme and the backdrop. */
 function RootAppLayout() {
-    const themeId = useAppTheme();
+    const { pathname } = useLocation();
+    const theme = useShownTheme(
+        pathname.startsWith('/dashboard') ? 'dashboard' : 'app'
+    );
+    // Before anything is painted: the page and its theme change together.
+    useLayoutEffect(() => drawTheme(theme), [theme]);
+
+    // The account may have been given another theme on another device while this page was hidden.
+    useEffect(() => {
+        const refresh = () => {
+            if (document.visibilityState === 'visible')
+                void currentSettings.refreshTheme();
+        };
+        document.addEventListener('visibilitychange', refresh);
+        return () => document.removeEventListener('visibilitychange', refresh);
+    }, []);
 
     return (
         <ThemeProvider
@@ -54,7 +75,7 @@ function RootAppLayout() {
             storageManager={null}
             noSsr
         >
-            <PresentationProvider themeId={themeId}>
+            <PresentationProvider theme={theme}>
                 <Backdrop />
                 <AmbientLayer />
                 <Outlet />

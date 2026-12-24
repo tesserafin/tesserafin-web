@@ -18,8 +18,6 @@ import { useApi } from './useApi';
 interface UserSettings {
     customCss?: string;
     disableCustomCss: boolean;
-    theme?: string;
-    dashboardTheme?: string;
     dateTimeLocale?: string;
     language?: string;
     /** The number of items to display per page in the library */
@@ -31,9 +29,6 @@ const UserSettingField = {
     // Custom CSS
     CustomCss: 'customCss',
     DisableCustomCss: 'disableCustomCss',
-    // Theme settings
-    Theme: 'appTheme',
-    DashboardTheme: 'dashboardTheme',
     // Locale settings
     DateTimeLocale: 'datetimelocale',
     Language: 'language',
@@ -55,8 +50,6 @@ export const UserSettingsProvider: FC<PropsWithChildren<unknown>> = ({
 }) => {
     const [customCss, setCustomCss] = useState<string>();
     const [disableCustomCss, setDisableCustomCss] = useState(false);
-    const [theme, setTheme] = useState<string>();
-    const [dashboardTheme, setDashboardTheme] = useState<string>();
     const [dateTimeLocale, setDateTimeLocale] = useState<string>();
     const [language, setLanguage] = useState<string | undefined>(
         FALLBACK_CULTURE
@@ -71,29 +64,17 @@ export const UserSettingsProvider: FC<PropsWithChildren<unknown>> = ({
         () => ({
             customCss,
             disableCustomCss,
-            theme,
-            dashboardTheme,
             dateTimeLocale,
             locale: language,
             libraryPageSize
         }),
-        [
-            customCss,
-            disableCustomCss,
-            theme,
-            dashboardTheme,
-            dateTimeLocale,
-            language,
-            libraryPageSize
-        ]
+        [customCss, disableCustomCss, dateTimeLocale, language, libraryPageSize]
     );
 
     // Update the values of the user settings
     const updateUserSettings = useCallback(() => {
         setCustomCss(userSettings.customCss());
         setDisableCustomCss(userSettings.disableCustomCss());
-        setTheme(userSettings.theme());
-        setDashboardTheme(userSettings.dashboardTheme());
         setDateTimeLocale(userSettings.dateTimeLocale());
         setLanguage(userSettings.language());
         setLibraryPageSize(

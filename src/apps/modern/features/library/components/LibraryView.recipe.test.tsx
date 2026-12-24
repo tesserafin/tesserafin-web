@@ -16,6 +16,8 @@ import {
     it,
     vi
 } from 'vitest';
+import type { ShownTheme } from 'themes/platform/contract';
+import { officialTheme } from 'themes/registry';
 
 /**
  * The Library page-composition vertical, asserted on the REAL route component.
@@ -33,9 +35,7 @@ import {
  *  - the returned item IDs and their ORDER are identical under every recipe;
  *  - `filters: 'drawer'` does not defer, reset, gate or alter the query, and leaves every filter
  *    reachable;
- *  - a malformed `localStorage` record cannot stop the page rendering;
- *  - an applied Theme Studio draft changes the live composition, survives a reload, and is undone
- *    by reset.
+ *  - the page follows the theme while it is open.
  *
  * The server is stubbed at the SDK boundary, not the network, so these are render/behaviour tests
  * and not end-to-end proof — the browser flow against a real Tesserafin server is the separate
@@ -278,9 +278,6 @@ const { PresentationProvider } = await import(
 const { DEFAULT_PRESENTATION } = await import(
     'themes/platform/resolvePresentation'
 );
-const { saveAppliedPresentation, clearAppliedPresentation } = await import(
-    'themes/platform/localPresentationWrite'
-);
 
 let container: HTMLDivElement;
 let root: Root;
@@ -408,7 +405,7 @@ describe('Library composition — the platform default', () => {
 describe('Library composition — two shipped themes, two compositions', () => {
     it('renders Classic as a poster grid with inline filters', async () => {
         await render(
-            <PresentationProvider themeId='official.classic'>
+            <PresentationProvider theme={officialTheme('official.classic')}>
                 <LibraryView />
             </PresentationProvider>
         );
@@ -425,7 +422,7 @@ describe('Library composition — two shipped themes, two compositions', () => {
     // applied recipes below.
     it('renders Glass as a wide-card grid with a filter drawer', async () => {
         await render(
-            <PresentationProvider themeId='official.glass'>
+            <PresentationProvider theme={officialTheme('official.glass')}>
                 <LibraryView />
             </PresentationProvider>
         );
@@ -456,11 +453,7 @@ describe('Library composition — two shipped themes, two compositions', () => {
     // `tests/boundary/presentationBoundary.ratchet.test.ts`, which reads files from disk.
 });
 
-/**
- * The recipes the ledger is compared across. Every one is materially different on screen, and the
- * malformed record is included because a recipe that FAILS to parse must land on the same requests
- * as one that parses to the default.
- */
+/** The recipes the ledger is compared across. Every one is materially different on screen. */
 const RECIPES = [
     { name: 'platform default', themeId: undefined, applied: undefined },
     {
@@ -510,17 +503,19 @@ const RECIPES = [
     }
 ];
 
-const MALFORMED_RECORD =
-    '{"page":{"library":{"layout":1,"cardAspect":42,"filters":null}}}';
-
 async function renderRecipe(
     recipe: (typeof RECIPES)[number],
     url = '/library/lib-movies'
 ) {
-    if (recipe.applied) saveAppliedPresentation(recipe.applied);
     await render(
         recipe.themeId ? (
-            <PresentationProvider themeId={recipe.themeId}>
+            <PresentationProvider
+                theme={
+                    recipe.applied
+                        ? { presentation: recipe.applied }
+                        : officialTheme(recipe.themeId)
+                }
+            >
                 <LibraryView />
             </PresentationProvider>
         ) : (
@@ -532,29 +527,12 @@ async function renderRecipe(
 
 describe('Library composition — a recipe cannot change the catalogue query', () => {
     /**
-     * THE gate. Every recipe, plus a malformed record that falls back, must issue exactly the same
-     * requests with exactly the same parameters. If a recipe could reach `limit`, `startIndex`,
-     * a sort field or a filter, "how the library looks" would be a theme deciding what the client
-     * asks the server for.
+     * THE gate. Every recipe must issue exactly the same requests with exactly the same parameters.
+     * If a recipe could reach `limit`, `startIndex`, a sort field or a filter, "how the library
+     * looks" would be a theme deciding what the client asks the server for.
      */
-    async function ledgerFor(
-        recipe: (typeof RECIPES)[number] | 'malformed',
-        url?: string
-    ) {
-        if (recipe === 'malformed') {
-            localStorage.setItem(
-                'tesserafin.themeStudio.appliedPresentation',
-                MALFORMED_RECORD
-            );
-            await render(
-                <PresentationProvider themeId='official.classic'>
-                    <LibraryView />
-                </PresentationProvider>,
-                url
-            );
-        } else {
-            await renderRecipe(recipe, url);
-        }
+    async function ledgerFor(recipe: (typeof RECIPES)[number], url?: string) {
+        await renderRecipe(recipe, url);
         return ledgerSnapshot();
     }
 
@@ -592,20 +570,6 @@ describe('Library composition — a recipe cannot change the catalogue query', (
         root = createRoot(container);
 
         expect(await ledgerFor(recipe)).toEqual(baseline);
-    });
-
-    it('issues the same ledger under a malformed record that falls back', async () => {
-        const baseline = await ledgerFor(RECIPES[0]);
-
-        act(() => root.unmount());
-        container.remove();
-        ledger.length = 0;
-        localStorage.clear();
-        container = document.createElement('div');
-        document.body.appendChild(container);
-        root = createRoot(container);
-
-        expect(await ledgerFor('malformed')).toEqual(baseline);
     });
 
     it('keeps a non-default sort, filter and page identical under every recipe', async () => {
@@ -781,12 +745,15 @@ describe('Library composition — which key wins for a card aspect', () => {
         // Both published keys name the shape of a card on this route. The MORE SPECIFIC one wins.
         // Under the platform default both are `poster`, so this is the only place the precedence
         // is observable — and therefore the only place it can be pinned.
-        saveAppliedPresentation({
-            mediaCard: { imageAspect: 'square' },
-            page: { library: { cardAspect: 'backdrop' } }
-        });
         await render(
-            <PresentationProvider themeId='official.classic'>
+            <PresentationProvider
+                theme={{
+                    presentation: {
+                        mediaCard: { imageAspect: 'square' },
+                        page: { library: { cardAspect: 'backdrop' } }
+                    }
+                }}
+            >
                 <LibraryView />
             </PresentationProvider>
         );
@@ -990,114 +957,27 @@ describe('Library composition — layout never writes user state', () => {
     });
 });
 
-describe('Library composition — apply, reload, reset', () => {
-    const applied = {
-        page: {
-            library: {
-                layout: 'shelf' as const,
-                cardAspect: 'square' as const,
-                filters: 'drawer' as const
-            }
-        }
-    };
-
-    it('changes the live composition as soon as a draft is applied', async () => {
-        await render(
-            <PresentationProvider themeId='official.classic'>
+it('the page follows the theme while it is open', async () => {
+    const show = (theme: Pick<ShownTheme, 'presentation'>) =>
+        render(
+            <PresentationProvider theme={theme}>
                 <LibraryView />
             </PresentationProvider>
         );
-        expect(composition()).toEqual(PRE_BINDING_COMPOSITION);
+    const classic = officialTheme('official.classic');
+    await show(classic);
+    expect(composition()).toEqual(PRE_BINDING_COMPOSITION);
 
-        // What `applyLocalThemeOverlay` does on Apply. No reload, no remount.
-        await act(async () => {
-            saveAppliedPresentation(applied);
-        });
+    const library = {
+        layout: 'shelf',
+        cardAspect: 'square',
+        filters: 'drawer'
+    } as const;
+    await show({ presentation: { page: { library } } });
+    expect(composition()).toEqual(library);
 
-        expect(composition()).toEqual({
-            layout: 'shelf',
-            cardAspect: 'square',
-            filters: 'drawer'
-        });
-    });
-
-    it('survives a reload, because the record is read at mount too', async () => {
-        saveAppliedPresentation(applied);
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <LibraryView />
-            </PresentationProvider>
-        );
-
-        expect(composition()).toEqual({
-            layout: 'shelf',
-            cardAspect: 'square',
-            filters: 'drawer'
-        });
-    });
-
-    it('restores the official composition on reset', async () => {
-        saveAppliedPresentation(applied);
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <LibraryView />
-            </PresentationProvider>
-        );
-        expect(composition()).toEqual({
-            layout: 'shelf',
-            cardAspect: 'square',
-            filters: 'drawer'
-        });
-
-        await act(async () => {
-            clearAppliedPresentation();
-        });
-
-        expect(composition()).toEqual(PRE_BINDING_COMPOSITION);
-    });
-});
-
-describe('Library composition — a corrupted record cannot stop the page', () => {
-    const KEY = 'tesserafin.themeStudio.appliedPresentation';
-
-    it.each([
-        ['not JSON at all', '{{{'],
-        ['a JSON array', '[]'],
-        ['a layout that is not text', '{"page":{"library":{"layout":1}}}'],
-        ['a numeric card aspect', '{"page":{"library":{"cardAspect":42}}}'],
-        ['a null filter placement', '{"page":{"library":{"filters":null}}}'],
-        ['the library recipe as a string', '{"page":{"library":"shelf"}}'],
-        ['every key wrong at once', MALFORMED_RECORD]
-    ])('boots and falls back with %s', async (_name, raw) => {
-        localStorage.setItem(KEY, raw);
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <LibraryView />
-            </PresentationProvider>
-        );
-
-        expect(composition()).toEqual(PRE_BINDING_COMPOSITION);
-        expect(renderedItemHrefs()).toHaveLength(3);
-    });
-
-    it('keeps the good keys of a half-corrupt record', async () => {
-        // Deliberate: one bad value must not cost the others.
-        localStorage.setItem(
-            KEY,
-            '{"page":{"library":{"layout":"shelf","cardAspect":42,"filters":"drawer"}}}'
-        );
-        await render(
-            <PresentationProvider themeId='official.classic'>
-                <LibraryView />
-            </PresentationProvider>
-        );
-
-        expect(composition()).toEqual({
-            layout: 'shelf',
-            cardAspect: 'poster',
-            filters: 'drawer'
-        });
-    });
+    await show(classic);
+    expect(composition()).toEqual(PRE_BINDING_COMPOSITION);
 });
 
 describe('Library composition — a recipe cannot suppress a state', () => {

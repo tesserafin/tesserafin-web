@@ -36,9 +36,8 @@ export interface ThemeDraft {
     formatVersion: typeof DRAFT_FORMAT_VERSION;
     kind: typeof DRAFT_KIND;
     /**
-     * The official theme this draft was copied from. Recorded so the Studio can say what a draft
-     * descends from and so an Apply knows which base theme's stylesheet it is overlaying — the
-     * draft is a token overlay, not a registry entry (see `applyLocalTheme.ts`).
+     * The official theme this draft was copied from: the Studio says so, and takes from it the files
+     * the draft did not bring.
      */
     basedOn: {
         id: string;

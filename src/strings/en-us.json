@@ -1145,6 +1145,7 @@
     "LabelAccountTheme": "Account theme",
     "LabelLocalTheme": "Theme on this device",
     "FollowAccountTheme": "Use account theme",
+    "FollowAppTheme": "Same as the application",
     "LabelTheme": "Theme",
     "LabelTime": "Time",
     "LabelTimeLimitHours": "Time limit (hours)",

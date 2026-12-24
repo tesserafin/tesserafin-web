@@ -3,13 +3,12 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadAppliedText } from 'themes/platform/localText';
-
 import { draftReducer, initHistory } from '../draftState';
 import { parseDraft, serialiseDraft } from '../draftFormat';
 import { loadDraft } from '../draftStorage';
 import { getOfficialSource } from '../officialSources';
 import { createDraft } from '../draftState';
+import { appliedManifest } from '../testing/applied';
 
 import { ThemeStudio } from './ThemeStudio';
 
@@ -134,7 +133,7 @@ describe('Theme Studio — THEME-A2 texts are real', () => {
             type('home.nextUp.title', '');
             expect(helper('home.nextUp.title')).toBe('The text is empty.');
             clickButton('Apply to Tesserafin');
-            expect(loadAppliedText()).toBeNull();
+            expect(appliedManifest()).toBeUndefined();
         },
         FLOW_TIMEOUT
     );
@@ -193,7 +192,7 @@ describe('Theme Studio — THEME-A2 texts are real', () => {
             clickButton('Copy Tesserafin Classic');
             type('library.suggestions.upcomingEpisodes.title', 'Coming soon');
             clickButton('Apply to Tesserafin');
-            expect(loadAppliedText()).toEqual({
+            expect(appliedManifest()?.text?.slots).toEqual({
                 'library.suggestions.upcomingEpisodes.title': {
                     'en-us': 'Coming soon'
                 }

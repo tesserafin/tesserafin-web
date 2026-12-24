@@ -1,5 +1,5 @@
 import { expect, test } from '../support/test';
-import { signIn } from './support/b2';
+import { signIn, useOwnTheme } from './support/b2';
 
 test('header positions, scroll materials and search share the active shell', async ({
     page
@@ -7,19 +7,14 @@ test('header positions, scroll materials and search share the active shell', asy
     await page.setViewportSize({ width: 1400, height: 800 });
     await signIn(page);
     for (const anchor of ['fixed', 'sticky', 'static']) {
-        await page.evaluate((position) => {
-            localStorage.setItem(
-                'tesserafin.themeStudio.appliedPresentation',
-                JSON.stringify({
-                    header: {
-                        anchor: position,
-                        search: 'field',
-                        shape: 'floating',
-                        material: { rest: 'transparent', scrolled: 'surface' }
-                    }
-                })
-            );
-        }, anchor);
+        await useOwnTheme(page, {
+            header: {
+                anchor,
+                search: 'field',
+                shape: 'floating',
+                material: { rest: 'transparent', scrolled: 'surface' }
+            }
+        });
         await page.reload();
         await expect(
             page.getByText('Codec Probes', { exact: true }).last()

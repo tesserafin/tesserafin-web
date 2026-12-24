@@ -75,9 +75,9 @@ describe('the official themes, built for the web client', () => {
         );
     });
 
-    it('compiles the CSS of a theme under a scope that yields to copies and protected surfaces', () => {
+    it('keeps the CSS of a theme off the protected surfaces', () => {
         expect(files['official.cinema.css']).toContain(
-            ':root[data-rf-theme="official.cinema"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected])'
+            ':root[data-rf-theme="official.cinema"]:not([data-rf-protected])'
         );
     });
 });

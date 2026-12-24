@@ -14,7 +14,6 @@ vi.mock('components/apphost', () => ({ appHost: { supports: () => false } }));
 vi.mock('components/layoutManager', () => ({
     default: { getSavedLayout: () => '' }
 }));
-vi.mock('scripts/themeManager', () => ({ default: {} }));
 vi.mock('lib/serverConnections', () => ({ ServerConnections: {} }));
 vi.mock('scripts/settings/userSettings', () => {
     // Every setting reads as unset.

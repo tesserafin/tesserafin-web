@@ -1,8 +1,4 @@
 import DefaultConfig from '../../config.json';
-import {
-    THEME_REGISTRY,
-    getSelectableThemeEntries
-} from '../../themes/registry.ts';
 import fetchLocal from '../../utils/fetchLocal.ts';
 
 let data;
@@ -63,27 +59,6 @@ export function getServers() {
             return [];
         });
 }
-
-// The shared theme registry is the catalog for both display-settings interfaces.
-const toLegacyTheme = (entry) => ({
-    name: entry.name,
-    id: entry.id,
-    color: entry.color,
-    default: entry.default
-});
-
-// Every registry entry — the resolution catalog `themeManager.js#getThemeStylesheetInfo` uses to
-// map an id (including one restored from storage) onto a theme.
-const REGISTRY_THEMES = THEME_REGISTRY.map(toLegacyTheme);
-
-const internalDefaultTheme =
-    REGISTRY_THEMES.find((theme) => theme.default) || REGISTRY_THEMES[0];
-
-export function getThemes() {
-    return Promise.resolve(REGISTRY_THEMES);
-}
-
-export const getDefaultTheme = () => internalDefaultTheme;
 
 export function getPlugins() {
     return getConfig()

@@ -156,25 +156,25 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] h2 {
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] h2 {
     font-family: "Newsreader", Georgia, serif;
     font-weight: 400;
     line-height: 1;
 }
-:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] p {
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] p {
     font-family: "Newsreader", Georgia, serif;
     font-style: italic;
     font-size: var(--rf-typography-font-size-md);
 }
-:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="media-shelf"] {
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="media-shelf"] {
     border-top: 2px solid var(--rf-color-text);
     padding-top: 0.75rem;
 }
-:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] {
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] {
     border-radius: 0;
 }
-:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] button,
-:root[data-rf-theme="official.edition"]:not([data-rf-local-theme]):not([data-rf-account-theme]):not([data-rf-protected]) [data-rf-slot="home-hero"] > div > a {
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] button,
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] > div > a {
     border-radius: 0;
     font-weight: 500;
 }

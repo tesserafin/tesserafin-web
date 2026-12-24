@@ -29,8 +29,10 @@ test('a second device follows the account until it chooses a local theme', async
         expect((await saved).ok()).toBe(true);
         await target.waitForLoadState('networkidle');
     };
-    const check = (target: Page, id: string) =>
+    const check = (target: Page, id: string | RegExp) =>
         expect(target.locator('html')).toHaveAttribute('data-rf-theme', id);
+    /** What the account got from the Studio. */
+    const PUBLISHED = /^own\./;
     await set(page, 'theme', 'official.cinema');
     const other = await browser.newPage({ baseURL });
     try {
@@ -69,10 +71,7 @@ test('a second device follows the account until it chooses a local theme', async
         await expect(page.getByText('Account theme saved.')).toBeVisible();
         await other.goto('/web/index.html#/home');
         await other.reload();
-        await expect(other.locator('html')).toHaveAttribute(
-            'data-rf-account-theme',
-            /.+/
-        );
+        await check(other, PUBLISHED);
         await expect(
             other.locator('header[data-rf-header-anchor="static"]')
         ).toBeVisible();
@@ -85,16 +84,10 @@ test('a second device follows the account until it chooses a local theme', async
             });
         await expect.poll(palette).toEqual(['#65dac5', '#65dac5']);
         await set(other, 'localTheme', 'official.edition');
-        await expect(other.locator('html')).not.toHaveAttribute(
-            'data-rf-account-theme',
-            /.+/
-        );
+        await check(other, 'official.edition');
         await expect.poll(palette).toEqual(['#ffc46b', '#ffc46b']);
         await set(other, 'localTheme', 'account');
-        await expect(other.locator('html')).toHaveAttribute(
-            'data-rf-account-theme',
-            /.+/
-        );
+        await check(other, PUBLISHED);
     } finally {
         await other.close();
         await set(page, 'theme', 'official.classic');

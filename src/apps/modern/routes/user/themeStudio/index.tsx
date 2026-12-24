@@ -1,14 +1,12 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 
 import { ThemeStudio } from 'apps/modern/features/themeStudio/components/ThemeStudio';
 import Page from 'components/Page';
 import { currentSettings } from 'scripts/settings/userSettings';
-import themeManager from 'scripts/themeManager';
+import { APPLIED_DRAFT } from 'themes/chosenTheme';
 
-async function publish(base: string, snapshot: string) {
-    await currentSettings.publishTheme(base, snapshot);
-    await themeManager.setTheme(currentSettings.theme());
-}
+const publish = (base: string, snapshot: string) =>
+    currentSettings.publishTheme(base, snapshot);
 
 /**
  * `/themestudio` — the Theme Studio's own route (RFC-0007).
@@ -22,6 +20,14 @@ async function publish(base: string, snapshot: string) {
  * the validator imports all land in this route's chunk rather than in the main bundle.
  */
 export default function ThemeStudioPage() {
+    const [applied, setApplied] = useState(
+        currentSettings.themes?.local === APPLIED_DRAFT
+    );
+    const apply = useCallback(async (next: boolean) => {
+        await currentSettings.applyDraft(next);
+        setApplied(next);
+    }, []);
+
     return (
         <Page
             className='libraryPage userPreferencesPage noSecondaryNavPage'
@@ -29,7 +35,11 @@ export default function ThemeStudioPage() {
             title='Theme Studio'
         >
             <div className='settingsContainer padded-left padded-right padded-bottom-page'>
-                <ThemeStudio onPublish={publish} />
+                <ThemeStudio
+                    applied={applied}
+                    onApply={apply}
+                    onPublish={publish}
+                />
             </div>
         </Page>
     );

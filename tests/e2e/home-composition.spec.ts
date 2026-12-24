@@ -1,6 +1,6 @@
 import { expect, test } from '../support/test';
 import { AXE_VERSION, formatViolations, scanPage } from './support/axe';
-import { seedResumePosition, signIn } from './support/b2';
+import { seedResumePosition, signIn, useOwnTheme } from './support/b2';
 import type { Page } from '@playwright/test';
 
 /**
@@ -24,7 +24,6 @@ import type { Page } from '@playwright/test';
 
 const COMPOSITION = '[data-rf-slot="home-composition"]';
 const HERO = '[data-rf-slot="home-hero"]';
-const APPLIED_KEY = 'tesserafin.themeStudio.appliedPresentation';
 
 /**
  * The rendered section order, read from the DOM the way a user perceives it: the heading of each
@@ -52,7 +51,7 @@ async function waitForHomeSettled(page: Page) {
         .toBe(0);
 }
 
-/** Writes an applied-presentation record exactly as `applyLocalThemeOverlay` does, then reloads. */
+/** Composes Home in the Studio, from a copy of Glass, and applies it. */
 async function applyRecipeThroughStudio(
     page: Page,
     sections: string[],
@@ -96,16 +95,10 @@ async function applyRecipeThroughStudio(
 
     await page.getByRole('button', { name: /Apply to Tesserafin/i }).click();
 
-    await expect
-        .poll(
-            async () =>
-                page.evaluate(
-                    (key) => window.localStorage.getItem(key),
-                    APPLIED_KEY
-                ),
-            { timeout: 10_000, message: 'Apply never reached the live record' }
-        )
-        .not.toBeNull();
+    // The Studio says so once the page shows the theme.
+    await expect(
+        page.getByRole('button', { name: /Stop using this theme/i })
+    ).toBeVisible({ timeout: 10_000 });
 }
 
 test.describe('Home page composition, against the live route', () => {
@@ -195,7 +188,7 @@ test.describe('Home page composition, against the live route', () => {
         expect(await page.locator(HERO).count()).toBe(0);
     }
 
-    test('boots and falls back when the stored composition is corrupt', async ({
+    test('boots and falls back when the stored theme is damaged', async ({
         page
     }) => {
         await signIn(page);
@@ -203,15 +196,10 @@ test.describe('Home page composition, against the live route', () => {
         await waitForHomeSettled(page);
         const official = await renderedOrder(page);
 
-        await page.evaluate(
-            ([key]) =>
-                window.localStorage.setItem(
-                    key,
-                    '{"page":{"home":{"sections":"latestMedia","shelfDensity":"enormous"}}}'
-                ),
-            [APPLIED_KEY]
-        );
-
+        const damaged = {
+            home: { sections: 'latestMedia', shelfDensity: 'x' }
+        };
+        await useOwnTheme(page, { page: damaged });
         await page.reload({ waitUntil: 'domcontentloaded' });
         await waitForHomeSettled(page);
 
@@ -219,11 +207,6 @@ test.describe('Home page composition, against the live route', () => {
             await renderedOrder(page),
             'a hand-edited record must degrade to the default, never stop the boot'
         ).toEqual(official);
-
-        await page.evaluate(
-            ([key]) => window.localStorage.removeItem(key),
-            [APPLIED_KEY]
-        );
     });
 
     test('stays keyboard- and remote-operable, and honours reduced motion', async ({
