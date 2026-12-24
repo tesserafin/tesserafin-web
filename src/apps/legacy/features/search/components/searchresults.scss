@@ -30,11 +30,6 @@
     color: var(--rf-color-text, #fff);
     font: inherit;
     cursor: pointer;
-
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 }
 
 /*

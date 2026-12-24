@@ -13,7 +13,8 @@
 .listItem {
     background: transparent;
     border: 0;
-    outline: none !important;
+
+    --rf-focus-ring: none;
     color: inherit;
     vertical-align: middle;
     font-family: inherit;

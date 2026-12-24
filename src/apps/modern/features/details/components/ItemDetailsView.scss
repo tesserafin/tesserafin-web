@@ -3,6 +3,7 @@
  * (`hero`) or across the page (`full`). A new section needs no rule here.
  */
 
+@use '../../../../../ui/styles/focus';
 @use '../../../../../ui/styles/glass-surface' as glass;
 
 .rf-item-details {
@@ -140,13 +141,6 @@
 
     dd {
         margin: 0;
-    }
-}
-
-.rf-item-details__fact-link {
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-        outline-offset: var(--rf-focus-offset, 2px);
     }
 }
 
@@ -302,11 +296,6 @@
     &:hover {
         border-color: var(--rf-color-text, #fff);
     }
-
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 }
 
 /* Play is the primary action; nothing else on the page competes with it. */
@@ -360,11 +349,6 @@
             color: var(--rf-color-text-muted, rgb(255 255 255 / 70%));
             cursor: not-allowed;
         }
-
-        &:focus-visible {
-            outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-            outline-offset: var(--rf-focus-offset, 2px);
-        }
     }
 }
 
@@ -394,11 +378,6 @@
     font-family: inherit;
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
     cursor: pointer;
-
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 }
 
 .rf-item-details__clamp {
@@ -590,9 +569,8 @@
 
         @include glass.rf-glass-surface;
 
-        &:focus-within {
-            outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-            outline-offset: var(--rf-focus-offset, 2px);
+        &:has(select:focus-visible) {
+            @include focus.ring;
         }
 
         label {
@@ -625,9 +603,7 @@
             text-overflow: ellipsis;
             appearance: none;
 
-            &:focus-visible {
-                outline: none;
-            }
+            --rf-focus-ring: none;
         }
     }
 
@@ -663,11 +639,6 @@
         box-shadow: none;
         backdrop-filter: none;
         outline: none;
-    }
-
-    .rf-media-card:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #4dabf7);
-        outline-offset: var(--rf-focus-offset, 2px);
     }
 
     .rf-media-card__image-wrap {

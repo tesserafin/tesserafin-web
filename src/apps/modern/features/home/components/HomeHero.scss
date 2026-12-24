@@ -102,11 +102,6 @@
         border-block: 0.45em solid transparent;
         border-left: 0.72em solid currentColor;
     }
-
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
 }
 
 /*

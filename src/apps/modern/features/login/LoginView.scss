@@ -79,11 +79,6 @@
     font: inherit;
     cursor: pointer;
 
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #00a4dc);
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
-
     &:disabled {
         cursor: default;
         opacity: 0.6;

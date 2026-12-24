@@ -1,0 +1,20 @@
+/* The focus ring, for what shows it in the place of the control that has the focus. */
+@mixin ring {
+    @layer focus {
+        outline: var(--rf-focus-ring, var(--rf-focus-width, 2px) solid var(--rf-color-focus)) !important;
+        outline-offset: var(--rf-focus-offset, 2px) !important;
+    }
+}
+
+/* Draws the ring within the control, where a list, a menu or a row of tabs would cut it. */
+@mixin inside {
+    --rf-focus-offset: calc(-1 * var(--rf-focus-width, 2px));
+}
+
+/* Room for the ring of what is inside, for a container that clips and must not grow. */
+@mixin room {
+    --rf-focus-room: calc(var(--rf-focus-width, 2px) + var(--rf-focus-offset, 2px));
+
+    padding: var(--rf-focus-room);
+    margin: calc(-1 * var(--rf-focus-room));
+}

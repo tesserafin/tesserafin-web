@@ -26,11 +26,6 @@
     font-family: inherit;
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
 
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
-
     &:disabled {
         cursor: not-allowed;
         opacity: 0.5;

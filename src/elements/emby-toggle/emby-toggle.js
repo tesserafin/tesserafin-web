@@ -37,7 +37,7 @@ EmbyTogglePrototype.attachedCallback = function () {
 
     labelElement.insertAdjacentHTML(
         'beforeend',
-        '<div class="mdl-switch__trackContainer"><div class="mdl-switch__track"></div><div class="mdl-switch__thumb"><span class="mdl-switch__focus-helper"></span></div></div>'
+        '<div class="mdl-switch__trackContainer"><div class="mdl-switch__track"></div><div class="mdl-switch__thumb"></div></div>'
     );
 
     labelTextElement.classList.add('toggleButtonLabel');

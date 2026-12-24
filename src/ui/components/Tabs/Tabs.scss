@@ -3,6 +3,8 @@
  * no historical class name or id selector, per RFC-0005 §6/§7.3.
  */
 
+@use '../../styles/focus';
+
 .rf-tabs {
     display: flex;
     gap: var(--rf-spacing-xs, 4px);
@@ -30,11 +32,6 @@
         color: var(--rf-color-text, #fff);
     }
 
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
-    }
-
     &:disabled {
         cursor: not-allowed;
         opacity: 0.5;
@@ -49,6 +46,8 @@
     border-bottom: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
 
     .rf-tabs__tab {
+        @include focus.inside;
+
         padding: var(--rf-spacing-sm, 8px) var(--rf-spacing-md, 16px);
         border-bottom: 2px solid transparent;
 
@@ -59,6 +58,8 @@
 }
 
 .rf-tabs--pills {
+    @include focus.room;
+
     .rf-tabs__tab {
         padding: var(--rf-spacing-xs, 4px) var(--rf-spacing-md, 16px);
         border-radius: var(--rf-shape-radius-full, 999px);

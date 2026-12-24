@@ -1,3 +1,5 @@
+@use '../../../../ui/styles/focus';
+
 // DEBT-WEB-2: the player's audio and subtitle menus. Reads the surface recipe the OSD reads
 // (`data-rf-surface-variant` on <html>), never a theme id. The menu always sits over video.
 
@@ -64,10 +66,7 @@
         background: rgba(255, 255, 255, 0.12);
     }
 
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, #00a4dc);
-        outline-offset: -2px;
-    }
+    @include focus.inside;
 }
 
 .rf-track-menu__check {
@@ -134,7 +133,8 @@
     }
 
     .rf-track-menu__item:focus {
-        outline: none;
+        --rf-focus-ring: none;
+
         background: var(--rf-color-primary, #00a4dc);
         color: var(--rf-color-on-primary, #000);
     }

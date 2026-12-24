@@ -1,0 +1,35 @@
+@use "../ui/styles/focus";
+
+/*
+ * Every control shows the same ring when a keyboard or a remote reaches it. The rule is `!important`
+ * and in the first layer (`themes/MaterialProvider.tsx`): nothing takes the ring away, not even the
+ * stylesheet of a theme. A control that shows its focus otherwise says `--rf-focus-ring: none`.
+ */
+@property --rf-focus-ring {
+    syntax: "*";
+    inherits: false;
+}
+
+/* Material puts the class around a checkbox or a switch, whose input is invisible. */
+:focus-visible,
+.Mui-focusVisible {
+    @include focus.ring;
+}
+
+/* A page, a dialog, a menu or a message takes the focus to start from there, and is no control. */
+[tabindex="-1"]:not(a, button, input, select, textarea, [role^="menuitem"], [role="option"], [role="tab"], [role="radio"], [role="button"]) {
+    --rf-focus-ring: none;
+}
+
+/* Material's fields draw their focus with their border. */
+.MuiInputBase-input,
+.MuiInputBase-root [contenteditable] {
+    --rf-focus-ring: none;
+}
+
+.MuiTab-root,
+.MuiMenuItem-root,
+.MuiListItemButton-root,
+.MuiAutocomplete-option {
+    @include focus.inside;
+}

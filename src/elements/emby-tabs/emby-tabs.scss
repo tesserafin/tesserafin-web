@@ -1,9 +1,12 @@
+@use '../../ui/styles/focus';
+
 .emby-tab-button {
+    @include focus.inside;
+
     box-sizing: border-box;
     background: transparent;
     box-shadow: none;
     cursor: pointer;
-    outline: none;
     width: auto;
     font-family: inherit;
     font-size: inherit;

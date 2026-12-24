@@ -90,7 +90,6 @@
     text-align: center;
 
     &:focus-visible {
-        outline: 2px solid var(--rf-color-primary, #00a4dc);
         background: rgba(255, 255, 255, 0.08);
     }
 }
@@ -99,11 +98,6 @@
     width: 100%;
     margin: 0;
     accent-color: var(--rf-color-primary, #00a4dc);
-
-    &:focus-visible {
-        outline: 2px solid var(--rf-color-primary, #00a4dc);
-        outline-offset: 4px;
-    }
 }
 
 :root[data-rf-surface-variant='glass'] .rf-player-panel {

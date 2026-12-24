@@ -3,6 +3,7 @@
  * no historical class name (`.card*`) or id selector, per RFC-0005 §6/§7.3.
  */
 
+@use '../../styles/focus';
 @use '../../styles/glass-surface' as glass;
 
 .rf-media-card {
@@ -35,11 +36,6 @@ button.rf-media-card {
 a.rf-media-card:hover,
 button.rf-media-card:hover {
     transform: scale(1.02);
-}
-
-.rf-media-card:focus-visible {
-    outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-    outline-offset: var(--rf-focus-offset, 2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -164,6 +160,8 @@ button.rf-media-card:hover {
 }
 
 .rf-media-card__subtitle {
+    @include focus.room;
+
     overflow: hidden;
     color: var(--rf-color-text-muted, rgba(255, 255, 255, 0.7));
     font-size: var(--rf-typography-font-size-xs, 0.75rem);
@@ -262,8 +260,8 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
         cursor: pointer;
     }
 
-    .rf-media-card__link:focus-visible {
-        outline: none;
+    .rf-media-card__link {
+        --rf-focus-ring: none;
     }
 
     &:hover {
@@ -271,8 +269,7 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     }
 
     &:has(.rf-media-card__link:focus-visible) {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: var(--rf-focus-offset, 2px);
+        @include focus.ring;
     }
 
     &[data-rf-hover='none']:hover,
@@ -306,11 +303,6 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 .rf-media-card__sublink {
     &:hover {
         text-decoration: underline;
-    }
-
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: calc(var(--rf-focus-offset, 2px) - 1px);
     }
 }
 
@@ -385,11 +377,6 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     &[aria-pressed='true'] {
         color: var(--rf-color-primary, #00a4dc);
     }
-
-    &:focus-visible {
-        outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-        outline-offset: calc(var(--rf-focus-offset, 2px) - 1px);
-    }
 }
 
 .rf-media-card__action--primary {
@@ -442,11 +429,6 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 .rf-media-card--selectable[aria-pressed='true'] {
     outline: 3px solid var(--rf-color-primary, #00a4dc);
     outline-offset: -3px;
-}
-
-.rf-media-card--selectable:focus-visible {
-    outline: var(--rf-focus-width, 2px) solid var(--rf-color-focus, rgba(255, 255, 255, 0.12));
-    outline-offset: var(--rf-focus-offset, 2px);
 }
 
 .rf-media-card__check {

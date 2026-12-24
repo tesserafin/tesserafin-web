@@ -145,14 +145,8 @@
     box-shadow: var(--rf-elevation-level3, none);
 }
 
-/*
- * `:not(:focus-visible)` is load-bearing, not decoration. `.rf-media-card:focus-visible` in
- * `MediaCard.scss` is specificity 0,2,0 and these selectors are higher, so without the guard a
- * hairline theme would have silently replaced the 2px focus ring with a 1px inset divider on
- * every card on both routes.
- */
-:root[data-rf-surface-border='hairline'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']):not(:focus-visible),
-:root[data-rf-surface-border='hairline'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']):not(:focus-visible) {
+:root[data-rf-surface-border='hairline'] [data-rf-slot='home-composition'] .rf-media-card:where([data-rf-shape='rectangle']),
+:root[data-rf-surface-border='hairline'] [data-rf-slot='library-composition'] .rf-media-card:where([data-rf-shape='rectangle']) {
     outline: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
     outline-offset: -1px;
 }
