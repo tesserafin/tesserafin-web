@@ -105,8 +105,13 @@ const Provider = ({ provider }: ProviderProps) => {
                     }
                 >
                     <ListItemAvatar>
-                        <Avatar sx={{ bgcolor: 'primary.main' }}>
-                            <DvrIcon sx={{ color: '#fff' }} />
+                        <Avatar
+                            sx={{
+                                bgcolor: 'primary.main',
+                                color: 'primary.contrastText'
+                            }}
+                        >
+                            <DvrIcon />
                         </Avatar>
                     </ListItemAvatar>
                     <ListItemText

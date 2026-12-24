@@ -5,7 +5,7 @@ import {
 } from 'themes/platform/webSource';
 import { toCustomProperties } from 'ui/tokens/projectTokens';
 import { parseDraft, type ThemeDraft } from './draftFormat';
-import { materialProperties, portablePalette } from './materialPalette';
+import { portablePalette } from './portablePalette';
 
 const MAX_LENGTH = 65536;
 const STYLE = 'tesserafin-account-theme';
@@ -57,7 +57,6 @@ export function showStudio(raw: string) {
     const studio = readStudio(raw);
     if (!studio) return;
     const { draft, mode } = studio;
-    const rgb = portablePalette(draft, mode);
     const style = document.createElement('style');
     style.id = STYLE;
     // Keep the account layer in memory. An explicit local draft takes precedence.
@@ -70,10 +69,6 @@ export function showStudio(raw: string) {
         toCustomProperties(draft.tokens, mode)
     )) {
         rule?.style.setProperty(key, value);
-    }
-    // Recomputed from the validated draft instead of trusting arbitrary fields from the wire.
-    for (const [name, value] of Object.entries(materialProperties(rgb))) {
-        rule?.style.setProperty(name, value);
     }
     document.documentElement.setAttribute(
         'data-rf-account-theme',

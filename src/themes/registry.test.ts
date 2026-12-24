@@ -91,26 +91,6 @@ describe('THEME_REGISTRY', () => {
             expect(theme.color).toMatch(/^#[0-9a-f]{6}$/i);
             expect(['dark', 'light']).toContain(theme.defaultMode);
             expect(theme.builtin).toBe(true);
-            expect(typeof theme.loadColorScheme).toBe('function');
-        }
-    });
-
-    it.each(THEME_REGISTRY.map((theme) => theme.id))(
-        'loadColorScheme() resolves a color scheme for "%s"',
-        async (id) => {
-            const entry = getThemeEntry(id);
-            const colorScheme = await entry?.loadColorScheme();
-
-            expect(colorScheme).toBeDefined();
-            expect(colorScheme?.palette).toBeDefined();
-            expect(['dark', 'light']).toContain(colorScheme?.palette?.mode);
-        }
-    );
-
-    it('resolves each color scheme to a palette mode matching its defaultMode', async () => {
-        for (const theme of THEME_REGISTRY) {
-            const colorScheme = await theme.loadColorScheme();
-            expect(colorScheme.palette?.mode).toBe(theme.defaultMode);
         }
     });
 });

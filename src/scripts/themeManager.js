@@ -28,7 +28,6 @@ async function setTheme(id) {
     const info = await getThemeStylesheetInfo(id);
     if (currentThemeId === info.id) return;
     currentThemeId = info.id;
-    document.documentElement.setAttribute('data-theme', info.id);
     document.getElementById('themeColor').content = info.color;
     Events.trigger(document, EventType.THEME_CHANGE, [info.id]);
 }

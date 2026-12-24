@@ -1,18 +1,13 @@
-import {
-    type SupportedColorScheme,
-    ThemeProvider,
-    useColorScheme
-} from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
-import React, { type FC, type PropsWithChildren, useEffect } from 'react';
+import React, { type FC, type PropsWithChildren } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
 import { ApiProvider } from 'hooks/useApi';
 import { UserSettingsProvider } from 'hooks/useUserSettings';
-import { useUserTheme } from 'hooks/useUserTheme';
 import { WebConfigProvider } from 'hooks/useWebConfig';
-import { useAppTheme } from 'themes/useAppTheme';
+import { MATERIAL_THEME } from 'themes/material';
 import { queryClient } from 'utils/query/queryClient';
 
 /**
@@ -39,43 +34,6 @@ export const renderComponent = <P extends object>(
     return () => setTimeout(() => root.unmount());
 };
 
-/** Component that syncs the MUI theme with our user theme. */
-const CustomThemeProvider: FC<PropsWithChildren> = ({ children }) => {
-    const { theme } = useUserTheme();
-    const { setColorScheme } = useColorScheme();
-
-    useEffect(() => {
-        setColorScheme(theme as SupportedColorScheme);
-    }, [theme, setColorScheme]);
-
-    return (
-        // NOTE: Suppress warning about inconsistent return type
-        <>{children}</>
-    );
-};
-
-/**
- * Resolves the user's theme id and builds the (lazily loaded, RFC-0005 §9.1) MUI theme for it —
- * split out from `RootContext` because `useUserTheme`/`useAppTheme` need the settings/config
- * context `RootContext` provides, but must run above the `ThemeProvider` they configure.
- */
-const ScopedThemeProvider: FC<PropsWithChildren> = ({ children }) => {
-    const { theme } = useUserTheme();
-    const { theme: appTheme } = useAppTheme(theme);
-
-    return (
-        <ThemeProvider
-            theme={appTheme}
-            // Disable color scheme management since we're handling it manually
-            colorSchemeNode={null}
-            storageManager={null}
-            disableStyleSheetGeneration
-        >
-            <CustomThemeProvider>{children}</CustomThemeProvider>
-        </ThemeProvider>
-    );
-};
-
 /** Component that provides a root context that matches the application root. */
 const RootContext: FC<PropsWithChildren> = ({ children }) => {
     return (
@@ -83,7 +41,17 @@ const RootContext: FC<PropsWithChildren> = ({ children }) => {
             <ApiProvider>
                 <UserSettingsProvider>
                     <WebConfigProvider>
-                        <ScopedThemeProvider>{children}</ScopedThemeProvider>
+                        <ThemeProvider
+                            theme={MATERIAL_THEME}
+                            defaultMode='dark'
+                            // The application root writes the mode and the variables.
+                            colorSchemeNode={null}
+                            storageManager={null}
+                            disableStyleSheetGeneration
+                            noSsr
+                        >
+                            {children}
+                        </ThemeProvider>
                     </WebConfigProvider>
                 </UserSettingsProvider>
             </ApiProvider>

@@ -33,19 +33,19 @@ const ActivityListItem = ({
         }
     }, [item]);
 
+    const level = getLogLevelColor(item.Severity || LogLevel.Information);
+
     return (
         <ListItem disablePadding>
             <ListItemLink to={to}>
                 <ListItemAvatar>
                     <Avatar
                         sx={{
-                            bgcolor:
-                                getLogLevelColor(
-                                    item.Severity || LogLevel.Information
-                                ) + '.main'
+                            bgcolor: `${level}.main`,
+                            color: `${level}.contrastText`
                         }}
                     >
-                        <Notifications sx={{ color: '#fff' }} />
+                        <Notifications />
                     </Avatar>
                 </ListItemAvatar>
 

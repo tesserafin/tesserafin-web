@@ -43,7 +43,7 @@ const Accordion = styled((props: AccordionProps) => (
         }}
     />
 ))(({ theme }) => ({
-    border: `1px solid ${theme.palette.divider}`,
+    border: `1px solid ${theme.vars.palette.divider}`,
     '&:not(:last-child)': {
         borderBottom: 0
     },
@@ -58,11 +58,7 @@ const AccordionSummary = styled((props: AccordionSummaryProps) => (
         {...props}
     />
 ))(({ theme }) => ({
-    backgroundColor: 'rgba(0, 0, 0, .03)',
-    // With CSS variables `theme.palette.mode` no longer follows the active scheme (MUI 9).
-    ...theme.applyStyles('dark', {
-        backgroundColor: 'rgba(255, 255, 255, .05)'
-    }),
+    backgroundColor: theme.vars.palette.action.hover,
     '& .MuiAccordionSummary-expandIconWrapper.Mui-expanded': {
         transform: 'rotate(90deg)'
     },
@@ -73,7 +69,7 @@ const AccordionSummary = styled((props: AccordionSummaryProps) => (
 
 const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
     padding: theme.spacing(2),
-    borderTop: '1px solid rgba(0, 0, 0, .125)'
+    borderTop: `1px solid ${theme.vars.palette.divider}`
 }));
 
 interface FilterButtonProps {

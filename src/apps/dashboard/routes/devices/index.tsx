@@ -4,12 +4,10 @@ import Edit from '@mui/icons-material/Edit';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import { useTheme } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import { parseISO } from 'date-fns/parseISO';
 import {
     type MRT_ColumnDef,
-    type MRT_Theme,
     useMaterialReactTable
 } from 'material-react-table';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -18,6 +16,7 @@ import DateTimeCell from 'apps/dashboard/components/table/DateTimeCell';
 import TablePage, {
     DEFAULT_TABLE_OPTIONS
 } from 'apps/dashboard/components/table/TablePage';
+import { withTableTheme } from 'apps/dashboard/components/table/withTableTheme';
 import UserAvatarButton from 'apps/dashboard/components/UserAvatarButton';
 import { useDeleteDevice } from 'apps/dashboard/features/devices/api/useDeleteDevice';
 import { useDevices } from 'apps/dashboard/features/devices/api/useDevices';
@@ -46,7 +45,7 @@ const getUserCell = (users: UsersRecords) =>
         );
     };
 
-export const Component = () => {
+const DevicesPage = () => {
     const { api } = useApi();
     const {
         data,
@@ -61,7 +60,6 @@ export const Component = () => {
         isLoading: isUsersLoading,
         isError: isUsersError
     } = useUsersDetails();
-    const theme = useTheme();
 
     const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
     const [isDeleteAllConfirmOpen, setIsDeleteAllConfirmOpen] = useState(false);
@@ -176,18 +174,8 @@ export const Component = () => {
         [UserCell, userNames]
     );
 
-    // NOTE: We need to provide a custom theme due to a MRT bug causing the initial theme to always be used
-    // https://github.com/KevinVandy/material-react-table/issues/1429
-    const mrtTheme = useMemo<Partial<MRT_Theme>>(
-        () => ({
-            baseBackgroundColor: theme.palette.background.paper
-        }),
-        [theme]
-    );
-
     const mrTable = useMaterialReactTable({
         ...DEFAULT_TABLE_OPTIONS,
-        mrtTheme,
 
         columns,
         data: devices,
@@ -313,4 +301,5 @@ export const Component = () => {
     );
 };
 
+export const Component = withTableTheme(DevicesPage);
 Component.displayName = 'DevicesPage';

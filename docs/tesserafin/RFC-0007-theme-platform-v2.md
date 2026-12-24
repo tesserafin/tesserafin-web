@@ -98,9 +98,9 @@ the schema is what validates.
 
 ### 4.1 Identity and versioning
 
-`id` is `namespace.name` and is **stable identity**: it is the persisted user setting, the MUI
-colour-scheme key and the generated stylesheet selector. Renaming a theme changes `name`, never
-`id`. `version` is the theme's own SemVer.
+`id` is `namespace.name` and is **stable identity**: it is the persisted user setting and the
+selector the theme's tokens are scoped by. Renaming a theme changes `name`, never `id`. `version` is
+the theme's own SemVer.
 
 `contractVersion` is required and is `2`. A v1 manifest — one with no `contractVersion` — is
 rejected with a message that says so, rather than producing a pile of schema errors caused by the
