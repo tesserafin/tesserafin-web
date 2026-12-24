@@ -3,6 +3,7 @@
 [data-rf-theme="official.edition"] {
     --rf-color-background: #171613;
     --rf-color-surface: #211f1b;
+    --rf-color-surface-raised: #2a2721;
     --rf-color-surface-variant: #302c25;
     --rf-color-text: #fff6e5;
     --rf-color-text-muted: #d4c7b4;
@@ -78,6 +79,7 @@
 [data-rf-theme="official.edition"][data-rf-mode="light"] {
     --rf-color-background: #f4efe4;
     --rf-color-surface: #fbf8f1;
+    --rf-color-surface-raised: #fffdf8;
     --rf-color-surface-variant: #e9e1d1;
     --rf-color-text: #1b1a17;
     --rf-color-text-muted: #5a5345;

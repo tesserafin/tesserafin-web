@@ -3,6 +3,7 @@
 [data-rf-theme="official.vibrant"] {
     --rf-color-background: #ffc52e;
     --rf-color-surface: #fff4d9;
+    --rf-color-surface-raised: #fff9e8;
     --rf-color-surface-variant: #ffe08a;
     --rf-color-text: #2a0f3d;
     --rf-color-text-muted: #573060;

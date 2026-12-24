@@ -178,6 +178,7 @@
             "required": [
                 "background",
                 "surface",
+                "surfaceRaised",
                 "surfaceVariant",
                 "text",
                 "textMuted",
@@ -202,6 +203,10 @@
             "properties": {
                 "background": { "$ref": "#/$defs/colorValue" },
                 "surface": { "$ref": "#/$defs/colorValue" },
+                "surfaceRaised": {
+                    "$ref": "#/$defs/colorValue",
+                    "description": "Menus, dialogs and drawers: what opens over the page."
+                },
                 "surfaceVariant": { "$ref": "#/$defs/colorValue" },
                 "text": { "$ref": "#/$defs/colorValue" },
                 "textMuted": { "$ref": "#/$defs/colorValue" },
