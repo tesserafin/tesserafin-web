@@ -14,6 +14,7 @@ import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
 import { createRouterHistory } from 'components/router/routerHistory';
 import { ThemeStorageManager } from 'themes/themeStorageManager';
 import { useAppTheme } from 'themes/useAppTheme';
+import { AmbientLayer } from 'ui/components/Ambient/Ambient';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 
 const router = createHashRouter([
@@ -57,6 +58,7 @@ function RootAppLayout() {
             <PresentationProvider themeId={activeThemeId}>
                 <ColorSchemeSync themeId={activeThemeId} />
                 <Backdrop />
+                <AmbientLayer />
                 <Outlet />
             </PresentationProvider>
         </ThemeProvider>

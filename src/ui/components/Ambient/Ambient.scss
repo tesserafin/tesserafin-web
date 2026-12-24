@@ -3,24 +3,20 @@
  */
 
 /*
- * A page recipe's `backdrop: 'ambient'` (RFC-0007 §4.7, Home and Item Details). Fixed behind the
- * whole page, so the translucent surfaces frost the artwork instead of a flat colour. An ancestor's `overflow: hidden` does not clip it: a
- * fixed box escapes every ancestor without a transform. Dimmed hard because section titles and
- * card text stand on it with no surface of their own.
+ * A page recipe's `backdrop: 'ambient'` (RFC-0007 §4.7, Home and Item Details): the page's artwork
+ * behind the whole window, so the translucent surfaces frost it instead of a flat colour. It has a
+ * background of its own, under the fades, and stands just above `.backgroundContainer`: next to it in
+ * the document, on the same level.
  *
  * Dropped under two profiles: `reducedTransparency` zeroes `--rf-blur-lg`, which would leave a
  * sharp picture behind the text, and `lowPower` is exactly the device a viewport-sized blurred
  * layer costs most.
  */
-.rf-ambient {
+.rf-ambient-layer {
     position: fixed;
     inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(var(--rf-blur-lg, 28px)) brightness(var(--rf-effect-ambient-brightness, 0.3)) saturate(var(--rf-effect-ambient-saturation, 1));
-    transform: scale(1.1);
+    overflow: hidden;
+    background: var(--rf-color-background, #050e22);
     pointer-events: none;
 
     :is([data-rf-profile='reduced-transparency'], [data-rf-profile='low-power']) & {
@@ -28,17 +24,32 @@
     }
 }
 
-/*
- * `z-index: -1` puts the layer under everything in the root stacking context — the tab bar and the
- * header included, which is the point — but also under the legacy shell's fixed, opaque
- * `.backgroundContainer`. Isolating the page's composition instead painted the layer OVER the tab
- * bar, which sits outside it. So the shell's background steps aside while a layer is shown, the
- * way the shell's own `.withBackdrop` does for its backdrops. Not under the two profiles that hide the
- * layer: there the shell's background stays, or the page fell through to `html`'s legacy colour,
- * which is not Frosted's — a visible seam on a laptop running low on battery.
- */
-html:not([data-rf-profile='reduced-transparency'], [data-rf-profile='low-power']):has(.rf-ambient) {
-    .backgroundContainer {
-        background: none;
+/* Dimmed hard because section titles and card text stand on it with no surface of their own. */
+.rf-ambient {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(var(--rf-blur-lg, 28px)) brightness(var(--rf-effect-ambient-brightness, 0.3)) saturate(var(--rf-effect-ambient-saturation, 1));
+    transform: scale(1.1);
+    animation: rf-ambient-in calc(var(--rf-motion-duration-slow, 400ms) * 2) ease-in-out backwards;
+
+    @media (prefers-reduced-motion: reduce) {
+        // Not `none`: the end of the fade is what drops the previous picture.
+        animation-duration: 1ms;
+    }
+}
+
+/* The next page names its artwork once it knows it: the wait spares a fade to nothing in between. */
+.rf-ambient--none {
+    background: var(--rf-color-background, #050e22);
+    filter: none;
+    animation-delay: var(--rf-motion-duration-slow, 400ms);
+}
+
+@keyframes rf-ambient-in {
+    from {
+        opacity: 0;
     }
 }
