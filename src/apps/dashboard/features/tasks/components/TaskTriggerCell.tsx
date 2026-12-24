@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React from 'react';
 import type { MRT_Cell, MRT_RowData } from 'material-react-table';
 import { useLocale } from 'hooks/useLocale';
 import Box from '@mui/material/Box';
@@ -11,7 +11,7 @@ interface CellProps {
     cell: MRT_Cell<MRT_RowData>;
 }
 
-const TaskTriggerCell: FC<CellProps> = ({ cell }) => {
+const TaskTriggerCell = ({ cell }: CellProps) => {
     const { dateFnsLocale } = useLocale();
     const trigger = cell.getValue<TaskTriggerInfo>();
 

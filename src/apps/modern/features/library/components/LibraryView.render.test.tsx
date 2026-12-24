@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React, { type ReactNode } from 'react';
+import React, { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -28,7 +27,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * to prevent.
  */
 
-// React 18's `act` needs this flag or every render logs "not configured to support act(...)".
+// React's `act` needs this flag or every render logs "not configured to support act(...)".
 // It is not part of `globalThis`'s type, hence the cast rather than a bare assignment.
 (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }

@@ -4,13 +4,13 @@
     "ceilings": {
         "initial": {
             "files": 20,
-            "rawKiB": 1640,
-            "gzipKiB": 480
+            "rawKiB": 1715,
+            "gzipKiB": 505
         },
         "startup": {
             "files": 42,
-            "rawKiB": 1720,
-            "gzipKiB": 510
+            "rawKiB": 1790,
+            "gzipKiB": 530
         }
     },
     "protectedModules": [

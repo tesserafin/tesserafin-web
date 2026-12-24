@@ -48,7 +48,7 @@ interface Inspector {
     selected?: Group;
     edit: (group: Group) => void;
     back: () => void;
-    picker: React.RefObject<HTMLButtonElement>;
+    picker: React.RefObject<HTMLButtonElement | null>;
 }
 
 const InspectorContext = createContext<Inspector | null>(null);

@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { AxiosError, AxiosHeaders } from 'axios';
-import React from 'react';
+import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

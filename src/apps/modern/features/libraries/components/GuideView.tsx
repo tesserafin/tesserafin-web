@@ -13,7 +13,7 @@ import 'styles/scrollstyles.scss';
 import 'styles/flexstyles.scss';
 
 const GuideView: FC = () => {
-    const guideInstance = useRef<Guide | null>();
+    const guideInstance = useRef<Guide | null | undefined>(undefined);
     const tvGuideContainerRef = useRef<HTMLDivElement>(null);
 
     const initGuide = useCallback((element: HTMLDivElement) => {

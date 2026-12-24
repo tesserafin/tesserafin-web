@@ -14,9 +14,8 @@
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import axe, { type Result, type RunOptions } from 'axe-core';
-import React, { type ReactNode } from 'react';
+import React, { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

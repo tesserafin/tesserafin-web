@@ -10,12 +10,11 @@
  * and a way to let React Query actually settle.
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React, { type ReactElement } from 'react';
+import React, { act, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { MemoryRouter, Route, Routes, parsePath } from 'react-router-dom';
 
-// React 18's `act` needs this flag or every render logs "not configured to support act(...)".
+// React's `act` needs this flag or every render logs "not configured to support act(...)".
 (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;

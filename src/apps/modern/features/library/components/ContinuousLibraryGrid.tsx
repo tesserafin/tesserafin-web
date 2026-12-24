@@ -368,9 +368,11 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         }
     }, [axis, geometry, isShelf, total]);
 
-    const previousGeometry = useRef<LibraryGeometry>();
+    const previousGeometry = useRef<LibraryGeometry | undefined>(undefined);
     const returnRowHeight = useRef(saved?.rowHeight);
-    const viewAnchor = useRef<{ index: number; offset: number }>();
+    const viewAnchor = useRef<{ index: number; offset: number } | undefined>(
+        undefined
+    );
     const captureViewAnchor = useCallback(() => {
         const element = root.current;
         const before = previousGeometry.current;
@@ -554,7 +556,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
             classifyLibraryFailure(page.error) === 'access-denied'
     );
     const isRefused = !!refused;
-    const lastWidth = useRef<number>();
+    const lastWidth = useRef<number | undefined>(undefined);
     useEffect(() => {
         const element = root.current;
         // Old TV browsers lack it; the window's resize event still covers them.
@@ -718,7 +720,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
 
     // The focused card left the results when its page refreshed (removed, or no longer this viewer's).
     // Its element is gone and focus with it: the item now at that place takes over.
-    const focusedHref = useRef<string>();
+    const focusedHref = useRef<string | undefined>(undefined);
     useLayoutEffect(() => {
         const href = focusedHref.current;
         if (!href || !total || indexByHref.has(href)) return;
@@ -761,7 +763,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
     ]);
 
     /** A retry or a load-more that had focus hands it to the card that takes its slot. */
-    const focusedLoader = useRef<number>();
+    const focusedLoader = useRef<number | undefined>(undefined);
     useLayoutEffect(() => {
         const slot = focusedLoader.current;
         if (slot === undefined || !items.has(slot)) return;

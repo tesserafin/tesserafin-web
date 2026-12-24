@@ -3,11 +3,11 @@ import Box from '@mui/material/Box';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import React, { type FC, useCallback, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 
 import type { ActivityLogEntryCell } from '../types/ActivityLogEntryCell';
 
-const OverviewCell: FC<ActivityLogEntryCell> = ({ row }) => {
+const OverviewCell = ({ row }: ActivityLogEntryCell) => {
     const { ShortOverview, Overview } = row.original;
     const displayValue = ShortOverview ?? Overview;
     const [open, setOpen] = useState(false);

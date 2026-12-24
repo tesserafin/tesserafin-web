@@ -402,7 +402,9 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
     // URL then drops `page`: from here on it would only describe where the viewer once was.
     // Held until the result set changes: the lazy grid can mount after `page` has left the URL. A
     // grid already mounted acts on `request` in a layout effect, so before this one removes `page`.
-    const legacyStart = useRef<LegacyStart & { resultSet: string }>();
+    const legacyStart = useRef<
+        (LegacyStart & { resultSet: string }) | undefined
+    >(undefined);
     const legacyRequests = useRef(0);
     const legacyActive = useRef(false);
     if (!isContinuous) {

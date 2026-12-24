@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
+import React from 'react';
 
 import { DeviceInfoCell } from 'apps/dashboard/features/devices/types/deviceInfoCell';
 import { getDeviceIcon } from 'utils/image';
 
-const DeviceNameCell: FC<DeviceInfoCell> = ({ row, renderedCellValue }) => (
+const DeviceNameCell = ({ row, renderedCellValue }: DeviceInfoCell) => (
     <>
         <img
             alt={row.original.AppName || undefined}

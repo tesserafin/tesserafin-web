@@ -4,9 +4,8 @@ import {
     QueryClientProvider,
     useQuery
 } from '@tanstack/react-query';
-import React, { type ReactNode } from 'react';
+import React, { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import {
     afterEach,

@@ -25,7 +25,7 @@ export const WebSourceEditor: FC<{
     onChange: (css: string) => void;
 }> = ({ css, onChange }) => {
     const [value, setValue] = useState(css);
-    const pending = useRef<ReturnType<typeof setTimeout>>();
+    const pending = useRef<ReturnType<typeof setTimeout>>(undefined);
 
     // An undo, a redo or an import replaces the draft: follow it.
     useEffect(() => setValue(css), [css]);

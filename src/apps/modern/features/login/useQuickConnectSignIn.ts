@@ -34,7 +34,7 @@ export function useQuickConnectSignIn(
 ) {
     const [state, setState] = useState<QuickConnectState>({ status: 'idle' });
     const pending = useRef<Pending | null>(null);
-    const timer = useRef<ReturnType<typeof setTimeout>>();
+    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const generation = useRef(0);
     const authenticated = useRef(onAuthenticated);
     authenticated.current = onAuthenticated;

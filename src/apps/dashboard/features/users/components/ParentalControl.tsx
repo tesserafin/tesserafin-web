@@ -35,7 +35,7 @@ type UnratedNamedItem = NamedItem & {
 
 function handleSaveUser(
     page: HTMLDivElement,
-    parentalRatingsRef: React.MutableRefObject<ParentalRating[]>,
+    parentalRatingsRef: React.RefObject<ParentalRating[]>,
     getSchedulesFromPage: () => AccessSchedule[],
     getAllowedTagsFromPage: () => string[],
     getBlockedTagsFromPage: () => string[],

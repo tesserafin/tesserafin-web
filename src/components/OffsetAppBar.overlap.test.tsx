@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
-import React, { type FC } from 'react';
+import React, { act, type FC } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PLATFORM_DEFAULT_HEADER } from 'themes/platform/headerRecipe';

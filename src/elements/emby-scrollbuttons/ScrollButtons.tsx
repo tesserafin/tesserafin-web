@@ -12,7 +12,7 @@ import './emby-scrollbuttons.scss';
 import { ScrollDirection, scrollerItemSlideIntoView } from './utils';
 
 interface ScrollButtonsProps {
-    scrollerFactoryRef: React.MutableRefObject<scrollerFactory | null>;
+    scrollerFactoryRef: React.RefObject<scrollerFactory | null>;
     scrollState: {
         scrollSize: number;
         scrollPos: number;

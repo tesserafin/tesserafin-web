@@ -25,10 +25,10 @@ const CreateBackupForm: FunctionComponent<IProps> = ({
     onCreate
 }) => {
     const onSubmit = useCallback(
-        (e: React.FormEvent<HTMLFormElement>) => {
+        (e: React.FormEvent<HTMLElement>) => {
             e.preventDefault();
 
-            const formData = new FormData(e.currentTarget);
+            const formData = new FormData(e.currentTarget as HTMLFormElement);
 
             const data = Object.fromEntries(formData.entries());
 

@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
-import React, { useEffect } from 'react';
+import React, { act, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import {
     QueryClient,
     QueryClientProvider,

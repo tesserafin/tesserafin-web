@@ -26,10 +26,13 @@ export function useHomeReturnPosition(tab: number) {
         tab,
         location.key
     );
-    const pending = useRef<{
-        key: string;
-        saved: ReturnType<typeof readHomePosition>;
-    }>();
+    const pending = useRef<
+        | {
+              key: string;
+              saved: ReturnType<typeof readHomePosition>;
+          }
+        | undefined
+    >(undefined);
     if (pending.current?.key !== key) {
         const saved = readHomePosition(key);
         pending.current = {

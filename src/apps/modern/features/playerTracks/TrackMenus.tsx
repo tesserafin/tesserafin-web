@@ -147,7 +147,9 @@ const TrackMenu: FC<MenuProps> = ({
     onClose
 }) => {
     const panelRef = useRef<HTMLDivElement>(null);
-    const selectionRef = useRef<{ title: string; focus?: string }>();
+    const selectionRef = useRef<{ title: string; focus?: string } | undefined>(
+        undefined
+    );
     const titleId = useId();
     const tv = layoutManager.tv;
 

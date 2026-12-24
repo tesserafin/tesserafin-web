@@ -19,7 +19,7 @@ interface BaseCardProps {
     to?: To;
     onClick?: () => void;
     action?: boolean;
-    actionRef?: React.MutableRefObject<HTMLButtonElement | null>;
+    actionRef?: React.RefObject<HTMLButtonElement | null>;
     onActionClick?: () => void;
     height?: number;
     width?: number;

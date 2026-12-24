@@ -4,9 +4,8 @@ import {
     ThemeProvider,
     useColorScheme
 } from '@mui/material/styles';
-import { useEffect } from 'react';
+import { act, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EventType } from 'constants/eventType';

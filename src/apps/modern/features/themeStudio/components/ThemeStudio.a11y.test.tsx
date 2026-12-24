@@ -28,8 +28,8 @@
  * cannot is stating a limit. The distinction is the whole reason each exclusion is named.
  */
 import axe, { type Result, type RunOptions } from 'axe-core';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ThemeStudio } from './ThemeStudio';
