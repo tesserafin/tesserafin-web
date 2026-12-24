@@ -1,7 +1,3 @@
-import type { ColorSystemOptions } from '@mui/material/styles';
-
-import officialClassicColorScheme from './official.classic';
-
 /**
  * Single source of truth for the themes Tesserafin Web ships with (RFC-0005 §7.4).
  *
@@ -11,8 +7,7 @@ import officialClassicColorScheme from './official.classic';
  */
 export interface ThemeRegistryEntry {
     /**
-     * Stable identifier. Used as the persisted `userSettings.theme()` value and the MUI color scheme
-     * key (`data-theme` attribute, `[data-theme="%s"]` selector).
+     * Stable identifier: the persisted `userSettings.theme()` value.
      */
     id: string;
     /** Display name shown in theme pickers. */
@@ -49,12 +44,6 @@ export interface ThemeRegistryEntry {
      * never affects reachability.
      */
     experimental?: boolean;
-    /**
-     * Resolves this theme's MUI color scheme. Non-default themes use a dynamic `import()` (one
-     * webpack chunk per theme) so they are not part of the main bundle (RFC-0005 §9.1) — only
-     * Tesserafin Classic, the default, is bundled synchronously.
-     */
-    loadColorScheme: () => Promise<ColorSystemOptions>;
 }
 
 export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
@@ -64,21 +53,14 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
         color: '#050e22',
         defaultMode: 'dark',
         builtin: true,
-        default: true,
-        loadColorScheme: () => Promise.resolve(officialClassicColorScheme)
+        default: true
     },
     {
         id: 'official.edition',
         name: 'Tesserafin Édition',
         color: '#171613',
         defaultMode: 'dark',
-        builtin: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-official-edition" */ './official.edition'
-                )
-            ).default
+        builtin: true
     },
     {
         id: 'official.edition.light',
@@ -87,39 +69,21 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
         defaultMode: 'light',
         // The light tier of the entry above, like `official.glass.light` below.
         tokenThemeId: 'official.edition',
-        builtin: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-official-edition" */ './official.edition'
-                )
-            ).light
+        builtin: true
     },
     {
         id: 'official.cinema',
         name: 'Cinéma',
         color: '#0d0a0b',
         defaultMode: 'dark',
-        builtin: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-official-cinema" */ './official.cinema'
-                )
-            ).default
+        builtin: true
     },
     {
         id: 'official.vibrant',
         name: 'Vibrant',
         color: '#ffc52e',
         defaultMode: 'light',
-        builtin: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-official-vibrant" */ './official.vibrant'
-                )
-            ).default
+        builtin: true
     },
     {
         id: 'official.glass',
@@ -130,13 +94,7 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
         // Opt-in and badged (RFC-0005 §8.2, issue #18 G18b-1): selectable from every picker, but
         // never the default and never auto-activated — Classic below keeps `default: true`. See
         // the `experimental` field doc.
-        experimental: true,
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-official-glass" */ './official.glass'
-                )
-            ).default
+        experimental: true
     },
     {
         id: 'official.glass.light',
@@ -147,15 +105,7 @@ export const THEME_REGISTRY: readonly ThemeRegistryEntry[] = [
         // `[data-rf-mode="light"]` color tier differs. See `tokenThemeId`'s field doc.
         tokenThemeId: 'official.glass',
         builtin: true,
-        experimental: true,
-        // The *same* dynamic import as the dark entry, so both modes share one webpack chunk and
-        // neither palette reaches the main bundle (RFC-0005 §9.1).
-        loadColorScheme: async () =>
-            (
-                await import(
-                    /* webpackChunkName: "theme-colorscheme-official-glass" */ './official.glass'
-                )
-            ).light
+        experimental: true
     }
 ] as const;
 

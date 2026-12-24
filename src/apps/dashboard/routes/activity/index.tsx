@@ -6,12 +6,10 @@ import {
     LogLevel,
     SortOrder
 } from 'lib/tesserafin-sdk';
-import { useTheme } from '@mui/material/styles';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import {
     type MRT_ColumnDef,
-    type MRT_Theme,
     type MRT_ColumnFiltersState,
     type MRT_SortingState,
     useMaterialReactTable
@@ -20,6 +18,7 @@ import DateTimeCell from 'apps/dashboard/components/table/DateTimeCell';
 import TablePage, {
     DEFAULT_TABLE_OPTIONS
 } from 'apps/dashboard/components/table/TablePage';
+import { withTableTheme } from 'apps/dashboard/components/table/withTableTheme';
 import { useLogEntries } from 'apps/dashboard/features/activity/api/useLogEntries';
 import ActionsCell from 'apps/dashboard/features/activity/components/ActionsCell';
 import LogLevelCell from 'apps/dashboard/features/activity/components/LogLevelCell';
@@ -59,7 +58,7 @@ const getUserCell = (users: UsersRecords) =>
         );
     };
 
-export const Component = () => {
+const ActivityPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const [columnFilters, setColumnFilters] = useState<MRT_ColumnFiltersState>(
         []
@@ -83,8 +82,6 @@ export const Component = () => {
         isLoading: isUsersLoading,
         isError: isUsersError
     } = useUsersDetails();
-
-    const theme = useTheme();
 
     const UserCell = getUserCell(users);
 
@@ -273,18 +270,8 @@ export const Component = () => {
         }
     }, [activityView, searchParams, setSearchParams]);
 
-    // NOTE: We need to provide a custom theme due to a MRT bug causing the initial theme to always be used
-    // https://github.com/KevinVandy/material-react-table/issues/1429
-    const mrtTheme = useMemo<Partial<MRT_Theme>>(
-        () => ({
-            baseBackgroundColor: theme.palette.background.paper
-        }),
-        [theme]
-    );
-
     const table = useMaterialReactTable({
         ...DEFAULT_TABLE_OPTIONS,
-        mrtTheme,
 
         columns,
         data: logEntries,
@@ -346,4 +333,5 @@ export const Component = () => {
     );
 };
 
+export const Component = withTableTheme(ActivityPage);
 Component.displayName = 'ActivityPage';

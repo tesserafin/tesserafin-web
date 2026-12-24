@@ -2,14 +2,12 @@ import type { AuthenticationInfo } from 'lib/tesserafin-sdk';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import { useTheme } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { parseISO } from 'date-fns/parseISO';
 import {
     type MRT_ColumnDef,
-    type MRT_Theme,
     useMaterialReactTable
 } from 'material-react-table';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -18,6 +16,7 @@ import DateTimeCell from 'apps/dashboard/components/table/DateTimeCell';
 import TablePage, {
     DEFAULT_TABLE_OPTIONS
 } from 'apps/dashboard/components/table/TablePage';
+import { withTableTheme } from 'apps/dashboard/components/table/withTableTheme';
 import { useApiKeys } from 'apps/dashboard/features/keys/api/useApiKeys';
 import { useRevokeKey } from 'apps/dashboard/features/keys/api/useRevokeKey';
 import { useCreateKey } from 'apps/dashboard/features/keys/api/useCreateKey';
@@ -25,7 +24,7 @@ import globalize from 'lib/globalize';
 import InputDialog from 'components/InputDialog';
 import ConfirmDialog from 'components/ConfirmDialog';
 
-export const Component = () => {
+const ApiKeysPage = () => {
     const [isCreateApiKeyPromptOpen, setIsCreateApiKeyPromptOpen] =
         useState(false);
     const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
@@ -34,7 +33,6 @@ export const Component = () => {
     const keys = useMemo(() => data?.Items || [], [data]);
     const revokeKey = useRevokeKey();
     const createKey = useCreateKey();
-    const theme = useTheme();
 
     const columns = useMemo<MRT_ColumnDef<AuthenticationInfo>[]>(
         () => [
@@ -61,18 +59,8 @@ export const Component = () => {
         []
     );
 
-    // NOTE: We need to provide a custom theme due to a MRT bug causing the initial theme to always be used
-    // https://github.com/KevinVandy/material-react-table/issues/1429
-    const mrtTheme = useMemo<Partial<MRT_Theme>>(
-        () => ({
-            baseBackgroundColor: theme.palette.background.paper
-        }),
-        [theme]
-    );
-
     const table = useMaterialReactTable({
         ...DEFAULT_TABLE_OPTIONS,
-        mrtTheme,
 
         columns,
         data: keys,
@@ -197,4 +185,5 @@ export const Component = () => {
     );
 };
 
+export const Component = withTableTheme(ApiKeysPage);
 Component.displayName = 'ApiKeysPage';

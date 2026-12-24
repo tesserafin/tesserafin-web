@@ -197,7 +197,7 @@ const useIndicator = (item: ItemDto) => {
                 sx={{
                     [`& .${linearProgressClasses.bar}`]: {
                         borderRadius: 5,
-                        backgroundColor: '#00a4dc'
+                        backgroundColor: 'var(--rf-color-progress-fill)'
                     }
                 }}
             />

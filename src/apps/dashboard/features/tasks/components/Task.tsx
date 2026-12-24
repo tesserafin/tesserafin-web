@@ -48,8 +48,13 @@ const Task: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
         >
             <ListItemLink to={`/dashboard/tasks/${task.Id}`}>
                 <ListItemAvatar>
-                    <Avatar sx={{ bgcolor: 'primary.main' }}>
-                        <AccessTimeIcon sx={{ color: '#fff', fontSize: 24 }} />
+                    <Avatar
+                        sx={{
+                            bgcolor: 'primary.main',
+                            color: 'primary.contrastText'
+                        }}
+                    >
+                        <AccessTimeIcon sx={{ fontSize: 24 }} />
                     </Avatar>
                 </ListItemAvatar>
                 <ListItemText

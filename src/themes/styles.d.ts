@@ -2,15 +2,11 @@ import '@mui/material/styles';
 
 /** Extend MUI types to include our customizations. */
 declare module '@mui/material/styles' {
-    interface ColorSchemeOverrides {
-        'official.classic': true;
-    }
-
     interface Palette {
-        starIcon: Palette['primary'];
+        starIcon: { main: string };
     }
 
     interface PaletteOptions {
-        starIcon?: PaletteOptions['primary'];
+        starIcon?: { main: string };
     }
 }
