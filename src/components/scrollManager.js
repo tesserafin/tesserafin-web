@@ -604,9 +604,14 @@ export function scrollToElement(element, smooth) {
             scrollCenterY
         );
 
+        // What the first screen holds is shown from the top of the page, with the title above it.
+        const isOnFirstScreen =
+            yScroller === documentScroller &&
+            yPos + elementRect.height <= yScrollerData.clientSize;
+
         // HACK: Scroll to top for top menu because it is hidden
         // FIXME: Need a marker to scroll top/bottom
-        if (isFixed && elementRect.bottom < 0) {
+        if (isOnFirstScreen || (isFixed && elementRect.bottom < 0)) {
             scrollY = 0;
         }
     } else {
