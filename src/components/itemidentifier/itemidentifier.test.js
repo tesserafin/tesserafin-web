@@ -6,15 +6,18 @@ const lookup = vi.hoisted(() => ({
     previewSeriesIdentification: vi.fn(),
     applySearchCriteria: vi.fn()
 }));
+const item = vi.hoisted(() => ({
+    Id: 'series-id',
+    Type: 'Series',
+    Name: 'Unmatched Smoke'
+}));
 
 vi.mock('lib/serverConnections', () => ({
     ServerConnections: { getTesserafinApi: () => ({}) }
 }));
 vi.mock('lib/tesserafin-sdk', () => ({
     getLibraryApi: () => ({
-        getItem: async () => ({
-            data: { Id: 'series-id', Type: 'Series', Name: 'Unmatched Smoke' }
-        })
+        getItem: async () => ({ data: item })
     }),
     ItemLookupApi: class {
         constructor() {
@@ -74,6 +77,7 @@ function enterTitle(value) {
 describe('identify series', () => {
     beforeEach(() => {
         vi.resetAllMocks();
+        item.ProviderIds = { Tmdb: 'old-id' };
         lookup.getExternalIdInfos.mockResolvedValue({ data: [] });
         lookup.previewSeriesIdentification.mockResolvedValue({
             data: {
@@ -228,6 +232,34 @@ describe('identify series', () => {
         document.querySelector('.btnCancel').click();
         document.querySelector('.btnCancel').click();
         await closed;
+    });
+
+    it('offers to replace the metadata of a series that never matched', async () => {
+        item.ProviderIds = {};
+        lookup.searchSeriesMatches.mockResolvedValue({
+            data: { Results: [lost] }
+        });
+        void show('series-id', 'server-id').catch(() => undefined);
+        await vi.waitFor(() =>
+            expect(document.querySelector('#txtLookupName')).not.toBeNull()
+        );
+        enterTitle('Lost');
+        submit('.popupIdentifyForm');
+        await vi.waitFor(() =>
+            expect(
+                document.querySelector('.identificationSearchResultList button')
+            ).not.toBeNull()
+        );
+        document
+            .querySelector('.identificationSearchResultList button')
+            .click();
+
+        expect(
+            document.querySelector('#chkIdentifyReplaceMetadata').checked
+        ).toBe(true);
+        expect(
+            document.querySelector('#chkIdentifyReplaceImages').checked
+        ).toBe(false);
     });
 
     describe('when a provider has no match to give', () => {

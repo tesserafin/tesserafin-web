@@ -165,6 +165,7 @@ function showSelection(panel, result, series) {
             seriesCatalogLink(result.SearchProviderName, result.ProviderIds);
         if (link) {
             const anchor = document.createElement('a');
+            anchor.className = 'button-link';
             anchor.href = link;
             anchor.target = '_blank';
             anchor.rel = 'noopener noreferrer';
@@ -242,6 +243,7 @@ function showSourceProblems(list, sources) {
         )
     ) {
         const link = document.createElement('a');
+        link.className = 'button-link';
         link.href = '#/dashboard/libraries/providers';
         // The search stays open here, to run again once the key is stored.
         link.target = '_blank';
@@ -521,7 +523,13 @@ function initializeDialog(dialog, item, lookup, library) {
                             result,
                             series
                         );
-                        replaceMetadata.checked = false;
+                        // Keeping the metadata only stores the IDs. A series that never
+                        // matched has none to keep.
+                        replaceMetadata.checked =
+                            series &&
+                            !Object.values(item.ProviderIds ?? {}).some(
+                                Boolean
+                            );
                         if (series) {
                             const heading = confirm.querySelector(
                                 '.selectedSearchResult h4'
