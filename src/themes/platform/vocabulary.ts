@@ -2,7 +2,8 @@
  * Everything a theme can choose, in one table. The types, the schema a theme is checked against and
  * the Theme Studio's form are all read from it.
  *
- * To add a choice: a line here, its default in `resolvePresentation.ts`, and what draws it.
+ * To add a choice: a line here, its default in `resolvePresentation.ts`, and what draws it. Every
+ * choice is on `<html>` as `data-rf-<group>-<key>`, so a style is often enough.
  *
  * A choice changes how something looks, never what a viewer may reach, what is requested from the
  * server or what a screen reader is told (RFC-0007 §6.1).

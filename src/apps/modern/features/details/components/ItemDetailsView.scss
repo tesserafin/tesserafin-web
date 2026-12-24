@@ -717,10 +717,10 @@
 }
 
 /*
- * With the header's `overlap: hero`, the immersive band rises under the bar and gains its height;
- * the content keeps its place below the bar.
+ * On a page that runs under the header (`OffsetAppBar`), the immersive band rises under the bar and
+ * gains its height; the content keeps its place below the bar.
  */
-:root[data-rf-header-overlap] .rf-item-details[data-rf-hero='immersive'] {
+:root[data-rf-under-header] .rf-item-details[data-rf-hero='immersive'] {
     --rf-item-details-backdrop-height: calc(min(70vh, 40rem) + var(--rf-header-footprint, 0px));
 
     padding-top:

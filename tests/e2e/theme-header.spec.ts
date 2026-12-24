@@ -24,7 +24,9 @@ test('header positions, scroll materials and search share the active shell', asy
         await expect(
             page.getByText('Codec Probes', { exact: true }).last()
         ).toBeVisible({ timeout: 15000 });
-        const bar = page.locator('[data-rf-header-anchor="' + anchor + '"]');
+        const bar = page.locator(
+            'header[data-rf-header-anchor="' + anchor + '"]'
+        );
         await expect(bar).toBeVisible({ timeout: 15000 });
         await expect(bar).toHaveCSS('position', anchor);
         await expect(bar.locator('input[type=search]')).toBeVisible();
@@ -71,9 +73,7 @@ test('header positions, scroll materials and search share the active shell', asy
     const field = page.locator('.rf-header-search input');
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(field).toHaveCount(0);
-    await expect(
-        page.locator('[data-rf-header-anchor] a[href*="/search"]')
-    ).toBeVisible();
+    await expect(page.locator('header a[href*="/search"]')).toBeVisible();
     await page.setViewportSize({ width: 1400, height: 800 });
     await field.fill('  Été & cinéma + 1  ');
     await field.press('Enter');
@@ -122,7 +122,9 @@ test('Cinéma and Édition are selectable, persist, and render their own palette
             .toBe(color);
         await expect(
             page.locator(
-                '[data-rf-header-anchor="' + anchor + '"] input[type=search]'
+                'header[data-rf-header-anchor="' +
+                    anchor +
+                    '"] input[type=search]'
             )
         ).toBeVisible();
         await expect(

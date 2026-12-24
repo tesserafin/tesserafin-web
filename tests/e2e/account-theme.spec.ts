@@ -74,7 +74,7 @@ test('a second device follows the account until it chooses a local theme', async
             /.+/
         );
         await expect(
-            other.locator('[data-rf-header-anchor="static"]')
+            other.locator('header[data-rf-header-anchor="static"]')
         ).toBeVisible();
         const palette = () =>
             other.evaluate(() => {

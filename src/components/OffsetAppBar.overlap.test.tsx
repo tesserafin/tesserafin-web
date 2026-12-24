@@ -64,7 +64,7 @@ describe('OffsetAppBar overlap (THEME-B2)', () => {
             )
         );
         expect(spacer()?.style.height).toBe('48px');
-        expect(html.hasAttribute('data-rf-header-overlap')).toBe(false);
+        expect(html.hasAttribute('data-rf-under-header')).toBe(false);
         expect(html.style.getPropertyValue('--rf-header-footprint')).toBe('');
     });
 
@@ -79,7 +79,7 @@ describe('OffsetAppBar overlap (THEME-B2)', () => {
             )
         );
         expect(spacer()?.style.height).toBe('0px');
-        expect(html.getAttribute('data-rf-header-overlap')).toBe('hero');
+        expect(html.hasAttribute('data-rf-under-header')).toBe(true);
         expect(html.style.getPropertyValue('--rf-header-footprint')).toBe(
             '48px'
         );
@@ -92,7 +92,7 @@ describe('OffsetAppBar overlap (THEME-B2)', () => {
                 <OffsetAppBar dense recipe={DEFAULT_PRESENTATION.header} />
             )
         );
-        expect(html.hasAttribute('data-rf-header-overlap')).toBe(false);
+        expect(html.hasAttribute('data-rf-under-header')).toBe(false);
         expect(html.style.getPropertyValue('--rf-header-footprint')).toBe('');
     });
 

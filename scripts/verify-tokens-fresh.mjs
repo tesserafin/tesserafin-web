@@ -65,14 +65,10 @@ function main() {
         '[verify:tokens-fresh] Regenerating web tokens from tesserafin-design/themes/*...'
     );
     try {
-        execFileSync(
-            'node',
-            ['tesserafin-design/scripts/generate-web-tokens.mjs'],
-            {
-                cwd: REPO_ROOT,
-                stdio: 'inherit'
-            }
-        );
+        execFileSync('npm', ['run', '--silent', 'generate:tokens'], {
+            cwd: REPO_ROOT,
+            stdio: 'inherit'
+        });
     } catch (err) {
         fail(`regeneration itself failed: ${err.message}`);
         return;

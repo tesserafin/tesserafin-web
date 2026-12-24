@@ -32,7 +32,7 @@ interface OffsetAppBarProps extends AppBarProps {
     /**
      * THEME-B2 `overlap: hero`, already decided by the shell (recipe, wide window, a page that
      * declares a compatible lead image): no spacer, and the header's whole footprint published as
-     * `--rf-header-footprint` on `<html>`, with `data-rf-header-overlap`, for that page to clear.
+     * `--rf-header-footprint` on `<html>`, with `data-rf-under-header`, for that page to clear.
      */
     overlap?: boolean;
     /** Reset nested scroll state when the active route changes. */
@@ -152,10 +152,10 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
         if (!overlap) return;
         const root = document.documentElement;
         root.style.setProperty('--rf-header-footprint', `${height}px`);
-        root.setAttribute('data-rf-header-overlap', 'hero');
+        root.setAttribute('data-rf-under-header', '');
         return () => {
             root.style.removeProperty('--rf-header-footprint');
-            root.removeAttribute('data-rf-header-overlap');
+            root.removeAttribute('data-rf-under-header');
         };
     }, [overlap, height]);
 

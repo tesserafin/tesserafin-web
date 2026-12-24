@@ -237,79 +237,59 @@ describe('applying a draft takes effect without a reload', () => {
     });
 });
 
-describe('document surface binding (#145)', () => {
-    const html = document.documentElement;
-    const surfaceAttributes = () => ({
-        variant: html.getAttribute('data-rf-surface-variant'),
-        border: html.getAttribute('data-rf-surface-border'),
-        elevation: html.getAttribute('data-rf-surface-elevation')
-    });
+describe("the theme's choices on <html>", () => {
+    const choice = (name: string) =>
+        document.documentElement.getAttribute(`data-rf-${name}`);
 
     afterEach(() => {
         clearAppliedPresentation();
-        html.removeAttribute('data-rf-surface-variant');
-        html.removeAttribute('data-rf-surface-border');
-        html.removeAttribute('data-rf-surface-elevation');
-        html.removeAttribute('data-rf-surface-scrollbar');
-        html.removeAttribute('data-rf-surface-buttons');
     });
 
-    it('projects the resolved surface of each official theme onto <html>', () => {
+    it('follow the active theme, at every depth', () => {
         act(() => {
             root.render(<PresentationProvider themeId='official.glass' />);
         });
-        expect(surfaceAttributes()).toEqual({
-            variant: 'glass',
-            border: 'hairline',
-            elevation: 'level2'
-        });
+        expect(choice('surface-variant')).toBe('glass');
+        expect(choice('header-nav-style')).toBe('floating');
+        expect(choice('page-home-shelves-next-up-layout')).toBe('row');
 
         act(() => {
             root.render(<PresentationProvider themeId='official.classic' />);
         });
-        expect(surfaceAttributes()).toEqual({
-            variant: 'opaque',
-            border: 'none',
-            elevation: 'level1'
-        });
+        expect(choice('surface-variant')).toBe('opaque');
+        expect(choice('header-nav-style')).toBe('plain');
+        expect(choice('media-card-title-lines')).toBe('1');
     });
 
-    it('follows the resolved record, not the theme id', () => {
-        // A legacy preset has no manifest and gets the platform default; an applied draft wins over
-        // the official manifest. Neither is visible from the id alone.
+    it('follow an applied draft before the theme', () => {
         act(() => {
-            root.render(<PresentationProvider themeId='blueradiance' />);
+            root.render(<PresentationProvider themeId='official.classic' />);
         });
-        const { variant, border, elevation, scrollbar, buttons } =
-            DEFAULT_PRESENTATION.surface;
-        expect(surfaceAttributes()).toEqual({ variant, border, elevation });
-        // Every surface key reaches <html>, the lot-2 keys included.
-        expect(html.getAttribute('data-rf-surface-scrollbar')).toBe(scrollbar);
-        expect(html.getAttribute('data-rf-surface-buttons')).toBe(buttons);
-        // The sign-in page is a React view that reads its recipe itself (web#374): nothing of it
-        // is written on <html>.
-        expect(html.hasAttribute('data-rf-login-layout')).toBe(false);
-        expect(html.hasAttribute('data-rf-login-users')).toBe(false);
-
         act(() => {
             saveAppliedPresentation({ surface: { variant: 'glass' } });
         });
-        expect(surfaceAttributes().variant).toBe('glass');
+        expect(choice('surface-variant')).toBe('glass');
     });
 
-    it('restores <html> exactly on unmount — absent stays absent', () => {
-        html.setAttribute('data-rf-surface-variant', 'before');
+    it('leave the document alone for a presentation within the page', () => {
+        act(() => {
+            root.render(
+                <PresentationProvider
+                    value={{ presentation: DEFAULT_PRESENTATION }}
+                />
+            );
+        });
+        expect(choice('surface-variant')).toBeNull();
+    });
+
+    it('go with the provider', () => {
         act(() => {
             root.render(<PresentationProvider themeId='official.glass' />);
         });
         act(() => {
             root.render(<></>);
         });
-        expect(surfaceAttributes()).toEqual({
-            variant: 'before',
-            border: null,
-            elevation: null
-        });
+        expect(choice('surface-variant')).toBeNull();
     });
 });
 
