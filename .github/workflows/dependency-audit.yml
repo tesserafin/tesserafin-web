@@ -25,13 +25,9 @@
 #     available and is now enabled — 1464 packages, 51 open Dependabot alerts —
 #     but the dependency-review API it calls needs Advanced Security on a
 #     private repository. Alerts also only notify; they do not block, and
-#     nothing in a notification stops a release. The existing pinned reference
-#     to that action elsewhere in this repository is untouched.
-#   * This status is NOT a required check. GET .../branches/main/protection and
-#     GET .../rulesets both return 403 "Upgrade to GitHub Pro or make this
-#     repository public to enable this feature". This workflow reports
-#     automatically; nothing available on this plan can make it mandatory.
-#     tesserafin/tesserafin#94 stays open for that.
+#     nothing in a notification stops a release.
+#
+# Its check is required to merge.
 #
 # Deliberately NO paths-ignore. A dependency advisory has nothing to do with
 # which files a pull request touched, and a filter here would let a

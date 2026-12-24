@@ -48,7 +48,7 @@ The enforcement lives in two places, one static and one observed:
 | `.github/workflows/__package.yml` — “Update config.json for testing” step | Removed in place, with a note where it stood | **The one live class 6 finding.** The step was not gated on the repository, so on every pull request and every push to `main` *in this repository* it rewrote the freshly built bundle to `multiserver: true` with the Jellyfin project's public demo server as its only entry. The artifact's first runtime action would have been a call to an upstream-operated service. |
 | `.github/renovate.json` — `github>jellyfin/.github//renovate-presets/nodejs` | Replaced with `config:recommended` | Renovate is active automation, and it resolved its base configuration from a repository the Jellyfin project owns. The dependency rules this repository actually cares about (`@jellyfin/sdk` on the `unstable` tag, the `dompurify` major hold, `hls.js` priority) are declared locally in the same file and are untouched. Removed since: the Renovate app was never installed here, and Dependabot proposes the updates. |
 
-No deployment path replaces any of these. `push.yml` still builds the production
+No deployment path replaces any of these. `pull_request.yml` builds the production
 bundle and uploads it as a run artifact; that is everything this repository
 publishes from CI.
 

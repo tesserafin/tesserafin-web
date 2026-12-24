@@ -8,7 +8,7 @@ which of it is public by construction.
 
 No credential value appears in this document, and none may be added to it.
 
-Related: [`docs/local-ci.md`](local-ci.md) (how to run the secret scan locally),
+Related: [`docs/secret-scan.md`](secret-scan.md) (how to run the secret scan locally),
 [`tesserafin/tesserafin` `docs/secret-configuration.md`](https://github.com/tesserafin/tesserafin/blob/master/docs/secret-configuration.md)
 (the server and container half of the model).
 
@@ -99,7 +99,7 @@ history.
 
 `ci/secret-scan.sh` scans the current tree and the complete history, fails closed on three
 verdicts (`0` clean, `1` findings, `2` indeterminate), and runs automatically on every pull
-request, every push to `main`, and weekly. See [`docs/local-ci.md`](local-ci.md) to run it
+request, every push to `main`, and weekly. See [`docs/secret-scan.md`](secret-scan.md) to run it
 locally.
 
 It **detects**. It does not **prevent**. By the time it runs, GitHub has already accepted the

@@ -1,24 +1,4 @@
-# RESTORED and made STANDALONE on 2026-08-01 (tesserafin/tesserafin#94,
-# tesserafin/tesserafin#180).
-#
-# This file used to be `__codeql.yml`, a `workflow_call` reusable workflow invoked
-# by `pull_request.yml` and `push.yml` behind `if: vars.ENABLE_CODE_SCANNING ==
-# 'true'`. That gate existed because code scanning requires GitHub Advanced
-# Security, which a PRIVATE repository on a free organisation plan does not have:
-# run 30230774481 initialised and autobuilt successfully and then failed with
-#   ##[error]Please verify that the necessary features are enabled: Advanced
-#   Security must be enabled for this repository to use code scanning.
-# This repository is now PUBLIC and code scanning is free on public repositories.
-#
-#   $ gh api repos/tesserafin/tesserafin-web -q '{visibility,private}'
-#   {"visibility":"public","private":false}
-#
-# WHY STANDALONE. A `workflow_call` file cannot carry its own `schedule` or
-# `workflow_dispatch`, and #94 requires all four triggers. Calling it from
-# `pull_request.yml` also made the check-run name a nested
-# `GitHub CodeQL 🔬 / Analyze …` string, which is a fragile thing to name in a
-# required-status-check list. Standalone gives it four triggers and a stable
-# check name of its own.
+# Standalone because it also runs weekly and by hand, on `main` as well as on pull requests.
 #
 # ADVANCED SETUP, NOT DEFAULT SETUP. Default setup runs the `default` suite and
 # cannot pin `security-extended`. #94 names `security-extended` explicitly, so the
