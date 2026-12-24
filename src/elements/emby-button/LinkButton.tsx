@@ -12,6 +12,7 @@ import { appRouter } from 'components/router/appRouter';
 import { AppFeature } from 'constants/appFeature';
 import shell from 'scripts/shell';
 
+import { buttonSlot } from './buttonSlot';
 import './emby-button.scss';
 
 interface LinkButtonProps
@@ -75,6 +76,7 @@ const LinkButton: React.FC<LinkButtonProps> = ({
     return (
         <a
             className={cssClass}
+            {...buttonSlot(cssClass)}
             href={href}
             target={target}
             onClick={onAnchorClick}

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Dialog, { type DialogProps } from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';

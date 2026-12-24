@@ -63,9 +63,7 @@ const LIBRARY_ICON_MAP: Record<string, string | undefined> = {
 describe('getItemTypeIcon()', () => {
     it('Should return the correct icon for item type', () => {
         Object.entries(BaseItemKind).forEach(([key, value]) => {
-            expect(
-                Object.prototype.hasOwnProperty.call(ITEM_ICON_MAP, key)
-            ).toBe(true);
+            expect(Object.hasOwn(ITEM_ICON_MAP, key)).toBe(true);
             expect(`${key}=${getItemTypeIcon(value)}`).toBe(
                 `${key}=${ITEM_ICON_MAP[key]}`
             );
@@ -84,9 +82,7 @@ describe('getItemTypeIcon()', () => {
 describe('getLibraryIcon()', () => {
     it('Should return the correct icon for collection type', () => {
         Object.entries(CollectionType).forEach(([key, value]) => {
-            expect(
-                Object.prototype.hasOwnProperty.call(LIBRARY_ICON_MAP, key)
-            ).toBe(true);
+            expect(Object.hasOwn(LIBRARY_ICON_MAP, key)).toBe(true);
             expect(`${key}=${getLibraryIcon(value)}`).toBe(
                 `${key}=${LIBRARY_ICON_MAP[key]}`
             );

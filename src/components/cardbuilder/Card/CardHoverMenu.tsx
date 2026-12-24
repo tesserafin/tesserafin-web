@@ -1,6 +1,5 @@
 import React, { type FC } from 'react';
 import Box from '@mui/material/Box';
-import ButtonGroup from '@mui/material/ButtonGroup';
 import classNames from 'classnames';
 
 import { appRouter } from 'components/router/appRouter';
@@ -55,7 +54,7 @@ const CardHoverMenu: FC<CardHoverMenuProps> = ({
                 />
             )}
 
-            <ButtonGroup className='cardOverlayButton-br flex'>
+            <div className='cardOverlayButton-br flex'>
                 {itemHelper.canMarkPlayed(item) &&
                     cardOptions.enablePlayedButton !== false && (
                         <PlayedButton
@@ -78,7 +77,7 @@ const CardHoverMenu: FC<CardHoverMenuProps> = ({
                     )}
 
                 <MoreVertIconButton className={btnCssClass} />
-            </ButtonGroup>
+            </div>
         </Box>
     );
 };

@@ -1,6 +1,6 @@
 import { type BackupManifestDto } from 'lib/tesserafin-sdk';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';

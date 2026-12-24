@@ -53,6 +53,8 @@ export const Pagination: FC<PaginationProps> = ({
             <button
                 type='button'
                 className='rf-pagination__button'
+                data-rf-slot='button'
+                data-rf-button='second'
                 onClick={onPreviousPage}
                 disabled={page <= 1}
             >
@@ -64,6 +66,8 @@ export const Pagination: FC<PaginationProps> = ({
             <button
                 type='button'
                 className='rf-pagination__button'
+                data-rf-slot='button'
+                data-rf-button='second'
                 onClick={onNextPage}
                 disabled={page >= totalPages}
             >

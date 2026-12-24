@@ -304,7 +304,7 @@ function sessionRouteOf(
     if (
         (method === 'Remux' || method === 'Transcode') &&
         descriptor.Protocol === 'Http' &&
-        !!descriptor.Container &&
+        descriptor.Container &&
         path === `${own}Progressive.${encodeURIComponent(descriptor.Container)}`
     ) {
         return 'progressive';

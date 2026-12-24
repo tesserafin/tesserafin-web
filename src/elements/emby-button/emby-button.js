@@ -7,6 +7,7 @@ import { AppFeature } from 'constants/appFeature';
 import { removeEventListener, addEventListener } from 'utils/dom';
 import shell from 'scripts/shell';
 
+import { buttonSlot } from './buttonSlot';
 import './emby-button.scss';
 
 const EmbyButtonPrototype = Object.create(HTMLButtonElement.prototype);
@@ -34,6 +35,9 @@ EmbyButtonPrototype.createdCallback = function () {
         return;
     }
 
+    for (const [name, value] of Object.entries(buttonSlot(this.className))) {
+        this.setAttribute(name, value);
+    }
     this.classList.add('emby-button');
     // TODO replace all instances of element-showfocus with this method
     if (layoutManager.tv) {

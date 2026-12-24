@@ -24,25 +24,3 @@
         max-width: 100%;
     }
 }
-
-.rf-active-library-filters__remove,
-.rf-active-library-filters__reset {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--rf-spacing-sm, 8px);
-    min-height: 2.75rem;
-    max-width: 100%;
-    padding: var(--rf-spacing-xs, 4px) var(--rf-spacing-sm, 8px);
-    color: var(--rf-color-text, #fff);
-    background: transparent;
-    border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
-    border-radius: var(--rf-shape-radius-sm, 4px);
-    font: inherit;
-    overflow-wrap: anywhere;
-    text-align: start;
-    cursor: pointer;
-
-    &:hover {
-        border-color: var(--rf-color-text, #fff);
-    }
-}

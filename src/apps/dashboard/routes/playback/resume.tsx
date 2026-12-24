@@ -4,7 +4,7 @@ import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/serverConnections';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';

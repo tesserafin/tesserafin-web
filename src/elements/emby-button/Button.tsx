@@ -1,6 +1,7 @@
 import React, { ButtonHTMLAttributes, DetailedHTMLProps } from 'react';
 import classNames from 'classnames';
 import layoutManager from '../../components/layoutManager';
+import { buttonSlot } from './buttonSlot';
 import './emby-button.scss';
 
 enum IconPosition {
@@ -34,7 +35,12 @@ const Button: React.FC<ButtonProps> = ({
     const iconClass = classNames('material-icons', iconClassName, icon);
 
     return (
-        <button className={btnClass} onClick={onClick} {...rest}>
+        <button
+            className={btnClass}
+            {...buttonSlot(btnClass)}
+            onClick={onClick}
+            {...rest}
+        >
             {icon && iconPos === IconPosition.LEFT && (
                 <span className={iconClass} aria-hidden='true' />
             )}

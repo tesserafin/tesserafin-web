@@ -1,0 +1,313 @@
+/*
+ * Every button of the app is `data-rf-slot="button"`, whatever draws it, and says in
+ * `data-rf-button` which it is: the one thing to do here (`main`), another thing one can do
+ * (`second`), or a link and the buttons of a bar (`quiet`).
+ *
+ * A theme chooses with `presentation.button`, sets a `--rf-button-*` property on the page or on a
+ * slot, or writes rules of its own. How a button is filled is told in percentages, so that one
+ * choice works in any colour:
+ *
+ *   fill  of its tone, behind the label
+ *   ink   of the colour that is written on the tone; the rest is the colour of the text around
+ *   edge  of its tone, or of `--rf-button-edge-color`, around it
+ */
+@use 'sass:list';
+@use '../../styles/corners';
+
+$styles: (
+    solid: 100% 100% 0% none,
+    tonal: 14% 0% 0% none,
+    outline: 0% 0% 45% none,
+    glass: 16% 0% 26% var(--rf-backdrop-filter-md, none),
+    plain: 0% 0% 0% none
+);
+
+@include corners.choices(button);
+
+@each $role in (main, second) {
+    @each $style, $value in $styles {
+        :where([data-rf-button-#{$role}='#{$style}']) {
+            --rf-button-#{$role}-fill: #{list.nth($value, 1)};
+            --rf-button-#{$role}-ink: #{list.nth($value, 2)};
+            --rf-button-#{$role}-edge: #{list.nth($value, 3)};
+            --rf-button-#{$role}-blur: #{list.nth($value, 4)};
+        }
+    }
+}
+
+:where([data-rf-button-main='tonal'], [data-rf-button-main='glass']) {
+    --rf-button-main-fill: 32%;
+}
+
+:where([data-rf-button-main='outline']) {
+    --rf-button-main-edge: 100%;
+}
+
+:where([data-rf-button-second='solid']) {
+    --rf-button-second-tone: var(--rf-color-surface-variant);
+    --rf-button-second-ink: 0%;
+}
+
+:where([data-rf-button-edge='hairline']) {
+    --rf-button-edge: 28%;
+    --rf-button-edge-color: var(--rf-color-text);
+}
+
+:where([data-rf-button-edge='thick']) {
+    --rf-button-edge: 100%;
+    --rf-button-edge-width: 2.5px;
+    --rf-button-edge-color: var(--rf-color-text);
+}
+
+:where([data-rf-button-depth='raised']) {
+    --rf-button-shadow: var(--rf-elevation-level1);
+}
+
+:where([data-rf-button-depth='hard']) {
+    --rf-button-shadow: 3px 3px 0 var(--rf-button-shade, var(--rf-color-text));
+    --rf-button-depth: 3px;
+}
+
+:where([data-rf-button-letters='bold']) {
+    --rf-button-weight: var(--rf-typography-font-weight-bold);
+}
+
+:where([data-rf-button-letters='capitals']) {
+    --rf-button-case: uppercase;
+    --rf-button-spacing: 0.08em;
+}
+
+:where([data-rf-button-letters='smallCapitals']) {
+    --rf-button-caps: all-small-caps;
+    --rf-button-spacing: 0.06em;
+    --rf-button-scale: 1.15;
+}
+
+:where([data-rf-button-family='serif']) {
+    --rf-button-font: var(--rf-typography-font-family-serif);
+}
+
+:where([data-rf-button-family='mono']) {
+    --rf-button-font: var(--rf-typography-font-family-mono);
+}
+
+:where([data-rf-button-hover='none']) {
+    --rf-button-hover-tint: 0%;
+}
+
+:where([data-rf-button-hover='lift']) {
+    --rf-button-hover-rise: -2px;
+    --rf-button-hover-shadow: var(--rf-elevation-level2);
+}
+
+:where([data-rf-button-depth='hard'][data-rf-button-hover='lift']) {
+    --rf-button-hover-shadow: 5px 5px 0 var(--rf-button-shade, var(--rf-color-text));
+}
+
+:where([data-rf-button-press='shrink']) {
+    --rf-button-press-scale: 0.96;
+}
+
+:where([data-rf-button-press='sink']) {
+    --rf-button-press-shift: var(--rf-button-depth, 1px);
+    --rf-button-press-shadow: 0 0 0 transparent;
+}
+
+:where([data-rf-control-size='small']) {
+    --rf-control-height: 2.25rem;
+}
+
+:where([data-rf-control-size='large']) {
+    --rf-control-height: 3rem;
+}
+
+[data-rf-slot='button'] {
+    --_tone: var(--rf-button-second-tone, currentcolor);
+    --_on-tone: var(--rf-button-second-on-tone, var(--rf-color-background));
+    --_label: currentcolor;
+    --_said: initial;
+    --_on-said: initial;
+    --_fill: var(--rf-button-second-fill, 14%);
+    --_ink: var(--rf-button-second-ink, 0%);
+    --_edge: var(--rf-button-second-edge, 0%);
+    --_tint: 0%;
+    --_height: var(--rf-control-height, 2.5rem);
+    --_font-size: calc((var(--rf-typography-font-size-sm) + var(--rf-typography-font-size-md)) / 2);
+
+    /* A solid button goes away from what is written on it: it reads better, never worse. */
+    --_wash:
+        color-mix(
+            in srgb,
+            oklch(from var(--_on-tone) clamp(0, (0.6 / l - 1) * infinity, 1) 0 0) var(--_ink),
+            currentcolor
+        );
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--_height);
+    padding: 0.3em var(--rf-button-padding, 1.15em);
+    color: color-mix(in srgb, var(--_on-tone) var(--_ink), var(--_label));
+    background-color:
+        color-mix(
+            in srgb,
+            var(--_wash) var(--_tint),
+            color-mix(in srgb, var(--_tone) var(--_fill), transparent)
+        );
+    border:
+        var(--rf-button-edge-width, 1px) solid
+        color-mix(
+            in srgb,
+            var(--rf-button-edge-color, var(--_tone)) max(var(--_edge), var(--rf-button-edge, 0%)),
+            transparent
+        );
+    box-shadow: var(--rf-button-shadow, none);
+    backdrop-filter: var(--rf-button-second-blur, none);
+    font-family: var(--rf-button-font, var(--rf-typography-font-family-base));
+    font-size: calc(var(--_font-size) * var(--rf-button-scale, 1));
+    font-weight: var(--rf-button-weight, var(--rf-typography-font-weight-medium));
+    font-variant-caps: var(--rf-button-caps, normal);
+    line-height: 1.25;
+    letter-spacing: var(--rf-button-spacing, normal);
+    text-align: center;
+    text-decoration: none;
+    text-transform: var(--rf-button-case, none);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: color, background-color, border-color, box-shadow, translate, scale;
+    transition-duration: var(--rf-motion-duration-fast);
+    transition-timing-function: var(--rf-motion-easing-standard);
+
+    @include corners.corners(button);
+
+    /* On a touch screen, never smaller than a finger. */
+    @media (pointer: coarse) {
+        min-height: max(var(--_height), 44px);
+    }
+}
+
+[data-rf-slot='button'][data-rf-size='small'] {
+    --_height: calc(var(--rf-control-height, 2.5rem) * 0.8);
+    --_font-size: var(--rf-typography-font-size-sm);
+}
+
+[data-rf-slot='button'][data-rf-size='large'] {
+    --_height: calc(var(--rf-control-height, 2.5rem) * 1.2);
+    --_font-size: calc((var(--rf-typography-font-size-md) + var(--rf-typography-font-size-lg)) / 2);
+}
+
+[data-rf-slot='button'][data-rf-button='quiet'] {
+    --_tone: currentcolor;
+    --_label: var(--rf-button-quiet-label, var(--rf-color-primary));
+    --_fill: 0%;
+    --_ink: 0%;
+    --_edge: 0%;
+    --rf-button-edge: 0%;
+
+    padding-inline: 0.75em;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* What is on looks like the thing to do. So does what a remote is on: a ring alone is far away. */
+[data-rf-slot='button'][data-rf-button='main'],
+[data-rf-slot='button'][aria-pressed='true'],
+:where(.layout-tv) [data-rf-slot='button']:focus-visible {
+    --_tone: var(--_said, var(--rf-button-main-tone, var(--rf-color-primary)));
+    --_on-tone: var(--_on-said, var(--rf-button-main-on-tone, var(--rf-color-on-primary)));
+    --_fill: var(--rf-button-main-fill, 100%);
+    --_ink: var(--rf-button-main-ink, 100%);
+    --_edge: var(--rf-button-main-edge, 0%);
+
+    backdrop-filter: var(--rf-button-main-blur, none);
+}
+
+[data-rf-slot='button'][data-rf-tone='danger'] {
+    --_said: var(--rf-color-error);
+    --_on-said: var(--rf-color-on-error);
+    --_label: var(--rf-color-error);
+}
+
+[data-rf-slot='button'][data-rf-tone='warning'] {
+    --_said: var(--rf-color-warning);
+    --_on-said: var(--rf-color-on-warning);
+    --_label: var(--rf-color-warning);
+}
+
+[data-rf-slot='button'][data-rf-tone='inherit'] {
+    --_label: currentcolor;
+}
+
+@media (hover: hover) {
+    [data-rf-slot='button']:hover {
+        --_tint: var(--rf-button-hover-tint, 10%);
+
+        translate: 0 var(--rf-button-hover-rise, 0);
+    }
+
+    [data-rf-slot='button']:not([data-rf-button='quiet']):hover {
+        box-shadow: var(--rf-button-hover-shadow, var(--rf-button-shadow, none));
+    }
+
+    :where([data-rf-button-hover='glow']) [data-rf-slot='button']:not([data-rf-button='quiet']):hover {
+        box-shadow: 0 0 1.75em color-mix(in srgb, var(--_tone) 55%, transparent);
+    }
+}
+
+[data-rf-slot='button']:active {
+    --_tint: 16%;
+
+    scale: var(--rf-button-press-scale, 1);
+    translate: var(--rf-button-press-shift, 0) var(--rf-button-press-shift, 0);
+}
+
+[data-rf-slot='button']:is(:disabled, [aria-disabled='true']) {
+    --_tint: 0%;
+
+    opacity: 0.45;
+    cursor: default;
+    translate: none;
+    scale: none;
+}
+
+[data-rf-slot='button']:not([data-rf-button='quiet']):active {
+    box-shadow: var(--rf-button-press-shadow, var(--rf-button-shadow, none));
+}
+
+/* While it works, a ring turns in the place of the label. */
+[data-rf-slot='button'].MuiButton-loading {
+    -webkit-text-fill-color: transparent;
+}
+
+[data-rf-slot='button'] > .MuiButton-icon {
+    margin: 0;
+}
+
+/* An icon follows the text beside it. */
+[data-rf-slot='button-icon'],
+[data-rf-slot='button'] > .material-icons {
+    display: inline-flex;
+    margin: 0;
+    font-size: 1.35em;
+}
+
+/* The drawing leaves room around itself, which the button already has. */
+[data-rf-slot='button'] > :is([data-rf-slot='button-icon'], .MuiButton-icon):first-child:not(:only-child) {
+    margin-inline-start: -0.2em;
+}
+
+[data-rf-slot='button-icon'] > * {
+    font-size: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-rf-slot='button'] {
+        translate: none !important;
+        scale: none !important;
+    }
+}

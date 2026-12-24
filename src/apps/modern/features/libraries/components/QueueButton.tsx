@@ -1,5 +1,5 @@
 import React, { FC, useCallback } from 'react';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Queue from '@mui/icons-material/Queue';
 
 import { playbackManager } from 'components/playback/playbackmanager';
@@ -41,6 +41,7 @@ const QueueButton: FC<QueueButtonProps> = ({
 
     return (
         <Button
+            variant='outlined'
             title={globalize.translate('AddToPlayQueue')}
             startIcon={isTextVisible ? <Queue /> : undefined}
             onClick={queue}

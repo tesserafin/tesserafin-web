@@ -174,15 +174,8 @@ export const MATERIAL_THEME = createTheme({
                         : { backgroundColor: color('veil') }
             }
         },
-        MuiButton: {
-            defaultProps: { variant: 'contained' },
-            variants: [
-                {
-                    props: { size: 'large' },
-                    style: { fontSize: '1rem', fontWeight: 'bold' }
-                }
-            ]
-        },
+        // How a control answers a press is the theme's choice.
+        MuiButtonBase: { defaultProps: { disableRipple: true } },
         MuiFormControl: { defaultProps: { variant: 'filled' } },
         MuiFormHelperText: { styleOverrides: { root: { fontSize: '1rem' } } },
         MuiListItemIcon: {

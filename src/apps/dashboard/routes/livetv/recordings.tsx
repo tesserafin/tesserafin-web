@@ -25,7 +25,7 @@ import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import FormHelperText from '@mui/material/FormHelperText';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import { ServerConnections } from 'lib/serverConnections';
 import { getSystemApi } from 'lib/tesserafin-sdk';
 import { queryClient } from 'utils/query/queryClient';

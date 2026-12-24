@@ -1,6 +1,6 @@
 import React, { FC, useCallback } from 'react';
 import Add from '@mui/icons-material/Add';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import type { QueryKey } from '@tanstack/react-query';
 
 import globalize from 'lib/globalize';

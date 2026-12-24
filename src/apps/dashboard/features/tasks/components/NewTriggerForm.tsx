@@ -5,7 +5,7 @@ import React, {
     useState
 } from 'react';
 import Dialog from '@mui/material/Dialog';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';

@@ -1,4 +1,4 @@
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
 import FormControl from '@mui/material/FormControl';

@@ -29,32 +29,6 @@ $rf-content-pack-touch-target: 44px;
     margin-bottom: 1rem;
 }
 
-.rf-content-pack-control {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: $rf-content-pack-touch-target;
-    min-height: $rf-content-pack-touch-target;
-    padding: 0 0.75rem;
-    border: 1px solid var(--rf-color-divider);
-    border-radius: var(--rf-shape-radius-sm);
-    margin-bottom: 0.75rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-
-    &:disabled {
-        /*
-         * Dimmed AND still announced as disabled — `disabled` on the element is what assistive
-         * technology reads, and this rule only makes the same fact visible. Neither substitutes
-         * for the other.
-         */
-        opacity: 0.45;
-        cursor: default;
-    }
-}
-
 /*
  * A bounded row, not a full-width one.
  *

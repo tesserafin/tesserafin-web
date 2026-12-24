@@ -1,8 +1,8 @@
 import React, { FC, useCallback } from 'react';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import Button from '@mui/material/Button';
-import ButtonGroup from '@mui/material/ButtonGroup';
+import Button from 'ui/components/Button/Button';
+import Stack from '@mui/material/Stack';
 
 import globalize from 'lib/globalize';
 import type { LibraryViewSettings } from 'types/library';
@@ -41,8 +41,10 @@ const Pagination: FC<PaginationProps> = ({
     }, [index, pageSize, setLibraryViewSettings]);
 
     return (
-        <ButtonGroup color='inherit' variant='text'>
+        <Stack direction='row'>
             <Button
+                variant='text'
+                color='inherit'
                 title={globalize.translate('Previous')}
                 disabled={disabled || index == 0}
                 onClick={onPreviousPageClick}
@@ -51,13 +53,15 @@ const Pagination: FC<PaginationProps> = ({
             </Button>
 
             <Button
+                variant='text'
+                color='inherit'
                 title={globalize.translate('Next')}
                 disabled={disabled || index + pageSize >= total}
                 onClick={onNextPageClick}
             >
                 <NavigateNextIcon />
             </Button>
-        </ButtonGroup>
+        </Stack>
     );
 };
 

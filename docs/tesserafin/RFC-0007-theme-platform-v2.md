@@ -305,6 +305,17 @@ goes beyond them on the Web renderer.
 
 Plain CSS, at most 32 768 characters. Authors who write SCSS or Less compile it first.
 
+A control is what its slot says, whatever draws it, and one stylesheet draws it from what the theme
+chose (`src/ui/components/<Name>/<Name>.scss`). A theme goes as far as it needs:
+
+1. **choose**: `presentation.button.shape: "ticket"`;
+2. **set** a property the stylesheet reads, on the page or on one place:
+   `[data-rf-slot="home-hero"] [data-rf-slot="button"] { --rf-button-main-tone: #ffc52e }`;
+3. **draw**: any rule on `[data-rf-slot="button"]`, which comes after the app's own.
+
+What a button says about itself is published with it: `data-rf-button` (`main`, `second`, `quiet`),
+`data-rf-tone` (`danger`, `warning`, `inherit`) and `data-rf-size` (`small`, `large`).
+
 ### 7.2 The compiler boundary
 
 `src/themes/platform/webSource.ts` is a pure function from untrusted text to insertable CSS. It is

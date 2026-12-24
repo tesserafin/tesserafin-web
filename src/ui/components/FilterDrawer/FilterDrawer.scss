@@ -10,25 +10,6 @@
     display: inline-flex;
 }
 
-.rf-filter-drawer__trigger,
-.rf-filter-drawer__close {
-    display: inline-flex;
-    align-items: center;
-    height: 2.25rem;
-    padding: 0 var(--rf-spacing-md, 16px);
-    color: var(--rf-color-text, #fff);
-    background: transparent;
-    border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
-    border-radius: var(--rf-shape-radius-sm, 4px);
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-sm, 0.875rem);
-    cursor: pointer;
-
-    &:hover {
-        border-color: var(--rf-color-text, #fff);
-    }
-}
-
 .rf-filter-drawer__backdrop {
     position: fixed;
     inset: 0;

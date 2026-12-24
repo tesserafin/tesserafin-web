@@ -22,6 +22,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "border": "none",
                 "elevation": "level1"
             },
+            "button": {
+                "shape": "rounded",
+                "main": "solid",
+                "second": "tonal",
+                "hover": "lift",
+                "press": "shrink"
+            },
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -82,6 +89,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "variant": "opaque",
                 "border": "hairline",
                 "elevation": "level0"
+            },
+            "button": {
+                "shape": "square",
+                "main": "solid",
+                "second": "outline",
+                "family": "serif",
+                "press": "none"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -181,6 +195,17 @@ const THEMES: readonly ThemeSummary[] = [
                 "variant": "opaque",
                 "border": "none",
                 "elevation": "level0"
+            },
+            "control": {
+                "size": "large"
+            },
+            "button": {
+                "shape": "ticket",
+                "main": "solid",
+                "second": "outline",
+                "letters": "capitals",
+                "hover": "glow",
+                "press": "sink"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -283,8 +308,20 @@ const THEMES: readonly ThemeSummary[] = [
             "surface": {
                 "variant": "opaque",
                 "border": "none",
-                "elevation": "level0",
-                "buttons": "pill"
+                "elevation": "level0"
+            },
+            "control": {
+                "size": "large"
+            },
+            "button": {
+                "shape": "pill",
+                "main": "solid",
+                "second": "tonal",
+                "edge": "thick",
+                "depth": "hard",
+                "letters": "bold",
+                "hover": "lift",
+                "press": "sink"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -398,6 +435,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "variant": "glass",
                 "border": "hairline",
                 "elevation": "level2"
+            },
+            "button": {
+                "shape": "pill",
+                "main": "solid",
+                "second": "glass",
+                "hover": "glow",
+                "press": "shrink"
             },
             "mediaCard": {
                 "imageAspect": "poster",

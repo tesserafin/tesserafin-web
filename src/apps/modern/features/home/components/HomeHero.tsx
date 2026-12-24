@@ -1,3 +1,4 @@
+import PlayArrow from '@mui/icons-material/PlayArrow';
 import React, { type FC } from 'react';
 
 import { playbackManager } from 'components/playback/playbackmanager';
@@ -71,6 +72,8 @@ export const HomeHero: FC<HomeHeroProps> = ({
                 <button
                     type='button'
                     className='rf-home-hero__action'
+                    data-rf-slot='button'
+                    data-rf-button='main'
                     onClick={() => {
                         void playbackManager.play({
                             items: [item],
@@ -78,6 +81,9 @@ export const HomeHero: FC<HomeHeroProps> = ({
                         });
                     }}
                 >
+                    <span data-rf-slot='button-icon'>
+                        <PlayArrow />
+                    </span>
                     {position > 0
                         ? globalize.translate(
                               'ResumeAt',

@@ -2,7 +2,7 @@ import { type DeviceInfoDto } from 'lib/tesserafin-sdk';
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import { parseISO } from 'date-fns/parseISO';

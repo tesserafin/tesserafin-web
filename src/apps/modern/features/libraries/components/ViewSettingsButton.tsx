@@ -5,7 +5,7 @@ import Check from '@mui/icons-material/Check';
 import Settings from '@mui/icons-material/Settings';
 import ViewListIcon from '@mui/icons-material/ViewList';
 import ViewModuleIcon from '@mui/icons-material/ViewModule';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Collapse from '@mui/material/Collapse';
 import Divider from '@mui/material/Divider';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -116,6 +116,8 @@ const ViewSettingsButton: FC<ViewSettingsButtonProps> = ({
     return (
         <>
             <Button
+                variant='text'
+                color='inherit'
                 title={globalize.translate('ViewSettings')}
                 aria-describedby={id}
                 onClick={handleClick}

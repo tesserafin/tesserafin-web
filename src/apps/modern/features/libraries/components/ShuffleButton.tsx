@@ -1,7 +1,7 @@
 import { CollectionType, ItemSortBy } from 'lib/tesserafin-sdk';
 import React, { FC, useCallback } from 'react';
 import Shuffle from '@mui/icons-material/Shuffle';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 
 import { useLibrary } from 'apps/modern/features/libraries/hooks/useLibrary';
 import { playbackManager } from 'components/playback/playbackmanager';
@@ -73,6 +73,7 @@ const ShuffleButton: FC<ShuffleButtonProps> = ({
 
     return (
         <Button
+            variant='outlined'
             title={globalize.translate('Shuffle')}
             startIcon={isTextVisible ? <Shuffle /> : undefined}
             onClick={shuffle}

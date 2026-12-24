@@ -129,6 +129,8 @@ const ContentPackDetailActions: FC<{ pack: ContentPackDto }> = ({ pack }) => {
             <button
                 type='button'
                 className='rf-content-pack-control'
+                data-rf-slot='button'
+                data-rf-button='second'
                 data-content-packs='detail-rename'
                 aria-label={`${globalize.translate('ButtonRename')}: ${pack.Name ?? ''}`}
                 onClick={(event) => {
@@ -141,6 +143,8 @@ const ContentPackDetailActions: FC<{ pack: ContentPackDto }> = ({ pack }) => {
             <button
                 type='button'
                 className='rf-content-pack-control'
+                data-rf-slot='button'
+                data-rf-button='second'
                 data-content-packs='detail-delete'
                 aria-label={`${globalize.translate('Delete')}: ${pack.Name ?? ''}`}
                 onClick={(event) => {

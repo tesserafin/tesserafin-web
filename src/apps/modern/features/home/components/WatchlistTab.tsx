@@ -69,6 +69,8 @@ export default function WatchlistTab() {
             {list.hasNextPage && (
                 <button
                     type='button'
+                    data-rf-slot='button'
+                    data-rf-button='second'
                     disabled={list.isFetchingNextPage}
                     onClick={() => void list.fetchNextPage()}
                 >
