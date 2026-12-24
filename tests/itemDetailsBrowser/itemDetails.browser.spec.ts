@@ -1,20 +1,12 @@
 /**
- * Browser proof for the MIGRATED Item Details route (tesserafin-web#129 Step 1b).
- *
- * `tests/itemDetails/*.test.tsx` asserts the frozen contract under jsdom with both API surfaces
- * stubbed. That is fast and precise and it is NOT evidence that the live route works: it never loads
- * the built bundle, never authenticates, never lays anything out. This suite drives the REAL
- * `/details` route, in the REAL production bundle, in a real Chromium.
- *
- * It needs NO Reefin server. `npm run build:production`, the tracked static server already used by
- * the reader and delivery suites, and a same-origin fixture API are the whole dependency set — see
- * `support/fixtureApi.ts` for why the API has to answer on the page's own origin.
+ * The Item Details page of the production build, in Chromium. `tests/itemDetails` says what the
+ * page shows and asks for each kind of item; this checks what only a browser can: delivery, layout,
+ * keyboard, links and accessibility. It needs no server: `support/fixtureApi.ts` answers in its
+ * place.
  *
  *     npm run build:production && npm run test:item-details-browser
- *
- * The route is now a code-split async route, so this suite also proves the delivery boundary from
- * the outside: the chunk is not fetched until a viewer navigates to an item.
  */
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { type Page, expect, test } from '@playwright/test';
@@ -36,7 +28,6 @@ const MOVIE_ACTIONS = [
     'btnMoreCommands'
 ];
 
-/** The rendered semantic sections, in document order, by the names the frozen contract uses. */
 async function renderedSections(page: Page): Promise<string[]> {
     return page.$$eval(`${PAGE} [data-detail-section]`, (nodes) =>
         nodes.map((node) => node.getAttribute('data-detail-section') ?? '')
@@ -65,7 +56,7 @@ async function openDetails(page: Page, id: string) {
     await page.waitForTimeout(1500);
 }
 
-test.describe('migrated Item Details, in a real browser', () => {
+test.describe('Item Details, in a real browser', () => {
     test('a movie renders the recorded composition, actions and selectors', async ({
         page,
         baseURL
@@ -108,39 +99,30 @@ test.describe('migrated Item Details, in a real browser', () => {
         expect(ledger.requests.join('\n')).toContain('/Items/movie-1');
     });
 
-    /**
-     * The delivery boundary, proven from outside the build.
-     *
-     * `webpack.delivery-budget.json` asserts that no Item Details module is reachable from the
-     * start-up graph. This asserts the consequence a viewer can observe: the route's chunk is not
-     * fetched until they open an item.
-     */
-    test('the route chunk is fetched only when the route is opened', async ({
+    test('the code of the page arrives when an item is opened, without the theme schema', async ({
         page,
         baseURL
     }) => {
         await installFixtureApi(page, baseURL as string, DIST);
 
-        const chunkRequests: string[] = [];
+        const chunks: string[] = [];
         page.on('request', (request) => {
             const path = new URL(request.url()).pathname;
-            if (/^\/details\..*\.(chunk\.js|css)$/.test(path)) {
-                chunkRequests.push(path);
-            }
+            if (/^\/details\..*\.(chunk\.js|css)$/.test(path))
+                chunks.push(path);
         });
 
         await page.goto('/#/home');
         await page.waitForTimeout(2500);
-        expect(
-            chunkRequests,
-            'the Item Details chunk was fetched at start-up'
-        ).toEqual([]);
+        expect(chunks).toEqual([]);
 
         await openDetails(page, 'movie-1');
-        expect(
-            chunkRequests.length,
-            'navigating to /details did not fetch the route chunk'
-        ).toBeGreaterThan(0);
+        expect(chunks).not.toEqual([]);
+        for (const chunk of chunks) {
+            const source = readFileSync(join(DIST, chunk), 'utf8');
+            expect(source).not.toContain('additionalProperties');
+            expect(source).not.toContain('contractVersion');
+        }
     });
 
     test('the principal controls are focusable and keyboard-reachable', async ({
@@ -198,27 +180,32 @@ test.describe('migrated Item Details, in a real browser', () => {
         expect(unnamed, 'action controls with no accessible name').toEqual([]);
     });
 
-    test('the played control issues a user-data mutation', async ({
-        page,
-        baseURL
-    }) => {
-        const ledger = await installFixtureApi(page, baseURL as string, DIST);
-        await openDetails(page, 'movie-1');
+    for (const [control, request] of [
+        ['btnPlaystate', 'PlayedItems/movie-1'],
+        ['btnUserRating', 'FavoriteItems/movie-1']
+    ]) {
+        test(`${control} works with the keyboard alone`, async ({
+            page,
+            baseURL
+        }) => {
+            const ledger = await installFixtureApi(
+                page,
+                baseURL as string,
+                DIST
+            );
+            await openDetails(page, 'movie-1');
 
-        const before = ledger.requests.length;
-        await page
-            .locator(`${PAGE} [data-detail-action="btnPlaystate"] button`)
-            .first()
-            .click();
-        await page.waitForTimeout(1000);
-
-        const issued = ledger.requests.slice(before);
-        expect(
-            issued.some((request) => /PlayedItems\/movie-1$/.test(request)),
-            `no played mutation in: ${issued.join(', ')}`
-        ).toBe(true);
-        expect(ledger.undeclared).toEqual([]);
-    });
+            const button = page.locator(
+                `${PAGE} [data-detail-action="${control}"] button`
+            );
+            await button.focus();
+            await page.keyboard.press('Enter');
+            await expect
+                .poll(() => ledger.requests.join('\n'))
+                .toContain(request);
+            expect(ledger.undeclared).toEqual([]);
+        });
+    }
 
     test('the play control is a real playback entry point', async ({
         page,
@@ -304,7 +291,6 @@ test.describe('migrated Item Details, in a real browser', () => {
         expect(names).toEqual(['Season 1']);
     });
 
-    /** Episodic navigation: a season's child card opens that episode's own details page. */
     test('an episode is reachable from its season', async ({
         page,
         baseURL
@@ -339,10 +325,6 @@ test.describe('migrated Item Details, in a real browser', () => {
         await expect(name.locator('h1')).toHaveText('Fixture Series');
     });
 
-    /**
-     * `SUSPECT` #1, fixed. A `/details` URL with no recognised parameter left the legacy route
-     * showing a spinner forever, because `getPromise` threw past its own `.catch`.
-     */
     test('a malformed URL leaves a bounded error and no spinner', async ({
         page,
         baseURL
@@ -362,14 +344,6 @@ test.describe('migrated Item Details, in a real browser', () => {
         ).toBeVisible();
     });
 
-    /**
-     * Navigating away unmounts the route.
-     *
-     * The legacy view manager CACHED the view, so the old suite could only assert that it was
-     * hidden. There is no view cache any more: React unmounts the tree, so the page element is
-     * gone from the document entirely. That is the migration's cleanup guarantee, asserted
-     * directly rather than around.
-     */
     test('navigating away unmounts the route', async ({ page, baseURL }) => {
         await installFixtureApi(page, baseURL as string, DIST);
         await openDetails(page, 'movie-1');
@@ -383,18 +357,8 @@ test.describe('migrated Item Details, in a real browser', () => {
     });
 });
 
-/**
- * Accessibility, as a GATE rather than a baseline.
- *
- * SCOPE: `#itemDetailPage` only. `tests/e2e/support/axe.ts` requires a narrowed `include` to be
- * justified where it is written, so: this loop's subject is the route, the surrounding shell
- * (header, drawer, backdrop) is untouched by it and is already scanned by `b2-axe.spec.ts`, and a
- * whole-document scan here would attribute the shell's findings to Item Details.
- *
- * The P5 baseline recorded the legacy route's violations and failed only on `critical`. The rewrite
- * is required to reach ZERO at every severity, so that is what this asserts.
- */
-test.describe('migrated Item Details, accessibility', () => {
+// The page only: `b2-axe.spec.ts` scans the header, the drawer and the backdrop around it.
+test.describe('Item Details, accessibility', () => {
     for (const [label, id] of [
         ['movie', 'movie-1'],
         ['series', 'series-1'],
@@ -442,8 +406,7 @@ test.describe('migrated Item Details, accessibility', () => {
     });
 });
 
-/** Narrow mobile: the composition is the same, and nothing overflows the viewport horizontally. */
-test.describe('migrated Item Details, narrow mobile', () => {
+test.describe('Item Details, narrow mobile', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
     test('renders the same composition without horizontal overflow', async ({
@@ -473,8 +436,7 @@ test.describe('migrated Item Details, narrow mobile', () => {
     });
 });
 
-/** TV / 10-foot: every principal action must be reachable with the keyboard alone. */
-test.describe('migrated Item Details, TV viewport', () => {
+test.describe('Item Details, TV viewport', () => {
     test.use({ viewport: { width: 1920, height: 1080 } });
 
     test('the action bar is reachable by keyboard alone', async ({
@@ -508,8 +470,7 @@ test.describe('migrated Item Details, TV viewport', () => {
     });
 });
 
-/** Reduced motion: the route must render its whole composition with animation suppressed. */
-test.describe('migrated Item Details, reduced motion', () => {
+test.describe('Item Details, reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 
     test('renders the whole composition with motion suppressed', async ({

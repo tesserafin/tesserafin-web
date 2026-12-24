@@ -1,14 +1,4 @@
-/**
- * Item fixtures for the legacy Item Details characterization suite.
- *
- * One entry per BEHAVIOURAL EQUIVALENCE CLASS, derived from the controller's own branch sites
- * (`src/apps/legacy/controllers/itemDetails/index.js`) rather than from intuition about item
- * types. `docs/tesserafin/item-details-legacy-contract.md` §2 records how each class was derived
- * and which types collapse into it.
- *
- * These DTOs are deliberately minimal: they carry only the fields the controller branches on.
- * A field that appears here is a field the route's behaviour depends on.
- */
+/** Fixture items: each carries only the fields the Item Details page branches on. */
 
 export const SERVER_ID = 'server-1';
 export const USER_ID = 'user-1';
@@ -88,7 +78,7 @@ export const multiTrackSource = (id: string, name: string) => ({
     ]
 });
 
-/** MOVIE — the richest playable-standalone-video class. */
+/** A movie with everything the page can show for one. */
 export const movie = () =>
     base({
         Id: 'movie-1',
@@ -123,7 +113,7 @@ export const movie = () =>
         ]
     });
 
-/** MOVIE, resumable — same class, different user-data state. */
+/** The same movie, watched for ten minutes. */
 export const movieResumable = () => {
     const item = movie();
     item.UserData = {
@@ -134,13 +124,7 @@ export const movieResumable = () => {
     return item;
 };
 
-/**
- * MOVIE with a grouped alternate version — the only shape that can reveal `btnSplitVersions`.
- *
- * `reloadFromItem` reveals that control on `user.Policy.IsAdministrator && groupedVersions.length`,
- * where a grouped version is a media source of `Type: 'Grouping'`. Without such a source the
- * control is hidden for every user, so the administrator gate cannot be observed at all.
- */
+/** A movie whose second version was grouped with it, which an administrator may split again. */
 export const movieWithGroupedVersions = () => {
     const item = movie();
     item.Id = 'movie-grouped';
@@ -159,7 +143,7 @@ export const movieWithGroupedVersions = () => {
     return item;
 };
 
-/** MINIMAL — a playable video with none of the optional data. */
+/** A movie with none of the optional data. */
 export const minimalVideo = () =>
     base({
         Id: 'minimal-1',
@@ -348,7 +332,7 @@ export const program = () =>
         IsFolder: false,
         ChannelId: 'channel-1',
         Tags: ['ignored-tag'],
-        // Deliberately in the past so the airing window is closed and `btnPlay` stays hidden.
+        // In the past: a programme can only be played while it airs.
         StartDate: '2000-01-01T00:00:00.0000000Z',
         EndDate: '2000-01-01T01:00:00.0000000Z',
         People: [],

@@ -1,0 +1,865 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the page of a audio 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  lyricsSection (lyrics)
+headings
+  Lyrics
+images
+  poster
+  backdrop
+links
+  #/details?id=artist-1
+requests
+  ajax({ url: "https://server.invalid/Audio/audio-1/Lyrics", type: "GET", dataType: "json" })
+  getCurrentUser()
+  getItem("user-1", "audio-1")
+  getItemCollections({ itemId: "audio-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { IncludeItemTypes: "MusicAlbum", Recursive: true, ExcludeItemIds: "audio-1", SortBy: "PremiereDate,ProductionYear,SortName", SortOrder: "Descending", AlbumArtistIds: "artist-1" })
+  getSimilarItems("audio-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<audio-1>], startPositionTicks: 0, mediaSourceId: "audio-1", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnInstantMix "InstantMix"
+  playbackManager.instantMix(<audio-1>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "audio-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <audio-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a book 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  castCollapsible (cast)
+headings
+  People
+images
+  poster
+links
+  #/details?id=p-4
+  #/details?id=p-4&serverId=server-1
+requests
+  getCurrentUser()
+  getItem("user-1", "book-1")
+  getItemCollections({ itemId: "book-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  subscribe(["UserDataChanged"], <function>)
+btnDownload "Download"
+  download([{ url: "https://server.invalid/download", item: <book-1>, itemId: "book-1", serverId: "server-1", title: "A Book", filename: "a-book.epub" }])
+  getDownloadUrl({ itemId: "book-1" })
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "book-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "book-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <book-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a box-set 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  collectionItems (episodes)
+headings
+  Movies
+images
+  poster
+  backdrop
+links
+  #/details?id=movie-1&serverId=server-1
+requests
+  getCurrentUser()
+  getItem("user-1", "boxset-1")
+  getItemCollections({ itemId: "boxset-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { ParentId: "boxset-1", Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "boxset-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "boxset-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <boxset-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a episode 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  itemDetailsGroup (mediaInfo)
+  moreFromSeasonSection (moreFrom)
+headings
+  MoreFromValue Season 1
+images
+  poster
+  backdrop
+selectors
+  selectSource: [episode-1]
+  selectVideo:  (disabled)
+  selectAudio:  (disabled)
+  selectSubtitles: [-1] (disabled)
+links
+  #/details?id=series-1
+  #/details?id=season-1
+  #/details?id=episode-1&serverId=server-1
+  #/details?id=episode-2&serverId=server-1
+requests
+  getCurrentUser()
+  getEpisodes("series-1", { SeasonId: "season-1", UserId: "user-1", Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount" })
+  getItem("user-1", "episode-1")
+  getItemCollections({ itemId: "episode-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<episode-1>], startPositionTicks: 0, mediaSourceId: "episode-1", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "episode-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "episode-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <episode-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a genre 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+headings
+  Items
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getGenre("Drama", "user-1")
+  getItemCollections({ itemId: "genre-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { SortBy: "SortName", SortOrder: "Ascending", Recursive: true, Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount", CollapseBoxSetItems: false, GenreIds: "genre-1" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<genre-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<genre-1>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "genre-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <genre-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a minimal-video 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  itemDetailsGroup (mediaInfo)
+images
+  poster
+  backdrop
+selectors
+  selectSource: [minimal-1]
+  selectVideo:  (disabled)
+  selectAudio:  (disabled)
+  selectSubtitles: [-1] (disabled)
+requests
+  getCurrentUser()
+  getItem("user-1", "minimal-1")
+  getItemCollections({ itemId: "minimal-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("minimal-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<minimal-1>], startPositionTicks: 0, mediaSourceId: "minimal-1", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "minimal-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "minimal-1" })
+  then the page reads everything again
+btnWatchlist "AddToWatchlist"
+  userData.updateItemUserData({ itemId: "minimal-1", userId: "user-1", updateUserItemDataDto: { IsInWatchlist: true } })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <minimal-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a movie 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  tagline (overview)
+  overview (overview)
+  itemTags (mediaInfo)
+  itemExternalLinks (mediaInfo)
+  itemDetailsGroup (mediaInfo)
+  additionalPartsCollapsible (episodes)
+  castCollapsible (cast)
+  guestCastCollapsible (cast)
+  specialsCollapsible (extras)
+  scenesCollapsible (chapters)
+  collectionsCollapsible (related)
+  similarCollapsible (related)
+headings
+  HeaderAdditionalParts
+  HeaderCastAndCrew
+  HeaderGuestCast
+  SpecialFeatures
+  HeaderScenes
+  Collections
+  HeaderMoreLikeThis
+images
+  poster
+  backdrop
+selectors
+  selectSource: [movie-1] movie-1-alt
+  selectVideo: [0] (disabled)
+  selectAudio: [1] 2
+  selectSubtitles: -1 4 [3]
+links
+  https://example.invalid/movie
+  https://example.invalid/imdb
+  #/details?id=p-1
+  #/details?id=studio-1
+  #/details?id=genre-1
+  #/details?id=part-2&serverId=server-1
+  #/details?id=p-1&serverId=server-1
+  #/details?id=p-2&serverId=server-1
+  #/details?id=p-3&serverId=server-1
+  #/details?id=sp-1&serverId=server-1
+  #/details?id=boxset-1&serverId=server-1
+  #/details?id=sim-1&serverId=server-1
+requests
+  getAdditionalVideoParts("user-1", "movie-1")
+  getCurrentUser()
+  getItem("user-1", "movie-1")
+  getItemCollections({ itemId: "movie-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("movie-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  getSpecialFeatures("user-1", "movie-1")
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<movie-1>], startPositionTicks: 0, mediaSourceId: "movie-1", audioStreamIndex: "1", subtitleStreamIndex: "3" })
+btnPlayTrailer "ButtonTrailer"
+  playbackManager.playTrailers(<movie-1>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "movie-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "movie-1" })
+  then the page reads everything again
+btnWatchlist "AddToWatchlist"
+  userData.updateItemUserData({ itemId: "movie-1", userId: "user-1", updateUserItemDataDto: { IsInWatchlist: true } })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <movie-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: true, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a movie-grouped-admin 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  tagline (overview)
+  overview (overview)
+  itemTags (mediaInfo)
+  itemExternalLinks (mediaInfo)
+  itemDetailsGroup (mediaInfo)
+  castCollapsible (cast)
+  guestCastCollapsible (cast)
+  scenesCollapsible (chapters)
+headings
+  HeaderCastAndCrew
+  HeaderGuestCast
+  HeaderScenes
+images
+  poster
+  backdrop
+selectors
+  selectSource: [movie-grouped] movie-grouped-alt
+  selectVideo: [0] (disabled)
+  selectAudio: [1] 2
+  selectSubtitles: -1 4 [3]
+links
+  https://example.invalid/movie
+  https://example.invalid/imdb
+  #/details?id=p-1
+  #/details?id=studio-1
+  #/details?id=genre-1
+  #/details?id=p-1&serverId=server-1
+  #/details?id=p-2&serverId=server-1
+  #/details?id=p-3&serverId=server-1
+requests
+  getAdditionalVideoParts("user-1", "movie-grouped")
+  getCurrentUser()
+  getItem("user-1", "movie-grouped")
+  getItemCollections({ itemId: "movie-grouped", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("movie-grouped", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  getSpecialFeatures("user-1", "movie-grouped")
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<movie-grouped>], startPositionTicks: 0, mediaSourceId: "movie-grouped", audioStreamIndex: "1", subtitleStreamIndex: "3" })
+btnPlayTrailer "ButtonTrailer"
+  playbackManager.playTrailers(<movie-grouped>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "movie-grouped" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "movie-grouped" })
+  then the page reads everything again
+btnWatchlist "AddToWatchlist"
+  userData.updateItemUserData({ itemId: "movie-grouped", userId: "user-1", updateUserItemDataDto: { IsInWatchlist: true } })
+  then the page reads everything again
+btnSplitVersions "ButtonSplit"
+  Events.trigger(document, "REFRESH_NEEDED")
+  ajax({ type: "DELETE", url: "https://server.invalid/Videos/movie-grouped/AlternateSources" })
+  confirm("ConfirmSplitMedia", "HeaderSplitMedia")
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <movie-grouped>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: true, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a movie-grouped-regular 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  tagline (overview)
+  overview (overview)
+  itemTags (mediaInfo)
+  itemExternalLinks (mediaInfo)
+  itemDetailsGroup (mediaInfo)
+  castCollapsible (cast)
+  guestCastCollapsible (cast)
+  scenesCollapsible (chapters)
+headings
+  HeaderCastAndCrew
+  HeaderGuestCast
+  HeaderScenes
+images
+  poster
+  backdrop
+selectors
+  selectSource: [movie-grouped] movie-grouped-alt
+  selectVideo: [0] (disabled)
+  selectAudio: [1] 2
+  selectSubtitles: -1 4 [3]
+links
+  https://example.invalid/movie
+  https://example.invalid/imdb
+  #/details?id=p-1
+  #/details?id=studio-1
+  #/details?id=genre-1
+  #/details?id=p-1&serverId=server-1
+  #/details?id=p-2&serverId=server-1
+  #/details?id=p-3&serverId=server-1
+requests
+  getAdditionalVideoParts("user-1", "movie-grouped")
+  getCurrentUser()
+  getItem("user-1", "movie-grouped")
+  getItemCollections({ itemId: "movie-grouped", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("movie-grouped", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  getSpecialFeatures("user-1", "movie-grouped")
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<movie-grouped>], startPositionTicks: 0, mediaSourceId: "movie-grouped", audioStreamIndex: "1", subtitleStreamIndex: "3" })
+btnPlayTrailer "ButtonTrailer"
+  playbackManager.playTrailers(<movie-grouped>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "movie-grouped" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "movie-grouped" })
+  then the page reads everything again
+btnWatchlist "AddToWatchlist"
+  userData.updateItemUserData({ itemId: "movie-grouped", userId: "user-1", updateUserItemDataDto: { IsInWatchlist: true } })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <movie-grouped>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: true, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a movie-resumable 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  tagline (overview)
+  overview (overview)
+  itemTags (mediaInfo)
+  itemExternalLinks (mediaInfo)
+  itemDetailsGroup (mediaInfo)
+  castCollapsible (cast)
+  guestCastCollapsible (cast)
+  scenesCollapsible (chapters)
+headings
+  HeaderCastAndCrew
+  HeaderGuestCast
+  HeaderScenes
+images
+  poster
+  backdrop
+selectors
+  selectSource: [movie-1] movie-1-alt
+  selectVideo: [0] (disabled)
+  selectAudio: [1] 2
+  selectSubtitles: -1 4 [3]
+links
+  https://example.invalid/movie
+  https://example.invalid/imdb
+  #/details?id=p-1
+  #/details?id=studio-1
+  #/details?id=genre-1
+  #/details?id=p-1&serverId=server-1
+  #/details?id=p-2&serverId=server-1
+  #/details?id=p-3&serverId=server-1
+requests
+  getAdditionalVideoParts("user-1", "movie-1")
+  getCurrentUser()
+  getItem("user-1", "movie-1")
+  getItemCollections({ itemId: "movie-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("movie-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  getSpecialFeatures("user-1", "movie-1")
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "ResumeAt 10:00"
+  playbackManager.play({ items: [<movie-1>], startPositionTicks: 6000000000, mediaSourceId: "movie-1", audioStreamIndex: "1", subtitleStreamIndex: "3" })
+btnReplay "PlayFromBeginning"
+  playbackManager.play({ items: [<movie-1>], startPositionTicks: 0, mediaSourceId: "movie-1", audioStreamIndex: "1", subtitleStreamIndex: "3" })
+btnPlayTrailer "ButtonTrailer"
+  playbackManager.playTrailers(<movie-1>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "movie-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "movie-1" })
+  then the page reads everything again
+btnWatchlist "AddToWatchlist"
+  userData.updateItemUserData({ itemId: "movie-1", userId: "user-1", updateUserItemDataDto: { IsInWatchlist: true } })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <movie-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: true, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a music-album 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+  moreFromArtistSection (moreFrom)
+  musicVideosCollapsible (extras)
+headings
+  MoreFromValue An Artist
+  MusicVideos
+images
+  poster
+  backdrop
+links
+  #/details?id=artist-1
+  #/details?id=audio-1&serverId=server-1
+  #/details?id=audio-1&serverId=server-1
+  #/details?id=audio-1&serverId=server-1
+requests
+  getCurrentUser()
+  getItem("user-1", "album-1")
+  getItemCollections({ itemId: "album-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { IncludeItemTypes: "MusicAlbum", Recursive: true, ExcludeItemIds: "album-1", SortBy: "PremiereDate,ProductionYear,SortName", SortOrder: "Descending", AlbumArtistIds: "artist-1" })
+  getItems("user-1", { ParentId: "album-1", Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount", SortBy: "ParentIndexNumber,IndexNumber,SortName" })
+  getItems("user-1", { SortBy: "SortName", SortOrder: "Ascending", IncludeItemTypes: "MusicVideo", Recursive: true, Fields: "PrimaryImageAspectRatio,CanDelete,MediaSourceCount", AlbumIds: "album-1" })
+  getSimilarItems("album-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete", ExcludeArtistIds: "artist-1" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<album-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnInstantMix "InstantMix"
+  playbackManager.instantMix(<album-1>)
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<album-1>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "album-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <album-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a music-artist 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+headings
+  Items
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItem("user-1", "artist-1")
+  getItemCollections({ itemId: "artist-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { IncludeItemTypes: "MusicAlbum", Recursive: true, ExcludeItemIds: "artist-1", SortBy: "PremiereDate,ProductionYear,SortName", SortOrder: "Descending", ContributingArtistIds: "artist-1" })
+  getItems("user-1", { SortBy: "PremiereDate,ProductionYear,SortName", SortOrder: "Ascending", Recursive: true, Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount", CollapseBoxSetItems: false, ArtistIds: "artist-1" })
+  getSimilarItems("artist-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<artist-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnInstantMix "InstantMix"
+  playbackManager.instantMix(<artist-1>)
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<artist-1>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "artist-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <artist-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a music-genre 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+headings
+  Items
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItemCollections({ itemId: "musicgenre-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { SortBy: "SortName", SortOrder: "Ascending", Recursive: true, Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount", CollapseBoxSetItems: false, GenreIds: "musicgenre-1" })
+  getMusicGenre("Jazz", "user-1")
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<musicgenre-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnInstantMix "InstantMix"
+  playbackManager.instantMix(<musicgenre-1>)
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<musicgenre-1>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "musicgenre-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <musicgenre-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a person 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  overview (overview)
+  itemBirthday (mediaInfo)
+  itemBirthLocation (mediaInfo)
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+headings
+  Items
+images
+  poster
+requests
+  getCurrentUser()
+  getItem("user-1", "person-1")
+  getItemCollections({ itemId: "person-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getItems("user-1", { SortBy: "SortName", SortOrder: "Ascending", Recursive: true, Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount", CollapseBoxSetItems: false, PersonIds: "person-1" })
+  subscribe(["UserDataChanged"], <function>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "person-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <person-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a photo 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItem("user-1", "photo-1")
+  getItemCollections({ itemId: "photo-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  subscribe(["UserDataChanged"], <function>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "photo-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <photo-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a playlist 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+headings
+  Items
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItem("user-1", "playlist-1")
+  getItemCollections({ itemId: "playlist-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getJSON("https://server.invalid/Playlists/playlist-1/Items?UserId=user-1&Fields=ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount")
+  getSimilarItems("playlist-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<playlist-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<playlist-1>)
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "playlist-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <playlist-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a program 1`] = `
+"sections
+  nameContainer
+  itemMiscInfo-secondary
+  recordingFields
+  itemDetailsGroup (mediaInfo)
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItem("user-1", "program-1")
+  getItemCollections({ itemId: "program-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getLiveTvProgram("program-1", "user-1")
+  getSimilarItems("program-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["SeriesTimerCancelled"], <function>)
+  subscribe(["SeriesTimerCreated"], <function>)
+  subscribe(["TimerCancelled"], <function>)
+  subscribe(["TimerCreated"], <function>)
+  subscribe(["UserDataChanged"], <function>)"
+`;
+
+exports[`the page of a recording 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  itemDetailsGroup (mediaInfo)
+images
+  poster
+  backdrop
+selectors
+  selectSource: [recording-1]
+  selectVideo:  (disabled)
+  selectAudio:  (disabled)
+  selectSubtitles: [-1] (disabled)
+requests
+  getCurrentUser()
+  getItem("user-1", "recording-1")
+  getItemCollections({ itemId: "recording-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("recording-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<recording-1>], startPositionTicks: 0, mediaSourceId: "recording-1", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnCancelTimer "StopRecording"
+  recordingHelper.cancelTimer(<api client>, "timer-1")
+  then the page reads everything again
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "recording-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "recording-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <recording-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a recording-no-livetv 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  trackSelections
+  itemDetailsGroup (mediaInfo)
+images
+  poster
+  backdrop
+selectors
+  selectSource: [recording-1]
+  selectVideo:  (disabled)
+  selectAudio:  (disabled)
+  selectSubtitles: [-1] (disabled)
+requests
+  getCurrentUser()
+  getItem("user-1", "recording-1")
+  getItemCollections({ itemId: "recording-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getSimilarItems("recording-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<recording-1>], startPositionTicks: 0, mediaSourceId: "recording-1", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "recording-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "recording-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <recording-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a season 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  listChildrenCollapsible (episodes)
+images
+  poster
+  backdrop
+links
+  #/details?id=series-1
+  #/details?id=episode-1&serverId=server-1
+  #/details?id=episode-2&serverId=server-1
+requests
+  getCurrentUser()
+  getEpisodes("series-1", { seasonId: "season-1", userId: "user-1", Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount,Overview" })
+  getItem("user-1", "season-1")
+  getItemCollections({ itemId: "season-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<season-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<season-1>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "season-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "season-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <season-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a series 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  overview (overview)
+  seriesAirTime (mediaInfo)
+  itemDetailsGroup (mediaInfo)
+  nextUpSection (nextUp)
+  listChildrenCollapsible (episodes)
+  castCollapsible (cast)
+headings
+  NextUp
+  HeaderSeasons
+  HeaderCastAndCrew
+images
+  poster
+  backdrop
+links
+  #/details?id=episode-1&serverId=server-1
+  #/details?id=season-1&serverId=server-1
+  #/details?id=p-2&serverId=server-1
+requests
+  getCurrentUser()
+  getItem("user-1", "series-1")
+  getItemCollections({ itemId: "series-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getLiveTvPrograms({ UserId: "user-1", ImageTypeLimit: 1, HasAired: false, SortBy: "StartDate", EnableTotalRecordCount: false, Limit: 50, EnableUserData: false, Fields: "ChannelInfo,ChannelImage", LibrarySeriesId: "series-1" })
+  getNextUpEpisodes({ SeriesId: "series-1", UserId: "user-1", Fields: "MediaSourceCount" })
+  getSeasons("series-1", { userId: "user-1", Fields: "ItemCounts,PrimaryImageAspectRatio,CanDelete,MediaSourceCount" })
+  getSimilarItems("series-1", { userId: "user-1", limit: 12, fields: "PrimaryImageAspectRatio,CanDelete" })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<series-1>], startPositionTicks: 0, mediaSourceId: "", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnShuffle "Shuffle"
+  playbackManager.shuffle(<series-1>)
+btnPlaystate "MarkPlayed"
+  userData.markPlayedItem({ userId: "user-1", itemId: "series-1" })
+  then the page reads everything again
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "series-1" })
+  then the page reads everything again
+btnWatchlist "AddToWatchlist"
+  userData.updateItemUserData({ itemId: "series-1", userId: "user-1", updateUserItemDataDto: { IsInWatchlist: true } })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <series-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a series-timer 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  seriesTimerScheduleSection (schedule)
+headings
+  Schedule
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItemCollections({ itemId: "seriestimer-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getLiveTvSeriesTimer("seriestimer-1")
+  getLiveTvTimers({ UserId: "user-1", ImageTypeLimit: 1, SortBy: "StartDate", EnableTotalRecordCount: false, EnableUserData: false, SeriesTimerId: "seriestimer-1", Fields: "ChannelInfo,ChannelImage" })
+  subscribe(["UserDataChanged"], <function>)
+btnCancelSeriesTimer "CancelSeries"
+  Dashboard.navigate("livetv")
+  recordingHelper.cancelSeriesTimerWithConfirmation("seriestimer-1", "server-1")
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <seriestimer-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a series-timer-no-livetv 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItemCollections({ itemId: "seriestimer-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getLiveTvSeriesTimer("seriestimer-1")
+  subscribe(["UserDataChanged"], <function>)
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <seriestimer-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;
+
+exports[`the page of a tv-channel 1`] = `
+"sections
+  nameContainer
+  mainDetailButtons
+  itemDetailsGroup (mediaInfo)
+  programGuideSection (schedule)
+headings
+  Saturday, January 1
+images
+  poster
+  backdrop
+requests
+  getCurrentUser()
+  getItem("user-1", "channel-1")
+  getItemCollections({ itemId: "channel-1", userId: "user-1", fields: ["PrimaryImageAspectRatio"] })
+  getLiveTvPrograms({ ChannelIds: "channel-1", UserId: "user-1", HasAired: false, SortBy: "StartDate", EnableTotalRecordCount: false, EnableImages: false, ImageTypeLimit: 0, EnableUserData: false })
+  subscribe(["UserDataChanged"], <function>)
+btnPlay "Play"
+  playbackManager.play({ items: [<channel-1>], startPositionTicks: 0, mediaSourceId: "channel-1", audioStreamIndex: null, subtitleStreamIndex: "-1" })
+btnUserRating "AddToFavorites"
+  userData.markFavoriteItem({ userId: "user-1", itemId: "channel-1" })
+  then the page reads everything again
+btnMoreCommands "ButtonMore"
+  itemContextMenu.show({ item: <channel-1>, open: false, play: false, playAllFromHere: false, queueAllFromHere: false, positionTo: <div>, cancelTimer: false, record: false, deleteItem: false, shuffle: false, instantMix: false, user: <user-1>, share: true })"
+`;

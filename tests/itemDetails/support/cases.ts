@@ -1,18 +1,13 @@
-/**
- * One case per behavioural equivalence class in `legacy-contract.json`.
- *
- * The case supplies the route parameters, the primary item DTO, the acting user and the list
- * results the class's reads return. It supplies NO expectations: those live in the contract
- * fixture, so the document, the fixture and the test cannot drift apart quietly.
- */
+/** One fixture per kind of item the Item Details page treats differently. */
 import * as fixtures from './items';
 
 export interface ItemDetailsCase {
-    /** Must match a `classes[].id` in `legacy-contract.json`. */
     id: string;
+    /** The parameters of the page's address. */
     params: Record<string, string>;
     item: Record<string, unknown>;
     user: fixtures.FixtureUser;
+    /** The items a list read returns, by the API member that reads them. */
     lists?: Record<string, unknown[]>;
 }
 
@@ -196,9 +191,10 @@ export const ITEM_DETAILS_CASES: ItemDetailsCase[] = [
         user: fixtures.REGULAR_USER,
         lists: {
             getLiveTvPrograms: [
+                // At noon, so that the day is the same one in every time zone.
                 child('program-1', 'A Programme', 'Program', {
-                    StartDate: '2000-01-01T00:00:00.0000000Z',
-                    EndDate: '2000-01-01T01:00:00.0000000Z'
+                    StartDate: '2000-01-01T12:00:00.0000000Z',
+                    EndDate: '2000-01-01T13:00:00.0000000Z'
                 })
             ]
         }
