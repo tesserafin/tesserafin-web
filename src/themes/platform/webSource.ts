@@ -58,8 +58,6 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'app-sidenav',
     'app-topnav',
     'filter-drawer',
-    'floating-sidebar',
-    'floating-sidebar-item',
     'home-composition',
     'home-hero',
     'library-composition',

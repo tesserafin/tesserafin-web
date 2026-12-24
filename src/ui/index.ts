@@ -26,11 +26,6 @@ export { Ambient } from './components/Ambient/Ambient';
 export type { FilterDrawerProps } from './components/FilterDrawer/FilterDrawer';
 export { FilterDrawer } from './components/FilterDrawer/FilterDrawer';
 export type {
-    FloatingSidebarItem,
-    FloatingSidebarProps
-} from './components/FloatingSidebar/FloatingSidebar';
-export { FloatingSidebar } from './components/FloatingSidebar/FloatingSidebar';
-export type {
     MediaCardAction,
     MediaCardImageAspect,
     MediaCardLink,
