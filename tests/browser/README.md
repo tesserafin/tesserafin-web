@@ -12,9 +12,11 @@ npm run test:oneamp-browser       # by itself: it measures sound as it plays
 
 - **One origin.** `serve.mjs` serves `dist/` and what the suites add to it. The content security
   policy of `index.html` allows no other origin.
-- **The API is written out.** A spec that needs the API answers in the place of the server
-  (`support/*Api.ts`). It answers what the server would say, never computes it: a user who may not see
-  a pack gets a list without it. A request nobody declared gets a 501 and fails the test.
+- **One server.** `serve()`, a fixture of `support/test.ts`, answers in the place of the server
+  (`support/server.ts`). It knows what every page asks; a spec adds its own answers, from the tables of
+  `support` or by hand, and changes, holds or refuses them as it goes. It answers what a server would
+  say and never works it out: a user who may not see a pack gets a list without it. A question without an
+  answer fails the test.
 - **Screens.** `mobile.spec.ts` and `*.mobile.spec.ts` run on a Pixel 7, `tv.spec.ts` and
   `*.tv.spec.ts` at 1920×1080 without touch, everything else at 1440×900.
 - **Components.** `dialogs`, `playerMenus` and `oneamp` also mount real modules on a page of their own

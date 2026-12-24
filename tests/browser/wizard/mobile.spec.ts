@@ -1,110 +1,89 @@
-/**
- * The first-run step on a phone (#139 gate 9, mobile half).
- *
- * Runs in the `mobile` project, which uses a real device descriptor — `Pixel 7`, `hasTouch: true` —
- * rather than a desktop browser with a narrow window. Touch targets and reflow are the two things a
- * resized desktop cannot honestly report.
- */
-import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
-import { expect, test } from '../../support/test';
+/** The pack step on a phone with a touch screen: its fields can be read, and its controls tapped. */
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../support/test';
 import {
-    addCustomPack,
-    DIST,
-    openPacksStep,
-    openUserStep,
     PACKS_PAGE,
-    submitPacks,
-    USER_PAGE
-} from './support/harness';
+    addCustomPack,
+    createUser,
+    openPacksStep,
+    renamePack,
+    selectPack,
+    serveFirstRun,
+    submitPacks
+} from './support/steps';
 
-/** WCAG 2.5.8 target size, in CSS pixels. */
-const MIN_TARGET = 24;
-/** What the repository's own mobile work treats as comfortable. */
-const COMFORTABLE_TARGET = 44;
+const FIELDS = `${PACKS_PAGE} .txtPackName, ${PACKS_PAGE} #txtCustomPackName`;
+const LABELS = `${PACKS_PAGE} .wizardPackToggle, ${PACKS_PAGE} .checkboxContainer label`;
+const BUTTONS = `${PACKS_PAGE} button`;
+const SUBMIT = `${PACKS_PAGE} button[type="submit"]`;
 
-async function signIn(page: Parameters<typeof installFixtureApi>[0]) {
-    await openUserStep(page);
-    await page.fill(`${USER_PAGE} #txtUsername`, 'household-admin');
-    await page.fill(`${USER_PAGE} #txtManualPassword`, 'mobile-password');
-    await page.fill(`${USER_PAGE} #txtPasswordConfirm`, 'mobile-password');
-    await page.tap(`${USER_PAGE} button[type="submit"]`);
-    await page.waitForURL(/#\/wizard\/library/, { timeout: 30_000 });
+/** Longer than a field on a phone. */
+const LONG_NAME = 'Musique de la maison et podcasts du weekend';
+
+/**
+ * Every control can be tapped, and every field holds at least half of its row. The names the step
+ * suggests are shown whole unless `narrow`; a name somebody typed may be longer than the screen.
+ */
+async function expectUsable(page: Page, where: string, narrow = false) {
+    const faults = await page.evaluate(
+        ({ fields, labels, buttons, suggested }) => {
+            const found: string[] = [];
+            const { clientWidth, scrollWidth } = document.documentElement;
+            if (scrollWidth > clientWidth + 1)
+                found.push('the page scrolls sideways');
+
+            // The input of a checkbox is a pixel wide: its label is what a finger lands on.
+            const controls = `${fields}, ${labels}, ${buttons}`;
+            for (const control of document.querySelectorAll(controls)) {
+                const { left, right, height } = control.getBoundingClientRect();
+                const name = control.id || control.className;
+                if (height > 0 && height < 24)
+                    found.push(`${name} is ${height}px high`);
+                if (left < -1 || right > clientWidth + 1)
+                    found.push(`${name} leaves the screen`);
+            }
+            for (const field of document.querySelectorAll<HTMLInputElement>(
+                fields
+            )) {
+                const row = field.closest(
+                    '.wizardPackRow, .wizardCustomPackContainer'
+                ) as HTMLElement;
+                if (field.clientWidth < row.offsetWidth / 2)
+                    found.push(`${field.id} holds less than half of its row`);
+                if (
+                    suggested &&
+                    field.value === row.dataset.pack &&
+                    field.scrollWidth > field.clientWidth + 1
+                )
+                    found.push(`${field.id} cuts ${field.value}`);
+            }
+            // A long label takes a second line instead of losing its end.
+            for (const label of document.querySelectorAll(labels))
+                if (label.scrollWidth > label.clientWidth + 1)
+                    found.push(`${label.textContent?.trim()} is cut`);
+            return found;
+        },
+        {
+            fields: FIELDS,
+            labels: LABELS,
+            buttons: BUTTONS,
+            suggested: !narrow
+        }
+    );
+    expect(faults, where).toEqual([]);
 }
 
-test('the step is reachable and operable by touch, and nothing is clipped', async ({
+test('the packs can be chosen and submitted by touch', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const fixture = await installFixtureApi(page, baseURL!, DIST, {
-        signedIn: false,
-        wizardCompleted: false,
-        users: [administrator()],
-        currentUserId: USER_A,
-        packs: [],
-        layout: 'mobile'
-    });
-
-    await signIn(page);
+    const { server, names } = await serveFirstRun(serve, { layout: 'mobile' });
+    await createUser(page);
     await openPacksStep(page);
+    const submit = await page.locator(SUBMIT).boundingBox();
+    expect(submit?.height).toBeGreaterThanOrEqual(44);
 
-    // Nothing overflows sideways: a horizontally scrolling first-run step is a broken one.
-    const overflow = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        clientWidth: document.documentElement.clientWidth
-    }));
-    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
-
-    /*
-     * Measured on the LABELS, not on the `input` elements.
-     *
-     * `emby-checkbox` and `emby-radio` collapse the native input to 1x1 and paint the control on the
-     * surrounding label — which is also what a finger actually lands on. Measuring the input would
-     * report an 11-control failure that describes nothing a person can experience, and would keep
-     * reporting it however large the real target became.
-     */
-    const targets = await page.$$eval(
-        `${PACKS_PAGE} .wizardPackToggle, ${PACKS_PAGE} .checkboxContainer label, ${PACKS_PAGE} input[type="text"], ${PACKS_PAGE} button`,
-        (nodes) =>
-            nodes.map((node) => {
-                const box = node.getBoundingClientRect();
-                const label = (node as HTMLElement).id || node.className;
-                return {
-                    label,
-                    width: box.width,
-                    height: box.height,
-                    right: box.right
-                };
-            })
-    );
-
-    const viewportWidth = overflow.clientWidth;
-    const tooSmall = targets.filter(
-        (t) => t.height > 0 && t.height < MIN_TARGET
-    );
-    const clipped = targets.filter((t) => t.right > viewportWidth + 1);
-
-    expect(
-        tooSmall,
-        `controls below the ${MIN_TARGET}px target size: ${tooSmall
-            .map(
-                (t) =>
-                    `${t.label} ${Math.round(t.width)}x${Math.round(t.height)}`
-            )
-            .join(', ')}`
-    ).toEqual([]);
-    expect(
-        clipped,
-        `controls clipped past the viewport: ${clipped.map((t) => t.label).join(', ')}`
-    ).toEqual([]);
-
-    // The primary action is comfortably sized, not merely legal.
-    const submit = await page
-        .locator(`${PACKS_PAGE} button[type="submit"]`)
-        .boundingBox();
-    expect(submit!.height).toBeGreaterThanOrEqual(COMFORTABLE_TARGET);
-
-    // And the whole flow works by tapping — on the labels, which is where the control is painted
-    // and where a finger actually lands.
     await page.tap(
         `${PACKS_PAGE} .wizardPackRow[data-pack="Music"] .wizardPackToggle`
     );
@@ -114,12 +93,69 @@ test('the step is reachable and operable by touch, and nothing is clipped', asyn
         `${PACKS_PAGE} .checkboxContainer:has(#radioContentPackFirst) label`
     );
     await expect(page.locator('#radioContentPackFirst')).toBeChecked();
-
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
 
-    expect(fixture.createdPackNames().sort()).toEqual(['Kids', 'Music']);
-    expect(fixture.lastConfigurationWrite()).toMatchObject({
-        ContentPackBrowsingPreference: 'ContentPackFirst'
-    });
+    expect(names().sort()).toEqual(['Kids', 'Music']);
+    expect(
+        server.asked('POST /Users/Configuration').at(-1)?.body
+    ).toMatchObject({ ContentPackBrowsingPreference: 'ContentPackFirst' });
+});
+
+test('every field keeps a usable width, whatever is chosen or typed', async ({
+    page,
+    serve
+}) => {
+    await serveFirstRun(serve, { layout: 'mobile' });
+    await createUser(page);
+    await openPacksStep(page);
+    await expect(page.locator(FIELDS)).toHaveCount(10);
+    await expectUsable(page, 'nothing chosen');
+
+    await selectPack(page, 'Music');
+    await selectPack(page, 'Movies and series');
+    await expectUsable(page, 'two packs chosen');
+
+    await renamePack(page, 'Music', LONG_NAME);
+    await expectUsable(page, 'a pack with a long name');
+    // The caret brings the end of a long name into view.
+    const renamed = page.locator('#suggestedPack1Name');
+    await renamed.press('End');
+    await expect
+        .poll(() =>
+            renamed.evaluate(
+                (field) =>
+                    field.scrollWidth - field.clientWidth - field.scrollLeft
+            )
+        )
+        .toBeLessThan(2);
+
+    await addCustomPack(page, 'Documentaires scientifiques');
+    await expectUsable(page, 'a pack of their own');
+});
+
+test('every control can be scrolled into view, on small screens too', async ({
+    page,
+    serve
+}) => {
+    await serveFirstRun(serve, { layout: 'mobile' });
+    await createUser(page);
+    await openPacksStep(page);
+
+    for (const [where, width, height] of [
+        ['a Pixel 7', 412, 839],
+        ['with its keyboard open', 412, 420],
+        ['a very small screen', 320, 640],
+        // A zoom of 200% halves the page: a suggested name no longer fits on any line.
+        ['a Pixel 7 at 200%', 206, 640]
+    ] as const) {
+        await page.setViewportSize({ width, height });
+        await expectUsable(page, where, width < 320);
+        for (const control of await page
+            .locator(`${FIELDS}, ${SUBMIT}`)
+            .all()) {
+            await control.scrollIntoViewIfNeeded();
+            await expect(control, where).toBeInViewport({ ratio: 0.98 });
+        }
+    }
 });

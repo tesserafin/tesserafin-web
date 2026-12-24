@@ -2,14 +2,9 @@ import type { Page } from '@playwright/test';
 
 export const CLASSIC = 'official.classic';
 export const FROSTED = 'official.glass';
-export const REQUESTED_THEMES = [CLASSIC, FROSTED];
+export const THEMES = [CLASSIC, FROSTED];
 
-/**
- * Wait for the application to finish resolving the requested theme.
- *
- * `autoThemes` applies the default at module load and applies the user's own theme only once the
- * session is restored and their display preferences have answered.
- */
+/** Wait for the user's own theme: the default one is there until their preferences are read. */
 export async function waitForResolvedTheme(
     page: Page,
     theme: string
@@ -19,5 +14,17 @@ export async function waitForResolvedTheme(
             document.documentElement.getAttribute('data-rf-theme') === expected,
         theme,
         { timeout: 45_000 }
+    );
+}
+
+/** Wait until every image on the page has loaded, or failed into its placeholder. */
+export async function artworkSettled(page: Page): Promise<void> {
+    await page.waitForFunction(
+        () =>
+            [...document.querySelectorAll('img')].every(
+                (img) => img.complete || img.naturalWidth > 0
+            ),
+        undefined,
+        { timeout: 30_000 }
     );
 }

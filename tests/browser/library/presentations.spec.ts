@@ -1,154 +1,30 @@
 /**
- * Continuous Browse beyond Films in a grid: Series, Episodes and the Films list, plus what moving
- * around a mounted grid can do. Real production bundle and real routes over a same-origin fixture:
- * this proves client behaviour, and nothing about the real server's order.
+ * The continuous library beyond a grid of films: series, episodes and the list of films, and what
+ * moving around a mounted one can do.
  */
-import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, test } from '../../support/test';
-import { formatViolations, scanPage } from '../../e2e/support/axe';
-import {
-    EPISODE,
-    MOVIE,
-    SERIES,
-    SERVER_ID,
-    USER_ID,
-    installFixtureApi
-} from '../support/itemsApi';
-import { quiet } from '../support/quiet';
 
-const DIST = resolve(__dirname, '../../../dist');
+import { expectAccessible } from '../support/axe';
+import { quiet } from '../support/quiet';
+import { VIEWER, reply } from '../support/server';
+import { expect, test } from '../support/test';
+import { MOVIES, SHOWS } from '../support/views';
+import {
+    type Kind,
+    LONG,
+    cardNamed,
+    indexOf,
+    nameOf,
+    openLibrary,
+    openedCard,
+    pagesAsked
+} from '../support/library';
+
 const ROOT = '.rf-library-continuous';
 const CARD = `${ROOT} a[data-rf-slot="media-card"]`;
-const MOVIES = 'view-movies';
-const SHOWS = 'view-shows';
-
-const KINDS = {
-    Movie: { total: 12_000, opened: MOVIE, openedAt: 5_207 },
-    Series: { total: 3_000, opened: SERIES, openedAt: 1_307 },
-    Episode: { total: 9_000, opened: EPISODE, openedAt: 4_207 }
-} as const;
-type Kind = keyof typeof KINDS;
-
-const name = (kind: Kind, index: number) =>
-    `${kind} ${String(index).padStart(5, '0')}`;
-
-interface Fixture {
-    requests: { kind: Kind; startIndex: number; limit: number }[];
-    failStart?: number;
-    forbidAll?: boolean;
-    hold?: (query: URLSearchParams) => Promise<void> | undefined;
-    /** The opened item left the library, or stopped being this viewer's: everything after moves up. */
-    removed?: Kind;
-    totals: Partial<Record<Kind, number>>;
-}
-
-const synthetic = (kind: Kind, index: number, fixture: Fixture) => {
-    const { opened, openedAt } = KINDS[kind];
-    const shifted =
-        fixture.removed === kind && index >= openedAt ? index + 1 : index;
-    return {
-        ...opened,
-        Id: shifted === openedAt ? opened.Id : `${kind}-${shifted}`,
-        Name: name(kind, shifted),
-        Type: kind,
-        ProductionYear: 2000,
-        ImageTags: {},
-        BackdropImageTags: [],
-        UserData: { ...MOVIE.UserData, PlaybackPositionTicks: 0 }
-    };
-};
-
-async function install(
-    page: Page,
-    origin: string,
-    theme = 'official.classic',
-    layout = 'desktop'
-) {
-    await page.setViewportSize(
-        layout === 'mobile'
-            ? { width: 390, height: 844 }
-            : { width: 1440, height: 900 }
-    );
-    const ledger = await installFixtureApi(page, origin, DIST);
-    await page.addInitScript(
-        ([user, chosenTheme, chosenLayout]) => {
-            localStorage.setItem(`${user}-appTheme`, chosenTheme);
-            localStorage.setItem('layout', chosenLayout);
-        },
-        [USER_ID, theme, layout]
-    );
-    const fixture: Fixture = { requests: [], totals: {} };
-    const views = [
-        { Id: MOVIES, Name: 'Movies', CollectionType: 'movies' },
-        { Id: SHOWS, Name: 'Shows', CollectionType: 'tvshows' }
-    ].map((view) => ({
-        ...view,
-        Type: 'CollectionFolder',
-        ServerId: SERVER_ID
-    }));
-    await page
-        .route('**/*', async (route) => {
-            const url = new URL(route.request().url());
-            const path = url.pathname.toLowerCase();
-            const json = (body: unknown, status = 200) =>
-                route.fulfill({
-                    status,
-                    contentType: 'application/json',
-                    body: JSON.stringify(body)
-                });
-            const list = (Items: unknown[]) =>
-                json({ Items, TotalRecordCount: Items.length, StartIndex: 0 });
-            if (
-                path === '/websocket/tickets' &&
-                route.request().method() === 'POST'
-            ) {
-                ledger.requests.push('POST /WebSocket/Tickets');
-                return json({ error: 'no transport in this fixture' }, 503);
-            }
-            if (route.request().method() !== 'GET') return route.fallback();
-            if (path === '/userviews') return list(views);
-            const view = views.find(
-                (candidate) =>
-                    path === `/items/${candidate.Id}` ||
-                    path === `/users/${USER_ID}/items/${candidate.Id}`
-            );
-            if (view) return json(view);
-            if (path === '/items/filters')
-                return json({ Genres: ['Drama'], Years: [2000] });
-            if (path === '/studios') return list([]);
-            const parent = url.searchParams.get('parentId');
-            if (path === '/items' && (parent === MOVIES || parent === SHOWS)) {
-                const query = url.searchParams;
-                const kind = (query.get('includeItemTypes') ?? 'Movie') as Kind;
-                const startIndex = Number(query.get('startIndex') ?? 0);
-                const limit = Number(query.get('limit') ?? 0);
-                fixture.requests.push({ kind, startIndex, limit });
-                await fixture.hold?.(query);
-                if (fixture.forbidAll)
-                    return json({ error: 'fixture refusal' }, 403);
-                if (fixture.failStart === startIndex)
-                    return json({ error: 'fixture failure' }, 500);
-                const total = fixture.totals[kind] ?? KINDS[kind].total;
-                const Items = [];
-                for (
-                    let i = startIndex;
-                    i < Math.min(total, startIndex + limit);
-                    i++
-                ) {
-                    Items.push(synthetic(kind, i, fixture));
-                }
-                return json({
-                    Items,
-                    TotalRecordCount: total,
-                    StartIndex: startIndex
-                });
-            }
-            return route.fallback();
-        })
-        .catch(() => undefined);
-    return { fixture, ledger };
-}
+const FILMS = `/#/library/${MOVIES.Id}`;
+const SERIES = `/#/library/${SHOWS.Id}`;
+const { total: TOTAL, openedAt: OPENED_AT } = LONG.Movie;
 
 const scrollToIndex = (page: Page, index: number, total: number) =>
     page.evaluate(
@@ -165,16 +41,11 @@ const scrollToIndex = (page: Page, index: number, total: number) =>
         [index, total]
     );
 
-const cardNamed = (page: Page, text: string) =>
-    page.locator(CARD).filter({ hasText: text });
-
 const firstVisibleName = (page: Page) =>
     page.locator(CARD).evaluateAll((cards) => {
         const card = cards.find((c) => c.getBoundingClientRect().bottom > 80);
         return card?.textContent ?? '';
     });
-
-const indexOf = (text: string) => Number(/\d{5}/.exec(text)?.[0] ?? -1);
 
 const PRESENTATIONS: {
     title: string;
@@ -185,45 +56,42 @@ const PRESENTATIONS: {
     {
         title: 'Series grid',
         kind: 'Series',
-        url: `/#/library/${SHOWS}`,
+        url: SERIES,
         limitMounted: { desktop: 110, mobile: 40 }
     },
     {
         title: 'Episodes grid',
         kind: 'Episode',
-        url: `/#/library/${SHOWS}?granularity=episodes`,
+        url: `${SERIES}?granularity=episodes`,
         limitMounted: { desktop: 110, mobile: 40 }
     },
     {
         title: 'Films list',
         kind: 'Movie',
-        url: `/#/library/${MOVIES}?view=list`,
+        url: `${FILMS}?view=list`,
         limitMounted: { desktop: 40, mobile: 40 }
     }
 ];
 
 for (const presentation of PRESENTATIONS) {
     const { kind, title, url, limitMounted } = presentation;
-    const { total, opened, openedAt } = KINDS[kind];
+    const { total, openedAt } = LONG[kind];
     for (const theme of ['official.classic', 'official.glass']) {
         for (const layout of ['desktop', 'mobile'] as const) {
             test(`${title}, ${theme} ${layout}: deep, bounded, Tab at a boundary, Back to the item`, async ({
                 page,
-                baseURL
+                serve
             }) => {
-                const { fixture, ledger } = await install(
-                    page,
-                    baseURL!,
+                const { server } = await openLibrary(page, serve, url, {
                     theme,
                     layout
-                );
-                await page.goto(url);
+                });
                 await expect(page.locator('html')).toHaveAttribute(
                     'data-rf-theme',
                     theme
                 );
                 await expect(page.locator(CARD).first()).toContainText(
-                    name(kind, 0)
+                    nameOf(kind, 0)
                 );
                 await expect(
                     page.getByRole('navigation', { name: 'Pagination' })
@@ -247,9 +115,6 @@ for (const presentation of PRESENTATIONS) {
                     expect(hrefs.length).toBeGreaterThan(0);
                     expect(hrefs.length).toBeLessThan(limitMounted[layout]);
                     const root = page.locator(ROOT);
-                    const cachedPages = Number(
-                        await root.getAttribute('data-rf-cached-pages')
-                    );
                     await expect(root).toHaveAttribute(
                         'data-rf-repeated-rows',
                         '0'
@@ -259,10 +124,11 @@ for (const presentation of PRESENTATIONS) {
                         '0'
                     );
                 }
-                expect(fixture.requests.length).toBeLessThan(30);
+                const asked = pagesAsked(server);
+                expect(asked.length).toBeLessThan(30);
                 expect(
-                    fixture.requests.every(
-                        (r) => r.kind === kind && r.startIndex < total
+                    asked.every(
+                        (asks) => asks.kind === kind && asks.start < total
                     )
                 ).toBe(true);
                 expect(
@@ -275,17 +141,17 @@ for (const presentation of PRESENTATIONS) {
 
                 // Tab across a page boundary.
                 await scrollToIndex(page, 98, total);
-                const before = cardNamed(page, name(kind, 99));
+                const before = cardNamed(page, nameOf(kind, 99));
                 await expect(before).toHaveCount(1);
                 await before.focus();
                 await page.keyboard.press('Tab');
                 await expect(page.locator(':focus')).toContainText(
-                    name(kind, 100)
+                    nameOf(kind, 100)
                 );
 
                 // Into the item from the keyboard, and back to it.
                 await scrollToIndex(page, openedAt, total);
-                const card = page.locator(`${CARD}[href*="id=${opened.Id}&"]`);
+                const card = openedCard(page, kind);
                 await expect(card).toHaveCount(1);
                 await card.focus();
                 await card.scrollIntoViewIfNeeded();
@@ -308,45 +174,44 @@ for (const presentation of PRESENTATIONS) {
                         )
                     )
                     .toBeLessThan(3);
-                expect(ledger.undeclared).toEqual([]);
             });
         }
     }
 
     test(`${title}: an error keeps the results and the retry works from the keyboard`, async ({
         page,
-        baseURL
+        serve
     }) => {
-        const { fixture } = await install(page, baseURL!);
-        await page.goto(url);
-        await expect(page.locator(CARD).first()).toContainText(name(kind, 0));
-        fixture.failStart = 100;
+        const { server } = await openLibrary(page, serve, url);
+        await expect(page.locator(CARD).first()).toContainText(nameOf(kind, 0));
+        const repair = server.answer({
+            'GET /Items': ({ query }) =>
+                query('startIndex') === '100' ? reply(500) : undefined
+        });
         await scrollToIndex(page, 96, total);
         const action = page.getByRole('button', {
             name: 'Load more',
             exact: true
         });
         await expect(action).toBeVisible({ timeout: 15_000 });
-        await expect(cardNamed(page, name(kind, 99))).toHaveCount(1);
+        await expect(cardNamed(page, nameOf(kind, 99))).toHaveCount(1);
         // Announced once, by the status line: never a live region per failed page.
         await expect(page.locator(`${ROOT} [role="alert"]`)).toHaveCount(0);
         await expect(page.getByRole('status')).toContainText(/\S/);
-        fixture.failStart = undefined;
+        repair();
         await action.focus();
         await page.keyboard.press('Enter');
-        await expect(page.locator(':focus')).toContainText(name(kind, 100));
+        await expect(page.locator(':focus')).toContainText(nameOf(kind, 100));
         await expect(action).toHaveCount(0);
     });
 }
 
 test('a grid states each position and the total; a density change keeps the same film in view', async ({
     page,
-    baseURL
+    serve
 }) => {
-    await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, 5_000, KINDS.Movie.total);
+    await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, 5_000, TOTAL);
     await expect
         .poll(async () => indexOf(await firstVisibleName(page)))
         .toBeGreaterThan(4_900);
@@ -362,8 +227,8 @@ test('a grid states each position and the total; a density change keeps the same
         );
     expect(facts.length).toBeGreaterThan(0);
     for (const fact of facts) {
-        expect(fact.of).toBe(KINDS.Movie.total);
-        expect(fact.text).toContain(name('Movie', fact.at - 1));
+        expect(fact.of).toBe(TOTAL);
+        expect(fact.text).toContain(nameOf('Movie', fact.at - 1));
     }
     expect(
         await page
@@ -377,13 +242,7 @@ test('a grid states each position and the total; a density change keeps the same
             )
     ).toBe(true);
 
-    const axe = await scanPage(page, [ROOT]);
-    expect(
-        axe.violations.filter(
-            (v) => v.impact === 'critical' || v.impact === 'serious'
-        ),
-        formatViolations(axe)
-    ).toEqual([]);
+    await expectAccessible(page, { within: ROOT });
 
     await quiet(page);
     const before = indexOf(await firstVisibleName(page));
@@ -411,45 +270,39 @@ test('a grid states each position and the total; a density change keeps the same
 
 test('?page=N reached while the grid is mounted moves the view, then leaves the URL', async ({
     page,
-    baseURL
+    serve
 }) => {
-    await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
+    await openLibrary(page, serve, FILMS);
     await page.evaluate(() => {
-        window.location.hash = `#/library/${'view-movies'}?page=40`;
+        window.location.hash = '#/library/view-movies?page=40';
     });
-    await expect(cardNamed(page, name('Movie', 3_900))).toBeInViewport();
+    await expect(cardNamed(page, nameOf('Movie', 3_900))).toBeInViewport();
     await expect.poll(() => page.url()).not.toContain('page=');
-    await expect(cardNamed(page, name('Movie', 3_900))).toBeInViewport();
+    await expect(cardNamed(page, nameOf('Movie', 3_900))).toBeInViewport();
 
     // The same page again, from elsewhere: a new request, not one already handled.
-    await scrollToIndex(page, 0, KINDS.Movie.total);
-    await expect(cardNamed(page, name('Movie', 0))).toBeInViewport();
+    await scrollToIndex(page, 0, TOTAL);
+    await expect(cardNamed(page, nameOf('Movie', 0))).toBeInViewport();
     await page.evaluate(() => {
-        window.location.hash = `#/library/${'view-movies'}?page=40`;
+        window.location.hash = '#/library/view-movies?page=40';
     });
-    await expect(cardNamed(page, name('Movie', 3_900))).toBeInViewport();
+    await expect(cardNamed(page, nameOf('Movie', 3_900))).toBeInViewport();
     await expect.poll(() => page.url()).not.toContain('page=');
 
     // Past the end: the nearest item, and no loading loop.
     await page.evaluate(() => {
-        window.location.hash = `#/library/${'view-movies'}?page=99999`;
+        window.location.hash = '#/library/view-movies?page=99999';
     });
-    await expect(
-        cardNamed(page, name('Movie', KINDS.Movie.total - 1))
-    ).toBeInViewport();
+    await expect(cardNamed(page, nameOf('Movie', TOTAL - 1))).toBeInViewport();
     await expect.poll(() => page.url()).not.toContain('page=');
 });
 
 test('switching list and grid at depth keeps the same item in view', async ({
     page,
-    baseURL
+    serve
 }) => {
-    await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, 6_000, KINDS.Movie.total);
+    await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, 6_000, TOTAL);
     await expect.poll(() => firstVisibleName(page)).toContain('Movie 0');
     await quiet(page);
     const before = indexOf(await firstVisibleName(page));
@@ -465,12 +318,10 @@ test('switching list and grid at depth keeps the same item in view', async ({
 
 test('resizing between desktop and mobile at depth keeps the same item in view', async ({
     page,
-    baseURL
+    serve
 }) => {
-    await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, 6_000, KINDS.Movie.total);
+    await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, 6_000, TOTAL);
     await quiet(page);
     const before = indexOf(await firstVisibleName(page));
     expect(before).toBeGreaterThan(5_000);
@@ -488,21 +339,18 @@ test('resizing between desktop and mobile at depth keeps the same item in view',
 
 test('a changed page size still returns to the opened item', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const { fixture } = await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, KINDS.Movie.openedAt, KINDS.Movie.total);
-    const card = page.locator(`${CARD}[href*="id=${MOVIE.Id}&"]`);
+    await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, OPENED_AT, TOTAL);
+    const card = openedCard(page);
     await expect(card).toHaveCount(1);
     await card.click();
     await expect(page.locator('#itemDetailPage')).toBeVisible();
 
     await page.evaluate((user) => {
         localStorage.setItem(`${user}-libraryPageSize`, '37');
-    }, USER_ID);
-    fixture.requests.length = 0;
+    }, VIEWER.id);
     await page.goBack();
     await expect(card).toBeFocused();
     await expect(page.locator(ROOT)).toHaveAttribute(
@@ -513,19 +361,20 @@ test('a changed page size still returns to the opened item', async ({
 
 test('a page size set before the visit is what every page asks for, at any boundary', async ({
     page,
-    baseURL
+    serve
 }) => {
     await page.addInitScript((user) => {
         localStorage.setItem(`${user}-libraryPageSize`, '37');
-    }, USER_ID);
-    const { fixture } = await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, 370, KINDS.Movie.total);
-    const after = cardNamed(page, name('Movie', 370));
+    }, VIEWER.id);
+    const { server } = await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, 370, TOTAL);
+    const after = cardNamed(page, nameOf('Movie', 370));
     await expect(after).toHaveCount(1);
-    expect(fixture.requests.every((r) => r.limit === 37)).toBe(true);
-    expect(fixture.requests.every((r) => r.startIndex % 37 === 0)).toBe(true);
+    expect(
+        pagesAsked(server).every(
+            ({ limit, start }) => limit === 37 && start % 37 === 0
+        )
+    ).toBe(true);
     await expect(page.locator(ROOT)).toHaveAttribute(
         'data-rf-repeated-rows',
         '0'
@@ -534,125 +383,117 @@ test('a page size set before the visit is what every page asks for, at any bound
 
 test('switching Series to Episodes during a request drops the late answer', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const { fixture } = await install(page, baseURL!);
-    await page.goto(`/#/library/${SHOWS}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Series', 0));
-    let release: () => void = () => undefined;
-    const held = new Promise<void>((resolveHold) => {
-        release = resolveHold;
+    const { server } = await openLibrary(page, serve, SERIES);
+    const first = page.locator(CARD).first();
+    await expect(first).toContainText(nameOf('Series', 0));
+    let release!: () => void;
+    const released = new Promise<void>((done) => {
+        release = done;
     });
-    fixture.hold = (query) =>
-        query.get('includeItemTypes') === 'Series' ? held : undefined;
-    await scrollToIndex(page, 1_500, KINDS.Series.total);
+    server.answer({
+        'GET /Items': ({ query }) =>
+            query('includeItemTypes') === 'Series' ? released : undefined
+    });
+    await scrollToIndex(page, 1_500, LONG.Series.total);
     await expect
-        .poll(() => fixture.requests.some((r) => r.startIndex >= 1_000))
+        .poll(() => pagesAsked(server).some(({ start }) => start >= 1_000))
         .toBe(true);
     await page.getByLabel('Show', { exact: true }).selectOption('episodes');
-    await expect(page.locator(CARD).first()).toContainText(name('Episode', 0));
+    await expect(first).toContainText(nameOf('Episode', 0));
     release();
     await quiet(page);
-    await expect(page.locator(CARD).first()).toContainText(name('Episode', 0));
-    await expect(page.locator(CARD).filter({ hasText: 'Series ' })).toHaveCount(
-        0
-    );
+    await expect(first).toContainText(nameOf('Episode', 0));
+    await expect(cardNamed(page, 'Series ')).toHaveCount(0);
     expect(await page.evaluate(() => window.scrollY)).toBeLessThan(800);
 });
 
 test('the opened item removed while away: nearest item focused and announced, no loop', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const { fixture } = await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, KINDS.Movie.openedAt, KINDS.Movie.total);
-    const card = page.locator(`${CARD}[href*="id=${MOVIE.Id}&"]`);
+    const { library, server } = await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, OPENED_AT, TOTAL);
+    const card = openedCard(page);
     await expect(card).toHaveCount(1);
     await card.click();
     await expect(page.locator('#itemDetailPage')).toBeVisible();
     await page.clock.install();
     await page.clock.fastForward('10:00');
-    fixture.removed = 'Movie';
-    fixture.totals.Movie = KINDS.Movie.total - 1;
-    fixture.requests.length = 0;
+    library.removed = 'Movie';
+    library.totals.Movie = TOTAL - 1;
+    server.forget();
     await page.goBack();
     await expect(page.locator(':focus')).toContainText(
-        name('Movie', KINDS.Movie.openedAt + 1)
+        nameOf('Movie', OPENED_AT + 1)
     );
     await expect(page.getByRole('status')).toContainText('no longer here');
     await expect(card).toHaveCount(0);
     await quiet(page);
-    const settled = fixture.requests.length;
-    expect(settled).toBeLessThan(6);
+    const asked = pagesAsked(server).length;
+    expect(asked).toBeLessThan(6);
     await page.waitForTimeout(500);
-    expect(fixture.requests.length).toBe(settled);
+    expect(pagesAsked(server)).toHaveLength(asked);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('status')).toBeEmpty();
 });
 
 test('the library gone from the viewer while away: refusal shown, no loop, no old context', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const { fixture } = await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, KINDS.Movie.openedAt, KINDS.Movie.total);
-    const card = page.locator(`${CARD}[href*="id=${MOVIE.Id}&"]`);
+    const { server } = await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, OPENED_AT, TOTAL);
+    const card = openedCard(page);
     await expect(card).toHaveCount(1);
     await card.click();
     await expect(page.locator('#itemDetailPage')).toBeVisible();
     await page.clock.install();
     await page.clock.fastForward('10:00');
-    fixture.forbidAll = true;
-    fixture.requests.length = 0;
+    server.refuse('GET /Items', 403);
+    server.forget();
     await page.goBack();
     await expect(page.locator(CARD)).toHaveCount(0, { timeout: 15_000 });
     await expect(page.locator(ROOT)).toHaveCount(0);
     await expect(page.getByText('no longer here')).toHaveCount(0);
     // Three attempts at each of the two pages in view, and no more.
-    await expect.poll(() => fixture.requests.length).toBe(6);
+    await expect.poll(() => pagesAsked(server).length).toBe(6);
     await page.waitForTimeout(800);
-    expect(fixture.requests.length).toBe(6);
+    expect(pagesAsked(server)).toHaveLength(6);
 });
 
 test('a target past a shrunken end settles on the last item, no loop', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const { fixture } = await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
-    await scrollToIndex(page, KINDS.Movie.openedAt, KINDS.Movie.total);
-    const card = page.locator(`${CARD}[href*="id=${MOVIE.Id}&"]`);
+    const { library, server } = await openLibrary(page, serve, FILMS);
+    await scrollToIndex(page, OPENED_AT, TOTAL);
+    const card = openedCard(page);
     await expect(card).toHaveCount(1);
     await card.click();
     await expect(page.locator('#itemDetailPage')).toBeVisible();
     await page.clock.install();
     await page.clock.fastForward('10:00');
-    fixture.totals.Movie = 500;
-    fixture.requests.length = 0;
+    library.totals.Movie = 500;
+    server.forget();
     await page.goBack();
-    await expect(page.locator(':focus')).toContainText(name('Movie', 499));
+    await expect(page.locator(':focus')).toContainText(nameOf('Movie', 499));
     await expect(page.getByRole('status')).toContainText('no longer here');
     await quiet(page);
-    const settled = fixture.requests.length;
+    const asked = pagesAsked(server).length;
     await page.waitForTimeout(500);
-    expect(fixture.requests.length).toBe(settled);
+    expect(pagesAsked(server)).toHaveLength(asked);
 });
 
 test('a long scroll leaves a bounded number of pages in the query cache', async ({
     page,
-    baseURL
+    serve
 }) => {
-    await install(page, baseURL!);
-    await page.goto(`/#/library/${MOVIES}`);
-    await expect(page.locator(CARD).first()).toContainText(name('Movie', 0));
+    await openLibrary(page, serve, FILMS);
     let peak = 0;
-    for (let index = 0; index < KINDS.Movie.total; index += 400) {
-        await scrollToIndex(page, index, KINDS.Movie.total);
+    for (let index = 0; index < TOTAL; index += 400) {
+        await scrollToIndex(page, index, TOTAL);
         await page.waitForTimeout(120);
         peak = Math.max(
             peak,

@@ -1,13 +1,6 @@
-/**
- * The whole slice driven with a keyboard and nothing else (#138 §6).
- *
- * No `click()` anywhere below. Every control is reached with Tab, activated with Enter or Space,
- * and every dialog is entered, operated and dismissed without a pointer. A control that can only be
- * reached by mouse fails here rather than in somebody's hands.
- */
-import { expect, test } from '../../support/test';
+/** Managing packs with a keyboard: nothing below clicks. */
+import { expect, test } from '../support/test';
 import {
-    DIST,
     PAGE,
     cardTitles,
     deleteDialog,
@@ -18,8 +11,7 @@ import {
     sel,
     settled
 } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
-import { MANAGER_A, clone } from './support/profiles';
+import { servePacks } from './support/packs';
 
 /** Tab until the focused element matches, or give up after a bounded number of stops. */
 async function tabTo(
@@ -46,14 +38,9 @@ const focusedAttribute = (
 test.describe('keyboard only', () => {
     test('reaches and activates a pack card with Enter', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -74,14 +61,9 @@ test.describe('keyboard only', () => {
 
     test('every visible control has a visible focus indicator', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -110,14 +92,9 @@ test.describe('keyboard only', () => {
 
     test('reorders with the keyboard, and focus follows the pack that moved', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -154,19 +131,14 @@ test.describe('keyboard only', () => {
         await expect(lastDown).toBeDisabled();
         await expect(page.locator(sel('move-up')).first()).toBeDisabled();
 
-        expect(fixture.ledger.writes).toHaveLength(2);
+        expect(server.asked('POST /ContentPacks/Order')).toHaveLength(2);
     });
 
     test('opens, fills and submits the rename dialog with no pointer at all', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -190,19 +162,14 @@ test.describe('keyboard only', () => {
         );
         // Focus was restored to the control that opened the dialog.
         await expect.poll(() => focusedMarker(page)).toBe('detail-rename');
-        expect(fixture.ledger.writes).toHaveLength(1);
+        expect(server.asked('POST /ContentPacks/:pack')).toHaveLength(1);
     });
 
     test('traps focus inside the delete confirmation and restores it on Escape', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -234,22 +201,14 @@ test.describe('keyboard only', () => {
 
     test('the tab order runs down the page, not around it', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 
-        /*
-         * From the create control, the next stops are the first pack's own controls in reading
-         * order — MINUS its move-up, which is disabled at the top of the list and therefore not a
-         * tab stop at all. That omission is the point: the disabled state is real, not painted.
-         */
+        // From the button that creates a pack to the controls of the first one, in reading order. It
+        // cannot move up, so that control is no stop.
         await page.locator(sel('create')).focus();
         const seen: string[] = [];
         for (let stop = 0; stop < 5; stop++) {

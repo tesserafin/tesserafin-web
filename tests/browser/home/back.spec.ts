@@ -1,15 +1,11 @@
-/** Home → real Item Details → browser Back, against the production build. */
-import { resolve } from 'node:path';
+/** Home, an item, and Back to the card it was opened from. */
 import type { Page } from '@playwright/test';
-import { expect, test } from '../../support/test';
-import {
-    MOVIE,
-    SERVER_ID,
-    USER_ID,
-    installFixtureApi
-} from '../support/itemsApi';
 
-const DIST = resolve(__dirname, '../../../dist');
+import { MOVIE, itemAnswers } from '../support/items';
+import { type ServerOptions, list } from '../support/server';
+import { type Serve, expect, test } from '../support/test';
+import { MOVIES, viewAnswers } from '../support/views';
+
 const SHELF = '[data-rf-slot="media-shelf"]';
 const SCROLLER = '.rf-media-shelf__scroller';
 const CARD = '[data-rf-slot="media-card"]';
@@ -17,99 +13,39 @@ const latestShelf = (page: Page) =>
     page.locator(SHELF).filter({
         has: page.getByRole('heading', { name: 'Recently Added in Movies' })
     });
-const list = (Items: unknown[]) => ({
-    Items,
-    TotalRecordCount: Items.length,
-    StartIndex: 0
-});
 
-async function install(
-    page: Page,
-    origin: string,
-    theme: string,
-    layout: string
-) {
-    const ledger = await installFixtureApi(page, origin, DIST);
-    await page.addInitScript(
-        ([user, chosenTheme, chosenLayout]) => {
-            localStorage.setItem(`${user}-appTheme`, chosenTheme);
-            localStorage.setItem('layout', chosenLayout);
-        },
-        [USER_ID, theme, layout]
-    );
-    let items = Array.from({ length: 16 }, (_, index) => ({
+/** A home with three shelves of films. Changing the films changes what the server says next. */
+async function openHome(page: Page, serve: Serve, options: ServerOptions) {
+    const films = Array.from({ length: 16 }, (_, index) => ({
         ...MOVIE,
         Id: index === 10 ? MOVIE.Id : `home-${index}`,
-        Name: `Home movie ${index}`,
-        ImageTags: {},
-        BackdropImageTags: [],
-        UserData: { ...MOVIE.UserData, PlaybackPositionTicks: 0 }
+        Name: `Home movie ${index}`
     }));
-    await page.route('**/*', async (route) => {
-        const path = new URL(route.request().url()).pathname.toLowerCase();
-        // This server-free fixture has no WebSocket transport. Declare its unavailable ticket
-        // endpoint explicitly; do not hide unexpected requests by filtering the ledger.
-        if (
-            path === '/websocket/tickets' &&
-            route.request().method() === 'POST'
-        ) {
-            ledger.requests.push('POST /WebSocket/Tickets');
-            return route.fulfill({
-                status: 503,
-                contentType: 'application/json',
-                body: JSON.stringify({
-                    error: 'WebSocket transport unavailable in this fixture'
-                })
-            });
-        }
-
-        const json = (body: unknown) =>
-            route.fulfill({
-                status: 200,
-                contentType: 'application/json',
-                body: JSON.stringify(body)
-            });
-        if (path === '/userviews')
-            return json(
-                list([
-                    {
-                        Id: 'home-library',
-                        Name: 'Movies',
-                        CollectionType: 'movies',
-                        Type: 'CollectionFolder',
-                        ServerId: SERVER_ID
-                    }
-                ])
-            );
-        if (path === '/items/latest') return json(items);
-        if (path === '/useritems/resume' || path === '/items/resume')
-            return json(list(items.slice(0, 12)));
-        if (path === '/shows/nextup') return json(list(items.slice(0, 12)));
-        return route.fallback();
+    await serve({
+        ...options,
+        answers: [
+            {
+                'GET /Items/Latest': () => films,
+                'GET /UserItems/Resume': () => list(films.slice(0, 12)),
+                'GET /Shows/NextUp': () => list(films.slice(0, 12))
+            },
+            viewAnswers(MOVIES),
+            itemAnswers()
+        ]
     });
-    return {
-        ledger,
-        removeOpened: () => {
-            items = items.filter((item) => item.Id !== MOVIE.Id);
-        }
-    };
+    await page.goto('/#/home');
+    await expect(latestShelf(page).locator(CARD)).toHaveCount(16);
+    return films;
 }
 
 for (const theme of ['official.classic', 'official.glass']) {
-    for (const layout of ['desktop', 'mobile']) {
+    for (const layout of ['desktop', 'mobile'] as const) {
         test(`${theme} ${layout}: Back restores the opened card and both scroll axes`, async ({
             page,
-            baseURL
+            serve
         }) => {
-            await page.setViewportSize(
-                layout === 'mobile'
-                    ? { width: 412, height: 839 }
-                    : { width: 1440, height: 900 }
-            );
-            const fixture = await install(page, baseURL!, theme, layout);
-            await page.goto('/#/home');
+            await openHome(page, serve, { theme, layout });
             const shelf = latestShelf(page);
-            await expect(shelf.locator(CARD)).toHaveCount(16);
             await expect(page.locator('html')).toHaveAttribute(
                 'data-rf-theme',
                 theme
@@ -150,7 +86,6 @@ for (const theme of ['official.classic', 'official.glass']) {
                     page.evaluate((y) => Math.abs(window.scrollY - y), before.y)
                 )
                 .toBeLessThan(3);
-            expect(fixture.ledger.undeclared).toEqual([]);
         });
     }
 }
@@ -158,13 +93,10 @@ for (const theme of ['official.classic', 'official.glass']) {
 for (const theme of ['official.classic', 'official.glass']) {
     test(`${theme}: a removed card falls back in the same shelf after fresh data arrives`, async ({
         page,
-        baseURL
+        serve
     }) => {
-        await page.setViewportSize({ width: 412, height: 839 });
-        const fixture = await install(page, baseURL!, theme, 'mobile');
-        await page.goto('/#/home');
+        const films = await openHome(page, serve, { theme, layout: 'mobile' });
         const shelf = latestShelf(page);
-        await expect(shelf.locator(CARD)).toHaveCount(16);
         await expect(page.locator('html')).toHaveAttribute(
             'data-rf-theme',
             theme
@@ -177,7 +109,7 @@ for (const theme of ['official.classic', 'official.glass']) {
         // Home queries remain fresh for a minute. Advance browser time while AWAY so the
         // real query client refetches on Back; no production query/client is replaced.
         await page.clock.install();
-        fixture.removeOpened();
+        films.splice(10, 1);
         await page.clock.fastForward(61_000);
         await page.goBack();
         await expect(shelf.locator(CARD)).toHaveCount(15);
@@ -185,7 +117,6 @@ for (const theme of ['official.classic', 'official.glass']) {
         await expect(replacement).toBeFocused();
         await expect(replacement).toBeInViewport();
         await expect(card).toHaveCount(0);
-        expect(fixture.ledger.undeclared).toEqual([]);
     });
 }
 
@@ -198,12 +129,10 @@ test.describe('mobile touch activation', () => {
     for (const theme of ['official.classic', 'official.glass']) {
         test(`${theme}: tapping a card also restores it on Back`, async ({
             page,
-            baseURL
+            serve
         }) => {
-            const fixture = await install(page, baseURL!, theme, 'mobile');
-            await page.goto('/#/home');
+            await openHome(page, serve, { theme, layout: 'mobile' });
             const shelf = latestShelf(page);
-            await expect(shelf.locator(CARD)).toHaveCount(16);
             await expect(page.locator('html')).toHaveAttribute(
                 'data-rf-theme',
                 theme
@@ -215,7 +144,6 @@ test.describe('mobile touch activation', () => {
             await page.goBack();
             await expect(card).toBeFocused();
             await expect(card).toBeInViewport();
-            expect(fixture.ledger.undeclared).toEqual([]);
         });
     }
 });

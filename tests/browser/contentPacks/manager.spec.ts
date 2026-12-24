@@ -1,15 +1,6 @@
-/**
- * The manager's whole journey through the Content packs slice, in a real browser, against the real
- * production bundle (#138 §5–§7).
- *
- * The unit suites prove each control in isolation with the mutations stubbed. This proves the
- * journey: drawer to mosaic to detail to a rename that keeps the URL to a delete that leaves it,
- * with every response coming from the transport fixture and nothing about authorization,
- * membership, counts, ordering or artwork decided by the client.
- */
-import { expect, test } from '../../support/test';
+/** What a manager does with packs: creating, renaming, ordering, opening and deleting them. */
+import { expect, test } from '../support/test';
 import {
-    DIST,
     PAGE,
     cardHrefs,
     cardSubtitles,
@@ -27,27 +18,14 @@ import {
     sel,
     settled
 } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
-import { MANAGER_A, clone } from './support/profiles';
-
-const install = (
-    page: Parameters<typeof installFixtureApi>[0],
-    baseURL: string
-) => installFixtureApi(page, baseURL, DIST, clone(MANAGER_A));
+import { servePacks } from './support/packs';
 
 test.describe('desktop manager', () => {
-    /*
-     * Drawer navigation lives in `contentPacks.mobile.spec.ts`, not here. `AppLayout.tsx` computes
-     * `isDrawerAvailable` as `isDrawerPath(...) && Boolean(user) && !isMediumScreen`: on a desktop
-     * viewport there IS no drawer, and a "drawer destination is reachable" assertion at 1440px
-     * would either be vacuous or be asserting against something that is not the drawer.
-     */
-
     test('shows representative artwork, and the placeholder where the server named none', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await install(page, baseURL as string);
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -71,15 +49,15 @@ test.describe('desktop manager', () => {
 
     test('creates a pack, and refuses a duplicate name with the server 409', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await install(page, baseURL as string);
+        const server = await servePacks(serve);
         await openList(page);
         await settled(page);
 
         // The duplicate-name failure first, so the successful create afterwards proves the dialog
         // recovered rather than that it was never in an error state.
-        fixture.profile.faults = { createConflict: true };
+        const accept = server.refuse('POST /ContentPacks', 409);
         await page.locator(sel('create')).click();
         await formName(page).fill('Weeknights');
         await formSubmit(page).click();
@@ -91,7 +69,7 @@ test.describe('desktop manager', () => {
         await expect(formName(page)).toHaveValue('Weeknights');
         expect(await cardTitles(page)).toHaveLength(3);
 
-        fixture.profile.faults = {};
+        accept();
         await formName(page).fill('Sunday mornings');
         await formSubmit(page).click();
 
@@ -105,15 +83,9 @@ test.describe('desktop manager', () => {
                 'Sunday mornings'
             ]);
 
-        // The create sent the trimmed name and the description, and nothing else.
-        // The LAST create, not the first: the rejected duplicate was recorded too, and a `find`
-        // here would assert against the request that failed.
-        const creates = fixture.ledger.writes.filter(
-            (write) => write.path === '/ContentPacks' && write.method === 'POST'
-        );
-        expect(creates).toHaveLength(2);
-        const create = creates[1];
-        expect(create?.body).toEqual({
+        const creations = server.asked('POST /ContentPacks');
+        expect(creations).toHaveLength(2);
+        expect(creations[1].body).toEqual({
             Name: 'Sunday mornings',
             Description: null
         });
@@ -121,9 +93,9 @@ test.describe('desktop manager', () => {
 
     test('renames from the list without touching order, counts or artwork', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await install(page, baseURL as string);
+        const server = await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -147,18 +119,16 @@ test.describe('desktop manager', () => {
         expect(await cardHrefs(page)).toEqual(hrefsBefore);
         expect(await cardSubtitles(page)).toEqual(subtitlesBefore);
 
-        const update = fixture.ledger.writes.find((write) =>
-            write.path.startsWith('/ContentPacks/pack-weeknights')
-        );
-        expect(update?.method).toBe('POST');
-        expect(update?.body).toMatchObject({ Name: 'Weeknight picks' });
+        expect(server.asked('POST /ContentPacks/:pack')[0].body).toMatchObject({
+            Name: 'Weeknight picks'
+        });
     });
 
     test('reorders through explicit controls, sending every id exactly once', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await install(page, baseURL as string);
+        const server = await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -174,14 +144,9 @@ test.describe('desktop manager', () => {
             .poll(() => cardTitles(page))
             .toEqual(['Archive', 'Weeknights', 'Nothing yet']);
 
-        const reorder = fixture.ledger.writes.find(
-            (write) => write.path === '/ContentPacks/Order'
-        );
-        const ids = Array.isArray(reorder?.body)
-            ? (reorder?.body as string[])
-            : ((reorder?.body as { PackIds?: string[] })?.PackIds ?? []);
-        expect(ids).toEqual(['pack-archive', 'pack-weeknights', 'pack-empty']);
-        expect(new Set(ids).size).toBe(3);
+        expect(server.asked('POST /ContentPacks/Order')[0].body).toEqual({
+            PackIds: ['pack-archive', 'pack-weeknights', 'pack-empty']
+        });
 
         // Focus follows the pack that moved, not the position it moved into.
         await expect.poll(() => focusedMarker(page)).toBe('move-down');
@@ -193,9 +158,9 @@ test.describe('desktop manager', () => {
 
     test('opens a mixed-media pack and resolves each family correctly', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await install(page, baseURL as string);
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -214,16 +179,12 @@ test.describe('desktop manager', () => {
 
         expect(await cardTitles(page)).toEqual([
             'Fixture Movie',
-            'Fixture Episode',
+            'Episode 1',
             'Fixture Album',
             'Fixture Book'
         ]);
 
-        /*
-         * ONE aspect for the whole grid, from `presentation.mediaCard.imageAspect`. Artwork and
-         * destination still differ per family, through Home's `mediaCardProps` adapter — which is
-         * the accepted boundary: no third media-family classifier was added to vary the aspect.
-         */
+        // One shape for the whole grid, whatever the kinds of its items.
         const aspects = await page.$$eval(
             `${PAGE} [data-rf-slot="media-card"]`,
             (nodes) =>
@@ -255,9 +216,9 @@ test.describe('desktop manager', () => {
 
     test('renames from the detail route while the URL and the id stay put', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await install(page, baseURL as string);
+        const server = await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -281,11 +242,9 @@ test.describe('desktop manager', () => {
         // The count came from the response, not from a local edit.
         await expect(page.locator(sel('pack-count'))).toContainText('9');
 
-        const update = fixture.ledger.writes.filter((write) =>
-            write.path.startsWith('/ContentPacks/pack-weeknights')
-        );
-        expect(update).toHaveLength(1);
-        expect(update[0].body).toMatchObject({ Name: 'Weeknight picks' });
+        const renames = server.asked('POST /ContentPacks/pack-weeknights');
+        expect(renames).toHaveLength(1);
+        expect(renames[0].body).toMatchObject({ Name: 'Weeknight picks' });
 
         // And the LIST now shows the new name, from the same response.
         await openList(page);
@@ -299,9 +258,9 @@ test.describe('desktop manager', () => {
 
     test('deletes from the detail route: full warning, safe return, no stale cache', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await install(page, baseURL as string);
+        const server = await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -327,7 +286,7 @@ test.describe('desktop manager', () => {
         }
 
         // A failed delete leaves the viewer where they were, with the truth on screen.
-        fixture.profile.faults = { writeStatus: 500 };
+        const accept = server.refuse('DELETE /ContentPacks/:pack', 500);
         await deleteConfirm(page).click();
         await expect(
             deleteDialog(page).locator(sel('delete-error'))
@@ -336,7 +295,7 @@ test.describe('desktop manager', () => {
         await expect(page.locator(sel('pack-name'))).toHaveText('Weeknights');
 
         // The successful one leaves the route, once.
-        fixture.profile.faults = {};
+        accept();
         await deleteConfirm(page).click();
 
         await page.waitForFunction(
@@ -355,25 +314,21 @@ test.describe('desktop manager', () => {
         expect(await cardTitles(page)).toEqual(['Archive', 'Nothing yet']);
 
         // Revisiting the deleted URL shows the server's answer, never the copy that was on screen.
-        const requestsBefore = fixture.ledger.requests.length;
+        server.forget();
         await openPack(page, 'pack-weeknights');
         await settled(page);
         await expect(page.locator(sel('pack-name'))).toHaveCount(0);
         await expect(
             page.locator('[data-rf-slot="state-empty"]')
         ).toBeVisible();
-        expect(
-            fixture.ledger.requests
-                .slice(requestsBefore)
-                .some((entry) => entry === 'GET /ContentPacks/pack-weeknights')
-        ).toBe(true);
+        expect(server.requests).toContain('GET /ContentPacks/pack-weeknights');
     });
 
     test('the former members are still reachable and still playable', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await install(page, baseURL as string);
+        const server = await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -394,14 +349,13 @@ test.describe('desktop manager', () => {
         await expect(
             page.locator('#itemDetailPage [data-detail-action="btnPlay"]')
         ).toBeVisible();
-        expect(fixture.ledger.undeclared).toEqual([]);
     });
 
     test('a dismissed dialog returns focus to the control that opened it', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await install(page, baseURL as string);
+        await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 

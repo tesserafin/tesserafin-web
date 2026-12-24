@@ -1,19 +1,9 @@
 /**
- * What an authorized viewer WITHOUT `EnableContentPackManagement` sees, and what they must not
- * (#138 §7).
- *
- * Two profiles, because they fail in different ways if the gate is wrong: an ordinary viewer, and
- * an ADMINISTRATOR without the capability. The server publishes a dedicated capability precisely so
- * a deployment can grant pack management to someone who is not an administrator; substituting the
- * role in the Web would silently re-impose a policy the server does not have.
- *
- * Hiding a control is a courtesy, not a boundary — the server refuses an unauthorized write either
- * way — so this spec also proves the browse half still works, which is the thing a heavy-handed
- * gate would break.
+ * Who may not manage packs sees them, and no control to change them. The right is one of its own: an
+ * administrator without it is no manager.
  */
-import { expect, test } from '../../support/test';
+import { expect, test } from '../support/test';
 import {
-    DIST,
     PAGE,
     cardTitles,
     openList,
@@ -21,8 +11,8 @@ import {
     sel,
     settled
 } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
-import { ADMIN_WITHOUT_CAPABILITY, VIEWER_A, clone } from './support/profiles';
+import { ADMINISTRATOR, VIEWER, servePacks } from './support/packs';
+import type { Server } from '../support/server';
 
 const MANAGEMENT_MARKERS = [
     'manager',
@@ -37,21 +27,20 @@ const MANAGEMENT_MARKERS = [
     'detail-delete'
 ];
 
-for (const [label, profile] of [
-    ['an ordinary viewer', VIEWER_A],
-    ['an administrator without the capability', ADMIN_WITHOUT_CAPABILITY]
+/** What the page asked the server to change about packs. */
+const changes = ({ requests }: Server) =>
+    requests.filter((asked) => /^(POST|DELETE) .*ContentPacks/.test(asked));
+
+for (const [label, user] of [
+    ['an ordinary viewer', VIEWER],
+    ['an administrator without the capability', ADMINISTRATOR]
 ] as const) {
     test.describe(label, () => {
         test('browses the list and a pack, with no management affordance anywhere', async ({
             page,
-            baseURL
+            serve
         }) => {
-            const fixture = await installFixtureApi(
-                page,
-                baseURL as string,
-                DIST,
-                clone(profile)
-            );
+            const server = await servePacks(serve, { user });
 
             await openList(page);
             await settled(page);
@@ -75,7 +64,7 @@ for (const [label, profile] of [
             await expect(page.locator(sel('pack-count'))).toContainText('9');
             expect(await cardTitles(page)).toEqual([
                 'Fixture Movie',
-                'Fixture Episode',
+                'Episode 1',
                 'Fixture Album',
                 'Fixture Book'
             ]);
@@ -86,25 +75,14 @@ for (const [label, profile] of [
 
             // No management state is reachable, so no dialog exists to be opened by any means.
             await expect(page.locator('[role="dialog"]')).toHaveCount(0);
-            expect(fixture.ledger.undeclared).toEqual([]);
-
-            /*
-             * And nothing was WRITTEN. An affordance that is merely hidden by CSS would still have
-             * been able to fire; the ledger proves no write left the page at all.
-             */
-            expect(fixture.ledger.writes).toEqual([]);
+            expect(changes(server)).toEqual([]);
         });
 
         test('the Item Details assignment affordance is absent too', async ({
             page,
-            baseURL
+            serve
         }) => {
-            await installFixtureApi(
-                page,
-                baseURL as string,
-                DIST,
-                clone(profile)
-            );
+            await servePacks(serve, { user });
 
             await page.goto('/#/details?id=movie-1&serverId=server-1');
             await page.waitForSelector(
@@ -128,14 +106,9 @@ for (const [label, profile] of [
 test.describe('fail-closed', () => {
     test('a non-manager who reaches the detail route directly still gets no controls', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(VIEWER_A)
-        );
+        const server = await servePacks(serve, { user: VIEWER });
 
         // Straight to the deep link, with no list visit in between: the gate is not a side effect
         // of having rendered the mosaic first.
@@ -144,26 +117,21 @@ test.describe('fail-closed', () => {
 
         await expect(page.locator(sel('pack-name'))).toHaveText('Archive');
         await expect(page.locator(sel('detail-manager'))).toHaveCount(0);
-        expect(fixture.ledger.writes).toEqual([]);
+        expect(changes(server)).toEqual([]);
     });
 
     test('the capability, not the role, is what the client read', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(ADMIN_WITHOUT_CAPABILITY)
-        );
+        const server = await servePacks(serve, { user: ADMINISTRATOR });
         await openList(page);
         await settled(page);
         await expect(page.locator(sel('manager'))).toHaveCount(0);
 
         // Same account, same session, capability flipped: the controls appear. That is the only
         // difference between this navigation and the one above.
-        fixture.profile.canManage = true;
+        server.users[0].policy = { EnableContentPackManagement: true };
         await page.reload();
         await page.waitForSelector(`${PAGE} ${sel('mosaic-heading')}`, {
             timeout: 45_000

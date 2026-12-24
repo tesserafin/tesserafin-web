@@ -5,17 +5,15 @@
  */
 import type { Page } from '@playwright/test';
 
-import {
-    administrator,
-    installFixtureApi,
-    MOVIES_VIEW_ID,
-    USER_A
-} from '../support/setupApi';
-import { expect, test } from '../../support/test';
-import { DIST, PACKS_PAGE } from '../wizard/support/harness';
-import { CLASSIC, FROSTED, waitForResolvedTheme } from '../support/theme';
+import { longLibrary } from '../support/library';
+import { packAnswers } from '../support/packs';
+import { VIEWER } from '../support/server';
+import { expect, test } from '../support/test';
+import { THEMES, waitForResolvedTheme } from '../support/theme';
+import { MOVIES } from '../support/views';
+import { PACKS_PAGE } from '../wizard/support/steps';
 
-const PREFERENCES = `/#/mypreferencesdisplay?userId=${USER_A}`;
+const PREFERENCES = `/#/mypreferencesdisplay?userId=${VIEWER.id}`;
 
 const SURFACES: {
     name: string;
@@ -23,7 +21,8 @@ const SURFACES: {
     surface: string;
     /** What has to differ between the two themes, beyond the colours. */
     differs: string[];
-    wizardCompleted?: false;
+    /** Before the first run is over. */
+    ready?: false;
     prepare?: (page: Page) => Promise<void>;
 }[] = [
     {
@@ -31,7 +30,7 @@ const SURFACES: {
         route: '/#/wizard/packs',
         surface: `${PACKS_PAGE} .wizardContent`,
         differs: ['backdropFilter', 'outlineStyle'],
-        wizardCompleted: false
+        ready: false
     },
     {
         name: 'the form of the Display preferences',
@@ -60,7 +59,7 @@ const SURFACES: {
     },
     {
         name: 'a card of a library',
-        route: `/#/library/${MOVIES_VIEW_ID}`,
+        route: `/#/library/${MOVIES.Id}`,
         surface: '[data-rf-slot="library-composition"] .rf-media-card',
         differs: ['boxShadow', 'outlineStyle']
     }
@@ -69,18 +68,17 @@ const SURFACES: {
 for (const surface of SURFACES) {
     test(`Classic and Glass give ${surface.name} two materials`, async ({
         page,
-        baseURL
+        serve
     }) => {
         const materials: Record<string, string>[] = [];
-        for (const theme of [CLASSIC, FROSTED]) {
-            await installFixtureApi(page, baseURL as string, DIST, {
-                signedIn: true,
-                wizardCompleted: surface.wizardCompleted ?? true,
-                users: [administrator()],
-                currentUserId: USER_A,
-                packs: [],
+        for (const theme of THEMES) {
+            await serve({
                 theme,
-                layout: 'desktop'
+                ready: surface.ready,
+                answers: [
+                    ...longLibrary().answers,
+                    packAnswers({ packs: [], memberships: {} })
+                ]
             });
             // A navigation that changes only the hash would not boot the application again.
             await page.goto('about:blank');

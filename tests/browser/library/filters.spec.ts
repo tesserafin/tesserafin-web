@@ -1,130 +1,61 @@
-/** Real production Library route; only the same-origin transport is a fixture. */
-import { resolve } from 'node:path';
-import type { Page } from '@playwright/test';
-import { expect, test } from '../../support/test';
-import {
-    administrator,
-    installFixtureApi,
-    MOVIES_VIEW_ID,
-    USER_A
-} from '../support/setupApi';
+/** The filters of a library: seen, removed and reset, in the page and in its address. */
+import { list } from '../support/server';
+import { expect, test } from '../support/test';
+import { MOVIES, viewAnswers } from '../support/views';
 
-const DIST = resolve(__dirname, '../../../dist');
-const BASE = `/#/library/${MOVIES_VIEW_ID}`;
+const BASE = `/#/library/${MOVIES.Id}`;
 const SUMMARY = '.rf-active-library-filters';
 const CHIP = 'button[data-filter-key]';
 const STATE = '[data-rf-slot="state-empty"]';
 const params =
     'genre=Drama&year=2024&studio=s1,s2&favorite=1&letter=A&sort=DateCreated&order=Descending&density=compact&view=list';
-const list = (Items: unknown[]) => ({
-    Items,
-    TotalRecordCount: Items.length,
-    StartIndex: 0
-});
-async function install(
-    page: Page,
-    origin: string,
-    theme: string,
-    layout: string
-) {
-    const fixture = await installFixtureApi(page, origin, DIST, {
-        signedIn: true,
-        wizardCompleted: true,
-        users: [administrator()],
-        currentUserId: USER_A,
-        packs: [],
-        theme,
-        layout: layout as 'desktop' | 'mobile'
-    });
-    const requests: Record<string, string>[] = [];
-    await page.route('**/*', async (route) => {
-        const url = new URL(route.request().url());
-        const path = url.pathname.toLowerCase();
-        if (
-            path === '/websocket/tickets' &&
-            route.request().method() === 'POST'
-        )
-            return route.fulfill({
-                status: 503,
-                contentType: 'application/json',
-                body: JSON.stringify({
-                    error: 'WebSocket transport unavailable in this fixture'
-                })
-            });
-        if (route.request().method() !== 'GET') return route.fallback();
-        const json = (data: unknown) =>
-            route.fulfill({
-                status: 200,
-                contentType: 'application/json',
-                body: JSON.stringify(data)
-            });
-        if (path === '/items/filters')
-            return json({ Genres: ['Drama', 'Comedy'], Years: [2024, 2026] });
-        if (path === '/studios')
-            return json(
-                list([
-                    { Id: 's1', Name: 'A24' },
-                    { Id: 's2', Name: 'Studio Two' }
-                ])
-            );
-        if (
-            path === '/items' &&
-            url.searchParams.get('parentId') === MOVIES_VIEW_ID
-        ) {
-            // The grid sends tie-breakers after the chosen sort; the first is the viewer's.
-            const query = {
-                ...Object.fromEntries(url.searchParams),
-                sortBy: url.searchParams.get('sortBy') ?? ''
-            };
-            requests.push(query);
-            // An intentionally empty filtered result, and a populated unfiltered result. The
-            // fixture does not evaluate authorization, sorting or the server's filter engine.
-            const filtered = [
-                'genres',
-                'years',
-                'studioIds',
-                'isFavorite',
-                'nameStartsWith',
-                'nameLessThan'
-            ].some((key) => url.searchParams.has(key));
-            return json(
-                list(
-                    filtered
-                        ? []
-                        : [
-                              {
-                                  Id: 'visible-movie',
-                                  Name: 'A visible movie',
-                                  Type: 'Movie',
-                                  ServerId: 'server-1',
-                                  ProductionYear: 2026
-                              }
-                          ]
-                )
-            );
-        }
-        return route.fallback();
-    });
-    return { fixture, requests };
-}
+const FILTERS = [
+    'genres',
+    'years',
+    'studioIds',
+    'isFavorite',
+    'nameStartsWith',
+    'nameLessThan'
+];
 
 for (const theme of ['official.classic', 'official.glass']) {
-    for (const layout of ['desktop', 'mobile']) {
+    for (const layout of ['desktop', 'mobile'] as const) {
         test(`${theme} ${layout}: inspect, remove and reset filters without losing display choices`, async ({
             page,
-            baseURL
+            serve
         }) => {
-            await page.setViewportSize(
-                layout === 'mobile'
-                    ? { width: 390, height: 844 }
-                    : { width: 1440, height: 900 }
-            );
-            const { fixture, requests } = await install(
-                page,
-                baseURL!,
+            const server = await serve({
                 theme,
-                layout
-            );
+                layout,
+                answers: [
+                    {
+                        // Nothing passes a filter, and one film is there without any.
+                        'GET /Items': ({ query }) =>
+                            list(
+                                FILTERS.some((name) => query(name))
+                                    ? []
+                                    : [
+                                          {
+                                              Id: 'movie-1',
+                                              Name: 'A movie',
+                                              Type: 'Movie'
+                                          }
+                                      ]
+                            ),
+                        'GET /Items/Filters': {
+                            Genres: ['Drama', 'Comedy'],
+                            Years: [2024, 2026]
+                        },
+                        'GET /Studios': list([
+                            { Id: 's1', Name: 'A24' },
+                            { Id: 's2', Name: 'Studio Two' }
+                        ])
+                    },
+                    viewAnswers(MOVIES)
+                ]
+            });
+            const asked = (name: string) =>
+                server.asked('GET /Items').at(-1)?.query(name);
             await page.goto(`${BASE}?${params}`);
             await expect(page.locator('html')).toHaveAttribute(
                 'data-rf-theme',
@@ -149,7 +80,7 @@ for (const theme of ['official.classic', 'official.glass']) {
             await expect
                 .poll(() => new URL(page.url()).hash)
                 .toContain('studio=s2');
-            await expect.poll(() => requests.at(-1)?.studioIds).toBe('s2');
+            await expect.poll(() => asked('studioIds')).toBe('s2');
             // Reset through the empty-state action, not by manipulating the URL.
             await page
                 .locator(STATE)
@@ -168,18 +99,12 @@ for (const theme of ['official.classic', 'official.glass']) {
                 density: 'compact',
                 view: 'list'
             });
+            // The grid sends tie-breakers after the chosen order.
             await expect
-                .poll(() => requests.at(-1)?.sortBy)
-                .toBe('DateCreated');
-            for (const key of [
-                'genres',
-                'years',
-                'studioIds',
-                'isFavorite',
-                'nameStartsWith',
-                'nameLessThan'
-            ])
-                expect(requests.at(-1)).not.toHaveProperty(key);
+                .poll(() => asked('sortBy'))
+                .toMatch(/^DateCreated(,|$)/);
+            for (const name of FILTERS)
+                expect(asked(name), name).toBeUndefined();
             const fallback = page
                 .locator(
                     theme === 'official.glass'
@@ -206,7 +131,6 @@ for (const theme of ['official.classic', 'official.glass']) {
             await expect(
                 page.locator('[data-rf-slot="media-card"]')
             ).toHaveCount(1);
-            expect(fixture.ledger.undeclared).toEqual([]);
             const geometry = await page.evaluate(() => ({
                 width: window.innerWidth,
                 document: document.documentElement.scrollWidth

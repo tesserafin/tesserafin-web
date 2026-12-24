@@ -1,14 +1,6 @@
-/**
- * The same production bundle at a narrow mobile viewport (#138 §6).
- *
- * Runs in the `mobile` project (`devices['Pixel 7']`), which is also where the DRAWER lives:
- * `AppLayout.tsx` computes `isDrawerAvailable` as `isDrawerPath(...) && Boolean(user) &&
- * !isMediumScreen`, so a desktop viewport has no drawer at all and a "drawer destination is
- * reachable" assertion at 1440px would be asserting against something else.
- */
-import { expect, test } from '../../support/test';
+/** The content packs on a phone, whose navigation is a drawer. */
+import { expect, test } from '../support/test';
 import {
-    DIST,
     PAGE,
     cardTitles,
     formDialog,
@@ -17,8 +9,7 @@ import {
     sel,
     settled
 } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
-import { MANAGER_A, clone } from './support/profiles';
+import { servePacks } from './support/packs';
 
 /** WCAG 2.5.5 asks for 44x44; 40 is the smallest MUI/Material target and the honest floor here. */
 const MIN_TARGET = 40;
@@ -26,14 +17,9 @@ const MIN_TARGET = 40;
 test.describe('mobile', () => {
     test('reaches Content packs through the drawer', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
 
         await page.goto('/#/home');
         // The hamburger exists only where the drawer does, so finding it is itself the assertion
@@ -55,28 +41,13 @@ test.describe('mobile', () => {
             'Archive',
             'Nothing yet'
         ]);
-        /*
-         * Scoped to this slice on purpose. The journey starts on the legacy home screen, which
-         * asks the fixture for endpoints that have nothing to do with content packs and that this
-         * fixture has no reason to declare. What must be empty is the content-pack half.
-         */
-        expect(
-            fixture.ledger.undeclared.filter((entry) =>
-                entry.includes('ContentPacks')
-            )
-        ).toEqual([]);
     });
 
     test('nothing is clipped horizontally on either route', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
 
         for (const open of [
             () => openList(page),
@@ -117,14 +88,9 @@ test.describe('mobile', () => {
 
     test('every management control is a usable touch target', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 
@@ -152,14 +118,9 @@ test.describe('mobile', () => {
 
     test('the manager dialogs are operable at this width', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -185,15 +146,10 @@ test.describe('mobile', () => {
 
     test('reduced motion is honoured without breaking the surface', async ({
         page,
-        baseURL
+        serve
     }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
         await openList(page);
         await settled(page);
 

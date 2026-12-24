@@ -4,8 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * The browser suites that need no Tesserafin server: `npm run build:production`, then
- * `npm run test:browser`. `serve.mjs` serves everything from one origin; where a page needs the API,
- * its spec answers in the place of the server (`support/*Api.ts`).
+ * `npm run test:browser`. `serve.mjs` serves everything from one origin; `support/server.ts` answers
+ * where a page needs the API.
  */
 const PORT = Number(process.env.BROWSER_SUITE_PORT || 4320);
 const BASE_URL = `http://127.0.0.1:${PORT}`;

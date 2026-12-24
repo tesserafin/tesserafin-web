@@ -1,13 +1,6 @@
-/**
- * Every state either route can be in that is not "here are the packs" (#138 §5, §6).
- *
- * Loading, empty, failed-and-retried, 404, missing artwork, a failed write, and the stale-response
- * race between two pack ids. Each is a distinct thing the viewer is being told, and the bug this
- * spec exists to catch is being told two of them at once.
- */
-import { expect, test } from '../../support/test';
+/** What the content packs show while they load, when there are none, and when something fails. */
+import { expect, test } from '../support/test';
 import {
-    DIST,
     PAGE,
     cardTitles,
     openList,
@@ -15,22 +8,16 @@ import {
     sel,
     settled
 } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
-import { MANAGER_A, MANAGER_EMPTY, clone } from './support/profiles';
+import { quiet } from '../support/quiet';
+import { noPacks, servePacks } from './support/packs';
 
 test.describe('the list', () => {
     test('shows a loading state until the server answers', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const profile = clone(MANAGER_A);
-        profile.faults = { holdList: true };
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            profile
-        );
+        const server = await servePacks(serve);
+        const release = server.hold('GET /ContentPacks');
 
         await openList(page);
         await expect(
@@ -40,21 +27,16 @@ test.describe('the list', () => {
             page.locator(`${PAGE} [data-rf-slot="media-card"]`)
         ).toHaveCount(0);
 
-        fixture.releaseList();
+        release();
         await settled(page);
         expect(await cardTitles(page)).toHaveLength(3);
     });
 
     test('says so when there are no packs, and still offers the manager a way to make one', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_EMPTY)
-        );
+        await servePacks(serve, { packs: noPacks() });
 
         await openList(page);
         await settled(page);
@@ -71,18 +53,12 @@ test.describe('the list', () => {
         await expect(page.locator(sel('mosaic-heading'))).toBeVisible();
     });
 
-    test('offers a retry after a transport failure, and recovers', async ({
+    test('offers a retry after a failure, and recovers', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const profile = clone(MANAGER_A);
-        profile.faults = { listStatus: 500 };
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            profile
-        );
+        const server = await servePacks(serve);
+        const repair = server.refuse('GET /ContentPacks', 500);
 
         await openList(page);
         await settled(page);
@@ -90,7 +66,7 @@ test.describe('the list', () => {
         const error = page.locator('[data-rf-slot="state-error"]');
         await expect(error).toBeVisible();
 
-        fixture.profile.faults = {};
+        repair();
         await error.locator('button').click();
 
         await expect.poll(() => cardTitles(page)).toHaveLength(3);
@@ -101,14 +77,9 @@ test.describe('the list', () => {
 test.describe('one pack', () => {
     test('an empty pack says so without suggesting anything is hidden', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
 
         await openPack(page, 'pack-empty');
         await settled(page);
@@ -122,16 +93,10 @@ test.describe('one pack', () => {
 
     test('offers a retry after an items failure, and recovers', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const profile = clone(MANAGER_A);
-        profile.faults = { itemsStatus: 500 };
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            profile
-        );
+        const server = await servePacks(serve);
+        const repair = server.refuse('GET /ContentPacks/:pack/Items', 500);
 
         await openPack(page, 'pack-weeknights');
         await settled(page);
@@ -141,21 +106,16 @@ test.describe('one pack', () => {
         const error = page.locator('[data-rf-slot="state-error"]');
         await expect(error).toBeVisible();
 
-        fixture.profile.faults = {};
+        repair();
         await error.locator('button').click();
         await expect.poll(() => cardTitles(page)).toHaveLength(4);
     });
 
     test('a 404 says the pack is unavailable and offers no retry', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
 
         await openPack(page, 'pack-that-does-not-exist');
         await settled(page);
@@ -172,14 +132,9 @@ test.describe('one pack', () => {
 
     test('a card whose item has no artwork shows the placeholder', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
 
         await openPack(page, 'pack-archive');
         await settled(page);
@@ -196,19 +151,14 @@ test.describe('one pack', () => {
 
     test('a rename that fails leaves the dialog open and the heading unchanged', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
 
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
-        fixture.profile.faults = { writeStatus: 500 };
+        server.refuse('POST /ContentPacks/:pack', 500);
         await page.locator(sel('detail-rename')).click();
         await page
             .locator('[role="dialog"] input[name="contentPackName"]')
@@ -224,16 +174,11 @@ test.describe('one pack', () => {
 
     test('navigating rapidly between two packs never shows the wrong one', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const profile = clone(MANAGER_A);
-        /*
-         * The first pack's detail answers SLOWLY and the second quickly, so the responses arrive
-         * out of order. A route that keyed its state on "the last response" rather than on the
-         * pack it is showing would paint `Weeknights` over `Archive` here.
-         */
-        profile.faults = { detailDelayMs: { 'pack-weeknights': 2500 } };
-        await installFixtureApi(page, baseURL as string, DIST, profile);
+        const server = await servePacks(serve);
+        // The first pack's answer arrives after the second one's.
+        const release = server.hold('GET /ContentPacks/pack-weeknights');
 
         await page.goto('/#/contentpacks/pack-weeknights');
         await page.waitForSelector(PAGE, { timeout: 45_000 });
@@ -245,8 +190,8 @@ test.describe('one pack', () => {
         await expect(page.locator(sel('pack-name'))).toHaveText('Archive');
         await expect(page.locator(sel('pack-count'))).toContainText('1');
 
-        // Wait past the slow response and check again: it must not land on this route.
-        await page.waitForTimeout(4000);
+        release();
+        await quiet(page);
         await expect(page.locator(sel('pack-name'))).toHaveText('Archive');
         await expect(page.locator(sel('pack-count'))).toContainText('1');
         expect(await cardTitles(page)).toEqual([

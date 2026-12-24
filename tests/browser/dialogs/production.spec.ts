@@ -1,75 +1,35 @@
-/** Unmodified production application, real router/input/history; only API transport is a fixture. */
-import { resolve } from 'node:path';
-import type { Page } from '@playwright/test';
-import { expect, test } from '../../support/test';
-import { installFixtureApi, SERVER_ID, USER_ID } from '../support/itemsApi';
-const DIST = resolve(__dirname, '../../../dist');
-const MORE = '[data-detail-action="btnMoreCommands"]';
-const MENU = '.dialog.actionSheet.opened';
-test.beforeAll(async ({ browser, browserName }) => {
-    console.log(
-        `[dialog-focus production] ${browserName} ${browser.version()}`
-    );
-});
-async function install(
-    page: Page,
-    origin: string,
-    theme: string,
-    layout: string
-) {
-    const ledger = await installFixtureApi(page, origin, DIST);
-    await page.addInitScript(
-        ([user, selectedTheme, selectedLayout]) => {
-            localStorage.setItem(`${user}-appTheme`, selectedTheme);
-            localStorage.setItem('layout', selectedLayout);
-        },
-        [USER_ID, theme, layout]
-    );
-    await page.route('**/WebSocket/Tickets', (route) =>
-        route.fulfill({
-            status: 503,
-            contentType: 'application/json',
-            body: '{"error":"Fixture has no WebSocket transport"}'
-        })
-    );
-    return ledger;
-}
-for (const theme of ['official.classic', 'official.glass']) {
-    for (const layout of ['desktop', 'mobile', 'tv']) {
-        test(`${theme} ${layout}: Escape and browser Back restore the real More button`, async ({
+/** A menu of the production build gives the focus back to its button, however it is closed. */
+import { MOVIE, itemAnswers } from '../support/items';
+import { SERVER_ID } from '../support/server';
+import { expect, test } from '../support/test';
+import { THEMES, waitForResolvedTheme } from '../support/theme';
+
+for (const theme of THEMES)
+    for (const layout of ['desktop', 'mobile', 'tv'] as const)
+        test(`${theme} ${layout}: Escape and browser Back give the focus back to More`, async ({
             page,
-            baseURL
+            serve
         }) => {
-            await page.setViewportSize(
-                layout === 'mobile'
-                    ? { width: 390, height: 844 }
-                    : { width: 1440, height: 900 }
-            );
-            const ledger = await install(page, baseURL!, theme, layout);
-            await page.goto(`/#/details?id=movie-1&serverId=${SERVER_ID}`);
-            await expect(page.locator('html')).toHaveAttribute(
-                'data-rf-theme',
-                theme
-            );
-            const more = page.locator(MORE);
-            await expect(more).toBeVisible();
-            for (const closeWith of ['Escape', 'browserBack']) {
-                await more.focus();
-                await page.keyboard.press('Enter');
-                const menu = page.locator(MENU);
+            await serve({ theme, layout, answers: [itemAnswers()] });
+            await page.goto(`/#/details?id=${MOVIE.Id}&serverId=${SERVER_ID}`);
+            await waitForResolvedTheme(page, theme);
+            const more = page.locator('[data-detail-action="btnMoreCommands"]');
+            const menu = page.locator('.dialog.actionSheet.opened');
+
+            for (const close of [
+                () => page.keyboard.press('Escape'),
+                () => page.goBack()
+            ]) {
+                await more.press('Enter');
                 await expect(menu).toBeVisible();
-                // Desktop sheets intentionally do not autofocus. Focus an actual menu row
-                // before dismissal to prove removal would otherwise leave body focused.
+                // A menu does not take the focus on a desktop. With the focus in it, closing it would
+                // leave the focus on the body.
                 const row = menu.locator('.actionSheetMenuItem').first();
                 await row.focus();
                 await expect(row).toBeFocused();
-                if (closeWith === 'Escape') await page.keyboard.press('Escape');
-                else await page.goBack();
+                await close();
                 await expect(menu).toHaveCount(0);
                 await expect(more).toBeFocused();
                 await expect(page.locator('#itemDetailPage')).toBeVisible();
             }
-            expect(ledger.undeclared).toEqual([]);
         });
-    }
-}

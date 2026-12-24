@@ -1,15 +1,8 @@
-/**
- * The Item Details assignment affordance, in the real bundle (#138 §8).
- *
- * The dialog is behind its own `lazy()` inside `DetailActionBar`, so opening it is also the proof
- * that `ContentPacksApi` is NOT in the `item-details` chunk: the module is fetched when the button
- * is pressed, not when the route is opened.
- */
-import { expect, test } from '../../support/test';
-import { DIST, sel } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
+/** Putting an item in packs and taking it out, from its own page. */
+import { expect, test } from '../support/test';
+import { sel } from './support/harness';
 import { quiet } from '../support/quiet';
-import { MANAGER_A, clone } from './support/profiles';
+import { servePacks } from './support/packs';
 
 const DETAIL = '#itemDetailPage';
 const BUTTON = `${DETAIL} [data-detail-action="btnContentPacks"]`;
@@ -31,21 +24,15 @@ async function openItem(page: import('@playwright/test').Page, id: string) {
 test.describe('Item Details assignment', () => {
     test('assigns one item to two packs, repeats an add, and removes one membership', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
 
         await openItem(page, 'movie-1');
         await page.locator(BUTTON).click();
         await page.waitForSelector(DIALOG, { timeout: 45_000 });
 
-        // Every pack this user may see, with the current membership marked. `movie-1` starts in
-        // `pack-weeknights` only — that is the fixture's authored answer, not something derived.
+        // Every pack this user sees, with those of the movie checked.
         await expect(page.locator(sel('assign-item'))).toHaveCount(3);
         await expect(page.locator(toggleFor('pack-weeknights'))).toBeChecked();
         await expect(page.locator(toggleFor('pack-archive'))).not.toBeChecked();
@@ -71,37 +58,30 @@ test.describe('Item Details assignment', () => {
         ).not.toBeChecked();
         await expect(page.locator(toggleFor('pack-archive'))).toBeChecked();
 
-        // Every write named exactly one (pack, item) pair. Nothing sent a membership SET.
-        const membershipWrites = fixture.ledger.writes.filter((write) =>
-            /^\/ContentPacks\/[^/]+\/Items\/[^/]+$/.test(write.path)
-        );
+        // Each change is one pack and one item, never a whole list.
         expect(
-            membershipWrites.map((write) => `${write.method} ${write.path}`)
+            server.requests.filter((asked) =>
+                /^(POST|DELETE) \/ContentPacks/.test(asked)
+            )
         ).toEqual([
             'POST /ContentPacks/pack-archive/Items/movie-1',
             'DELETE /ContentPacks/pack-archive/Items/movie-1',
             'POST /ContentPacks/pack-archive/Items/movie-1',
             'DELETE /ContentPacks/pack-weeknights/Items/movie-1'
         ]);
-        expect(fixture.ledger.undeclared).toEqual([]);
     });
 
     test('surfaces an API failure and leaves the membership as the server left it', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
 
         await openItem(page, 'movie-1');
         await page.locator(BUTTON).click();
         await page.waitForSelector(DIALOG, { timeout: 45_000 });
 
-        fixture.profile.faults = { writeStatus: 500 };
+        server.refuse('POST /ContentPacks/:pack/Items/:item', 500);
         await page.locator(toggleFor('pack-archive')).click();
 
         await expect(page.locator(sel('assign-error'))).toBeVisible();
@@ -112,32 +92,15 @@ test.describe('Item Details assignment', () => {
 
     test('a pending write blocks a second activation of the same control', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
 
         await openItem(page, 'movie-1');
         await page.locator(BUTTON).click();
         await page.waitForSelector(DIALOG, { timeout: 45_000 });
 
-        // Hold the write open, so the pending state is observable rather than a race.
-        let release = () => {};
-        const gate = new Promise<void>((resolve) => {
-            release = resolve;
-        });
-        await page.route(
-            '**/ContentPacks/pack-archive/Items/movie-1',
-            async (route) => {
-                await gate;
-                await route.fulfill({ status: 204, body: '' });
-            }
-        );
-
+        const release = server.hold('POST /ContentPacks/:pack/Items/:item');
         await page.locator(toggleFor('pack-archive')).click();
 
         // Every toggle is disabled while a write is in flight, and the pending state is announced.
@@ -147,19 +110,13 @@ test.describe('Item Details assignment', () => {
 
         release();
         await expect(page.locator(toggleFor('pack-archive'))).toBeEnabled();
-        expect(fixture.ledger.undeclared).toEqual([]);
     });
 
     test('closing returns focus to the control that opened it', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        await servePacks(serve);
 
         await openItem(page, 'movie-1');
         await page.locator(BUTTON).click();
@@ -178,33 +135,22 @@ test.describe('Item Details assignment', () => {
 
     test('the dialog issues no request while it is closed', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            clone(MANAGER_A)
-        );
+        const server = await servePacks(serve);
 
         await openItem(page, 'movie-1');
         // The route is fully rendered and the affordance is on screen, but not activated.
         await expect(page.locator(BUTTON)).toBeVisible();
         await quiet(page);
 
-        expect(
-            fixture.ledger.requests.filter((entry) =>
-                entry.includes('ContentPacks')
-            )
-        ).toEqual([]);
+        expect(server.requests.join()).not.toContain('ContentPacks');
 
         await page.locator(BUTTON).click();
         await page.waitForSelector(DIALOG, { timeout: 45_000 });
 
         // Both reads happen only now: the packs list and this item's membership.
-        expect(fixture.ledger.requests).toContain('GET /ContentPacks');
-        expect(fixture.ledger.requests).toContain(
-            'GET /Items/movie-1/ContentPacks'
-        );
+        expect(server.requests).toContain('GET /ContentPacks');
+        expect(server.requests).toContain('GET /Items/movie-1/ContentPacks');
     });
 });

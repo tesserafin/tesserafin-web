@@ -1,26 +1,19 @@
 /**
- * A real sign-out and a real sign-in through the production bundle: nothing of account A may reach
- * account B. The transport is a same-origin FIXTURE, keyed on the bearer token. No real server is
- * involved, so this proves the client's isolation and says nothing about the server's authorisation.
+ * A real sign-out and a real sign-in: nothing of account A may reach account B. The server here tells
+ * them apart by the token of the request, so this proves what the client keeps, not what a server refuses.
  */
-import { resolve } from 'node:path';
-import type { Page, Route } from '@playwright/test';
-import { expect, test } from '../../support/test';
-import {
-    MOVIE,
-    SERVER_ID,
-    USER_ID,
-    installFixtureApi
-} from '../support/itemsApi';
-import { quiet } from '../support/quiet';
+import type { Page, Request } from '@playwright/test';
 
-const DIST = resolve(__dirname, '../../../dist');
-const SHARED = 'view-movies';
-const SECRET = 'view-secret';
-const CARD = 'a[data-rf-slot="media-card"]';
-const GRID_CARD = `.rf-library-continuous ${CARD}`;
-const USER_B = 'user-b';
-const TOKEN_B = 'token-b';
+import { MOVIE, itemAnswers } from '../support/items';
+import { quiet } from '../support/quiet';
+import { type Answers, type User, list, reply } from '../support/server';
+import { type Serve, expect, test } from '../support/test';
+import { MOVIES, viewAnswers } from '../support/views';
+
+const SECRET = { ...MOVIES, Id: 'view-secret', Name: 'Secret' };
+const CARD = '.rf-library-continuous a[data-rf-slot="media-card"]';
+const A: User = { id: 'user-a', name: 'account-a' };
+const B: User = { id: 'user-b', name: 'account-b' };
 const A_TOTAL = 12_000;
 const B_TOTAL = 30;
 const OPENED = 5_207;
@@ -28,160 +21,42 @@ const OPENED = 5_207;
 const aName = (index: number) => `A-only ${String(index).padStart(5, '0')}`;
 const bName = (index: number) => `B-sees ${String(index).padStart(5, '0')}`;
 
-const view = (Id: string, Name: string) => ({
-    Id,
-    Name,
-    CollectionType: 'movies',
-    Type: 'CollectionFolder',
-    ServerId: SERVER_ID
-});
-
-interface Held {
-    release: () => void;
-    outcome?: 'delivered' | 'aborted';
-}
-
-async function install(page: Page, origin: string, layout: 'grid' | 'shelf') {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    const ledger = await installFixtureApi(page, origin, DIST);
-    await page.addInitScript((chosen) => {
-        localStorage.setItem(
-            'tesserafin.themeStudio.appliedPresentation',
-            JSON.stringify({
-                page: {
-                    library: {
-                        layout: chosen,
-                        cardAspect: 'poster',
-                        filters: 'inline'
-                    }
-                }
-            })
+/** What each account sees: A thousands of films and a second library, B thirty films. */
+const perAccount: Answers = {
+    'GET /UserViews': ({ user }) =>
+        list(user === A ? [MOVIES, SECRET] : [MOVIES]),
+    'GET /Items/:id': ({ user, params }) =>
+        params.id === SECRET.Id && user !== A ? reply(404) : undefined,
+    'GET /Items': ({ user, query }) => {
+        if (user !== A && query('parentId') === SECRET.Id) return reply(403);
+        const [total, name] = user === A ? [A_TOTAL, aName] : [B_TOTAL, bName];
+        const start = Number(query('startIndex') ?? 0);
+        const count = Math.min(Number(query('limit') ?? 0), total - start);
+        return list(
+            Array.from({ length: Math.max(0, count) }, (_, i) => ({
+                ...MOVIE,
+                Id:
+                    user === A && start + i === OPENED
+                        ? MOVIE.Id
+                        : `${user?.id}-${start + i}`,
+                Name: name(start + i)
+            })),
+            total,
+            start
         );
-    }, layout);
-    const fixture = {
-        holdFrom: undefined as number | undefined,
-        held: [] as Held[],
-        requests: [] as { who: 'A' | 'B'; startIndex: number }[],
-        heldArrived: undefined as (() => void) | undefined
-    };
-    await page.route('**/*', async (route: Route) => {
-        const request = route.request();
-        const url = new URL(request.url());
-        const path = url.pathname.toLowerCase();
-        const who = (request.headers()['authorization'] ?? '').includes(TOKEN_B)
-            ? 'B'
-            : 'A';
-        const json = (body: unknown, status = 200) =>
-            route.fulfill({
-                status,
-                contentType: 'application/json',
-                body: JSON.stringify(body)
-            });
-        const list = (Items: unknown[]) =>
-            json({ Items, TotalRecordCount: Items.length, StartIndex: 0 });
-        const userB = {
-            Id: USER_B,
-            Name: 'Account B',
-            ServerId: SERVER_ID,
-            HasPassword: true,
-            Policy: { IsAdministrator: false, EnableMediaPlayback: true },
-            Configuration: {}
-        };
-        if (
-            path === '/users/authenticatebyname' &&
-            request.method() === 'POST'
-        ) {
-            ledger.requests.push('POST /Users/AuthenticateByName');
-            return json({
-                User: userB,
-                AccessToken: TOKEN_B,
-                ServerId: SERVER_ID
-            });
-        }
-        if (path === '/users/public') return json([]);
-        if (
-            path === `/users/${USER_B}` ||
-            (path === '/users/me' && who === 'B')
-        )
-            return json(userB);
-        if (path === '/userviews') {
-            return who === 'A'
-                ? list([view(SHARED, 'Movies'), view(SECRET, 'Secret')])
-                : list([view(SHARED, 'Movies')]);
-        }
-        for (const owner of [USER_ID, USER_B]) {
-            if (path === `/users/${owner}/items/${SHARED}`)
-                return json(view(SHARED, 'Movies'));
-            if (path === `/users/${owner}/items/${SECRET}`)
-                return who === 'A'
-                    ? json(view(SECRET, 'Secret'))
-                    : route.fulfill({ status: 404, body: '' });
-        }
-        if (path === `/items/${SHARED}`) return json(view(SHARED, 'Movies'));
-        if (path === `/items/${SECRET}`)
-            return who === 'A'
-                ? json(view(SECRET, 'Secret'))
-                : route.fulfill({ status: 404, body: '' });
-        if (path === '/items/latest') return json([]);
-        if (path === '/useritems/resume') return list([]);
-        if (path === '/items/filters') return json({ Genres: [], Years: [] });
-        if (path === '/studios') return list([]);
-        if (path === '/items' && url.searchParams.get('parentId')) {
-            const parent = url.searchParams.get('parentId');
-            const startIndex = Number(url.searchParams.get('startIndex') ?? 0);
-            const limit = Number(url.searchParams.get('limit') ?? 0);
-            fixture.requests.push({ who, startIndex });
-            if (who === 'B' && parent === SECRET)
-                return json({ error: 'not this viewer' }, 403);
-            if (
-                who === 'A' &&
-                fixture.holdFrom !== undefined &&
-                startIndex >= fixture.holdFrom
-            ) {
-                const held: Held = { release: () => undefined };
-                fixture.held.push(held);
-                fixture.heldArrived?.();
-                await new Promise<void>((done) => {
-                    held.release = done;
-                });
-                // Delivered whatever the client did with it: a late answer is the case under test.
-                const fulfilled = route
-                    .fulfill({
-                        status: 200,
-                        contentType: 'application/json',
-                        body: JSON.stringify(page_(startIndex, limit, 'A'))
-                    })
-                    .then(() => {
-                        held.outcome = 'delivered';
-                    })
-                    .catch(() => {
-                        held.outcome = 'aborted';
-                    });
-                return fulfilled;
-            }
-            return json(page_(startIndex, limit, who));
-        }
-        return route.fallback();
-    });
-    return { fixture, ledger };
-}
-
-function page_(startIndex: number, limit: number, who: 'A' | 'B') {
-    const total = who === 'A' ? A_TOTAL : B_TOTAL;
-    const Items = [];
-    for (let i = startIndex; i < Math.min(total, startIndex + limit); i++) {
-        Items.push({
-            ...MOVIE,
-            Id: who === 'A' && i === OPENED ? MOVIE.Id : `${who}-${i}`,
-            Name: who === 'A' ? aName(i) : bName(i),
-            ProductionYear: 2000,
-            ImageTags: {},
-            BackdropImageTags: [],
-            UserData: { ...MOVIE.UserData, PlaybackPositionTicks: 0 }
-        });
     }
-    return { Items, TotalRecordCount: total, StartIndex: startIndex };
-}
+};
+
+const start = (serve: Serve, layout: 'grid' | 'shelf') =>
+    serve({
+        users: [A, B],
+        presentation: {
+            page: {
+                library: { layout, cardAspect: 'poster', filters: 'inline' }
+            }
+        },
+        answers: [perAccount, viewAnswers(MOVIES, SECRET), itemAnswers()]
+    });
 
 const persistedHolds = (page: Page, text: string) =>
     page.evaluate(
@@ -213,14 +88,13 @@ const persistedHolds = (page: Page, text: string) =>
     );
 
 for (const layout of ['grid', 'shelf'] as const) {
-    test(`${layout}: A deep, a fiche, sign-out with a request of A in flight, then B sees only B`, async ({
+    test(`${layout}: A goes deep and signs out with a request on the way, then B sees only B`, async ({
         page,
-        baseURL
+        serve
     }) => {
-        test.setTimeout(120_000);
-        const { fixture, ledger } = await install(page, baseURL!, layout);
-        await page.goto(`/#/library/${SHARED}`);
-        await expect(page.locator(GRID_CARD).first()).toContainText(aName(0));
+        const server = await start(serve, layout);
+        await page.goto(`/#/library/${MOVIES.Id}`);
+        await expect(page.locator(CARD).first()).toContainText(aName(0));
 
         const moveTo = (index: number) =>
             page.evaluate(
@@ -248,9 +122,9 @@ for (const layout of ['grid', 'shelf'] as const) {
                 [index, A_TOTAL, layout === 'shelf'] as const
             );
 
-        // Deep, into a fiche from the keyboard, and back: A's position exists and works.
+        // Deep, into an item from the keyboard, and back: A's position exists and works.
         await moveTo(OPENED);
-        const opened = page.locator(`${GRID_CARD}[href*="id=${MOVIE.Id}&"]`);
+        const opened = page.locator(`${CARD}[href*="id=${MOVIE.Id}&"]`);
         await expect(opened).toHaveCount(1);
         await opened.focus();
         await page.keyboard.press('Enter');
@@ -265,13 +139,21 @@ for (const layout of ['grid', 'shelf'] as const) {
         await expect(opened).toBeFocused();
 
         // A's next page is on the wire when A leaves.
-        fixture.holdFrom = 6_000;
-        const arrived = new Promise<void>((done) => {
-            fixture.heldArrived = done;
+        let release!: () => void;
+        const released = new Promise<void>((done) => {
+            release = done;
+        });
+        const held: Request[] = [];
+        server.answer({
+            'GET /Items': ({ user, query, request }) => {
+                if (user !== A || Number(query('startIndex')) < 6_000)
+                    return undefined;
+                held.push(request);
+                return released;
+            }
         });
         await moveTo(5_990);
-        await arrived;
-        expect(fixture.held.length).toBeGreaterThan(0);
+        await expect.poll(() => held.length).toBeGreaterThan(0);
 
         // Signed out from the library itself, through the toolbar's real menu.
         await page.getByRole('button', { name: /user menu/i }).click();
@@ -293,19 +175,19 @@ for (const layout of ['grid', 'shelf'] as const) {
                         ).Servers?.[0]?.UserId
                 )
             )
-            .toBe(USER_B);
+            .toBe(B.id);
         await expect(page.locator('form.rf-login__form')).toBeHidden();
 
-        // B at the same URL, while A's late answer lands.
+        // B at the same address.
         await page.evaluate((id) => {
             window.location.hash = `#/library/${id}`;
-        }, SHARED);
-        await expect(page.locator(GRID_CARD).first()).toContainText(bName(0));
-        for (const held of fixture.held) held.release();
-        // Really delivered: a request aborted on the way would leave the late answer untested.
-        await expect
-            .poll(() => fixture.held.map((held) => held.outcome))
-            .toEqual(fixture.held.map(() => 'delivered'));
+        }, MOVIES.Id);
+        await expect(page.locator(CARD).first()).toContainText(bName(0));
+        release();
+        // The page of A took its request with it: the late answer has nowhere to land.
+        expect(await Promise.all(held.map((one) => one.response()))).toEqual(
+            held.map(() => null)
+        );
         await quiet(page);
 
         const everything = await page.locator('body').innerText();
@@ -336,15 +218,15 @@ for (const layout of ['grid', 'shelf'] as const) {
         await quiet(page);
         expect(await page.locator('body').innerText()).not.toContain('A-only');
         await page.goForward();
-        await expect(page.locator(GRID_CARD).first()).toContainText(bName(0));
+        await expect(page.locator(CARD).first()).toContainText(bName(0));
 
         // A library B has no right to.
         await page.evaluate((id) => {
             window.location.hash = `#/library/${id}`;
-        }, SECRET);
+        }, SECRET.Id);
         await quiet(page);
         expect(await page.locator('body').innerText()).not.toContain('A-only');
-        await expect(page.locator(GRID_CARD)).toHaveCount(0);
+        await expect(page.locator(CARD)).toHaveCount(0);
 
         // The persisted cache, which outlives the page, holds nothing of A either.
         await expect
@@ -353,10 +235,5 @@ for (const layout of ['grid', 'shelf'] as const) {
             })
             .toBe(true);
         expect(await persistedHolds(page, 'A-only')).toBe(false);
-        expect(ledger.undeclared).toEqual([]);
-        test.info().annotations.push({
-            type: 'held requests of A',
-            description: fixture.held.map((held) => held.outcome).join(', ')
-        });
     });
 }

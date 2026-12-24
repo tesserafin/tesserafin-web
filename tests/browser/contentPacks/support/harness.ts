@@ -1,8 +1,5 @@
 /** What the content pack specs share: opening a page, and naming what is on it. */
-import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
-
-export const DIST = resolve(__dirname, '../../../../dist');
 
 /** The route's own page element, from `routes/contentpacks/index.tsx`. */
 export const PAGE = '#contentPacksPage';

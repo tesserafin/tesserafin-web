@@ -1,19 +1,6 @@
-/**
- * The remote path, driven for real (#138 §6).
- *
- * `tabIndex` proves nothing about a remote. `scripts/keyboardNavigation.js` DISCARDS every
- * navigation key unless the application is in TV layout —
- * `if (!layoutManager.tv && isNavigationKey(key)) return;` — so a suite that pressed arrows at a
- * 1920x1080 viewport without turning that layout on would be pressing keys the application never
- * receives, and every assertion after it would be vacuous.
- *
- * So the fixture writes `layout=tv` into the same `localStorage` key `layoutManager` reads
- * (`appSettings.get('layout')`, un-namespaced) before the app boots, and the specs below drive
- * ArrowUp/ArrowDown/Enter/Escape through `inputManager` exactly as a remote does.
- */
-import { expect, test } from '../../support/test';
+/** The content packs with the keys of a remote. */
+import { expect, test } from '../support/test';
 import {
-    DIST,
     PAGE,
     cardTitles,
     deleteDialog,
@@ -24,14 +11,7 @@ import {
     sel,
     settled
 } from './support/harness';
-import { installFixtureApi } from '../support/packsApi';
-import { MANAGER_A, clone } from './support/profiles';
-
-const tvProfile = () => {
-    const profile = clone(MANAGER_A);
-    profile.layout = 'tv';
-    return profile;
-};
+import { servePacks } from './support/packs';
 
 const focusedAttribute = (
     page: import('@playwright/test').Page,
@@ -43,61 +23,28 @@ const focusedAttribute = (
     );
 
 test.describe('TV / remote', () => {
-    test('the application is actually in TV layout', async ({
+    test('arrows move the focus between the controls of the manager', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(page, baseURL as string, DIST, tvProfile());
-        await openList(page);
-        await settled(page);
-
-        // Without this, every arrow-key assertion below would be pressing keys into a void.
-        const layout = await page.evaluate(() =>
-            localStorage.getItem('layout')
-        );
-        expect(layout).toBe('tv');
-
-        /*
-         * And the proof that the APPLICATION honoured it, not merely that the key was written:
-         * `keyboardNavigation.js` discards ArrowDown outright unless `layoutManager.tv`, so a
-         * focus change here is only possible with TV layout actually on. Asserting a body class
-         * instead would be asserting a naming convention.
-         */
-        await page.locator(sel('create')).focus();
-        await page.keyboard.press('ArrowDown');
-        await page.waitForTimeout(200);
-        expect(await focusedMarker(page)).not.toBe('create');
-    });
-
-    test('arrow keys move focus between the manager controls', async ({
-        page,
-        baseURL
-    }) => {
-        await installFixtureApi(page, baseURL as string, DIST, tvProfile());
+        await servePacks(serve, { layout: 'tv' });
         await openList(page);
         await settled(page);
 
         await page.locator(sel('create')).focus();
-        await expect.poll(() => focusedMarker(page)).toBe('create');
-
-        // ArrowDown reaches the manage list; the exact stop depends on layout, so what is asserted
-        // is that the remote MOVED focus into the slice's controls, not off the page.
-        await page.keyboard.press('ArrowDown');
-        await page.waitForTimeout(200);
-        const afterDown = await focusedMarker(page);
-        expect(afterDown).not.toBe('create');
-        expect(afterDown).not.toBe('body');
-
-        await page.keyboard.press('ArrowUp');
-        await page.waitForTimeout(200);
-        expect(await focusedMarker(page)).not.toBe('body');
+        for (const key of ['ArrowDown', 'ArrowUp']) {
+            const before = (await focusedMarker(page)) ?? '';
+            await page.keyboard.press(key);
+            await expect.poll(() => focusedMarker(page)).not.toBe(before);
+            expect(await focusedMarker(page)).not.toBe('body');
+        }
     });
 
     test('Enter on a card opens the pack, and back returns to the list', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(page, baseURL as string, DIST, tvProfile());
+        await servePacks(serve, { layout: 'tv' });
         await openList(page);
         await settled(page);
 
@@ -129,14 +76,9 @@ test.describe('TV / remote', () => {
 
     test('reorder works from the remote, and is not drag-only', async ({
         page,
-        baseURL
+        serve
     }) => {
-        const fixture = await installFixtureApi(
-            page,
-            baseURL as string,
-            DIST,
-            tvProfile()
-        );
+        const server = await servePacks(serve, { layout: 'tv' });
         await openList(page);
         await settled(page);
 
@@ -162,14 +104,14 @@ test.describe('TV / remote', () => {
         // Its move-down is disabled at the end of the list, so focus lands on the control that can
         // undo the move rather than on the document body.
         await expect.poll(() => focusedMarker(page)).toBe('move-up');
-        expect(fixture.ledger.writes).toHaveLength(2);
+        expect(server.asked('POST /ContentPacks/Order')).toHaveLength(2);
     });
 
     test('the manager dialogs open, operate and close from the remote', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(page, baseURL as string, DIST, tvProfile());
+        await servePacks(serve, { layout: 'tv' });
         await openPack(page, 'pack-weeknights');
         await settled(page);
 
@@ -197,9 +139,9 @@ test.describe('TV / remote', () => {
 
     test('focus is visible at TV distance on every control', async ({
         page,
-        baseURL
+        serve
     }) => {
-        await installFixtureApi(page, baseURL as string, DIST, tvProfile());
+        await servePacks(serve, { layout: 'tv' });
         await openList(page);
         await settled(page);
 

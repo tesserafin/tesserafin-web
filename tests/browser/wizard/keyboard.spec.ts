@@ -1,128 +1,74 @@
-import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
-import { expect, test } from '../../support/test';
+/** The pack step without a pointer. */
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../support/test';
 import {
-    DIST,
-    openPacksStep,
-    openUserStep,
     PACKS_PAGE,
-    USER_PAGE
-} from './support/harness';
+    createUser,
+    openPacksStep,
+    selectPack,
+    serveFirstRun,
+    submitPacks
+} from './support/steps';
 
-/** What has focus, described well enough to name the control in a failure message. */
-const focused = (page: Parameters<typeof installFixtureApi>[0]) =>
-    page.evaluate(() => {
-        const element = document.activeElement as HTMLElement | null;
-        if (!element) return null;
-        return (
-            element.id ||
-            element.getAttribute('data-pack') ||
-            element.className ||
-            element.tagName.toLowerCase()
-        );
-    });
-
-async function tabUntil(
-    page: Parameters<typeof installFixtureApi>[0],
-    predicate: (marker: string) => boolean,
-    limit = 60
-) {
+/** Presses Tab until this control has the focus. */
+async function tabTo(page: Page, selector: string): Promise<void> {
     const seen: string[] = [];
-    for (let i = 0; i < limit; i += 1) {
+    for (let stop = 0; stop < 60; stop += 1) {
         await page.keyboard.press('Tab');
-        const marker = (await focused(page)) ?? '';
+        const [there, marker] = await page.evaluate((wanted) => {
+            const active = document.activeElement;
+            return [
+                !!active?.matches(wanted),
+                active?.id || active?.className || active?.tagName || ''
+            ] as const;
+        }, selector);
+        if (there) return;
         seen.push(marker);
-        if (predicate(marker)) return seen;
     }
-    throw new Error(
-        `never reached the control. Focus order was: ${seen.join(' → ')}`
-    );
+    throw new Error(`never reached ${selector}: ${seen.join(' → ')}`);
 }
 
-const fresh = (
-    page: Parameters<typeof installFixtureApi>[0],
-    baseURL: string
-) =>
-    installFixtureApi(page, baseURL, DIST, {
-        signedIn: false,
-        wizardCompleted: false,
-        users: [administrator()],
-        currentUserId: USER_A,
-        packs: []
-    });
-
-test('the whole seeding step is reachable and operable by keyboard alone', async ({
+test('the packs can be chosen, renamed and submitted by keyboard alone', async ({
     page,
-    baseURL
+    serve
 }) => {
-    const fixture = await fresh(page, baseURL!);
-
-    await openUserStep(page);
-    await page.fill(`${USER_PAGE} #txtUsername`, 'household-admin');
-    await page.fill(`${USER_PAGE} #txtManualPassword`, 'keyboard-password');
-    await page.fill(`${USER_PAGE} #txtPasswordConfirm`, 'keyboard-password');
-    await page.click(`${USER_PAGE} button[type="submit"]`);
-    await page.waitForURL(/#\/wizard\/library/, { timeout: 30_000 });
-
+    const { server, names } = await serveFirstRun(serve);
+    await createUser(page);
     await openPacksStep(page);
-    await page.locator(`${PACKS_PAGE}`).focus();
+    await page.locator(PACKS_PAGE).focus();
 
-    // Tab to a suggestion's checkbox and toggle it with the keyboard, not the mouse.
-    await tabUntil(page, (marker) => marker === 'suggestedPack1Selected');
+    await tabTo(page, '#suggestedPack1Selected');
     await page.keyboard.press('Space');
     await expect(page.locator('#suggestedPack1Selected')).toBeChecked();
 
-    // The name field of the same row is the very next stop, so renaming needs no pointer either.
+    // The name of the same row is the very next stop.
     await page.keyboard.press('Tab');
-    expect(await focused(page)).toBe('suggestedPack1Name');
+    await expect(page.locator('#suggestedPack1Name')).toBeFocused();
     await page.keyboard.press('Control+a');
     await page.keyboard.type('Weeknight music');
 
-    /*
-     * The arrangement is a radio GROUP, so only the checked radio is a tab stop and the other is
-     * reached with an arrow key — that is the platform behaviour, and a test that tabbed to both
-     * would be asserting a broken group. Tab to the group, arrow to the other option.
-     */
-    await tabUntil(page, (marker) => marker === 'radioMediaFamilyFirst');
+    // In a radio group Tab stops at the chosen one, and an arrow chooses the other.
+    await tabTo(page, '#radioMediaFamilyFirst');
     await page.keyboard.press('ArrowDown');
     await expect(page.locator('#radioContentPackFirst')).toBeChecked();
     await expect(page.locator('#radioMediaFamilyFirst')).not.toBeChecked();
 
-    // And so is submit.
-    await tabUntil(page, (marker) => marker.includes('button-submit'));
+    await tabTo(page, `${PACKS_PAGE} button[type="submit"]`);
     await page.keyboard.press('Enter');
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
-
-    expect(fixture.createdPackNames()).toEqual(['Weeknight music']);
-    expect(fixture.lastConfigurationWrite()).toMatchObject({
-        ContentPackBrowsingPreference: 'ContentPackFirst'
-    });
+    expect(names()).toEqual(['Weeknight music']);
+    expect(
+        server.asked('POST /Users/Configuration').at(-1)?.body
+    ).toMatchObject({ ContentPackBrowsingPreference: 'ContentPackFirst' });
 });
 
-test('a failure moves focus to the message rather than leaving it stranded', async ({
-    page,
-    baseURL
-}) => {
-    await installFixtureApi(page, baseURL!, DIST, {
-        signedIn: false,
-        wizardCompleted: false,
-        users: [administrator()],
-        currentUserId: USER_A,
-        packs: [],
-        faults: { createPackStatus: 500 }
-    });
-
-    await openUserStep(page);
-    await page.fill(`${USER_PAGE} #txtUsername`, 'household-admin');
-    await page.fill(`${USER_PAGE} #txtManualPassword`, 'keyboard-password');
-    await page.fill(`${USER_PAGE} #txtPasswordConfirm`, 'keyboard-password');
-    await page.click(`${USER_PAGE} button[type="submit"]`);
-    await page.waitForURL(/#\/wizard\/library/, { timeout: 30_000 });
-
+test('a failure takes the focus to its message', async ({ page, serve }) => {
+    const { server } = await serveFirstRun(serve);
+    server.refuse('POST /ContentPacks', 500);
+    await createUser(page);
     await openPacksStep(page);
-    await page.check('#suggestedPack1Selected', { force: true });
-    await page.click(`${PACKS_PAGE} button[type="submit"]`);
-
-    await expect(page.locator(`${PACKS_PAGE} .wizardPacksError`)).toBeVisible();
-    // A keyboard user who cannot see the alert has to be taken to it, not told about it visually.
-    expect(await focused(page)).toContain('wizardPacksError');
+    await selectPack(page, 'Music');
+    await submitPacks(page);
+    await expect(page.locator(`${PACKS_PAGE} .wizardPacksError`)).toBeFocused();
 });

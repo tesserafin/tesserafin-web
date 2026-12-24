@@ -1,186 +1,109 @@
 /**
- * The home shelf must not clip what its cards paint outside their own box (#177).
- *
- * `MediaShelf`'s scroller is `overflow-x: auto`, which forces the cross axis to be a clipping axis
- * — `overflow-y: visible` is coerced to `auto`, and `overflow-y: clip` is coerced to `hidden`, so
- * `overflow-clip-margin` cannot reach it either. Measured on `e7b2d80509` at 1440x900 the scroller's
- * box was EXACTLY the card's box, top 120.797 / bottom 300.609 on both, i.e. zero vertical slack.
- * Everything a card paints outside its border box was cut: the `surface.elevation` shadow #176 bound,
- * and `MediaCard`'s 2px `:focus-visible` ring at `outline-offset: 2px`.
- *
- * WHY THIS IS A GEOMETRY SPEC AND NOT A MATERIAL ONE. Computed style reports the full `box-shadow`
- * and the full `outline` whether or not the pixels survive. The only thing that can fail when the
- * clip comes back is a comparison of BOXES: the scroller's box against the card's, against what the
- * card's own shadow and ring actually need.
- *
- * WHY IT ALSO ASSERTS THE RESTING LAYOUT. The repair is vertical padding on the scroller cancelled
- * by an equal negative margin. That is only correct if the cards do not move, so the spec pins the
- * distance from the shelf header to the first card against the shelf's own `row-gap`: a padding
- * that was not cancelled shows up here as a card pushed down, not as a screenshot somebody has to
- * squint at.
+ * The scroller of a shelf cuts what a card paints outside its box, its shadow and its focus ring, unless
+ * it leaves them room. Computed styles would not show it, so this compares boxes, at both ends of a shelf
+ * and at two widths. The room must neither move the cards nor widen the page.
  */
-import { REQUESTED_THEMES, waitForResolvedTheme } from '../support/theme';
-import { administrator, installFixtureApi, USER_A } from '../support/setupApi';
-import { expect, test } from '../../support/test';
-import { DIST } from '../wizard/support/harness';
+import type { Locator, Page } from '@playwright/test';
 
-const HOME = '[data-rf-slot="home-composition"]';
-const SCROLLER = `${HOME} .rf-media-shelf__scroller`;
-const CARD = `${SCROLLER} .rf-media-card`;
+import { expect, test } from '../support/test';
+import { THEMES, waitForResolvedTheme } from '../support/theme';
+import { MOVIES, MUSIC, viewAnswers } from '../support/views';
 
-interface ShelfGeometry {
-    /** `card.top - scroller.top` and `scroller.bottom - card.bottom`: the room outside the card. */
-    slackTop: number;
-    slackBottom: number;
-    /** What the card's own `box-shadow` paints above and below its border box. */
-    shadowAbove: number;
-    shadowBelow: number;
-    /** What the `:focus-visible` ring paints outside it: `outline-width + outline-offset`. */
-    ring: number;
-    /** Resting layout: the gap the shelf declares, and the gap the card actually sits at. */
-    declaredGap: number;
-    headerToCard: number;
-    boxShadow: string;
-    outline: string;
-}
+const SHELF = '[data-rf-slot="home-composition"] .rf-media-shelf';
 
-/**
- * Reads the geometry with the first card in the shelf KEYBOARD-focused.
- *
- * Tab rather than `element.focus()`: `:focus-visible` is the browser's own "this user is navigating
- * by keyboard" heuristic, and a programmatic focus does not reliably satisfy it. A ring measured
- * while the selector does not match is a ring of width 0, which would make this spec pass for the
- * wrong reason.
- */
-async function focusFirstCard(
-    page: Parameters<typeof waitForResolvedTheme>[0]
-) {
-    for (let press = 0; press < 80; press += 1) {
-        const onCard = await page.evaluate(
-            (selector: string) =>
-                document.activeElement?.matches(selector) ?? false,
-            CARD
-        );
-        if (onCard) return press;
+/** Presses Tab until the card has the focus: a click or a script would not draw the ring. */
+async function tabTo(page: Page, card: Locator): Promise<void> {
+    for (let stop = 0; stop < 120; stop += 1) {
+        if (await card.evaluate((node) => node === document.activeElement))
+            return;
         await page.keyboard.press('Tab');
     }
-    throw new Error(`no ${CARD} reached by keyboard within 80 tab presses`);
+    throw new Error('Tab never reached the card');
 }
 
-function measure(page: Parameters<typeof waitForResolvedTheme>[0]) {
-    return page.evaluate(
-        ([scrollerSelector, cardSelector]: readonly string[]) => {
-            const scroller =
-                document.querySelector<HTMLElement>(scrollerSelector);
-            const card = document.querySelector<HTMLElement>(cardSelector);
-            if (!scroller || !card) throw new Error('shelf not on screen');
-            const shelf = scroller.closest('.rf-media-shelf') as HTMLElement;
-            const header = shelf.querySelector(
-                '.rf-media-shelf__header'
-            ) as HTMLElement;
+/** The ring of the focused card, and the room left around what the card paints. */
+const measure = (card: Locator) =>
+    card.evaluate((node) => {
+        const pixels = (value: string) => Number.parseFloat(value) || 0;
+        const style = getComputedStyle(node);
+        const ring =
+            style.outlineStyle === 'none'
+                ? 0
+                : pixels(style.outlineWidth) + pixels(style.outlineOffset);
+        // Horizontal and vertical offsets, blur, spread. Half of the blur is outside the shadow.
+        const [, down = 0, blur = 0, spread = 0] = [
+            ...style.boxShadow.matchAll(/(-?[\d.]+)px/g)
+        ].map(([, length]) => Number(length));
+        const shadow = blur / 2 + spread;
 
-            const scrollerBox = scroller.getBoundingClientRect();
-            const cardBox = card.getBoundingClientRect();
-            const style = getComputedStyle(card);
-
-            /*
-             * A CSS shadow's blur radius spreads the edge over `blur`, half of it OUTSIDE the
-             * shadow rectangle, so the paint reaches `blur / 2 + spread` beyond the box, shifted by
-             * the offset. Parsed from the computed value rather than from the token, because the
-             * token that is live here is whatever the resolved recipe chose.
-             */
-            const lengths = [...style.boxShadow.matchAll(/(-?[\d.]+)px/g)].map(
-                (match) => Number(match[1])
-            );
-            const [, offsetY = 0, blur = 0, spread = 0] = lengths;
-            const reach = blur / 2 + spread;
-            const hasShadow = style.boxShadow !== 'none' && lengths.length >= 3;
-
-            const outlineWidth = Number.parseFloat(style.outlineWidth) || 0;
-            const outlineOffset = Number.parseFloat(style.outlineOffset) || 0;
-
-            return {
-                slackTop: cardBox.top - scrollerBox.top,
-                slackBottom: scrollerBox.bottom - cardBox.bottom,
-                shadowAbove: hasShadow ? Math.max(0, reach - offsetY) : 0,
-                shadowBelow: hasShadow ? Math.max(0, reach + offsetY) : 0,
-                ring:
-                    style.outlineStyle === 'none'
-                        ? 0
-                        : outlineWidth + outlineOffset,
-                declaredGap:
-                    Number.parseFloat(getComputedStyle(shelf).rowGap) || 0,
-                headerToCard:
-                    cardBox.top - header.getBoundingClientRect().bottom,
-                boxShadow: style.boxShadow,
-                outline: `${style.outlineStyle} ${style.outlineWidth} offset ${style.outlineOffset}`
-            } satisfies ShelfGeometry;
-        },
-        [SCROLLER, CARD] as const
-    );
-}
-
-const report = (theme: string, g: ShelfGeometry) =>
-    `${theme}: slack ${g.slackTop.toFixed(2)}/${g.slackBottom.toFixed(2)}, ` +
-    `shadow needs ${g.shadowAbove.toFixed(2)}/${g.shadowBelow.toFixed(2)} (${g.boxShadow}), ` +
-    `ring needs ${g.ring.toFixed(2)} (${g.outline}), ` +
-    `header-to-card ${g.headerToCard.toFixed(2)} vs gap ${g.declaredGap.toFixed(2)}`;
-
-const measured: string[] = [];
-
-test.afterAll(() => {
-    console.log(`[m3 shelf geometry]\n  ${measured.join('\n  ')}`);
-});
-
-for (const theme of REQUESTED_THEMES) {
-    test(`the home shelf clips neither the card shadow nor the focus ring, in ${theme}`, async ({
-        page,
-        baseURL
-    }) => {
-        await installFixtureApi(page, baseURL!, DIST, {
-            signedIn: true,
-            wizardCompleted: true,
-            users: [
-                administrator({
-                    configuration: { PlayDefaultAudioTrack: true }
-                })
-            ],
-            currentUserId: USER_A,
-            packs: [],
-            theme,
-            layout: 'desktop'
-        });
-
-        await page.goto('about:blank');
-        await page.goto('/#/home');
-        await page.waitForSelector(CARD, { timeout: 45_000 });
-        await waitForResolvedTheme(page, theme);
-
-        await focusFirstCard(page);
-        const geometry = await measure(page);
-        measured.push(report(theme, geometry));
-
-        expect(
-            geometry.ring,
-            `${theme}: the ring is not painted`
-        ).toBeGreaterThan(0);
-
-        expect(
-            geometry.slackTop,
-            `${theme}: clipped above — ${report(theme, geometry)}`
-        ).toBeGreaterThanOrEqual(Math.max(geometry.ring, geometry.shadowAbove));
-
-        expect(
-            geometry.slackBottom,
-            `${theme}: clipped below — ${report(theme, geometry)}`
-        ).toBeGreaterThanOrEqual(Math.max(geometry.ring, geometry.shadowBelow));
-
-        /*
-         * The repair must be invisible at rest. The scroller may grow; the card may not move.
-         */
-        expect(
-            geometry.headerToCard,
-            `${theme}: the first card moved — ${report(theme, geometry)}`
-        ).toBeCloseTo(geometry.declaredGap, 1);
+        const box = node.getBoundingClientRect();
+        const scroller = node
+            .closest('.rf-media-shelf__scroller')
+            ?.getBoundingClientRect() as DOMRect;
+        return {
+            ring,
+            room: {
+                above: box.top - scroller.top - Math.max(ring, shadow - down),
+                below:
+                    scroller.bottom -
+                    box.bottom -
+                    Math.max(ring, shadow + down),
+                before: box.left - ring - Math.max(0, scroller.left),
+                after:
+                    Math.min(window.innerWidth, scroller.right) -
+                    box.right -
+                    ring
+            }
+        };
     });
-}
+
+for (const theme of THEMES)
+    for (const size of [
+        { width: 1440, height: 900 },
+        { width: 412, height: 839 }
+    ])
+        test(`the shelf cuts nothing of its cards, ${size.width} pixels wide, in ${theme}`, async ({
+            page,
+            serve
+        }) => {
+            await page.setViewportSize(size);
+            await serve({ theme, answers: [viewAnswers(MOVIES, MUSIC)] });
+            await page.goto('/#/home');
+            const shelf = page.locator(SHELF).first();
+            const cards = shelf.locator('.rf-media-card');
+            await expect(cards).toHaveCount(2, { timeout: 45_000 });
+            await waitForResolvedTheme(page, theme);
+
+            const expectRoom = async (card: Locator, end: 'start' | 'end') => {
+                await tabTo(page, card);
+                // The focus moves the shelf only until its card can be seen.
+                await shelf
+                    .locator('.rf-media-shelf__scroller')
+                    .evaluate((scroller, to) => {
+                        scroller.scrollTo({
+                            left: to === 'end' ? scroller.scrollWidth : 0,
+                            behavior: 'instant'
+                        });
+                    }, end);
+                const { ring, room } = await measure(card);
+                expect(ring).toBeGreaterThan(0);
+                for (const [side, left] of Object.entries(room))
+                    expect(left, side).toBeGreaterThanOrEqual(0);
+            };
+            await expectRoom(cards.first(), 'start');
+            const distance = await shelf.evaluate((node) => {
+                const header = node.firstElementChild as Element;
+                const card = node.querySelector('.rf-media-card') as Element;
+                return (
+                    card.getBoundingClientRect().top -
+                    header.getBoundingClientRect().bottom -
+                    Number.parseFloat(getComputedStyle(node).rowGap)
+                );
+            });
+            expect(distance).toBeCloseTo(0, 1);
+
+            await expectRoom(cards.last(), 'end');
+            expect(
+                await page.evaluate(() => document.documentElement.scrollWidth)
+            ).toBeLessThanOrEqual(size.width);
+        });
