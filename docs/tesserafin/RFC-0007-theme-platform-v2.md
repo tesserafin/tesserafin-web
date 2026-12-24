@@ -147,6 +147,10 @@ table, so they cannot disagree. This document does not repeat it.
 The application's own choice for each of them is `DEFAULT_PRESENTATION`, in
 `resolvePresentation.ts`. A theme states only what it changes.
 
+Every choice is an attribute of `<html>`: `data-rf-<group>-<key>`, for example
+`data-rf-surface-variant='glass'`. A style can therefore follow a choice wherever it is, without the
+component knowing about it.
+
 A theme names a choice. It does not supply a DOM structure, a class name or a component: the day a
 theme could target `.MuiPaper-root` or an inner `<div>`, neither could change again. Its CSS (§7)
 addresses the same published slots.

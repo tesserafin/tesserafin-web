@@ -1,19 +1,14 @@
 import React, {
     createContext,
     useContext,
-    useEffect,
+    useLayoutEffect,
     useMemo,
     useSyncExternalStore,
     type FC,
     type ReactNode
 } from 'react';
 
-/*
- * Imported from the specific modules rather than from `themes/platform`'s barrel. The barrel also
- * re-exports `validateManifest`, which imports `theme.schema.json` and the schema validator — real
- * dependencies of the Theme Studio's lazy chunk, and ~24 KB the MAIN bundle has no use for. A
- * barrel import here would have dragged all of it in for two functions.
- */
+import { presentationAttributes } from 'themes/platform/attributes';
 import type { Presentation, ThemeTextSlots } from 'themes/platform/contract';
 import {
     loadAppliedPresentation,
@@ -26,22 +21,8 @@ import {
 } from 'themes/platform/resolvePresentation';
 
 /**
- * Makes the active theme's resolved presentation available to `src/ui` primitives (RFC-0007 §4.6).
- *
- * ## Why the default is the platform default, not "undefined"
- *
- * Every primitive must render correctly with no provider above it — a unit test, a Storybook-style
- * harness, or a legacy view mounted outside the modern tree. Defaulting to
- * {@link DEFAULT_PRESENTATION} means "no provider" and "a theme that declares nothing"
- * produce the same, complete presentation, so a primitive never has to branch on whether it is
- * inside the app.
- *
- * ## Why the primitives read a context rather than the theme id
- *
- * A component that looked up the active theme and branched on it would be exactly the coupling
- * RFC-0007 §4.6 forbids: presentation would be decided per component, by name, and a new theme
- * would mean editing every component. Reading a resolved value means the components know the
- * *vocabulary* and never the *themes*.
+ * The active theme's choices, for the components that need them in code. With no provider above it, a
+ * component draws the application's own choices.
  */
 export interface PresentationContextValue {
     presentation: Presentation;
@@ -59,28 +40,6 @@ const DEFAULT_VALUE: PresentationContextValue = {
 
 const PresentationContext =
     createContext<PresentationContextValue>(DEFAULT_VALUE);
-
-/**
- * Projects a recipe onto `<html>` as `data-rf-<prefix>-<key>`, returning a function that restores
- * exactly the prior state — the `themes/applyProfiles.ts` contract: an attribute that was absent
- * goes back to absent, never to the empty string. Kept this small because it ships in the main
- * bundle.
- */
-const applyRecipeToRoot = (prefix: string, recipe: Record<string, string>) => {
-    const root = document.documentElement;
-    const previous: [string, string | null][] = [];
-    for (const [key, value] of Object.entries(recipe)) {
-        const name = `data-rf-${prefix}-${key}`;
-        previous.push([name, root.getAttribute(name)]);
-        root.setAttribute(name, value);
-    }
-    return () => {
-        for (const [name, value] of previous) {
-            if (value === null) root.removeAttribute(name);
-            else root.setAttribute(name, value);
-        }
-    };
-};
 
 export interface PresentationProviderProps {
     /** Registry theme id, e.g. `official.classic`. A theme with no manifest yields the default. */
@@ -127,25 +86,21 @@ export const PresentationProvider: FC<PresentationProviderProps> = ({
             : DEFAULT_VALUE;
     }, [themeId, value, localPresentation]);
 
-    const { variant, border, elevation, scrollbar, buttons } =
-        resolved.presentation.surface;
-
-    /*
-     * The root provider also projects the resolved surface onto `<html>` (#145), so surfaces that
-     * are not React primitives — the legacy first-run wizard — can take a theme's material from CSS
-     * without reading a theme id. A provider given `value` (a Theme Studio preview, a test) is a
-     * nested, local presentation and must never repaint the document behind it.
-     */
-    useEffect(() => {
+    // Styles follow the theme's choices from `<html>`. A provider given `value` is a presentation
+    // within the page, and must not repaint the document around it.
+    useLayoutEffect(() => {
         if (value) return;
-        return applyRecipeToRoot('surface', {
-            variant,
-            border,
-            elevation,
-            scrollbar,
-            buttons
-        });
-    }, [value, variant, border, elevation, scrollbar, buttons]);
+        const root = document.documentElement;
+        const attributes = presentationAttributes(resolved.presentation);
+        for (const [name, choice] of Object.entries(attributes)) {
+            root.setAttribute(name, choice);
+        }
+        return () => {
+            for (const name of Object.keys(attributes)) {
+                root.removeAttribute(name);
+            }
+        };
+    }, [value, resolved]);
 
     return (
         <PresentationContext.Provider value={resolved}>
