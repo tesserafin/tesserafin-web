@@ -105,3 +105,28 @@ for (const surface of SURFACES) {
         }
     });
 }
+
+test('a plain rule wins over Material, and Material over a bare element', async ({
+    page,
+    serve
+}) => {
+    await serve({ answers: [packAnswers({ packs: [], memberships: {} })] });
+    await page.goto(PREFERENCES);
+    const button = page.locator(
+        '#displayPreferencesPage button[type="submit"]'
+    );
+    await expect(button).toBeVisible({ timeout: 45_000 });
+    // First in the page and as weak as a rule can be: neither its place nor its weight explains it.
+    await page.evaluate(() =>
+        document.head.insertAdjacentHTML(
+            'afterbegin',
+            '<style>button { letter-spacing: 3px }</style>'
+        )
+    );
+    await expect(button).toHaveCSS('letter-spacing', '3px');
+    // The stylesheet of the application gives a bare h2 the weight 400.
+    await expect(page.locator('#displayPreferencesPage h2').first()).toHaveCSS(
+        'font-weight',
+        '300'
+    );
+});

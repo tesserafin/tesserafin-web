@@ -1,4 +1,3 @@
-import { ThemeProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
 import React, { type FC, type PropsWithChildren } from 'react';
 import { flushSync } from 'react-dom';
@@ -7,7 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { ApiProvider } from 'hooks/useApi';
 import { UserSettingsProvider } from 'hooks/useUserSettings';
 import { WebConfigProvider } from 'hooks/useWebConfig';
-import { MATERIAL_THEME } from 'themes/material';
+import { MaterialProvider } from 'themes/MaterialProvider';
 import { queryClient } from 'utils/query/queryClient';
 
 /**
@@ -41,17 +40,7 @@ const RootContext: FC<PropsWithChildren> = ({ children }) => {
             <ApiProvider>
                 <UserSettingsProvider>
                     <WebConfigProvider>
-                        <ThemeProvider
-                            theme={MATERIAL_THEME}
-                            defaultMode='dark'
-                            // The application root writes the mode and the variables.
-                            colorSchemeNode={null}
-                            storageManager={null}
-                            disableStyleSheetGeneration
-                            noSsr
-                        >
-                            {children}
-                        </ThemeProvider>
+                        <MaterialProvider nested>{children}</MaterialProvider>
                     </WebConfigProvider>
                 </UserSettingsProvider>
             </ApiProvider>

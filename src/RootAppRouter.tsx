@@ -1,4 +1,3 @@
-import { ThemeProvider } from '@mui/material/styles';
 import React, { useEffect, useLayoutEffect } from 'react';
 import {
     Outlet,
@@ -15,7 +14,7 @@ import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
 import { withPageMotion } from 'components/router/navigationMotion';
 import { createRouterHistory } from 'components/router/routerHistory';
 import { currentSettings } from 'scripts/settings/userSettings';
-import { MATERIAL_THEME } from 'themes/material';
+import { MaterialProvider } from 'themes/MaterialProvider';
 import { drawTheme, useShownTheme } from 'themes/shownTheme';
 import { AmbientLayer } from 'ui/components/Ambient/Ambient';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
@@ -67,19 +66,12 @@ function RootAppLayout() {
     }, []);
 
     return (
-        <ThemeProvider
-            theme={MATERIAL_THEME}
-            defaultMode='dark'
-            // The mode is written on the document with the theme, not by Material.
-            colorSchemeNode={null}
-            storageManager={null}
-            noSsr
-        >
+        <MaterialProvider>
             <PresentationProvider theme={theme}>
                 <Backdrop />
                 <AmbientLayer />
                 <Outlet />
             </PresentationProvider>
-        </ThemeProvider>
+        </MaterialProvider>
     );
 }
