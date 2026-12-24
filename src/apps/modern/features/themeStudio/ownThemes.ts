@@ -25,24 +25,26 @@ export function compileTheme(draft: ThemeDraft, mode: ThemeMode): ShownTheme {
     const source = compileWebSource(manifest.web?.css ?? '', scope, {
         families: familiesOf(manifest.id, manifest, files)
     });
+    const properties = toCustomProperties(tokens, mode);
     const { css, dispose } = mountPackage(
         manifest.id,
         manifest,
         files,
         scope,
-        fontTokensOf(toCustomProperties(tokens, mode))
+        fontTokensOf(properties)
     );
     return {
         id,
         mode,
+        background: properties['--rf-color-background'],
         presentation: manifest.presentation,
         text: manifest.text?.slots,
         css: [
             tokenCss({ ...manifest, id }, tokens),
-            css,
             // Refused CSS is not shown. A draft was checked before it was applied or published.
             source.ok ? source.css : ''
         ].join('\n'),
+        packageCss: css,
         release: dispose
     };
 }

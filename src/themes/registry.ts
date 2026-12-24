@@ -15,7 +15,7 @@ export interface ThemeRegistryEntry {
     id: string;
     /** Display name shown in theme pickers. */
     name: string;
-    /** Swatch color used as a gallery/selector preview. */
+    /** The colour of its pages. */
     color: string;
     /** The palette mode ('dark' | 'light') this entry renders in. */
     defaultMode: 'dark' | 'light';
@@ -140,6 +140,7 @@ const SHOWN: ReadonlyMap<string, ShownTheme> = new Map(
             {
                 id,
                 mode: entry.defaultMode,
+                background: entry.color,
                 presentation: theme?.presentation,
                 text: theme?.text?.slots
             }
@@ -153,3 +154,10 @@ const SHOWN: ReadonlyMap<string, ShownTheme> = new Map(
  */
 export const officialTheme = (id: string = DEFAULT_THEME_ID): ShownTheme =>
     (SHOWN.get(id) ?? SHOWN.get(DEFAULT_THEME_ID))!;
+
+/** The official theme with this name and mode on the page, if this build has it. */
+export const findOfficialTheme = ({
+    id,
+    mode
+}: Pick<ShownTheme, 'id' | 'mode'>): ShownTheme | undefined =>
+    [...SHOWN.values()].find((theme) => theme.id === id && theme.mode === mode);

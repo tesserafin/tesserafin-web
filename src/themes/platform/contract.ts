@@ -134,10 +134,14 @@ export interface ShownTheme {
     /** What its rules name it by: `data-rf-theme`. */
     id: string;
     mode: ThemeMode;
+    /** The colour of its pages, for the browser's own bar. */
+    background: string;
     presentation?: ThemePresentation;
     text?: ThemeTextSlots;
     /** Its stylesheet, when the application's own does not hold it. */
     css?: string;
+    /** The rules for its images and fonts, which only this page has. */
+    packageCss?: string;
     /** Gives its images and fonts back to the browser. */
     release?: () => void;
 }

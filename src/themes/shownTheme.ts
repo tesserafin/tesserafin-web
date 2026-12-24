@@ -9,16 +9,45 @@ import { useSyncExternalStore } from 'react';
 import { presentationAttributes } from './platform/attributes';
 import type { ShownTheme } from './platform/contract';
 import { resolvePresentation } from './platform/resolvePresentation';
-import { officialTheme } from './registry';
+import { findOfficialTheme, officialTheme } from './registry';
 
 export interface ShownThemes {
     app: ShownTheme;
     dashboard?: ShownTheme;
 }
 
-const STYLE_ID = 'rf-theme';
+/**
+ * The last theme of the application, on this device. `index.html` reads it before anything is
+ * painted, so the page opens in its colours; the application, before it knows who is there.
+ */
+const MEMORY = 'tesserafin.theme';
 
-let shown: ShownThemes = { app: officialTheme() };
+function remember(theme: ShownTheme): void {
+    const { id, mode, background, css, presentation, text } = theme;
+    // The application holds the rest of an official theme.
+    const own = css === undefined ? undefined : { css, presentation, text };
+    try {
+        localStorage.setItem(
+            MEMORY,
+            JSON.stringify({ id, mode, background, ...own })
+        );
+    } catch {
+        // The next start opens in the theme before this one.
+    }
+}
+
+function remembered(): ShownTheme {
+    try {
+        const theme = JSON.parse(localStorage.getItem(MEMORY) ?? '{}');
+        return (
+            findOfficialTheme(theme) ?? (theme.css ? theme : officialTheme())
+        );
+    } catch {
+        return officialTheme();
+    }
+}
+
+let shown: ShownThemes = { app: remembered() };
 const listeners = new Set<() => void>();
 
 const subscribe = (listener: () => void) => {
@@ -33,6 +62,7 @@ export function showThemes(next: ShownThemes): void {
     const { app, dashboard } = shown;
     if (app === next.app && dashboard === next.dashboard) return;
     shown = next;
+    if (app !== next.app) remember(next.app);
     for (const listener of [...listeners]) listener();
     for (const theme of new Set([app, dashboard])) {
         if (theme !== next.app && theme !== next.dashboard) theme?.release?.();
@@ -48,14 +78,6 @@ export const useShownTheme = (place: keyof ShownThemes): ShownTheme =>
  */
 export function drawTheme(theme: ShownTheme): void {
     const root = document.documentElement;
-    let style = document.getElementById(STYLE_ID);
-    if (!style) {
-        style = document.createElement('style');
-        style.id = STYLE_ID;
-        document.head.append(style);
-    }
-    style.textContent = theme.css ?? '';
-
     const attributes = {
         'data-rf-theme': theme.id,
         'data-rf-mode': theme.mode,
@@ -64,11 +86,14 @@ export function drawTheme(theme: ShownTheme): void {
     for (const [name, value] of Object.entries(attributes))
         root.setAttribute(name, value);
 
-    // The browser's own bar takes the colour of the page.
+    // Before the stylesheets of the application, where those of the official themes are.
+    const style = document.getElementById('rf-theme');
+    if (style)
+        style.textContent = [theme.packageCss, theme.css]
+            .filter(Boolean)
+            .join('\n');
+
     document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute(
-            'content',
-            getComputedStyle(root).getPropertyValue('--rf-color-background')
-        );
+        ?.setAttribute('content', theme.background);
 }
