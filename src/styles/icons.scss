@@ -1,1 +1,2 @@
-@import url("material-design-icons-iconfont/dist/material-design-icons.css");
+/* Before Material's rules, whose icons follow the size of the text. */
+@import url("material-design-icons-iconfont/dist/material-design-icons.css") layer(base);

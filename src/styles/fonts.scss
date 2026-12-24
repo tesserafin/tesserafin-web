@@ -10,16 +10,19 @@ html {
     text-rendering: optimizeLegibility;
 }
 
-h1 {
-    @include font(400, 1.8em);
-}
+/* Before Material's rules: see `themes/MaterialProvider.tsx`. */
+@layer base {
+    h1 {
+        @include font(400, 1.8em);
+    }
 
-h2 {
-    @include font(400, 1.5em);
-}
+    h2 {
+        @include font(400, 1.5em);
+    }
 
-h3 {
-    @include font(400, 1.17em);
+    h3 {
+        @include font(400, 1.17em);
+    }
 }
 
 .textarea-mono {
