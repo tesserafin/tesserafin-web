@@ -13,8 +13,9 @@ export class FakeNode {
         this.outputs.add(target);
         return target;
     }
-    disconnect(): void {
-        this.outputs.clear();
+    disconnect(target?: FakeNode): void {
+        if (target) this.outputs.delete(target);
+        else this.outputs.clear();
     }
 }
 

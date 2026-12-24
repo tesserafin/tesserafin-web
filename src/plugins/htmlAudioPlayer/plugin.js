@@ -427,6 +427,38 @@ class HtmlAudioPlayer {
             debug('gain: ' + self.normalizationGain);
         }
 
+        // Whether captureAudio() may be called for the current item. Safari is
+        // excluded: capturing native HLS is unreliable there (contract L5).
+        self.canCaptureAudio = () =>
+            !browser.safari &&
+            !!self._mediaElement &&
+            isCapturable(
+                self._currentPlayOptions?.mediaSource,
+                self._mediaElement
+            );
+
+        // The graph of the current item, for observers such as the
+        // visualizer; built on demand, null when the item cannot be captured.
+        // Call from a user gesture the first time, or the new context may stay
+        // suspended and silence the element (contract L6).
+        self.captureAudio = () => {
+            if (!self.canCaptureAudio()) return null;
+            const elem = self._mediaElement;
+            if (!self._audioGraph) self._audioGraph = new AudioGraph(elem);
+            const graph = self._audioGraph;
+            if (!graph.captured) {
+                if (!graph.ensureGraph()) return null;
+                graph.setGain(
+                    expectedGain(self.normalizationGain, {
+                        safari: false,
+                        volume: elem.volume
+                    })
+                );
+            }
+            graph.resume();
+            return graph;
+        };
+
         // Contract §4.7.1: a captured element cannot play a non-CORS item.
         // Release it (graph and context) and continue on a fresh element.
         function swapMediaElement(oldElem) {

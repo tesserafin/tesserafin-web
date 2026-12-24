@@ -64,6 +64,8 @@ type Player = {
     play(o: PlayOptions): Promise<void>;
     _mediaElement: HTMLAudioElement;
     _audioGraph: { captured: boolean; gain: number | null } | null;
+    canCaptureAudio(): boolean;
+    captureAudio(): { gain: number | null } | null;
 };
 
 let player: Player;
@@ -212,5 +214,29 @@ describe('capture safety (§4.7.1)', () => {
         expect(fresh).not.toBe(captured);
         expect(FakeAudioContext.captured).toEqual([captured]);
         expect(player._audioGraph).toBeNull();
+    });
+});
+
+describe('capture on demand, for the visualizer', () => {
+    it('builds the graph once, mid-playback, at the expected gain', async () => {
+        settings.normalisation = 'None';
+        const elem = await play(local(-20));
+        expect(player._audioGraph).toBeNull();
+        const graph = player.captureAudio();
+        expect(graph?.gain).toBe(1);
+        expect(player.captureAudio()).toBe(graph);
+        expect(FakeAudioContext.captured).toEqual([elem]);
+    });
+
+    it('never captures before playback, a remote item, or Safari', async () => {
+        expect(player.canCaptureAudio()).toBe(false);
+        expect(player.captureAudio()).toBeNull();
+        settings.normalisation = 'None';
+        await play({ ...local(), mediaSource: { IsRemote: true } });
+        expect(player.captureAudio()).toBeNull();
+        await play(local());
+        browserFlags.safari = true;
+        expect(player.captureAudio()).toBeNull();
+        expect(FakeAudioContext.instances).toHaveLength(0);
     });
 });
