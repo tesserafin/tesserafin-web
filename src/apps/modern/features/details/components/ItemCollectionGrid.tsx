@@ -27,13 +27,7 @@ const primaryImageUrl = (item: DetailItem): string | undefined => {
 const itemHref = (item: DetailItem): string =>
     `#/details?id=${item.Id ?? ''}&serverId=${item.ServerId ?? ''}`;
 
-/**
- * A grid of items, in server order.
- *
- * `MUST PRESERVE` #3 makes the ORDER inside a section part of the contract; nothing here sorts, and
- * nothing here filters. The card is `ui`'s `MediaCard`, so this route composes through the published
- * design system rather than through `components/cardbuilder`, which invariant 11 forbids.
- */
+/** A grid of items, in the order the server gave them. */
 const ItemCollectionGrid: FC<ItemCollectionGridProps> = ({
     items,
     aspect = 'poster',

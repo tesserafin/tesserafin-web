@@ -47,8 +47,7 @@ const render = (layout: 'cards' | 'portraits') => {
     };
 };
 
-// THEME-IDENTITY-1: `people` dresses the cast list; it never changes who is listed or where they lead.
-describe('PeopleGrid — the people recipe changes the dress only', () => {
+describe('PeopleGrid', () => {
     it('lists the same people, roles and links as cards and as portraits', () => {
         const cards = render('cards');
         const portraits = render('portraits');

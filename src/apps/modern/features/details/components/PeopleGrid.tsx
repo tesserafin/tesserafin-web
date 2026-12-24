@@ -9,7 +9,7 @@ import type { DetailItem } from '../adapters/itemDetailsApi';
 interface PeopleGridProps {
     people: DetailItem[];
     serverId?: string;
-    /** `presentation.page.itemDetails.people` (THEME-IDENTITY-1). */
+    /** `presentation.page.itemDetails.people`. */
     layout?: ItemDetailsPeople;
 }
 
@@ -24,14 +24,10 @@ const initials = (name: string) =>
         .toUpperCase();
 
 /**
- * Cast and guest cast.
+ * The cast, or the guest cast, each person with their role.
  *
- * Replaces `components/cardbuilder/peoplecardbuilder`, which invariant 11 forbids; the person's
- * role is the card subtitle, exactly as the people cards showed it.
- *
- * `layout` only dresses the list: `cards` are poster cards, `portraits` round head-shots (square
- * artwork the stylesheet rounds) with the initials standing in for a missing picture and a
- * narrower column. The people, their order, names, roles and links are the same under both.
+ * `cards` are poster cards, `portraits` round head-shots with the initials in place of a missing
+ * picture. The people, their order, names, roles and links are the same in both.
  */
 const PeopleGrid: FC<PeopleGridProps> = ({
     people,

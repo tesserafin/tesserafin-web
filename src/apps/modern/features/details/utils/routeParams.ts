@@ -1,17 +1,8 @@
 /**
- * Route parameter resolution for `/details`.
+ * The parameters of a `/details` address.
  *
- * The precedence is frozen by `docs/tesserafin/item-details-legacy-contract.md` §1 and reproduced
- * here exactly: `id`, then `seriesTimerId`, then `genre`, then `musicgenre`, then `musicartist`.
- * First match wins; nothing further is consulted.
- *
- * Two parameters never select the lookup:
- *   - `serverId` chooses the API client, never the item;
- *   - `context` is forwarded to link building only.
- *
- * Unlike the legacy `getPromise`, an unrecognised parameter set is a VALUE here, not a synchronous
- * throw. The legacy throw escaped its own `.catch` and left a permanent spinner — `SUSPECT` #1,
- * which the migration is required to fix rather than reproduce.
+ * The first of {@link DETAILS_LOOKUP_ORDER} that is present names the item. An address without any
+ * of them is a value here, not an exception, so that the page can say that it is wrong.
  */
 
 export const DETAILS_LOOKUP_ORDER = [
@@ -37,7 +28,7 @@ export interface DetailsRouteParams {
 
 type ParamSource = Pick<URLSearchParams, 'get'>;
 
-/** Resolve the route parameters in their frozen precedence order. */
+/** Reads the parameters of the address. */
 export function parseDetailsRouteParams(
     search: ParamSource
 ): DetailsRouteParams {
@@ -54,7 +45,7 @@ export function parseDetailsRouteParams(
     return { kind: null, value: '', serverId, context };
 }
 
-/** A stable key for React Query, so a route change cannot show the previous item's response. */
+/** What tells one item page from another in the query cache. */
 export function detailsQueryKey(params: DetailsRouteParams) {
     return [
         'itemDetails',

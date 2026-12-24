@@ -1,13 +1,7 @@
 /**
- * The branch table of the legacy controller, restated as predicates.
+ * What the page offers for an item and a user, as pure functions.
  *
- * Every function here corresponds to a named branch site in
- * `src/apps/legacy/controllers/itemDetails/index.js`, recorded in
- * `docs/tesserafin/item-details-legacy-contract.md` §2. They exist as pure functions so the
- * composition can be asserted without rendering, and so a gate cannot drift into a component.
- *
- * Nothing here knows a theme, and nothing here is theme-controllable: these are the permission and
- * capability gates RFC-0007 §6.1 places outside the theme contract.
+ * No theme decides any of this: these are the permission and capability gates of the page.
  */
 import itemHelper from 'components/itemHelper';
 import { playbackManager } from 'components/playback/playbackmanager';
@@ -26,7 +20,7 @@ export const ITEMS_BY_NAME_TYPES = [
     'MusicArtist'
 ];
 
-/** Types the related surface is offered for. `renderSimilarItems`. */
+/** Types that have similar items. */
 export const SIMILAR_TYPES = [
     'Movie',
     'Trailer',
@@ -51,21 +45,16 @@ export function isProgramAiring(item: DetailItem, now = new Date()): boolean {
 }
 
 export interface PlaybackGates {
-    /** `btnPlay` */
     canPlay: boolean;
-    /** `btnReplay` — offered alongside play when a resume position exists. */
+    /** There is a position to resume from, hence also a start to replay from. */
     isResumable: boolean;
-    /** `btnInstantMix` */
     canInstantMix: boolean;
-    /** `btnShuffle` */
     canShuffle: boolean;
 }
 
 /**
- * `reloadPlayButtons`, as a value.
- *
- * A `Program` is playable only inside its airing window, and never offers replay, instant mix or
- * shuffle. Everything else defers to the player's own capability answer.
+ * How an item can be played. A programme plays only while it airs, and offers neither replay nor
+ * instant mix nor shuffle. The player decides for everything else.
  */
 export function playbackGates(
     item: DetailItem,
@@ -102,7 +91,6 @@ export function playbackGates(
     };
 }
 
-/** `setTrailerButtonVisibility`. */
 export function canPlayTrailer(item: DetailItem): boolean {
     const remote = item.RemoteTrailers as unknown[] | undefined;
     const hasTrailer =
@@ -113,7 +101,7 @@ export function canPlayTrailer(item: DetailItem): boolean {
     );
 }
 
-/** `renderTrackSelections`' entry gate. */
+/** Whether the page offers the version and track selectors. */
 export function canSelectMediaSource(item: DetailItem): boolean {
     const sources = item.MediaSources as unknown[] | undefined;
     return Boolean(
@@ -126,7 +114,7 @@ export function canSelectMediaSource(item: DetailItem): boolean {
     );
 }
 
-/** `MUST PRESERVE` #7: administrator-only, and only when a grouped source exists. */
+/** For administrators, when the item has a version that was grouped with it. */
 export function canSplitVersions(item: DetailItem, user: DetailUser): boolean {
     const sources = (item.MediaSources ?? []) as { Type?: string }[];
     return Boolean(
@@ -135,12 +123,12 @@ export function canSplitVersions(item: DetailItem, user: DetailUser): boolean {
     );
 }
 
-/** `MUST PRESERVE` #7: every live-TV editor is gated on `EnableLiveTvManagement`. */
+/** Every live-TV control depends on it. */
 export function canManageLiveTv(user: DetailUser): boolean {
     return Boolean(user.Policy?.EnableLiveTvManagement);
 }
 
-/** `renderTimerEditor` — the stop-recording action. */
+/** Stop a recording in progress. */
 export function canCancelTimer(item: DetailItem, user: DetailUser): boolean {
     return Boolean(
         item.Type === 'Recording' &&
@@ -150,7 +138,7 @@ export function canCancelTimer(item: DetailItem, user: DetailUser): boolean {
     );
 }
 
-/** `renderSeriesTimerEditor` — the cancel-series action and the schedule section. */
+/** Cancel a series timer, and see what it scheduled. */
 export function canCancelSeriesTimer(
     item: DetailItem,
     user: DetailUser
@@ -166,12 +154,12 @@ export function canRate(item: DetailItem): boolean {
     return Boolean(itemHelper.canRate(item));
 }
 
-/** `renderHeaderBackdrop`: `Person` and `Book` only ever have a primary image. */
+/** A person or a book only ever has a primary image. */
 export function hasBackdrop(item: DetailItem): boolean {
     return item.Type !== 'Person' && item.Type !== 'Book';
 }
 
-/** `setPeopleHeader`: the cast heading differs for audio, albums, books and photos. */
+/** The heading of the cast, which differs for music, books and photos. */
 export function peopleHeadingKey(item: DetailItem): string {
     if (
         item.MediaType === 'Audio' ||
@@ -184,7 +172,7 @@ export function peopleHeadingKey(item: DetailItem): string {
     return 'HeaderCastAndCrew';
 }
 
-/** `renderChildren`'s section heading. */
+/** The heading of the children. */
 export function childrenHeadingKey(item: DetailItem): string {
     if (item.Type === 'Season') return 'Episodes';
     if (item.Type === 'Series') return 'HeaderSeasons';
@@ -192,24 +180,19 @@ export function childrenHeadingKey(item: DetailItem): string {
     return 'Items';
 }
 
-/**
- * `renderChildren` hides its own heading for albums and seasons.
- *
- * Recorded because it is the reason `music-album` and `season` list no heading in the frozen
- * fixture despite rendering `listChildrenCollapsible`.
- */
+/** Albums and seasons list their children right away, with no heading. */
 export function childrenHeadingIsHidden(item: DetailItem): boolean {
     return item.Type === 'MusicAlbum' || item.Type === 'Season';
 }
 
-/** `renderMoreFromArtist`'s entry gate. */
+/** Whether to look for more from the same artist. */
 export function hasMoreFromArtist(item: DetailItem): boolean {
     if (item.Type === 'MusicArtist' || item.Type === 'Audio') return true;
     const albumArtists = item.AlbumArtists as unknown[] | undefined;
     return item.Type === 'MusicAlbum' && Boolean(albumArtists?.length);
 }
 
-/** `inferContext` — the context the nested metadata lists used, in preference to `params.context`. */
+/** The library an item belongs to, as the links of its metadata name it. */
 export function inferContext(item: DetailItem): string | undefined {
     if (item.Type === 'Movie' || item.Type === 'BoxSet') return 'movies';
     if (
@@ -231,7 +214,7 @@ export function inferContext(item: DetailItem): string | undefined {
     return undefined;
 }
 
-/** Cast and guest cast, split the way `setInitialCollapsibleState` splits them. */
+/** The cast on one side, the guests on the other. */
 export function splitCast(item: DetailItem): {
     cast: DetailItem[];
     guestCast: DetailItem[];
@@ -243,7 +226,7 @@ export function splitCast(item: DetailItem): {
         if (person.Type === 'GuestStar') {
             guestCast.push(person);
         } else if (person.Type === 'Artist' || person.Type === 'AlbumArtist') {
-            // Excluded until artists move to the persons endpoint. Preserved as-is.
+            // Artists are not persons on the server yet.
             continue;
         } else {
             cast.push(person);
@@ -253,7 +236,7 @@ export function splitCast(item: DetailItem): {
     return { cast, guestCast };
 }
 
-/** Chapters that can actually be shown: the legacy route drops the set when the first has no image. */
+/** The chapters to show: none when the first has no image. */
 export function renderableChapters(item: DetailItem): DetailItem[] {
     const chapters = (item.Chapters ?? []) as DetailItem[];
     if (chapters.length && !chapters[0].ImageTag) return [];

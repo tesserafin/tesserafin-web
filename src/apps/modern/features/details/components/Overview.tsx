@@ -5,17 +5,14 @@ import markdownIt from 'markdown-it';
 import { useSlotText } from 'hooks/useSlotText';
 
 /**
- * The overview.
+ * The overview: markdown, sanitised by DOMPurify.
  *
- * Same pipeline as the legacy route: markdown, then DOMPurify. The clamp control is rendered
- * unconditionally rather than from a `scrollHeight`/`offsetHeight` comparison — the legacy
- * measurement is not reproducible outside a laid-out browser (contract §15.3 records that it was
- * never characterized), and a control whose visibility depends on measurement cannot be asserted.
- * It is a `<button>` with a real accessible name, so it is keyboard-reachable either way.
+ * The toggle is always there. Showing it only when the text overflows would take a measurement of
+ * the laid-out page.
  */
 const Overview: FC<{ markdown: string }> = ({ markdown }) => {
     const [expanded, setExpanded] = useState(false);
-    // THEME-A2: both labels of the one toggle are slots, offered together in the Studio.
+    // Both labels of the one toggle are slots, offered together in the Theme Studio.
     const expandLabel = useSlotText(
         'details.overview.expand.label',
         'ShowMore',

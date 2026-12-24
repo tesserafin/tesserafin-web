@@ -158,13 +158,7 @@ describe('contract.ts <-> theme.schema.json', () => {
     });
 
     it('publishes the Item Details recipe vocabulary as runtime lists identical to the schema', () => {
-        /*
-         * Order matters here, not just membership. `PLATFORM_DEFAULT_PRESENTATION.page.itemDetails`
-         * IS `ITEM_DETAILS_SECTIONS`, so the declaration order in `contract.ts` is the platform
-         * default composition — and `itemDetails.recipe.test.tsx` proves that order reproduces the
-         * pre-binding page for all 24 equivalence classes. A schema that listed the same names in
-         * a different order would make the two documents disagree about what "the default" is.
-         */
+        // The order matters too: it is the one of the platform default.
         const itemDetails = (
             defs.pageRecipes.properties as Record<
                 string,

@@ -15,13 +15,6 @@ import datetime from 'scripts/datetime';
 import PlayedButton from 'elements/emby-playstatebutton/PlayedButton';
 import FavoriteButton from 'elements/emby-ratingbutton/FavoriteButton';
 
-/*
- * Alias specifiers, not relative ones, and deliberately.
- * `tests/itemDetails/ledger.effectFrontier.test.ts` reads this slice's imports from source and
- * skips anything starting with `.`, so a relative import of a NEW outward dependency would be
- * invisible to the one gate that exists to catch exactly that. Spelled this way both modules are
- * seen, and the ledger's `effectFrontier` table is required to classify them.
- */
 import { usePersonalLibraryUpdate } from 'apps/modern/features/home/api/usePersonalLibrary';
 import { useContentPackManagement } from 'apps/modern/features/contentPacks/hooks/useContentPackManagement';
 
@@ -39,15 +32,7 @@ import {
     playbackGates
 } from '../utils/itemPredicates';
 
-/**
- * The content-pack assignment dialog, behind its OWN import boundary (#138 §8).
- *
- * `useContentPackManagement` above is a policy read and a type-only import, so it costs nothing.
- * The dialog is different: it reaches the feature's mutations and therefore the generated
- * `ContentPacksApi`. Importing it eagerly would pull 61 KB of generated client into the
- * `item-details` chunk for every viewer, including the ones who will never see the control. This
- * keeps it in the content-pack chunk, requested when the dialog is first opened.
- */
+/** Loaded when it is first opened: it brings the generated `ContentPacksApi`, 61 KB. */
 const ContentPackAssignment = lazy(
     () =>
         import(
@@ -61,14 +46,7 @@ interface ActionButtonProps {
     onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-/**
- * One principal action.
- *
- * `data-detail-action` names the action the way the frozen contract names it. Like
- * `data-detail-section` it is a characterization hook, not a theming surface. The accessible name
- * is the translated label, so every control has a meaningful name — Phase 9's requirement, and one
- * the legacy icon-only buttons met only through `title`.
- */
+/** One action. `data-detail-action` tells the tests which one it is. */
 const ActionButton: FC<ActionButtonProps> = ({ name, label, onClick }) => (
     <button
         type='button'
@@ -96,10 +74,7 @@ const positionOf = (item: DetailItem | undefined): number =>
     (item?.UserData as { PlaybackPositionTicks?: number } | undefined)
         ?.PlaybackPositionTicks ?? 0;
 
-/**
- * What Play will actually do, in its label (WEB-UX-1). "Resume" alone hid where; on a series,
- * "Play" hid that it continues an episode the viewer is in the middle of.
- */
+/** What Play will do: resume where, or go on with which episode of a series. */
 function playLabel(
     item: DetailItem,
     isResumable: boolean,
@@ -131,12 +106,7 @@ function playLabel(
     return globalize.translate('Play');
 }
 
-/**
- * The action bar.
- *
- * Every control here is outside the theme contract (RFC-0007 §6.1) and stays that way. The order is
- * the frozen order; the gates are the frozen gates.
- */
+/** The actions the item offers to this user, in a fixed order. */
 const DetailActionBar: FC<DetailActionBarProps> = ({
     item,
     user,
@@ -157,12 +127,7 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
     /** The control focus returns to when the assignment dialog closes. */
     const contentPacksButtonRef = useRef<HTMLElement | null>(null);
 
-    /**
-     * The context menu is offered only when it has commands.
-     *
-     * Runs ONCE per item. The legacy route ran `getCommands` twice — `MAY CHANGE` #6 releases that,
-     * and delta D13 records the change.
-     */
+    /** The menu is offered only when it has commands. */
     useEffect(() => {
         let cancelled = false;
         void itemContextMenu

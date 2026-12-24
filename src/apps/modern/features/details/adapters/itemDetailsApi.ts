@@ -1,14 +1,6 @@
 /**
- * The one place the Item Details slice reaches the server.
- *
- * Phase 3 requirement 10: where a legacy service remains necessary, isolate it behind a narrow
- * typed adapter, and keep the rendering components away from the legacy API client and the global
- * event buses. Every read below is one the frozen contract already records — the migration
- * preserves the request inventory member-for-member so that
- * `tests/fixtures/item-details/legacy-contract.json` can judge the migrated route unchanged.
- * `docs/tesserafin/item-details-migration.md` §2 records why that is deliberate and what it costs.
- *
- * Nothing here renders. Nothing that renders imports this.
+ * The one place where the Item Details page reaches the server. The components read through the
+ * hooks of `api/useItemDetails.ts`, never from here.
  */
 import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 import { loadLibraryApi } from 'lib/tesserafin-sdk/httpApis';
@@ -19,7 +11,7 @@ import { ServerConnections } from 'lib/serverConnections';
 
 import type { DetailsRouteParams } from '../utils/routeParams';
 
-/** A minimal structural view of the fields this route branches on. */
+/** The fields of an item this page branches on. */
 export interface DetailItem {
     Id?: string;
     Name?: string;
@@ -46,11 +38,7 @@ export interface ItemList {
     TotalRecordCount?: number;
 }
 
-/**
- * The legacy `apiClient` surface this route uses, named exactly as the frozen read inventory names
- * it. Typing it structurally rather than importing the client's own type keeps the adapter honest:
- * a member that is not listed here cannot be reached from the slice at all.
- */
+/** The members of the API client this page uses. One that is not listed here cannot be called. */
 interface LegacyApiClient {
     serverId(): string;
     getCurrentUserId(): string;
@@ -81,12 +69,7 @@ interface LegacyApiClient {
     ): () => void;
 }
 
-/**
- * The API client for this route.
- *
- * `serverId` selects the SERVER; it never selects the item. That is `MUST PRESERVE` #1 and the one
- * rule about `serverId` the migration may not relax.
- */
+/** The API client of the page. `serverId` selects the server, never the item. */
 export function getDetailsApiClient(serverId?: string): LegacyApiClient {
     return (serverId
         ? ServerConnections.getApiClient(serverId)
@@ -99,13 +82,7 @@ function apiClientFor(item: DetailItem): LegacyApiClient {
     ) as unknown as LegacyApiClient;
 }
 
-/**
- * The primary read, chosen by the frozen precedence.
- *
- * `kind: null` is a bounded failure, not a throw. The legacy route threw synchronously from inside
- * a `Promise.all` argument list, escaping its own `.catch` and leaving the spinner up forever
- * (`SUSPECT` #1). Returning a rejected promise keeps the caller's error path reachable.
- */
+/** Reads the item the address names. An address that names none is a failure like another. */
 export function fetchPrimaryItem(
     client: LegacyApiClient,
     params: DetailsRouteParams
@@ -128,7 +105,7 @@ export function fetchPrimaryItem(
     }
 }
 
-/** A malformed `/details` URL. Carried as a value so the route can render a bounded error. */
+/** A `/details` address that names no item. */
 export class InvalidDetailsRouteError extends Error {
     constructor() {
         super('Invalid request');
@@ -221,7 +198,7 @@ export function fetchItemsByName(
     return client.getItems(user.Id ?? client.getCurrentUserId(), query);
 }
 
-/** Playlist children, through the playlist item endpoint the legacy viewer used. */
+/** The items of a playlist, in its own order. */
 export function fetchPlaylistItems(item: DetailItem): Promise<ItemList> {
     const client = apiClientFor(item);
     return client.getJSON(
@@ -342,10 +319,8 @@ export function fetchSeriesSchedule(item: DetailItem): Promise<ItemList> {
 }
 
 /**
- * The timers a series timer scheduled.
- *
- * The legacy route discarded the whole result when the first entry belonged to a different series
- * timer; that guard is preserved because the endpoint's filter is advisory.
+ * The recordings a series timer scheduled. The filter of the endpoint is only a hint: an answer
+ * that starts with another series timer is not about this one.
  */
 export function fetchSeriesTimerSchedule(item: DetailItem): Promise<ItemList> {
     const client = apiClientFor(item);
@@ -379,7 +354,7 @@ export function fetchLyrics(
     }) as Promise<{ Lyrics?: { Text?: string }[] }>;
 }
 
-/** The collections an item belongs to. The one read on the SDK surface. */
+/** The collections an item belongs to. */
 export function fetchItemCollections(
     item: DetailItem,
     userId: string
@@ -398,14 +373,14 @@ export function fetchItemCollections(
         .then((response) => (response.data?.Items ?? []) as DetailItem[]);
 }
 
-/** The download URL for a downloadable item. A URL builder, not a request. */
+/** The address an item downloads from. Makes no request. */
 export function itemDownloadUrl(item: DetailItem): string | null {
     const api = ServerConnections.getTesserafinApi(item.ServerId);
     if (!api) return null;
     return getItemDownloadUrl(api, { itemId: item.Id as string });
 }
 
-/** The live-TV channel a programme airs on — the target `Play` uses for a `Program`. */
+/** The channel a programme airs on, which is what plays when the programme does. */
 export function fetchProgramChannel(item: DetailItem): Promise<DetailItem> {
     const client = apiClientFor(item);
     return client.getLiveTvChannel(
@@ -414,7 +389,7 @@ export function fetchProgramChannel(item: DetailItem): Promise<DetailItem> {
     );
 }
 
-/** A scaled image URL. A URL builder, not a request. */
+/** The address of an image at a given size. Makes no request. */
 export function scaledImageUrl(
     item: DetailItem,
     options: Record<string, unknown>
@@ -422,12 +397,7 @@ export function scaledImageUrl(
     return apiClientFor(item).getScaledImageUrl(item.Id as string, options);
 }
 
-/**
- * Subscribe to `UserDataChanged` for the acting user.
- *
- * Returns the unsubscribe function; the caller owns it. The legacy route bound this on `viewshow`
- * and released it on `viewbeforehide`; here it is an effect, so an unmount cannot leak it.
- */
+/** Listens to `UserDataChanged`, and returns what stops listening. */
 export function subscribeToUserData(
     client: LegacyApiClient,
     handler: (message: { Data?: unknown }) => void

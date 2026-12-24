@@ -10,13 +10,7 @@ interface SceneGridProps {
     chapters: DetailItem[];
 }
 
-/**
- * Chapter cards.
- *
- * Replaces `components/cardbuilder/chaptercardbuilder`. The chapter image URL still comes from
- * `getScaledImageUrl`, which is why that member stays in the read inventory for the classes that
- * carry chapters.
- */
+/** The chapters, each with its image. */
 const SceneGrid: FC<SceneGridProps> = ({ item, chapters }) => (
     <MediaGrid context='chapters' minItemWidth='260px'>
         {chapters.map((chapter, index) => (

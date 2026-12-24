@@ -1,15 +1,8 @@
 /**
- * The Item Details read model.
+ * What the Item Details page reads, one hook per read.
  *
- * One hook per logical read, each with the SAME entry condition the legacy controller used. That
- * matters more than it looks: invariant 16 forbids suppressing a required logical read merely
- * because rendering changed. `minimal-video`, `program` and both `recording` classes all issue
- * `getSimilarItems` and render no related section; every class issues `getItemCollections` and only
- * `movie` renders one. So the QUERY is gated on the legacy branch condition and the SECTION is
- * gated on the result — never the other way round.
- *
- * Every query key carries the server, the lookup kind and the lookup value, so a route change
- * cannot show a late response belonging to the previous item.
+ * A read depends on the item only, never on whether its section will be shown. Every key carries
+ * the server and the item, so that a late answer cannot land on the page of another item.
  */
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 
@@ -51,23 +44,15 @@ export interface ItemDetailsPrimary {
 }
 
 /**
- * The primary read: the item and the acting user, together.
- *
- * The legacy route ran both in one `Promise.all` and treated either rejection as a single failure.
- * That grouping is behaviour — a page with an item but no user renders no permission-gated control
- * — so it is preserved rather than split into two independent queries.
+ * The item and the user, read together: without the user, the page could not tell which actions to
+ * offer.
  */
 export function useItemDetailsPrimary(
     params: DetailsRouteParams
 ): UseQueryResult<ItemDetailsPrimary> {
     return useQuery({
         queryKey: detailsQueryKey(params),
-        /*
-         * A malformed route issues no request at all. The legacy `getPromise` threw synchronously
-         * from inside a `Promise.all` argument list, escaping its own `.catch` (`SUSPECT` #1);
-         * disabling the query is the migrated form of "there is nothing to ask for", and it leaves
-         * retry policy to the application's client rather than overriding it here.
-         */
+        // An address that names no item has nothing to read.
         enabled: params.kind !== null,
         queryFn: async () => {
             const client = getDetailsApiClient(params.serverId);
@@ -126,7 +111,7 @@ export type ChildrenKind =
     | 'playlist'
     | 'folder';
 
-/** `setInitialCollapsibleState`, restated. Which child read a type gets, if any. */
+/** Which read gives the children of an item, if it has any. */
 export function childrenKind(item: DetailItem): ChildrenKind {
     if (item.Type === 'Playlist') return 'playlist';
     if (ITEMS_BY_NAME_TYPES.includes(item.Type ?? '')) return 'itemsByName';
@@ -170,12 +155,7 @@ export function useSeriesSchedule(
     });
 }
 
-/**
- * The related surface.
- *
- * Gated on the legacy TYPE predicate, not on whether the section will render. Four classes issue
- * this read and show nothing — invariant 16 says that must stay true.
- */
+/** Similar items, for the types that have some. */
 export function useSimilarItems(
     item: DetailItem | undefined
 ): SectionQuery<ItemList> {
@@ -186,7 +166,7 @@ export function useSimilarItems(
     });
 }
 
-/** Every class issues this. Only some render a section from it. */
+/** The collections the item belongs to. */
 export function useItemCollections(
     item: DetailItem | undefined,
     user: DetailUser | undefined
@@ -251,14 +231,7 @@ export function useMoreFromArtist(
     });
 }
 
-/**
- * Lyrics.
- *
- * `SUSPECT` #8 in the legacy route: the section was never hidden when `HasLyrics` was false,
- * because the whole block was skipped rather than the section cleared. Here the read is gated on
- * `HasLyrics` AND the type, and the section renders from the result — so a track without lyrics
- * shows no lyrics surface. Recorded as delta D5.
- */
+/** The lyrics of a track that has some. */
 export function useLyrics(
     item: DetailItem | undefined
 ): SectionQuery<{ Lyrics?: { Text?: string }[] }> {
@@ -279,7 +252,7 @@ export function useChannelGuide(
     });
 }
 
-/** The timers a series timer scheduled. Gated on `EnableLiveTvManagement`. */
+/** The recordings a series timer scheduled, for a user who may manage live TV. */
 export function useSeriesTimerSchedule(
     item: DetailItem | undefined,
     canManage: boolean

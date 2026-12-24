@@ -204,24 +204,13 @@ item IDs in order on top of it. Home's ledger compared endpoint names only, whic
 caught a shelf layout quietly asking for a smaller page.
 
 **Item Details** is done, and it cost by far the most, because it was a **migration before it was a
-binding**. It was a legacy `controller` + `view.html` route and one of the four `renderComponent`
-call sites in the repository, so #129 took it in four steps: inventory the legacy contract (1a),
-rewrite it in modern React on `src/ui` (1b), freeze its complete request and action ledger (1c),
-and only then bind the recipe (2). Splitting it that way is what kept a bounded vertical from
-becoming an unbounded rewrite.
+binding**: a legacy `controller` + `view.html` route had to become modern React on `src/ui` first
+(#129). Two rules came with it, and `tests/itemDetails/itemDetails.recipe.test.tsx` holds both:
 
-Step 2 added two invariants to Home's and Library's, both forced by how much product surface this
-route carries:
-
-- **a derived vocabulary, not an exposed one.** The migrated route names 33 surfaces with private
-  `data-detail-section` hooks. Publishing those as theme vocabulary would have made a Web DOM
-  detail into a cross-platform contract, so the eleven published families are derived from what
-  those surfaces MEAN, and `utils/itemDetailsRecipe.ts` is the only place the two vocabularies
-  meet. The derivation is proven per item type rather than per fixture, so it also covers the four
-  surfaces no equivalence class exercises.
-- **fixed regions are structural.** Playback, the track selectors, the user-data controls, the
-  recording editor, permission gates and required warnings are not merely "not offered" — the
-  published enum cannot name them, so no recipe can reach one.
+- a theme knows eleven **families** of content, not the sections of the page. Each section belongs
+  to one family, through the `SectionPlace` it is rendered in;
+- the name, the main facts, the actions, the track selectors and the recording controls have **no
+  family**, so no recipe can hide or move them.
 
 The Web renderer's `presentation.*` surface is now complete. What is left (§5) is `assets.roles`,
 `source.web.css` and one Home data source, and none of the three is a composition problem.

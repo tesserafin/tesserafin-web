@@ -16,14 +16,7 @@ interface SelectorProps {
     onChange?: (value: string) => void;
 }
 
-/**
- * One track selector.
- *
- * Rendered even when it has no options, because the frozen contract records all four as OFFERED
- * for every class whose track form is shown — `minimal-video` has no media streams at all and still
- * lists four selectors. An empty selector is `hidden`, so it is out of the accessibility tree and
- * invisible, exactly as the legacy hidden container was.
- */
+/** One track selector. Without options it is hidden, from assistive technology too. */
 const Selector: FC<SelectorProps> = ({
     name,
     label,
@@ -56,14 +49,9 @@ interface TrackSelectionsProps {
 }
 
 /**
- * Media-source, video, audio and subtitle selection.
+ * The version, video, audio and subtitle selectors.
  *
- * The video selector is offered and DISABLED. `SUSPECT` #3 records that it is never read; the
- * migration preserves it rather than silently dropping a recorded control, and
- * `docs/tesserafin/item-details-migration.md` §5 records why that needs an owner ruling.
- *
- * There is no `<form>` and no submit handler: the legacy one existed only to swallow an implicit
- * submit from an `emby-select` inside a form.
+ * The video selector is disabled: the player takes no such choice.
  */
 const TrackSelections: FC<TrackSelectionsProps> = ({ tracks }) => (
     <div className='rf-item-details__tracks'>
@@ -71,7 +59,7 @@ const TrackSelections: FC<TrackSelectionsProps> = ({ tracks }) => (
             name='selectSource'
             label={globalize.translate('LabelVersion')}
             options={tracks.sources}
-            // A single version is no choice; showing it only adds noise (WEB-UX-1-R1).
+            // A single version is no choice.
             hidden={tracks.sources.length <= 1}
             value={tracks.selectedSourceId}
             onChange={tracks.selectSource}

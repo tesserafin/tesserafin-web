@@ -7,13 +7,12 @@ import PrimaryMediaInfo from 'components/mediainfo/PrimaryMediaInfo';
 import SecondaryMediaInfo from 'components/mediainfo/SecondaryMediaInfo';
 import usePrimaryMediaInfo from 'components/mediainfo/usePrimaryMediaInfo';
 import useSecondaryMediaInfo from 'components/mediainfo/useSecondaryMediaInfo';
+import { useDeclareHeaderLead } from 'components/toolbar/headerLead';
 import { AppFeature } from 'constants/appFeature';
 import { useSlotText } from 'hooks/useSlotText';
 import globalize from 'lib/globalize';
-import datetime from 'scripts/datetime';
 import { detailsBanner } from 'scripts/settings/userSettings';
 import type { ItemDetailsSection } from 'themes/platform/contract';
-import { EmptyState, ErrorState, LoadingState, SectionTitle } from 'ui';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
 import type { DetailItem, DetailUser } from '../adapters/itemDetailsApi';
@@ -48,25 +47,29 @@ import {
     splitCast
 } from '../utils/itemPredicates';
 import {
-    composeItemDetails,
-    resolveHeroLayout
-} from '../utils/itemDetailsRecipe';
+    birthdayText,
+    deathDateText,
+    seriesAirTimeText
+} from '../utils/itemDates';
+import { placeFamilies, resolveHeroLayout } from '../utils/itemDetailsRecipe';
 import type { DetailsRouteParams } from '../utils/routeParams';
+import CollectionGroups from './CollectionGroups';
 import DetailActionBar from './DetailActionBar';
 import DetailImage from './DetailImage';
-import DetailSection from './DetailSection';
+import DetailSection, { SectionPlace } from './DetailSection';
 import ItemCollectionGrid from './ItemCollectionGrid';
 import ItemName from './ItemName';
-
-import './ItemDetailsView.scss';
+import ItemsSection from './ItemsSection';
+import MetadataLists from './MetadataLists';
+import Overview from './Overview';
 import PeopleGrid from './PeopleGrid';
+import ProgramGuide from './ProgramGuide';
 import RecordingFields from './RecordingFields';
 import SceneGrid from './SceneGrid';
 import ScheduleList from './ScheduleList';
 import TrackSelections from './TrackSelections';
-import MetadataLists from './MetadataLists';
-import Overview from './Overview';
-import { useDeclareHeaderLead } from 'components/toolbar/headerLead';
+
+import './ItemDetailsView.scss';
 
 interface ItemDetailsViewProps {
     item: DetailItem;
@@ -78,26 +81,12 @@ const list = (result: { Items?: DetailItem[] } | undefined) =>
     result?.Items ?? [];
 
 /**
- * The Item Details composition, ordered by the resolved recipe.
+ * The sections of the Item Details page, in the order the theme's recipe gives them.
  *
- * This is the migrated form of `docs/tesserafin/item-details-legacy-contract.md` §3, bound to
- * `presentation.page.itemDetails` by #129 Step 2. Three things are worth stating precisely:
- *
- *  1. **The recipe is read once, here.** This is the composition boundary — the highest point that
- *     knows every surface. No child reads a presentation, none of them can know a theme id, and
- *     nothing on this path parses a manifest or touches `localStorage`: `usePresentation()` returns
- *     an already-resolved value from a provider above the whole app.
- *  2. **Every hook above is called unconditionally**, before the recipe is consulted. A family the
- *     recipe omits is not rendered and is still fetched — hiding is a statement about what is
- *     SHOWN, never about what is REQUESTED (RFC-0007 §6.1). `itemDetails.recipe.test.tsx` replays
- *     the whole P7 ledger under nine recipes to say so.
- *  3. **The fixed header is anchored outside the recipe.** Identity, primary information, the
- *     action bar, the track selectors and the recording controls render in their product-defined
- *     order regardless of what the recipe says, because no theme may select, hide, reorder or move
- *     them.
- *
- * A section still renders only when its data is present and is absent when it is not
- * (`MUST PRESERVE` #10); the recipe decides ORDER and INCLUSION, never eligibility.
+ * The recipe decides which families of sections are shown and in which order, and nothing else:
+ *  - every read is made whatever the recipe says, so hiding a family changes no request;
+ *  - the header (name, facts, actions, track selectors, recording controls) is not in the recipe;
+ *  - a section without data stays absent, whatever the recipe says.
  */
 const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
     const queryClient = useQueryClient();
@@ -137,13 +126,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
         canManageLiveTv(user)
     );
 
-    /*
-     * The legacy route called
-     * `fillPrimaryMediaInfo(elem, item, { interactive: true, episodeTitle: false, subtitles: false })`,
-     * and `getMediaInfoHtml` treated every field as ON unless explicitly disabled
-     * (`options.x !== false`). The modern hook defaults them all to `false`, so the same set is
-     * requested here: everything except the episode title, which the legacy call turned off.
-     */
+    // Everything the line can say but the episode title, which the name block already shows.
     const primaryInfoOptions = {
         showYearInfo: true,
         showAudioContainerInfo: true,
@@ -163,12 +146,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
         item: item as never,
         ...primaryInfoOptions
     });
-    /*
-     * The legacy route called `fillSecondaryMediaInfo(elem, item, { interactive: true })`, and
-     * `getProgramInfoHtml` treated programme time, start date, channel number and channel name as
-     * ON unless explicitly disabled. The modern hook defaults them all to `false`, so they are
-     * requested here — same fields, same order.
-     */
+    // The time and the channel of a programme or a recording.
     const secondaryInfoOptions = {
         showProgramTimeInfo: true,
         showStartDateInfo: true,
@@ -186,30 +164,21 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
 
     const childKind = childrenKind(item);
     const childItems = list(children.data);
-    /*
-     * Which of the two child containers this class uses.
-     *
-     * `setInitialCollapsibleState` sends the items-by-name and playlist branches to
-     * `#listChildrenCollapsible` explicitly, and `renderChildren` picks between the two by
-     * `LIST_VIEW_TYPES`. Both rules matter: five classes in the frozen record are items-by-name
-     * types that are NOT in `LIST_VIEW_TYPES` and still land in the list container.
-     */
+    const childrenHeading = globalize.translate(childrenHeadingKey(item));
+    // Items by name and playlists list their children like the types of `LIST_VIEW_TYPES`.
     const isListChildren =
-        childrenKind(item) === 'itemsByName' ||
-        childrenKind(item) === 'playlist' ||
+        childKind === 'itemsByName' ||
+        childKind === 'playlist' ||
         LIST_VIEW_TYPES.includes(item.Type ?? '');
     const isBoxSet = item.Type === 'BoxSet';
+    const siblings = list(moreFromSeason.data);
+    const albumArtists = (item.AlbumArtists ?? []) as { Name?: string }[];
+    const lyricLines = lyrics.data?.Lyrics ?? [];
 
     const gates = playbackGates(item);
     const actionBarShown = item.Type !== 'Program' || gates.canPlay;
 
-    /**
-     * A collection whose children contain nothing playable offers no play and no shuffle.
-     *
-     * `SUSPECT` #9: the legacy route showed both controls and then hid them, re-focusing to
-     * compensate — a sequence its own source calls a HACK. The END STATE is preserved; the flicker
-     * and the compensating focus call are not. Delta D7.
-     */
+    /** A collection that holds nothing playable offers neither play nor shuffle. */
     const suppressPlayback =
         isBoxSet &&
         childItems.length > 0 &&
@@ -234,124 +203,81 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
         appHost.supports(AppFeature.ExternalLinks) &&
         externalLinks.length > 0;
 
+    const tagline = (item.Taglines as string[] | undefined)?.[0];
     const tags = ((item.Type === 'Program' ? [] : item.Tags) ?? []) as string[];
 
+    const isPerson = item.Type === 'Person';
+    const birthPlace = (item.ProductionLocations as string[] | undefined)?.[0];
     const isSeriesTimer = item.Type === 'SeriesTimer';
     const airTime = seriesAirTimeText(item);
 
-    /*
-     * The single recipe read, at the composition boundary.
-     *
-     * `usePresentation()` returns an ALREADY-RESOLVED presentation. Nothing here validates a
-     * manifest, reads `localStorage` or knows a theme id — the provider above the app did that
-     * once, which is what keeps the Item Details chunk free of the authoring and schema code.
-     */
+    // Resolved above the application: reading it here brings no manifest and no schema along.
     const recipe = usePresentation().page.itemDetails;
-    const composition = useMemo(() => composeItemDetails(recipe), [recipe]);
+    const places = useMemo(
+        () => placeFamilies(recipe.sections),
+        [recipe.sections]
+    );
     const hero = resolveHeroLayout({
-        treatment: composition.hero,
+        treatment: recipe.hero,
         itemSupportsBackdrop: hasBackdrop(item),
-        // The user's own preference for their own client. It outranks the theme, and it defaults
-        // to ON, so the platform default composes exactly what the pre-binding route rendered.
+        // The viewer's own setting outranks the theme.
         userWantsBackdrop: detailsBanner(),
         itemHasBackdropImage:
             ((item.BackdropImageTags ?? []) as string[]).length > 0
     });
-    // THEME-B2: the immersive band is a lead image the header may overlap (`overlap: hero`).
+    // The immersive band is a lead image, which the header may overlap.
     useDeclareHeaderLead(hero.treatment === 'immersive');
 
-    /**
-     * Each published content family's surfaces.
-     *
-     * The gates are the ones the migrated route already had, unchanged: a family renders what its
-     * data supports and nothing more. What the recipe decides is the ORDER these are emitted in
-     * and WHICH of them are emitted at all — never the gates, never the queries above.
-     */
-    const families: Record<
-        ItemDetailsSection,
-        (column: 'hero' | 'full') => React.ReactNode
-    > = {
-        overview: (column) => (
+    /** The sections of each family. The recipe orders the families and never opens a gate. */
+    const families: Record<ItemDetailsSection, React.ReactNode> = {
+        overview: (
             <>
-                {((item.Taglines ?? []) as string[]).length ? (
-                    <DetailSection
-                        name='tagline'
-                        column={column}
-                        slot='overview'
-                    >
+                {tagline ? (
+                    <DetailSection name='tagline'>
                         <p>
-                            <bdi>{((item.Taglines as string[]) ?? [])[0]}</bdi>
+                            <bdi>{tagline}</bdi>
                         </p>
                     </DetailSection>
                 ) : null}
 
                 {item.Overview ? (
-                    <DetailSection
-                        name='overview'
-                        column={column}
-                        slot='overview'
-                    >
+                    <DetailSection name='overview'>
                         <Overview markdown={item.Overview as string} />
                     </DetailSection>
                 ) : null}
             </>
         ),
 
-        mediaInfo: (column) => (
+        mediaInfo: (
             <>
-                {item.Type === 'Person' && item.PremiereDate ? (
-                    <DetailSection
-                        name='itemBirthday'
-                        column={column}
-                        slot='mediaInfo'
-                    >
+                {isPerson && item.PremiereDate ? (
+                    <DetailSection name='itemBirthday'>
                         <p>{birthdayText(item)}</p>
                     </DetailSection>
                 ) : null}
 
-                {item.Type === 'Person' &&
-                ((item.ProductionLocations ?? []) as string[]).length ? (
-                    <DetailSection
-                        name='itemBirthLocation'
-                        column={column}
-                        slot='mediaInfo'
-                    >
+                {isPerson && birthPlace ? (
+                    <DetailSection name='itemBirthLocation'>
                         <p>
-                            {globalize.translate(
-                                'BirthPlaceValue',
-                                ((item.ProductionLocations as string[]) ??
-                                    [])[0]
-                            )}
+                            {globalize.translate('BirthPlaceValue', birthPlace)}
                         </p>
                     </DetailSection>
                 ) : null}
 
-                {item.Type === 'Person' && item.EndDate ? (
-                    <DetailSection
-                        name='itemDeathDate'
-                        column={column}
-                        slot='mediaInfo'
-                    >
+                {isPerson && item.EndDate ? (
+                    <DetailSection name='itemDeathDate'>
                         <p>{deathDateText(item)}</p>
                     </DetailSection>
                 ) : null}
 
                 {airTime ? (
-                    <DetailSection
-                        name='seriesAirTime'
-                        column={column}
-                        slot='mediaInfo'
-                    >
+                    <DetailSection name='seriesAirTime'>
                         <p>{airTime}</p>
                     </DetailSection>
                 ) : null}
 
                 {tags.length ? (
-                    <DetailSection
-                        name='itemTags'
-                        column={column}
-                        slot='mediaInfo'
-                    >
+                    <DetailSection name='itemTags'>
                         <p>
                             {globalize.translate('TagsValue', tags.join(', '))}
                         </p>
@@ -359,11 +285,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                 ) : null}
 
                 {externalLinksShown ? (
-                    <DetailSection
-                        name='itemExternalLinks'
-                        column={column}
-                        slot='mediaInfo'
-                    >
+                    <DetailSection name='itemExternalLinks'>
                         <ul>
                             {externalLinks.map((link) => (
                                 <li key={link.Url}>
@@ -380,51 +302,30 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                     </DetailSection>
                 ) : null}
 
-                <DetailSection
-                    name='itemDetailsGroup'
-                    column={column}
-                    slot='mediaInfo'
-                >
+                <DetailSection name='itemDetailsGroup'>
                     <MetadataLists item={item} layout={recipe.facts} />
                 </DetailSection>
             </>
         ),
 
-        nextUp: (column) =>
-            list(nextUp.data).length ? (
-                <DetailSection
-                    name='nextUpSection'
-                    column={column}
-                    slot='nextUp'
-                    heading={globalize.translate('NextUp')}
-                >
-                    <ItemCollectionGrid
-                        items={list(nextUp.data)}
-                        aspect='backdrop'
-                    />
-                </DetailSection>
-            ) : null,
+        nextUp: (
+            <ItemsSection
+                name='nextUpSection'
+                heading={globalize.translate('NextUp')}
+                items={list(nextUp.data)}
+                aspect='backdrop'
+            />
+        ),
 
-        episodes: (column) => (
+        episodes: (
             <>
                 {isBoxSet ? (
-                    <DetailSection
-                        name='collectionItems'
-                        column={column}
-                        slot='episodes'
-                    >
+                    <DetailSection name='collectionItems'>
                         <CollectionGroups items={childItems} />
                     </DetailSection>
                 ) : null}
 
-                {/*
-                 * Revealed by TYPE, not by result count. `setInitialCollapsibleState` unhid
-                 * `#listChildrenCollapsible` before the items-by-name and playlist reads resolved,
-                 * and `renderChildren` unhid its container for every non-`BoxSet` folder whatever
-                 * the result was. Five classes in the frozen record show this section with no
-                 * children, so gating it on `childItems.length` would silently drop a recorded
-                 * surface.
-                 */}
+                {/* Shown even when it is empty: for these types, "nothing here" is the answer. */}
                 {childKind !== 'none' && !isBoxSet ? (
                     <DetailSection
                         name={
@@ -432,108 +333,74 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                                 ? 'listChildrenCollapsible'
                                 : 'childrenCollapsible'
                         }
-                        column={column}
-                        slot='episodes'
-                        heading={globalize.translate(childrenHeadingKey(item))}
+                        heading={childrenHeading}
                         headingHidden={childrenHeadingIsHidden(item)}
                     >
                         <ItemCollectionGrid
                             items={childItems}
-                            label={globalize.translate(
-                                childrenHeadingKey(item)
-                            )}
+                            label={childrenHeading}
                         />
                     </DetailSection>
                 ) : null}
 
-                {list(additionalParts.data).length ? (
-                    <DetailSection
-                        name='additionalPartsCollapsible'
-                        column={column}
-                        slot='episodes'
-                        heading={globalize.translate('HeaderAdditionalParts')}
-                    >
-                        <ItemCollectionGrid
-                            items={list(additionalParts.data)}
-                            aspect='backdrop'
-                        />
-                    </DetailSection>
-                ) : null}
+                <ItemsSection
+                    name='additionalPartsCollapsible'
+                    heading={globalize.translate('HeaderAdditionalParts')}
+                    items={list(additionalParts.data)}
+                    aspect='backdrop'
+                />
             </>
         ),
 
-        lyrics: (column) =>
-            (lyrics.data?.Lyrics ?? []).length ? (
-                <DetailSection
-                    name='lyricsSection'
-                    column={column}
-                    slot='lyrics'
-                    heading={globalize.translate('Lyrics')}
-                >
-                    <p>
-                        {(lyrics.data?.Lyrics ?? []).map((line, index) => (
-                            <React.Fragment key={index}>
-                                {line.Text}
-                                <br />
-                            </React.Fragment>
-                        ))}
-                    </p>
-                </DetailSection>
-            ) : null,
+        lyrics: lyricLines.length ? (
+            <DetailSection
+                name='lyricsSection'
+                heading={globalize.translate('Lyrics')}
+            >
+                <p>
+                    {lyricLines.map((line, index) => (
+                        <React.Fragment key={index}>
+                            {line.Text}
+                            <br />
+                        </React.Fragment>
+                    ))}
+                </p>
+            </DetailSection>
+        ) : null,
 
-        moreFrom: (column) => (
+        moreFrom: (
             <>
-                {list(moreFromSeason.data).length >= 2 ? (
-                    <DetailSection
-                        name='moreFromSeasonSection'
-                        column={column}
-                        slot='moreFrom'
-                        heading={globalize.translate(
-                            'MoreFromValue',
-                            (item.SeasonName as string) ?? ''
-                        )}
-                    >
-                        <ItemCollectionGrid
-                            items={list(moreFromSeason.data)}
-                            aspect='backdrop'
-                        />
-                    </DetailSection>
-                ) : null}
-
-                {list(moreFromArtist.data).length ? (
-                    <DetailSection
-                        name='moreFromArtistSection'
-                        column={column}
-                        slot='moreFrom'
-                        heading={
-                            item.Type === 'MusicArtist'
-                                ? globalize.translate('HeaderAppearsOn')
-                                : globalize.translate(
-                                      'MoreFromValue',
-                                      (
-                                          (item.AlbumArtists ?? []) as {
-                                              Name?: string;
-                                          }[]
-                                      )[0]?.Name ?? ''
-                                  )
-                        }
-                    >
-                        <ItemCollectionGrid
-                            items={list(moreFromArtist.data)}
-                            aspect='square'
-                        />
-                    </DetailSection>
-                ) : null}
+                <ItemsSection
+                    name='moreFromSeasonSection'
+                    heading={globalize.translate(
+                        'MoreFromValue',
+                        (item.SeasonName as string) ?? ''
+                    )}
+                    // The episode of the page is one of them.
+                    items={siblings.length > 1 ? siblings : []}
+                    aspect='backdrop'
+                />
+                <ItemsSection
+                    name='moreFromArtistSection'
+                    heading={
+                        item.Type === 'MusicArtist'
+                            ? globalize.translate('HeaderAppearsOn')
+                            : globalize.translate(
+                                  'MoreFromValue',
+                                  albumArtists[0]?.Name ?? ''
+                              )
+                    }
+                    items={list(moreFromArtist.data)}
+                    aspect='square'
+                />
             </>
         ),
 
-        cast: (column) => (
+        cast: (
             <>
                 {cast.length ? (
                     <DetailSection
                         name='castCollapsible'
-                        column={column}
-                        slot='cast'
                         heading={globalize.translate(peopleHeadingKey(item))}
                     >
                         <PeopleGrid
@@ -547,8 +414,6 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                 {guestCast.length ? (
                     <DetailSection
                         name='guestCastCollapsible'
-                        column={column}
-                        slot='cast'
                         heading={globalize.translate('HeaderGuestCast')}
                     >
                         <PeopleGrid
@@ -561,13 +426,11 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
             </>
         ),
 
-        schedule: (column) => (
+        schedule: (
             <>
                 {isSeriesTimer && canManageLiveTv(user) ? (
                     <DetailSection
                         name='seriesTimerScheduleSection'
-                        column={column}
-                        slot='schedule'
                         heading={globalize.translate('Schedule')}
                     >
                         <ScheduleList items={list(seriesTimerSchedule.data)} />
@@ -575,11 +438,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                 ) : null}
 
                 {item.Type === 'TvChannel' ? (
-                    <DetailSection
-                        name='programGuideSection'
-                        column={column}
-                        slot='schedule'
-                    >
+                    <DetailSection name='programGuideSection'>
                         <ProgramGuide items={list(channelGuide.data)} />
                     </DetailSection>
                 ) : null}
@@ -587,8 +446,6 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                 {list(seriesSchedule.data).length ? (
                     <DetailSection
                         name='seriesScheduleSection'
-                        column={column}
-                        slot='schedule'
                         heading={scheduleTitle.text}
                         headingLang={scheduleTitle.langAttribute}
                     >
@@ -598,73 +455,44 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
             </>
         ),
 
-        extras: (column) => (
+        extras: (
             <>
-                {(specials.data ?? []).length ? (
-                    <DetailSection
-                        name='specialsCollapsible'
-                        column={column}
-                        slot='extras'
-                        heading={globalize.translate('SpecialFeatures')}
-                    >
-                        <ItemCollectionGrid
-                            items={specials.data ?? []}
-                            aspect='backdrop'
-                        />
-                    </DetailSection>
-                ) : null}
-
-                {list(musicVideos.data).length ? (
-                    <DetailSection
-                        name='musicVideosCollapsible'
-                        column={column}
-                        slot='extras'
-                        heading={globalize.translate('MusicVideos')}
-                    >
-                        <ItemCollectionGrid
-                            items={list(musicVideos.data)}
-                            aspect='backdrop'
-                        />
-                    </DetailSection>
-                ) : null}
+                <ItemsSection
+                    name='specialsCollapsible'
+                    heading={globalize.translate('SpecialFeatures')}
+                    items={specials.data ?? []}
+                    aspect='backdrop'
+                />
+                <ItemsSection
+                    name='musicVideosCollapsible'
+                    heading={globalize.translate('MusicVideos')}
+                    items={list(musicVideos.data)}
+                    aspect='backdrop'
+                />
             </>
         ),
 
-        chapters: (column) =>
-            chapters.length ? (
-                <DetailSection
-                    name='scenesCollapsible'
-                    column={column}
-                    slot='chapters'
-                    heading={globalize.translate('HeaderScenes')}
-                >
-                    <SceneGrid item={item} chapters={chapters} />
-                </DetailSection>
-            ) : null,
+        chapters: chapters.length ? (
+            <DetailSection
+                name='scenesCollapsible'
+                heading={globalize.translate('HeaderScenes')}
+            >
+                <SceneGrid item={item} chapters={chapters} />
+            </DetailSection>
+        ) : null,
 
-        related: (column) => (
+        related: (
             <>
-                {(collections.data ?? []).length ? (
-                    <DetailSection
-                        name='collectionsCollapsible'
-                        column={column}
-                        slot='related'
-                        heading={globalize.translate('Collections')}
-                    >
-                        <ItemCollectionGrid items={collections.data ?? []} />
-                    </DetailSection>
-                ) : null}
-
-                {list(similar.data).length ? (
-                    <DetailSection
-                        name='similarCollapsible'
-                        column={column}
-                        slot='related'
-                        heading={globalize.translate('HeaderMoreLikeThis')}
-                    >
-                        <ItemCollectionGrid items={list(similar.data)} />
-                    </DetailSection>
-                ) : null}
+                <ItemsSection
+                    name='collectionsCollapsible'
+                    heading={globalize.translate('Collections')}
+                    items={collections.data ?? []}
+                />
+                <ItemsSection
+                    name='similarCollapsible'
+                    heading={globalize.translate('HeaderMoreLikeThis')}
+                    items={list(similar.data)}
+                />
             </>
         )
     };
@@ -675,30 +503,19 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
             data-rf-hero={hero.treatment}
             data-rf-controls={recipe.controls}
         >
-            {/*
-             * The item's own artwork. `MUST PRESERVE` #9: a poster is always rendered, and Person
-             * and Book never get a backdrop. It carries no `data-detail-section` because the frozen
-             * record never named it as one — it was a template element — so it is asserted by its
-             * own gate rather than by the section list.
-             */}
             <DetailImage
                 item={item}
                 hero={hero}
                 ambient={recipe.backdrop === 'ambient'}
             />
 
-            {/*
-             * The FIXED HEADER. Anchored above the recipe and in its product-defined order: item
-             * identity, the information the page is required to state, the playback controls, the
-             * track selectors and the recording controls. No recipe selects, hides, reorders or
-             * moves any of these, and none of them carries a `data-rf-slot`.
-             */}
-            <DetailSection name='nameContainer' column='hero'>
+            {/* The header: these parts are not in the recipe, and stay above it in this order. */}
+            <DetailSection name='nameContainer'>
                 <ItemName item={item} />
             </DetailSection>
 
             {primaryInfo.length > 0 && !isSeriesTimer ? (
-                <DetailSection name='itemMiscInfo-primary' column='hero'>
+                <DetailSection name='itemMiscInfo-primary'>
                     <PrimaryMediaInfo
                         item={item as never}
                         {...primaryInfoOptions}
@@ -707,7 +524,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
             ) : null}
 
             {secondaryInfo.length > 0 && !isSeriesTimer ? (
-                <DetailSection name='itemMiscInfo-secondary' column='hero'>
+                <DetailSection name='itemMiscInfo-secondary'>
                     <SecondaryMediaInfo
                         item={item as never}
                         {...secondaryInfoOptions}
@@ -716,7 +533,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
             ) : null}
 
             {actionBarShown ? (
-                <DetailSection name='mainDetailButtons' column='hero'>
+                <DetailSection name='mainDetailButtons'>
                     <DetailActionBar
                         item={item}
                         user={user}
@@ -728,185 +545,25 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
             ) : null}
 
             {tracks.isOffered ? (
-                <DetailSection name='trackSelections' column='hero'>
+                <DetailSection name='trackSelections'>
                     <TrackSelections tracks={tracks} />
                 </DetailSection>
             ) : null}
 
             {item.Type === 'Program' && canManageLiveTv(user) ? (
-                <DetailSection name='recordingFields' column='hero'>
+                <DetailSection name='recordingFields'>
                     <RecordingFields item={item} />
                 </DetailSection>
             ) : null}
 
-            {/* The theme-controllable composition, in the resolved recipe's order. */}
-            {composition.families.map(({ family, column }) => (
-                <React.Fragment key={family}>
-                    {families[family](column)}
-                </React.Fragment>
+            {/* The families of the recipe, in its order. */}
+            {places.map((place) => (
+                <SectionPlace.Provider key={place.family} value={place}>
+                    {families[place.family]}
+                </SectionPlace.Provider>
             ))}
         </div>
     );
 };
 
-/**
- * `renderSeriesAirTime`, byte-identical.
- *
- * `SUSPECT` #7 records that this emits untranslated English (`daily`, ` at `, `Aired `/`Airs `).
- * It is preserved verbatim: adding translation keys would touch the i18n corpus, which the P6 scope
- * neither includes nor excludes, and Step 2 did not widen its scope to take it on. Still open.
- */
-function seriesAirTimeText(item: DetailItem): string {
-    if (item.Type !== 'Series') return '';
-
-    let text = '';
-    const airDays = (item.AirDays ?? []) as string[];
-    if (airDays.length) {
-        text +=
-            airDays.length === 7
-                ? 'daily'
-                : airDays.map((day) => `${day}s`).join(',');
-    }
-    if (item.AirTime) text += ` at ${item.AirTime as string}`;
-    if (!text) return '';
-    return (item.Status === 'Ended' ? 'Aired ' : 'Airs ') + text;
-}
-
-function birthdayText(item: DetailItem): string {
-    const birthday = datetime.parseISO8601Date(item.PremiereDate, true);
-    const value = globalize.translate(
-        'BirthDateValue',
-        birthday.toLocaleDateString()
-    );
-    if (item.EndDate) return value;
-    const years = yearsBetween(birthday, new Date());
-    return `${value} ${globalize.translate('AgeValue', years)}`;
-}
-
-function deathDateText(item: DetailItem): string {
-    const deathday = datetime.parseISO8601Date(item.EndDate, true);
-    const value = globalize.translate(
-        'DeathDateValue',
-        deathday.toLocaleDateString()
-    );
-    if (!item.PremiereDate) return value;
-    const birthday = datetime.parseISO8601Date(item.PremiereDate, true);
-    return `${value} ${globalize.translate('AgeValue', yearsBetween(birthday, deathday))}`;
-}
-
-function yearsBetween(start: Date, end: Date): number {
-    let years = end.getFullYear() - start.getFullYear();
-    const beforeAnniversary =
-        end.getMonth() < start.getMonth() ||
-        (end.getMonth() === start.getMonth() &&
-            end.getDate() < start.getDate());
-    if (beforeAnniversary) years -= 1;
-    return years;
-}
-
-/**
- * A collection's children, grouped by item type in the frozen order.
- *
- * `renderCollectionItems`' type table, unchanged. A group renders only when it has members, and
- * whatever is left over lands in "Other Items".
- */
-const COLLECTION_GROUPS: { key: string; type?: string; mediaType?: string }[] =
-    [
-        { key: 'Movies', type: 'Movie' },
-        { key: 'Series', type: 'Series' },
-        { key: 'Episodes', type: 'Episode' },
-        { key: 'HeaderVideos', mediaType: 'Video' },
-        { key: 'Albums', type: 'MusicAlbum' },
-        { key: 'Books', type: 'Book' },
-        { key: 'Collections', type: 'BoxSet' }
-    ];
-
-const CollectionGroups: FC<{ items: DetailItem[] }> = ({ items }) => {
-    if (!items.length) {
-        return (
-            <EmptyState
-                title={globalize.translate('Items')}
-                description={globalize.translate('MessageNoItemsAvailable')}
-            />
-        );
-    }
-
-    let rest = items;
-    const groups: { key: string; items: DetailItem[] }[] = [];
-
-    for (const group of COLLECTION_GROUPS) {
-        const matched = rest.filter(
-            (entry) =>
-                (group.mediaType && entry.MediaType === group.mediaType) ||
-                entry.Type === group.type
-        );
-        rest = rest.filter((entry) => !matched.includes(entry));
-        if (matched.length) groups.push({ key: group.key, items: matched });
-    }
-
-    if (rest.length) groups.push({ key: 'HeaderOtherItems', items: rest });
-
-    return (
-        <>
-            {groups.map((group) => (
-                <div key={group.key}>
-                    <SectionTitle data-detail-heading='collectionItems'>
-                        {globalize.translate(group.key)}
-                    </SectionTitle>
-                    <ItemCollectionGrid
-                        items={group.items}
-                        aspect={group.key === 'Albums' ? 'square' : 'poster'}
-                    />
-                </div>
-            ))}
-        </>
-    );
-};
-
-/**
- * The channel guide, grouped by air date.
- *
- * The date heading uses `scripts/datetime`'s formatter with the same options the legacy route used,
- * so the heading string is identical — the frozen fixture records it literally
- * (`'Saturday, January 1'`) rather than as a translation key.
- */
-const ProgramGuide: FC<{ items: DetailItem[] }> = ({ items }) => {
-    const groups: { label: string; items: DetailItem[] }[] = [];
-
-    for (const entry of items) {
-        const start = datetime.parseISO8601Date(entry.StartDate);
-        const label = datetime.toLocaleDateString(start, {
-            weekday: 'long',
-            month: 'long',
-            day: 'numeric'
-        });
-        const current = groups[groups.length - 1];
-        if (current && current.label === label) {
-            current.items.push(entry);
-        } else {
-            groups.push({ label, items: [entry] });
-        }
-    }
-
-    return (
-        <>
-            {groups.map((group) => (
-                <div key={group.label}>
-                    <SectionTitle data-detail-heading='programGuideSection'>
-                        {group.label}
-                    </SectionTitle>
-                    <ul>
-                        {group.items.map((entry) => (
-                            <li key={entry.Id} data-id={entry.Id}>
-                                {entry.Name}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            ))}
-        </>
-    );
-};
-
-export { ErrorState, LoadingState };
 export default ItemDetailsView;

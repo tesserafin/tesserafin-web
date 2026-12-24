@@ -1,13 +1,5 @@
 // @vitest-environment jsdom
-/**
- * The content-pack affordance on the Item Details action bar (#138 §8, §9.14).
- *
- * The ABSENT half is already proved at scale: `tests/itemDetails/` replays all 24 equivalence
- * classes, none of whose acting users has `EnableContentPackManagement`, and the ledger declares
- * `btnContentPacks` absent in every one of them. What that suite cannot show is the PRESENT half —
- * no fixture user has the capability — so this covers it, plus the exact gate in both directions on
- * one class.
- */
+/** The action that assigns an item to content packs, for who may manage them only (#138). */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -44,8 +36,6 @@ const apiState: {
 } = {};
 vi.mock('hooks/useApi', () => ({ useApi: () => apiState }));
 
-// The action bar's own dependencies, stubbed to their inert answers: this suite is about one
-// control's presence, not about playback capability or the context menu.
 vi.mock('components/itemContextMenu', () => ({
     default: {
         getCommands: () => Promise.resolve([]),

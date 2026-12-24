@@ -1,4 +1,4 @@
-import React, { type FC, type ReactNode } from 'react';
+import React, { type FC } from 'react';
 import { Link } from 'react-router-dom';
 
 import itemHelper from 'components/itemHelper';
@@ -9,35 +9,22 @@ import type { DetailItem } from '../adapters/itemDetailsApi';
 interface ParentLink {
     id: string;
     name: string;
-    type: string;
-    serverId?: string;
+    type: 'Series' | 'Season' | 'MusicAlbum' | 'MusicArtist';
 }
 
-/**
- * The parent links the name block carries, in the frozen order.
- *
- * `MUST PRESERVE` #8: an episode links to its series AND its season. The legacy block emitted these
- * as `data-action="link"` anchors driven by `components/shortcuts`; here they are ordinary router
- * links, which is `MAY CHANGE` #7. The `data-*` attributes are kept because the frozen fixture
- * identifies the links by `data-type` / `data-id`.
- */
-export function parentLinks(item: DetailItem): ParentLink[] {
+/** What the item is a part of: an episode of its series and season, a track of its album. */
+function parentLinks(item: DetailItem): ParentLink[] {
     const links: ParentLink[] = [];
-    const serverId = item.ServerId;
 
-    if (item.Type === 'Episode' && item.SeriesName && item.SeriesId) {
+    if (
+        (item.Type === 'Episode' || item.Type === 'Season') &&
+        item.SeriesName &&
+        item.SeriesId
+    ) {
         links.push({
             id: item.SeriesId as string,
             name: item.SeriesName as string,
-            type: 'Series',
-            serverId
-        });
-    } else if (item.Type === 'Season' && item.SeriesName && item.SeriesId) {
-        links.push({
-            id: item.SeriesId as string,
-            name: item.SeriesName as string,
-            type: 'Series',
-            serverId
+            type: 'Series'
         });
     }
 
@@ -49,8 +36,7 @@ export function parentLinks(item: DetailItem): ParentLink[] {
         links.push({
             id: item.SeasonId as string,
             name: (item.SeasonName as string) ?? '',
-            type: 'Season',
-            serverId
+            type: 'Season'
         });
     } else if (
         (item.Type === 'MusicVideo' || item.Type === 'Audio') &&
@@ -60,15 +46,13 @@ export function parentLinks(item: DetailItem): ParentLink[] {
         links.push({
             id: item.AlbumId as string,
             name: item.Album as string,
-            type: 'MusicAlbum',
-            serverId
+            type: 'MusicAlbum'
         });
     }
 
     return links;
 }
 
-/** The artist links an album, track or music video carries above its name. */
 function artistLinks(item: DetailItem): ParentLink[] {
     const artists = (item.AlbumArtists ??
         (item.Type === 'MusicVideo' ? item.ArtistItems : undefined) ??
@@ -77,78 +61,58 @@ function artistLinks(item: DetailItem): ParentLink[] {
     return artists.slice(0, 10).map((artist) => ({
         id: artist.Id ?? '',
         name: artist.Name ?? '',
-        type: 'MusicArtist',
-        serverId: item.ServerId
+        type: 'MusicArtist'
     }));
 }
-
-/**
- * A parent link.
- *
- * `color: inherit` so the link takes the name block's own foreground rather than the theme's link
- * colour. Not decoration: the link sits on the detail hero, where the default link blue fails WCAG
- * AA contrast — axe reports `color-contrast` on exactly this element otherwise. The legacy block
- * carried the same inline `color: inherit` for the same reason.
- */
-const ParentAnchor: FC<{ link: ParentLink }> = ({ link }) => (
-    <Link
-        // `getRouteUrl` answers an address for an `href`, a router link wants the path in it.
-        to={appRouter
-            .getRouteUrl(
-                { Id: link.id, Type: link.type, ServerId: link.serverId },
-                { itemType: link.type, serverId: link.serverId }
-            )
-            .substring(1)}
-        data-id={link.id}
-        data-type={link.type}
-        data-serverid={link.serverId}
-        style={{ color: 'inherit' }}
-    >
-        {link.name}
-    </Link>
-);
 
 interface ItemNameProps {
     item: DetailItem;
 }
 
-/**
- * The name block.
- *
- * One `h1` for the item, one `h2`-level parent line where the item has one. The legacy block emitted
- * `h1`/`h3`/`h4` in an order that depended on which branch produced the parent name, producing an
- * invalid heading sequence on several classes; `MAY CHANGE` #1 releases the levels and Phase 4
- * requires a correct hierarchy, so the parent line is a paragraph and the item name is the only
- * heading. Delta D9.
- */
+/** The name of the item, the only `h1` of the page, under its artists or what it is a part of. */
 const ItemName: FC<ItemNameProps> = ({ item }) => {
     const artists = artistLinks(item);
-    const parents = parentLinks(item);
-    const displayName = itemHelper.getDisplayName(item, {
-        includeParentInfo: false
-    });
-
-    const parentLine: ReactNode[] = [];
-    if (artists.length) {
-        artists.forEach((link, index) => {
-            if (index > 0)
-                parentLine.push(<span key={`sep-${link.id}`}> / </span>);
-            parentLine.push(<ParentAnchor key={link.id} link={link} />);
-        });
-    } else {
-        parents.forEach((link, index) => {
-            if (index > 0) {
-                parentLine.push(<span key={`sep-${link.id}`}> - </span>);
-            }
-            parentLine.push(<ParentAnchor key={link.id} link={link} />);
-        });
-    }
+    const links = artists.length ? artists : parentLinks(item);
+    const separator = artists.length ? ' / ' : ' - ';
 
     return (
         <>
-            {parentLine.length ? <p>{parentLine}</p> : null}
+            {links.length ? (
+                <p>
+                    {links.map(({ id, name, type }, index) => (
+                        <React.Fragment key={id}>
+                            {index > 0 ? separator : null}
+                            <Link
+                                // `getRouteUrl` answers an address for an `href`, a router link
+                                // wants the path in it.
+                                to={appRouter
+                                    .getRouteUrl(
+                                        {
+                                            Id: id,
+                                            Type: type,
+                                            ServerId: item.ServerId
+                                        },
+                                        {
+                                            itemType: type,
+                                            serverId: item.ServerId
+                                        }
+                                    )
+                                    .substring(1)}
+                                // The colour of links is not readable enough on the artwork.
+                                style={{ color: 'inherit' }}
+                            >
+                                {name}
+                            </Link>
+                        </React.Fragment>
+                    ))}
+                </p>
+            ) : null}
             <h1>
-                <bdi>{displayName}</bdi>
+                <bdi>
+                    {itemHelper.getDisplayName(item, {
+                        includeParentInfo: false
+                    })}
+                </bdi>
             </h1>
             {item.OriginalTitle && item.OriginalTitle !== item.Name ? (
                 <p data-detail-original-title>{item.OriginalTitle as string}</p>

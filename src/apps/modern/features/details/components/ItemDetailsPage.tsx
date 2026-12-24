@@ -12,20 +12,7 @@ interface ItemDetailsPageProps {
     searchParams: Pick<URLSearchParams, 'get'>;
 }
 
-/**
- * The route's state machine: loading, malformed route, request failure, or the page.
- *
- * Three of the four outcomes are the migration's answer to two frozen defects:
- *
- *   - `SUSPECT` #1 — a `/details` URL with no recognised parameter threw synchronously past its own
- *     `.catch`, leaving a permanent spinner. Here it is a bounded error state and the loading
- *     indicator is gone. Delta D2.
- *   - `SUSPECT` #2 — a failed primary read rendered nothing, showed no error and never hid the
- *     spinner. Here it is an explicit error. Delta D3.
- *
- * `MUST PRESERVE` #10 still holds on the success path: a failed primary read leaves no
- * plausible-looking stale page, because there is no page until the read resolves.
- */
+/** The Item Details page: loading, an error, or the item. */
 const ItemDetailsPage: FC<ItemDetailsPageProps> = ({ searchParams }) => {
     const params = useMemo(
         () => parseDetailsRouteParams(searchParams),
@@ -52,8 +39,8 @@ const ItemDetailsPage: FC<ItemDetailsPageProps> = ({ searchParams }) => {
         );
     }
 
-    // Checked before the data: a refetch refused after the item was withdrawn keeps the old data,
-    // and a page offering Play on an item the server now refuses is the stale page #10 forbids.
+    // Before the data: a read refused because the item was withdrawn keeps the old data, and the
+    // page must not offer to play an item the server now refuses.
     if (primary.isError && isItemUnavailable(primary.error)) {
         return (
             <ErrorState

@@ -25,14 +25,6 @@ import {
     LIBRARY_FILTER_PRESENTATIONS,
     LIBRARY_LAYOUTS
 } from 'apps/modern/features/library/utils/libraryRecipe';
-/*
- * Same rule for Item Details: the families come from the LIVE ROUTE's composition module. That is
- * what guarantees the Studio can never offer a section the route does not draw — and, just as
- * importantly, that no FIXED surface can appear as an option: `PUBLISHED_FAMILIES` is the public
- * enum, and the action bar, the track selectors, the recording controls and the item's identity
- * are not in it.
- */
-import { PUBLISHED_FAMILIES } from 'apps/modern/features/details/utils/itemDetailsRecipe';
 import {
     GRID_CONTEXTS,
     HEADER_ACTION_LABELS,
@@ -57,6 +49,7 @@ import {
     ITEM_DETAILS_FACTS,
     ITEM_DETAILS_HEROES,
     ITEM_DETAILS_PEOPLE,
+    ITEM_DETAILS_SECTIONS,
     LOGIN_LAYOUTS,
     LOGIN_USERS,
     MEDIA_CARD_ASPECTS,
@@ -801,7 +794,7 @@ const ItemDetailsCompositionEditor: FC<ItemDetailsCompositionEditorProps> = ({
     // rather than stored, so the control has no state that could disagree with the draft.
     const rows = [
         ...selected,
-        ...PUBLISHED_FAMILIES.filter((family) => !selected.includes(family))
+        ...ITEM_DETAILS_SECTIONS.filter((family) => !selected.includes(family))
     ];
 
     // Spread for the same reason as Home's: `backdrop` is not this list's to drop.

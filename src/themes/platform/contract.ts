@@ -375,44 +375,14 @@ export const PAGE_BACKDROPS = ['none', 'ambient'] as const;
 export type PageBackdrop = (typeof PAGE_BACKDROPS)[number];
 
 /**
- * The content families an Item Details recipe may order (RFC-0007 §4.7).
+ * The families of content an Item Details recipe may choose and order (RFC-0007 §4.7). A list at
+ * runtime, since the record of the applied theme can be edited by hand.
  *
- * A runtime list for the reason {@link HOME_SECTIONS} is one — the applied-presentation record is
- * hand-editable and a union type cannot reject `{"sections":["castt"]}` at runtime.
+ * A family is a kind of content, whatever the item: `episodes` is what an item contains (seasons,
+ * tracks, the parts of a video), `mediaInfo` its facts (dates, tags, links, genres, studios, crew).
  *
- * ## What a token is, and what it is not
- *
- * Each name here is a durable, cross-platform USER-FACING CONTENT FAMILY. None of them is a Web
- * component, a DOM id, a Jellyfin name or an item type. In particular this vocabulary is NOT the
- * 33 `data-detail-section` identifiers the migrated route emits: those are characterization hooks
- * that let the frozen P5 fixture judge the route, they are private implementation evidence, and no
- * recipe reads or exposes one. `apps/modern/features/details/utils/itemDetailsRecipe.ts` is the
- * single place the two vocabularies meet, and it maps every concrete surface to exactly one token
- * here or to a permanently fixed region.
- *
- * ## The five names that were already published
- *
- * `overview`, `cast`, `episodes`, `related` and `mediaInfo` shipped in the closed contract before
- * any route read it. They are RETAINED VERBATIM, because renaming a published enum member would
- * invalidate manifests that are valid today, and a closed vocabulary that renames itself is not
- * closed. Two of them read oddly against the rule that a token must not encode an item type or a
- * legacy name:
- *
- *   - `episodes` covers a folder's contained children whatever they are — seasons, episodes,
- *     tracks, playlist entries, collection members, the further parts of a multi-part video;
- *   - `mediaInfo` covers the item's factual panel: birth and death dates, birthplace, broadcast
- *     day, tags, outward reference links and the genre/studio/crew lists.
- *
- * Both are wider than their names suggest. That is a cost of backward compatibility, paid once and
- * documented here; the six names ADDED by #129 Step 2 follow the rule.
- *
- * ## What a recipe cannot reach
- *
- * There is deliberately no token for the item's identity, its primary information, the action bar,
- * the media-source/audio/subtitle/video selectors, the played/favourite/rating controls, the
- * recording editor, permission gates or any warning. Those are FIXED REGIONS: RFC-0007 §6.1 keeps
- * them outside theme authority, and a token for one of them would be a theme deciding what the
- * product does rather than how it looks.
+ * The name of the item, its main facts, its actions, the track selectors and the recording controls
+ * have no family: no theme can hide or move them.
  */
 export const ITEM_DETAILS_SECTIONS = [
     'overview',
@@ -434,8 +404,7 @@ export type ItemDetailsSection = (typeof ITEM_DETAILS_SECTIONS)[number];
  * How the item's artwork is laid out. A LAYOUT treatment, never data eligibility (RFC-0007 §6.1).
  *
  * No value here causes an extra image or API request, none overrides the user's details-banner
- * setting, none gives a `Person` or a `Book` a backdrop, and the poster is rendered under all
- * four — `MUST PRESERVE` #9 is a product guarantee, not a theme preference.
+ * setting, none gives a `Person` or a `Book` a backdrop, and the poster is rendered under all four.
  *
  * `immersive` (THEME-IDENTITY-1) makes the item's backdrop the page's lead: a full-width band
  * with the identity, facts and actions set over its foot, and the poster as a smaller inset. It

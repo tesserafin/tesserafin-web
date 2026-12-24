@@ -11,16 +11,7 @@ interface UserDataMessage {
     UserDataList?: { Key?: string }[];
 }
 
-/**
- * Refresh the item when the server reports that ITS user data changed.
- *
- * `MUST PRESERVE` #6: the websocket-driven refresh, and that it matches on the acting user and on
- * the item's own `UserData.Key` — a change to a different item must not refresh this page.
- *
- * The subscription is an effect, so it is released on unmount and on any change of item or server.
- * The legacy route bound it on `viewshow` and released it on `viewbeforehide`, which left it live
- * across a `viewdestroy` that never fired.
- */
+/** Reads the item again when the server says that this user's data about it changed. */
 export function useUserDataRefresh(
     item: DetailItem | undefined,
     serverId: string | undefined,

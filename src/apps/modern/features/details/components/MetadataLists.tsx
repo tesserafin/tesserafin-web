@@ -13,7 +13,7 @@ import type { ItemDetailsFacts } from 'themes/platform/contract';
 import type { DetailItem } from '../adapters/itemDetailsApi';
 import { inferContext } from '../utils/itemPredicates';
 
-/** The six metadata lists, in the frozen order. */
+/** The metadata lists, in the order they are shown. */
 const METADATA_TYPES = [
     PersonKind.Author,
     PersonKind.Creator,
@@ -24,19 +24,10 @@ const METADATA_TYPES = [
 ];
 
 /**
- * The six metadata lists — as ordinary React children of the application root.
+ * Who made the item, its studios and its genres, as one definition list.
  *
- * This is the reason #129 exists. The legacy route created a NESTED REACT ROOT per list, each with
- * its own provider stack and each therefore invisible to `PresentationContext`. Six roots per render
- * became zero.
- *
- * THEME-IDENTITY-1 lays them out as ONE definition list instead of six label/value boxes, so the
- * recipe's `facts` can group them: `table` gives each list a labelled row, `inline` runs the values
- * together under the title. Which lists exist, their order, their gates and their links come from
- * `ItemDetailsMetadataList`'s own rules, unchanged — the layout is the only thing `facts` reaches.
- *
- * The container is always rendered, even when every list is empty — the frozen fixture records
- * `itemDetailsGroup` as present for all 24 classes.
+ * The theme's `facts` lays it out: `table` gives each list a row with its label, `inline` runs the
+ * values together under the title. The lists, their order and their links are the same in both.
  */
 const MetadataLists: FC<{ item: DetailItem; layout: ItemDetailsFacts }> = ({
     item,

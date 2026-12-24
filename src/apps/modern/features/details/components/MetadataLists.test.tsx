@@ -93,12 +93,8 @@ const render = (layout: 'table' | 'inline') => {
     };
 };
 
-/*
- * THEME-IDENTITY-1: `facts` regroups the people/studio/genre lists. It must never change WHICH
- * facts are shown, their labels or where they lead — only how they are laid out.
- */
-describe('MetadataLists — the facts recipe changes layout only', () => {
-    it('emits the same labelled lists and links under table and inline', () => {
+describe('MetadataLists', () => {
+    it('shows the same facts and links in both layouts', () => {
         const table = render('table');
         const inline = render('inline');
 
@@ -108,10 +104,9 @@ describe('MetadataLists — the facts recipe changes layout only', () => {
         expect(inline.links).toEqual(table.links);
     });
 
-    it('keeps the frozen list order and skips the empty lists', () => {
+    it('keeps its order and skips the empty lists', () => {
         const { terms, links } = render('inline');
-        // Director, then Studio, then Genres; the Actor is not a metadata list, and Author,
-        // Creator and Writer have no entries.
+        // An actor is no fact: the cast has its own section.
         expect(terms).toEqual(['Director', 'Studio', 'Genres']);
         expect(links).toEqual([
             ['Agnès V.', '#/person?id=p1'],

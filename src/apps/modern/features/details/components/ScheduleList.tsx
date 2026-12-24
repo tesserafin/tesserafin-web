@@ -4,12 +4,7 @@ import datetime from 'scripts/datetime';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 
-/**
- * A programme schedule — the series-timer schedule and the upcoming-on-TV list.
- *
- * Replaces `components/listview`'s `getListViewHtml` string composition. Server order is preserved;
- * nothing here sorts.
- */
+/** Programmes to come, in the order the server gave them. */
 const ScheduleList: FC<{ items: DetailItem[] }> = ({ items }) => (
     <ul className='rf-item-details__list'>
         {items.map((entry) => (

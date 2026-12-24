@@ -1,15 +1,6 @@
 /**
- * Item Details layout (tesserafin-web#129 Step 1b).
- *
- * Only `--rf-*` custom properties are read here, with static fallbacks. No legacy class name
- * (`detailPagePrimaryContent`, `detailPageSecondaryContainer`, `detailImageContainer`,
- * `detailLogo`, `padded-left`) and no id selector: those are the selectors the migration exists to
- * retire, and reusing them to get styling back would make a legacy selector this route's public
- * styling surface — invariant 8. Every class below is owned by this slice.
- *
- * The `data-detail-*` attributes are characterization hooks, so the layout is keyed on the `hero` /
- * `full` SLOT rather than on individual section names: adding a section must not require a
- * stylesheet edit, and no rule here can turn a section name into something a theme targets.
+ * The layout of the Item Details page: the poster in the first column, the sections beside it
+ * (`hero`) or across the page (`full`). A new section needs no rule here.
  */
 
 @use '../../../../../ui/styles/glass-surface' as glass;
@@ -81,16 +72,9 @@
 }
 
 /*
- * The artwork TREATMENT — `presentation.page.itemDetails.hero` (#129 Step 2).
- *
- * `data-rf-hero` is the one attribute a theme's hero choice reaches, and the rules below are the
- * whole of what it does: no treatment changes which images are built, which requests are issued or
- * which sections render. `backdrop` is deliberately UNSTYLED here — it is the platform default, so
- * leaving it to the base rules above is what keeps the default page as it is without a theme.
- *
- * `poster` drops the decorative band (the element is not rendered at all) and gives the poster the
- * space it frees. `minimal` goes further: a compact poster and tighter headings, for a page that
- * leads with its text.
+ * `page.itemDetails.hero`, the theme's treatment of the artwork. `backdrop` is the default, and the
+ * rules above. `poster` has no backdrop and gives its room to the poster; `minimal` leads with the
+ * text.
  */
 .rf-item-details[data-rf-hero='poster'] {
     --rf-item-details-poster-width: 24rem;
@@ -106,15 +90,9 @@
 }
 
 /*
- * `immersive` (THEME-IDENTITY-1): the item's backdrop is the page's entrance. The band runs the
- * full width at most of the first screen, and the identity, the facts, the actions and the track
- * selectors are set over its foot rather than below it — the picture and the information are one
- * block, where `backdrop` paints a faint band and then starts the page underneath it.
- *
- * Readability does not depend on the artwork: two scrims of the page BACKGROUND colour (opaque in
- * every palette, light or dark) run under the text — one up from the foot, one in from the start
- * edge where the text column sits. `resolveHeroLayout` only lets this treatment through when the
- * item has a backdrop the user allows; otherwise the page is laid out as `poster`.
+ * `immersive`: the backdrop is the entrance of the page, as wide as the screen, with the name, the
+ * facts, the actions and the track selectors over its foot. Two scrims in the colour of the page
+ * keep the text readable on any picture. `resolveHeroLayout` allows it only with a picture to show.
  */
 .rf-item-details[data-rf-hero='immersive'] {
     --rf-item-details-poster-width: 14rem;
@@ -155,10 +133,7 @@
     }
 }
 
-/*
- * The fact lists — `presentation.page.itemDetails.facts` (THEME-IDENTITY-1). Both layouts carry
- * the same `dt`/`dd` pairs and the same links; only the grouping differs.
- */
+/* `page.itemDetails.facts`: the same labels, values and links, laid out in two ways. */
 .rf-item-details__facts {
     margin: 0;
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
@@ -226,12 +201,7 @@
     }
 }
 
-/*
- * Sections.
- *
- * `hero` sits in the second column, beside the poster; `full` spans both. The legacy template made
- * the same split with `detailPagePrimaryContent` and the blocks under it (`MAY CHANGE` #2).
- */
+/* `hero` stands beside the poster, `full` takes both columns. */
 .rf-item-details__section {
     position: relative;
     z-index: 1;
@@ -257,10 +227,7 @@
     font-weight: var(--rf-typography-font-weight-medium, 500);
 }
 
-/*
- * The `minimal` treatment tightens headings too. Placed AFTER the base rule it overrides: a
- * lower-specificity selector must not follow a higher-specificity one (`no-descending-specificity`).
- */
+/* After the base rule it overrides, as `no-descending-specificity` asks. */
 .rf-item-details[data-rf-hero='minimal'] .rf-item-details__section-title {
     font-size: var(--rf-section-title-size, var(--rf-typography-font-size-md, 1rem));
 }
@@ -351,11 +318,7 @@
     font-weight: var(--rf-typography-font-weight-medium, 500);
 }
 
-/*
- * `PlayedButton` and `FavoriteButton` are React components whose icon styling lived in the legacy
- * stylesheets. They are wrapped rather than restyled from outside: this slice owns the wrapper, and
- * the legacy sheet is not imported.
- */
+/* `PlayedButton` and `FavoriteButton` bring their own markup, which takes its colour from here. */
 .rf-item-details__user-data {
     display: inline-flex;
     align-items: center;
@@ -487,13 +450,7 @@
     }
 }
 
-/*
- * Narrow viewports: one column, poster above the name.
- *
- * A width query rather than a device test — the legacy route read `dom.getWindowSize()` at RENDER
- * time to pick a composition, which is `MUST RETIRE` #4. The composition is identical here; only
- * the layout responds.
- */
+/* Narrow screens: one column, the poster above the name. */
 @media (width <= 60rem) {
     .rf-item-details {
         grid-template-columns: minmax(0, 1fr);
@@ -521,9 +478,8 @@
     }
 
     /*
-     * Every treatment but `poster` keeps the poster small on a phone and BESIDE the name
-     * (THEME-PRESENTATION-1): centred at 14rem it pushed the tracks below the first screen. Only
-     * `poster` makes the artwork the page's lead, so only `poster` keeps it large and on top.
+     * Every treatment but `poster` keeps the poster small and beside the name: centred at 14rem, it
+     * pushed the tracks below the first screen.
      */
     .rf-item-details:not([data-rf-hero='poster']) {
         grid-template-columns: 6rem minmax(0, 1fr);
@@ -562,14 +518,10 @@
 }
 
 /*
- * `controls: pill` (THEME-IDENTITY-1): the fixed controls dressed as a player's rather than as a
- * form. Same buttons and selects, same order, same labels and states; only their dress changes.
- *
- * The play action becomes the one large, filled pill on the page, with a play glyph drawn in CSS
- * (no extra element, so the accessible name is still the label alone). Secondary actions are
- * outlined pills, the played/favourite toggles round buttons on the theme's surface material, and
- * the selectors one wrapping row of chips: the label sits inside each chip as a caption over its
- * value, and the whole chip is the select's hit area.
+ * `page.itemDetails.controls: pill`: the same controls in the same order, dressed as a player's.
+ * Play is the one large filled pill, with a glyph drawn here so that its accessible name stays its
+ * label. The other actions are outlined pills, the toggles are round, and each track selector is a
+ * chip with its label as a caption.
  */
 .rf-item-details[data-rf-controls='pill'] {
     .rf-item-details__actions {
@@ -686,10 +638,7 @@
     }
 }
 
-/*
- * The immersive treatment's rhythm: the synopsis reads as a lead paragraph and the page breathes
- * between its sections, where `backdrop` keeps the catalogue's tight, even spacing.
- */
+/* `immersive` sets the synopsis as a lead paragraph, and leaves more room between the sections. */
 .rf-item-details[data-rf-hero='immersive'] .rf-item-details__section[data-detail-section='overview'] p {
     max-width: 60ch;
     font-size: var(--rf-typography-font-size-lg, 1.25rem);
@@ -707,9 +656,8 @@
 }
 
 /*
- * `people: portraits`: round head-shots with the name and role centred under them, no card
- * surface. The overlay caption of an image-led theme is put back under the picture here: a name
- * over a 7rem circle would cover the face it names.
+ * `page.itemDetails.people: portraits`: round pictures with the name and the role under them. The
+ * caption that some themes lay over a card would cover the face here.
  */
 .rf-item-details__people[data-rf-people='portraits'] {
     .rf-media-card {
@@ -769,9 +717,8 @@
 }
 
 /*
- * THEME-B2 `overlap: hero`: the immersive band rises under the bar by the header's measured
- * footprint and the page's content keeps its place below it, so the artwork gains the bar's height
- * and nothing readable moves under the header.
+ * With the header's `overlap: hero`, the immersive band rises under the bar and gains its height;
+ * the content keeps its place below the bar.
  */
 :root[data-rf-header-overlap] .rf-item-details[data-rf-hero='immersive'] {
     --rf-item-details-backdrop-height: calc(min(70vh, 40rem) + var(--rf-header-footprint, 0px));

@@ -213,14 +213,9 @@ const BASELINE: Readonly<Record<string, readonly string[]>> = {
         'legacy-scroller',
         'mui-internals'
     ],
-    // The third page vertical, and MIGRATED rather than bound (#129 Step 1b). Empty from the day
-    // it exists: the route that replaced `itemDetails/index.js` composes through published
-    // `src/ui` primitives, so there is no `cardbuilder` DOM, no nested React root and no generated
-    // MUI class name a theme could be forced to target. Step 2 binds a recipe onto this; it must
-    // find the boundary already clean.
-    // `html-injection` here is the item overview: server-authored markdown rendered and
-    // sanitised by DOMPurify (`Overview.tsx`), plus `RecordingFields.tsx` emptying the host it mounts
-    // the legacy recording buttons into. Recorded rather than excused, so a third use is a failure.
+    // `html-injection`: the overview, markdown rendered and then sanitised by DOMPurify
+    // (`Overview.tsx`), and the host of the legacy recording buttons, which `RecordingFields.tsx`
+    // empties.
     'apps/modern/features/details': ['html-injection'],
     // Search (DEBT-WEB-1): its rows were `cardBuilder` HTML injected into `emby-scroller`; they are
     // `MediaShelf`/`MediaCard` now, for global and library search alike (one route, both families).

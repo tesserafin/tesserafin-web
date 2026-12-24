@@ -225,9 +225,9 @@ whole fact panel — and that is a cost of compatibility, paid once and document
 by a rename.
 
 The **private** identifiers the Web renderer's own route uses to name its surfaces are deliberately
-not this vocabulary. They are characterization hooks that let a frozen contract judge a migrated
-route; publishing them would make a Web DOM detail into cross-platform theme vocabulary, and every
-other renderer would inherit a shape it has no reason to have.
+not this vocabulary. They serve its style sheet and its tests; publishing them would make a Web DOM
+detail into cross-platform theme vocabulary, and every other renderer would inherit a shape it has
+no reason to have.
 
 #### What no recipe can reach
 

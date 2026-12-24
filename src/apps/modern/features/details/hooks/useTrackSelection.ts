@@ -1,13 +1,8 @@
 /**
- * Media-source, video, audio and subtitle selection.
+ * The version, audio and subtitle tracks that Play will use.
  *
- * `MUST PRESERVE` #5: the choices, their defaults, the explicit "Off" subtitle option and the
- * `itemHelper.sortTracks` order. The selection is React state, so `Play` reads what is selected AT
- * CLICK TIME rather than a value captured when the page rendered — Phase 5's requirement, and the
- * one thing the legacy DOM-reading version got right only because it re-read the `<select>`.
- *
- * The video selector is offered and disabled, exactly as today. `SUSPECT` #3 records that it is
- * never read; removing a recorded selector is an owner decision, not a migration one, so it stays.
+ * The choice is React state, so Play reads what is selected when it is pressed. Subtitles can be
+ * turned off explicitly.
  */
 import { useCallback, useMemo, useState } from 'react';
 
@@ -121,8 +116,7 @@ export function useTrackSelection(
         null
     );
 
-    // A source change resets the track choices to that source's declared defaults, which is what
-    // the legacy `change` handler did by re-rendering all three selects.
+    // Another version has its own tracks, and its own defaults.
     const selectSource = useCallback((id: string) => {
         setSourceOverride(id);
         setAudioOverride(null);

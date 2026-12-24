@@ -9,7 +9,7 @@ import type { HeroLayout } from '../utils/itemDetailsRecipe';
 const tagsOf = (item: DetailItem) =>
     (item.ImageTags ?? {}) as Record<string, string | undefined>;
 
-/** `logoImageUrl`: the item's own logo, else the parent's, else nothing. */
+/** The item's own logo, else its parent's. */
 function logoUrl(item: DetailItem): string | null {
     const tags = tagsOf(item);
     if (tags.Logo) {
@@ -45,29 +45,11 @@ function backdropUrl(item: DetailItem): string | null {
 }
 
 /**
- * The item's own artwork: backdrop, logo and poster.
+ * The artwork of the item: backdrop, logo and poster.
  *
- * `MUST PRESERVE` #9: **a poster is always rendered**, and `Person` and `Book` never get a
- * backdrop. The first cut of this migration shipped with no item image at all and every section
- * assertion stayed green, because `.detailImageContainer` was a template element rather than a
- * named section in the frozen record. It is now asserted directly, per class, in
- * `itemDetails.characterization.test.tsx`.
- *
- * "Always rendered" means the ELEMENT, not the picture: an item with no primary image still gets
- * the poster frame, exactly as `buildCardImage` always emitted a card. That is what keeps the
- * artwork layout stable across items with and without artwork.
- *
- * ## What the recipe's `hero` does here, and what it must not
- *
- * Every URL below is built the same way under every treatment. That is deliberate and it is what
- * the P7 ledger measures: `artwork.scaledImageUrl` records the DISTINCT OPTION SETS this component
- * asks for, so a treatment that skipped building one would change the ledger — a theme deciding
- * which requests the route makes, which RFC-0007 §6.1 forbids outright.
- *
- * What the treatment decides is which elements are RENDERED. `backdrop` is the only treatment that
- * emits the decorative backdrop layer, and it does so only when the item may have one and the user
- * has not turned the details banner off. `minimal` additionally drops the logotype. The poster is
- * rendered under all three, for every class.
+ * The poster is always there, with a placeholder when the item has no image, so that the layout is
+ * the same for every item. The theme's `hero` decides which of the others are drawn. It never
+ * decides which image addresses are built.
  */
 const DetailImage: FC<{
     item: DetailItem;
@@ -94,7 +76,7 @@ const DetailImage: FC<{
                 />
             ) : null}
 
-            {/* The poster's own URL, so the layer never adds a request (RFC-0007 §6.1). */}
+            {/* The poster's own address, so that the layer adds no request. */}
             {poster && ambient ? <Ambient src={poster} /> : null}
 
             <div className='rf-item-details__poster' data-detail-image='poster'>

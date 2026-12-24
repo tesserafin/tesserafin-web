@@ -1,13 +1,4 @@
-/**
- * Every action the Item Details action bar can perform.
- *
- * Playback behaviour is APPLICATION logic. RFC-0007 §6.1 places playback controls, permission gates
- * and required warnings outside the theme contract, and Item Details carries more of each than any
- * other route — so none of this is reachable from a presentation recipe, now or after Step 2.
- *
- * The play options are built from the CURRENT track selection passed in at call time, never from a
- * value captured when the page rendered.
- */
+/** What the actions of the Item Details page do. No theme has a say in any of it. */
 import { useCallback } from 'react';
 
 import confirm from 'components/confirm/confirm';
@@ -45,11 +36,7 @@ export interface ContextMenuOptions {
     share: true;
 }
 
-/**
- * The context-menu option set, unchanged.
- *
- * `deleteItem` is gated on the ITEM's `CanDelete`, not on the user's role — `MUST PRESERVE` #7.
- */
+/** Whether an item may be deleted is a property of the item, not of the user's role. */
 export function contextMenuOptions(
     item: DetailItem,
     user: DetailUser,
@@ -90,7 +77,6 @@ interface UseItemActionsArgs {
     user: DetailUser;
     tracks: TrackSelection;
     serverId?: string;
-    /** Re-read the item; used after a mutation that changes it. */
     refresh: () => void;
 }
 
@@ -101,12 +87,7 @@ export function useItemActions({
     serverId,
     refresh
 }: UseItemActionsArgs): ItemActions {
-    /**
-     * Play, from the CURRENT selection.
-     *
-     * A `Program` plays its CHANNEL, never itself — Phase 5's playback-target requirement and the
-     * legacy `playCurrentItem` behaviour.
-     */
+    /** Plays the versions and tracks selected now. A programme plays its channel. */
     const start = useCallback(
         (startPositionTicks: number) => {
             if (item.Type === 'Program' && item.ChannelId) {
@@ -141,7 +122,6 @@ export function useItemActions({
         start(userData?.PlaybackPositionTicks ?? 0);
     }, [item, start]);
 
-    /** Replay always starts from zero, even when a resume position exists. */
     const replay = useCallback(() => start(0), [start]);
 
     const instantMix = useCallback(() => {
@@ -156,13 +136,7 @@ export function useItemActions({
         playbackManager.playTrailers(item);
     }, [item]);
 
-    /**
-     * The context menu targets THE ITEM.
-     *
-     * `SUSPECT` #4: the legacy handler re-fetched using the selected MEDIA-SOURCE id as an item id,
-     * so on a multi-version item the menu acted on whatever item happened to share that id. Phase 5
-     * requires the actual item; delta D4.
-     */
+    /** The menu is about the item, whatever version is selected. */
     const showContextMenu = useCallback(
         (anchor: HTMLElement) => {
             itemContextMenu
@@ -182,9 +156,7 @@ export function useItemActions({
                         refresh();
                     }
                 })
-                .catch(() => {
-                    /* dismissed */
-                });
+                .catch(() => {});
         },
         [item, refresh, user]
     );

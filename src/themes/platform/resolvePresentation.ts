@@ -233,29 +233,11 @@ export const PLATFORM_DEFAULT_PRESENTATION: ResolvedPresentation = {
             layout: 'centered',
             users: 'cards'
         },
-        /*
-         * Corrected at binding time, the way Home's was, and for the same reason.
-         *
-         * While nothing read it this declared `overview, cast, episodes, related, mediaInfo` —
-         * an order NO equivalence class rendered. `legacy-contract.json` recorded the comparison
-         * honestly at the time: 13 MISMATCH, 11 NOT APPLICABLE, 0 MATCH. Binding the capability
-         * without correcting the declaration would have silently recomposed Item Details for every
-         * user who has never touched a theme, which is precisely what a platform default exists to
-         * prevent.
-         *
-         * The order below is the one the MIGRATED route already rendered, expressed in the
-         * published vocabulary. `tests/fixtures/item-details/pre-binding-composition.json` — 24
-         * classes captured before this line changed, checksum-guarded in test source — is what says
-         * so, and `itemDetails.recipe.test.tsx` replays every class against it.
-         *
-         * `hero: 'backdrop'` is unchanged, because it was already right: the pre-binding route
-         * rendered the backdrop layer for every class that may have one.
-         */
+        // Every family, in the order of the published list.
         itemDetails: {
             hero: 'backdrop',
             sections: [...ITEM_DETAILS_SECTIONS],
             backdrop: 'none',
-            // What the route rendered before these keys existed.
             facts: 'table',
             controls: 'form',
             people: 'cards'
