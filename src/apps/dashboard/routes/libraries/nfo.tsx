@@ -1,7 +1,7 @@
 import { getSystemApi, type XbmcMetadataOptions } from 'lib/tesserafin-sdk';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';

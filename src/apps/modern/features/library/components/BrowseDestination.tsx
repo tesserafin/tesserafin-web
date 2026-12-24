@@ -558,6 +558,8 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
             <button
                 type='button'
                 className='rf-library-view__density-toggle'
+                data-rf-slot='button'
+                data-rf-button='second'
                 aria-pressed={!!queryState.favorite}
                 onClick={onFavoriteToggle}
             >
@@ -594,6 +596,8 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                     <button
                         type='button'
                         className='rf-library-view__density-toggle'
+                        data-rf-slot='button'
+                        data-rf-button='second'
                         aria-pressed={viewMode === 'list'}
                         aria-label={globalize.translate('LabelViewMode')}
                         onClick={onToggleViewMode}

@@ -40,6 +40,8 @@ export const EmptyState: FC<EmptyStateProps> = ({
                 <button
                     type='button'
                     className='rf-empty-state__action'
+                    data-rf-slot='button'
+                    data-rf-button='main'
                     onClick={onAction}
                 >
                     {actionLabel}

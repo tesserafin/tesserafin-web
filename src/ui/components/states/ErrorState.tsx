@@ -36,6 +36,8 @@ export const ErrorState: FC<ErrorStateProps> = ({
                 <button
                     type='button'
                     className='rf-error-state__retry'
+                    data-rf-slot='button'
+                    data-rf-button='main'
                     onClick={onRetry}
                 >
                     {retryLabel}

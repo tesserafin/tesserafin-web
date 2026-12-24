@@ -89,6 +89,22 @@ const SHAPE = {
 
 const SIZE = { small: 'Small', medium: 'Medium', large: 'Large' } as const;
 
+/** The corners of a control. */
+const CORNERS = {
+    rounded: "The theme's radius",
+    pill: 'Pill',
+    square: 'Square',
+    soft: 'Soft square',
+    cut: 'Cut corners',
+    ticket: 'Ticket'
+} as const;
+
+const FAMILY = {
+    inherit: 'Same as the text',
+    serif: 'Serif',
+    mono: 'Monospaced'
+} as const;
+
 const DENSITY = {
     compact: 'Compact',
     comfortable: 'Comfortable',
@@ -128,11 +144,63 @@ export const VOCABULARY = group('Presentation', {
             thin: 'Thin',
             hidden: 'Hidden',
             native: "The system's own"
+        })
+    }),
+
+    control: group('Controls', {
+        size: choice(
+            'Height',
+            SIZE,
+            'Of buttons, fields and lists of choices alike. On a touch screen, never smaller than a finger.'
+        )
+    }),
+
+    button: group('Buttons', {
+        shape: choice('Shape', CORNERS),
+        main: choice(
+            'The main button',
+            {
+                solid: 'Filled',
+                tonal: 'Tinted',
+                outline: 'Outlined',
+                glass: 'Frosted glass'
+            },
+            'The one thing to do on a page, such as Play or Save.'
+        ),
+        second: choice('Other buttons', {
+            solid: 'Solid',
+            tonal: 'Tinted',
+            outline: 'Outlined',
+            glass: 'Frosted glass',
+            plain: 'Text alone'
         }),
-        buttons: choice('Buttons', {
-            rounded: 'Rounded',
-            pill: 'Pill',
-            square: 'Square'
+        edge: choice('Border', {
+            none: 'None',
+            hairline: 'Hairline',
+            thick: 'Thick'
+        }),
+        depth: choice('Shadow', {
+            flat: 'None',
+            raised: 'Soft',
+            hard: 'Hard, as if printed'
+        }),
+        family: choice('Typeface', FAMILY),
+        letters: choice('Letters', {
+            normal: 'As written',
+            bold: 'Bold',
+            capitals: 'Capitals',
+            smallCapitals: 'Small capitals'
+        }),
+        hover: choice('Under the pointer', {
+            tint: 'Changes shade',
+            lift: 'Rises',
+            glow: 'Glows',
+            none: 'Stays the same'
+        }),
+        press: choice('When pressed', {
+            shrink: 'Shrinks',
+            sink: 'Goes down',
+            none: 'Changes shade'
         })
     }),
 

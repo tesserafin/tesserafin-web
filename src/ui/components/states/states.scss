@@ -99,15 +99,3 @@
 .rf-error-state__title {
     color: var(--rf-color-error, #c62828);
 }
-
-.rf-empty-state__action,
-.rf-error-state__retry {
-    cursor: pointer;
-    padding: var(--rf-spacing-xs, 4px) var(--rf-spacing-md, 16px);
-    color: var(--rf-color-on-primary, #fff);
-    border: 0;
-    border-radius: var(--rf-shape-radius-md, 0.2em);
-    background: var(--rf-color-primary, #00a4dc);
-    font-size: var(--rf-typography-font-size-sm, 0.875rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-}

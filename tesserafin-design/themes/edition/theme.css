@@ -1,4 +1,9 @@
-/* A printed film journal: serif headlines, rules instead of boxes. */
+/* A printed film journal: serif headlines, rules instead of boxes, ink instead of colour. */
+:root {
+    --rf-button-main-tone: var(--rf-color-text);
+    --rf-button-main-on-tone: var(--rf-color-background);
+    --rf-button-scale: 1.12;
+}
 [data-rf-slot="home-hero"] h2 {
     font-family: "Newsreader", Georgia, serif;
     font-weight: 400;
@@ -15,9 +20,4 @@
 }
 [data-rf-slot="home-hero"] {
     border-radius: 0;
-}
-[data-rf-slot="home-hero"] button,
-[data-rf-slot="home-hero"] > div > a {
-    border-radius: 0;
-    font-weight: 500;
 }

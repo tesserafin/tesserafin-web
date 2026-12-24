@@ -26,35 +26,6 @@
     gap: var(--rf-spacing-md, 16px);
 }
 
-.rf-library-view__density-toggle {
-    display: inline-flex;
-    align-items: center;
-    height: 2.25rem;
-    padding: 0 var(--rf-spacing-md, 16px);
-    color: var(--rf-color-text, #fff);
-    background: transparent;
-    border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
-    border-radius: var(--rf-shape-radius-sm, 4px);
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-sm, 0.875rem);
-    cursor: pointer;
-    transition:
-        color var(--rf-motion-duration-fast, 150ms)
-        var(--rf-motion-easing-standard, ease),
-        border-color var(--rf-motion-duration-fast, 150ms)
-        var(--rf-motion-easing-standard, ease);
-
-    &:hover {
-        border-color: var(--rf-color-text, #fff);
-    }
-
-    &[aria-pressed='true'] {
-        color: var(--rf-color-on-primary, #fff);
-        background: var(--rf-color-primary, #00a4dc);
-        border-color: var(--rf-color-primary, #00a4dc);
-    }
-}
-
 /*
  * The density toggle is the one control that is a direct child of the view's flex COLUMN, and a
  * column stretches its children: it drew as a full-width bar that read as a text field. Inside the

@@ -166,6 +166,8 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
             <button
                 type='button'
                 className='rf-content-pack-control'
+                data-rf-slot='button'
+                data-rf-button='second'
                 data-content-packs='create'
                 onClick={(event) => {
                     restoreFocusTo.current = event.currentTarget;
@@ -198,6 +200,8 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
                                 <button
                                     type='button'
                                     className='rf-content-pack-control'
+                                    data-rf-slot='button'
+                                    data-rf-button='second'
                                     data-content-packs='move-up'
                                     aria-label={`${globalize.translate('ContentPackMoveUp')}: ${pack.Name}`}
                                     disabled={index === 0}
@@ -220,6 +224,8 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
                                 <button
                                     type='button'
                                     className='rf-content-pack-control'
+                                    data-rf-slot='button'
+                                    data-rf-button='second'
                                     data-content-packs='move-down'
                                     aria-label={`${globalize.translate('ContentPackMoveDown')}: ${pack.Name}`}
                                     disabled={index === packs.length - 1}
@@ -242,6 +248,8 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
                                 <button
                                     type='button'
                                     className='rf-content-pack-control'
+                                    data-rf-slot='button'
+                                    data-rf-button='second'
                                     data-content-packs='rename'
                                     aria-label={`${globalize.translate('ButtonRename')}: ${pack.Name}`}
                                     onClick={(event) => {
@@ -255,6 +263,8 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
                                 <button
                                     type='button'
                                     className='rf-content-pack-control'
+                                    data-rf-slot='button'
+                                    data-rf-button='second'
                                     data-content-packs='delete'
                                     aria-label={`${globalize.translate('Delete')}: ${pack.Name}`}
                                     onClick={(event) => {

@@ -1,4 +1,4 @@
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import React, { type FC, lazy, Suspense, useEffect, useState } from 'react';
 
 import globalize from 'lib/globalize';

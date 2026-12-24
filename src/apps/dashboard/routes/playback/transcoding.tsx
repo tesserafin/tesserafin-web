@@ -18,7 +18,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
 import SearchIcon from '@mui/icons-material/Search';
 import Alert from '@mui/material/Alert';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import {
     type ActionFunctionArgs,
     Form,

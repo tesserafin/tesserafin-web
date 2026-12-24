@@ -1,9 +1,13 @@
+/* `ui/components/Button` draws the buttons proper. The others are bare: a row, a link, a tile. */
 .emby-button {
+    margin: 0.3em;
+}
+
+.emby-button:where(:not([data-rf-slot])) {
     position: relative;
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
-    margin: 0.3em;
     text-align: center;
     font-size: inherit;
     font-family: inherit;
@@ -31,14 +35,6 @@
     border: 0;
 }
 
-.button-flat {
-    background: transparent;
-
-    &:hover {
-        color: var(--rf-color-primary);
-    }
-}
-
 .button-link {
     background: transparent;
     color: var(--rf-color-primary);
@@ -52,7 +48,7 @@
     text-decoration: underline;
 }
 
-.emby-button > .material-icons {
+.emby-button:where(:not([data-rf-slot])) > .material-icons {
     /* For non-fab buttons that have icons */
     font-size: 1.36em;
 }
@@ -69,10 +65,6 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-}
-
-.raised,
-.fab {
     background: var(--rf-color-surface-variant);
     color: var(--rf-color-text-muted);
 
@@ -83,18 +75,7 @@
     }
 }
 
-.button-submit {
-    background: var(--rf-color-primary);
-    color: var(--rf-color-on-primary);
-
-    &:focus,
-    &:hover {
-        background: var(--rf-color-primary-hover);
-        color: var(--rf-color-on-primary);
-    }
-}
-
-.emby-button.show-focus:focus {
+.emby-button.show-focus:where(:not([data-rf-slot])):focus {
     background: var(--rf-color-primary);
     color: var(--rf-color-on-primary);
     transform: scale(1.2);
@@ -102,8 +83,7 @@
 }
 
 .emby-button.block {
-    display: block;
-    align-items: center;
+    display: flex;
     justify-content: center;
     margin: 0.25em 0;
     width: 100%;
@@ -221,13 +201,4 @@
 
 .buttonActive {
     color: var(--rf-color-primary) !important;
-}
-
-/* `surface.buttons`: text buttons only, icon buttons stay round. `rounded` is the theme's radius. */
-:root[data-rf-surface-buttons='pill'] :is(.MuiButton-root, .raised, .button-flat) {
-    border-radius: var(--rf-shape-radius-full);
-}
-
-:root[data-rf-surface-buttons='square'] :is(.MuiButton-root, .raised, .button-flat) {
-    border-radius: 0;
 }

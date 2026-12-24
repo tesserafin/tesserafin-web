@@ -1,4 +1,10 @@
 /* A street-food stall: sun rays, a striped awning, painted boards, truck-art edging. */
+:root {
+    --rf-button-edge-color: #2a0f3d;
+    --rf-button-shade: #2a0f3d;
+    --rf-button-second-tone: var(--rf-color-surface);
+    --rf-button-second-fill: 100%;
+}
 [data-rf-slot="home-composition"] {
     position: relative;
     padding-top: 5.5rem;
@@ -78,11 +84,9 @@
 [data-rf-slot="home-hero"] p {
     color: #fff4d9;
 }
-[data-rf-slot="home-hero"] button {
-    background: #ffc52e;
-    color: #2a0f3d;
-    font-size: 1.15rem;
-    box-shadow: 0.25rem 0.25rem 0 #2a0f3d;
+[data-rf-slot="home-hero"] [data-rf-slot="button"] {
+    --rf-button-main-tone: #ffc52e;
+    --rf-button-main-on-tone: #2a0f3d;
 }
 /* Shelf titles are hand-painted boards, hung slightly askew. */
 [data-rf-slot="media-shelf"] h2,

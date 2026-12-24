@@ -4,7 +4,7 @@ import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import FilterAlt from '@mui/icons-material/FilterAlt';
 import Clear from '@mui/icons-material/Clear';
 
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Popover from '@mui/material/Popover';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
@@ -173,6 +173,8 @@ const FilterButton: FC<FilterButtonProps> = ({
     return (
         <>
             <Button
+                variant='text'
+                color='inherit'
                 title={globalize.translate('Filter')}
                 aria-describedby={id}
                 onClick={handleClick}

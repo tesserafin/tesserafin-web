@@ -1,6 +1,6 @@
 import { CollectionType } from 'lib/tesserafin-sdk';
 import React, { FC, useCallback } from 'react';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import PlayArrow from '@mui/icons-material/PlayArrow';
 
 import { useLibrary } from 'apps/modern/features/libraries/hooks/useLibrary';

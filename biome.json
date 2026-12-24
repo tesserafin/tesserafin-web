@@ -479,6 +479,15 @@
             "linter": {
                 "rules": {
                     "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "paths": {
+                                    "@mui/material/Button": "Take it from ui/components/Button/Button, which the theme draws.",
+                                    "@mui/material/ButtonGroup": "Put buttons of ui/components/Button/Button in a Stack: a group hides which one matters."
+                                }
+                            }
+                        },
                         "useNamingConvention": {
                             "level": "off",
                             "options": {

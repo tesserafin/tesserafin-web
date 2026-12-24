@@ -3,7 +3,7 @@ import React, { FC, useCallback } from 'react';
 import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
 import SortByAlphaIcon from '@mui/icons-material/SortByAlpha';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
@@ -219,6 +219,8 @@ const SortButton: FC<SortButtonProps> = ({
     return (
         <>
             <Button
+                variant='text'
+                color='inherit'
                 title={globalize.translate('Sort')}
                 aria-describedby={id}
                 onClick={handleClick}

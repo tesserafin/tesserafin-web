@@ -20,7 +20,7 @@ import Loading from 'components/loading/LoadingComponent';
 import FormHelperText from '@mui/material/FormHelperText';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Alert from '@mui/material/Alert';
 import { getSystemApi } from 'lib/tesserafin-sdk';
 import { TrickplayScanBehavior } from 'lib/tesserafin-sdk';

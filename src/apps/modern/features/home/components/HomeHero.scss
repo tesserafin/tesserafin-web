@@ -81,27 +81,8 @@
 }
 
 .rf-home-hero__action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65em;
-    min-height: 44px;
     align-self: flex-start;
     margin-top: var(--rf-spacing-sm, 8px);
-    padding: var(--rf-spacing-xs, 4px) var(--rf-spacing-lg, 24px);
-    border-radius: var(--rf-shape-radius-full, 999px);
-    background-color: var(--rf-color-primary, #00a4dc);
-    color: var(--rf-color-on-primary, #000);
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-md, 1rem);
-    font-weight: var(--rf-typography-font-weight-bold, 700);
-    border: 0;
-    cursor: pointer;
-
-    &::before {
-        content: '';
-        border-block: 0.45em solid transparent;
-        border-left: 0.72em solid currentColor;
-    }
 }
 
 /*

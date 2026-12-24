@@ -16,6 +16,17 @@
             "border": "none",
             "elevation": "level0"
         },
+        "control": {
+            "size": "large"
+        },
+        "button": {
+            "shape": "ticket",
+            "main": "solid",
+            "second": "outline",
+            "letters": "capitals",
+            "hover": "glow",
+            "press": "sink"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

@@ -10,8 +10,19 @@ export const DEFAULT_PRESENTATION: Presentation = {
         variant: 'opaque',
         border: 'none',
         elevation: 'level1',
-        scrollbar: 'thin',
-        buttons: 'rounded'
+        scrollbar: 'thin'
+    },
+    control: { size: 'medium' },
+    button: {
+        shape: 'rounded',
+        main: 'solid',
+        second: 'tonal',
+        edge: 'none',
+        depth: 'flat',
+        family: 'inherit',
+        letters: 'normal',
+        hover: 'tint',
+        press: 'shrink'
     },
     mediaCard: {
         shape: 'rectangle',

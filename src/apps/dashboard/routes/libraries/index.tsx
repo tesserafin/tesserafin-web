@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 import Page from 'components/Page';
 import globalize from 'lib/globalize';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 import { useVirtualFolders } from 'apps/dashboard/features/libraries/api/useVirtualFolders';
 import useLiveTasks from 'apps/dashboard/features/tasks/hooks/useLiveTasks';

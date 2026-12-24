@@ -14,8 +14,20 @@
         "surface": {
             "variant": "opaque",
             "border": "none",
-            "elevation": "level0",
-            "buttons": "pill"
+            "elevation": "level0"
+        },
+        "control": {
+            "size": "large"
+        },
+        "button": {
+            "shape": "pill",
+            "main": "solid",
+            "second": "tonal",
+            "edge": "thick",
+            "depth": "hard",
+            "letters": "bold",
+            "hover": "lift",
+            "press": "sink"
         },
         "mediaCard": {
             "shape": "ogee",

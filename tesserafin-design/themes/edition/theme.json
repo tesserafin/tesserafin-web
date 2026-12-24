@@ -16,6 +16,13 @@
             "border": "hairline",
             "elevation": "level0"
         },
+        "button": {
+            "shape": "square",
+            "main": "solid",
+            "second": "outline",
+            "family": "serif",
+            "press": "none"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

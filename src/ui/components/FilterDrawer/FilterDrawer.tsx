@@ -145,6 +145,8 @@ export const FilterDrawer: FC<FilterDrawerProps> = ({
                 ref={triggerRef}
                 type='button'
                 className='rf-filter-drawer__trigger'
+                data-rf-slot='button'
+                data-rf-button='second'
                 aria-expanded={open}
                 onClick={toggle}
             >
@@ -181,6 +183,8 @@ export const FilterDrawer: FC<FilterDrawerProps> = ({
                             <button
                                 type='button'
                                 className='rf-filter-drawer__close'
+                                data-rf-slot='button'
+                                data-rf-button='second'
                                 onClick={close}
                             >
                                 {closeLabel}

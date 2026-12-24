@@ -1,3 +1,4 @@
+import PlayArrow from '@mui/icons-material/PlayArrow';
 import React, {
     Suspense,
     lazy,
@@ -51,12 +52,18 @@ interface ActionButtonProps {
 const ActionButton: FC<ActionButtonProps> = ({ name, label, onClick }) => (
     <button
         type='button'
-        className='rf-item-details__action'
+        data-rf-slot='button'
+        data-rf-button={name === 'btnPlay' ? 'main' : 'second'}
         data-detail-action={name}
         title={label}
         aria-label={label}
         onClick={onClick}
     >
+        {name === 'btnPlay' && (
+            <span data-rf-slot='button-icon'>
+                <PlayArrow />
+            </span>
+        )}
         {label}
     </button>
 );
@@ -240,7 +247,8 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
             {item.Id && (item.Type === 'Movie' || item.Type === 'Series') && (
                 <button
                     type='button'
-                    className='rf-item-details__action'
+                    data-rf-slot='button'
+                    data-rf-button='second'
                     data-detail-action='btnWatchlist'
                     disabled={updatePersonalLibrary.isPending}
                     onClick={() =>
@@ -260,7 +268,8 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
             {item.Id && userData.IsResumeDismissed && (
                 <button
                     type='button'
-                    className='rf-item-details__action'
+                    data-rf-slot='button'
+                    data-rf-button='second'
                     data-detail-action='btnRestoreResume'
                     disabled={updatePersonalLibrary.isPending}
                     onClick={() =>

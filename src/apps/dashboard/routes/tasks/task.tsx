@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import Page from 'components/Page';
 import { useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AddIcon from '@mui/icons-material/Add';

@@ -45,6 +45,8 @@ const Overview: FC<{ markdown: string }> = ({ markdown }) => {
             <button
                 type='button'
                 className='rf-item-details__overview-toggle'
+                data-rf-slot='button'
+                data-rf-button='quiet'
                 onClick={() => setExpanded(!expanded)}
                 lang={label.langAttribute}
             >

@@ -1,6 +1,5 @@
 import { LocationType } from 'lib/tesserafin-sdk/generated/models/location-type';
 import React, { type FC } from 'react';
-import ButtonGroup from '@mui/material/ButtonGroup';
 import classNames from 'classnames';
 
 import { appRouter } from 'components/router/appRouter';
@@ -84,7 +83,7 @@ const CardOverlayButtons: FC<CardOverlayButtonsProps> = ({
                 />
             )}
 
-            <ButtonGroup className='cardOverlayButton-br'>
+            <div className='cardOverlayButton-br flex'>
                 {sholudShowOverlayPlayButton(overlayPlayButton, item) && (
                     <PlayArrowIconButton
                         className={btnCssClass}
@@ -96,7 +95,7 @@ const CardOverlayButtons: FC<CardOverlayButtonsProps> = ({
                 {cardOptions.overlayMoreButton && (
                     <MoreVertIconButton className={btnCssClass} />
                 )}
-            </ButtonGroup>
+            </div>
         </a>
     );
 };

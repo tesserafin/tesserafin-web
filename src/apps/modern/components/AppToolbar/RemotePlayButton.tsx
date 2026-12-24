@@ -1,7 +1,7 @@
 import React, { type FC, useCallback, useEffect, useState } from 'react';
 import CastConnected from '@mui/icons-material/CastConnected';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Button from 'ui/components/Button/Button';
 import Cast from '@mui/icons-material/Cast';
 import type {} from '@mui/material/themeCssVarsAugmentation';
 import Tooltip from '@mui/material/Tooltip';

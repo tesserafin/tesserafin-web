@@ -16,6 +16,13 @@
             "border": "none",
             "elevation": "level1"
         },
+        "button": {
+            "shape": "rounded",
+            "main": "solid",
+            "second": "tonal",
+            "hover": "lift",
+            "press": "shrink"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",

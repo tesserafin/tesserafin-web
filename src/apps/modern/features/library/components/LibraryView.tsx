@@ -305,6 +305,8 @@ const LibraryView: FC = () => {
                 <button
                     type='button'
                     className='rf-library-view__density-toggle'
+                    data-rf-slot='button'
+                    data-rf-button='second'
                     aria-pressed={density === 'compact'}
                     aria-label={globalize.translate('Density')}
                     onClick={onToggleDensity}

@@ -1,4 +1,10 @@
-/* A darkened auditorium: marquee lettering, brass, velvet. */
+/* A darkened auditorium: marquee lettering, brass, velvet. Its buttons are tickets. */
+:root {
+    --rf-button-font: "Big Shoulders Display", sans-serif;
+    --rf-button-weight: 800;
+    --rf-button-spacing: 0.12em;
+    --rf-button-scale: 1.2;
+}
 [data-rf-slot="home-hero"] h2 {
     font-family: "Big Shoulders Display", sans-serif;
     font-weight: 800;
@@ -59,15 +65,8 @@
 [data-rf-slot="home-hero"]::after {
     right: 0;
 }
-[data-rf-slot="home-hero"] button,
-[data-rf-slot="home-hero"] > div > a {
+[data-rf-slot="home-hero"] [data-rf-slot="button"] {
     align-self: center;
-    border-radius: 0;
-    font-family: "Big Shoulders Display", sans-serif;
-    font-weight: 800;
-    font-size: 1.25rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 [data-rf-slot="app-topnav"] a {
     font-family: "Big Shoulders Display", sans-serif;

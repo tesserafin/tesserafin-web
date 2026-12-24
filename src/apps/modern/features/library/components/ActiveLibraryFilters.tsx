@@ -56,6 +56,8 @@ export const ActiveLibraryFilters: FC<Props> = ({
                         <button
                             type='button'
                             className='rf-active-library-filters__remove'
+                            data-rf-slot='button'
+                            data-rf-button='second'
                             data-filter-key={filter.id}
                             aria-label={globalize.translate(
                                 'RemoveLibraryFilter',
@@ -72,6 +74,8 @@ export const ActiveLibraryFilters: FC<Props> = ({
             <button
                 type='button'
                 className='rf-active-library-filters__reset'
+                data-rf-slot='button'
+                data-rf-button='quiet'
                 onClick={onReset}
             >
                 {globalize.translate('ResetFilters')}

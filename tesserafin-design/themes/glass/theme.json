@@ -43,6 +43,13 @@
             "border": "hairline",
             "elevation": "level2"
         },
+        "button": {
+            "shape": "pill",
+            "main": "solid",
+            "second": "glass",
+            "hover": "glow",
+            "press": "shrink"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "overlay",

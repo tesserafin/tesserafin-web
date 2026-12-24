@@ -1,5 +1,4 @@
 import Box from '@mui/material/Box';
-import ButtonGroup from '@mui/material/ButtonGroup';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
@@ -183,7 +182,7 @@ const LibraryToolbar: FC = () => {
                             }
                         }}
                     >
-                        <ButtonGroup variant='contained'>
+                        <Stack direction='row' spacing={1}>
                             {isBtnPlayAllEnabled && (
                                 <PlayAllButton
                                     item={item}
@@ -224,7 +223,7 @@ const LibraryToolbar: FC = () => {
                                         }
                                     />
                                 )}
-                        </ButtonGroup>
+                        </Stack>
 
                         {isBtnNewCollectionEnabled && canCreateCollections && (
                             <NewCollectionButton
@@ -240,7 +239,7 @@ const LibraryToolbar: FC = () => {
                         )}
                     </Box>
 
-                    <ButtonGroup color='inherit' variant='text'>
+                    <Stack direction='row'>
                         {isBtnFilterEnabled && (
                             <FilterButton
                                 parentId={parentId}
@@ -267,7 +266,7 @@ const LibraryToolbar: FC = () => {
                                 setLibraryViewSettings={setLibraryViewSettings}
                             />
                         )}
-                    </ButtonGroup>
+                    </Stack>
 
                     {isPaginationEnabled && isUserPaginationEnabled && (
                         <Pagination

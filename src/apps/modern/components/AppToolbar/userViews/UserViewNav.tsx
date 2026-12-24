@@ -4,6 +4,7 @@ import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import Favorite from '@mui/icons-material/Favorite';
 import HomeIcon from '@mui/icons-material/Home';
+// biome-ignore lint/style/noRestrictedImports: an item of the navigation, which has a look of its own.
 import Button from '@mui/material/Button';
 import Icon from '@mui/material/Icon';
 import { Theme } from '@mui/material/styles';
@@ -179,6 +180,7 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
         <>
             {isVertical && (
                 <Button
+                    data-rf-slot='nav-item'
                     variant='text'
                     color={isHome ? 'primary' : 'inherit'}
                     aria-current={current(isHome)}
@@ -194,6 +196,7 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
 
             {packsLead && (
                 <Button
+                    data-rf-slot='nav-item'
                     variant='text'
                     color='inherit'
                     startIcon={<Icon>widgets</Icon>}
@@ -207,6 +210,7 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
             )}
 
             <Button
+                data-rf-slot='nav-item'
                 variant='text'
                 color={
                     currentUserView?.Id === MetaView.Favorites.Id
@@ -229,6 +233,7 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
                 if ('url' in navItem) {
                     return (
                         <Button
+                            data-rf-slot='nav-item'
                             key={navItem.name}
                             variant='text'
                             color='inherit'
@@ -247,6 +252,7 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
 
                 return (
                     <Button
+                        data-rf-slot='nav-item'
                         key={navItem.Id}
                         variant='text'
                         color={
@@ -275,6 +281,7 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
             {overflowNavItems && overflowNavItems.length > 0 && (
                 <>
                     <Button
+                        data-rf-slot='nav-item'
                         variant='text'
                         color='inherit'
                         endIcon={<ArrowDropDown />}

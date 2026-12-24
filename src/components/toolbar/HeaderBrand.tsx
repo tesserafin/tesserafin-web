@@ -1,4 +1,5 @@
 import icon from 'assets/branding/mark.svg';
+// biome-ignore lint/style/noRestrictedImports: the name of the server, not a button to look at.
 import Button from '@mui/material/Button';
 import React, { FC } from 'react';
 import visuallyHidden from '@mui/utils/visuallyHidden';
@@ -29,6 +30,7 @@ export const HeaderBrand: FC<{
     const size = MARK_SIZE[brand?.size ?? 'medium'];
     return (
         <Button
+            data-rf-slot='brand'
             variant='text'
             size='large'
             color='inherit'
