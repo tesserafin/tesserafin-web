@@ -11,6 +11,7 @@ import { WIZARD_APP_ROUTES } from 'apps/wizard/routes/routes';
 import Backdrop from 'components/Backdrop';
 import BangRedirect from 'components/router/BangRedirect';
 import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
+import { withPageMotion } from 'components/router/navigationMotion';
 import { createRouterHistory } from 'components/router/routerHistory';
 import { ThemeStorageManager } from 'themes/themeStorageManager';
 import { useAppTheme } from 'themes/useAppTheme';
@@ -34,8 +35,14 @@ const router = createHashRouter([
 
 export const history = createRouterHistory(router);
 
+// The browser would move the page being left to where the page being opened was scrolled to. Each
+// page starts at the top, or returns by itself to the place it was left at.
+window.history.scrollRestoration = 'manual';
+
+const animatedRouter = withPageMotion(router);
+
 export default function RootAppRouter() {
-    return <RouterProvider router={router} />;
+    return <RouterProvider router={animatedRouter} />;
 }
 
 /** What every page is shown in: the theme and the backdrop. */

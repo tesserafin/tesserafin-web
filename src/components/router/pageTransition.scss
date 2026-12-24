@@ -1,0 +1,85 @@
+/*
+ * Page changes (`PageTransition.tsx`). The page that leaves is a picture of itself, painted above the
+ * live window; the page that arrives is live, and animates under it. The shell keeps layers of its own
+ * (`view-transition-name`) above that picture, and shows its new state at once.
+ *
+ * Only opacity and transform move, so a busy page cannot hold the animations back.
+ */
+
+:root[data-rf-navigation] .rf-page {
+    // `backwards` only: an animation that keeps its end state would hold on to a layer, and to the
+    // place of everything the page fixes to the window.
+    animation: rf-page-arrive var(--rf-motion-duration-normal, 200ms) var(--rf-motion-easing-decelerate, ease-out) calc(var(--rf-motion-duration-fast, 120ms) * 0.4) backwards;
+}
+
+::view-transition-old(.rf-page) {
+    // Gone at rest, not by the end of its animation: a browser short of time can drop the animation
+    // a few frames before the picture it was hiding.
+    opacity: 0;
+    animation: rf-page-leave calc(var(--rf-motion-duration-fast, 120ms) * 0.75) var(--rf-motion-easing-decelerate, ease-out);
+}
+
+/* What is under the pointer is the live page, never a picture. */
+::view-transition,
+::view-transition-group(*) {
+    pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-new(*) {
+    animation: none;
+}
+
+::view-transition-old(rf-side-nav),
+::view-transition-old(rf-header),
+::view-transition-old(rf-now-playing) {
+    display: none;
+}
+
+::view-transition-group(rf-side-nav) {
+    z-index: 1;
+}
+
+::view-transition-group(rf-header),
+::view-transition-group(rf-now-playing) {
+    z-index: 2;
+}
+
+/* Going deeper, pages travel towards the start of the line; coming back, towards its end. */
+:root[data-rf-navigation='forward'],
+:root[dir='rtl'][data-rf-navigation='back'] {
+    --rf-page-from: 1.5rem;
+    --rf-page-to: -1.5rem;
+}
+
+:root[data-rf-navigation='back'],
+:root[dir='rtl'][data-rf-navigation='forward'] {
+    --rf-page-from: -1.5rem;
+    --rf-page-to: 1.5rem;
+}
+
+@keyframes rf-page-leave {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(var(--rf-page-to, 0));
+    }
+}
+
+@keyframes rf-page-arrive {
+    from {
+        opacity: 0;
+        transform: translateX(var(--rf-page-from, 0));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-rf-navigation] .rf-page,
+    ::view-transition-old(.rf-page) {
+        animation: none;
+    }
+}

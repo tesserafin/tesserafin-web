@@ -60,6 +60,13 @@ const fetchPublicSystemInfo = async (apiClient: ApiClient) => {
     return infoResponse.json();
 };
 
+/** Once connected, a page has nothing left to wait for: going to it must not blank the window. */
+const isAlreadyAllowed = (level: AccessLevelValue) =>
+    Boolean(ServerConnections.firstConnection) &&
+    (level === AccessLevel.Public ||
+        (level === AccessLevel.User &&
+            Boolean(ServerConnections.currentApiClient()?.isLoggedIn())));
+
 /**
  * A component that ensures a server connection has been established.
  * Additional parameters exist to verify a user or admin have authenticated.
@@ -72,7 +79,7 @@ const ConnectionRequired: FunctionComponent<ConnectionRequiredProps> = ({
     const location = useLocation();
 
     const [errorState, setErrorState] = useState<ConnectionState>();
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(() => !isAlreadyAllowed(level));
 
     const navigateIfNotThere = useCallback(
         (route: BounceRoutes) => {

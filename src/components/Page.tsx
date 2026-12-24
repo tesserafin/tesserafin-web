@@ -5,6 +5,7 @@ import React, {
     type PropsWithChildren,
     type HTMLAttributes,
     useEffect,
+    useLayoutEffect,
     useRef,
     StrictMode
 } from 'react';
@@ -28,6 +29,19 @@ export type PageProps = CustomPageProps &
     Omit<HTMLAttributes<HTMLDivElement>, 'title'>;
 
 /**
+ * The router leaves the window where the previous page was scrolled to. First inside the page, so that
+ * content which returns to the place it was left at has the last word; and before the page is
+ * painted, so that no frame of it shows at the old position.
+ */
+const StartAtTop = () => {
+    useLayoutEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
+    return null;
+};
+
+/**
  * Page component that handles hiding active non-react views, triggering the required events for
  * navigation and appRouter state updates, and setting the correct classes and data attributes.
  */
@@ -43,7 +57,8 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
 }) => {
     const element = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
+    // Before paint, like the events below: the views of the two pages are never on screen together.
+    useLayoutEffect(() => {
         // hide active non-react views
         viewManager.hideView();
     }, []);
@@ -52,7 +67,7 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
         setDocumentTitle(title);
     }, [title]);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const event = {
             bubbles: true,
             cancelable: false,
@@ -76,8 +91,6 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
         element.current?.dispatchEvent(new CustomEvent('viewshow', event));
         // pageshow - shows the backdrop of the page
         element.current?.dispatchEvent(new CustomEvent('pageshow', event));
-        // The router leaves the window where the previous page was scrolled to
-        window.scrollTo(0, 0);
     }, [element, isNowPlayingBarEnabled, isThemeMediaSupported]);
 
     useEffect(() => {
@@ -93,12 +106,13 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
                 id={id}
                 data-role='page'
                 className={classNames(
-                    'page',
+                    'page rf-page',
                     { backdropPage: backDropType?.length },
                     className
                 )}
                 data-backdroptype={backDropType?.join(',')}
             >
+                <StartAtTop />
                 {children}
             </div>
         </StrictMode>

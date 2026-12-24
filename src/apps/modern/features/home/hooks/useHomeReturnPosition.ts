@@ -1,5 +1,5 @@
 import { useIsFetching } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
 import { useApi } from 'hooks/useApi';
@@ -8,8 +8,9 @@ import {
     forgetHomePosition,
     homeReturnKey,
     rememberHomePosition,
+    readHomePosition,
     restoreHomePosition,
-    readHomePosition
+    scrollToHomePosition
 } from '../utils/homeReturnPosition';
 
 /** One return per history entry; a refetch must never pull the viewer back again. */
@@ -85,6 +86,14 @@ export function useHomeReturnPosition(tab: number) {
             ])
                 window.removeEventListener(type, cancel, true);
         };
+    }, [key]);
+
+    // With its shelves still in the cache, the page is painted where it was left, never at the top first.
+    // The focus waits for the fresh data below: the card may be gone.
+    useLayoutEffect(() => {
+        const container = root.current;
+        const saved = pending.current?.saved;
+        if (container && saved) scrollToHomePosition(container, saved);
     }, [key]);
 
     useEffect(() => {

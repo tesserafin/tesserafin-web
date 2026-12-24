@@ -51,12 +51,12 @@ export function rememberHomePosition(
 export const readHomePosition = (key: string) => positions.get(key);
 export const forgetHomePosition = (key: string) => positions.delete(key);
 
-export function restoreHomePosition(
+/** The page and its rows, scrolled where they were left. */
+export function scrollToHomePosition(
     root: HTMLElement,
     saved: HomeReturnPosition
 ) {
-    const shelves = [...root.querySelectorAll<HTMLElement>(SHELF)];
-    for (const shelf of shelves) {
+    for (const shelf of root.querySelectorAll<HTMLElement>(SHELF)) {
         const scroller = shelf.querySelector<HTMLElement>(SCROLLER);
         if (scroller && saved.rows[shelf.id] !== undefined) {
             scroller.scrollTo({
@@ -66,6 +66,14 @@ export function restoreHomePosition(
         }
     }
     window.scrollTo({ top: saved.y, behavior: 'instant' });
+}
+
+export function restoreHomePosition(
+    root: HTMLElement,
+    saved: HomeReturnPosition
+) {
+    scrollToHomePosition(root, saved);
+    const shelves = [...root.querySelectorAll<HTMLElement>(SHELF)];
     // Stable section identity survives reordering/translations; href disambiguates duplicate titles.
     const shelf =
         shelves.find((row) => row.id === saved.shelf) ??

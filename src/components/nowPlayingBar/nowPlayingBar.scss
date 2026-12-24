@@ -9,6 +9,9 @@
 /* Now playing bar */
 .nowPlayingBar {
     /* Above everything, except for the video player and popup overlays */
+
+    /* Keeps playing while pages change above it: see components/router/pageTransition.scss */
+    view-transition-name: rf-now-playing;
     text-align: center;
     will-change: transform;
     contain: layout style;
