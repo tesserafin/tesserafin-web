@@ -149,7 +149,7 @@ vi.mock('hooks/useApi', () => ({
 }));
 
 // Imported after the mocks so the module graph resolves against them.
-const { default: HomeTab } = await import('./HomeTab');
+const { default: HomeComposition } = await import('./HomeComposition');
 const { PresentationProvider } = await import(
     'ui/presentation/PresentationContext'
 );
@@ -223,7 +223,7 @@ const PRE_BINDING_ORDER = [
 
 describe('Home composition — the platform default', () => {
     it('reproduces the composition Home had before the binding', async () => {
-        await render(<HomeTab />);
+        await render(<HomeComposition />);
         expect(headings()).toEqual(PRE_BINDING_ORDER);
     });
 
@@ -237,7 +237,7 @@ describe('Home composition — the platform default', () => {
     });
 
     it('publishes the composition root as a durable slot', async () => {
-        await render(<HomeTab />);
+        await render(<HomeComposition />);
         expect(
             container.querySelector('[data-rf-slot="home-composition"]')
         ).not.toBeNull();
@@ -248,7 +248,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
     it('renders Classic in the default order, with no hero', async () => {
         await render(
             <PresentationProvider theme={officialTheme('official.classic')}>
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         expect(headings()).toEqual(PRE_BINDING_ORDER);
@@ -260,7 +260,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
     it('renders Glass hero-first, with libraries last', async () => {
         await render(
             <PresentationProvider theme={officialTheme('official.glass')}>
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         expect(headings()).toEqual([
@@ -276,7 +276,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
         ).not.toBeNull();
     });
 
-    it('never declares a header lead image: the tab strip, not the hero, opens Home (THEME-B2)', async () => {
+    it('never declares a header lead image: its hero stands in the page (THEME-B2)', async () => {
         const { useHeaderLead } = await import('components/toolbar/headerLead');
         let lead: boolean | undefined;
         const Probe = () => {
@@ -286,7 +286,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
         await render(
             <PresentationProvider theme={officialTheme('official.glass')}>
                 <Probe />
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         expect(
@@ -299,7 +299,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
         freshAccount = true;
         await render(
             <PresentationProvider theme={officialTheme('official.cinema')}>
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         expect(
@@ -321,7 +321,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
     it('plays the Glass hero from its saved position, and says so', async () => {
         await render(
             <PresentationProvider theme={officialTheme('official.glass')}>
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         const action = container.querySelector<HTMLButtonElement>(
@@ -338,7 +338,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
     it('gives Glass its declared shelf density, through the real resolver', async () => {
         await render(
             <PresentationProvider theme={officialTheme('official.glass')}>
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         expect(
@@ -401,7 +401,7 @@ describe('Home composition — a recipe cannot change data access', () => {
                             : officialTheme('official.classic')
                     }
                 >
-                    <HomeTab />
+                    <HomeComposition />
                 </PresentationProvider>
             );
 
@@ -424,7 +424,7 @@ describe('Home composition — a recipe cannot change data access', () => {
                     }
                 }}
             >
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
         expect(headings()).toEqual(['HeaderContinueWatching']);
@@ -435,7 +435,7 @@ it('the page follows the theme while it is open', async () => {
     const show = (theme: Pick<ShownTheme, 'presentation'>) =>
         render(
             <PresentationProvider theme={theme}>
-                <HomeTab />
+                <HomeComposition />
             </PresentationProvider>
         );
     const classic = officialTheme('official.classic');

@@ -149,7 +149,7 @@
 /*
  * On a phone the filters wrapped to four rows and the alphabet to three: ~1100px of controls before
  * the first card. One row each, scrolled sideways. The 4px padding cancelled by an equal negative
- * margin is the focus ring's reach, kept inside the scroller's clip (#177, `HomeTab.scss`).
+ * margin is the focus ring's reach, kept inside the scroller's clip (#177, `HomeComposition.scss`).
  * Last in the file: it overrides the base `flex-wrap` rules above at equal specificity.
  */
 @media (width <= 40rem) {

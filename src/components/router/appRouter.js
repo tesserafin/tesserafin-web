@@ -581,7 +581,7 @@ class AppRouter {
     }
 
     showFavorites() {
-        return this.show('home?tab=1');
+        return this.show('favorites');
     }
 }
 

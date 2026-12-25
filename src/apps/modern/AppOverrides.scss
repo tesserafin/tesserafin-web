@@ -15,8 +15,7 @@ $mui-bp-xl: 1536px;
 }
 
 // Fix the padding of some pages
-.homePage.libraryPage.withTabs, // Home page
-// Library pages excluding the item details page and tabbed pages
+// Library pages excluding the item details page
 .libraryPage:not(
     .itemDetailPage
 ),

@@ -6,7 +6,7 @@ import type { Page } from '@playwright/test';
 /**
  * `presentation.page.home` against a REAL server, in a REAL browser.
  *
- * `HomeTab.recipe.test.tsx` asserts the same behaviours under jsdom with the SDK stubbed. That is
+ * `HomeComposition.recipe.test.tsx` asserts the same behaviours under jsdom with the SDK stubbed. That is
  * fast and precise and it is NOT evidence that the live route works: it never loads the built
  * bundle, never authenticates, never receives a server response, and never lays anything out. The
  * whole claim of this vertical is

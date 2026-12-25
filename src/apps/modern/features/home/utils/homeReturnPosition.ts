@@ -1,4 +1,5 @@
-const SHELF = '[data-rf-slot="media-shelf"][id]';
+const SHELF =
+    ':is([data-rf-slot="media-shelf"], [data-rf-slot="media-grid"])[id]';
 const CARD = 'a[data-rf-slot="media-card"][href]';
 const SCROLLER = '.rf-media-shelf__scroller';
 
@@ -15,12 +16,8 @@ export interface HomeReturnPosition {
 const positions = new Map<string, HomeReturnPosition>();
 const MAX_POSITIONS = 20;
 
-export const homeReturnKey = (
-    server: string,
-    user: string,
-    tab: number,
-    entry: string
-) => JSON.stringify([server, user, tab, entry]);
+export const homeReturnKey = (server: string, user: string, entry: string) =>
+    JSON.stringify([server, user, entry]);
 
 export function rememberHomePosition(
     key: string,
@@ -81,8 +78,7 @@ export function restoreHomePosition(
     const cards = [...(shelf?.querySelectorAll<HTMLAnchorElement>(CARD) ?? [])];
     const target =
         cards.find((card) => card.getAttribute('href') === saved.href) ??
-        cards[Math.min(saved.cardIndex, cards.length - 1)] ??
-        root.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+        cards[Math.min(saved.cardIndex, cards.length - 1)];
     target?.focus({ preventScroll: true });
     // A removed row/card or a changed recipe can put the replacement outside the viewport.
     // Keep exact offsets when it is already visible; reveal it only when necessary.

@@ -1,6 +1,5 @@
 import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
-import Favorite from '@mui/icons-material/Favorite';
 import Movie from '@mui/icons-material/Movie';
 import MusicNote from '@mui/icons-material/MusicNote';
 import Photo from '@mui/icons-material/Photo';
@@ -15,17 +14,11 @@ import VideoLibrary from '@mui/icons-material/VideoLibrary';
 import Folder from '@mui/icons-material/Folder';
 import React, { FC } from 'react';
 
-import { MetaView } from '../constants/metaView';
-
 interface LibraryIconProps {
     item: BaseItemDto;
 }
 
 const LibraryIcon: FC<LibraryIconProps> = ({ item }) => {
-    if (item.Id === MetaView.Favorites.Id) {
-        return <Favorite />;
-    }
-
     switch (item.CollectionType) {
         case CollectionType.Movies:
             return <Movie />;

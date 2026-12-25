@@ -159,10 +159,9 @@ test.describe('library activation', () => {
     test('home → library by a real click on a library card', async ({
         page
     }) => {
-        const myMedia = page.getByRole('tabpanel');
-        await expect(myMedia.getByText(/mes médias|my media/i)).toBeVisible({
-            timeout: 15_000
-        });
+        await expect(
+            page.getByRole('main').getByText(/mes médias|my media/i)
+        ).toBeVisible({ timeout: 15_000 });
 
         // Scoped to the card: the app bar links to the same address.
         await page

@@ -35,7 +35,7 @@ import { getLatestMediaViews } from '../utils/latestMediaViews';
 import HomeHero from './HomeHero';
 import HomeSection from './HomeSection';
 
-import './HomeTab.scss';
+import './HomeComposition.scss';
 
 type LibraryIconItem = ComponentProps<typeof LibraryIcon>['item'];
 
@@ -107,10 +107,10 @@ const openLibrarySettings = () => {
 };
 
 /**
- * The Home tab. The theme orders and selects its sections, and nothing else: every read below is
+ * The home page. The theme orders and selects its sections, and nothing else: every read below is
  * made whatever the theme says, so that hiding a section never changes a request (RFC-0007 §4.7).
  */
-const HomeTab: FC = () => {
+const HomeComposition: FC = () => {
     const { client, user } = useApi();
     const isAdministrator = !!user?.Policy?.IsAdministrator;
 
@@ -360,4 +360,4 @@ const HomeTab: FC = () => {
     );
 };
 
-export default HomeTab;
+export default HomeComposition;

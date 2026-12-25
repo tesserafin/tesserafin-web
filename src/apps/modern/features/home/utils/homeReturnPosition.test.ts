@@ -40,16 +40,15 @@ afterEach(() => {
 });
 
 describe('Home recovery identity, bounded state and fallbacks', () => {
-    it('uses server, user, tab and history entry without delimiter collisions', () => {
-        const key = homeReturnKey('s', 'u', 0, 'h');
+    it('uses server, user and history entry without delimiter collisions', () => {
+        const key = homeReturnKey('s', 'u', 'h');
         expect([
-            homeReturnKey('other', 'u', 0, 'h'),
-            homeReturnKey('s', 'other', 0, 'h'),
-            homeReturnKey('s', 'u', 1, 'h'),
-            homeReturnKey('s', 'u', 0, 'other')
+            homeReturnKey('other', 'u', 'h'),
+            homeReturnKey('s', 'other', 'h'),
+            homeReturnKey('s', 'u', 'other')
         ]).not.toContain(key);
-        expect(homeReturnKey('s|u', 'v', 0, 'h')).not.toBe(
-            homeReturnKey('s', 'u|v', 0, 'h')
+        expect(homeReturnKey('s|u', 'v', 'h')).not.toBe(
+            homeReturnKey('s', 'u|v', 'h')
         );
     });
     it('keeps only twenty most recently recorded entries', () => {
@@ -85,17 +84,22 @@ describe('Home recovery identity, bounded state and fallbacks', () => {
         expect(document.activeElement).toBe(nearby.querySelector('a'));
         forgetHomePosition('gone');
     });
-    it('focuses the selected tab when no card survives', () => {
+    it('leaves the focus where it is when no card survives', () => {
         const row = shelf('gone', ['#/details?id=gone']);
         rememberHomePosition('empty', root, row.querySelector('a')!);
         row.remove();
-        const tab = document.createElement('button');
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-selected', 'true');
-        root.append(tab);
         restoreHomePosition(root, readHomePosition('empty')!);
-        expect(document.activeElement).toBe(tab);
+        expect(document.activeElement).toBe(document.body);
         forgetHomePosition('empty');
+    });
+    it('remembers a card of a grid', () => {
+        const grid = shelf('grid', ['#/details?id=1', '#/details?id=2']);
+        grid.dataset.rfSlot = 'media-grid';
+        const card = grid.querySelectorAll('a')[1];
+        rememberHomePosition('grid', root, card);
+        restoreHomePosition(root, readHomePosition('grid')!);
+        expect(document.activeElement).toBe(card);
+        forgetHomePosition('grid');
     });
     it('preserves signed RTL offsets and uses preventScroll for focus', () => {
         const row = shelf('rtl', ['#/details?id=1']);

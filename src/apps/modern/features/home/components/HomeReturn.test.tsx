@@ -1,16 +1,12 @@
 // @vitest-environment jsdom
-import React, { act, useEffect } from 'react';
+import React, { act, type ReactNode, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
     QueryClient,
     QueryClientProvider,
     useQuery
 } from '@tanstack/react-query';
-import {
-    createMemoryRouter,
-    RouterProvider,
-    useSearchParams
-} from 'react-router-dom';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 (
@@ -109,31 +105,19 @@ vi.mock('../api/useFavoriteItems', () => ({
         })
 }));
 
-const { default: HomeTab } = await import('./HomeTab');
-const { default: FavoritesTab } = await import('./FavoritesTab');
+const { default: HomeComposition } = await import('./HomeComposition');
+const { default: Favorites } = await import('./Favorites');
 const { useHomeReturnPosition } = await import(
     '../hooks/useHomeReturnPosition'
 );
 // Exercise the real shelves and recovery hook in a MemoryRouter; the browser suite covers
 // the actual route shell. Reproduce that shell's mount-time vertical reset explicitly.
-function Home() {
-    const [params] = useSearchParams();
-    const tab = params.get('tab') === '1' ? 1 : 0;
-    const ref = useHomeReturnPosition(tab);
+function Shell({ children }: { children: ReactNode }) {
+    const ref = useHomeReturnPosition();
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
-    return (
-        <div ref={ref}>
-            <button role='tab' aria-selected={tab === 0}>
-                Home
-            </button>
-            <button role='tab' aria-selected={tab === 1}>
-                Favorites
-            </button>
-            {tab === 0 ? <HomeTab /> : <FavoritesTab />}
-        </div>
-    );
+    return <div ref={ref}>{children}</div>;
 }
 const { forgetHomePosition, homeReturnKey } = await import(
     '../utils/homeReturnPosition'
@@ -168,7 +152,22 @@ async function mount(initial = '/home') {
     });
     router = createMemoryRouter(
         [
-            { path: '/home', element: <Home /> },
+            {
+                path: '/home',
+                element: (
+                    <Shell key='home'>
+                        <HomeComposition />
+                    </Shell>
+                )
+            },
+            {
+                path: '/favorites',
+                element: (
+                    <Shell key='favorites'>
+                        <Favorites />
+                    </Shell>
+                )
+            },
             { path: '/details', element: <button id='details'>Details</button> }
         ],
         { initialEntries: [initial] }
@@ -215,7 +214,7 @@ async function back() {
 
 beforeEach(() => {
     forgetHomePosition(
-        homeReturnKey('return-server', 'return-user', 0, 'default')
+        homeReturnKey('return-server', 'return-user', 'default')
     );
     container = document.createElement('div');
     document.body.append(container);
@@ -356,8 +355,8 @@ describe('Home shelves and recovery hook in a memory router, with geometry mocke
             expect(scroller().scrollLeft).toBe(0);
         }
     );
-    it('restores Favorites independently of the Home tab', async () => {
-        await mount('/home?tab=1');
+    it('does the same on Favorites', async () => {
+        await mount('/favorites');
         const row = container.querySelector<HTMLElement>(
             '#home-favorites-movies'
         )!;
