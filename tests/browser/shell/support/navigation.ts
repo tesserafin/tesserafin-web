@@ -27,7 +27,7 @@ export const serveShell = (
 
 /** Waits for a link the navigation has once it is complete. The drawer of a phone stays closed. */
 export const navigationReady = (page: Page) =>
-    page.waitForSelector(link('[href="#/home?tab=1"]'), {
+    page.waitForSelector(link('[href="#/favorites"]'), {
         state: 'attached',
         timeout: 45_000
     });

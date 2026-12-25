@@ -2,6 +2,7 @@ import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind
 import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
+import Bookmark from '@mui/icons-material/Bookmark';
 import Favorite from '@mui/icons-material/Favorite';
 import HomeIcon from '@mui/icons-material/Home';
 // biome-ignore lint/style/noRestrictedImports: an item of the navigation, which has a look of its own.
@@ -13,7 +14,6 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 
 import LibraryIcon from 'apps/modern/components/LibraryIcon';
-import { MetaView } from 'apps/modern/constants/metaView';
 import { isContentPackFirst } from 'apps/modern/utils/browsingPreference';
 import { useAncestors } from 'apps/modern/features/libraries/hooks/api/useAncestors';
 import {
@@ -23,7 +23,6 @@ import {
 import { appRouter } from 'components/router/appRouter';
 import { useUserViews } from 'hooks/api/useUserViews';
 import { useApi } from 'hooks/useApi';
-import useCurrentTab from 'hooks/useCurrentTab';
 import { useWebConfig } from 'hooks/useWebConfig';
 import globalize from 'lib/globalize';
 
@@ -36,29 +35,26 @@ const MAX_USER_VIEWS_XL = 8;
 const OVERFLOW_MENU_ID = 'user-view-overflow-menu';
 
 const HOME_PATH = '/home';
+const FAVORITES_PATH = '/favorites';
+const WATCHLIST_PATH = '/watchlist';
 const LIST_PATH = '/list';
 
 const getCurrentUserView = (
     userViews: BaseItemDto[] | undefined,
     pathname: string,
     libraryId: string | null,
-    collectionType: string | null,
-    tab: number
+    collectionType: string | null
 ) => {
     const isUserViewPath =
         isDetailsPath(pathname) ||
         isLibraryPath(pathname) ||
-        [HOME_PATH, LIST_PATH].includes(pathname);
+        pathname === LIST_PATH;
     if (!isUserViewPath) return undefined;
 
     if (collectionType === CollectionType.Livetv) {
         return userViews?.find(
             ({ CollectionType: type }) => type === CollectionType.Livetv
         );
-    }
-
-    if (pathname === HOME_PATH && tab === 1) {
-        return MetaView.Favorites;
     }
 
     return userViews?.find(({ Id: id }) => id === libraryId);
@@ -84,7 +80,6 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
     const libraryId =
         searchParams.get('topParentId') || searchParams.get('parentId');
     const collectionType = searchParams.get('collectionType');
-    const { activeTab } = useCurrentTab();
     const { menuLinks } = useWebConfig();
 
     const isExtraLargeScreen = useMediaQuery((t: Theme) =>
@@ -153,11 +148,9 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
                 userViews?.Items,
                 location.pathname,
                 libraryId || ancestorLibraryId,
-                collectionType,
-                activeTab
+                collectionType
             ),
         [
-            activeTab,
             collectionType,
             libraryId,
             ancestorLibraryId,
@@ -174,7 +167,9 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
      */
     const current = (isCurrent: boolean) =>
         isCurrent ? ('page' as const) : undefined;
-    const isHome = location.pathname === HOME_PATH && !currentUserView;
+    const isHome = location.pathname === HOME_PATH;
+    const isFavorites = location.pathname === FAVORITES_PATH;
+    const isWatchlist = location.pathname === WATCHLIST_PATH;
 
     return (
         <>
@@ -212,20 +207,28 @@ const UserViewNav = ({ orientation = 'horizontal' }: UserViewNavProps) => {
             <Button
                 data-rf-slot='nav-item'
                 variant='text'
-                color={
-                    currentUserView?.Id === MetaView.Favorites.Id
-                        ? 'primary'
-                        : 'inherit'
-                }
-                aria-current={current(
-                    currentUserView?.Id === MetaView.Favorites.Id
-                )}
+                color={isFavorites ? 'primary' : 'inherit'}
+                aria-current={current(isFavorites)}
                 startIcon={<Favorite />}
                 component={Link}
-                to='/home?tab=1'
+                to={FAVORITES_PATH}
             >
                 <span className='rf-app-nav__label'>
-                    {globalize.translate(MetaView.Favorites.Name)}
+                    {globalize.translate('Favorites')}
+                </span>
+            </Button>
+
+            <Button
+                data-rf-slot='nav-item'
+                variant='text'
+                color={isWatchlist ? 'primary' : 'inherit'}
+                aria-current={current(isWatchlist)}
+                startIcon={<Bookmark />}
+                component={Link}
+                to={WATCHLIST_PATH}
+            >
+                <span className='rf-app-nav__label'>
+                    {globalize.translate('Watchlist')}
                 </span>
             </Button>
 

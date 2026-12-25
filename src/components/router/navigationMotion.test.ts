@@ -18,7 +18,6 @@ describe('pageKey', () => {
     it.each([
         ['/library/films/browse', '/library/films/genres'],
         ['/library/films?sort=name', '/library/films?sort=year'],
-        ['/home', '/home?tab=1'],
         ['/', '/home'],
         ['/movies?topParentId=1&tab=0', '/movies?topParentId=1&tab=2']
     ])('%s and %s are one page', (one, other) => {
@@ -29,6 +28,7 @@ describe('pageKey', () => {
         ['/library/films', '/library/series'],
         ['/details?id=1', '/details?id=2'],
         ['/movies?topParentId=1', '/movies?topParentId=2'],
+        ['/home', '/favorites'],
         ['/home', '/search']
     ])('%s and %s are two', (one, other) => {
         expect(pageKey(at(one))).not.toBe(pageKey(at(other)));
@@ -44,6 +44,7 @@ describe('navigationMotion', () => {
         ['/home', '/details?id=1', 1, 'forward'],
         // Between destinations of the navigation there is no depth, whatever the history says.
         ['/home', '/library/films', undefined, 'lateral'],
+        ['/home', '/watchlist', undefined, 'lateral'],
         ['/library/films', '/home', -1, 'lateral'],
         ['/details?id=1', '/home', undefined, 'lateral']
     ])('%s to %s (%s) goes %s', (from, to, delta, motion) => {

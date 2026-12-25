@@ -5,9 +5,8 @@ import { useLayoutEffect, useSyncExternalStore } from 'react';
  *
  * `overlap: hero` is a header key, but whether it can apply is the PAGE's to say: a page is
  * compatible only when the first thing it draws is its lead image. Today that is Item Details with
- * the `immersive` band. Home is not, even with its `hero` section first: its Home/Favorites tab strip
- * opens the page, and putting it over artwork has no contrast guarantee. Every other page keeps the
- * spacer.
+ * the `immersive` band. Home is not, even with its `hero` section first: that picture stands in the
+ * page. Every other page keeps the spacer.
  *
  * A counter, not a flag, so a page that unmounts after the next one mounted cannot clear the
  * newcomer's declaration.

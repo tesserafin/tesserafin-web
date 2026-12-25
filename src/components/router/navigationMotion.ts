@@ -6,6 +6,8 @@ export type NavigationMotion = 'forward' | 'back' | 'lateral';
 /** Destinations of the navigation. Every other page is opened from the content of one of them. */
 const TOP_LEVEL_PAGES: ReadonlySet<string> = new Set([
     'home',
+    'favorites',
+    'watchlist',
     'library',
     'movies',
     'tv',

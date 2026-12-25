@@ -14,7 +14,7 @@ import {
 } from '../utils/homeReturnPosition';
 
 /** One return per history entry; a refetch must never pull the viewer back again. */
-export function useHomeReturnPosition(tab: number) {
+export function useHomeReturnPosition() {
     const { user } = useApi();
     const location = useLocation();
     const navigate = useNavigate();
@@ -24,7 +24,6 @@ export function useHomeReturnPosition(tab: number) {
     const key = homeReturnKey(
         user?.ServerId ?? '',
         user?.Id ?? '',
-        tab,
         location.key
     );
     const pending = useRef<

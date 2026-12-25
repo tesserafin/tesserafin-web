@@ -5,6 +5,7 @@ import {
     applyFormFactor,
     describeFocus,
     expectTvLayout,
+    navHome,
     searchResultCard,
     signIn,
     tabThrough,
@@ -77,10 +78,9 @@ test.describe('keyboard: focus order and visible focus', () => {
         await useTheme(page, userId, 'glass');
 
         // The primary controls: the shell's navigation, and Search.
-        const homeTab = page.getByRole('tab', { name: /accueil|home/i });
         await expect(
-            homeTab,
-            'the Home entry must be exposed with a tab role and a name'
+            navHome(page),
+            'the Home entry must be exposed with a role and a name'
         ).toBeVisible({ timeout: 25_000 });
 
         const searchControl = page

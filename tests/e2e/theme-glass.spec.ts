@@ -22,14 +22,14 @@ test.describe('theme: Tesserafin Glass', () => {
     /**
      * The app has finished booting into an authenticated session and is rendering real content.
      *
-     * Home tabs only exist behind a live session, so this is false on the login screen and false
+     * The home page only exists behind a live session, so this is false on the login screen and false
      * mid-boot — which is exactly the distinction every helper below needs, and exactly the one a
      * network-idle wait cannot make.
      */
     const expectSignedIn = async (page: Page) => {
-        await expect(page.getByRole('tab').first()).toBeVisible({
-            timeout: 20_000
-        });
+        await expect(
+            page.locator('[data-rf-slot="home-composition"]')
+        ).toBeVisible({ timeout: 20_000 });
     };
 
     const applyTheme = async (page: Page, themeId: string) => {

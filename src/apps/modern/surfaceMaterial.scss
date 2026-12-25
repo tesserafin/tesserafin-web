@@ -114,7 +114,7 @@
  * `surface.elevation`: `.rf-media-card` carries no outline outside `:focus-visible`, and no
  * box-shadow at all. Those two, and only those two, are what this adds.
  *
- * Scoped to the two published composition slots — `HomeTab.tsx`'s `home-composition` and
+ * Scoped to the two published composition slots — `HomeComposition.tsx`'s `home-composition` and
  * `LibraryView.tsx`'s `library-composition` — rather than to `.rf-media-card` globally, because
  * the same card also renders on Item Details, the content packs and the Theme Studio preview,
  * which are not this ticket's surfaces. Scoping by slot also covers the library route under both

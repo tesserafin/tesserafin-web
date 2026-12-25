@@ -16,7 +16,7 @@ const EPISODE_OPTIONS = { imageAspect: 'backdrop' as const, preferThumb: true };
  * Favourite movies, shows and episodes. An empty section is hidden; one message stands in when all
  * of them are empty.
  */
-const FavoritesTab: FC = () => {
+const Favorites: FC = () => {
     const { client } = useApi();
 
     const moviesQuery = useFavoriteItems([BaseItemKind.Movie]);
@@ -105,4 +105,4 @@ const FavoritesTab: FC = () => {
     );
 };
 
-export default FavoritesTab;
+export default Favorites;

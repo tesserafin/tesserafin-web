@@ -9,11 +9,11 @@ row's signed horizontal offset, the section id, href and card index before navig
 links use the router, giving the destination a proper history key instead of a native hash entry
 that can look like a POP. Modified, download and new-tab activations keep their native behavior.
 
-Recovery applies only on POP to the same history entry, server, user and tab. It waits for Home
+Recovery applies only on POP to the same history entry, server and user. It waits for Home
 queries to settle and the mount-time page reset to finish, restores scroll with no animation, and
 focuses the original href in its original section with `preventScroll`. A missing item falls back
 at the old index (clamped to the surviving list); a missing section uses the nearby surviving
-section. With no cards left, the selected tab receives focus. A replacement outside the viewport
+section. With no cards left, the focus stays where it is. A replacement outside the viewport
 is revealed with nearest scrolling. Stable section ids do not depend on translations or recipe
 order.
 
@@ -30,7 +30,7 @@ content ranking or dependency is introduced.
   responses and browser geometry: both axes,
   duplicate cards across rows, data arriving after Back, missing item, user cancellation,
   fresh navigation, server/user isolation, and refetch ownership. Utility controls cover
-  section removal/reordering, empty fallback, cache bound, tab/history identity and signed RTL.
+  section removal/reordering, empty fallback, cache bound, history identity and signed RTL.
 - `npm run build:production && npm run test:browser -- home/back`
   runs the actual bundle and Item Details route with a deterministic same-origin API. It covers
   Classic/Frosted at desktop and phone sizes, keyboard activation, real touch activation, and
@@ -39,7 +39,7 @@ content ranking or dependency is introduced.
 
 ## Scope and remaining evidence
 
-This fixes modern Home (desktop/mobile) and its Favorites tab. The `tv`, `desktop-legacy` and
+This covers modern Home (desktop/mobile), Favorites and the Watchlist, whose grid counts as a row. The `tv`, `desktop-legacy` and
 `mobile-legacy` preferences select a different legacy Home controller; its lifecycle is unchanged
 and this suite must not be presented as validating that TV route or a physical remote. Reload
 persistence, Search, library pages, player menus and screen-reader/device qualification remain

@@ -1,3 +1,4 @@
+import Bookmark from '@mui/icons-material/Bookmark';
 import Favorite from '@mui/icons-material/Favorite';
 import Home from '@mui/icons-material/Home';
 import Divider from '@mui/material/Divider';
@@ -9,7 +10,6 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import ListSubheader from '@mui/material/ListSubheader';
 import React from 'react';
-import { useLocation } from 'react-router-dom';
 
 import { isContentPackFirst } from 'apps/modern/utils/browsingPreference';
 import ListItemLink from 'components/ListItemLink';
@@ -24,14 +24,9 @@ import DrawerHeaderLink from './DrawerHeaderLink';
 
 const MainDrawerContent = () => {
     const { user } = useApi();
-    const location = useLocation();
     const { data: userViewsData } = useUserViews({ userId: user?.Id });
     const userViews = userViewsData?.Items || [];
     const webConfig = useWebConfig();
-
-    const isHomeSelected =
-        location.pathname === '/home' &&
-        (!location.search || location.search === '?tab=0');
 
     const packsLead = isContentPackFirst(user);
     const contentPacksItem = (
@@ -54,7 +49,7 @@ const MainDrawerContent = () => {
                 </ListItem>
                 {packsLead && contentPacksItem}
                 <ListItem disablePadding>
-                    <ListItemLink to='/home' selected={isHomeSelected}>
+                    <ListItemLink to='/home'>
                         <ListItemIcon>
                             <Home />
                         </ListItemIcon>
@@ -62,12 +57,22 @@ const MainDrawerContent = () => {
                     </ListItemLink>
                 </ListItem>
                 <ListItem disablePadding>
-                    <ListItemLink to='/home?tab=1'>
+                    <ListItemLink to='/favorites'>
                         <ListItemIcon>
                             <Favorite />
                         </ListItemIcon>
                         <ListItemText
                             primary={globalize.translate('Favorites')}
+                        />
+                    </ListItemLink>
+                </ListItem>
+                <ListItem disablePadding>
+                    <ListItemLink to='/watchlist'>
+                        <ListItemIcon>
+                            <Bookmark />
+                        </ListItemIcon>
+                        <ListItemText
+                            primary={globalize.translate('Watchlist')}
                         />
                     </ListItemLink>
                 </ListItem>

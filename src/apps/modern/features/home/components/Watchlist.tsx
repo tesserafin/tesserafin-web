@@ -1,36 +1,61 @@
-import React from 'react';
+import React, { type FC } from 'react';
 
 import { useApi } from 'hooks/useApi';
 import globalize from 'lib/globalize';
-import { MediaCard, MediaShelf } from 'ui';
+import {
+    EmptyState,
+    ErrorState,
+    LoadingState,
+    MediaCard,
+    MediaGrid,
+    usePresentation
+} from 'ui';
 
 import {
     usePersonalLibraryUpdate,
     useWatchlist
 } from '../api/usePersonalLibrary';
 import { toMediaCardProps } from '../utils/mediaCardProps';
-import HomeSection from './HomeSection';
 
-export default function WatchlistTab() {
+/** What the viewer put aside to watch, the latest first. */
+const Watchlist: FC = () => {
     const { client } = useApi();
     const list = useWatchlist();
     const update = usePersonalLibraryUpdate();
+    const imageAspect = usePresentation().page.library.cardAspect;
     const items = list.data?.pages.flatMap((page) => page.Items ?? []) ?? [];
-    const title = globalize.translate('Watchlist');
+
+    if (list.isPending) {
+        return (
+            <LoadingState
+                variant='grid'
+                label={globalize.translate('Loading')}
+            />
+        );
+    }
+    if (!items.length) {
+        return list.isError ? (
+            <ErrorState
+                title={globalize.translate('HeaderError')}
+                message={globalize.translate('ErrorDefault')}
+                retryLabel={globalize.translate('Retry')}
+                onRetry={() => void list.refetch()}
+            />
+        ) : (
+            <EmptyState title={globalize.translate('WatchlistEmpty')} />
+        );
+    }
 
     return (
-        <HomeSection
-            title={title}
-            isLoading={list.isPending}
-            isError={list.isError && !items.length}
-            onRetry={() => void list.refetch()}
-            isEmpty={!items.length}
-            emptyLabel={globalize.translate('WatchlistEmpty')}
-        >
-            <MediaShelf id='home-watchlist' title={title}>
+        <>
+            <MediaGrid
+                id='watchlist'
+                context='library'
+                aria-label={globalize.translate('Watchlist')}
+            >
                 {items.map((item) => {
                     const card = toMediaCardProps(item, client, {
-                        imageAspect: 'poster'
+                        imageAspect
                     });
                     if (!card || !item.Id) return null;
                     const itemId = item.Id;
@@ -65,7 +90,7 @@ export default function WatchlistTab() {
                         />
                     );
                 })}
-            </MediaShelf>
+            </MediaGrid>
             {list.hasNextPage && (
                 <button
                     type='button'
@@ -81,6 +106,8 @@ export default function WatchlistTab() {
                     )}
                 </button>
             )}
-        </HomeSection>
+        </>
     );
-}
+};
+
+export default Watchlist;
