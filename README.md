@@ -7,3 +7,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [THEME-B1 header](pr-b1/README.md)
 - [#440 Controls drawn by the theme](pr-440/README.md)
 - [#441 Menus, dialogs and messages drawn by the theme](pr-441/README.md)
+- [#442 Titles in the typeface of the theme](pr-442/README.md)
