@@ -1,6 +1,6 @@
 import Alert from '@mui/material/Alert';
 import Button from 'ui/components/Button/Button';
-import Chip from '@mui/material/Chip';
+import { Badge } from 'ui/components/Badge/Badge';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -113,12 +113,11 @@ export default function Passkeys({
                                         <>
                                             {p.Name}{' '}
                                             {p.IsSynced && (
-                                                <Chip
-                                                    size='small'
-                                                    label={globalize.translate(
+                                                <Badge>
+                                                    {globalize.translate(
                                                         'PasskeySynced'
                                                     )}
-                                                />
+                                                </Badge>
                                             )}
                                         </>
                                     }

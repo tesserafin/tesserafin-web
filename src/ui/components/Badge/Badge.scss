@@ -1,0 +1,76 @@
+@use '../../styles/corners';
+@use '../../styles/voice';
+
+/*
+ * A number or a word about what it stands on (`badge`): what is left to watch, how many films, how
+ * serious a message is. A theme chooses with `presentation.badge`, or sets:
+ *
+ *   --rf-badge-radius, --rf-badge-corner   its shape
+ *   --rf-badge-tone, --rf-badge-on-tone    its colour, and what is written on it
+ *   --rf-badge-fill, --rf-badge-edge, --rf-badge-ink   how much of that colour each takes
+ *   --rf-badge-shadow                      under it
+ *   --rf-badge-font, -weight, -spacing...  its words
+ *
+ * It may stand on a picture: whatever the theme chooses, one cannot see through it.
+ */
+@include corners.choices(badge, 0.45em);
+@include voice.choices(badge);
+
+:where([data-rf-badge-fill='tint']) {
+    --rf-badge-fill: 24%;
+    --rf-badge-ink: 45%;
+}
+
+:where([data-rf-badge-fill='outline']) {
+    --rf-badge-fill: 0%;
+    --rf-badge-edge: 100%;
+    --rf-badge-ink: 45%;
+}
+
+[data-rf-slot='badge'] {
+    --_tone: var(--rf-badge-tone, var(--rf-color-text-muted));
+    --_ink: color-mix(in oklab, var(--_tone) var(--rf-badge-ink, 0%), var(--rf-color-text));
+
+    @include corners.corners(badge, 0.45em);
+    @include voice.voice(badge, var(--rf-typography-font-size-xs), $weight: var(--rf-typography-font-weight-medium));
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 1.7em;
+    min-height: 1.7em;
+    padding: 0.1em 0.55em;
+    color: var(--_ink);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: color-mix(in oklab, var(--_tone) var(--rf-badge-fill, 24%), var(--rf-color-background));
+    border: 1px solid color-mix(in oklab, var(--_tone) var(--rf-badge-edge, 0%), transparent);
+    box-shadow: var(--rf-badge-shadow, none);
+
+    svg {
+        width: 1.25em;
+        height: 1.25em;
+        margin-inline: -0.35em;
+        fill: currentcolor;
+    }
+}
+
+/* What is written on a full colour is not written in that colour. */
+:where([data-rf-badge-fill='solid']) [data-rf-slot='badge'][data-rf-tone] {
+    --rf-badge-fill: 100%;
+
+    color: var(--rf-badge-on-tone, var(--rf-color-background));
+}
+
+@each $tone, $token in (main: primary, success: success, warning: warning, danger: error, info: info) {
+    [data-rf-slot='badge'][data-rf-tone='#{$tone}'] {
+        --rf-badge-tone: var(--rf-color-#{$token});
+    }
+}
+
+[data-rf-slot='badge'][data-rf-tone='main'] {
+    --rf-badge-on-tone: var(--rf-color-on-primary);
+}

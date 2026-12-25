@@ -5,6 +5,9 @@
 
 @use '../../styles/focus';
 @use '../../styles/glass-surface' as glass;
+@use '../../styles/voice';
+
+@include voice.choices(media-card);
 
 .rf-media-card {
     display: flex;
@@ -122,25 +125,10 @@ button.rf-media-card:hover {
     inset: auto var(--rf-spacing-sm) var(--rf-spacing-sm);
 }
 
-.rf-media-card__played {
+.rf-media-card__badge {
     position: absolute;
     top: var(--rf-spacing-xs, 6px);
     right: var(--rf-spacing-xs, 6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.6em;
-    height: 1.6em;
-    border-radius: 50%;
-    background: var(--rf-color-primary, #00a4dc);
-    color: var(--rf-color-on-primary, #fff);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-
-    svg {
-        width: 1.1em;
-        height: 1.1em;
-        fill: currentcolor;
-    }
 }
 
 .rf-media-card__text {
@@ -153,10 +141,10 @@ button.rf-media-card:hover {
 .rf-media-card__title {
     overflow: hidden;
     color: var(--rf-color-text, #fff);
-    font-size: var(--rf-typography-font-size-sm, 0.875rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    @include voice.voice(media-card, var(--rf-typography-font-size-sm), $weight: var(--rf-typography-font-weight-medium));
 }
 
 .rf-media-card__subtitle {
@@ -387,24 +375,6 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 }
 
 /* Unwatched children of a series or season, where the watched mark would otherwise sit. */
-.rf-media-card__count {
-    position: absolute;
-    top: var(--rf-spacing-xs, 6px);
-    right: var(--rf-spacing-xs, 6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.6em;
-    height: 1.6em;
-    padding-inline: 0.4em;
-    border-radius: 0.8em;
-    background: var(--rf-color-primary, #00a4dc);
-    color: var(--rf-color-on-primary, #fff);
-    font-size: var(--rf-typography-font-size-sm, 0.875rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-    font-variant-numeric: tabular-nums;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-}
 
 /* Selection mode: a check box over the artwork, and a ring on the selected cards. */
 .rf-media-card--selectable {
@@ -505,12 +475,17 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.16));
 }
 
+/* A title over the artwork leaves it its place. */
+.rf-media-card[data-rf-title-placement='overlay'][data-rf-progress-place='inset']:has(.rf-media-card__progress) .rf-media-card__text {
+    padding-bottom: calc(var(--rf-spacing-sm) * 2 + var(--rf-size-progress-bar));
+}
+
 .rf-media-card[data-rf-progress-place='top'] .rf-media-card__progress {
     inset: 0 0 auto;
 }
 
 // Hidden visually only: the card's accessible name already carries "Watched" / the count.
-.rf-media-card[data-rf-badges='hidden'] :is(.rf-media-card__played, .rf-media-card__count) {
+.rf-media-card[data-rf-badges='hidden'] .rf-media-card__badge {
     display: none;
 }
 
@@ -568,8 +543,7 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
         inset: auto 24% 12%;
     }
 
-    .rf-media-card__played,
-    .rf-media-card__count {
+    .rf-media-card__badge {
         inset: auto auto 18% 50%;
         transform: translateX(-50%);
     }
@@ -580,8 +554,7 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
         inset: auto 0 0;
     }
 
-    .rf-media-card__played,
-    .rf-media-card__count {
+    .rf-media-card__badge {
         top: auto;
         bottom: calc(var(--rf-size-progress-bar, 4px) + var(--rf-spacing-xs, 6px));
     }
@@ -618,8 +591,7 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
         inset-inline: 0 8%;
     }
 
-    .rf-media-card__played,
-    .rf-media-card__count {
+    .rf-media-card__badge {
         right: 10%;
     }
 }

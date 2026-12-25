@@ -303,6 +303,21 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    badge: group(
+        'Badges',
+        {
+            shape: choice('Shape', CORNERS),
+            fill: choice('Colour', {
+                solid: 'Filled',
+                tint: 'Tinted',
+                outline: 'Outlined'
+            }),
+            family: FAMILY,
+            letters: LETTERS
+        },
+        'What is left to watch, how many there are, how serious it is.'
+    ),
+
     progress: group(
         'Progress bars',
         {
@@ -447,6 +462,8 @@ export const VOCABULARY = group('Presentation', {
                 inset: 'Within the artwork',
                 none: 'Hidden'
             }),
+            family: FAMILY,
+            letters: LETTERS,
             badges: choice(
                 'Watched badges',
                 { visible: 'Visible', hidden: 'Hidden' },
@@ -688,7 +705,7 @@ export const VOCABULARY = group('Presentation', {
                 }),
                 users: choice('People', {
                     cards: 'Cards',
-                    avatars: 'Round pictures',
+                    avatars: 'Pictures',
                     list: 'List'
                 })
             },

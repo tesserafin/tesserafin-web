@@ -31,6 +31,12 @@
             "mark": "cross",
             "switch": "square"
         },
+        "badge": {
+            "shape": "square",
+            "fill": "outline",
+            "family": "inherit",
+            "letters": "smallCapitals"
+        },
         "progress": { "ends": "square", "fill": "solid", "head": "tick" },
         "loading": { "style": "line" },
         "slider": {
@@ -57,6 +63,8 @@
             "tooltip": "inverse"
         },
         "mediaCard": {
+            "family": "display",
+            "letters": "normal",
             "imageAspect": "backdrop",
             "titlePlacement": "below",
             "hoverEffect": "none"

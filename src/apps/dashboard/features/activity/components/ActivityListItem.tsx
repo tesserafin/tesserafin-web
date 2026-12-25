@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import { formatRelative } from 'date-fns/formatRelative';
 import { getLocale } from 'utils/dateFnsLocale';
 import Stack from '@mui/material/Stack';
-import getLogLevelColor from '../utils/getLogLevelColor';
+import getLogLevelTone from '../utils/getLogLevelTone';
 import ListItemLink from 'components/ListItemLink';
 
 type ActivityListItemProps = {
@@ -33,7 +33,8 @@ const ActivityListItem = ({
         }
     }, [item]);
 
-    const level = getLogLevelColor(item.Severity || LogLevel.Information);
+    const tone = getLogLevelTone(item.Severity || LogLevel.Information);
+    const color = tone === 'danger' ? 'error' : (tone ?? 'info');
 
     return (
         <ListItem disablePadding>
@@ -41,8 +42,8 @@ const ActivityListItem = ({
                 <ListItemAvatar>
                     <Avatar
                         sx={{
-                            bgcolor: `${level}.main`,
-                            color: `${level}.contrastText`
+                            bgcolor: `${color}.main`,
+                            color: `${color}.contrastText`
                         }}
                     >
                         <Notifications />

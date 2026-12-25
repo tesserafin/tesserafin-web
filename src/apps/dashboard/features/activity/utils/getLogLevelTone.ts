@@ -1,6 +1,6 @@
 import { LogLevel } from 'lib/tesserafin-sdk';
 
-const getLogLevelColor = (level: LogLevel) => {
+const getLogLevelTone = (level: LogLevel) => {
     switch (level) {
         case LogLevel.Information:
             return 'info';
@@ -8,8 +8,8 @@ const getLogLevelColor = (level: LogLevel) => {
             return 'warning';
         case LogLevel.Error:
         case LogLevel.Critical:
-            return 'error';
+            return 'danger';
     }
 };
 
-export default getLogLevelColor;
+export default getLogLevelTone;
