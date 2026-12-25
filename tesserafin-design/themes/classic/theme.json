@@ -30,6 +30,7 @@
             "mark": "check",
             "switch": "round"
         },
+        "progress": { "ends": "round", "fill": "solid", "head": "none" },
         "slider": {
             "track": "medium",
             "ends": "round",
@@ -55,8 +56,7 @@
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",
-            "hoverEffect": "lift",
-            "progressStyle": "bar"
+            "hoverEffect": "lift"
         },
         "navigation": {
             "place": "side",

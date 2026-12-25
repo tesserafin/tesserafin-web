@@ -303,6 +303,26 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    progress: group(
+        'Progress bars',
+        {
+            ends: choice('Ends', { round: 'Round', square: 'Square' }),
+            fill: choice('What is done', {
+                solid: 'One colour',
+                fade: 'Grows from nothing',
+                stripes: 'Stripes',
+                segments: 'Cut into segments',
+                glow: 'Glows'
+            }),
+            head: choice('Where it has come to', {
+                none: 'Nothing more',
+                dot: 'A dot',
+                tick: 'An upright line'
+            })
+        },
+        'Their height is a token: Sizes — progress bar.'
+    ),
+
     overlay: group('Menus and dialogs', {
         material: choice('Material', {
             solid: 'Opaque',
@@ -410,10 +430,11 @@ export const VOCABULARY = group('Presentation', {
                 level3: 'High'
             }),
             border: choice('Border', HAIRLINE),
-            progressStyle: choice('Progress', { bar: 'Bar', none: 'Hidden' }),
-            progressPosition: choice('Progress position', {
-                bottom: 'Bottom',
-                top: 'Top'
+            progress: choice('Progress', {
+                bottom: 'At its bottom edge',
+                top: 'At its top edge',
+                inset: 'Within the artwork',
+                none: 'Hidden'
             }),
             badges: choice(
                 'Watched badges',

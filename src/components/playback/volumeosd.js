@@ -18,8 +18,7 @@ function getOsdElementHtml() {
     html +=
         '<span class="material-icons iconOsdIcon volume_up" aria-hidden="true"></span>';
 
-    html +=
-        '<div class="iconOsdProgressOuter"><div class="iconOsdProgressInner"></div></div>';
+    html += '<div class="iconOsdProgress" data-rf-slot="progress"></div>';
 
     return html;
 }
@@ -37,7 +36,7 @@ function ensureOsdElement() {
         elem.innerHTML = getOsdElementHtml();
 
         iconElement = elem.querySelector('.material-icons');
-        progressElement = elem.querySelector('.iconOsdProgressInner');
+        progressElement = elem.querySelector('.iconOsdProgress');
 
         document.body.appendChild(elem);
         osdElement = elem;
@@ -110,7 +109,10 @@ function updatePlayerVolumeState(isMuted, volume) {
         iconElement.classList.add(isMuted ? 'volume_off' : 'volume_up');
     }
     if (progressElement) {
-        progressElement.style.width = (volume || 0) + '%';
+        progressElement.style.setProperty(
+            '--rf-progress-at',
+            (volume || 0) / 100
+        );
     }
 }
 

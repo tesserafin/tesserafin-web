@@ -2,7 +2,7 @@ import React, { FunctionComponent } from 'react';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import LinearProgress from '@mui/material/LinearProgress';
+import { Progress } from 'ui/components/Progress/Progress';
 import DialogContentText from '@mui/material/DialogContentText';
 import Stack from '@mui/material/Stack';
 import globalize from 'lib/globalize';
@@ -22,7 +22,9 @@ const RestoreProgressDialog: FunctionComponent<IProps> = ({ open }) => {
                     <DialogContentText>
                         {globalize.translate('MessageWaitingForServer')}
                     </DialogContentText>
-                    <LinearProgress />
+                    <Progress
+                        label={globalize.translate('MessageRestoreInProgress')}
+                    />
                 </Stack>
             </DialogContent>
         </Dialog>

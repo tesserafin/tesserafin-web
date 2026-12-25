@@ -1,6 +1,7 @@
 import datetime from '../../scripts/datetime';
 import itemHelper from '../itemHelper';
 import '../../elements/emby-progressbar/emby-progressbar';
+import { progressStyle } from '../../ui/components/Progress/progressStyle';
 import './indicators.scss';
 
 export function enableProgressIndicator(item) {
@@ -11,46 +12,17 @@ export function enableProgressIndicator(item) {
     );
 }
 
-export function getProgressHtml(pct, options) {
-    let containerClass = 'itemProgressBar';
-    if (options?.containerClass) {
-        containerClass += ' ' + options.containerClass;
-    }
+const barHtml = (pct, options, attributes = '') =>
+    `<div data-rf-slot="progress" class="itemProgressBar ${options?.containerClass ?? ''}" style="--rf-progress-at:${progressStyle(pct)['--rf-progress-at']}" ${attributes}></div>`;
 
-    return (
-        '<div class="' +
-        containerClass +
-        '"><div class="itemProgressBarForeground" style="width:' +
-        pct +
-        '%;"></div></div>'
+export const getProgressHtml = (pct, options) => barHtml(pct, options);
+
+const getAutoTimeProgressHtml = (pct, options, isRecording, start, end) =>
+    barHtml(
+        pct,
+        options,
+        `is="emby-progressbar" data-automode="time" data-starttime="${start}" data-endtime="${end}"${isRecording ? ' data-rf-tone="danger"' : ''}`
     );
-}
-
-function getAutoTimeProgressHtml(pct, options, isRecording, start, end) {
-    let containerClass = 'itemProgressBar';
-    if (options?.containerClass) {
-        containerClass += ' ' + options.containerClass;
-    }
-
-    let foregroundClass = 'itemProgressBarForeground';
-    if (isRecording) {
-        foregroundClass += ' itemProgressBarForeground-recording';
-    }
-
-    return (
-        '<div is="emby-progressbar" data-automode="time" data-starttime="' +
-        start +
-        '" data-endtime="' +
-        end +
-        '" class="' +
-        containerClass +
-        '"><div class="' +
-        foregroundClass +
-        '" style="width:' +
-        pct +
-        '%;"></div></div>'
-    );
-}
 
 export function getProgressBarHtml(item, options) {
     let pct;

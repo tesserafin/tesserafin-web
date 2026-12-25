@@ -37,6 +37,7 @@
             "mark": "check",
             "switch": "round"
         },
+        "progress": { "ends": "round", "fill": "stripes", "head": "none" },
         "slider": {
             "track": "thick",
             "ends": "round",
@@ -65,7 +66,7 @@
             "imageAspect": "poster",
             "titlePlacement": "below",
             "hoverEffect": "lift",
-            "progressStyle": "bar",
+            "progress": "inset",
             "titleLines": 2
         },
         "navigation": {

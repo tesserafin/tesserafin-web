@@ -15,7 +15,7 @@ import PlayArrow from '@mui/icons-material/PlayArrow';
 import Pause from '@mui/icons-material/Pause';
 import Stop from '@mui/icons-material/Stop';
 import Info from '@mui/icons-material/Info';
-import LinearProgress from '@mui/material/LinearProgress';
+import { Progress } from 'ui/components/Progress/Progress';
 import CardActions from '@mui/material/CardActions';
 import IconButton from '@mui/material/IconButton';
 import SimpleAlert from 'components/SimpleAlert';
@@ -249,26 +249,17 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
             </CardMedia>
             {device.PlayState?.PositionTicks != null &&
                 device.NowPlayingItem?.RunTimeTicks != null && (
-                    <LinearProgress
-                        variant='buffer'
+                    <Progress
+                        label={nowPlayingName.topText ?? ''}
                         value={
                             (device.PlayState.PositionTicks /
                                 device.NowPlayingItem.RunTimeTicks) *
                             100
                         }
-                        valueBuffer={
-                            device.TranscodingInfo?.CompletionPercentage || 0
+                        buffer={
+                            device.TranscodingInfo?.CompletionPercentage ??
+                            undefined
                         }
-                        sx={{
-                            '& .MuiLinearProgress-dashed': {
-                                animation: 'none',
-                                backgroundImage: 'none',
-                                backgroundColor: 'background.paper'
-                            },
-                            '& .MuiLinearProgress-bar2': {
-                                backgroundColor: 'warning.main'
-                            }
-                        }}
                     />
                 )}
             <CardActions disableSpacing>

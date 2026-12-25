@@ -2,7 +2,7 @@ import React, { FunctionComponent } from 'react';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import LinearProgress from '@mui/material/LinearProgress';
+import { Progress } from 'ui/components/Progress/Progress';
 import globalize from 'lib/globalize';
 
 type IProps = {
@@ -16,7 +16,9 @@ const BackupProgressDialog: FunctionComponent<IProps> = ({ open }) => {
                 {globalize.translate('MessageBackupInProgress')}
             </DialogTitle>
             <DialogContent>
-                <LinearProgress />
+                <Progress
+                    label={globalize.translate('MessageBackupInProgress')}
+                />
             </DialogContent>
         </Dialog>
     );

@@ -106,20 +106,20 @@ button.rf-media-card:hover {
     -webkit-line-clamp: 4;
 }
 
-.rf-media-card__progress {
+.rf-media-card__progress[data-rf-slot] {
+    --rf-progress-rest: var(--rf-color-progress-track);
+
     position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: block;
-    height: var(--rf-size-progress-bar, 4px);
-    background: var(--rf-color-progress-track, rgba(0, 0, 0, 0.4));
+    inset: auto 0 0;
 }
 
-.rf-media-card__progress-bar {
-    display: block;
-    height: 100%;
-    background: var(--rf-color-progress-fill, var(--rf-color-primary, #00a4dc));
+/* At an edge, it ends where the artwork does. */
+.rf-media-card:is([data-rf-progress-place='bottom'], [data-rf-progress-place='top']) .rf-media-card__progress {
+    --rf-progress-radius: 0;
+}
+
+.rf-media-card[data-rf-progress-place='inset'] .rf-media-card__progress {
+    inset: auto var(--rf-spacing-sm) var(--rf-spacing-sm);
 }
 
 .rf-media-card__played {
@@ -505,9 +505,8 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     border: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.16));
 }
 
-.rf-media-card[data-rf-progress-position='top'] .rf-media-card__progress {
-    top: 0;
-    bottom: auto;
+.rf-media-card[data-rf-progress-place='top'] .rf-media-card__progress {
+    inset: 0 0 auto;
 }
 
 // Hidden visually only: the card's accessible name already carries "Watched" / the count.
@@ -567,8 +566,6 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     // Inside the outline, clear of the curve.
     .rf-media-card__progress {
         inset: auto 24% 12%;
-        overflow: hidden;
-        border-radius: var(--rf-shape-radius-full, 999px);
     }
 
     .rf-media-card__played,

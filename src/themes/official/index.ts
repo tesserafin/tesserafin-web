@@ -40,6 +40,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "round"
             },
+            "progress": {
+                "ends": "round",
+                "fill": "solid",
+                "head": "none"
+            },
             "slider": {
                 "track": "medium",
                 "ends": "round",
@@ -65,8 +70,7 @@ const THEMES: readonly ThemeSummary[] = [
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
-                "hoverEffect": "lift",
-                "progressStyle": "bar"
+                "hoverEffect": "lift"
             },
             "navigation": {
                 "place": "side",
@@ -151,6 +155,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "cross",
                 "switch": "square"
             },
+            "progress": {
+                "ends": "square",
+                "fill": "solid",
+                "head": "tick"
+            },
             "slider": {
                 "track": "thin",
                 "ends": "square",
@@ -177,8 +186,7 @@ const THEMES: readonly ThemeSummary[] = [
             "mediaCard": {
                 "imageAspect": "backdrop",
                 "titlePlacement": "below",
-                "hoverEffect": "none",
-                "progressStyle": "bar"
+                "hoverEffect": "none"
             },
             "navigation": {
                 "place": "side",
@@ -309,6 +317,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "thin"
             },
+            "progress": {
+                "ends": "square",
+                "fill": "segments",
+                "head": "none"
+            },
             "slider": {
                 "track": "medium",
                 "ends": "square",
@@ -337,7 +350,6 @@ const THEMES: readonly ThemeSummary[] = [
                 "imageAspect": "backdrop",
                 "titlePlacement": "overlay",
                 "hoverEffect": "zoom",
-                "progressStyle": "bar",
                 "corners": "none"
             },
             "navigation": {
@@ -470,6 +482,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "round"
             },
+            "progress": {
+                "ends": "round",
+                "fill": "stripes",
+                "head": "none"
+            },
             "slider": {
                 "track": "thick",
                 "ends": "round",
@@ -498,7 +515,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "imageAspect": "poster",
                 "titlePlacement": "below",
                 "hoverEffect": "lift",
-                "progressStyle": "bar",
+                "progress": "inset",
                 "titleLines": 2
             },
             "navigation": {
@@ -629,6 +646,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "filled"
             },
+            "progress": {
+                "ends": "round",
+                "fill": "glow",
+                "head": "none"
+            },
             "slider": {
                 "track": "tube",
                 "ends": "round",
@@ -655,7 +677,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "imageAspect": "poster",
                 "titlePlacement": "overlay",
                 "hoverEffect": "zoom",
-                "progressStyle": "bar"
+                "progress": "inset"
             },
             "navigation": {
                 "place": "header",

@@ -1,6 +1,5 @@
 import './emby-progressring.scss';
 import 'webcomponents.js/webcomponents-lite';
-import template from './emby-progressring.template.html';
 import { getCurrentDateTimeLocale } from '../../lib/globalize';
 import { toPercentString } from '../../utils/number.ts';
 
@@ -11,7 +10,8 @@ EmbyProgressRing.createdCallback = function () {
     this.setAttribute('dir', 'ltr');
     const instance = this;
 
-    instance.innerHTML = template;
+    this.dataset.rfSlot = 'progress';
+    this.dataset.rfProgress = 'ring';
 
     if (window.MutationObserver) {
         // create an observer instance
@@ -43,53 +43,8 @@ EmbyProgressRing.createdCallback = function () {
 
 EmbyProgressRing.setProgress = function (progress) {
     progress = Math.floor(progress);
-
-    let angle;
-
-    if (progress < 25) {
-        angle = -90 + (progress / 100) * 360;
-
-        this.querySelector('.animate-0-25-b').style.transform =
-            'rotate(' + angle + 'deg)';
-
-        this.querySelector('.animate-25-50-b').style.transform =
-            'rotate(-90deg)';
-        this.querySelector('.animate-50-75-b').style.transform =
-            'rotate(-90deg)';
-        this.querySelector('.animate-75-100-b').style.transform =
-            'rotate(-90deg)';
-    } else if (progress >= 25 && progress < 50) {
-        angle = -90 + ((progress - 25) / 100) * 360;
-
-        this.querySelector('.animate-0-25-b').style.transform = 'none';
-        this.querySelector('.animate-25-50-b').style.transform =
-            'rotate(' + angle + 'deg)';
-
-        this.querySelector('.animate-50-75-b').style.transform =
-            'rotate(-90deg)';
-        this.querySelector('.animate-75-100-b').style.transform =
-            'rotate(-90deg)';
-    } else if (progress >= 50 && progress < 75) {
-        angle = -90 + ((progress - 50) / 100) * 360;
-
-        this.querySelector('.animate-0-25-b').style.transform = 'none';
-        this.querySelector('.animate-25-50-b').style.transform = 'none';
-        this.querySelector('.animate-50-75-b').style.transform =
-            'rotate(' + angle + 'deg)';
-
-        this.querySelector('.animate-75-100-b').style.transform =
-            'rotate(-90deg)';
-    } else if (progress >= 75 && progress <= 100) {
-        angle = -90 + ((progress - 75) / 100) * 360;
-
-        this.querySelector('.animate-0-25-b').style.transform = 'none';
-        this.querySelector('.animate-25-50-b').style.transform = 'none';
-        this.querySelector('.animate-50-75-b').style.transform = 'none';
-        this.querySelector('.animate-75-100-b').style.transform =
-            'rotate(' + angle + 'deg)';
-    }
-
-    this.querySelector('.progressring-text').innerHTML = toPercentString(
+    this.style.setProperty('--rf-progress-at', progress / 100);
+    this.textContent = toPercentString(
         progress / 100,
         getCurrentDateTimeLocale()
     );

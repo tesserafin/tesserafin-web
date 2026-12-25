@@ -334,6 +334,10 @@ What comes in front of the page is one family, whoever opens it: `dialog`, `menu
 A theme says where a form stands; a question stays in the middle, and what one filters stays in sight.
 What is said in passing is `toast` and `tooltip`, from `presentation.message`.
 
+How far something is, is `progress`: `--rf-progress-at` says it, from 0 to 1, for a bar or, with
+`data-rf-progress="ring"`, around a number. `presentation.progress` draws it everywhere, and
+`presentation.mediaCard.progress` says where it stands on an artwork. With less motion, it fades instead of moving.
+
 ### 7.2 The compiler boundary
 
 `src/themes/platform/webSource.ts` is a pure function from untrusted text to insertable CSS. It is

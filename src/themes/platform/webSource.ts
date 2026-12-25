@@ -81,6 +81,7 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'nav-section',
     'pagination',
     'player-stats',
+    'progress',
     'radio',
     'slider',
     'splash',
