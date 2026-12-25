@@ -23,3 +23,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#455 The order in sight, the Display page](pr-455/README.md)
 - [#456 The player](pr-456/README.md)
 - [#457 Icons, settings menu, Studio start, text size](pr-457/README.md)
+- [#458 The Studio in French](pr-458/README.md)
