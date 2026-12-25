@@ -187,6 +187,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "motion": {
                 "page": "turn",
+                "artwork": "still",
                 "theme": "sweep"
             },
             "loading": {

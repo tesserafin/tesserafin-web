@@ -355,6 +355,10 @@ export const VOCABULARY = group('Presentation', {
                 toss: 'Thrown like cards',
                 none: 'At once'
             }),
+            artwork: choice('The artwork one opens', {
+                carry: 'Goes along to the page of the item',
+                still: 'Stays on its page'
+            }),
             theme: choice('When this theme arrives', {
                 fade: 'It fades in',
                 iris: 'It opens like an iris',

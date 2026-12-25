@@ -1,5 +1,6 @@
 import type { DataRouter, Location, RouterState } from 'react-router-dom';
 
+import { takeArtwork } from './artworkMotion';
 import { rememberPosition } from './pagePosition';
 
 /** How the page being opened relates to the one being left. */
@@ -91,6 +92,7 @@ export function withPageMotion(router: DataRouter): DataRouter {
             index = historyIndex();
             rememberPosition();
             if (pageKey(from) === pageKey(location)) return;
+            takeArtwork(from, location);
             const isMove =
                 state.historyAction === 'POP' &&
                 index !== undefined &&
