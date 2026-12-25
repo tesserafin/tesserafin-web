@@ -27,3 +27,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#mobile-artwork Android and Android TV, drawn by the themes](pr-mobile-artwork/README.md)
 - [#459 Dashboard lists](pr-459/README.md)
 - [#mobile-motion Page transitions on Android](pr-mobile-motion/README.md)
+- [#mobile-screens Mobile: sign-in, theme picker and player](pr-mobile-screens/README.md)
