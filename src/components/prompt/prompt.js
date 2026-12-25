@@ -22,16 +22,10 @@ export default (() => {
     }
 
     function showDialog(options) {
-        const dialogOptions = {
+        const dlg = dialogHelper.createDialog({
             removeOnClose: true,
             scrollY: false
-        };
-
-        if (layoutManager.tv) {
-            dialogOptions.size = 'fullscreen';
-        }
-
-        const dlg = dialogHelper.createDialog(dialogOptions);
+        });
 
         dlg.classList.add('formDialog');
 
@@ -42,11 +36,6 @@ export default (() => {
                 dlg.querySelector('.formDialogContent'),
                 false
             );
-        } else {
-            dlg.querySelector('.dialogContentInner').classList.add(
-                'dialogContentInner-mini'
-            );
-            dlg.classList.add('dialog-fullscreen-lowres');
         }
 
         dlg.querySelector('.btnCancel').addEventListener('click', () => {
@@ -82,8 +71,6 @@ export default (() => {
 
         dlg.querySelector('.submitText').innerText =
             options.confirmText || globalize.translate('ButtonOk');
-
-        dlg.style.minWidth = `${Math.min(400, dom.getWindowSize().innerWidth - 50)}px`;
 
         return dialogHelper.open(dlg).then(() => {
             if (layoutManager.tv) {

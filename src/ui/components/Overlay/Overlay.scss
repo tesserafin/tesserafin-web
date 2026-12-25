@@ -1,0 +1,309 @@
+/*
+ * What comes in front of the page: a `dialog`, a `menu` and its `menu-item`s, and the `veil` between
+ * them and the page. A theme chooses with `presentation.overlay`, or sets:
+ *
+ *   --rf-overlay-tone, --rf-overlay-ink   its colour, and what is written on it
+ *   --rf-overlay-fill, --rf-overlay-blur  how much of the page it hides (60% at least), and its blur
+ *   --rf-overlay-image                    a picture or a pattern on it
+ *   --rf-overlay-radius, --rf-overlay-corner
+ *   --rf-overlay-edge{,-width,-color}     its border, in percent
+ *   --rf-overlay-shadow
+ *   --rf-overlay-enter                    the keyframes it comes with
+ *   --rf-veil-color, --rf-veil-blur
+ *   --rf-dialog-title-{font,weight}
+ *   --rf-menu-item-{inset,radius,rule}    the ends and the corners of an entry, and the line before it
+ *   --rf-menu-{hover,active,selected}, --rf-menu-selected-ink
+ */
+@use '../../styles/corners';
+@use '../../styles/overlay';
+
+@include corners.choices(overlay, 0.9rem);
+
+:where([data-rf-overlay-material='glass']) {
+    --rf-overlay-fill: 72%;
+    --rf-overlay-blur: blur(24px) saturate(1.5);
+}
+
+:where([data-rf-overlay-material='tinted']) {
+    --rf-overlay-tone: color-mix(in oklab, var(--rf-color-primary) 14%, var(--rf-color-surface-raised));
+}
+
+:where([data-rf-overlay-edge='hairline']) {
+    --rf-overlay-edge: 18%;
+}
+
+:where([data-rf-overlay-edge='thick']) {
+    --rf-overlay-edge: 100%;
+    --rf-overlay-edge-width: 2.5px;
+}
+
+:where([data-rf-overlay-depth='flat']) {
+    --rf-overlay-shadow: none;
+}
+
+:where([data-rf-overlay-depth='hard']) {
+    --rf-overlay-shadow: 6px 6px 0 var(--rf-overlay-edge-color, var(--rf-color-text));
+}
+
+:where([data-rf-overlay-depth='glow']) {
+    --rf-overlay-shadow: 0 0 3rem color-mix(in srgb, var(--rf-color-primary) 40%, transparent);
+}
+
+:where([data-rf-overlay-veil='dark']) {
+    --rf-veil-color: color-mix(in srgb, var(--rf-color-background) 88%, transparent);
+}
+
+:where([data-rf-overlay-veil='blur']) {
+    --rf-veil-color: color-mix(in srgb, var(--rf-color-background) 45%, transparent);
+    --rf-veil-blur: blur(10px);
+}
+
+:where([data-rf-overlay-veil='tint']) {
+    --rf-veil-color: color-mix(in srgb, var(--rf-color-primary) 45%, transparent);
+}
+
+:where([data-rf-overlay-veil='none']) {
+    --rf-veil-color: transparent;
+}
+
+@each $name in (fade, rise, grow, unfold) {
+    :where([data-rf-overlay-enter='#{$name}']) {
+        --rf-overlay-enter: rf-overlay-#{$name};
+    }
+}
+
+:where([data-rf-overlay-enter='none']) {
+    --rf-overlay-enter: none;
+}
+
+:where([data-rf-overlay-items='rounded']) {
+    --rf-menu-item-inset: 0.4em;
+    --rf-menu-item-radius: calc(var(--rf-overlay-radius, var(--rf-shape-radius-md)) * 0.6);
+}
+
+:where([data-rf-overlay-items='ruled']) {
+    --rf-menu-item-rule: 1px;
+}
+
+[data-rf-slot='dialog'],
+[data-rf-slot='menu'] {
+    @include overlay.material;
+
+    box-sizing: border-box;
+    animation: var(--_enter, var(--rf-overlay-enter, rf-overlay-grow)) var(--rf-motion-duration-normal) var(--rf-motion-easing-decelerate) both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* It leaves faster than it came. */
+:is([data-rf-slot='dialog'], [data-rf-slot='menu'], [data-rf-slot='veil'], .dialog-fullscreen)[data-rf-leaving] {
+    animation: rf-overlay-leave var(--rf-motion-duration-fast) var(--rf-motion-easing-accelerate) both;
+}
+
+[data-rf-slot='veil']:not(.MuiBackdrop-invisible) {
+    background-color: var(--rf-veil-color, var(--rf-color-veil));
+    backdrop-filter: var(--rf-veil-blur, none);
+
+    @media (prefers-reduced-transparency: reduce) {
+        backdrop-filter: none;
+    }
+}
+
+/* Where a dialog stands. A question stays in the middle, whatever the theme chooses for a form. */
+$place: ':is(.MuiDialog-container, .dialogContainer)';
+$form: '#{$place}:where(:has(input, select, textarea, .dialog-small, .dialog-tall))';
+
+@mixin sheet {
+    --_enter: rf-overlay-from-below;
+
+    max-height: 92%;
+    margin: 0;
+    border-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+:where([data-rf-overlay-dialog='sheet']) #{$form} {
+    align-items: flex-end;
+
+    > [data-rf-slot='dialog'] {
+        @include sheet;
+    }
+}
+
+@mixin side {
+    align-items: stretch;
+    justify-content: flex-end;
+
+    > [data-rf-slot='dialog'] {
+        --_enter: rf-overlay-from-side;
+
+        width: var(--_width, 36rem);
+        max-width: calc(100% - 4rem);
+        height: auto;
+        max-height: none;
+        margin: 0;
+        border-block: 0;
+        border-inline-end: 0;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+}
+
+:where([data-rf-overlay-dialog='side']) #{$form},
+#{$place}:where(:has(> [data-rf-place='side'])) {
+    @include side;
+}
+
+/* On a phone, what is under the thumb: also what a script has placed. */
+@media (max-width: 40em) {
+    :where([data-rf-overlay-phone='sheet']) {
+        #{$place} {
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        :is(.MuiDialog-container, .dialogContainer, .MuiPopover-root, .rf-track-menu) > :is([data-rf-slot='dialog'], [data-rf-slot='menu']) {
+            @include sheet;
+
+            inset: auto 0 0 !important;
+            width: 100%;
+            max-width: none;
+            padding-block-end: env(safe-area-inset-bottom);
+        }
+
+        .MuiPopover-root > .MuiBackdrop-invisible {
+            background-color: var(--rf-veil-color, var(--rf-color-veil));
+        }
+    }
+}
+
+/* A TV has no time to blur, and its remote needs an entry that shows from the sofa. */
+.layout-tv {
+    :is([data-rf-slot='dialog'], [data-rf-slot='menu'], [data-rf-slot='veil']) {
+        --rf-overlay-fill: 100%;
+
+        backdrop-filter: none;
+    }
+
+    [data-rf-slot='menu-item']:focus {
+        --rf-focus-ring: none;
+        --rf-menu-hover: var(--rf-color-primary);
+
+        color: var(--rf-color-on-primary);
+        background: var(--rf-color-primary);
+    }
+}
+
+[data-rf-slot='dialog-title'] {
+    font-family: var(--rf-dialog-title-font, inherit);
+    font-size: var(--rf-typography-font-size-xl);
+    font-weight: var(--rf-dialog-title-weight, var(--rf-typography-font-weight-medium));
+    line-height: var(--rf-typography-line-height-tight);
+}
+
+[data-rf-slot='menu-item'] {
+    --rf-focus-offset: calc(-1 * var(--rf-focus-width, 2px));
+
+    display: flex;
+    gap: 0.9em;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--rf-control-height, 2.6rem);
+    padding: 0.35em 1em;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    margin-inline: var(--rf-menu-item-inset, 0);
+    background: transparent;
+    border: 0;
+    border-radius: var(--rf-menu-item-radius, 0);
+    cursor: pointer;
+
+    + [data-rf-slot='menu-item'] {
+        border-block-start: var(--rf-menu-item-rule, 0) solid var(--rf-color-divider);
+    }
+
+    @media (pointer: coarse) {
+        min-height: 48px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background: var(--rf-menu-hover, var(--rf-state-hover));
+        }
+    }
+
+    &:active {
+        background: var(--rf-menu-active, var(--rf-state-focus));
+    }
+
+    /* The theme's letters and room, in what Material puts inside. */
+    .MuiListItemText-primary {
+        font: inherit;
+        letter-spacing: inherit;
+    }
+
+    .MuiListItemIcon-root {
+        min-width: 0;
+        color: inherit;
+    }
+
+    &.Mui-selected,
+    &[aria-checked='true'],
+    &[aria-current='true'],
+    &[aria-selected='true'] {
+        color: var(--rf-menu-selected-ink, inherit);
+        background: var(--rf-menu-selected, var(--rf-state-selected));
+    }
+}
+
+@keyframes rf-overlay-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes rf-overlay-rise {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+}
+
+@keyframes rf-overlay-grow {
+    from {
+        opacity: 0;
+        scale: 0.94;
+    }
+}
+
+@keyframes rf-overlay-unfold {
+    from {
+        clip-path: inset(0 0 100%);
+    }
+
+    to {
+        clip-path: inset(0 0 -4rem);
+    }
+}
+
+@keyframes rf-overlay-from-below {
+    from {
+        translate: 0 100%;
+    }
+}
+
+@keyframes rf-overlay-from-side {
+    from {
+        translate: 100% 0;
+    }
+}
+
+@keyframes rf-overlay-leave {
+    to {
+        opacity: 0;
+    }
+}

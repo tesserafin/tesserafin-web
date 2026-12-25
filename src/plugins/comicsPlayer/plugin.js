@@ -278,11 +278,9 @@ export class ComicsPlayer {
         elem = document.getElementById('comicsPlayer');
         if (!elem) {
             elem = dialogHelper.createDialog({
-                exitAnimationDuration: 400,
                 size: 'fullscreen',
                 autoFocus: false,
                 scrollY: false,
-                exitAnimation: 'fadeout',
                 removeOnClose: true
             });
 

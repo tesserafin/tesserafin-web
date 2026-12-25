@@ -181,17 +181,6 @@ function embed(itemId, serverId, options) {
     loading.show();
     options = options || {};
 
-    const dialogOptions = {
-        removeOnClose: true,
-        scrollY: false
-    };
-
-    if (layoutManager.tv) {
-        dialogOptions.size = 'fullscreen';
-    } else {
-        dialogOptions.size = 'small';
-    }
-
     const dlg = options.context;
 
     dlg.classList.add('hide');
@@ -221,25 +210,13 @@ function showEditor(itemId, serverId, options) {
         loading.show();
         options = options || {};
 
-        const dialogOptions = {
+        const dlg = dialogHelper.createDialog({
             removeOnClose: true,
-            scrollY: false
-        };
-
-        if (layoutManager.tv) {
-            dialogOptions.size = 'fullscreen';
-        } else {
-            dialogOptions.size = 'small';
-        }
-
-        const dlg = dialogHelper.createDialog(dialogOptions);
+            scrollY: false,
+            size: 'small'
+        });
 
         dlg.classList.add('formDialog');
-        dlg.classList.add('recordingDialog');
-
-        if (!layoutManager.tv) {
-            dlg.style['min-width'] = '20%';
-        }
 
         let html = '';
 

@@ -88,8 +88,7 @@ function getItem(cssClass, type, path, name) {
 function getEditorHtml(options) {
     let html = '';
     html += '<div class="formDialogContent scrollY">';
-    html +=
-        '<div class="dialogContentInner dialog-content-centered" style="padding-top:2em;">';
+    html += '<div class="dialogContentInner dialog-content-centered">';
     if (!options.pathReadOnly && options.instruction) {
         const instruction = `${escapeHtml(options.instruction)}<br/><br/>`;
         html += '<div class="infoBanner" style="margin-bottom:1.5em;">';
@@ -250,12 +249,10 @@ class DirectoryBrowser {
         }
         getDefaultPath(options).then((fetchedInitialPath) => {
             const dlg = dialogHelper.createDialog({
-                size: 'small',
+                size: 'tall',
                 removeOnClose: true,
                 scrollY: false
             });
-            dlg.classList.add('ui-body-a');
-            dlg.classList.add('background-theme-a');
             dlg.classList.add('directoryPicker');
             dlg.classList.add('formDialog');
 

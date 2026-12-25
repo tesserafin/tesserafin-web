@@ -429,15 +429,11 @@ function loadMediaInfo(itemId, serverId) {
     return apiClient
         .getItem(apiClient.getCurrentUserId(), itemId)
         .then((item) => {
-            const dialogOptions = {
+            const dlg = dialogHelper.createDialog({
                 size: 'small',
                 removeOnClose: true,
                 scrollY: false
-            };
-            if (layoutManager.tv) {
-                dialogOptions.size = 'fullscreen';
-            }
-            const dlg = dialogHelper.createDialog(dialogOptions);
+            });
             dlg.classList.add('formDialog');
             let html = '';
             html += globalize.translateHtml(template, 'core');

@@ -380,9 +380,7 @@ describe('Library composition — the platform default', () => {
         expect(
             container.querySelector('[data-rf-slot="media-shelf"]')
         ).toBeNull();
-        expect(
-            container.querySelector('[data-rf-slot="filter-drawer"]')
-        ).toBeNull();
+        expect(document.querySelector('.rf-filter-drawer')).toBeNull();
         expect(
             container.querySelector('.rf-media-card--poster')
         ).not.toBeNull();
@@ -771,9 +769,7 @@ describe('Library composition — the filter drawer is a place, not a condition'
     it('issues the catalogue query before the drawer is ever opened', async () => {
         await renderRecipe(DRAWER);
 
-        expect(
-            container.querySelector('[data-rf-slot="filter-drawer"]')
-        ).toBeNull();
+        expect(document.querySelector('.rf-filter-drawer')).toBeNull();
         expect(ledger.some((entry) => entry.endpoint === 'getItems')).toBe(
             true
         );
@@ -789,9 +785,7 @@ describe('Library composition — the filter drawer is a place, not a condition'
             '/library/lib-movies?genre=Drama&favorite=1'
         );
 
-        expect(
-            container.querySelector('[data-rf-slot="filter-drawer"]')
-        ).toBeNull();
+        expect(document.querySelector('.rf-filter-drawer')).toBeNull();
         expect(
             ledger.find((entry) => entry.endpoint === 'getItems')?.params
         ).toMatchObject({ genres: ['Drama'], isFavorite: true });
@@ -811,7 +805,7 @@ describe('Library composition — the filter drawer is a place, not a condition'
             trigger?.click();
         });
 
-        const panel = container.querySelector('[data-rf-slot="filter-drawer"]');
+        const panel = document.querySelector('.rf-filter-drawer');
         expect(panel).not.toBeNull();
         expect(panel?.getAttribute('role')).toBe('dialog');
         expect(panel?.getAttribute('aria-modal')).toBe('true');
@@ -831,12 +825,13 @@ describe('Library composition — the filter drawer is a place, not a condition'
         const trigger = container.querySelector<HTMLButtonElement>(
             '.rf-filter-drawer__trigger'
         );
+        trigger?.focus();
         await act(async () => {
             trigger?.click();
         });
         const before = ledgerSnapshot();
 
-        const panel = container.querySelector('[data-rf-slot="filter-drawer"]');
+        const panel = document.querySelector('.rf-filter-drawer');
         await act(async () => {
             panel?.dispatchEvent(
                 new KeyboardEvent('keydown', {
@@ -846,9 +841,9 @@ describe('Library composition — the filter drawer is a place, not a condition'
             );
         });
 
-        expect(
-            container.querySelector('[data-rf-slot="filter-drawer"]')
-        ).toBeNull();
+        await vi.waitFor(() =>
+            expect(document.querySelector('.rf-filter-drawer')).toBeNull()
+        );
         expect(document.activeElement).toBe(trigger);
         // The filter survives the close, and closing issued nothing.
         expect(ledgerSnapshot()).toEqual(before);
@@ -859,9 +854,7 @@ describe('Library composition — the filter drawer is a place, not a condition'
 
     it('offers the same filter controls in the drawer as the inline bar has', async () => {
         await renderRecipe(RECIPES[3]); // inline
-        const inlineLabels = [
-            ...container.querySelectorAll('.rf-sort-select__label, label')
-        ]
+        const inlineLabels = [...document.querySelectorAll('label')]
             .map((node) => (node.textContent ?? '').trim())
             .sort();
 
@@ -880,9 +873,7 @@ describe('Library composition — the filter drawer is a place, not a condition'
             trigger?.click();
         });
 
-        const drawerLabels = [
-            ...container.querySelectorAll('.rf-sort-select__label, label')
-        ]
+        const drawerLabels = [...document.querySelectorAll('label')]
             .map((node) => (node.textContent ?? '').trim())
             .sort();
 

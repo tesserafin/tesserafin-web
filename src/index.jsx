@@ -50,6 +50,7 @@ import './styles/focus.scss';
 import './ui/components/Button/Button.scss';
 import './ui/components/Field/Field.scss';
 import './ui/components/IconButton/IconButton.scss';
+import './ui/components/Overlay/Overlay.scss';
 import './ui/components/Slider/Slider.scss';
 import './ui/components/Toggle/Toggle.scss';
 import './styles/livetv.scss';

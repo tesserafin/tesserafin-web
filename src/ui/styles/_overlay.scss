@@ -1,0 +1,36 @@
+@use 'corners';
+
+/* What a thing in front of the page is made of, whichever thing it is. */
+@mixin material {
+    --_tone: var(--rf-overlay-tone, var(--rf-color-surface-raised));
+
+    color: var(--rf-overlay-ink, var(--rf-color-text));
+    background: var(--rf-overlay-image, none) color-mix(in srgb, var(--_tone) max(60%, var(--rf-overlay-fill, 100%)), transparent);
+    background-clip: padding-box;
+    border: var(--rf-overlay-edge-width, 1px) solid color-mix(in srgb, var(--rf-overlay-edge-color, var(--rf-color-text)) var(--rf-overlay-edge, 0%), transparent);
+    box-shadow: var(--rf-overlay-shadow, var(--rf-elevation-level3));
+    backdrop-filter: var(--rf-overlay-blur, none);
+
+    @include corners.corners(overlay, 0.9rem);
+
+    /* Nothing shows through where the person, or the browser, will not have it. */
+    @media (prefers-reduced-transparency: reduce) {
+        background-color: var(--_tone);
+        backdrop-filter: none;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+        background-color: var(--_tone);
+    }
+}
+
+/* What stays in place on it, while the rest scrolls under. */
+@mixin bar {
+    background: color-mix(in srgb, var(--rf-overlay-tone, var(--rf-color-surface-raised)) max(60%, var(--rf-overlay-fill, 100%)), transparent);
+    backdrop-filter: var(--rf-overlay-blur, none);
+
+    @media (prefers-reduced-transparency: reduce) {
+        background: var(--rf-overlay-tone, var(--rf-color-surface-raised));
+        backdrop-filter: none;
+    }
+}

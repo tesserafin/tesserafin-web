@@ -160,12 +160,8 @@ export function showSortMenu(options) {
 
         const dlg = dialogHelper.createDialog({
             removeOnClose: true,
-            modal: false,
-            entryAnimationDuration: 160,
-            exitAnimationDuration: 200
+            modal: false
         });
-        dlg.classList.add('ui-body-a');
-        dlg.classList.add('background-theme-a');
         dlg.classList.add('formDialog');
         let html = '';
         html += '<div style="margin:0;padding:1.25em 1.5em 1.5em;">';

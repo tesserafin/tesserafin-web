@@ -164,11 +164,9 @@ export default function (options) {
         currentOptions = slideshowOptions;
 
         dialog = dialogHelper.createDialog({
-            exitAnimationDuration: slideshowOptions.interactive ? 400 : 800,
             size: 'fullscreen',
             autoFocus: false,
             scrollY: false,
-            exitAnimation: 'fadeout',
             removeOnClose: true
         });
 

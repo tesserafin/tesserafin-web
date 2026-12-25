@@ -207,9 +207,7 @@ test.describe('#153-A1 libass families', () => {
             ).toBeVisible({ timeout: 30_000 });
             await subtitleControl.click();
 
-            const items = page.locator(
-                '[data-rf-slot="track-menu"] [data-track]'
-            );
+            const items = page.locator('.rf-track-menu__panel [data-track]');
             await expect(
                 items.first(),
                 'the subtitle control must open a track menu'

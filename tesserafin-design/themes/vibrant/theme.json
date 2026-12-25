@@ -43,6 +43,17 @@
             "thumb": "round",
             "fill": "stripes"
         },
+        "overlay": {
+            "material": "solid",
+            "shape": "soft",
+            "edge": "thick",
+            "depth": "hard",
+            "veil": "tint",
+            "dialog": "center",
+            "phone": "sheet",
+            "enter": "grow",
+            "items": "rounded"
+        },
         "mediaCard": {
             "shape": "ogee",
             "imageAspect": "poster",

@@ -269,8 +269,6 @@ export class MediaLibraryEditor {
             scrollY: false
         });
         dlg.classList.add('dlg-libraryeditor');
-        dlg.classList.add('ui-body-a');
-        dlg.classList.add('background-theme-a');
         dlg.classList.add('formDialog');
         dlg.innerHTML = globalize.translateHtml(template);
         dlg.querySelector('.formDialogHeaderTitle').innerText =

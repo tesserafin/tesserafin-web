@@ -32,6 +32,17 @@ export const DEFAULT_PRESENTATION: Presentation = {
         mark: 'check',
         switch: 'round'
     },
+    overlay: {
+        material: 'solid',
+        shape: 'rounded',
+        edge: 'none',
+        depth: 'raised',
+        veil: 'dim',
+        dialog: 'center',
+        phone: 'sheet',
+        enter: 'grow',
+        items: 'plain'
+    },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
     mediaCard: {
         shape: 'rectangle',

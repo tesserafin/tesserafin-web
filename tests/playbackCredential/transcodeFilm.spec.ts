@@ -84,15 +84,13 @@ async function openPlayerMenu(page: Page, kind: string): Promise<void> {
     await page.mouse.move(260, 200);
     await page.locator(`[data-track-menu="${kind}"]`).first().click();
     await expect(
-        page.locator('[data-rf-slot="track-menu"]'),
+        page.locator('.rf-track-menu__panel'),
         `the ${kind} menu must open`
     ).toBeVisible({ timeout: 10_000 });
 }
 
 async function chooseRow(page: Page, key: string): Promise<void> {
-    await page
-        .locator(`[data-rf-slot="track-menu"] [data-track="${key}"]`)
-        .click();
+    await page.locator(`.rf-track-menu__panel [data-track="${key}"]`).click();
 }
 
 /** The session the playback is on now; every HLS request since it was created is its own. */
@@ -273,7 +271,7 @@ test.describe('transcode film on Playback/Sessions', () => {
             await openPlayerMenu(page, 'settings');
             await chooseRow(page, 'quality');
             const lowest = await page
-                .locator('[data-rf-slot="track-menu"] [data-track]')
+                .locator('.rf-track-menu__panel [data-track]')
                 .evaluateAll(
                     (rows) =>
                         rows

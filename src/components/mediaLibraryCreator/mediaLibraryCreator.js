@@ -240,8 +240,6 @@ export class MediaLibraryCreator {
                 removeOnClose: true,
                 scrollY: false
             });
-            dlg.classList.add('ui-body-a');
-            dlg.classList.add('background-theme-a');
             dlg.classList.add('dlg-librarycreator');
             dlg.classList.add('formDialog');
             dlg.innerHTML = globalize.translateHtml(template);

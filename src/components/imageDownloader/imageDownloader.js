@@ -418,17 +418,10 @@ function showEditor(itemId, serverId, itemType) {
     currentItemId = itemId;
     currentItemType = itemType;
 
-    const dialogOptions = {
-        removeOnClose: true
-    };
-
-    if (layoutManager.tv) {
-        dialogOptions.size = 'fullscreen';
-    } else {
-        dialogOptions.size = 'small';
-    }
-
-    const dlg = dialogHelper.createDialog(dialogOptions);
+    const dlg = dialogHelper.createDialog({
+        removeOnClose: true,
+        size: 'tall'
+    });
 
     dlg.innerHTML = globalize.translateHtml(template, 'core');
 

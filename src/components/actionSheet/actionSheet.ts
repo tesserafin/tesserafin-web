@@ -1,424 +1,154 @@
-import escapeHtml from 'escape-html';
 import dialogHelper from '../dialogHelper/dialogHelper';
 import layoutManager from '../layoutManager';
-import globalize from '../../lib/globalize';
-import dom from '../../utils/dom';
-import '../../elements/emby-button/emby-button';
 import './actionSheet.scss';
 import '../../styles/scrollstyles.scss';
-import '../../components/listview/listview.scss';
 
-interface OptionItem {
-    asideText?: string;
-    divider?: boolean;
-    icon?: string;
-    id?: string;
-    innerText?: string;
-    name?: string;
-    secondaryText?: string;
-    selected?: boolean;
-    textContent?: string;
+/** An entry of the menu. An `<option>` is one too. */
+export interface MenuEntry {
+    id?: string | null;
     value?: string;
+    name?: string | null;
+    textContent?: string | null;
+    secondaryText?: string | null;
+    /** Said at the end of the line. */
+    asideText?: string | null;
+    icon?: string | null;
+    selected?: boolean;
+    /** A line between two groups, and no entry. */
+    divider?: boolean;
 }
 
 interface Options {
-    items: OptionItem[];
-    border?: boolean;
-    callback?: (id: string) => void;
-    dialogClass?: string;
-    enableHistory?: boolean;
-    entryAnimationDuration?: number;
-    entryAnimation?: string;
-    exitAnimationDuration?: number;
-    exitAnimation?: string;
-    menuItemClass?: string;
-    offsetLeft?: number;
-    offsetTop?: number;
+    items: ArrayLike<MenuEntry>;
+    title?: string | null;
+    /** What it opens from. Without it, it stands in the middle. */
     positionTo?: Element | null;
-    positionY?: string;
+    callback?: (id: string) => void;
+    /** Answer during the click, for what a browser allows only then. */
     resolveOnClick?: boolean | (string | null)[];
-    shaded?: boolean;
-    showCancel?: boolean;
-    text?: string;
-    timeout?: number;
-    title?: string;
 }
 
-interface Offset {
-    top: number;
-    left: number;
-    width: number;
-    height: number;
+const MARGIN = 10;
+
+/** Over the middle of what it opens from, and within the window. */
+function placeOver(menu: HTMLElement, opener: Element) {
+    const { left, top, width, height } = opener.getBoundingClientRect();
+    const within = (at: number, size: number, room: number) =>
+        Math.max(MARGIN, Math.min(at - size / 2, room - size - MARGIN));
+
+    menu.style.position = 'fixed';
+    menu.style.left = `${within(left + width / 2, menu.offsetWidth, window.innerWidth)}px`;
+    menu.style.top = `${within(top + height / 2, menu.offsetHeight, window.innerHeight)}px`;
 }
 
-interface DialogOptions {
-    autoFocus?: boolean;
-    enableHistory?: boolean;
-    entryAnimationDuration?: number;
-    entryAnimation?: string;
-    exitAnimationDuration?: number;
-    exitAnimation?: string;
-    modal?: boolean;
-    removeOnClose?: boolean;
-    scrollY?: boolean;
-    size?: string;
+function element(tag: string, className: string, text?: string | null) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
 }
 
-function getOffsets(elems: Element[]): Offset[] {
-    const results: Offset[] = [];
-
-    if (!document) {
-        return results;
-    }
-
-    for (const elem of elems) {
-        const box = elem.getBoundingClientRect();
-
-        results.push({
-            top: box.top,
-            left: box.left,
-            width: box.width,
-            height: box.height
-        });
-    }
-
-    return results;
+function icon(name: string) {
+    const node = element('span', `material-icons ${name}`);
+    node.setAttribute('aria-hidden', 'true');
+    return node;
 }
 
-function getPosition(positionTo: Element, options: Options, dlg: HTMLElement) {
-    const windowSize = dom.getWindowSize();
-    const windowHeight = windowSize.innerHeight;
-    const windowWidth = windowSize.innerWidth;
+function entry(item: MenuEntry, withIcons: boolean) {
+    const button = element('button', 'actionSheetMenuItem');
+    button.setAttribute('type', 'button');
+    button.setAttribute('data-id', String(item.id || item.value));
+    button.setAttribute('data-rf-slot', 'menu-item');
+    if (item.selected) button.setAttribute('aria-current', 'true');
+    if (item.selected && layoutManager.tv)
+        button.setAttribute('autofocus', 'true');
 
-    const pos = getOffsets([positionTo])[0];
+    // One icon indents them all.
+    if (withIcons)
+        button.append(icon(item.icon || (item.selected ? 'check' : '')));
 
-    if (options.positionY !== 'top') {
-        pos.top += (pos.height || 0) / 2;
-    }
+    const text = element(
+        'span',
+        'actionSheetItemText',
+        item.name || item.textContent
+    );
+    if (item.secondaryText)
+        text.append(
+            element('small', 'actionSheetItemSecondary', item.secondaryText)
+        );
+    button.append(text);
 
-    pos.left += (pos.width || 0) / 2;
-
-    const height = dlg.offsetHeight || 300;
-    const width = dlg.offsetWidth || 160;
-
-    // Account for popup size
-    pos.top -= height / 2;
-    pos.left -= width / 2;
-
-    // Avoid showing too close to the bottom
-    const overflowX = pos.left + width - windowWidth;
-    const overflowY = pos.top + height - windowHeight;
-
-    if (overflowX > 0) {
-        pos.left -= overflowX + 20;
-    }
-    if (overflowY > 0) {
-        pos.top -= overflowY + 20;
-    }
-
-    pos.top += options.offsetTop || 0;
-    pos.left += options.offsetLeft || 0;
-
-    // Do some boundary checking
-    pos.top = Math.max(pos.top, 10);
-    pos.left = Math.max(pos.left, 10);
-
-    return pos;
+    if (item.asideText)
+        button.append(
+            element('span', 'actionSheetItemAsideText', item.asideText)
+        );
+    return button;
 }
 
-function centerFocus(elem: Element, horiz: boolean, on: boolean) {
-    import('../../scripts/scrollHelper')
-        .then((scrollHelper) => {
-            const fn = on ? 'on' : 'off';
-            scrollHelper.centerFocus[fn](elem, horiz);
-        })
-        .catch((e) => {
-            console.warn('Error in centerFocus', e);
-        });
-}
-
-export function show(options: Options) {
-    // items
-    // positionTo
-    // showCancel
-    // title
-    const dialogOptions: DialogOptions = {
+/** Opens a menu and answers with the id of the chosen entry; rejects when none is. */
+export function show({
+    items,
+    title,
+    positionTo,
+    callback,
+    resolveOnClick
+}: Options): Promise<string> {
+    const menu: HTMLElement = dialogHelper.createDialog({
         removeOnClose: true,
-        enableHistory: options.enableHistory,
-        scrollY: false
-    };
+        scrollY: false,
+        modal: layoutManager.tv,
+        autoFocus: layoutManager.tv
+    });
+    menu.classList.add('actionSheet');
+    menu.dataset.rfSlot = 'menu';
 
-    let isFullscreen;
+    const entries = Array.from(items);
+    const withIcons = entries.some((item) => item.icon || item.selected);
+    const list = element('div', 'actionSheetScroller scrollY');
+    if (layoutManager.tv)
+        list.classList.add(
+            'smoothScrollY',
+            'hiddenScrollY',
+            'focuscontainer-x',
+            'focuscontainer-y'
+        );
+    for (const item of entries)
+        list.append(
+            item.divider
+                ? element('div', 'actionsheetDivider')
+                : entry(item, withIcons)
+        );
+    if (title) menu.append(element('h2', 'actionSheetTitle', title));
+    menu.append(list);
 
-    if (layoutManager.tv) {
-        dialogOptions.size = 'fullscreen';
-        isFullscreen = true;
-        dialogOptions.autoFocus = true;
-    } else {
-        dialogOptions.modal = false;
-        dialogOptions.entryAnimation = options.entryAnimation;
-        dialogOptions.exitAnimation = options.exitAnimation;
-        dialogOptions.entryAnimationDuration =
-            options.entryAnimationDuration || 140;
-        dialogOptions.exitAnimationDuration =
-            options.exitAnimationDuration || 100;
-        dialogOptions.autoFocus = false;
-    }
+    return new Promise((resolve, reject) => {
+        let chosen: string | null = null;
 
-    const dlg = dialogHelper.createDialog(dialogOptions);
-
-    if (isFullscreen) {
-        dlg.classList.add('actionsheet-fullscreen');
-    } else {
-        dlg.classList.add('actionsheet-not-fullscreen');
-    }
-
-    dlg.classList.add('actionSheet');
-
-    if (options.dialogClass) {
-        dlg.classList.add(options.dialogClass);
-    }
-
-    let html = '';
-
-    const scrollClassName = layoutManager.tv
-        ? 'scrollY smoothScrollY hiddenScrollY'
-        : 'scrollY';
-    let style = '';
-
-    // Admittedly a hack but right now the scrollbar is being factored into the width which is causing truncation
-    if (options.items.length > 20) {
-        const minWidth = dom.getWindowSize().innerWidth >= 300 ? 240 : 200;
-        style += 'min-width:' + minWidth + 'px;';
-    }
-
-    let renderIcon = false;
-    const icons = [];
-    let itemIcon;
-    for (const item of options.items) {
-        itemIcon = item.icon || (item.selected ? 'check' : null);
-
-        if (itemIcon) {
-            renderIcon = true;
-        }
-        icons.push(itemIcon || '');
-    }
-
-    if (layoutManager.tv) {
-        html += `<button is="paper-icon-button-light" class="btnCloseActionSheet hide-mouse-idle-tv" tabindex="-1" title="${globalize.translate('ButtonBack')}">
-                     <span class="material-icons arrow_back" aria-hidden="true"></span>
-                 </button>`;
-    }
-
-    // If any items have an icon, give them all an icon just to make sure they're all lined up evenly
-    const center =
-        options.title &&
-        !renderIcon /*|| itemsWithIcons.length != options.items.length*/;
-
-    if (center || layoutManager.tv) {
-        html += '<div class="actionSheetContent actionSheetContent-centered">';
-    } else {
-        html += '<div class="actionSheetContent">';
-    }
-
-    if (options.title) {
-        html +=
-            '<h1 class="actionSheetTitle">' +
-            escapeHtml(options.title) +
-            '</h1>';
-    }
-    if (options.text) {
-        html +=
-            '<p class="actionSheetText">' + escapeHtml(options.text) + '</p>';
-    }
-
-    let scrollerClassName = 'actionSheetScroller';
-    if (layoutManager.tv) {
-        scrollerClassName +=
-            ' actionSheetScroller-tv focuscontainer-x focuscontainer-y';
-    }
-    html +=
-        '<div class="' +
-        scrollerClassName +
-        ' ' +
-        scrollClassName +
-        '" style="' +
-        style +
-        '">';
-
-    let menuItemClass = 'listItem listItem-button actionSheetMenuItem';
-
-    if (options.border || options.shaded) {
-        menuItemClass += ' listItem-border';
-    }
-
-    if (options.menuItemClass) {
-        menuItemClass += ' ' + options.menuItemClass;
-    }
-
-    if (layoutManager.tv) {
-        menuItemClass += ' listItem-focusscale';
-    }
-
-    if (layoutManager.mobile) {
-        menuItemClass += ' actionsheet-xlargeFont';
-    }
-
-    // 'options.items' is HTMLOptionsCollection, so no fancy loops
-    for (let i = 0; i < options.items.length; i++) {
-        const item = options.items[i];
-
-        if (item.divider) {
-            html += '<div class="actionsheetDivider"></div>';
-            continue;
-        }
-
-        const autoFocus = item.selected && layoutManager.tv ? ' autoFocus' : '';
-
-        // Check for null in case int 0 was passed in
-        const optionId =
-            item.id == null || item.id === '' ? item.value : item.id;
-        html +=
-            '<button' +
-            autoFocus +
-            ' is="emby-button" type="button" class="' +
-            menuItemClass +
-            '" data-id="' +
-            optionId +
-            '">';
-
-        itemIcon = icons[i];
-
-        if (itemIcon) {
-            html += `<span class="actionsheetMenuItemIcon listItemIcon listItemIcon-transparent material-icons ${itemIcon}" aria-hidden="true"></span>`;
-        } else if (renderIcon && !center) {
-            html +=
-                '<span class="actionsheetMenuItemIcon listItemIcon listItemIcon-transparent material-icons check" aria-hidden="true" style="visibility:hidden;"></span>';
-        }
-
-        html += '<div class="listItemBody actionsheetListItemBody">';
-
-        html += '<div class="listItemBodyText actionSheetItemText">';
-        html += escapeHtml(item.name || item.textContent || item.innerText);
-        html += '</div>';
-
-        if (item.secondaryText) {
-            html += `<div class="listItemBodyText secondary">${escapeHtml(item.secondaryText)}</div>`;
-        }
-
-        html += '</div>';
-
-        if (item.asideText) {
-            html += `<div class="listItemAside actionSheetItemAsideText">${escapeHtml(item.asideText)}</div>`;
-        }
-
-        html += '</button>';
-    }
-
-    if (options.showCancel) {
-        html += '<div class="buttons">';
-        html += `<button is="emby-button" type="button" class="btnCloseActionSheet">${globalize.translate('ButtonCancel')}</button>`;
-        html += '</div>';
-    }
-    html += '</div>';
-
-    dlg.innerHTML = html;
-
-    if (layoutManager.tv) {
-        const scroller = dlg.querySelector('.actionSheetScroller');
-        if (scroller) {
-            centerFocus(scroller, false, true);
-        }
-    }
-
-    const btnCloseActionSheet = dlg.querySelector('.btnCloseActionSheet');
-    if (btnCloseActionSheet) {
-        btnCloseActionSheet.addEventListener('click', function () {
-            dialogHelper.close(dlg);
-        });
-    }
-
-    let selectedId: string | null = null;
-
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    if (options.timeout) {
-        timeout = setTimeout(function () {
-            dialogHelper.close(dlg);
-        }, options.timeout);
-    }
-
-    return new Promise(function (resolve, reject) {
-        let isResolved = false;
-
-        dlg.addEventListener('click', function (e) {
-            const actionSheetMenuItem = dom.parentWithClass(
-                e.target as HTMLElement,
-                'actionSheetMenuItem'
-            );
-
-            if (actionSheetMenuItem) {
-                selectedId = actionSheetMenuItem.getAttribute('data-id');
-
-                if (options.resolveOnClick) {
-                    if (Array.isArray(options.resolveOnClick)) {
-                        if (options.resolveOnClick.indexOf(selectedId) !== -1) {
-                            resolve(selectedId);
-                            isResolved = true;
-                        }
-                    } else {
-                        resolve(selectedId);
-                        isResolved = true;
-                    }
-                }
-
-                dialogHelper.close(dlg);
-            }
+        list.addEventListener('click', ({ target }) => {
+            const button = (target as Element).closest('.actionSheetMenuItem');
+            if (!button) return;
+            chosen = button.getAttribute('data-id');
+            if (
+                Array.isArray(resolveOnClick)
+                    ? resolveOnClick.includes(chosen)
+                    : resolveOnClick
+            )
+                resolve(chosen as string);
+            dialogHelper.close(menu);
         });
 
-        dlg.addEventListener('close', function () {
-            if (layoutManager.tv) {
-                const scroller = dlg.querySelector('.actionSheetScroller');
-                if (scroller) {
-                    centerFocus(scroller, false, false);
-                }
+        menu.addEventListener('close', () => {
+            if (chosen === null) {
+                reject(new Error('ActionSheet closed without resolving'));
+                return;
             }
-
-            if (timeout) {
-                clearTimeout(timeout);
-                timeout = undefined;
-            }
-
-            if (!isResolved) {
-                if (selectedId != null) {
-                    if (options.callback) {
-                        options.callback(selectedId);
-                    }
-
-                    resolve(selectedId);
-                } else {
-                    reject(new Error('ActionSheet closed without resolving'));
-                }
-            }
+            callback?.(chosen);
+            resolve(chosen);
         });
 
-        dialogHelper.open(dlg).catch((e) => {
-            console.warn('DialogHelper.open error', e);
-        });
-
-        const pos =
-            options.positionTo && dialogOptions.size !== 'fullscreen'
-                ? getPosition(options.positionTo, options, dlg)
-                : null;
-
-        if (pos) {
-            dlg.style.position = 'fixed';
-            dlg.style.margin = '0';
-            dlg.style.left = pos.left + 'px';
-            dlg.style.top = pos.top + 'px';
-        }
+        void dialogHelper.open(menu);
+        if (positionTo && !layoutManager.tv) placeOver(menu, positionTo);
     });
 }
 
-export default {
-    show: show
-};
+export default { show };

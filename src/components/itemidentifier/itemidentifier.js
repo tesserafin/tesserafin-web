@@ -665,11 +665,11 @@ export async function show(itemId, serverId) {
         );
         ({ data: item } = await library.getItem({ itemId }));
         dialog = dialogHelper.createDialog({
-            size: layoutManager.tv ? 'fullscreen' : 'small',
+            size: 'tall',
             removeOnClose: true,
             scrollY: false
         });
-        dialog.classList.add('formDialog', 'recordingDialog', 'identifyDialog');
+        dialog.classList.add('formDialog', 'identifyDialog');
         dialog.innerHTML = globalize.translateHtml(template, 'core');
         if (layoutManager.tv) {
             scrollHelper.centerFocus.on(

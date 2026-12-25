@@ -1,4 +1,6 @@
+import Fade from '@mui/material/Fade';
 import { type Overlays, createTheme } from '@mui/material/styles';
+import type {} from '@mui/x-date-pickers/themeAugmentation';
 import type {} from '@mui/material/themeCssVarsAugmentation';
 
 /**
@@ -134,7 +136,6 @@ const opacity = {
 const scheme = { palette, overlays, opacity };
 
 const LIST_ICON_WIDTH = 36;
-const raised = { backgroundColor: color('surface-raised') };
 
 export const MATERIAL_THEME = createTheme({
     cssVariables: {
@@ -165,15 +166,10 @@ export const MATERIAL_THEME = createTheme({
         MuiAppBar: {
             styleOverrides: { colorTransparent: { color: color('text') } }
         },
-        MuiAutocomplete: { styleOverrides: { paper: raised } },
-        MuiBackdrop: {
-            styleOverrides: {
-                root: ({ ownerState }) =>
-                    ownerState.invisible
-                        ? {}
-                        : { backgroundColor: color('veil') }
-            }
+        MuiAutocomplete: {
+            defaultProps: { slotProps: { paper: { 'data-rf-slot': 'menu' } } }
         },
+        MuiBackdrop: { defaultProps: { 'data-rf-slot': 'veil' } },
         // How a control answers a press is the theme's choice.
         MuiButtonBase: { defaultProps: { disableRipple: true } },
         MuiCheckbox: {
@@ -181,6 +177,17 @@ export const MATERIAL_THEME = createTheme({
                 slotProps: { input: { 'data-rf-slot': 'checkbox' } }
             }
         },
+        MuiDateTimePicker: {
+            defaultProps: {
+                slotProps: { desktopPaper: { 'data-rf-slot': 'menu' } }
+            }
+        },
+        MuiDialog: {
+            defaultProps: {
+                slotProps: { paper: { 'data-rf-slot': 'dialog' } }
+            }
+        },
+        MuiDialogTitle: { defaultProps: { 'data-rf-slot': 'dialog-title' } },
         MuiFormControl: { defaultProps: { variant: 'filled' } },
         MuiFormHelperText: { defaultProps: { 'data-rf-slot': 'field-help' } },
         MuiIconButton: { defaultProps: { 'data-rf-slot': 'icon-button' } },
@@ -206,6 +213,14 @@ export const MATERIAL_THEME = createTheme({
                     (ownerState.elevation ?? 1) < 2
                         ? { backgroundColor: color('surface') }
                         : {}
+            }
+        },
+        MuiMenuItem: { defaultProps: { 'data-rf-slot': 'menu-item' } },
+        // The theme says how it comes, Material only how it goes.
+        MuiPopover: {
+            defaultProps: {
+                slots: { transition: Fade },
+                slotProps: { paper: { 'data-rf-slot': 'menu' } }
             }
         },
         MuiRadio: {

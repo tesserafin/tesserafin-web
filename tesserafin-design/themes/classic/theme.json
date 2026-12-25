@@ -36,6 +36,17 @@
             "thumb": "round",
             "fill": "solid"
         },
+        "overlay": {
+            "material": "solid",
+            "shape": "rounded",
+            "edge": "none",
+            "depth": "raised",
+            "veil": "dim",
+            "dialog": "center",
+            "phone": "sheet",
+            "enter": "grow",
+            "items": "rounded"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",

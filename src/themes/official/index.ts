@@ -46,6 +46,17 @@ const THEMES: readonly ThemeSummary[] = [
                 "thumb": "round",
                 "fill": "solid"
             },
+            "overlay": {
+                "material": "solid",
+                "shape": "rounded",
+                "edge": "none",
+                "depth": "raised",
+                "veil": "dim",
+                "dialog": "center",
+                "phone": "sheet",
+                "enter": "grow",
+                "items": "rounded"
+            },
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -134,6 +145,17 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "thumb": "square",
                 "fill": "solid"
+            },
+            "overlay": {
+                "material": "solid",
+                "shape": "square",
+                "edge": "hairline",
+                "depth": "flat",
+                "veil": "dim",
+                "dialog": "side",
+                "phone": "sheet",
+                "enter": "unfold",
+                "items": "ruled"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -265,6 +287,17 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "thumb": "bar",
                 "fill": "notches"
+            },
+            "overlay": {
+                "material": "solid",
+                "shape": "ticket",
+                "edge": "hairline",
+                "depth": "raised",
+                "veil": "dark",
+                "dialog": "center",
+                "phone": "sheet",
+                "enter": "fade",
+                "items": "plain"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -402,6 +435,17 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "round",
                 "thumb": "round",
                 "fill": "stripes"
+            },
+            "overlay": {
+                "material": "solid",
+                "shape": "soft",
+                "edge": "thick",
+                "depth": "hard",
+                "veil": "tint",
+                "dialog": "center",
+                "phone": "sheet",
+                "enter": "grow",
+                "items": "rounded"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -543,6 +587,17 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "round",
                 "thumb": "round",
                 "fill": "solid"
+            },
+            "overlay": {
+                "material": "glass",
+                "shape": "soft",
+                "edge": "hairline",
+                "depth": "raised",
+                "veil": "blur",
+                "dialog": "center",
+                "phone": "sheet",
+                "enter": "rise",
+                "items": "rounded"
             },
             "mediaCard": {
                 "imageAspect": "poster",

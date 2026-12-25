@@ -37,6 +37,17 @@
             "thumb": "square",
             "fill": "solid"
         },
+        "overlay": {
+            "material": "solid",
+            "shape": "square",
+            "edge": "hairline",
+            "depth": "flat",
+            "veil": "dim",
+            "dialog": "side",
+            "phone": "sheet",
+            "enter": "unfold",
+            "items": "ruled"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

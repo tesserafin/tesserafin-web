@@ -486,18 +486,11 @@ function showEditorInternal(itemId, serverId) {
     return apiClient
         .getItem(apiClient.getCurrentUserId(), itemId)
         .then(function (item) {
-            const dialogOptions = {
+            const dlg = dialogHelper.createDialog({
                 removeOnClose: true,
-                scrollY: false
-            };
-
-            if (layoutManager.tv) {
-                dialogOptions.size = 'fullscreen';
-            } else {
-                dialogOptions.size = 'small';
-            }
-
-            const dlg = dialogHelper.createDialog(dialogOptions);
+                scrollY: false,
+                size: 'tall'
+            });
 
             dlg.classList.add('formDialog');
             dlg.classList.add('subtitleEditorDialog');

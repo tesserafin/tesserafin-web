@@ -150,14 +150,11 @@ export default class ChannelMapper {
         let currentMappingOptions;
 
         this.show = () => {
-            const dialogOptions = {
-                removeOnClose: true
-            };
-            dialogOptions.size = 'small';
-            const dlg = dialogHelper.createDialog(dialogOptions);
+            const dlg = dialogHelper.createDialog({
+                removeOnClose: true,
+                size: 'tall'
+            });
             dlg.classList.add('formDialog');
-            dlg.classList.add('ui-body-a');
-            dlg.classList.add('background-theme-a');
             let html = '';
             const title = globalize.translate('MapChannels');
             html += '<div class="formDialogHeader">';

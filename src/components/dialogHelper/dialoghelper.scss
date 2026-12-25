@@ -1,160 +1,62 @@
-.dialogContainer {
-    display: flex;
+/* Where a dialog of the older pages stands. What it looks like is in `ui/components/Overlay`. */
+
+/* In the middle, unless the theme places it. */
+:where(.dialogContainer) {
     align-items: center;
     justify-content: center;
+}
+
+.dialogContainer {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 999999 !important;
-    contain: strict;
-    overflow: hidden;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+
+    /* Not `hidden`: the focus would scroll to a dialog that is still on its way. */
+    overflow: clip;
     overscroll-behavior: contain;
-}
-
-.dialog {
-    margin: 0;
-    background-color: var(--rf-color-surface-raised);
-    border-radius: var(--rf-shape-radius-lg);
-    -webkit-font-smoothing: antialiased;
-    border: 0;
-    padding: 0;
-    will-change: transform, opacity;
-
-    /* Strict does not work well with actionsheet */
-    contain: style paint;
-    box-shadow: var(--rf-elevation-level3);
-}
-
-.dialog-fixedSize {
-    max-height: none;
-    max-width: none;
-    contain: layout style paint;
-}
-
-.dialog-fullscreen {
-    /* Needed due to formDialog style */
-    position: fixed !important;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-@keyframes scaledown {
-    from {
-        opacity: 1;
-        transform: none;
-    }
-
-    to {
-        opacity: 0;
-        transform: scale(0.5);
-    }
-}
-
-@keyframes scaleup {
-    from {
-        transform: scale(0.5);
-        opacity: 0;
-    }
-
-    to {
-        transform: none;
-        opacity: 1;
-    }
-}
-
-@keyframes fadein {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes fadeout {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
-@keyframes slideup {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 30%, 0);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@keyframes slidedown {
-    from {
-        opacity: 1;
-        transform: none;
-    }
-
-    to {
-        opacity: 0;
-        transform: translate3d(0, 20%, 0);
-    }
-}
-
-@media all and (max-width: 80em), all and (max-height: 45em) {
-    .dialog-fixedSize,
-    .dialog-fullscreen-lowres {
-        position: fixed !important;
-        top: 0 !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        margin: 0 !important;
-        border-radius: 0;
-        box-shadow: none;
-        width: auto !important;
-        height: auto !important;
-    }
-}
-
-@media all and (min-width: 80em) and (min-height: 45em) {
-    .dialog-small {
-        width: 60%;
-        height: 80%;
-    }
-}
-
-.noScroll {
-    overflow-x: hidden !important;
-    overflow-y: hidden !important;
+    contain: strict;
 }
 
 .dialogBackdrop {
-    background-color: var(--rf-color-veil);
-    opacity: 0;
-    position: fixed !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    margin: 0 !important;
-    z-index: 999998 !important;
-    transition: opacity ease-out 0.2s;
-    will-change: opacity;
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
 }
 
-.dialogBackdropOpened {
-    opacity: 1;
+.dialog {
+    max-width: calc(100% - 2rem);
+    max-height: calc(100% - 2rem);
+    -webkit-font-smoothing: antialiased;
+
+    /* Strict does not work well with a menu */
+    contain: style paint;
+}
+
+.dialog-small,
+.dialog-tall {
+    width: 60rem;
+    max-height: 85%;
+}
+
+/* What it holds changes while it is open: it does not. */
+.dialog-tall {
+    height: 85%;
+}
+
+.dialog-fullscreen {
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    max-height: none;
+    background-color: var(--rf-color-surface-raised);
+}
+
+.dialog-fullscreen,
+.dialogBackdrop {
+    animation: rf-overlay-fade var(--rf-motion-duration-normal) var(--rf-motion-easing-decelerate) both;
+}
+
+.noScroll {
+    overflow: hidden !important;
 }

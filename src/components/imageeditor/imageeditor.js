@@ -587,17 +587,10 @@ function showEditor(options, resolve, reject) {
     apiClient
         .getItem(apiClient.getCurrentUserId(), itemId)
         .then(function (item) {
-            const dialogOptions = {
-                removeOnClose: true
-            };
-
-            if (layoutManager.tv) {
-                dialogOptions.size = 'fullscreen';
-            } else {
-                dialogOptions.size = 'small';
-            }
-
-            const dlg = dialogHelper.createDialog(dialogOptions);
+            const dlg = dialogHelper.createDialog({
+                removeOnClose: true,
+                size: 'tall'
+            });
 
             dlg.classList.add('formDialog');
 
