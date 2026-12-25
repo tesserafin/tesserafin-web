@@ -1,7 +1,10 @@
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
+import ArrowUpward from '@mui/icons-material/ArrowUpward';
 import Favorite from '@mui/icons-material/Favorite';
 import FavoriteBorder from '@mui/icons-material/FavoriteBorder';
 import ViewList from '@mui/icons-material/ViewList';
 import ViewModule from '@mui/icons-material/ViewModule';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import {
     BaseItemKind,
     CollectionType,
@@ -94,11 +97,6 @@ const getSortOptions = (): SelectOption[] => [
         label: globalize.translate('OptionReleaseDate')
     },
     { value: ItemSortBy.Random, label: globalize.translate('OptionRandom') }
-];
-
-const getOrderOptions = (): SelectOption[] => [
-    { value: SortOrder.Ascending, label: globalize.translate('Ascending') },
-    { value: SortOrder.Descending, label: globalize.translate('Descending') }
 ];
 
 export interface BrowseDestinationProps {
@@ -234,7 +232,9 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
             );
         const target =
             buttons?.[Math.min(index, buttons.length - 1)] ??
-            controls.current?.querySelector<HTMLElement>('select,button');
+            controls.current?.querySelector<HTMLElement>(
+                '.rf-library-view__sort ~ button, .rf-library-view__sort ~ * select'
+            );
         target?.focus();
     }, [activeFilters]);
 
@@ -338,14 +338,21 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
             updateQueryState({ sortBy: value as ItemSortBy, page: FIRST_PAGE }),
         [updateQueryState]
     );
-    const onSortOrderChange = useCallback(
-        (value: string) =>
+    const isNarrow = useMediaQuery('(width <= 40rem)');
+    const isDescending = queryState.sortOrder === SortOrder.Descending;
+    const onSortOrderToggle = useCallback(
+        () =>
             updateQueryState({
-                sortOrder: value as SortOrder,
+                sortOrder: isDescending
+                    ? SortOrder.Ascending
+                    : SortOrder.Descending,
                 page: FIRST_PAGE
             }),
-        [updateQueryState]
+        [isDescending, updateQueryState]
     );
+    const orderLabel = `${globalize.translate('LabelSortOrder')}: ${globalize.translate(
+        isDescending ? 'Descending' : 'Ascending'
+    )}`;
     const onGenreChange = useCallback(
         (value: string) =>
             updateQueryState({
@@ -499,7 +506,8 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
 
     /*
      * The filter controls, built ONCE and then PLACED — inline, or inside the drawer. This is the
-     * whole of what `filters: 'inline' | 'drawer'` decides.
+     * whole of what `filters: 'inline' | 'drawer'` decides. A phone has no room for a line of them:
+     * there they are in the drawer whatever the theme says.
      *
      * What it deliberately cannot decide: every one of these controls writes to the URL query
      * state, which `useLibraryItems` reads above any recipe. So the catalogue query is identical
@@ -509,19 +517,6 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
      */
     const filterControls = (
         <>
-            <SelectField
-                label={globalize.translate('Sort')}
-                options={getSortOptions()}
-                value={queryState.sortBy}
-                onChange={onSortByChange}
-            />
-            <SelectField
-                label={globalize.translate('LabelSortOrder')}
-                options={getOrderOptions()}
-                value={queryState.sortOrder}
-                onChange={onSortOrderChange}
-                disabled={queryState.sortBy === ItemSortBy.Random}
-            />
             <SelectField
                 label={globalize.translate('Genre')}
                 options={genreOptions}
@@ -600,7 +595,26 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                 )}
 
             <div ref={controls} className='rf-library-view__controls'>
-                {recipe.filters === 'drawer' ? (
+                {/* The order is no filter: it is in sight wherever the filters are. */}
+                <div className='rf-library-view__sort'>
+                    <SelectField
+                        label={globalize.translate('Sort')}
+                        options={getSortOptions()}
+                        value={queryState.sortBy}
+                        onChange={onSortByChange}
+                    />
+                    <button
+                        type='button'
+                        data-rf-slot='icon-button'
+                        aria-label={orderLabel}
+                        title={orderLabel}
+                        disabled={queryState.sortBy === ItemSortBy.Random}
+                        onClick={onSortOrderToggle}
+                    >
+                        {isDescending ? <ArrowDownward /> : <ArrowUpward />}
+                    </button>
+                </div>
+                {recipe.filters === 'drawer' || isNarrow ? (
                     <FilterDrawer
                         triggerLabel={globalize.translate('Filters')}
                         title={globalize.translate('Filters')}

@@ -200,7 +200,7 @@ for (const theme of ['official.classic', 'official.glass']) {
             expect(chips()).toHaveLength(0);
             expect(document.activeElement).toBe(
                 container.querySelector(
-                    '.rf-library-view__controls select,.rf-filter-drawer__trigger'
+                    '.rf-filter-drawer__trigger, .rf-library-view__sort ~ * select'
                 )
             );
             expect(fixture.requests.at(-1)).toMatchObject({
