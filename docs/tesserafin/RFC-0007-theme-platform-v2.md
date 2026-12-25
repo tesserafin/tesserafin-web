@@ -346,6 +346,11 @@ changes, and the page that arrives is live from its first frame. A theme may dra
 with `--rf-page-in`, `--rf-page-out` and their durations. `part` is for what is under the tabs of a page
 (`tab-panel`, `--rf-part-in`): it knows on which side its tab is (`--rf-part-way`). Nobody who asked for less motion sees any.
 
+What lies over a film is `presentation.player`: where the controls stand and on what, where play and
+pause are, where the line of the film and its title are. Its parts are `player-top`, `player-title`,
+`player-controls`, `player-transport`, `player-extras`, `player-chapter`, `player-preview`,
+`player-skip`, `player-level` and `player-next`. The film itself is not the theme's to touch.
+
 A number or a word about what it stands on is a `badge`, from `presentation.badge`; with
 `data-rf-tone` it says how serious it is. Whatever its colour, one cannot see through it: it may stand
 on a picture. Somebody's picture is an `avatar`, and `avatar-button`, which opens one's own menu, has
