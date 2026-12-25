@@ -85,6 +85,11 @@
     }
 }
 
+/* A poster as wide as a landscape picture is three times as tall: one shelf filled the page. */
+.rf-media-shelf__scroller > .rf-media-card--poster {
+    width: var(--rf-media-shelf-item-width, calc(var(--rf-size-shelf-item-width, 260px) * 0.77));
+}
+
 .rf-media-shelf__scroller--comfortable {
     gap: var(--rf-spacing-md, 16px);
 }
