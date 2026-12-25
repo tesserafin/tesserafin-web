@@ -41,7 +41,7 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
     focus: 'positiveLength',
     size: 'length',
     'size.heroViewportHeight': 'viewportPercent',
-    'effect.ambientBrightness': 'fraction',
+    'effect.ambientStrength': 'fraction',
     'effect.ambientSaturation': 'factor'
 };
 

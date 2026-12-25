@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import {
+    contrastOverArtwork,
     CONTRAST_REQUIREMENTS,
     contrastRatio,
     measurePalette,
@@ -131,6 +132,24 @@ describe('palette contrast', () => {
             .map((m) => `${m.key} = ${m.ratio}:1`);
         expect(textFailures).toEqual([]);
     });
+});
+
+describe('an artwork behind the page', () => {
+    for (const slug of THEME_SLUGS) {
+        const { color, effect } = readTokens(slug);
+        for (const mode of Object.keys(color)) {
+            it(`leaves the text of ${slug}/${mode} readable, be it white or black`, () => {
+                const over = (foreground: string) =>
+                    contrastOverArtwork(
+                        color[mode],
+                        foreground,
+                        effect.ambientStrength
+                    );
+                expect(over('text')).toBeGreaterThanOrEqual(4.5);
+                expect(over('textMuted')).toBeGreaterThanOrEqual(3);
+            });
+        }
+    }
 });
 
 describe('contrast maths', () => {
