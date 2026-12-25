@@ -124,6 +124,11 @@
     padding-left: 1.5em;
 }
 
+/* The edge of the bar, not a row of its own. */
+.nowPlayingBarPositionSlider {
+    --_track: min(0.35em, var(--rf-slider-track, 0.2em));
+}
+
 .nowPlayingBarVolumeSliderContainer {
     [dir="ltr"] & {
         margin-right: 2em;
@@ -136,11 +141,6 @@
 
 .nowPlayingBarUserDataButtons {
     display: inline-block;
-}
-
-.nowPlayingBarPositionSlider::-webkit-slider-thumb {
-    width: 1.2em !important;
-    height: 1.2em !important;
 }
 
 @media all and (max-width: 70em) {

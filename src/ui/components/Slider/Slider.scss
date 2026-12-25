@@ -1,0 +1,174 @@
+/*
+ * A value between two ends (`slider`): the place in a film, a volume, an offset. Whoever draws one
+ * says how far it is, from 0 to 1, with `--rf-slider-at`, and what is loaded with `--rf-slider-from`
+ * and `--rf-slider-to`. A theme chooses with `presentation.slider`, or sets:
+ *
+ *   --rf-slider-tone                        the colour of the thumb and of what is before it
+ *   --rf-slider-fill                        an image instead: a gradient, a pattern
+ *   --rf-slider-rest                        what is after the thumb
+ *   --rf-slider-track, --rf-slider-radius   the height of the track, and its ends
+ *   --rf-slider-thumb                       the width of the thumb
+ *   --rf-slider-thumb-{height,radius,rotate,color,edge,shadow,scale}
+ */
+@use '../../styles/focus';
+
+$tracks: (
+    thin: 0.2em,
+    medium: 0.4em,
+    thick: 0.7em,
+    tube: 1.3em
+);
+
+@each $track, $height in $tracks {
+    :where([data-rf-slider-track='#{$track}']) {
+        --rf-slider-track: #{$height};
+    }
+}
+
+:where([data-rf-slider-ends='square']) {
+    --rf-slider-radius: 0;
+}
+
+:where([data-rf-slider-thumb='square']) {
+    --rf-slider-thumb: 0.95em;
+    --rf-slider-thumb-radius: 0;
+}
+
+:where([data-rf-slider-thumb='bar']) {
+    --rf-slider-thumb: 0.3em;
+    --rf-slider-thumb-height: 1.5em;
+    --rf-slider-thumb-radius: 0.15em;
+}
+
+:where([data-rf-slider-thumb='diamond']) {
+    --rf-slider-thumb: 0.9em;
+    --rf-slider-thumb-radius: 0;
+    --rf-slider-thumb-rotate: 45deg;
+}
+
+/* Where nothing hovers, one has to see what to take. */
+@media (hover: hover) {
+    :where([data-rf-slider-thumb='hidden']) {
+        --rf-slider-thumb-scale: 0;
+    }
+}
+
+@mixin track {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--_track);
+    background:
+        var(--_fill) var(--_start) 0 / calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--rf-slider-at, 0)) 100% no-repeat,
+        linear-gradient(var(--_rest), var(--_rest)) var(--_loaded) 0 / calc(100% * var(--_ahead)) 100% no-repeat,
+        var(--_rest);
+    border: 0;
+    border-radius: var(--rf-slider-radius, 999px);
+}
+
+@mixin thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--_thumb);
+    height: var(--_thumb-height);
+    background: var(--rf-slider-thumb-color, var(--_tone));
+    border: var(--rf-slider-thumb-edge, 0);
+    border-radius: var(--rf-slider-thumb-radius, 50%);
+    box-shadow: var(--rf-slider-thumb-shadow, none);
+    rotate: var(--rf-slider-thumb-rotate, 0deg);
+    scale: var(--rf-slider-thumb-scale, 1);
+    transition: scale var(--rf-motion-duration-fast) var(--rf-motion-easing-standard);
+}
+
+@mixin parts($track, $thumb) {
+    &::#{$track} {
+        @include track;
+    }
+
+    &::#{$thumb} {
+        @include thumb;
+        @content;
+    }
+
+    &:hover::#{$thumb} {
+        scale: 1.2;
+    }
+
+    &:focus-visible::#{$thumb} {
+        scale: 1.2;
+
+        @include focus.ring;
+    }
+
+    &:disabled::#{$thumb} {
+        visibility: hidden;
+    }
+}
+
+[data-rf-slot='slider'] {
+    /* The thumb shows it. */
+    --rf-focus-ring: none;
+    --_tone: var(--rf-slider-tone, var(--rf-color-primary));
+    --_rest: var(--rf-slider-rest, color-mix(in srgb, currentcolor 30%, transparent));
+    --_fill: var(--rf-slider-fill, linear-gradient(var(--_tone), var(--_tone)));
+    --_track: var(--rf-slider-track, 0.2em);
+    --_thumb: var(--rf-slider-thumb, 1.08em);
+    --_thumb-height: var(--rf-slider-thumb-height, var(--_thumb));
+
+    /* What is loaded beyond the thumb. A `background-position` counts what is left over, not the whole. */
+    --_from: max(var(--rf-slider-from, 0), var(--rf-slider-at, 0));
+    --_ahead: max(0, var(--rf-slider-to, 0) - var(--_from));
+    --_start: 0%;
+    --_loaded: calc(100% * var(--_from) / max(0.001, 1 - var(--_ahead)));
+
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: max(1.25em, var(--_thumb-height));
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    @include parts('-webkit-slider-runnable-track', '-webkit-slider-thumb') {
+        /* The track is the box it stands on. */
+        margin-block-start: calc((var(--_track) - var(--_thumb-height)) / 2);
+
+        /* The track takes the pointer: the thumb comes under it, instead of keeping its distance. */
+        pointer-events: none;
+    }
+
+    @include parts('-moz-range-track', '-moz-range-thumb');
+
+    &:dir(rtl) {
+        --_start: 100%;
+        --_loaded: calc(100% - 100% * var(--_from) / max(0.001, 1 - var(--_ahead)));
+    }
+
+    /* Where one is cannot be told: a broadcast without an end. */
+    &[data-rf-unknown] {
+        --_fill: none;
+    }
+
+    @media (forced-colors: active) {
+        appearance: auto;
+    }
+}
+
+[data-rf-slider-fill='fade'] [data-rf-slot='slider'] {
+    --_fill: var(--rf-slider-fill, linear-gradient(90deg, color-mix(in srgb, var(--_tone) 15%, transparent), var(--_tone)));
+}
+
+/* Every stop is written out: Firefox does not raise a `0` to the stop before it in a pattern that repeats. */
+[data-rf-slider-fill='stripes'] [data-rf-slot='slider'] {
+    --_pale: color-mix(in srgb, var(--_tone) 45%, transparent);
+    --_fill: var(--rf-slider-fill, repeating-linear-gradient(135deg, var(--_tone) 0 0.35em, var(--_pale) 0.35em 0.7em));
+}
+
+[data-rf-slider-fill='notches'] [data-rf-slot='slider'] {
+    --_fill: var(--rf-slider-fill, repeating-linear-gradient(90deg, var(--_tone) 0 0.45em, transparent 0.45em 0.6em));
+}

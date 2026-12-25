@@ -37,6 +37,12 @@
             "mark": "check",
             "switch": "round"
         },
+        "slider": {
+            "track": "thick",
+            "ends": "round",
+            "thumb": "round",
+            "fill": "stripes"
+        },
         "mediaCard": {
             "shape": "ogee",
             "imageAspect": "poster",

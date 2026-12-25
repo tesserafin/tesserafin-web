@@ -94,12 +94,6 @@
     }
 }
 
-.rf-subtitle-offset__slider {
-    width: 100%;
-    margin: 0;
-    accent-color: var(--rf-color-primary, #00a4dc);
-}
-
 :root[data-rf-surface-variant='glass'] .rf-player-panel {
     border-radius: calc(var(--rf-shape-radius-lg, 0.4em) * 2);
     background: rgba(12, 14, 20, 0.72);

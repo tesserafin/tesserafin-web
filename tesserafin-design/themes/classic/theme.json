@@ -30,6 +30,12 @@
             "mark": "check",
             "switch": "round"
         },
+        "slider": {
+            "track": "medium",
+            "ends": "round",
+            "thumb": "round",
+            "fill": "solid"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",

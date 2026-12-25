@@ -258,6 +258,29 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    slider: group('Sliders', {
+        track: choice('Track', {
+            thin: 'Thin',
+            medium: 'Medium',
+            thick: 'Thick',
+            tube: 'As thick as the thumb'
+        }),
+        ends: choice('Ends', { round: 'Round', square: 'Square' }),
+        thumb: choice('Thumb', {
+            round: 'Round',
+            square: 'Square',
+            bar: 'An upright bar',
+            diamond: 'A diamond',
+            hidden: 'Only under the pointer or the keys'
+        }),
+        fill: choice('What is before the thumb', {
+            solid: 'One colour',
+            fade: 'Grows from nothing',
+            stripes: 'Stripes',
+            notches: 'Notches'
+        })
+    }),
+
     mediaCard: group(
         'Media cards',
         {

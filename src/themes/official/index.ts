@@ -40,6 +40,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "round"
             },
+            "slider": {
+                "track": "medium",
+                "ends": "round",
+                "thumb": "round",
+                "fill": "solid"
+            },
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -122,6 +128,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "square",
                 "mark": "cross",
                 "switch": "square"
+            },
+            "slider": {
+                "track": "thin",
+                "ends": "square",
+                "thumb": "square",
+                "fill": "solid"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -247,6 +259,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "cut",
                 "mark": "check",
                 "switch": "thin"
+            },
+            "slider": {
+                "track": "medium",
+                "ends": "square",
+                "thumb": "bar",
+                "fill": "notches"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -378,6 +396,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "soft",
                 "mark": "check",
                 "switch": "round"
+            },
+            "slider": {
+                "track": "thick",
+                "ends": "round",
+                "thumb": "round",
+                "fill": "stripes"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -513,6 +537,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "soft",
                 "mark": "check",
                 "switch": "filled"
+            },
+            "slider": {
+                "track": "tube",
+                "ends": "round",
+                "thumb": "round",
+                "fill": "solid"
             },
             "mediaCard": {
                 "imageAspect": "poster",

@@ -31,6 +31,12 @@
             "mark": "cross",
             "switch": "square"
         },
+        "slider": {
+            "track": "thin",
+            "ends": "square",
+            "thumb": "square",
+            "fill": "solid"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

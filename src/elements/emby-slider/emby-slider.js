@@ -4,7 +4,6 @@ import isEqual from 'lodash-es/isEqual';
 
 import browser from '../../scripts/browser';
 import dom from '../../utils/dom';
-import layoutManager from '../../components/layoutManager';
 import keyboardnavigation from '../../scripts/keyboardNavigation';
 import './emby-slider.scss';
 import 'webcomponents.js/webcomponents-lite';
@@ -191,14 +190,10 @@ function updateValues(isValueSet) {
     // Keep only one per slider frame request
     cancelAnimationFrame(range.updateValuesFrame);
     range.updateValuesFrame = requestAnimationFrame(function () {
-        const backgroundLower = range.backgroundLower;
-
-        if (backgroundLower) {
-            let fraction = (value - range.min) / (range.max - range.min);
-
-            fraction *= 100;
-            backgroundLower.style.width = fraction + '%';
-        }
+        range.style.setProperty(
+            '--rf-slider-at',
+            mapValueToFraction(range, value)
+        );
 
         if (range.markerContainerElement) {
             updateMarkers(range, value);
@@ -305,18 +300,7 @@ EmbySliderPrototype.attachedCallback = function () {
 
     this.setAttribute('data-embyslider', 'true');
 
-    this.classList.add('mdl-slider');
-    this.classList.add('mdl-js-slider');
-
-    if (browser.edge) {
-        this.classList.add('slider-browser-edge');
-    }
-    if (!layoutManager.mobile) {
-        this.classList.add('mdl-slider-hoverthumb');
-    }
-    if (layoutManager.tv) {
-        this.classList.add('show-focus');
-    }
+    this.dataset.rfSlot = 'slider';
 
     const topContainer = dom.parentWithClass(this, 'sliderContainer-settings');
 
@@ -329,36 +313,14 @@ EmbySliderPrototype.attachedCallback = function () {
     }
 
     const containerElement = this.parentNode;
-    containerElement.classList.add('mdl-slider-container');
-
-    let htmlToInsert = '';
-
-    htmlToInsert += '<div class="mdl-slider-background-flex-container">';
-    htmlToInsert += '<div class="mdl-slider-background-flex">';
-    htmlToInsert += '<div class="mdl-slider-background-flex-inner">';
-
-    // the more of these, the more ranges we can display
-    htmlToInsert += '<div class="mdl-slider-background-upper"></div>';
-
-    htmlToInsert += '<div class="mdl-slider-background-lower"></div>';
-
-    htmlToInsert += '</div>';
-    htmlToInsert += '</div>';
-    htmlToInsert += '</div>';
-
-    htmlToInsert +=
-        '<div class="sliderBubbleTrack"><div class="sliderBubble hide"></div></div>';
-
-    containerElement.insertAdjacentHTML('beforeend', htmlToInsert);
+    containerElement.classList.add('rf-slider-container');
+    containerElement.insertAdjacentHTML(
+        'beforeend',
+        '<div class="sliderBubbleTrack"><div class="sliderBubble hide"></div></div>'
+    );
 
     this.sliderBubbleTrack =
         containerElement.querySelector('.sliderBubbleTrack');
-    this.backgroundLower = containerElement.querySelector(
-        '.mdl-slider-background-lower'
-    );
-    this.backgroundUpper = containerElement.querySelector(
-        '.mdl-slider-background-upper'
-    );
     const sliderBubble = containerElement.querySelector('.sliderBubble');
 
     let hasHideBubbleClass = sliderBubble.classList.contains('hide');
@@ -646,66 +608,22 @@ EmbySliderPrototype.setKeyboardSteps = function (stepDown, stepUp) {
     this.keyboardStepUp = stepUp || stepDown || 1;
 };
 
-function setRange(elem, startPercent, endPercent) {
-    const style = elem.style;
-    if (globalize.getIsRTL()) {
-        style.right = Math.max(startPercent, 0) + '%';
-    } else {
-        style.left = Math.max(startPercent, 0) + '%';
-    }
-
-    const widthPercent = endPercent - startPercent;
-    style.width = Math.max(Math.min(widthPercent, 100), 0) + '%';
-}
-
-function mapRangesFromRuntimeToPercent(ranges, runtime) {
-    if (!runtime) {
-        return [];
-    }
-
-    return ranges.map(function (r) {
-        return {
-            start: (r.start / runtime) * 100,
-            end: (r.end / runtime) * 100
-        };
-    });
-}
-
+/** Show what is loaded around the position, in time or, without a runtime, in percent. */
 EmbySliderPrototype.setBufferedRanges = function (ranges, runtime, position) {
-    const elem = this.backgroundUpper;
-    if (!elem) {
-        return;
-    }
+    const whole = runtime ?? 100;
+    const loaded = ranges.find(
+        (range) => position == null || position < range.end
+    );
+    const fraction = (value) =>
+        whole && loaded ? Math.min(Math.max(value / whole, 0), 1) : 0;
 
-    if (runtime != null) {
-        ranges = mapRangesFromRuntimeToPercent(ranges, runtime);
-
-        position = (position / runtime) * 100;
-    }
-
-    for (const range of ranges) {
-        if (position != null && position >= range.end) {
-            continue;
-        }
-
-        setRange(elem, range.start, range.end);
-        return;
-    }
-
-    setRange(elem, 0, 0);
+    this.style.setProperty('--rf-slider-from', fraction(loaded?.start));
+    this.style.setProperty('--rf-slider-to', fraction(loaded?.end));
 };
 
+/** A broadcast without an end has no position to show. */
 EmbySliderPrototype.setIsClear = function (isClear) {
-    const backgroundLower = this.backgroundLower;
-    if (backgroundLower) {
-        if (isClear) {
-            backgroundLower.classList.add('mdl-slider-background-lower-clear');
-        } else {
-            backgroundLower.classList.remove(
-                'mdl-slider-background-lower-clear'
-            );
-        }
-    }
+    this.toggleAttribute('data-rf-unknown', !!isClear);
 };
 
 function startInterval(range) {
@@ -722,8 +640,6 @@ EmbySliderPrototype.detachedCallback = function () {
         clearInterval(interval);
     }
     this.interval = null;
-    this.backgroundUpper = null;
-    this.backgroundLower = null;
 };
 
 document.registerElement('emby-slider', {
