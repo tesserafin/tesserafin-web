@@ -354,6 +354,13 @@ export const VOCABULARY = group('Presentation', {
                 turn: 'The page is turned',
                 toss: 'Thrown like cards',
                 none: 'At once'
+            }),
+            theme: choice('When this theme arrives', {
+                fade: 'It fades in',
+                iris: 'It opens like an iris',
+                curtain: 'The curtain opens',
+                sweep: 'It is unrolled from the side',
+                shutter: 'It comes down like a shutter'
             })
         },
         'How fast is a token: Motion. Nothing moves for a person who asks for less motion.'

@@ -1,0 +1,71 @@
+/*
+ * Another theme (`themeTransition.ts`): the page as it was is a picture, and the page as it is now
+ * appears over it, the way the theme that arrives chose with `presentation.motion.theme`.
+ */
+
+/* One picture of everything: the layers that keep still between two pages change like the rest. */
+:root[data-rf-changing-theme] * {
+    view-transition-name: none !important;
+}
+
+:root[data-rf-changing-theme]::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+:root[data-rf-changing-theme]::view-transition-new(root) {
+    animation: rf-theme-fade calc(var(--rf-motion-duration-slow) * 1.5) var(--rf-motion-easing-standard) both;
+    mix-blend-mode: normal;
+}
+
+@each $effect in (iris, curtain, sweep, shutter) {
+    :root[data-rf-motion-theme='#{$effect}'][data-rf-changing-theme]::view-transition-new(root) {
+        animation-name: rf-theme-#{$effect};
+    }
+}
+
+@keyframes rf-theme-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes rf-theme-iris {
+    from {
+        clip-path: circle(0);
+    }
+
+    to {
+        clip-path: circle(75%);
+    }
+}
+
+@keyframes rf-theme-curtain {
+    from {
+        clip-path: inset(0 50%);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes rf-theme-sweep {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes rf-theme-shutter {
+    from {
+        clip-path: inset(0 0 100%);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
