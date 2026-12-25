@@ -56,7 +56,7 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
     },
     // Approve a Quick Connect code (web#374).
     { path: 'quickconnect', page: 'quickConnect', type: AppType.Modern },
-    { path: 'search' },
+    { path: 'search', type: AppType.Modern },
     { path: 'tv', page: 'shows', type: AppType.Modern },
     { path: 'userprofile', page: 'user/userprofile' }
 ];
