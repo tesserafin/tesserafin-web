@@ -49,6 +49,7 @@ class ServerConnections extends ConnectionManager {
         super(...arguments);
         this.localApiClient = null;
         this.firstConnection = null;
+        this.begun = null;
 
         Events.on(this, 'localusersignedout', (_e, logoutInfo) => {
             for (const apiClient of this.getApiClients()) {
@@ -100,6 +101,20 @@ class ServerConnections extends ConnectionManager {
             enableAutoLogin: appSettings.enableAutoLogin(),
             ...options
         });
+    }
+
+    /** Begins the first connection while the rest of the application loads. */
+    beginConnection() {
+        this.begun = this.connect();
+        // Whoever takes it handles its failure.
+        this.begun.catch(() => {});
+    }
+
+    /** The connection already begun, for the first who asks; a new one otherwise. */
+    takeConnection() {
+        const connection = this.begun ?? this.connect();
+        this.begun = null;
+        return connection;
     }
 
     setLocalApiClient(apiClient) {
