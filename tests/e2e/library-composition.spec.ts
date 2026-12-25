@@ -225,11 +225,8 @@ async function applyRecipeThroughStudio(
         ['filters', recipe.filters]
     ] as const) {
         await editor
-            .locator(
-                `[role="combobox"][aria-labelledby~="presentation-page-library-${setting}"]`
-            )
-            .click();
-        await page.locator(`[role="option"][data-value="${value}"]`).click();
+            .locator(`select[name="presentation-page-library-${setting}"]`)
+            .selectOption(value);
     }
 
     await page.getByRole('button', { name: /Apply to Tesserafin/i }).click();

@@ -153,6 +153,7 @@ describe('Theme Studio — automated accessibility scan', () => {
             root.render(<ThemeStudio />);
         });
         clickButtonLabelled('Copy Tesserafin Classic');
+        clickButtonLabelled('Spacing');
 
         const input = container.querySelector<HTMLInputElement>(
             '[data-token-path="spacing.md"]'

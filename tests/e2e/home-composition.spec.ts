@@ -87,11 +87,8 @@ async function applyRecipeThroughStudio(
     }
 
     await editor
-        .locator(
-            '[role="combobox"][aria-labelledby~="presentation-page-home-shelf-density"]'
-        )
-        .click();
-    await page.locator(`[role="option"][data-value="${density}"]`).click();
+        .locator('select[name="presentation-page-home-shelf-density"]')
+        .selectOption(density);
 
     await page.getByRole('button', { name: /Apply to Tesserafin/i }).click();
 

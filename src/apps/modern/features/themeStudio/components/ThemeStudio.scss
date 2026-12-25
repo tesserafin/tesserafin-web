@@ -98,6 +98,16 @@
     width: auto;
 }
 
+/* A property and its value, at the two ends of a line. */
+.rf-theme-studio__editor .rf-select-field {
+    display: flex;
+
+    > select {
+        flex: 1;
+        text-align-last: end;
+    }
+}
+
 .rf-theme-studio [data-studio-settings],
 .rf-theme-studio__preview button[aria-pressed] {
     scroll-margin-block-start: 6rem;
