@@ -3,7 +3,6 @@ import { PlaystateCommand, type SessionInfoDto } from 'lib/tesserafin-sdk';
 import Typography from '@mui/material/Typography';
 import Card from '@mui/material/Card';
 import CardMedia from '@mui/material/CardMedia';
-import { getDeviceIcon } from 'utils/image';
 import Stack from '@mui/material/Stack';
 import 'components/cardbuilder/card.scss';
 import getNowPlayingName from '../../sessions/utils/getNowPlayingName';
@@ -21,6 +20,7 @@ import { useSendPlayStateCommand } from '../../sessions/api/usePlayPauseSession'
 import InputDialog from 'components/InputDialog';
 import { useSendMessage } from '../../sessions/api/useSendMessage';
 import { Icon } from 'ui/components/Icon/Icon';
+import { DeviceIcon } from './DeviceIcon';
 
 type DeviceCardProps = {
     device: SessionInfoDto;
@@ -142,8 +142,6 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
         [device]
     );
 
-    const deviceIcon = useMemo(() => getDeviceIcon(device), [device]);
-
     const canControl = device.ServerId && device.SupportsRemoteControl;
     const isPlayingMedia = !!device.NowPlayingItem;
 
@@ -190,13 +188,10 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
                             alignItems: 'center'
                         }}
                     >
-                        <img
-                            src={deviceIcon}
-                            style={{
-                                maxWidth: '2.5em',
-                                maxHeight: '2.5em'
-                            }}
-                            alt={device.DeviceName || ''}
+                        <DeviceIcon
+                            device={device}
+                            label={device.DeviceName}
+                            size='2.5em'
                         />
                         <Stack>
                             <Typography>{device.DeviceName}</Typography>
