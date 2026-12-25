@@ -825,7 +825,8 @@ export const VOCABULARY = group('Presentation', {
                 }),
                 controls: choice('Buttons and tracks', {
                     form: 'Form',
-                    pill: 'Player controls'
+                    pill: 'Player controls',
+                    icons: 'Pictures over their names'
                 }),
                 people: choice('Cast and crew', {
                     cards: 'Cards',

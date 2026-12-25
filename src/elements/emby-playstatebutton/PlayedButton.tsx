@@ -6,6 +6,7 @@ import CheckIcon from '@mui/icons-material/Check';
 
 import { ItemAction } from 'constants/itemAction';
 import globalize from 'lib/globalize';
+import { ActionTile } from 'ui';
 import { useTogglePlayedMutation } from 'hooks/useFetchItems';
 import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
 
@@ -15,6 +16,8 @@ interface PlayedButtonProps {
     itemId: string | null | undefined;
     itemType: string | null | undefined;
     queryKey?: QueryKey;
+    /** Its name is written under it, as for the actions around it. */
+    isTile?: boolean;
 }
 
 const PlayedButton: FC<PlayedButtonProps> = ({
@@ -22,7 +25,8 @@ const PlayedButton: FC<PlayedButtonProps> = ({
     isPlayed = false,
     itemId,
     itemType,
-    queryKey
+    queryKey,
+    isTile
 }) => {
     const queryClient = useQueryClient();
     const { mutateAsync: togglePlayed } = useTogglePlayedMutation();
@@ -39,6 +43,17 @@ const PlayedButton: FC<PlayedButtonProps> = ({
 
     const playedName =
         itemType === BaseItemKind.AudioBook ? 'Played' : 'Watched';
+
+    if (isTile) {
+        return (
+            <ActionTile
+                icon={<CheckIcon />}
+                label={globalize.translate(playedName)}
+                aria-pressed={shown}
+                onClick={toggle}
+            />
+        );
+    }
 
     return (
         <IconButton

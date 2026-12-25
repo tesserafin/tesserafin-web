@@ -873,6 +873,7 @@
     "PlaybackError.ItemUnavailable": "Cet élément n'existe pas ou n'est pas disponible pour votre compte.",
     "PlayCount": "Nombre de lectures",
     "PlayEpisode": "Lire {0}",
+    "FromBeginning": "Du début",
     "PlayFromBeginning": "Lire depuis le début",
     "PlayNext": "Lire ensuite",
     "PlayNextEpisodeAutomatically": "Lancer l'épisode suivant automatiquement",

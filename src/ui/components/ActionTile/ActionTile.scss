@@ -1,0 +1,52 @@
+/*
+ * A picture over its name, one of a row. The picture is that of an `icon-button`, so it has the shape
+ * and the colours the theme gave to those (`presentation.iconButton`). A theme may also set:
+ *
+ *   --rf-action-tile-size  how large the picture is
+ */
+[data-rf-slot='action-tile'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rf-spacing-xs);
+    min-width: 0;
+    padding: 0;
+    color: var(--rf-color-text);
+    background: none;
+    border: 0;
+    border-radius: var(--rf-shape-radius-sm);
+    font: inherit;
+    font-size: var(--rf-typography-font-size-xs, 0.75rem);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    > [data-rf-slot='icon-button'] {
+        width: var(--rf-action-tile-size, 3rem);
+        height: var(--rf-action-tile-size, 3rem);
+        font-size: 1.5rem;
+    }
+
+    &[aria-pressed='true'] > [data-rf-slot='icon-button'] {
+        --rf-icon-button-ink: var(--rf-color-primary);
+    }
+}
+
+/* It is all one button: it is pressed where one touches it. */
+@media (hover: hover) {
+    [data-rf-slot='action-tile']:hover > [data-rf-slot='icon-button'] {
+        --_tint: var(--rf-button-hover-tint, 12%);
+    }
+}
+
+[data-rf-slot='action-tile']:active > [data-rf-slot='icon-button'] {
+    --_tint: 20%;
+
+    scale: var(--rf-button-press-scale, 1);
+}
+
+[data-rf-slot='action-tile']:disabled {
+    cursor: default;
+    opacity: 0.5;
+}

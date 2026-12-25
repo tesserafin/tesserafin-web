@@ -53,6 +53,27 @@ test('a movie offers its versions, and the tracks of the chosen one', async ({
     await tracks();
 });
 
+test('on a phone the actions are one row of pictures, under a Play as wide as the page', async ({
+    page,
+    serve
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await serveItems(serve);
+    await openItem(page, MOVIE.Id);
+    const tiles = page.locator(`${PAGE} [data-rf-slot="action-tile"]`);
+    await expect(tiles.filter({ hasText: 'Favorite' })).toHaveAttribute(
+        'aria-pressed',
+        /true|false/
+    );
+    const boxes = await tiles.evaluateAll((all) =>
+        all.map((tile) => Math.round(tile.getBoundingClientRect().top))
+    );
+    expect(boxes.length).toBeGreaterThan(3);
+    expect(new Set(boxes).size).toBe(1);
+    const play = await action(page, 'btnPlay').boundingBox();
+    expect(play!.width).toBeGreaterThan(330);
+});
+
 test('the code of the page arrives when an item is opened, without the theme schema', async ({
     page,
     serve

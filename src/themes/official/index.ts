@@ -748,7 +748,7 @@ const THEMES: readonly ThemeSummary[] = [
                     "hero": "poster",
                     "name": "text",
                     "facts": "inline",
-                    "controls": "pill",
+                    "controls": "icons",
                     "people": "portraits",
                     "sections": [
                         "overview",
@@ -945,7 +945,7 @@ const THEMES: readonly ThemeSummary[] = [
                     "name": "logo",
                     "backdrop": "ambient",
                     "facts": "inline",
-                    "controls": "pill",
+                    "controls": "icons",
                     "people": "portraits",
                     "sections": [
                         "mediaInfo",

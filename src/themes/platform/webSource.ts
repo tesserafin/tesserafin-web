@@ -54,6 +54,7 @@ const KEYFRAMES_PREFIX = 'rft-';
  * listed and no longer rendered: publishing a slot is a decision, not a side effect.
  */
 export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
+    'action-tile',
     'alpha-picker',
     'avatar',
     'avatar-button',

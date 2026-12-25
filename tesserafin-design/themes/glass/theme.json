@@ -156,7 +156,7 @@
                 "name": "logo",
                 "backdrop": "ambient",
                 "facts": "inline",
-                "controls": "pill",
+                "controls": "icons",
                 "people": "portraits",
                 "sections": [
                     "mediaInfo",

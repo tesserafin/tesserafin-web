@@ -286,6 +286,20 @@
     }
 }
 
+/* Pictures over their names: a row under the one thing to do. */
+.rf-item-details__actions[data-rf-tiles] {
+    align-items: flex-start;
+    gap: var(--rf-spacing-md, 16px) var(--rf-spacing-sm, 8px);
+
+    > :is([data-rf-slot='action-tile'], .rf-item-details__user-data) {
+        width: 5rem;
+    }
+
+    > .rf-item-details__user-data > button {
+        flex: 1;
+    }
+}
+
 /* Track selectors. */
 .rf-item-details__tracks {
     display: flex;
@@ -388,6 +402,21 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .rf-item-details__actions[data-rf-tiles] {
+        --rf-action-tile-size: 2.75rem;
+
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));
+
+        > :is([data-rf-slot='action-tile'], .rf-item-details__user-data) {
+            width: auto;
+        }
+
+        > [data-detail-action='btnPlay'] {
+            grid-column: 1 / -1;
+        }
+    }
+
     .rf-item-details__track label {
         margin-top: var(--rf-spacing-xs, 4px);
     }
@@ -432,6 +461,12 @@
     }
 }
 
+.rf-item-details:is([data-rf-controls='pill'], [data-rf-controls='icons']) [data-detail-action='btnPlay'] {
+    --rf-control-height: 3.25rem;
+
+    font-size: var(--rf-typography-font-size-lg, 1.25rem);
+}
+
 /*
  * `page.itemDetails.controls: pill`: the same controls in the same order, arranged as a player's,
  * around a large Play.
@@ -442,13 +477,7 @@
         margin-block: var(--rf-spacing-sm, 8px);
     }
 
-    [data-detail-action='btnPlay'] {
-        --rf-control-height: 3.25rem;
-
-        font-size: var(--rf-typography-font-size-lg, 1.25rem);
-    }
-
-    .rf-item-details__user-data button {
+    .rf-item-details__user-data button:not([data-rf-slot]) {
         width: 2.75rem;
         height: 2.75rem;
     }
@@ -503,6 +532,13 @@
 @media (width <= 60rem) {
     .rf-item-details__track {
         flex: 1 1 calc(50% - var(--rf-spacing-sm, 8px));
+    }
+}
+
+/* What is chosen reads whole. */
+@media (width <= 40rem) {
+    .rf-item-details__track {
+        flex-basis: 100%;
     }
 }
 
