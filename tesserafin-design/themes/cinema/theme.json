@@ -52,6 +52,7 @@
             "thumb": "bar",
             "fill": "notches"
         },
+        "focus": { "style": "dotted", "place": "apart" },
         "list": {
             "rows": "ruled",
             "density": "comfortable",

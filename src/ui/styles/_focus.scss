@@ -1,7 +1,7 @@
 /* The focus ring, for what shows it in the place of the control that has the focus. */
 @mixin ring {
     @layer focus {
-        outline: var(--rf-focus-ring, var(--rf-focus-width, 2px) solid var(--rf-color-focus)) !important;
+        outline: var(--rf-focus-ring, var(--rf-focus-width, 2px) var(--rf-focus-line, solid) var(--rf-color-focus)) !important;
         outline-offset: var(--rf-focus-offset, 2px) !important;
     }
 }

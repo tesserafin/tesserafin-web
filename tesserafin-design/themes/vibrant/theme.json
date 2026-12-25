@@ -53,6 +53,7 @@
             "thumb": "round",
             "fill": "stripes"
         },
+        "focus": { "style": "double", "place": "apart" },
         "list": {
             "rows": "striped",
             "density": "comfortable",
