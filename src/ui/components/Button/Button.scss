@@ -264,7 +264,8 @@ $styles: (
 
 /* An icon follows the text beside it. */
 [data-rf-slot='button-icon'],
-[data-rf-slot='button'] > .material-icons {
+[data-rf-slot='button'] > .material-icons,
+[data-rf-slot='button'] > [data-rf-icon] {
     display: inline-flex;
     margin: 0;
     font-size: 1.35em;

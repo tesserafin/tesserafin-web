@@ -6,6 +6,7 @@ import globalize from '../../../lib/globalize';
 import IconButtonElement from '../../../elements/IconButtonElement';
 import LinkButton from '../../../elements/emby-button/LinkButton';
 import { getDefaultBackgroundClass } from '../../cardbuilder/utils/builder';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type IProps = {
     user?: UserDto;
@@ -58,10 +59,7 @@ const UserCardBox: FunctionComponent<IProps> = ({ user = {} }: IProps) => {
         <div
             className={`${imageClass} ${getDefaultBackgroundClass(user.Name)} flex align-items-center justify-content-center`}
         >
-            <span
-                className='material-icons cardImageIcon person'
-                aria-hidden='true'
-            ></span>
+            <Icon name='person' className='cardImageIcon' />
         </div>
     );
 

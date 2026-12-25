@@ -1,18 +1,16 @@
 import React, { useCallback, useRef, useState } from 'react';
 import type { TunerHostInfo } from 'lib/tesserafin-sdk';
 import BaseCard from 'apps/dashboard/components/BaseCard';
-import DvrIcon from '@mui/icons-material/Dvr';
 import getTunerName from '../utils/getTunerName';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
 import ListItemText from '@mui/material/ListItemText';
 import globalize from 'lib/globalize';
 import { useNavigate } from 'react-router-dom';
 import ConfirmDialog from 'components/ConfirmDialog';
 import { useDeleteTuner } from '../api/useDeleteTuner';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface TunerDeviceCardProps {
     tunerHost: TunerHostInfo;
@@ -83,7 +81,7 @@ const TunerDeviceCard = ({ tunerHost }: TunerDeviceCardProps) => {
                     tunerHost.FriendlyName || getTunerName(tunerHost.Type) || ''
                 }
                 text={tunerHost.Url || ''}
-                icon={<DvrIcon sx={{ fontSize: 70 }} />}
+                icon={<Icon name='dvr' size={70} />}
                 action={true}
                 actionRef={actionRef}
                 onActionClick={onActionClick}
@@ -93,13 +91,13 @@ const TunerDeviceCard = ({ tunerHost }: TunerDeviceCardProps) => {
             <Menu anchorEl={anchorEl} open={isMenuOpen} onClose={onMenuClose}>
                 <MenuItem onClick={navigateToEditPage}>
                     <ListItemIcon>
-                        <EditIcon />
+                        <Icon name='edit' />
                     </ListItemIcon>
                     <ListItemText>{globalize.translate('Edit')}</ListItemText>
                 </MenuItem>
                 <MenuItem onClick={showDeleteDialog}>
                     <ListItemIcon>
-                        <DeleteIcon />
+                        <Icon name='delete' />
                     </ListItemIcon>
                     <ListItemText>{globalize.translate('Delete')}</ListItemText>
                 </MenuItem>

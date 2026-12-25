@@ -1,6 +1,5 @@
 import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import React, { type FC } from 'react';
-import DragHandleIcon from '@mui/icons-material/DragHandle';
 import Box from '@mui/material/Box';
 
 import useIndicator from 'components/indicators/useIndicator';
@@ -14,6 +13,7 @@ import ListViewUserDataButtons from './ListViewUserDataButtons';
 
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { ListOptions } from 'types/listOptions';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface ListContentProps {
     item: ItemDto;
@@ -46,7 +46,10 @@ const ListContent: FC<ListContentProps> = ({
             enableOverview={enableOverview}
         >
             {!clickEntireItem && listOptions.dragHandle && (
-                <DragHandleIcon className='listViewDragHandle listItemIcon listItemIcon-transparent' />
+                <Icon
+                    name='drag_handle'
+                    className='listViewDragHandle listItemIcon listItemIcon-transparent'
+                />
             )}
 
             {listOptions.image !== false && (

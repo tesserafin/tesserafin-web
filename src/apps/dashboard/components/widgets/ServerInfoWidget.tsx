@@ -6,11 +6,9 @@ import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Button from 'ui/components/Button/Button';
 import Skeleton from '@mui/material/Skeleton';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import RestartAltIcon from '@mui/icons-material/RestartAlt';
-import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import { useSystemInfo } from 'hooks/useSystemInfo';
 import { getDisplayVersion } from 'utils/versions';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type ServerInfoWidgetProps = {
     onScanLibrariesClick?: () => void;
@@ -109,7 +107,7 @@ const ServerInfoWidget = ({
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
                     <Button
                         onClick={onScanLibrariesClick}
-                        startIcon={<RefreshIcon />}
+                        startIcon={<Icon name='refresh' />}
                         sx={{
                             fontWeight: 'bold'
                         }}
@@ -121,7 +119,7 @@ const ServerInfoWidget = ({
 
                     <Button
                         onClick={onRestartClick}
-                        startIcon={<RestartAltIcon />}
+                        startIcon={<Icon name='restart_alt' />}
                         color='error'
                         sx={{
                             fontWeight: 'bold'
@@ -132,7 +130,7 @@ const ServerInfoWidget = ({
 
                     <Button
                         onClick={onShutdownClick}
-                        startIcon={<PowerSettingsNewIcon />}
+                        startIcon={<Icon name='power_settings_new' />}
                         color='error'
                         sx={{
                             fontWeight: 'bold'

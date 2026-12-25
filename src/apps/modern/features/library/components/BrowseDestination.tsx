@@ -1,9 +1,3 @@
-import ArrowDownward from '@mui/icons-material/ArrowDownward';
-import ArrowUpward from '@mui/icons-material/ArrowUpward';
-import Favorite from '@mui/icons-material/Favorite';
-import FavoriteBorder from '@mui/icons-material/FavoriteBorder';
-import ViewList from '@mui/icons-material/ViewList';
-import ViewModule from '@mui/icons-material/ViewModule';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
     BaseItemKind,
@@ -77,6 +71,7 @@ import LibraryAlphaPicker from './LibraryAlphaPicker';
 import LibraryItemsGrid, {
     type LibraryItemsGridProps
 } from './LibraryItemsGrid';
+import { Icon } from 'ui/components/Icon/Icon';
 
 // Lazy: only this route's continuous presentations need it, and it would otherwise land in the initial bundle.
 const ContinuousLibraryGrid = lazy(() => import('./ContinuousLibraryGrid'));
@@ -562,7 +557,11 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                 onClick={onFavoriteToggle}
             >
                 <span data-rf-slot='button-icon'>
-                    {queryState.favorite ? <Favorite /> : <FavoriteBorder />}
+                    {queryState.favorite ? (
+                        <Icon name='favorite' filled />
+                    ) : (
+                        <Icon name='favorite' filled={false} />
+                    )}
                 </span>
                 {globalize.translate('Favorites')}
             </button>
@@ -589,7 +588,11 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                         )}
                         onClick={onToggleViewMode}
                     >
-                        {viewMode === 'list' ? <ViewList /> : <ViewModule />}
+                        {viewMode === 'list' ? (
+                            <Icon name='view_list' />
+                        ) : (
+                            <Icon name='view_module' />
+                        )}
                     </button>,
                     viewControls
                 )}
@@ -611,7 +614,11 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                         disabled={queryState.sortBy === ItemSortBy.Random}
                         onClick={onSortOrderToggle}
                     >
-                        {isDescending ? <ArrowDownward /> : <ArrowUpward />}
+                        {isDescending ? (
+                            <Icon name='arrow_downward' />
+                        ) : (
+                            <Icon name='arrow_upward' />
+                        )}
                     </button>
                 </div>
                 {recipe.filters === 'drawer' || isNarrow ? (

@@ -7,6 +7,7 @@ import React, {
 
 import { usePresentation } from '../../presentation/PresentationContext';
 import { Badge } from '../Badge/Badge';
+import { Icon } from '../Icon/Icon';
 import { Progress } from '../Progress/Progress';
 
 import './MediaCard.scss';
@@ -194,13 +195,7 @@ export const MediaCard: FC<MediaCardProps> = ({
                     role='img'
                     aria-label={playedLabel}
                 >
-                    <svg
-                        viewBox='0 0 24 24'
-                        aria-hidden='true'
-                        focusable='false'
-                    >
-                        <path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' />
-                    </svg>
+                    <Icon name='check' />
                 </Badge>
             )}
         </>
@@ -239,11 +234,7 @@ export const MediaCard: FC<MediaCardProps> = ({
                 <span className='rf-media-card__image-wrap'>
                     {imageContent}
                     <span className='rf-media-card__check' aria-hidden='true'>
-                        {selection.selected && (
-                            <svg viewBox='0 0 24 24' focusable='false'>
-                                <path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' />
-                            </svg>
-                        )}
+                        {selection.selected && <Icon name='check' />}
                     </span>
                 </span>
                 <span className='rf-media-card__text'>

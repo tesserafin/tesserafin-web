@@ -13,6 +13,8 @@ import React from 'react';
 import Page, { type PageProps } from 'components/Page';
 import Alert from '@mui/material/Alert';
 
+import { TABLE_ICONS } from './tableIcons';
+
 interface TablePageProps<T extends MRT_RowData> extends PageProps {
     title: string;
     subtitle?: string;
@@ -24,6 +26,8 @@ interface TablePageProps<T extends MRT_RowData> extends PageProps {
 }
 
 export const DEFAULT_TABLE_OPTIONS: Partial<MRT_TableOptions<MRT_RowData>> = {
+    icons: TABLE_ICONS,
+
     // Enable custom features
     enableColumnPinning: true,
     enableColumnResizing: true,

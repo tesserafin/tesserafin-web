@@ -1,4 +1,3 @@
-import HelpOutline from '@mui/icons-material/HelpOutlineOutlined';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import React from 'react';
@@ -6,6 +5,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { HelpLinks } from 'apps/dashboard/constants/helpLinks';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const HelpButton = () => (
     <Routes>
@@ -23,7 +23,7 @@ const HelpButton = () => (
                                 size='large'
                                 color='inherit'
                             >
-                                <HelpOutline />
+                                <Icon name='help' filled={false} />
                             </IconButton>
                         </Tooltip>
                     }

@@ -1,18 +1,7 @@
 import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
-import Movie from '@mui/icons-material/Movie';
-import MusicNote from '@mui/icons-material/MusicNote';
-import Photo from '@mui/icons-material/Photo';
-import LiveTv from '@mui/icons-material/LiveTv';
-import Tv from '@mui/icons-material/Tv';
-import Theaters from '@mui/icons-material/Theaters';
-import MusicVideo from '@mui/icons-material/MusicVideo';
-import Book from '@mui/icons-material/Book';
-import Queue from '@mui/icons-material/Queue';
-import Quiz from '@mui/icons-material/Quiz';
-import VideoLibrary from '@mui/icons-material/VideoLibrary';
-import Folder from '@mui/icons-material/Folder';
 import React, { FC } from 'react';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface LibraryIconProps {
     item: BaseItemDto;
@@ -21,30 +10,30 @@ interface LibraryIconProps {
 const LibraryIcon: FC<LibraryIconProps> = ({ item }) => {
     switch (item.CollectionType) {
         case CollectionType.Movies:
-            return <Movie />;
+            return <Icon name='movie' />;
         case CollectionType.Music:
-            return <MusicNote />;
+            return <Icon name='music_note' />;
         case CollectionType.Homevideos:
         case CollectionType.Photos:
-            return <Photo />;
+            return <Icon name='photo' />;
         case CollectionType.Livetv:
-            return <LiveTv />;
+            return <Icon name='live_tv' />;
         case CollectionType.Tvshows:
-            return <Tv />;
+            return <Icon name='tv' />;
         case CollectionType.Trailers:
-            return <Theaters />;
+            return <Icon name='theaters' />;
         case CollectionType.Musicvideos:
-            return <MusicVideo />;
+            return <Icon name='music_video' />;
         case CollectionType.Books:
-            return <Book />;
+            return <Icon name='book' />;
         case CollectionType.Boxsets:
-            return <VideoLibrary />;
+            return <Icon name='video_library' />;
         case CollectionType.Playlists:
-            return <Queue />;
+            return <Icon name='queue' />;
         case undefined:
-            return <Quiz />;
+            return <Icon name='quiz' />;
         default:
-            return <Folder />;
+            return <Icon name='folder' />;
     }
 };
 

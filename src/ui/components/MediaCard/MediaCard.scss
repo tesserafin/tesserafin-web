@@ -340,10 +340,8 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     padding: 0;
     pointer-events: auto;
 
-    svg {
-        width: var(--_icon, 1.3em);
-        height: var(--_icon, 1.3em);
-        fill: currentcolor;
+    [data-rf-icon] {
+        font-size: var(--_icon, 1.3em);
     }
 
     // On its own dark disc, whatever the theme's text colour.
@@ -396,10 +394,9 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.55);
 
-    svg {
-        width: 1.2em;
-        height: 1.2em;
-        fill: var(--rf-color-on-primary, #fff);
+    [data-rf-icon] {
+        color: var(--rf-color-on-primary, #fff);
+        font-size: 1.2em;
     }
 }
 

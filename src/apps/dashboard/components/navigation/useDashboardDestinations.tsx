@@ -1,19 +1,3 @@
-import Analytics from '@mui/icons-material/Analytics';
-import Article from '@mui/icons-material/Article';
-import Backup from '@mui/icons-material/Backup';
-import Dashboard from '@mui/icons-material/Dashboard';
-import Devices from '@mui/icons-material/Devices';
-import Dvr from '@mui/icons-material/Dvr';
-import Lan from '@mui/icons-material/Lan';
-import LibraryAdd from '@mui/icons-material/LibraryAdd';
-import LiveTv from '@mui/icons-material/LiveTv';
-import MoveDown from '@mui/icons-material/MoveDown';
-import Palette from '@mui/icons-material/Palette';
-import People from '@mui/icons-material/People';
-import PlayCircle from '@mui/icons-material/PlayCircle';
-import Schedule from '@mui/icons-material/Schedule';
-import Settings from '@mui/icons-material/Settings';
-import VpnKey from '@mui/icons-material/VpnKey';
 import React, { type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -22,6 +6,7 @@ import type {
     DestinationSection
 } from 'components/navigation/destinations';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const ROOT = '/dashboard';
 
@@ -33,14 +18,14 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
         id: 'server',
         name: 'TabServer',
         entries: [
-            ['', 'TabDashboard', <Dashboard key='' />],
-            ['/settings', 'General', <Settings key='' />],
-            ['/branding', 'HeaderBranding', <Palette key='' />],
-            ['/users', 'HeaderUsers', <People key='' />],
+            ['', 'TabDashboard', <Icon name='dashboard' key='' />],
+            ['/settings', 'General', <Icon name='settings' key='' />],
+            ['/branding', 'HeaderBranding', <Icon name='palette' key='' />],
+            ['/users', 'HeaderUsers', <Icon name='people' key='' />],
             [
                 '',
                 'HeaderLibraries',
-                <LibraryAdd key='' />,
+                <Icon name='library_add' key='' />,
                 [
                     ['/libraries', 'HeaderLibraries'],
                     ['/libraries/display', 'Display'],
@@ -52,7 +37,7 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
             [
                 '',
                 'TitlePlayback',
-                <PlayCircle key='' />,
+                <Icon name='play_circle' key='' />,
                 [
                     ['/playback/transcoding', 'Transcoding'],
                     ['/playback/resume', 'ButtonResume'],
@@ -66,28 +51,32 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
         id: 'devices',
         name: 'HeaderDevices',
         entries: [
-            ['/devices', 'HeaderDevices', <Devices key='' />],
-            ['/activity', 'HeaderActivity', <Analytics key='' />]
+            ['/devices', 'HeaderDevices', <Icon name='devices' key='' />],
+            ['/activity', 'HeaderActivity', <Icon name='analytics' key='' />]
         ]
     },
     {
         id: 'livetv',
         name: 'LiveTV',
         entries: [
-            ['/livetv', 'LiveTV', <LiveTv key='' />],
-            ['/livetv/recordings', 'HeaderDVR', <Dvr key='' />]
+            ['/livetv', 'LiveTV', <Icon name='live_tv' key='' />],
+            ['/livetv/recordings', 'HeaderDVR', <Icon name='dvr' key='' />]
         ]
     },
     {
         id: 'advanced',
         name: 'TabAdvanced',
         entries: [
-            ['/networking', 'TabNetworking', <Lan key='' />],
-            ['/keys', 'HeaderApiKeys', <VpnKey key='' />],
-            ['/backups', 'HeaderBackups', <Backup key='' />],
-            ['/jellyfin-import', 'HeaderJellyfinImport', <MoveDown key='' />],
-            ['/logs', 'TabLogs', <Article key='' />],
-            ['/tasks', 'TabScheduledTasks', <Schedule key='' />]
+            ['/networking', 'TabNetworking', <Icon name='lan' key='' />],
+            ['/keys', 'HeaderApiKeys', <Icon name='vpn_key' key='' />],
+            ['/backups', 'HeaderBackups', <Icon name='backup' key='' />],
+            [
+                '/jellyfin-import',
+                'HeaderJellyfinImport',
+                <Icon name='move_down' key='' />
+            ],
+            ['/logs', 'TabLogs', <Icon name='article' key='' />],
+            ['/tasks', 'TabScheduledTasks', <Icon name='schedule' key='' />]
         ]
     }
 ];

@@ -1,7 +1,3 @@
-import BrightnessLow from '@mui/icons-material/BrightnessLow';
-import BrightnessMedium from '@mui/icons-material/BrightnessMedium';
-import VolumeOff from '@mui/icons-material/VolumeOff';
-import VolumeUp from '@mui/icons-material/VolumeUp';
 import React, { type FC, useEffect, useState } from 'react';
 
 import { PlayerEvent } from 'apps/legacy/features/playback/constants/playerEvent';
@@ -9,10 +5,13 @@ import { appHost } from 'components/apphost';
 import { playbackManager } from 'components/playback/playbackmanager';
 import { AppFeature } from 'constants/appFeature';
 import globalize from 'lib/globalize';
+import { Icon, type IconName } from 'ui/components/Icon/Icon';
 import { Progress } from 'ui/components/Progress/Progress';
 import Events from 'utils/events';
 
 import type { Player } from '../videoPlayback';
+
+const SOUND = ['volume_off', 'volume_up'] as const;
 
 const LASTS = 1500;
 
@@ -61,14 +60,11 @@ export const Level: FC<{ player: Player }> = ({ player }) => {
 
     if (!shown) return null;
     const { kind, value } = shown;
-    const Icons =
-        kind === 'volume'
-            ? [VolumeOff, VolumeUp]
-            : [BrightnessLow, BrightnessMedium];
-    const Icon = Icons[value > 0 ? 1 : 0];
+    const icon: IconName =
+        kind === 'volume' ? SOUND[value > 0 ? 1 : 0] : 'brightness_medium';
     return (
         <div className='rf-player-level' data-rf-slot='player-level'>
-            <Icon />
+            <Icon name={icon} />
             <Progress
                 label={globalize.translate(
                     kind === 'volume' ? 'LabelVolumeLevel' : 'Brightness'

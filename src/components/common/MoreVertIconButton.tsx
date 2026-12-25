@@ -1,9 +1,9 @@
 import React, { type FC } from 'react';
 import IconButton from '@mui/material/IconButton';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
 
 import { ItemAction } from 'constants/itemAction';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface MoreVertIconButtonProps {
     className?: string;
@@ -20,7 +20,7 @@ const MoreVertIconButton: FC<MoreVertIconButtonProps> = ({
             data-action={ItemAction.Menu}
             title={globalize.translate('ButtonMore')}
         >
-            <MoreVertIcon className={iconClassName} />
+            <Icon name='more_vert' className={iconClassName} />
         </IconButton>
     );
 };

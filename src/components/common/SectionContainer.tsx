@@ -1,7 +1,6 @@
 import React, { type FC, type PropsWithChildren } from 'react';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import classNames from 'classnames';
 import ItemsContainer, {
     type ItemsContainerProps
@@ -13,6 +12,7 @@ import type { CardOptions } from 'types/cardOptions';
 import { Title } from 'ui';
 import type { ListOptions } from 'types/listOptions';
 import type { ItemDto } from 'types/base/models/item-dto';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface SectionHeaderProps {
     className?: string;
@@ -44,7 +44,7 @@ const SectionHeader: FC<SectionHeaderProps> = ({
                     <Title className='sectionTitle sectionTitle-cards'>
                         {title}
                     </Title>
-                    <ChevronRightIcon sx={{ pt: '5px' }} />
+                    <Icon name='chevron_right' />
                 </Link>
             ) : (
                 <Title className='sectionTitle sectionTitle-cards'>

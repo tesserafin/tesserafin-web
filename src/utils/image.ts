@@ -1,6 +1,7 @@
 import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-type';
 import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import type { DeviceInfoDto, SessionInfoDto } from 'lib/tesserafin-sdk';
+import type { IconName } from 'ui/components/Icon/Icon';
 
 const BASE_DEVICE_IMAGE_URL = 'assets/img/devices/';
 
@@ -106,7 +107,7 @@ export function getDeviceIcon(info: DeviceInfoDto | SessionInfoDto) {
 
 export function getLibraryIcon(
     library: CollectionType | string | null | undefined
-) {
+): IconName {
     switch (library) {
         case CollectionType.Movies:
             return 'movie';

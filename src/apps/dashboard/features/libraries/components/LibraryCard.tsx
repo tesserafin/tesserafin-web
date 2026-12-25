@@ -7,17 +7,11 @@ import {
 import BaseCard from 'apps/dashboard/components/BaseCard';
 import getCollectionTypeOptions from '../utils/collectionTypeOptions';
 import globalize from 'lib/globalize';
-import Icon from '@mui/material/Icon';
 import { getLibraryIcon } from 'utils/image';
 import MediaLibraryEditor from 'components/mediaLibraryEditor/mediaLibraryEditor';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import Folder from '@mui/icons-material/Folder';
-import ImageIcon from '@mui/icons-material/Image';
-import EditIcon from '@mui/icons-material/Edit';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import DeleteIcon from '@mui/icons-material/Delete';
 import ListItemText from '@mui/material/ListItemText';
 import imageeditor from 'components/imageeditor/imageeditor';
 import { ServerConnections } from 'lib/serverConnections';
@@ -29,6 +23,7 @@ import { useRemoveVirtualFolder } from '../api/useRemoveVirtualFolder';
 import { useApi } from 'hooks/useApi';
 import dom from 'utils/dom';
 import { invalidateVirtualFolders } from '../api/invalidateVirtualFolders';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type LibraryCardProps = {
     virtualFolder: VirtualFolderInfo;
@@ -211,9 +206,10 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 text={typeName}
                 image={imageUrl}
                 icon={
-                    <Icon sx={{ fontSize: 70 }}>
-                        {getLibraryIcon(virtualFolder.CollectionType)}
-                    </Icon>
+                    <Icon
+                        name={getLibraryIcon(virtualFolder.CollectionType)}
+                        size={70}
+                    />
                 }
                 action={true}
                 actionRef={actionRef}
@@ -224,7 +220,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
             <Menu anchorEl={anchorEl} open={isMenuOpen} onClose={onMenuClose}>
                 <MenuItem onClick={showImageEditor}>
                     <ListItemIcon>
-                        <ImageIcon />
+                        <Icon name='image' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('EditImages')}
@@ -232,7 +228,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 </MenuItem>
                 <MenuItem onClick={showMediaLibraryEditor}>
                     <ListItemIcon>
-                        <Folder />
+                        <Icon name='folder' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('ManageLibrary')}
@@ -240,7 +236,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 </MenuItem>
                 <MenuItem onClick={openRenameDialog}>
                     <ListItemIcon>
-                        <EditIcon />
+                        <Icon name='edit' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('ButtonRename')}
@@ -248,7 +244,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 </MenuItem>
                 <MenuItem onClick={showRefreshDialog}>
                     <ListItemIcon>
-                        <RefreshIcon />
+                        <Icon name='refresh' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('ScanLibrary')}
@@ -256,7 +252,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 </MenuItem>
                 <MenuItem onClick={showDeleteLibraryDialog}>
                     <ListItemIcon>
-                        <DeleteIcon />
+                        <Icon name='delete' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('ButtonRemove')}

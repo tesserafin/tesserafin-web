@@ -1,12 +1,6 @@
 import { type ItemCounts } from 'lib/tesserafin-sdk';
-import Book from '@mui/icons-material/Book';
-import Movie from '@mui/icons-material/Movie';
-import MusicNote from '@mui/icons-material/MusicNote';
-import MusicVideo from '@mui/icons-material/MusicVideo';
-import Tv from '@mui/icons-material/Tv';
-import VideoLibrary from '@mui/icons-material/VideoLibrary';
 import Grid from '@mui/material/Grid';
-import SvgIcon from '@mui/material/SvgIcon';
+import type { IconName } from 'ui/components/Icon/Icon';
 import React, { useMemo } from 'react';
 
 import { useItemCounts } from 'apps/dashboard/features/metrics/api/useItemCounts';
@@ -22,39 +16,39 @@ interface MetricDefinition {
 }
 
 interface CardDefinition {
-    Icon: typeof SvgIcon;
+    icon: IconName;
     metrics: MetricDefinition[];
 }
 
 const CARD_DEFINITIONS: CardDefinition[] = [
     {
-        Icon: Movie,
+        icon: 'movie',
         metrics: [{ key: 'MovieCount', i18n: 'Movies' }]
     },
     {
-        Icon: Tv,
+        icon: 'tv',
         metrics: [
             { key: 'SeriesCount', i18n: 'Series' },
             { key: 'EpisodeCount', i18n: 'Episodes' }
         ]
     },
     {
-        Icon: MusicNote,
+        icon: 'music_note',
         metrics: [
             { key: 'AlbumCount', i18n: 'Albums' },
             { key: 'SongCount', i18n: 'Songs' }
         ]
     },
     {
-        Icon: MusicVideo,
+        icon: 'music_video',
         metrics: [{ key: 'MusicVideoCount', i18n: 'MusicVideos' }]
     },
     {
-        Icon: Book,
+        icon: 'book',
         metrics: [{ key: 'BookCount', i18n: 'Books' }]
     },
     {
-        Icon: VideoLibrary,
+        icon: 'video_library',
         metrics: [{ key: 'BoxSetCount', i18n: 'Collections' }]
     }
 ];
@@ -69,8 +63,8 @@ const ItemCountsWidget = () => {
                 isPending ||
                 // Check if the metrics are present in counts
                 def.metrics.some(({ key }) => counts?.[key])
-        ).map(({ Icon, metrics }) => ({
-            Icon,
+        ).map(({ icon, metrics }) => ({
+            icon,
             metrics: metrics.map(({ i18n, key }) => ({
                 label: globalize.translate(i18n),
                 value: counts?.[key]

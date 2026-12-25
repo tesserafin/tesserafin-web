@@ -1,7 +1,6 @@
 import React, { FunctionComponent, useCallback } from 'react';
 import ListItem from '@mui/material/ListItem';
 import Avatar from '@mui/material/Avatar';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
@@ -9,11 +8,10 @@ import { TaskProps } from '../types/taskProps';
 import TaskProgress from './TaskProgress';
 import TaskLastRan from './TaskLastRan';
 import IconButton from '@mui/material/IconButton';
-import PlayArrow from '@mui/icons-material/PlayArrow';
-import Stop from '@mui/icons-material/Stop';
 import { useStartTask } from '../api/useStartTask';
 import { useStopTask } from '../api/useStopTask';
 import ListItemLink from 'components/ListItemLink';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const Task: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
     const startTask = useStartTask();
@@ -42,7 +40,11 @@ const Task: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
                             : handleStartTask
                     }
                 >
-                    {task.State == 'Running' ? <Stop /> : <PlayArrow />}
+                    {task.State == 'Running' ? (
+                        <Icon name='stop' />
+                    ) : (
+                        <Icon name='play_arrow' />
+                    )}
                 </IconButton>
             }
         >
@@ -54,7 +56,7 @@ const Task: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
                             color: 'primary.contrastText'
                         }}
                     >
-                        <AccessTimeIcon sx={{ fontSize: 24 }} />
+                        <Icon name='access_time' size={24} />
                     </Avatar>
                 </ListItemAvatar>
                 <ListItemText

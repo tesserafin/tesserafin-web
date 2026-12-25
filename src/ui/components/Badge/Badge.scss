@@ -50,11 +50,9 @@
     border: 1px solid color-mix(in oklab, var(--_tone) var(--rf-badge-edge, 0%), transparent);
     box-shadow: var(--rf-badge-shadow, none);
 
-    svg {
-        width: 1.25em;
-        height: 1.25em;
+    [data-rf-icon] {
         margin-inline: -0.35em;
-        fill: currentcolor;
+        font-size: 1.25em;
     }
 }
 

@@ -1,0 +1,109 @@
+/*
+ * The icons. A theme chooses their shape, their weight and whether they are filled
+ * (`presentation.icon`), or sets on `icon`:
+ *
+ *   --rf-icon-weight   200 to 700
+ *   --rf-icon-fill     0 to 1
+ *
+ * `scripts/generate-icons.mjs` makes the fonts and the list.
+ */
+@use "sass:string";
+@use "codes" as font;
+
+/* Written as an escape: the character itself is nothing to read. */
+@function glyph($code) {
+    @return string.unquote("\"\\#{$code}\"");
+}
+
+@each $shape in outlined, rounded, sharp {
+    @font-face {
+        font-family: "Rf Icons #{$shape}";
+        font-weight: 200 700;
+        font-display: block;
+        src: url("../../../assets/icons/#{$shape}.woff2") format("woff2");
+    }
+}
+
+:root {
+    --_icon-font: "Rf Icons rounded";
+    --_icon-fill: 1;
+    --_icon-weight: 400;
+
+    &[data-rf-icon-shape="outlined"] {
+        --_icon-font: "Rf Icons outlined";
+    }
+
+    &[data-rf-icon-shape="sharp"] {
+        --_icon-font: "Rf Icons sharp";
+    }
+
+    &[data-rf-icon-weight="light"] {
+        --_icon-weight: 300;
+    }
+
+    &[data-rf-icon-weight="bold"] {
+        --_icon-weight: 600;
+    }
+
+    &:is([data-rf-icon-fill="line"], [data-rf-icon-fill="active"]) {
+        --_icon-fill: 0;
+    }
+
+    &[data-rf-icon-fill="active"] :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) {
+        --_icon-on: 1;
+    }
+}
+
+/* Before Material's rules, whose icons follow the size of the text. */
+@layer base {
+    [data-rf-icon],
+    .material-icons {
+        display: inline-block;
+        flex: none;
+        font-family: var(--_icon-font);
+        font-size: 24px;
+        font-style: normal;
+        font-weight: var(--rf-icon-weight, var(--_icon-weight));
+        font-variation-settings: "FILL" var(--_icon-on, var(--rf-icon-fill, var(--_icon-fill)));
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        direction: inherit;
+        transition: font-variation-settings 200ms ease-out;
+        user-select: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    [data-rf-icon] {
+        width: 1em;
+        height: 1em;
+        overflow: hidden;
+        font-size: 1.5rem;
+
+        /* A link may ask for an icon we do not have. */
+        &::before {
+            content: glyph(font.$link);
+        }
+    }
+
+    [data-rf-filled="true"] {
+        --_icon-on: 1;
+    }
+
+    [data-rf-filled="false"] {
+        --_icon-on: 0;
+    }
+
+    @each $name, $code in font.$codes {
+        [data-rf-icon="#{$name}"]::before,
+        .material-icons.#{$name}::before {
+            content: glyph($code);
+        }
+    }
+}
+
+:root[data-rf-reduced-motion] :is([data-rf-icon], .material-icons) {
+    transition: none;
+}

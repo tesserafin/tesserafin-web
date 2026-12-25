@@ -1,9 +1,9 @@
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import Typography from '@mui/material/Typography';
-import ChevronRight from '@mui/icons-material/ChevronRight';
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type WidgetProps = {
     title: string;
@@ -19,7 +19,7 @@ const Widget = ({ title, href, children }: WidgetProps) => {
                 to={href}
                 variant='text'
                 color='inherit'
-                endIcon={<ChevronRight />}
+                endIcon={<Icon name='chevron_right' />}
                 sx={{
                     marginTop: 1,
                     marginBottom: 1

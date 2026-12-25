@@ -3,8 +3,6 @@ import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
 import { parseISO } from 'date-fns/parseISO';
 import {
     type MRT_ColumnDef,
@@ -23,6 +21,7 @@ import { useCreateKey } from 'apps/dashboard/features/keys/api/useCreateKey';
 import globalize from 'lib/globalize';
 import InputDialog from 'components/InputDialog';
 import ConfirmDialog from 'components/ConfirmDialog';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const ApiKeysPage = () => {
     const [isCreateApiKeyPromptOpen, setIsCreateApiKeyPromptOpen] =
@@ -80,7 +79,7 @@ const ApiKeysPage = () => {
         },
 
         renderTopToolbarCustomActions: () => (
-            <Button startIcon={<AddIcon />} onClick={showNewKeyPopup}>
+            <Button startIcon={<Icon name='add' />} onClick={showNewKeyPopup}>
                 {globalize.translate('HeaderNewApiKey')}
             </Button>
         ),
@@ -96,7 +95,7 @@ const ApiKeysPage = () => {
                                 onRevokeKey(row.original.AccessToken)
                             }
                         >
-                            <DeleteIcon />
+                            <Icon name='delete' />
                         </IconButton>
                     </Tooltip>
                 </Box>

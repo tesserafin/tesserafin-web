@@ -1,9 +1,9 @@
 import React, { type FC } from 'react';
 import IconButton from '@mui/material/IconButton';
-import PlaylistAddIcon from '@mui/icons-material/PlaylistAdd';
 
 import { ItemAction } from 'constants/itemAction';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface PlaylistAddIconButtonProps {
     className?: string;
@@ -18,7 +18,7 @@ const PlaylistAddIconButton: FC<PlaylistAddIconButtonProps> = ({
             data-action={ItemAction.AddToPlaylist}
             title={globalize.translate('AddToPlaylist')}
         >
-            <PlaylistAddIcon />
+            <Icon name='playlist_add' />
         </IconButton>
     );
 };

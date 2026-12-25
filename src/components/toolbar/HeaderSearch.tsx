@@ -1,5 +1,5 @@
-import SearchIcon from '@mui/icons-material/Search';
 import React, { type FC } from 'react';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** The Studio draws the same control without a route or a submittable form. */
 const HeaderSearch: FC<{
@@ -16,7 +16,7 @@ const HeaderSearch: FC<{
                 disabled={!onSearch}
             />
             <button type='submit' aria-label={label} disabled={!onSearch}>
-                <SearchIcon />
+                <Icon name='search' />
             </button>
         </>
     );

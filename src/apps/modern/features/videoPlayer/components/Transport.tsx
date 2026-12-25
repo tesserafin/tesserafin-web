@@ -1,17 +1,10 @@
-import FastForward from '@mui/icons-material/FastForward';
-import FastRewind from '@mui/icons-material/FastRewind';
-import FirstPage from '@mui/icons-material/FirstPage';
-import LastPage from '@mui/icons-material/LastPage';
-import Pause from '@mui/icons-material/Pause';
-import PlayArrow from '@mui/icons-material/PlayArrow';
-import SkipNext from '@mui/icons-material/SkipNext';
-import SkipPrevious from '@mui/icons-material/SkipPrevious';
 import React, { type FC, type Ref } from 'react';
 
 import globalize from 'lib/globalize';
 
 import { controls, type VideoPlayback } from '../videoPlayback';
 import { Control } from './Control';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** What moves the film: the same in the row of controls and in the middle of the picture. */
 export const Transport: FC<{
@@ -31,7 +24,7 @@ export const Transport: FC<{
                     shortcut='Shift+P'
                     onClick={controls.previousTrack}
                 >
-                    <SkipPrevious />
+                    <Icon name='skip_previous' />
                 </Control>
             )}
             {hasChapters && (
@@ -41,7 +34,7 @@ export const Transport: FC<{
                     part='spare'
                     onClick={controls.previousChapter}
                 >
-                    <FirstPage />
+                    <Icon name='first_page' />
                 </Control>
             )}
             <Control
@@ -50,7 +43,7 @@ export const Transport: FC<{
                 disabled={!canSeek}
                 onClick={controls.rewind}
             >
-                <FastRewind />
+                <Icon name='fast_rewind' />
             </Control>
             <Control
                 ref={mainRef}
@@ -59,7 +52,7 @@ export const Transport: FC<{
                 kind='main'
                 onClick={controls.playPause}
             >
-                {isPaused ? <PlayArrow /> : <Pause />}
+                {isPaused ? <Icon name='play_arrow' /> : <Icon name='pause' />}
             </Control>
             <Control
                 label={globalize.translate('FastForward')}
@@ -67,7 +60,7 @@ export const Transport: FC<{
                 disabled={!canSeek}
                 onClick={controls.fastForward}
             >
-                <FastForward />
+                <Icon name='fast_forward' />
             </Control>
             {hasChapters && (
                 <Control
@@ -76,7 +69,7 @@ export const Transport: FC<{
                     part='spare'
                     onClick={controls.nextChapter}
                 >
-                    <LastPage />
+                    <Icon name='last_page' />
                 </Control>
             )}
             {isInQueue && (
@@ -85,7 +78,7 @@ export const Transport: FC<{
                     shortcut='Shift+N'
                     onClick={controls.nextTrack}
                 >
-                    <SkipNext />
+                    <Icon name='skip_next' />
                 </Control>
             )}
         </div>

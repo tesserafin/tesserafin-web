@@ -5,10 +5,8 @@ import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import AddIcon from '@mui/icons-material/Add';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import RemoveCircleIcon from '@mui/icons-material/RemoveCircle';
 import Loading from 'components/loading/LoadingComponent';
 import {
     type MRT_ColumnDef,
@@ -23,6 +21,7 @@ import { useUpdateTask } from 'apps/dashboard/features/tasks/api/useUpdateTask';
 import ConfirmDialog from 'components/ConfirmDialog';
 import TaskTriggerCell from 'apps/dashboard/features/tasks/components/TaskTriggerCell';
 import NewTriggerForm from 'apps/dashboard/features/tasks/components/NewTriggerForm';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const TaskPage = () => {
     const { id: taskId } = useParams();
@@ -140,7 +139,7 @@ const TaskPage = () => {
                             color='error'
                             onClick={() => onDeleteTrigger(row.original)}
                         >
-                            <RemoveCircleIcon />
+                            <Icon name='remove_circle' />
                         </IconButton>
                     </Tooltip>
                 </Box>
@@ -182,7 +181,7 @@ const TaskPage = () => {
                         </Typography>
                         <Button
                             sx={{ alignSelf: 'flex-start' }}
-                            startIcon={<AddIcon />}
+                            startIcon={<Icon name='add' />}
                             onClick={showAddTriggerDialog}
                         >
                             {globalize.translate(

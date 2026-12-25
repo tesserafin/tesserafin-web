@@ -16,6 +16,7 @@ import {
     useWatchlist
 } from '../api/usePersonalLibrary';
 import { toMediaCardProps } from '../utils/mediaCardProps';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** What the viewer put aside to watch, the latest first. */
 const Watchlist: FC = () => {
@@ -72,14 +73,7 @@ const Watchlist: FC = () => {
                                     label: globalize.translate(
                                         'RemoveFromWatchlist'
                                     ),
-                                    icon: (
-                                        <span
-                                            className='material-icons'
-                                            aria-hidden
-                                        >
-                                            bookmark_remove
-                                        </span>
-                                    ),
+                                    icon: <Icon name='bookmark_remove' />,
                                     onClick: () => {
                                         if (!update.isPending)
                                             update.mutate({

@@ -13,10 +13,10 @@ import FormGroup from '@mui/material/FormGroup';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import ContentCopy from '@mui/icons-material/ContentCopy';
 import IconButton from '@mui/material/IconButton';
 import { copy } from 'scripts/clipboard';
 import Toast from 'apps/dashboard/components/Toast';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type IProps = {
     backup: BackupManifestDto;
@@ -71,7 +71,7 @@ const BackupInfoDialog: FunctionComponent<IProps> = ({
                                     {backup.Path}
                                 </Typography>
                                 <IconButton size='small' onClick={copyPath}>
-                                    <ContentCopy fontSize='small' />
+                                    <Icon name='content_copy' size='small' />
                                 </IconButton>
                             </Stack>
                         </Stack>

@@ -21,7 +21,6 @@ import Checkbox from '@mui/material/Checkbox';
 import FormHelperText from '@mui/material/FormHelperText';
 import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
-import SearchIcon from '@mui/icons-material/Search';
 import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
 import MenuItem from '@mui/material/MenuItem';
 import Button from 'ui/components/Button/Button';
@@ -36,6 +35,7 @@ import {
 } from 'apps/dashboard/features/networking/utils';
 import { ActionData } from 'types/actionData';
 import Switch from '@mui/material/Switch';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const CONFIG_KEY = 'network';
 
@@ -340,7 +340,7 @@ export const Component = () => {
                                                             showCertificatePathPicker
                                                         }
                                                     >
-                                                        <SearchIcon />
+                                                        <Icon name='search' />
                                                     </IconButton>
                                                 </InputAdornment>
                                             )

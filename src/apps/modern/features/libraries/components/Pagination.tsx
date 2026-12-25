@@ -1,11 +1,10 @@
 import React, { FC, useCallback } from 'react';
-import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 
 import globalize from 'lib/globalize';
 import type { LibraryViewSettings } from 'types/library';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface PaginationProps {
     setLibraryViewSettings: React.Dispatch<
@@ -49,7 +48,7 @@ const Pagination: FC<PaginationProps> = ({
                 disabled={disabled || index == 0}
                 onClick={onPreviousPageClick}
             >
-                <NavigateBeforeIcon />
+                <Icon name='navigate_before' />
             </Button>
 
             <Button
@@ -59,7 +58,7 @@ const Pagination: FC<PaginationProps> = ({
                 disabled={disabled || index + pageSize >= total}
                 onClick={onNextPageClick}
             >
-                <NavigateNextIcon />
+                <Icon name='navigate_next' />
             </Button>
         </Stack>
     );

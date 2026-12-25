@@ -1,4 +1,3 @@
-import PlayArrow from '@mui/icons-material/PlayArrow';
 import React, { type FC } from 'react';
 
 import { playbackManager } from 'components/playback/playbackmanager';
@@ -11,6 +10,7 @@ import { Ambient, Title } from 'ui';
 import { toMediaCardProps, type ImageApiClient } from '../utils/mediaCardProps';
 
 import './HomeHero.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export interface HomeHeroProps {
     /** Already-fetched Continue Watching items. Never fetched here. */
@@ -106,7 +106,7 @@ export const HomeHero: FC<HomeHeroProps> = ({
                     }}
                 >
                     <span data-rf-slot='button-icon'>
-                        <PlayArrow />
+                        <Icon name='play_arrow' />
                     </span>
                     {position > 0
                         ? globalize.translate(

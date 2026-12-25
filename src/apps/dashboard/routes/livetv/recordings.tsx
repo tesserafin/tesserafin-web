@@ -19,7 +19,6 @@ import Loading from 'components/loading/LoadingComponent';
 import Alert from '@mui/material/Alert';
 import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
-import SearchIcon from '@mui/icons-material/Search';
 import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -30,6 +29,7 @@ import { ServerConnections } from 'lib/serverConnections';
 import { getSystemApi } from 'lib/tesserafin-sdk';
 import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const CONFIG_KEY = 'livetv';
 
@@ -298,7 +298,7 @@ export const Component = () => {
                                                         showRecordingPathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )
@@ -327,7 +327,7 @@ export const Component = () => {
                                                         showMovieRecordingPathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )
@@ -356,7 +356,7 @@ export const Component = () => {
                                                         showSeriesRecordingPathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )
@@ -451,7 +451,7 @@ export const Component = () => {
                                                         showPostProcessorPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )

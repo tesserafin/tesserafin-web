@@ -1,8 +1,7 @@
-import BackspaceIcon from '@mui/icons-material/BackspaceOutlined';
-import SpaceBarIcon from '@mui/icons-material/SpaceBar';
 import React, { type FC } from 'react';
 
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const KEYS = [...'abcdefghijklmnopqrstuvwxyz0123456789'];
 
@@ -28,7 +27,7 @@ const SearchKeys: FC<{
             aria-label={globalize.translate('ButtonSpace')}
             onClick={() => onWrite((text) => `${text} `)}
         >
-            <SpaceBarIcon />
+            <Icon name='space_bar' />
         </button>
         <button
             type='button'
@@ -36,7 +35,7 @@ const SearchKeys: FC<{
             aria-label={globalize.translate('ButtonBackspace')}
             onClick={() => onWrite((text) => text.slice(0, -1))}
         >
-            <BackspaceIcon />
+            <Icon name='backspace' filled={false} />
         </button>
     </div>
 );

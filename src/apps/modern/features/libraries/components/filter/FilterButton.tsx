@@ -1,8 +1,5 @@
 import { BaseItemKind } from 'lib/tesserafin-sdk';
 import React, { FC, useCallback } from 'react';
-import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
-import FilterAlt from '@mui/icons-material/FilterAlt';
-import Clear from '@mui/icons-material/Clear';
 
 import Button from 'ui/components/Button/Button';
 import Popover from '@mui/material/Popover';
@@ -31,6 +28,7 @@ import FiltersYears from './FiltersYears';
 
 import { LibraryViewSettings, ParentId } from 'types/library';
 import { LibraryTab } from 'types/libraryTab';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion
@@ -54,7 +52,9 @@ const Accordion = styled((props: AccordionProps) => (
 
 const AccordionSummary = styled((props: AccordionSummaryProps) => (
     <MuiAccordionSummary
-        expandIcon={<ArrowForwardIosSharpIcon sx={{ fontSize: '0.9rem' }} />}
+        expandIcon={
+            <Icon name='arrow_forward_ios' style={{ fontSize: '0.9rem' }} />
+        }
         {...props}
     />
 ))(({ theme }) => ({
@@ -180,7 +180,7 @@ const FilterButton: FC<FilterButtonProps> = ({
                 onClick={handleClick}
             >
                 <Badge color='info' variant='dot' invisible={!hasFilters}>
-                    <FilterAlt />
+                    <Icon name='filter_alt' />
                 </Badge>
             </Button>
             <Popover
@@ -459,7 +459,7 @@ const FilterButton: FC<FilterButtonProps> = ({
                     aria-describedby={id}
                     onClick={handleResetFiltersClick}
                     fullWidth={true}
-                    startIcon={<Clear />}
+                    startIcon={<Icon name='close' />}
                     sx={{
                         justifyContent: 'right'
                     }}

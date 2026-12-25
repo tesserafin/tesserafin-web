@@ -351,6 +351,11 @@ pause are, where the line of the film and its title are. Its parts are `player-t
 `player-controls`, `player-transport`, `player-extras`, `player-chapter`, `player-preview`,
 `player-skip`, `player-level` and `player-next`. The film itself is not the theme's to touch.
 
+An `icon` is a letter of a font that has a weight and a fill, cut down to those the application
+names (`npm run generate:icons`). `presentation.icon` chooses its shape, its weight and how it is
+filled; with `active`, the icon of what is on fills up. `--rf-icon-weight` and `--rf-icon-fill` set
+them in between. What an icon says is so (a favourite) is filled in every theme.
+
 A number or a word about what it stands on is a `badge`, from `presentation.badge`; with
 `data-rf-tone` it says how serious it is. Whatever its colour, one cannot see through it: it may stand
 on a picture. Somebody's picture is an `avatar`, and `avatar-button`, which opens one's own menu, has

@@ -1,18 +1,3 @@
-import Bookmark from '@mui/icons-material/Bookmark';
-import BookmarkBorder from '@mui/icons-material/BookmarkBorder';
-import CallSplit from '@mui/icons-material/CallSplit';
-import Cancel from '@mui/icons-material/Cancel';
-import Download from '@mui/icons-material/Download';
-import Explore from '@mui/icons-material/Explore';
-import History from '@mui/icons-material/History';
-import ImageSearch from '@mui/icons-material/ImageSearch';
-import MoreHoriz from '@mui/icons-material/MoreHoriz';
-import PlayArrow from '@mui/icons-material/PlayArrow';
-import Replay from '@mui/icons-material/Replay';
-import Shuffle from '@mui/icons-material/Shuffle';
-import Stop from '@mui/icons-material/Stop';
-import Theaters from '@mui/icons-material/Theaters';
-import Widgets from '@mui/icons-material/Widgets';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import React, {
     Suspense,
@@ -53,6 +38,7 @@ import {
     needsIdentification,
     playbackGates
 } from '../utils/itemPredicates';
+import { Icon, type IconName } from 'ui/components/Icon/Icon';
 
 /** Loaded when it is first opened: it brings the generated `ContentPacksApi`, 61 KB. */
 const ContentPackAssignment = lazy(
@@ -63,19 +49,19 @@ const ContentPackAssignment = lazy(
 );
 
 /** The picture of each action, where they are pictures over their names. */
-const ACTION_ICONS: Partial<Record<DetailActionName, typeof PlayArrow>> = {
-    btnReplay: Replay,
-    btnInstantMix: Explore,
-    btnShuffle: Shuffle,
-    btnPlayTrailer: Theaters,
-    btnCancelTimer: Stop,
-    btnCancelSeriesTimer: Cancel,
-    btnDownload: Download,
-    btnRestoreResume: History,
-    btnIdentify: ImageSearch,
-    btnSplitVersions: CallSplit,
-    btnContentPacks: Widgets,
-    btnMoreCommands: MoreHoriz
+const ACTION_ICONS: Partial<Record<DetailActionName, IconName>> = {
+    btnReplay: 'replay',
+    btnInstantMix: 'explore',
+    btnShuffle: 'shuffle',
+    btnPlayTrailer: 'theaters',
+    btnCancelTimer: 'stop',
+    btnCancelSeriesTimer: 'cancel',
+    btnDownload: 'download',
+    btnRestoreResume: 'history',
+    btnIdentify: 'image_search',
+    btnSplitVersions: 'call_split',
+    btnContentPacks: 'widgets',
+    btnMoreCommands: 'more_horiz'
 };
 
 const TilesContext = createContext(false);
@@ -97,11 +83,11 @@ const ActionButton: FC<ActionButtonProps> = ({
     disabled,
     onClick
 }) => {
-    const Icon = ACTION_ICONS[name];
-    if (use(TilesContext) && Icon) {
+    const icon = ACTION_ICONS[name];
+    if (use(TilesContext) && icon) {
         return (
             <ActionTile
-                icon={<Icon />}
+                icon={<Icon name={icon} />}
                 label={shortLabel}
                 title={label}
                 aria-label={label}
@@ -124,7 +110,7 @@ const ActionButton: FC<ActionButtonProps> = ({
         >
             {name === 'btnPlay' && (
                 <span data-rf-slot='button-icon'>
-                    <PlayArrow />
+                    <Icon name='play_arrow' />
                 </span>
             )}
             {label}
@@ -338,7 +324,7 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
                 ) : null}
                 {hasWatchlist && isTiles && (
                     <ActionTile
-                        icon={inWatchlist ? <Bookmark /> : <BookmarkBorder />}
+                        icon={<Icon name='bookmark' filled={inWatchlist} />}
                         label={globalize.translate('Watchlist')}
                         aria-pressed={inWatchlist}
                         data-detail-action='btnWatchlist'

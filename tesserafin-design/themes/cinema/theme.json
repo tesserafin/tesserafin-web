@@ -42,6 +42,7 @@
             "family": "display",
             "letters": "capitals"
         },
+        "icon": { "shape": "sharp", "fill": "solid", "weight": "regular" },
         "avatar": { "shape": "pill" },
         "progress": { "ends": "square", "fill": "segments", "head": "none" },
         "motion": { "page": "dip", "part": "fade", "theme": "curtain" },

@@ -22,7 +22,6 @@ import {
     useActionData,
     useNavigation
 } from 'react-router-dom';
-import SearchIcon from '@mui/icons-material/Search';
 import InputAdornment from '@mui/material/InputAdornment';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -36,6 +35,7 @@ import { ActionData } from 'types/actionData';
 import { PasskeySettings } from 'apps/dashboard/features/settings/components/PasskeySettings';
 import { parseOriginList } from 'lib/passkeys/relyingParty';
 import { getHttpStatus } from 'utils/httpStatus';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
@@ -277,7 +277,7 @@ export const Component = () => {
                                                         showCachePathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )
@@ -303,7 +303,7 @@ export const Component = () => {
                                                         showMetadataPathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )

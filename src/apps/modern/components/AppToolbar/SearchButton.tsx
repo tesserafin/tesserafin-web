@@ -7,11 +7,11 @@ import {
     useNavigate,
     useSearchParams
 } from 'react-router-dom';
-import SearchIcon from '@mui/icons-material/Search';
 import HeaderActionButton from 'components/toolbar/HeaderActionButton';
 import HeaderSearch from 'components/toolbar/HeaderSearch';
 import { useItem } from 'hooks/useItem';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const getUrlParams = (
     searchParams: URLSearchParams,
@@ -83,7 +83,7 @@ const SearchButton: FC<{ labelled?: boolean; embedded?: boolean }> = ({
         <HeaderActionButton
             label={globalize.translate('Search')}
             labelled={labelled}
-            icon={<SearchIcon />}
+            icon={<Icon name='search' />}
             component={Link}
             disabled={isSearchPath}
             to={createSearchLink}

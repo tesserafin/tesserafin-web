@@ -36,6 +36,7 @@ import HomeHero from './HomeHero';
 import HomeSection from './HomeSection';
 
 import './HomeComposition.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type LibraryIconItem = ComponentProps<typeof LibraryIcon>['item'];
 
@@ -293,14 +294,7 @@ const HomeComposition: FC = () => {
                                                 label: globalize.translate(
                                                     'DismissContinueWatching'
                                                 ),
-                                                icon: (
-                                                    <span
-                                                        className='material-icons'
-                                                        aria-hidden
-                                                    >
-                                                        close
-                                                    </span>
-                                                ),
+                                                icon: <Icon name='close' />,
                                                 onClick: () => {
                                                     if (
                                                         !updatePersonalLibrary.isPending

@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import Snackbar, { SnackbarProps } from '@mui/material/Snackbar';
 import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const Toast = (props: SnackbarProps) => {
     const onCloseClick = useCallback(
@@ -13,7 +13,7 @@ const Toast = (props: SnackbarProps) => {
 
     const action = (
         <IconButton size='small' color='inherit' onClick={onCloseClick}>
-            <CloseIcon fontSize='small' />
+            <Icon name='close' size='small' />
         </IconButton>
     );
 

@@ -74,6 +74,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         family: 'inherit',
         letters: 'normal'
     },
+    icon: { shape: 'rounded', fill: 'solid', weight: 'regular' },
     avatar: { shape: 'pill' },
     progress: { ends: 'round', fill: 'solid', head: 'none' },
     motion: { page: 'slide', part: 'slide', artwork: 'carry', theme: 'fade' },
