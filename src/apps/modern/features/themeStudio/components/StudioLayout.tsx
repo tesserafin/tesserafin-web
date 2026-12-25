@@ -14,6 +14,7 @@ import { Tabs } from 'ui';
 import Button from 'ui/components/Button/Button';
 
 import { SECTIONS } from '../sections';
+import { t } from '../words';
 
 function reveal(node: HTMLElement) {
     node.focus({ preventScroll: true });
@@ -95,10 +96,10 @@ export function SettingsTitle({ section }: { section: string }) {
                 tabIndex={-1}
                 data-studio-settings={section}
             >
-                {SECTIONS.get(section)?.label}
+                {t(SECTIONS.get(section)?.label ?? '')}
             </Typography>
             {inspector?.selected === section && (
-                <Button onClick={inspector.back}>Back to preview</Button>
+                <Button onClick={inspector.back}>{t('Back to preview')}</Button>
             )}
         </Stack>
     );
@@ -112,11 +113,11 @@ export function StudioTabs() {
     const { part, show } = useInspector();
     return (
         <Tabs
-            aria-label='Parts of the theme'
+            aria-label={t('Parts of the theme')}
             className='rf-theme-studio__tabs'
             items={PART_IDS.map((id) => ({
                 id: tabId(id),
-                label: PARTS[id],
+                label: t(PARTS[id]),
                 panelId: panelId(id)
             }))}
             value={PART_IDS.indexOf(part)}

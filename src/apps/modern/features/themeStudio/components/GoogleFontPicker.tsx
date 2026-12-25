@@ -12,6 +12,7 @@ import {
     type GoogleFont,
     loadGoogleFonts
 } from '../googleFonts';
+import { t } from '../words';
 
 /** The list is about two thousand long; typing reaches the rest. */
 const filterOptions = createFilterOptions<GoogleFont>({ limit: 100 });
@@ -37,7 +38,7 @@ export const GoogleFontPicker: FC<{
             })
             .catch(() => {
                 if (mounted)
-                    onError('The list of Google Fonts could not be loaded.');
+                    onError(t('The list of Google Fonts could not be loaded.'));
             });
         return () => {
             mounted = false;
@@ -73,9 +74,9 @@ export const GoogleFontPicker: FC<{
     return (
         <Stack spacing={1} data-testid='theme-studio-google-fonts'>
             <Typography variant='body2' color='text.secondary'>
-                Or take one from Google Fonts. Downloading contacts Google,
-                which sees your IP address. The files are then kept in the
-                theme: using it never contacts Google.
+                {t(
+                    'Or take one from Google Fonts. Downloading contacts Google, which sees your IP address. The files are then kept in the theme: using it never contacts Google.'
+                )}
             </Typography>
             <Stack
                 direction='row'
@@ -94,14 +95,14 @@ export const GoogleFontPicker: FC<{
                     filterOptions={filterOptions}
                     sx={{ minWidth: '16rem' }}
                     renderInput={(params) => (
-                        <TextField {...params} label='Google font' />
+                        <TextField {...params} label={t('Google font')} />
                     )}
                 />
                 {font && (
                     <TextField
                         select
                         size='small'
-                        label='Weight and style'
+                        label={t('Weight and style')}
                         value={chosenFace}
                         onChange={(event) => setFace(event.target.value)}
                         sx={{ minWidth: '9rem' }}
@@ -117,14 +118,14 @@ export const GoogleFontPicker: FC<{
                     <TextField
                         select
                         size='small'
-                        label='Also cover'
+                        label={t('Also cover')}
                         value={chosenScript}
                         onChange={(event) => setScript(event.target.value)}
                         sx={{ minWidth: '9rem' }}
                     >
                         {scripts.map((value) => (
                             <MenuItem key={value} value={value}>
-                                {value === LATIN_ONLY ? 'Latin only' : value}
+                                {value === LATIN_ONLY ? t('Latin only') : value}
                             </MenuItem>
                         ))}
                     </TextField>
@@ -134,14 +135,14 @@ export const GoogleFontPicker: FC<{
                     disabled={busy || !font}
                     onClick={() => void download()}
                 >
-                    {busy ? 'Downloading…' : 'Download from Google'}
+                    {busy ? t('Downloading…') : t('Download from Google')}
                 </Button>
             </Stack>
             {font && (
                 <Typography variant='caption' color='text.secondary'>
-                    {`Licence: ${font.licence}.`}
+                    {t('Licence: {name}.', { name: font.licence })}
                     {font.hasCjk &&
-                        ' Its Chinese, Japanese or Korean characters are too large for a theme and are not downloaded.'}
+                        ` ${t('Its Chinese, Japanese or Korean characters are too large for a theme and are not downloaded.')}`}
                 </Typography>
             )}
         </Stack>

@@ -49,7 +49,7 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
     'effect.ambientSaturation': 'factor'
 };
 
-const GROUP_LABEL: Record<string, string> = {
+export const GROUP_LABEL: Record<string, string> = {
     'color.dark': 'Colour — dark',
     'color.light': 'Colour — light',
     'typography.display': 'Typography — titles',

@@ -18,6 +18,7 @@ import {
     TEXT_SLOT_IDS,
     TEXT_SLOTS
 } from 'themes/platform/textSlots';
+import { t } from '../words';
 
 const normalise = (locale: string) => locale.replace('_', '-').toLowerCase();
 
@@ -128,23 +129,27 @@ const TextSlotsEditorFields: FC<TextSlotsEditorProps> = ({
                     color: 'text.secondary'
                 }}
             >
-                The words of a few titles and labels, per language. Names of
-                films, libraries and people are data and never change here. A
-                text set for one language is never shown in another.
+                {t(
+                    'The words of a few titles and labels, per language. Names of films, libraries and people are data and never change here. A text set for one language is never shown in another.'
+                )}
             </Typography>
 
             <FormControl fullWidth size='small'>
-                <InputLabel id='text-slots-language'>Language</InputLabel>
+                <InputLabel id='text-slots-language'>
+                    {t('Language')}
+                </InputLabel>
                 <Select
                     labelId='text-slots-language'
-                    label='Language'
+                    label={t('Language')}
                     value={locale}
                     onChange={(event) => setLocale(String(event.target.value))}
                 >
                     {LOCALES.map((entry) => (
                         <MenuItem key={entry.id} value={entry.id}>
                             {entry.id}
-                            {entry.id === interfaceLocale ? ' (interface)' : ''}
+                            {entry.id === interfaceLocale
+                                ? ` (${t('interface')})`
+                                : ''}
                         </MenuItem>
                     ))}
                 </Select>
@@ -157,22 +162,28 @@ const TextSlotsEditorFields: FC<TextSlotsEditorProps> = ({
                 }}
             >
                 {languagesWithText.length
-                    ? `Texts set for: ${languagesWithText.join(', ')}. Other languages use the application's wording.`
-                    : "No text set yet: every language uses the application's wording."}
+                    ? t(
+                          "Texts set for: {languages}. Other languages use the application's wording.",
+                          { languages: languagesWithText.join(', ') }
+                      )
+                    : t(
+                          "No text set yet: every language uses the application's wording."
+                      )}
             </Typography>
 
             {locale !== interfaceLocale && (
                 <Alert severity='info' variant='outlined'>
-                    The preview shows the interface language ({interfaceLocale}
-                    ). Text written for {locale} appears to people using{' '}
-                    {locale}.
+                    {t(
+                        'The preview shows the interface language ({current}). Text written for {locale} appears to people using {locale}.',
+                        { current: interfaceLocale ?? '', locale }
+                    )}
                 </Alert>
             )}
 
             {PAGES.map((page) => (
                 <Stack key={page.id} spacing={1.5}>
                     <Typography variant='h4' component='h4'>
-                        {page.title}
+                        {t(page.title)}
                     </Typography>
                     {TEXT_SLOT_IDS.filter(
                         (slot) => TEXT_SLOTS[slot].page === page.id
@@ -233,10 +244,14 @@ const SlotField: FC<SlotFieldProps> = ({
         definition.variables
     );
     let source: string;
-    if (!dictionaries) source = 'Loading the application text…';
-    else if (own) source = `Application text: “${applicationText}”`;
+    if (!dictionaries) source = t('Loading the application text…');
+    else if (own)
+        source = t('Application text: “{text}”', { text: applicationText });
     else
-        source = `Application text: “${applicationText}”, in English: ${locale} has no translation for it.`;
+        source = t(
+            'Application text: “{text}”, in English: {locale} has no translation for it.',
+            { text: applicationText, locale }
+        );
 
     const error = value === undefined ? null : slotTemplateError(slot, value);
     const warning =
@@ -244,7 +259,9 @@ const SlotField: FC<SlotFieldProps> = ({
     const helper =
         error ??
         warning ??
-        (value === undefined ? source : `Set for ${locale}. ${source}`);
+        (value === undefined
+            ? source
+            : `${t('Set for {locale}.', { locale })} ${source}`);
 
     const insert = (name: string) => {
         const element = input.current;
@@ -261,7 +278,7 @@ const SlotField: FC<SlotFieldProps> = ({
                 inputRef={input}
                 size='small'
                 fullWidth
-                label={definition.context}
+                label={t(definition.context)}
                 value={value ?? ''}
                 placeholder={applicationText}
                 error={Boolean(error)}
@@ -283,16 +300,19 @@ const SlotField: FC<SlotFieldProps> = ({
                         variant='outlined'
                         onClick={() => insert(name)}
                     >
-                        Insert {`{${name}}`}
+                        {t('Insert {variable}', { variable: `{${name}}` })}
                     </Button>
                 ))}
                 <Button
                     size='small'
                     disabled={value === undefined}
                     onClick={() => onChange(undefined)}
-                    aria-label={`Reset “${definition.context}” for ${locale}`}
+                    aria-label={t('Reset “{text}” for {locale}', {
+                        text: t(definition.context),
+                        locale
+                    })}
                 >
-                    Reset
+                    {t('Reset')}
                 </Button>
             </Stack>
         </Stack>

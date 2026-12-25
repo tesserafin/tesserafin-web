@@ -4,6 +4,7 @@ import React, { useEffect, useEffectEvent, useState } from 'react';
 
 import { SECTIONS } from '../sections';
 import { useInspector } from './StudioLayout';
+import { t } from '../words';
 
 const slots = (...names: string[]) =>
     names.map((name) => `[data-rf-slot="${name}"]`).join(', ');
@@ -126,28 +127,29 @@ export function ComponentPicker({
                 aria-pressed={picking}
                 onClick={() => setPicking(!picking)}
             >
-                {picking ? 'Cancel selection' : 'Pick component'}
+                {picking ? t('Cancel selection') : t('Pick component')}
             </Button>
             <select
                 className='rf-theme-studio__jump'
                 data-rf-slot='field'
-                aria-label='Go to settings'
+                aria-label={t('Go to settings')}
                 value=''
                 onChange={(event) => open(event.target.value)}
             >
                 <option disabled value=''>
-                    Go to settings…
+                    {t('Go to settings…')}
                 </option>
                 {[...SECTIONS].map(([section, { label }]) => (
                     <option key={section} value={section}>
-                        {label}
+                        {t(label)}
                     </option>
                 ))}
             </select>
             {picking && (
                 <Typography role='status' variant='body2'>
-                    Select a component in the preview to edit its settings.
-                    Press Escape to cancel.
+                    {t(
+                        'Select a component in the preview to edit its settings. Press Escape to cancel.'
+                    )}
                 </Typography>
             )}
         </>

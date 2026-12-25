@@ -22,6 +22,7 @@ import {
 
 import type { FontUpload } from '../draftState';
 import { GoogleFontPicker } from './GoogleFontPicker';
+import { t } from '../words';
 
 const ROLE_LABELS: Record<ThemeAssetRole, string> = {
     logo: 'Logo',
@@ -44,7 +45,7 @@ async function readPicked(
 ): Promise<ThemePackageFile | string> {
     const picked = input.files?.[0];
     input.value = '';
-    if (!picked) return 'No file was picked.';
+    if (!picked) return t('No file was picked.');
     const checked = toPackageFile(
         path,
         new Uint8Array(await picked.arrayBuffer())
@@ -81,15 +82,16 @@ export const PackageEditor: FC<{
     return (
         <Stack spacing={2} data-testid='theme-studio-package'>
             <Typography variant='h6' component='h3'>
-                Images and fonts
+                {t('Images and fonts')}
             </Typography>
             <Typography variant='body2' color='text.secondary'>
-                PNG, JPEG, WebP or AVIF images up to{' '}
-                {PACKAGE_LIMITS.imageBytes / 1024 / 1024} MB, WOFF2 fonts up to{' '}
-                {PACKAGE_LIMITS.fontBytes / 1024} KB. They stay on this device
-                and travel inside an exported draft; the copy saved to your
-                account keeps neither. They never appear on sign-in, passkeys,
-                the dashboard or the Studio itself.
+                {t(
+                    'PNG, JPEG, WebP or AVIF images up to {images} MB, WOFF2 fonts up to {fonts} KB. They stay on this device and travel inside an exported draft; the copy saved to your account keeps neither. They never appear on sign-in, passkeys, the dashboard or the Studio itself.',
+                    {
+                        images: PACKAGE_LIMITS.imageBytes / 1024 / 1024,
+                        fonts: PACKAGE_LIMITS.fontBytes / 1024
+                    }
+                )}
             </Typography>
             {error && (
                 <Alert severity='error' onClose={() => setError(null)}>
@@ -108,21 +110,21 @@ export const PackageEditor: FC<{
                         data-testid={`theme-studio-asset-${role}`}
                     >
                         <Typography sx={{ minWidth: '12rem' }}>
-                            {ROLE_LABELS[role]}
+                            {t(ROLE_LABELS[role])}
                         </Typography>
                         <Typography
                             variant='body2'
                             color='text.secondary'
                             sx={{ flex: 1, fontFamily: 'monospace' }}
                         >
-                            {path ? `var(${assetProperty(role)})` : 'None'}
+                            {path ? `var(${assetProperty(role)})` : t('None')}
                         </Typography>
                         <Button
                             component='label'
                             size='small'
                             variant='outlined'
                         >
-                            {path ? 'Replace' : 'Choose'}
+                            {path ? t('Replace') : t('Choose')}
                             <input
                                 hidden
                                 type='file'
@@ -136,7 +138,9 @@ export const PackageEditor: FC<{
                                         return setError(file);
                                     if (!file.mime.startsWith('image/')) {
                                         return setError(
-                                            'This role takes an image, not a font.'
+                                            t(
+                                                'This role takes an image, not a font.'
+                                            )
                                         );
                                     }
                                     setError(null);
@@ -149,7 +153,7 @@ export const PackageEditor: FC<{
                                 size='small'
                                 onClick={() => onAsset(role, null)}
                             >
-                                Remove
+                                {t('Remove')}
                             </Button>
                         )}
                     </Stack>
@@ -157,12 +161,12 @@ export const PackageEditor: FC<{
             })}
 
             <Typography variant='subtitle1' component='h4'>
-                Fonts
+                {t('Fonts')}
             </Typography>
             <Typography variant='body2' color='text.secondary'>
-                Name a family here, then use that name in a typography token or
-                in the theme CSS. Keep a fallback after it: where the theme font
-                does not apply, the next family in the stack does.
+                {t(
+                    'Name a family here, then use that name in a typography token or in the theme CSS. Keep a fallback after it: where the theme font does not apply, the next family in the stack does.'
+                )}
             </Typography>
             {faces.map(({ font, index }) => (
                 <Stack
@@ -175,7 +179,7 @@ export const PackageEditor: FC<{
                         {describeFont(font)}
                     </Typography>
                     <Button size='small' onClick={() => onRemoveFont(index)}>
-                        Remove
+                        {t('Remove')}
                     </Button>
                 </Stack>
             ))}
@@ -188,12 +192,14 @@ export const PackageEditor: FC<{
                 >
                     <TextField
                         size='small'
-                        label='Family'
+                        label={t('Family')}
                         value={family}
                         error={family !== '' && !familyValid}
                         helperText={
                             family !== '' && !familyValid
-                                ? 'Letters, digits, spaces and hyphens, starting with a letter.'
+                                ? t(
+                                      'Letters, digits, spaces and hyphens, starting with a letter.'
+                                  )
                                 : ' '
                         }
                         onChange={(event) => setFamily(event.target.value)}
@@ -201,7 +207,7 @@ export const PackageEditor: FC<{
                     <TextField
                         select
                         size='small'
-                        label='Weight'
+                        label={t('Weight')}
                         sx={{ minWidth: '6rem' }}
                         value={weight}
                         onChange={(event) =>
@@ -217,22 +223,22 @@ export const PackageEditor: FC<{
                     <TextField
                         select
                         size='small'
-                        label='Style'
+                        label={t('Style')}
                         sx={{ minWidth: '7rem' }}
                         value={style}
                         onChange={(event) =>
                             setStyle(event.target.value as 'normal' | 'italic')
                         }
                     >
-                        <MenuItem value='normal'>Normal</MenuItem>
-                        <MenuItem value='italic'>Italic</MenuItem>
+                        <MenuItem value='normal'>{t('Normal')}</MenuItem>
+                        <MenuItem value='italic'>{t('Italic')}</MenuItem>
                     </TextField>
                     <Button
                         component='label'
                         variant='outlined'
                         disabled={!familyValid}
                     >
-                        Add WOFF2
+                        {t('Add WOFF2')}
                         <input
                             hidden
                             type='file'
@@ -246,7 +252,7 @@ export const PackageEditor: FC<{
                                     return setError(file);
                                 if (file.mime !== 'font/woff2') {
                                     return setError(
-                                        'A font must be a WOFF2 file.'
+                                        t('A font must be a WOFF2 file.')
                                     );
                                 }
                                 setError(null);

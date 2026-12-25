@@ -449,7 +449,7 @@ export const VOCABULARY = group('Presentation', {
             active: 'A line, filled when it is on'
         }),
         weight: choice('Weight', {
-            light: 'Light',
+            light: 'Fine',
             regular: 'Regular',
             bold: 'Bold'
         })

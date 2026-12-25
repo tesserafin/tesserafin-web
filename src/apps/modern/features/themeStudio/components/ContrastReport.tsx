@@ -1,6 +1,7 @@
 import React from 'react';
 import { measurePalette } from '../../../../../../tesserafin-design/scripts/contrast.mjs';
 import type { TesserafinTokens } from 'ui/tokens/types';
+import { t } from '../words';
 
 export function ContrastReport({
     colors
@@ -14,14 +15,22 @@ export function ContrastReport({
             <details className='rf-theme-studio__contrast'>
                 <summary>
                     {failed.length
-                        ? `${failed.length} contrast checks need attention`
-                        : `All ${pairs.length} palette contrast checks pass`}
+                        ? t('{count} contrast checks need attention', {
+                              count: failed.length
+                          })
+                        : t('All {count} palette contrast checks pass', {
+                              count: pairs.length
+                          })}
                 </summary>
                 <ul>
                     {pairs.map((pair) => (
                         <li key={pair.pair}>
-                            {pair.passes ? 'Pass' : 'Review'} · {pair.pair} ·{' '}
-                            {pair.ratio} : 1 (minimum {pair.min} : 1)
+                            {pair.passes ? t('Pass') : t('Review')} ·{' '}
+                            {pair.pair} ·{' '}
+                            {t('{ratio} : 1 (minimum {min} : 1)', {
+                                ratio: pair.ratio,
+                                min: pair.min
+                            })}
                         </li>
                     ))}
                 </ul>
@@ -30,7 +39,9 @@ export function ContrastReport({
     } catch {
         return (
             <span>
-                Contrast unavailable until the palette contains valid colours.
+                {t(
+                    'Contrast unavailable until the palette contains valid colours.'
+                )}
             </span>
         );
     }

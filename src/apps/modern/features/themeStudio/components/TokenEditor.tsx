@@ -13,6 +13,7 @@ import {
 import type { TesserafinTokens } from 'ui/tokens/types';
 
 import { toTokenFields, type TokenField } from '../tokenModel';
+import { t } from '../words';
 
 export interface TokenEditorProps {
     tokens: TesserafinTokens;
@@ -69,9 +70,9 @@ export const TokenEditor: FC<TokenEditorProps> = ({
                     >
                         <AccordionSummary>
                             <Typography component='span'>
-                                {group}
+                                {t(group)}
                                 {invalidCount > 0 &&
-                                    ` — ${invalidCount} invalid`}
+                                    ` — ${t('{count} invalid', { count: invalidCount })}`}
                             </Typography>
                         </AccordionSummary>
                         <AccordionDetails>
@@ -148,7 +149,9 @@ export const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
             {field.kind === 'color' && (
                 <input
                     type='color'
-                    aria-label={`${field.label} colour picker`}
+                    aria-label={t('{name} colour picker', {
+                        name: field.label
+                    })}
                     // It only knows #rrggbb. How much one sees through a colour stays as it is.
                     value={toHex(String(field.value))}
                     onChange={({ target }) =>

@@ -40,6 +40,7 @@ import { WebSourceEditor } from './WebSourceEditor';
 import { useProtectedSurface } from 'themes/platform/protectedSurface';
 
 import './ThemeStudio.scss';
+import { t } from '../words';
 
 const HOME: readonly StudioScreen[] = [{ label: 'Home', path: '/home' }];
 
@@ -68,7 +69,7 @@ export const ThemeStudio: FC<{
     const [mode, setMode] = useState<'light' | 'dark'>('dark');
     const [reducedMotion, setReducedMotion] = useState(false);
     const [reducedTransparency, setReducedTransparency] = useState(false);
-    const [newName, setNewName] = useState('My theme');
+    const [newName, setNewName] = useState(t('My theme'));
 
     const [copies, setCopies] = useState(savedCopies);
     const [copyError, setCopyError] = useState(false);
@@ -163,16 +164,17 @@ export const ThemeStudio: FC<{
         <>
             {copyError && (
                 <Alert severity='warning'>
-                    The saved copies could not be updated. Check browser storage
-                    or export your draft.
+                    {t(
+                        'The saved copies could not be updated. Check browser storage or export your draft.'
+                    )}
                 </Alert>
             )}
 
             {state.persistenceFailed && (
                 <Alert severity='warning'>
-                    This draft cannot be saved locally — browser storage is full
-                    or unavailable. Editing still works, but the draft will be
-                    lost on reload. Export it to keep it.
+                    {t(
+                        'This draft cannot be saved locally — browser storage is full or unavailable. Editing still works, but the draft will be lost on reload. Export it to keep it.'
+                    )}
                 </Alert>
             )}
 
@@ -181,7 +183,7 @@ export const ThemeStudio: FC<{
                     severity='error'
                     data-testid='theme-studio-import-errors'
                 >
-                    <AlertTitle>That file was not imported</AlertTitle>
+                    <AlertTitle>{t('That file was not imported')}</AlertTitle>
                     <ul>
                         {state.importIssues.map((issue) => (
                             <li
@@ -191,7 +193,7 @@ export const ThemeStudio: FC<{
                             </li>
                         ))}
                     </ul>
-                    Your current draft is untouched.
+                    {t('Your current draft is untouched.')}
                 </Alert>
             )}
         </>
@@ -201,15 +203,16 @@ export const ThemeStudio: FC<{
         <Stack spacing={3} className='rf-theme-studio'>
             {!state.draft && (
                 <Stack spacing={1}>
-                    <Typography variant='h2'>Theme Studio</Typography>
+                    <Typography variant='h2'>{t('Theme Studio')}</Typography>
                     <Typography
                         variant='body2'
                         sx={{
                             color: 'text.secondary'
                         }}
                     >
-                        Start with a built-in theme. Edit offline, apply changes
-                        in this browser or publish a snapshot to your account.
+                        {t(
+                            'Start with a built-in theme. Edit offline, apply changes in this browser or publish a snapshot to your account.'
+                        )}
                     </Typography>
                 </Stack>
             )}
@@ -219,7 +222,9 @@ export const ThemeStudio: FC<{
                 <Stack spacing={2} className='rf-theme-studio__start'>
                     {copies.length > 0 && (
                         <>
-                            <Typography variant='h3'>Saved copies</Typography>
+                            <Typography variant='h3'>
+                                {t('Saved copies')}
+                            </Typography>
                             {copies.map(({ key, draft, savedAt }) => (
                                 <Stack
                                     key={key}
@@ -243,7 +248,9 @@ export const ThemeStudio: FC<{
                                             )
                                         }
                                     >
-                                        Open {draft.manifest.name}
+                                        {t('Open {name}', {
+                                            name: draft.manifest.name
+                                        })}
                                     </Button>
                                     <Typography variant='body2'>
                                         {draft.basedOn.name} ·{' '}
@@ -254,7 +261,7 @@ export const ThemeStudio: FC<{
                                         onClick={() => {
                                             if (
                                                 !window.confirm(
-                                                    'Delete this saved copy?'
+                                                    t('Delete this saved copy?')
                                                 )
                                             )
                                                 return;
@@ -262,15 +269,17 @@ export const ThemeStudio: FC<{
                                             setCopies(savedCopies());
                                         }}
                                     >
-                                        Delete copy
+                                        {t('Delete copy')}
                                     </Button>
                                 </Stack>
                             ))}
                         </>
                     )}
-                    <Typography variant='h3'>Start a new theme</Typography>
+                    <Typography variant='h3'>
+                        {t('Start a new theme')}
+                    </Typography>
                     <TextField
-                        label='Theme name'
+                        label={t('Theme name')}
                         size='small'
                         value={newName}
                         onChange={(event) => setNewName(event.target.value)}
@@ -279,16 +288,16 @@ export const ThemeStudio: FC<{
                         variant='body2'
                         sx={{ color: 'text.secondary' }}
                     >
-                        The official theme is copied, never modified.
+                        {t('The official theme is copied, never modified.')}
                     </Typography>
                     <div className='rf-theme-cards'>
                         {sources.map(({ id, name }) => (
                             <ThemeCard
                                 key={id}
-                                name={`Copy ${name}`}
+                                name={t('Copy {name}', { name })}
                                 theme={officialTheme(id)}
                                 onChoose={() =>
-                                    start(id, newName, 'Local author')
+                                    start(id, newName, t('Local author'))
                                 }
                             />
                         ))}
@@ -298,7 +307,7 @@ export const ThemeStudio: FC<{
                         sx={{ alignSelf: 'start' }}
                         onClick={() => fileInput.current?.click()}
                     >
-                        Import a draft
+                        {t('Import a draft')}
                     </Button>
                 </Stack>
             ) : (
@@ -309,7 +318,7 @@ export const ThemeStudio: FC<{
                             data-rf-slot='button'
                             data-rf-button='quiet'
                         >
-                            Close
+                            {t('Close')}
                         </Link>
                         <strong className='rf-theme-studio__name'>
                             {state.draft.manifest.name}
@@ -319,27 +328,30 @@ export const ThemeStudio: FC<{
                             onClick={() => dispatch({ type: 'undo' })}
                             disabled={!state.canUndo}
                         >
-                            Undo
+                            {t('Undo')}
                         </Button>
                         <Button
                             variant='outlined'
                             onClick={() => dispatch({ type: 'redo' })}
                             disabled={!state.canRedo}
                         >
-                            Redo
+                            {t('Redo')}
                         </Button>
                         <SelectField
                             name='studio-mode'
-                            label='Mode'
+                            label={t('Mode')}
                             value={mode}
-                            options={MODES}
+                            options={MODES.map(({ value, label }) => ({
+                                value,
+                                label: t(label)
+                            }))}
                             onChange={(value) =>
                                 setMode(value as 'light' | 'dark')
                             }
                         />
                         {applied && (
                             <Button variant='outlined' onClick={stopApplying}>
-                                Stop using this theme
+                                {t('Stop using this theme')}
                             </Button>
                         )}
                         <Button
@@ -348,13 +360,13 @@ export const ThemeStudio: FC<{
                             disabled={state.issues.length > 0}
                             data-testid='theme-studio-apply'
                         >
-                            Apply to Tesserafin
+                            {t('Apply to Tesserafin')}
                         </Button>
                     </div>
 
                     <section
                         className='rf-theme-studio__editor'
-                        aria-label='Theme editor'
+                        aria-label={t('Theme editor')}
                     >
                         <StudioTabs />
                         {alerts}
@@ -364,9 +376,12 @@ export const ThemeStudio: FC<{
                                 data-testid='theme-studio-validation'
                             >
                                 <AlertTitle>
-                                    {state.issues.length} value
-                                    {state.issues.length === 1 ? '' : 's'}{' '}
-                                    cannot be applied yet
+                                    {state.issues.length === 1
+                                        ? t('1 value cannot be applied yet')
+                                        : t(
+                                              '{count} values cannot be applied yet',
+                                              { count: state.issues.length }
+                                          )}
                                 </AlertTitle>
                                 <ul>
                                     {state.issues.slice(0, 8).map((issue) => (
@@ -423,7 +438,7 @@ export const ThemeStudio: FC<{
                                 onChange={onPresentation}
                             />
                             <Typography variant='h3' component='h3'>
-                                Texts
+                                {t('Texts')}
                             </Typography>
                             <TextSlotsEditor
                                 slots={state.draft.manifest.text?.slots}
@@ -455,13 +470,16 @@ export const ThemeStudio: FC<{
                                 variant='body2'
                                 sx={{ color: 'text.secondary' }}
                             >
-                                Based on {state.draft.basedOn.name}{' '}
-                                {state.draft.basedOn.version} · id{' '}
-                                <code>{state.draft.manifest.id}</code>
+                                {t('Based on {name}', {
+                                    name: `${state.draft.basedOn.name} ${state.draft.basedOn.version}`
+                                })}{' '}
+                                · id <code>{state.draft.manifest.id}</code>
                                 <br />
                                 {applied
-                                    ? 'This device shows the theme you applied.'
-                                    : 'This device follows your settings.'}
+                                    ? t(
+                                          'This device shows the theme you applied.'
+                                      )
+                                    : t('This device follows your settings.')}
                             </Typography>
                             <Button
                                 variant='outlined'
@@ -479,34 +497,33 @@ export const ThemeStudio: FC<{
                                     discard();
                                 }}
                             >
-                                Save a copy and close
+                                {t('Save a copy and close')}
                             </Button>
                             <Button variant='outlined' onClick={handleExport}>
-                                Export
+                                {t('Export')}
                             </Button>
                             <Button
                                 variant='outlined'
                                 onClick={() => fileInput.current?.click()}
                             >
-                                Import
+                                {t('Import')}
                             </Button>
                             <Button
                                 variant='outlined'
                                 onClick={() => dispatch({ type: 'reset' })}
                                 disabled={!state.dirty}
                             >
-                                Reset
+                                {t('Reset')}
                             </Button>
                             <Button color='error' onClick={discard}>
-                                Discard draft
+                                {t('Discard draft')}
                             </Button>
                             {onPublish && (
                                 <>
                                     <Typography variant='body2'>
-                                        Share this theme’s colours, text and
-                                        page layouts with your account. Device
-                                        overrides still take priority. Other
-                                        drafts stay here.
+                                        {t(
+                                            'Share this theme’s colours, text and page layouts with your account. Device overrides still take priority. Other drafts stay here.'
+                                        )}
                                     </Typography>
                                     <Button
                                         variant='outlined'
@@ -516,7 +533,7 @@ export const ThemeStudio: FC<{
                                         }
                                         onClick={publish}
                                     >
-                                        Publish to my account
+                                        {t('Publish to my account')}
                                     </Button>
                                     {publication === 'done' && (
                                         <Alert
@@ -525,13 +542,14 @@ export const ThemeStudio: FC<{
                                                 setPublication(undefined)
                                             }
                                         >
-                                            Account theme saved.
+                                            {t('Account theme saved.')}
                                         </Alert>
                                     )}
                                     {publication === 'failed' && (
                                         <Alert severity='error'>
-                                            Could not publish this theme. Check
-                                            your connection and theme package.
+                                            {t(
+                                                'Could not publish this theme. Check your connection and theme package.'
+                                            )}
                                         </Alert>
                                     )}
                                 </>
@@ -541,7 +559,7 @@ export const ThemeStudio: FC<{
 
                     <section
                         className='rf-theme-studio__preview'
-                        aria-label='Theme preview'
+                        aria-label={t('Theme preview')}
                     >
                         <LivePreview
                             draft={state.draft}
@@ -563,7 +581,7 @@ export const ThemeStudio: FC<{
                                         }
                                     />
                                 }
-                                label='Reduced motion'
+                                label={t('Reduced motion')}
                             />
                             <FormControlLabel
                                 control={
@@ -576,7 +594,7 @@ export const ThemeStudio: FC<{
                                         }
                                     />
                                 }
-                                label='Reduced transparency'
+                                label={t('Reduced transparency')}
                             />
                         </div>
                     </section>

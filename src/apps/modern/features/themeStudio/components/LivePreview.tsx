@@ -14,6 +14,7 @@ import { SelectField } from 'ui/components/Field/SelectField';
 import type { ThemeDraft } from '../draftFormat';
 import { withoutTransparency } from '../previewTokens';
 import { ComponentPicker } from './ComponentPicker';
+import { t } from '../words';
 
 /** Somewhere in the application. */
 export interface StudioScreen {
@@ -28,11 +29,6 @@ const DEVICES = {
     tv: { label: 'Television', width: 1920, height: 1080 }
 };
 type Device = keyof typeof DEVICES;
-
-const DEVICE_OPTIONS = Object.entries(DEVICES).map(([value, { label }]) => ({
-    value,
-    label
-}));
 
 interface LivePreviewProps {
     draft: ThemeDraft;
@@ -125,9 +121,11 @@ export const LivePreview: FC<LivePreviewProps> = ({
             <div className='rf-theme-studio__stage-bar'>
                 <SelectField
                     name='studio-device'
-                    label='Screen'
+                    label={t('Screen')}
                     value={device}
-                    options={DEVICE_OPTIONS}
+                    options={Object.entries(DEVICES).map(
+                        ([value, { label }]) => ({ value, label: t(label) })
+                    )}
                     onChange={(value) => {
                         setPage(undefined);
                         setDevice(value as Device);
@@ -135,11 +133,11 @@ export const LivePreview: FC<LivePreviewProps> = ({
                 />
                 <SelectField
                     name='studio-page'
-                    label='Page'
+                    label={t('Page')}
                     // Where one is, only the frame knows: this only goes somewhere.
                     value=''
                     options={[
-                        { value: '', label: 'Go to…' },
+                        { value: '', label: t('Go to…') },
                         ...screens.map((screen) => ({
                             value: screen.path,
                             label: screen.label
@@ -154,7 +152,7 @@ export const LivePreview: FC<LivePreviewProps> = ({
                 <iframe
                     key={device}
                     ref={frame}
-                    title='Theme preview'
+                    title={t('Theme preview')}
                     data-testid='theme-studio-preview'
                     data-rf-studio={device}
                     // A browser refuses a page inside itself, unless its address says something else.
