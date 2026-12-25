@@ -303,6 +303,19 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    link: group(
+        'Links',
+        {
+            line: choice('In a text, a link is', {
+                hover: 'Underlined under the pointer',
+                always: 'Underlined',
+                dotted: 'Underlined with dots',
+                marker: 'Marked, as with a pen'
+            })
+        },
+        'Those of the facts, the summaries and the texts of the settings.'
+    ),
+
     focus: group(
         'Where the keyboard is',
         {

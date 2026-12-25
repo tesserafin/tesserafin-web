@@ -53,6 +53,7 @@
             "thumb": "round",
             "fill": "stripes"
         },
+        "link": { "line": "marker" },
         "focus": { "style": "double", "place": "apart" },
         "list": {
             "rows": "striped",

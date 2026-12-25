@@ -36,16 +36,11 @@
 }
 
 .button-link {
-    background: transparent;
-    color: var(--rf-color-primary);
+    background-color: transparent;
     cursor: pointer;
     margin: 0;
     padding: 0;
     vertical-align: initial;
-}
-
-.button-link:hover {
-    text-decoration: underline;
 }
 
 .emby-button:where(:not([data-rf-slot])) > .material-icons {

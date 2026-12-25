@@ -46,6 +46,7 @@
             "thumb": "round",
             "fill": "solid"
         },
+        "link": { "line": "hover" },
         "focus": { "style": "ring", "place": "apart" },
         "list": {
             "rows": "plain",

@@ -1,0 +1,46 @@
+/*
+ * A link in a text: whichever says nothing else of itself, and the older `.button-link`. A theme
+ * chooses with `presentation.link`, or sets:
+ *
+ *   --rf-link-color, --rf-link-line, --rf-link-line-hover   the words, and the line below them
+ *   --rf-link-mark, --rf-link-mark-hover                    an image behind them
+ */
+:where([data-rf-link-line='always']) {
+    --rf-link-line: underline 1px;
+    --rf-link-line-hover: underline 2px;
+}
+
+:where([data-rf-link-line='dotted']) {
+    --rf-link-line: underline dotted 2px;
+    --rf-link-line-hover: underline 2px;
+}
+
+:where([data-rf-link-line='marker']) {
+    --rf-link-line: none;
+    --rf-link-line-hover: none;
+    --rf-link-mark: linear-gradient(transparent 62%, color-mix(in srgb, var(--rf-color-primary) 28%, transparent) 62%);
+    --rf-link-mark-hover: linear-gradient(transparent 10%, color-mix(in srgb, var(--rf-color-primary) 28%, transparent) 10%);
+}
+
+@mixin link {
+    color: var(--rf-link-color, var(--rf-color-primary));
+    text-decoration: var(--rf-link-line, none);
+    text-underline-offset: 0.2em;
+    background-image: var(--rf-link-mark, none);
+
+    &:hover {
+        text-decoration: var(--rf-link-line-hover, underline);
+        background-image: var(--rf-link-mark-hover, none);
+    }
+}
+
+@layer base {
+    a[href]:not([class], [data-rf-slot]) {
+        @include link;
+    }
+}
+
+.button-link,
+.MuiLink-root {
+    @include link;
+}
