@@ -48,6 +48,11 @@
             "enter": "unfold",
             "items": "ruled"
         },
+        "message": {
+            "place": "bottom",
+            "style": "overlay",
+            "tooltip": "inverse"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

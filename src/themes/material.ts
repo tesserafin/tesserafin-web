@@ -110,7 +110,6 @@ const palette = {
     LinearProgress: perRole('Bg', (token) => mix(token, 30)),
     Skeleton: { bg: mix('text', 12) },
     Slider: perRole('Track', (token) => mix(token, 35)),
-    SnackbarContent: { bg: color('text'), color: color('background') },
     SpeedDialAction: { fabHoverBg: color('surface-variant') },
     StepConnector: { border: color('divider') },
     StepContent: { border: color('divider') },
@@ -121,8 +120,7 @@ const palette = {
             mix(token, 50, color('background'))
         )
     },
-    TableCell: { border: color('divider') },
-    Tooltip: { bg: color('text') }
+    TableCell: { border: color('divider') }
 };
 
 /** A shade on raised paper would grey the theme's own colour. */
@@ -228,6 +226,7 @@ export const MATERIAL_THEME = createTheme({
                 slotProps: { input: { 'data-rf-slot': 'radio' } }
             }
         },
+        MuiSnackbarContent: { defaultProps: { 'data-rf-slot': 'toast' } },
         MuiSwitch: {
             defaultProps: {
                 slotProps: { input: { 'data-rf-slot': 'switch' } }
@@ -235,7 +234,9 @@ export const MATERIAL_THEME = createTheme({
         },
         MuiTextField: { defaultProps: { variant: 'filled' } },
         MuiTooltip: {
-            styleOverrides: { tooltip: { color: color('background') } }
+            defaultProps: {
+                slotProps: { tooltip: { 'data-rf-slot': 'tooltip' } }
+            }
         }
     }
 });

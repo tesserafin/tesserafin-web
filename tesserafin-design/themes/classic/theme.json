@@ -47,6 +47,11 @@
             "enter": "grow",
             "items": "rounded"
         },
+        "message": {
+            "place": "corner",
+            "style": "inverse",
+            "tooltip": "inverse"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",

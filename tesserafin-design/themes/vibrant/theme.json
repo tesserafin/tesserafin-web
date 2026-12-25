@@ -54,6 +54,11 @@
             "enter": "grow",
             "items": "rounded"
         },
+        "message": {
+            "place": "top",
+            "style": "tone",
+            "tooltip": "inverse"
+        },
         "mediaCard": {
             "shape": "ogee",
             "imageAspect": "poster",

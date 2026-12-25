@@ -333,6 +333,23 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    message: group('Messages', {
+        place: choice('They appear', {
+            corner: 'In the lower corner',
+            bottom: 'At the bottom, in the middle',
+            top: 'At the top, in the middle'
+        }),
+        style: choice('Material', {
+            inverse: 'The opposite of the page',
+            tone: 'The main colour',
+            overlay: 'That of the menus'
+        }),
+        tooltip: choice('What a control says of itself', {
+            inverse: 'The opposite of the page',
+            overlay: 'The material of the menus'
+        })
+    }),
+
     mediaCard: group(
         'Media cards',
         {

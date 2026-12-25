@@ -91,6 +91,8 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'switch',
     'tab',
     'tabs',
+    'toast',
+    'tooltip',
     'veil'
 ]);
 
