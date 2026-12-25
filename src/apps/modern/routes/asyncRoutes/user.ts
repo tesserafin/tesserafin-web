@@ -47,7 +47,11 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
         page: 'user/themeStudio',
         type: AppType.Modern
     },
-    { path: 'mypreferencesmenu', page: 'user/settings' },
+    {
+        path: 'mypreferencesmenu',
+        page: 'user/settings',
+        type: AppType.Modern
+    },
     // Passkeys (RFC-0012 §5.2), linked from the user menu.
     {
         path: 'mypreferencespasskeys',

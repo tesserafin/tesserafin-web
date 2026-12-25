@@ -23,7 +23,11 @@
             "hover": "lift",
             "press": "shrink"
         },
-        "field": { "style": "framed", "shape": "rounded", "label": "above" },
+        "field": {
+            "style": "framed",
+            "shape": "rounded",
+            "label": "above"
+        },
         "toggle": {
             "settings": "boxes",
             "shape": "rounded",
@@ -36,19 +40,40 @@
             "family": "inherit",
             "letters": "normal"
         },
-        "icon": { "shape": "rounded", "fill": "solid", "weight": "regular" },
-        "avatar": { "shape": "pill" },
-        "progress": { "ends": "round", "fill": "solid", "head": "none" },
-        "motion": { "page": "slide", "part": "slide", "theme": "fade" },
-        "loading": { "style": "ring" },
+        "icon": {
+            "shape": "rounded",
+            "fill": "solid",
+            "weight": "regular"
+        },
+        "avatar": {
+            "shape": "pill"
+        },
+        "progress": {
+            "ends": "round",
+            "fill": "solid",
+            "head": "none"
+        },
+        "motion": {
+            "page": "slide",
+            "part": "slide",
+            "theme": "fade"
+        },
+        "loading": {
+            "style": "ring"
+        },
         "slider": {
             "track": "medium",
             "ends": "round",
             "thumb": "round",
             "fill": "solid"
         },
-        "link": { "line": "hover" },
-        "focus": { "style": "ring", "place": "apart" },
+        "link": {
+            "line": "hover"
+        },
+        "focus": {
+            "style": "ring",
+            "place": "apart"
+        },
         "list": {
             "rows": "plain",
             "density": "comfortable",
@@ -96,7 +121,9 @@
             "shape": "soft",
             "group": "band"
         },
-        "title": { "page": "large" },
+        "title": {
+            "page": "large"
+        },
         "tabs": {
             "mark": "line",
             "group": "edge"
@@ -110,7 +137,10 @@
                     "latestMedia",
                     "libraries"
                 ],
-                "featured": { "words": "beside", "height": "low" },
+                "featured": {
+                    "words": "beside",
+                    "height": "low"
+                },
                 "shelfDensity": "compact"
             },
             "library": {
@@ -137,6 +167,9 @@
                     "chapters",
                     "related"
                 ]
+            },
+            "settings": {
+                "layout": "tiles"
             }
         }
     },

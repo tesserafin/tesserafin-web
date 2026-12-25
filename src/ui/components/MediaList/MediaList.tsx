@@ -2,10 +2,12 @@ import React, { type FC, type ReactNode } from 'react';
 
 import { Badge } from '../Badge/Badge';
 import { Progress } from '../Progress/Progress';
-import { Icon } from 'ui/components/Icon/Icon';
+import { Icon, type IconName } from 'ui/components/Icon/Icon';
 
 export interface MediaRowProps {
     title: string;
+    /** A sign, where there is no place to say. */
+    icon?: IconName;
     /** Its place in the album or the season. */
     number?: number;
     subtitle?: string;
@@ -34,6 +36,7 @@ export interface MediaRowProps {
 /** One line of a `MediaList`. The whole of it answers, its own controls aside. */
 export const MediaRow: FC<MediaRowProps> = ({
     title,
+    icon,
     number,
     subtitle,
     text,
@@ -62,16 +65,18 @@ export const MediaRow: FC<MediaRowProps> = ({
                 data-rf-slot='media-row-number'
                 aria-hidden
             >
-                {current ? (
+                {icon && <Icon name={icon} />}
+                {current && (
                     <span className='rf-media-row__bars'>
                         <i />
                         <i />
                         <i />
                     </span>
-                ) : (
+                )}
+                {!current && !icon && (
                     <span className='rf-media-row__number'>{number}</span>
                 )}
-                {!href && (
+                {!href && !icon && (
                     <Icon name='play_arrow' className='rf-media-row__play' />
                 )}
             </span>

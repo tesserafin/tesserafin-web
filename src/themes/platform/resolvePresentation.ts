@@ -181,6 +181,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
                 'related'
             ]
         },
+        settings: { layout: 'list' },
         login: {
             layout: 'centered',
             users: 'cards'

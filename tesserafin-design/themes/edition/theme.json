@@ -23,8 +23,15 @@
             "press": "none",
             "family": "display"
         },
-        "iconButton": { "shape": "square", "fill": "none" },
-        "field": { "style": "underlined", "shape": "square", "label": "above" },
+        "iconButton": {
+            "shape": "square",
+            "fill": "none"
+        },
+        "field": {
+            "style": "underlined",
+            "shape": "square",
+            "label": "above"
+        },
         "toggle": {
             "settings": "boxes",
             "shape": "square",
@@ -37,24 +44,41 @@
             "family": "inherit",
             "letters": "smallCapitals"
         },
-        "icon": { "shape": "sharp", "fill": "line", "weight": "light" },
-        "avatar": { "shape": "square" },
-        "progress": { "ends": "square", "fill": "solid", "head": "tick" },
+        "icon": {
+            "shape": "sharp",
+            "fill": "line",
+            "weight": "light"
+        },
+        "avatar": {
+            "shape": "square"
+        },
+        "progress": {
+            "ends": "square",
+            "fill": "solid",
+            "head": "tick"
+        },
         "motion": {
             "page": "turn",
             "part": "wipe",
             "artwork": "still",
             "theme": "sweep"
         },
-        "loading": { "style": "line" },
+        "loading": {
+            "style": "line"
+        },
         "slider": {
             "track": "thin",
             "ends": "square",
             "thumb": "square",
             "fill": "solid"
         },
-        "link": { "line": "always" },
-        "focus": { "style": "ring", "place": "touching" },
+        "link": {
+            "line": "always"
+        },
+        "focus": {
+            "style": "ring",
+            "place": "touching"
+        },
         "list": {
             "rows": "ruled",
             "density": "spacious",
@@ -162,6 +186,9 @@
                     "chapters",
                     "related"
                 ]
+            },
+            "settings": {
+                "layout": "list"
             }
         },
         "header": {
