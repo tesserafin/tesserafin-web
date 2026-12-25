@@ -510,8 +510,43 @@ export class UserSettings {
         await this.showThemes();
     }
 
-    async saveThemes(account, local) {
-        await this.themes.saveForm(account, local);
+    /** Gives an official theme to this device, or to the account. */
+    chooseTheme(choice, here) {
+        if (here) {
+            this.themes.local = choice;
+            return this.showThemes();
+        }
+        return this.showWhile({ account: choice }, this.themes.choose(choice));
+    }
+
+    /** Gives the account the theme from the Theme Studio it had before an official one. */
+    takeBackTheme() {
+        const { account, studio, aside } = this.themes;
+        return this.showWhile(
+            { account, studio: studio || aside },
+            this.themes.takeBack()
+        );
+    }
+
+    /** Shows a choice for the account at once, or what it had if the server does not take it. */
+    async showWhile(chosen, written) {
+        const turn = {};
+        this.lastTurn = turn;
+        if (this === currentSettings)
+            void showChosenThemes({
+                ...chosen,
+                dashboard: this.dashboardTheme()
+            });
+        try {
+            await written;
+            this.themes.local = '';
+        } finally {
+            if (turn === this.lastTurn) await this.showThemes();
+        }
+    }
+
+    async chooseDashboardTheme(choice) {
+        this.dashboardTheme(choice);
         await this.showThemes();
     }
 

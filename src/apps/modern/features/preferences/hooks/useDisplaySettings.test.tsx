@@ -61,7 +61,6 @@ describe('useDisplaySettings', () => {
 
     it('loads the settings once', () => {
         expect(seen.at(-1)?.loading).toBe(false);
-        expect(seen.at(-1)?.displaySettings?.theme).toBe('official.classic');
         expect(mocks.setUserInfo).toHaveBeenCalledTimes(1);
     });
 

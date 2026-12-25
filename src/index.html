@@ -20,9 +20,13 @@
         // The last theme shown on this device, before anything is painted: src/themes/shownTheme.ts
         // keeps it. Without one, the page opens in the default theme, named above.
         try {
-            const { id, mode, background, css = '' } = JSON.parse(
+            const { auto, css = '', id, ...last } = JSON.parse(
                 localStorage.getItem('tesserafin.theme')
             );
+            const light = matchMedia('(prefers-color-scheme: light)').matches;
+            const device = light ? 'light' : 'dark';
+            const mode = auto ? device : last.mode;
+            const background = auto ? auto[mode] : last.background;
             document.documentElement.dataset.rfTheme = id;
             document.documentElement.dataset.rfMode = mode;
             document.querySelector('meta[name="theme-color"]').content = background;

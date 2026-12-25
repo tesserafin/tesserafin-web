@@ -127,7 +127,10 @@ export interface ThemeManifest {
 export type ThemeSummary = Pick<
     ThemeManifest,
     'id' | 'name' | 'modes' | 'presentation' | 'text'
->;
+> & {
+    /** The colour of its pages, in each of its modes. */
+    backgrounds: Readonly<Partial<Record<ThemeMode, string>>>;
+};
 
 /** A theme ready to be on the page, whoever made it. */
 export interface ShownTheme {
@@ -136,6 +139,8 @@ export interface ShownTheme {
     mode: ThemeMode;
     /** The colour of its pages, for the browser's own bar. */
     background: string;
+    /** When its mode is the device's: the colour of its pages in either. */
+    auto?: ThemeSummary['backgrounds'];
     presentation?: ThemePresentation;
     text?: ThemeTextSlots;
     /** Its stylesheet, when the application's own does not hold it. */

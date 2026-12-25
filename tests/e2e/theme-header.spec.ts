@@ -83,25 +83,13 @@ test('Cinéma and Édition are selectable, persist, and render their own palette
     page
 }) => {
     test.setTimeout(120000);
-    const auth = page.waitForResponse(
-        (response) =>
-            response
-                .url()
-                .toLowerCase()
-                .includes('/users/authenticatebyname') && response.ok()
-    );
     await signIn(page);
-    const { User } = await (await auth).json();
-    for (const [id, color, anchor] of [
-        ['official.cinema', '#d4a24c', 'fixed'],
-        ['official.edition', '#ffc46b', 'sticky']
+    for (const [name, id, color, anchor] of [
+        ['Cinéma', 'official.cinema', '#d4a24c', 'fixed'],
+        ['Édition', 'official.edition', '#ffc46b', 'sticky']
     ]) {
-        await page.goto(
-            '/web/index.html#/mypreferencesdisplay?userId=' + User.Id
-        );
-        await page.locator('#mui-component-select-theme').click();
-        await page.locator('[role="option"][data-value="' + id + '"]').click();
-        await page.locator('main button[type="submit"]').click();
+        await page.goto('/web/index.html#/appearance');
+        await page.locator('.rf-theme-card', { hasText: name }).click();
         await expect(page.locator('html')).toHaveAttribute('data-rf-theme', id);
         await page.goto('/web/index.html#/home');
         await page.reload();

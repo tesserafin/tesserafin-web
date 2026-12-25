@@ -450,6 +450,22 @@ Signing and distribution (#117, #118) stay separate and never gate local creatio
 
 ---
 
+### 7.5 Choosing a theme
+
+A choice is a theme and a mode: `light`, `dark`, or `auto` for the one the device is in. It is kept
+as `<id>` or `<id>:<mode>`; without a mode, a theme is in the first of its `modes`. The account keeps it
+on the server, in the display preferences `theme` of the client `tesserafin`:
+
+| Key | What it holds |
+| --- | --- |
+| `themeId`, `mode` | the official theme, and how it is lit |
+| `studio` | the theme published from the Studio, while it is the one of the account |
+| `aside` | the same, while the account has an official theme: choosing it again brings it back |
+
+A device may have a choice of its own, which comes first. `/appearance` shows the person's own home
+page in every theme, each in a document of its own (`ThemeFrame.tsx`): the rules of one theme do not
+reach another, and nothing has to be drawn twice. A choice is applied at once.
+
 ## 8. Migration
 
 ### 8.1 Official themes

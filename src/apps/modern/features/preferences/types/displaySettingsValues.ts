@@ -4,7 +4,6 @@ import type { MotionChoice } from 'themes/motionChoice';
 export interface DisplaySettingsValues {
     contentPackBrowsingPreference: ContentPackBrowsingPreference;
     customCss: string;
-    dashboardTheme: string;
     dateTimeLocale: string;
     disableCustomCss: boolean;
     displayMissingEpisodes: boolean;
@@ -24,6 +23,4 @@ export interface DisplaySettingsValues {
     screensaverTime: number;
     backdropScreensaverInterval: number;
     slideshowInterval: number;
-    theme: string;
-    localTheme: string;
 }

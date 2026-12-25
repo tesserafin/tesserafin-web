@@ -30,7 +30,7 @@ export const VIEWPORTS = {
 
 export type FormFactor = keyof typeof VIEWPORTS;
 
-/** The two shipped main themes B2 signs off. `official.glass.light` is the light tier of Glass. */
+/** The two shipped main themes B2 signs off. */
 export const THEMES = {
     classic: 'official.classic',
     glass: 'official.glass'

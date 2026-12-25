@@ -7,7 +7,6 @@ import layoutManager from 'components/layoutManager';
 import { AppFeature } from 'constants/appFeature';
 import { useApi } from 'hooks/useApi';
 import { currentSettings, UserSettings } from 'scripts/settings/userSettings';
-import { DEFAULT_THEME_ID } from 'themes/registry';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
@@ -103,7 +102,6 @@ async function loadDisplaySettings({
             user?.Configuration?.ContentPackBrowsingPreference ??
             ContentPackBrowsingPreference.MediaFamilyFirst,
         customCss: settings.customCss() || '',
-        dashboardTheme: settings.dashboardTheme() || '',
         dateTimeLocale: settings.dateTimeLocale() || 'auto',
         disableCustomCss: Boolean(settings.disableCustomCss()),
         displayMissingEpisodes:
@@ -125,9 +123,7 @@ async function loadDisplaySettings({
         screensaver: settings.screensaver() || 'none',
         screensaverTime: settings.screensaverTime(),
         backdropScreensaverInterval: settings.backdropScreensaverInterval(),
-        slideshowInterval: settings.slideshowInterval(),
-        localTheme: settings.themes?.local || '',
-        theme: settings.themes?.beginEdit() || DEFAULT_THEME_ID
+        slideshowInterval: settings.slideshowInterval()
     };
 
     return {
@@ -155,11 +151,6 @@ async function saveDisplaySettings({
         userSettings.language(normalizeValue(newDisplaySettings.language));
     }
     userSettings.customCss(normalizeValue(newDisplaySettings.customCss));
-    userSettings.dashboardTheme(
-        newDisplaySettings.dashboardTheme === 'app'
-            ? ''
-            : newDisplaySettings.dashboardTheme
-    );
     userSettings.dateTimeLocale(
         normalizeValue(newDisplaySettings.dateTimeLocale)
     );
@@ -183,12 +174,6 @@ async function saveDisplaySettings({
         newDisplaySettings.backdropScreensaverInterval
     );
     userSettings.slideshowInterval(newDisplaySettings.slideshowInterval);
-    await userSettings.saveThemes(
-        newDisplaySettings.theme,
-        newDisplaySettings.localTheme === 'account'
-            ? ''
-            : newDisplaySettings.localTheme
-    );
 
     layoutManager.setLayout(normalizeValue(newDisplaySettings.layout));
     chooseMotion(newDisplaySettings.motion);

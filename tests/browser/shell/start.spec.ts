@@ -28,7 +28,7 @@ test('a page opens in the last theme shown, before the application runs', async 
     page,
     serve
 }) => {
-    await serveShell(serve, { theme: 'official.edition.light' });
+    await serveShell(serve, { theme: 'official.edition:light' });
     await openHome(page);
     await waitForResolvedTheme(page, 'official.edition');
     expect(await openWithoutScripts(page)).toEqual({

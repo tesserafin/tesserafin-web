@@ -49,6 +49,12 @@ export function compileTheme(draft: ThemeDraft, mode: ThemeMode): ShownTheme {
     };
 }
 
+/** A published theme, compiled anew: whoever asked releases it. */
+export function readTheme(raw: string): ShownTheme | undefined {
+    const studio = readStudio(raw);
+    return studio ? compileTheme(studio.draft, studio.mode) : undefined;
+}
+
 /** The theme on the page, by what it was made from: the same source is not compiled twice. */
 let current: { source: string; theme: ShownTheme } | undefined;
 
@@ -90,7 +96,4 @@ export async function appliedTheme(): Promise<ShownTheme | undefined> {
 
 /** The theme an account published. Checked again: it comes from the server. */
 export const accountTheme = (raw: string): Promise<ShownTheme | undefined> =>
-    compiledOnce(raw, () => {
-        const studio = readStudio(raw);
-        return studio ? compileTheme(studio.draft, studio.mode) : undefined;
-    });
+    compiledOnce(raw, () => readTheme(raw));

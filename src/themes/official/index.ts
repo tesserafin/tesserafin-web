@@ -16,6 +16,10 @@ const THEMES: readonly ThemeSummary[] = [
             "dark",
             "light"
         ],
+        "backgrounds": {
+            "dark": "#050e22",
+            "light": "#f7f8ff"
+        },
         "presentation": {
             "surface": {
                 "variant": "opaque",
@@ -171,6 +175,10 @@ const THEMES: readonly ThemeSummary[] = [
             "dark",
             "light"
         ],
+        "backgrounds": {
+            "dark": "#171613",
+            "light": "#f4efe4"
+        },
         "presentation": {
             "surface": {
                 "variant": "opaque",
@@ -368,6 +376,9 @@ const THEMES: readonly ThemeSummary[] = [
         "modes": [
             "dark"
         ],
+        "backgrounds": {
+            "dark": "#0d0a0b"
+        },
         "presentation": {
             "surface": {
                 "variant": "opaque",
@@ -571,6 +582,9 @@ const THEMES: readonly ThemeSummary[] = [
         "modes": [
             "light"
         ],
+        "backgrounds": {
+            "light": "#ffc52e"
+        },
         "presentation": {
             "surface": {
                 "variant": "opaque",
@@ -780,6 +794,10 @@ const THEMES: readonly ThemeSummary[] = [
             "dark",
             "light"
         ],
+        "backgrounds": {
+            "dark": "#0b0e14",
+            "light": "#eef2f8"
+        },
         "presentation": {
             "surface": {
                 "variant": "glass",
