@@ -18,6 +18,8 @@ export interface HomeHeroProps {
     /** Already-fetched Next Up items. Never fetched here. */
     nextUpItems: BaseItemDto[] | null | undefined;
     featuredMovie?: BaseItemDto;
+    /** A shelf that comes before the ones that are here may still have the item to show. */
+    isLoading?: boolean;
     apiClient: ImageApiClient | undefined;
     /** The recipe's `backdrop: 'ambient'`: the artwork also stands, blurred, behind the page. */
     ambient?: boolean;
@@ -36,10 +38,26 @@ export const HomeHero: FC<HomeHeroProps> = ({
     resumeItems,
     nextUpItems,
     featuredMovie,
+    isLoading,
     apiClient,
     ambient,
     recipe
 }) => {
+    // Its place is kept: the shelves under it stay where they are.
+    if (isLoading) {
+        return (
+            <section
+                className='rf-home-hero rf-home-hero--coming'
+                data-rf-slot='home-hero'
+                data-rf-words={recipe?.words}
+                data-rf-height={recipe?.height}
+                aria-hidden='true'
+            >
+                <span className='rf-home-hero__image' />
+                <div className='rf-home-hero__body' />
+            </section>
+        );
+    }
     const item = resumeItems?.[0] ?? nextUpItems?.[0] ?? featuredMovie;
     if (!item) return null;
 

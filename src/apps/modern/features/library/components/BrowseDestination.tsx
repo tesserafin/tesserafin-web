@@ -46,6 +46,7 @@ import {
     VIEW_MODE_QUERY_PARAM
 } from '../constants/librarySections';
 import { useCanonicalPage } from '../hooks/useCanonicalPage';
+import { comingCards } from '../utils/cardGrid';
 import type { LibraryDensity } from '../utils/density';
 import type { ImageApiClient } from '../utils/mediaCardProps';
 import {
@@ -634,7 +635,11 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                     <Suspense
                         fallback={
                             <LoadingState
-                                variant='grid'
+                                {...comingCards({
+                                    ...recipe,
+                                    density,
+                                    viewMode
+                                })}
                                 label={globalize.translate('Loading')}
                             />
                         }

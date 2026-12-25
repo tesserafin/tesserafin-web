@@ -1,6 +1,7 @@
 import React, { type FC, type PropsWithChildren } from 'react';
 
 import globalize from 'lib/globalize';
+import type { ComingCards } from 'ui';
 import { EmptyState, ErrorState, LoadingState, Title } from 'ui';
 
 import './HomeSection.scss';
@@ -10,6 +11,8 @@ export interface HomeSectionProps {
     /** `lang` of the title when it is not in the interface language (THEME-A2 §6). */
     titleLang?: string;
     isLoading: boolean;
+    /** The cards it waits for. */
+    coming?: ComingCards;
     isError: boolean;
     onRetry: () => void;
     isEmpty: boolean;
@@ -42,6 +45,7 @@ const HomeSection: FC<PropsWithChildren<HomeSectionProps>> = ({
     title,
     titleLang,
     isLoading,
+    coming,
     isError,
     onRetry,
     isEmpty,
@@ -56,6 +60,7 @@ const HomeSection: FC<PropsWithChildren<HomeSectionProps>> = ({
             <div className='rf-home-section'>
                 <Title lang={titleLang}>{title}</Title>
                 <LoadingState
+                    {...coming}
                     variant='shelf'
                     label={globalize.translate('Loading')}
                 />

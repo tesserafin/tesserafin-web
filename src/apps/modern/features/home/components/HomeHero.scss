@@ -56,6 +56,25 @@
         );
 }
 
+/* As the places of the cards: seen only when it takes time. */
+.rf-home-hero--coming {
+    animation: rf-loading-state-appear 0.3s 0.25s backwards;
+
+    .rf-home-hero__image {
+        display: block;
+        background: var(--rf-color-surface-variant);
+        animation: rf-loading-state-pulse 0.9s var(--rf-motion-easing-standard) infinite alternate;
+    }
+
+    .rf-home-hero__body {
+        background: none;
+    }
+}
+
+:where([data-rf-reduced-motion]) .rf-home-hero--coming .rf-home-hero__image {
+    animation: none;
+}
+
 .rf-home-hero h2 {
     --rf-title-color: #fff;
 

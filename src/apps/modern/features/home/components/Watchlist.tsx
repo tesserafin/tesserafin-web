@@ -29,6 +29,8 @@ const Watchlist: FC = () => {
         return (
             <LoadingState
                 variant='grid'
+                aspect={imageAspect}
+                context='library'
                 label={globalize.translate('Loading')}
             />
         );
