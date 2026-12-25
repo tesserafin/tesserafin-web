@@ -43,6 +43,14 @@
     color: var(--rf-color-text-muted, inherit);
 }
 
+/*
+ * The page says where it stands: when cards take the places kept for them, a browser that holds on to
+ * what is under them would go down with it. An element cannot say so for what is around it.
+ */
+:root:has(.rf-library-view__results) {
+    overflow-anchor: none;
+}
+
 /* Padding stands for the rows that are not mounted. Sizes are all set from the measured row. */
 .rf-library-continuous {
     overflow-anchor: none;
