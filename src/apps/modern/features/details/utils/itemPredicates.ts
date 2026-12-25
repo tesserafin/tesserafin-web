@@ -8,6 +8,8 @@ import { playbackManager } from 'components/playback/playbackmanager';
 
 import type { DetailItem, DetailUser } from '../adapters/itemDetailsApi';
 
+/** Types whose children are read in order, one row each. */
+export const ROW_TYPES = ['MusicAlbum', 'Playlist', 'Season'];
 /** Types whose children render as a list rather than as cards. */
 export const LIST_VIEW_TYPES = ['MusicAlbum', 'Playlist', 'Season', 'Series'];
 

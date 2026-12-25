@@ -47,6 +47,12 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     message: { place: 'corner', style: 'inverse', tooltip: 'inverse' },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
+    list: {
+        rows: 'plain',
+        density: 'comfortable',
+        highlight: 'tint',
+        numbers: 'plain'
+    },
     nowPlaying: {
         place: 'bar',
         material: 'surface',

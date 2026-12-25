@@ -21,7 +21,7 @@ const action = (page: Page, name: string) =>
     page.locator(`${PAGE} [data-detail-action="${name}"]`).first();
 const cards = (page: Page) =>
     page.locator(
-        `${PAGE} [data-detail-section="listChildrenCollapsible"] .rf-media-card__title`
+        `${PAGE} [data-detail-section="listChildrenCollapsible"] :is(.rf-media-card__title, .rf-media-row__title)`
     );
 
 test('a movie offers its versions, and the tracks of the chosen one', async ({

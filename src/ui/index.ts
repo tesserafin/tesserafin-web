@@ -33,6 +33,11 @@ export { MediaCard } from './components/MediaCard/MediaCard';
 export type { MediaGridProps } from './components/MediaGrid/MediaGrid';
 export { MediaGrid } from './components/MediaGrid/MediaGrid';
 export type {
+    MediaListProps,
+    MediaRowProps
+} from './components/MediaList/MediaList';
+export { MediaList, MediaRow } from './components/MediaList/MediaList';
+export type {
     MediaShelfDensity,
     MediaShelfProps
 } from './components/MediaShelf/MediaShelf';

@@ -74,6 +74,12 @@
             "thumb": "round",
             "fill": "solid"
         },
+        "list": {
+            "rows": "cards",
+            "density": "comfortable",
+            "highlight": "tint",
+            "numbers": "plain"
+        },
         "nowPlaying": {
             "place": "island",
             "material": "glass",

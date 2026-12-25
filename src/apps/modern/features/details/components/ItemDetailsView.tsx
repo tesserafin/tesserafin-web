@@ -37,6 +37,7 @@ import { useTrackSelection } from '../hooks/useTrackSelection';
 import { useUserDataRefresh } from '../hooks/useUserDataRefresh';
 import {
     LIST_VIEW_TYPES,
+    ROW_TYPES,
     canManageLiveTv,
     childrenHeadingIsHidden,
     childrenHeadingKey,
@@ -58,6 +59,7 @@ import DetailActionBar from './DetailActionBar';
 import DetailImage from './DetailImage';
 import DetailSection, { SectionPlace } from './DetailSection';
 import ItemCollectionGrid from './ItemCollectionGrid';
+import ItemRows from './ItemRows';
 import ItemName from './ItemName';
 import ItemsSection from './ItemsSection';
 import MetadataLists from './MetadataLists';
@@ -336,10 +338,19 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                         heading={childrenHeading}
                         headingHidden={childrenHeadingIsHidden(item)}
                     >
-                        <ItemCollectionGrid
-                            items={childItems}
-                            label={childrenHeading}
-                        />
+                        {ROW_TYPES.includes(item.Type ?? '') ? (
+                            <ItemRows
+                                parent={item}
+                                items={childItems}
+                                user={user}
+                                label={childrenHeading}
+                            />
+                        ) : (
+                            <ItemCollectionGrid
+                                items={childItems}
+                                label={childrenHeading}
+                            />
+                        )}
                     </DetailSection>
                 ) : null}
 

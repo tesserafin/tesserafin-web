@@ -47,6 +47,12 @@
             "thumb": "square",
             "fill": "solid"
         },
+        "list": {
+            "rows": "ruled",
+            "density": "spacious",
+            "highlight": "shift",
+            "numbers": "large"
+        },
         "nowPlaying": {
             "place": "bar",
             "material": "surface",

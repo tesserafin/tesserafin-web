@@ -5,7 +5,7 @@ import { MediaCard, MediaGrid, type MediaCardImageAspect } from 'ui';
 import { getWatchState } from 'utils/watchState';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
-import { scaledImageUrl } from '../adapters/itemDetailsApi';
+import { itemHref, primaryImageUrl } from '../utils/links';
 
 interface ItemCollectionGridProps {
     items: DetailItem[];
@@ -13,19 +13,6 @@ interface ItemCollectionGridProps {
     /** Accessible name when the enclosing section's heading is suppressed. */
     label?: string;
 }
-
-const primaryImageUrl = (item: DetailItem): string | undefined => {
-    const tags = (item.ImageTags ?? {}) as Record<string, string>;
-    if (!item.Id || !tags.Primary) return undefined;
-    return scaledImageUrl(item, {
-        type: 'Primary',
-        tag: tags.Primary,
-        maxWidth: 400
-    });
-};
-
-const itemHref = (item: DetailItem): string =>
-    `#/details?id=${item.Id ?? ''}&serverId=${item.ServerId ?? ''}`;
 
 /** A grid of items, in the order the server gave them. */
 const ItemCollectionGrid: FC<ItemCollectionGridProps> = ({
