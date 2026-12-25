@@ -146,8 +146,12 @@ test.describe('theme: selecting Tesserafin Glass', () => {
         );
         // A real, visible badge element — asserted structurally so the check does not depend on
         // the server's UI language.
-        await expect(glassOption.locator('.MuiChip-root')).toBeVisible();
-        await expect(glassOption.locator('.MuiChip-root')).not.toBeEmpty();
+        await expect(
+            glassOption.locator('[data-rf-slot="badge"]')
+        ).toBeVisible();
+        await expect(
+            glassOption.locator('[data-rf-slot="badge"]')
+        ).not.toBeEmpty();
 
         // Classic is offered and is NOT badged.
         const classicOption = page.getByRole('option', {
@@ -158,7 +162,9 @@ test.describe('theme: selecting Tesserafin Glass', () => {
             'data-rf-experimental',
             'true'
         );
-        await expect(classicOption.locator('.MuiChip-root')).toHaveCount(0);
+        await expect(
+            classicOption.locator('[data-rf-slot="badge"]')
+        ).toHaveCount(0);
 
         await page.keyboard.press('Escape');
     });
