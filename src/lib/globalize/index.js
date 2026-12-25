@@ -3,7 +3,6 @@ import isEmpty from 'lodash-es/isEmpty';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import Events from 'utils/events';
 import { updateLocale } from 'utils/dateFnsLocale';
-import { nameThisProduct } from './nameThisProduct';
 
 const Direction = {
     rtl: 'rtl',
@@ -207,7 +206,7 @@ function loadTranslation(translations, lang) {
 
         import(/* webpackChunkName: "[request]" */ `../../strings/${url}`)
             .then((fileContent) => {
-                resolve(nameThisProduct(fileContent));
+                resolve(fileContent);
             })
             .catch(() => {
                 resolve({});
