@@ -70,7 +70,7 @@ for (const theme of THEMES)
             await serve({ theme, answers: [viewAnswers(MOVIES, MUSIC)] });
             await page.goto('/#/home');
             const shelf = page.locator(SHELF).first();
-            const cards = shelf.locator('.rf-media-card');
+            const cards = shelf.locator('[data-rf-slot="media-card"]');
             await expect(cards).toHaveCount(2, { timeout: 45_000 });
             await waitForResolvedTheme(page, theme);
 
@@ -93,7 +93,9 @@ for (const theme of THEMES)
             await expectRoom(cards.first(), 'start');
             const distance = await shelf.evaluate((node) => {
                 const header = node.firstElementChild as Element;
-                const card = node.querySelector('.rf-media-card') as Element;
+                const card = node.querySelector(
+                    '[data-rf-slot="media-card"]'
+                ) as Element;
                 return (
                     card.getBoundingClientRect().top -
                     header.getBoundingClientRect().bottom -
