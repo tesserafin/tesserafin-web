@@ -48,6 +48,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
     message: { place: 'corner', style: 'inverse', tooltip: 'inverse' },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
     progress: { ends: 'round', fill: 'solid', head: 'none' },
+    loading: { style: 'ring' },
     mediaCard: {
         shape: 'rectangle',
         imageAspect: 'poster',

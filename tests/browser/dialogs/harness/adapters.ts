@@ -6,6 +6,7 @@ export const appHost = { supports: () => false };
 export const playbackManager = {};
 export const appRouter = { canGoBack: () => true, back: () => history.back() };
 export default {
+    translate: (key: string) => key,
     tv: new URLSearchParams(window.location.search).get('layout') === 'tv',
     mobile:
         new URLSearchParams(window.location.search).get('layout') === 'mobile',

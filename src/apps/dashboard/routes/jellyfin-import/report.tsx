@@ -1,7 +1,7 @@
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
-import CircularProgress from '@mui/material/CircularProgress';
+import { Loading as Busy } from 'ui/components/Loading/Loading';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -90,7 +90,7 @@ export const Component = () => {
                             sx={{ alignItems: 'center' }}
                             role='status'
                         >
-                            <CircularProgress size={24} />
+                            <Busy size='1.5rem' />
                             <Typography>
                                 {globalize.translate(
                                     session?.State ===

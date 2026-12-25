@@ -38,6 +38,7 @@
             "switch": "round"
         },
         "progress": { "ends": "round", "fill": "stripes", "head": "none" },
+        "loading": { "style": "parasol" },
         "slider": {
             "track": "thick",
             "ends": "round",

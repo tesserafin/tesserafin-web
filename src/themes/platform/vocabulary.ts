@@ -323,6 +323,17 @@ export const VOCABULARY = group('Presentation', {
         'Their height is a token: Sizes — progress bar.'
     ),
 
+    loading: group('Waiting', {
+        style: choice('While something loads', {
+            ring: 'A ring that turns',
+            dots: 'Dots that jump',
+            bars: 'Bars that rise',
+            line: 'A line that is drawn',
+            leader: 'The leader of a film',
+            parasol: 'A parasol that turns'
+        })
+    }),
+
     overlay: group('Menus and dialogs', {
         material: choice('Material', {
             solid: 'Opaque',

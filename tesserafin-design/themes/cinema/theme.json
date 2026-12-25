@@ -37,6 +37,7 @@
             "switch": "thin"
         },
         "progress": { "ends": "square", "fill": "segments", "head": "none" },
+        "loading": { "style": "leader" },
         "slider": {
             "track": "medium",
             "ends": "square",

@@ -45,6 +45,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "solid",
                 "head": "none"
             },
+            "loading": {
+                "style": "ring"
+            },
             "slider": {
                 "track": "medium",
                 "ends": "round",
@@ -159,6 +162,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "fill": "solid",
                 "head": "tick"
+            },
+            "loading": {
+                "style": "line"
             },
             "slider": {
                 "track": "thin",
@@ -321,6 +327,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "fill": "segments",
                 "head": "none"
+            },
+            "loading": {
+                "style": "leader"
             },
             "slider": {
                 "track": "medium",
@@ -487,6 +496,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "stripes",
                 "head": "none"
             },
+            "loading": {
+                "style": "parasol"
+            },
             "slider": {
                 "track": "thick",
                 "ends": "round",
@@ -650,6 +662,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "round",
                 "fill": "glow",
                 "head": "none"
+            },
+            "loading": {
+                "style": "dots"
             },
             "slider": {
                 "track": "tube",

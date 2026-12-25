@@ -59,6 +59,7 @@
             "switch": "filled"
         },
         "progress": { "ends": "round", "fill": "glow", "head": "none" },
+        "loading": { "style": "dots" },
         "slider": {
             "track": "tube",
             "ends": "round",

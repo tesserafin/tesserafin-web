@@ -32,6 +32,7 @@
             "switch": "square"
         },
         "progress": { "ends": "square", "fill": "solid", "head": "tick" },
+        "loading": { "style": "line" },
         "slider": {
             "track": "thin",
             "ends": "square",

@@ -1,0 +1,169 @@
+/*
+ * Something is on its way (`loading`), nobody knows for how long. A theme chooses with
+ * `presentation.loading.style`, or sets:
+ *
+ *   --rf-loading-size                       its width
+ *   --rf-loading-tone, --rf-loading-second  its colours
+ *   --rf-loading-duration                   one turn
+ *
+ * With less motion, it comes and goes without moving.
+ */
+[data-rf-slot='loading'] {
+    --_tone: var(--rf-loading-tone, var(--rf-color-primary));
+    --_second: var(--rf-loading-second, var(--rf-color-accent));
+    --_time: var(--rf-loading-duration, 1s);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--rf-loading-size, 3rem);
+    aspect-ratio: 1;
+    vertical-align: middle;
+
+    &::before {
+        position: absolute;
+        inset: 0;
+        content: '';
+    }
+}
+
+:where([data-rf-loading-style='ring']) [data-rf-slot='loading']::before {
+    background: conic-gradient(transparent 12%, var(--_tone));
+    border-radius: 50%;
+    mask: radial-gradient(closest-side, transparent 78%, #000 80%);
+    animation: rf-loading-turn var(--_time) linear infinite;
+}
+
+:where([data-rf-loading-style='dots']) [data-rf-slot='loading']::before {
+    --_dot: radial-gradient(closest-side, var(--_tone) 90%, transparent) no-repeat;
+
+    background: var(--_dot) 0 50%, var(--_dot) 50% 50%, var(--_dot) 100% 50%;
+    background-size: 26% 26%;
+    animation: rf-loading-dots var(--_time) ease-in-out infinite;
+}
+
+:where([data-rf-loading-style='bars']) [data-rf-slot='loading']::before {
+    --_bar: linear-gradient(var(--_tone) 0 0) no-repeat;
+
+    background: var(--_bar) 0 50%, var(--_bar) 50% 50%, var(--_bar) 100% 50%;
+    background-size: 20% 40%;
+    animation: rf-loading-bars var(--_time) ease-in-out infinite;
+}
+
+/* A line drawn, then gone, as a pen would. */
+:where([data-rf-loading-style='line']) [data-rf-slot='loading'] {
+    width: calc(var(--rf-loading-size, 3rem) * 2);
+    aspect-ratio: 8;
+
+    &::before {
+        inset: 50% 0 auto;
+        height: 1px;
+        background: var(--_tone);
+        animation: rf-loading-line calc(var(--_time) * 1.8) var(--rf-motion-easing-standard) infinite;
+    }
+}
+
+/* The leader of a film, before the first picture. */
+:where([data-rf-loading-style='leader']) [data-rf-slot='loading'] {
+    overflow: hidden;
+    color: var(--_tone);
+    background:
+        linear-gradient(currentcolor 0 0) 50% 0 / 1px 100% no-repeat,
+        linear-gradient(currentcolor 0 0) 0 50% / 100% 1px no-repeat,
+        radial-gradient(closest-side, transparent 66%, currentcolor 68%, currentcolor 71%, transparent 73%),
+        radial-gradient(closest-side, transparent 88%, currentcolor 90%, currentcolor 94%, transparent 96%);
+
+    &::before {
+        background: conic-gradient(color-mix(in srgb, var(--_tone) 45%, transparent) var(--rf-loading-sweep), transparent 0);
+        border-radius: 50%;
+        animation: rf-loading-sweep calc(var(--_time) * 1.2) linear infinite;
+    }
+}
+
+/* A parasol seen from above. */
+:where([data-rf-loading-style='parasol']) [data-rf-slot='loading']::before {
+    background: repeating-conic-gradient(var(--_tone) 0, var(--_tone) 22.5deg, var(--_second) 22.5deg, var(--_second) 45deg);
+    border: 0.15rem solid var(--rf-color-text);
+    border-radius: 50%;
+    animation: rf-loading-turn calc(var(--_time) * 2.4) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-rf-slot='loading']::before {
+        animation: rf-loading-wait 2s ease-in-out infinite;
+    }
+}
+
+@property --rf-loading-sweep {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 90deg;
+}
+
+@keyframes rf-loading-turn {
+    to {
+        rotate: 1turn;
+    }
+}
+
+@keyframes rf-loading-sweep {
+    from {
+        --rf-loading-sweep: 0deg;
+    }
+
+    to {
+        --rf-loading-sweep: 360deg;
+    }
+}
+
+@keyframes rf-loading-dots {
+    20% {
+        background-position: 0 15%, 50% 50%, 100% 50%;
+    }
+
+    40% {
+        background-position: 0 85%, 50% 15%, 100% 50%;
+    }
+
+    60% {
+        background-position: 0 50%, 50% 85%, 100% 15%;
+    }
+
+    80% {
+        background-position: 0 50%, 50% 50%, 100% 85%;
+    }
+}
+
+@keyframes rf-loading-bars {
+    20% {
+        background-size: 20% 100%, 20% 40%, 20% 40%;
+    }
+
+    40% {
+        background-size: 20% 40%, 20% 100%, 20% 40%;
+    }
+
+    60% {
+        background-size: 20% 40%, 20% 40%, 20% 100%;
+    }
+}
+
+@keyframes rf-loading-line {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    50% {
+        clip-path: inset(0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 100%);
+    }
+}
+
+@keyframes rf-loading-wait {
+    50% {
+        opacity: 0.35;
+    }
+}
