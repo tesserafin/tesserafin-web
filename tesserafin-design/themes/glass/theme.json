@@ -74,6 +74,7 @@
             "thumb": "round",
             "fill": "solid"
         },
+        "link": { "line": "hover" },
         "focus": { "style": "thick", "place": "apart" },
         "list": {
             "rows": "cards",

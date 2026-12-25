@@ -52,6 +52,7 @@
             "thumb": "bar",
             "fill": "notches"
         },
+        "link": { "line": "dotted" },
         "focus": { "style": "dotted", "place": "apart" },
         "list": {
             "rows": "ruled",
