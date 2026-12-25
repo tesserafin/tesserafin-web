@@ -49,6 +49,7 @@ const DetailImage: FC<{
             <div
                 className='rf-item-details__poster'
                 data-detail-image='poster'
+                data-rf-slot='item-artwork'
                 data-rf-aspect={artworkShape(item)}
             >
                 {poster ? (
