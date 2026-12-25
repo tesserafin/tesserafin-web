@@ -105,7 +105,8 @@
     --rf-overlay-edge: 70%;
     --rf-overlay-edge-color: var(--rf-color-primary);
 }
-:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="home-composition"] {
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="home-composition"],
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="library-composition"] {
     background-image: radial-gradient( 120% 60rem at 50% 0, rgba(74, 18, 32, 0.55), transparent 70% );
 }
 :root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="media-card"][data-rf-shape="rectangle"] {
@@ -138,4 +139,15 @@
 }
 :root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="home-hero"] [data-rf-slot="button"] {
     align-self: center;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="library-composition"] > [data-rf-title="page"] {
+    align-self: center;
+    margin-block: 0.4rem 0.2rem;
+    padding: 0.3em 1.4em 0.25em;
+    border: 0.45rem dotted #ffdf9b;
+    outline: 1px solid var(--rf-color-primary);
+    outline-offset: 0.2rem;
+    background: radial-gradient(circle at 50% 0, #6b1a2e, #2f0b14) padding-box;
+    box-shadow: 0 0 2.5rem rgb(255 190 90 / 28%);
+    text-shadow: 0 0 0.6em rgb(255 200 110 / 45%);
 }

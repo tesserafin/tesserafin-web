@@ -512,7 +512,7 @@ const THEMES: readonly ThemeSummary[] = [
                     }
                 },
                 "library": {
-                    "layout": "shelf",
+                    "layout": "grid",
                     "cardAspect": "backdrop",
                     "filters": "drawer"
                 },
@@ -553,7 +553,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "overlap": "hero"
             },
             "grid": {
-                "library": "medium",
+                "library": "large",
                 "episodes": "large"
             },
             "title": {
