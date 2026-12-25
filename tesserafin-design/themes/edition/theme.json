@@ -47,6 +47,12 @@
             "thumb": "square",
             "fill": "solid"
         },
+        "nowPlaying": {
+            "place": "bar",
+            "material": "surface",
+            "progress": "edge",
+            "artwork": "bleed"
+        },
         "overlay": {
             "material": "solid",
             "shape": "square",

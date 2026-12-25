@@ -49,7 +49,6 @@ export const LEGACY_USER_ROUTES: LegacyRoute[] = [
             controller: 'playback/queue/index',
             view: 'playback/queue/index.html',
             isFullscreen: true,
-            isNowPlayingBarEnabled: false,
             isThemeMediaSupported: true
         }
     }

@@ -1,5 +1,6 @@
 /* Panes of glass over the artwork: light, blur and depth instead of borders. */
 :root {
+    --rf-now-playing-radius: 1.4rem;
     --rf-slider-thumb: 1.3em;
     --rf-slider-thumb-color: #fff;
     --rf-slider-thumb-scale: 0.86;

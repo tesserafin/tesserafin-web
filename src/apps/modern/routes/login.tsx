@@ -175,7 +175,6 @@ export const LoginPage = () => {
         <Page
             id='loginPage'
             className='standalonePage'
-            isNowPlayingBarEnabled={false}
             backDropType={['splashscreen']}
         >
             <LoginView

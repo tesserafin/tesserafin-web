@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
 import {
     Outlet,
     RouterProvider,
@@ -13,11 +13,18 @@ import BangRedirect from 'components/router/BangRedirect';
 import { VIEWER_ROUTE } from 'components/router/ViewerRoutes';
 import { withPageMotion } from 'components/router/navigationMotion';
 import { createRouterHistory } from 'components/router/routerHistory';
+import browser from 'scripts/browser';
 import { currentSettings } from 'scripts/settings/userSettings';
 import { MaterialProvider } from 'themes/MaterialProvider';
 import { drawTheme, useShownTheme } from 'themes/shownTheme';
 import { AmbientLayer } from 'ui/components/Ambient/Ambient';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
+
+/** Comes with the playback engine, after the first page. A television has the page of the queue. */
+const NowPlayingBar =
+    browser.tv || browser.xboxOne || browser.ps4
+        ? null
+        : lazy(() => import('apps/modern/features/nowPlaying/NowPlayingBar'));
 
 const router = createHashRouter([
     {
@@ -71,6 +78,11 @@ function RootAppLayout() {
                 <Backdrop />
                 <AmbientLayer />
                 <Outlet />
+                {NowPlayingBar && (
+                    <Suspense>
+                        <NowPlayingBar />
+                    </Suspense>
+                )}
             </PresentationProvider>
         </MaterialProvider>
     );

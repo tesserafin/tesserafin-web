@@ -98,9 +98,8 @@ body {
 .content-primary,
 .padded-bottom-page,
 .page {
-    /* provides room for the music controls */
-    padding-bottom: 5em !important;
-    padding-bottom: calc(var(--rf-dock-height, env(safe-area-inset-bottom)) + 5em) !important;
+    /* Its end can be read above what stands at the bottom of the window. */
+    padding-bottom: calc(var(--rf-dock-height, env(safe-area-inset-bottom)) + var(--rf-now-playing-room, 0px) + 3rem) !important;
 }
 
 /* A page is as high as what it holds, and never less than the room it is given. */

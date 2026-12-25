@@ -19,7 +19,6 @@ type CustomPageProps = {
     id: string;
     /** What the browser tab shows. Without a title it shows the name of the server. */
     title?: string | null;
-    isNowPlayingBarEnabled?: boolean;
     isThemeMediaSupported?: boolean;
     shouldAutoFocus?: boolean;
     /** Item kinds whose backdrops to show, or `splashscreen` for the server's branding image. */
@@ -51,7 +50,6 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
     id,
     className = '',
     title,
-    isNowPlayingBarEnabled = true,
     isThemeMediaSupported = false,
     shouldAutoFocus = false,
     backDropType
@@ -75,7 +73,6 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
             detail: {
                 isRestored: false,
                 options: {
-                    enableMediaControl: isNowPlayingBarEnabled,
                     supportsThemeMedia: isThemeMediaSupported
                 }
             }
@@ -92,7 +89,7 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
         element.current?.dispatchEvent(new CustomEvent('viewshow', event));
         // pageshow - shows the backdrop of the page
         element.current?.dispatchEvent(new CustomEvent('pageshow', event));
-    }, [element, isNowPlayingBarEnabled, isThemeMediaSupported]);
+    }, [element, isThemeMediaSupported]);
 
     useEffect(() => {
         if (shouldAutoFocus) {

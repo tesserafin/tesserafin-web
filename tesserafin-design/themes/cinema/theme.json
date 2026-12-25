@@ -52,6 +52,12 @@
             "thumb": "bar",
             "fill": "notches"
         },
+        "nowPlaying": {
+            "place": "bar",
+            "material": "surface",
+            "progress": "foot",
+            "artwork": "cover"
+        },
         "overlay": {
             "material": "solid",
             "shape": "ticket",
