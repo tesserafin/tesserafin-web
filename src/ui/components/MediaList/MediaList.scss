@@ -56,7 +56,7 @@
 
 /* A remote moves the focus as a pointer moves. */
 @mixin reached {
-    color: var(--rf-list-hover-ink, inherit);
+    color: var(--rf-list-hover-ink, var(--rf-color-text));
     background: var(--rf-list-hover, var(--rf-state-hover));
 
     :where([data-rf-list-highlight='edge']) & {
