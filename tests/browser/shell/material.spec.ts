@@ -33,9 +33,9 @@ const SURFACES: {
         ready: false
     },
     {
-        name: 'the form of the Display preferences',
+        name: 'a section of the Display preferences',
         route: PREFERENCES,
-        surface: '#displayPreferencesPage form',
+        surface: '#displayPreferencesPage [data-rf-slot="surface"]',
         differs: ['backdropFilter']
     },
     {
@@ -114,16 +114,22 @@ test('a plain rule wins over Material, and Material over a bare element', async 
 }) => {
     await serve({ answers: [packAnswers({ packs: [], memberships: {} })] });
     await page.goto(PREFERENCES);
-    const title = page.locator('#displayPreferencesPage h2').first();
-    await expect(title).toBeVisible({ timeout: 45_000 });
+    const help = page
+        .locator('#displayPreferencesPage p[class*="Mui"]')
+        .first();
+    await expect(help).toBeVisible({ timeout: 45_000 });
+    const margin = await help.evaluate(
+        (node) => getComputedStyle(node).marginTop
+    );
     // First in the page and as weak as a rule can be: neither its place nor its weight explains it.
     await page.evaluate(() =>
         document.head.insertAdjacentHTML(
             'afterbegin',
-            '<style>h2 { letter-spacing: 3px } @layer base { h2 { margin: 9px } }</style>'
+            '<style>p { letter-spacing: 3px } @layer base { p { margin: 9px } }</style>'
         )
     );
-    await expect(title).toHaveCSS('letter-spacing', '3px');
-    // The margin Material gives it, not that of a bare h2.
-    await expect(title).toHaveCSS('margin-top', '0px');
+    await expect(help).toHaveCSS('letter-spacing', '3px');
+    // The margin Material gives it, not that of a bare paragraph.
+    expect(margin).not.toBe('9px');
+    await expect(help).toHaveCSS('margin-top', margin);
 });

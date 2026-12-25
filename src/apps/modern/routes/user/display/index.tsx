@@ -1,6 +1,5 @@
 import Button from 'ui/components/Button/Button';
 import { SelectChangeEvent } from '@mui/material/Select';
-import Stack from '@mui/material/Stack';
 import React, { useCallback } from 'react';
 
 import { DisplayPreferences } from 'apps/modern/features/preferences/components/DisplayPreferences';
@@ -13,6 +12,7 @@ import type { DisplaySettingsValues } from 'apps/modern/features/preferences/typ
 import LoadingComponent from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import globalize from 'lib/globalize';
+import { Title } from 'ui';
 
 export default function UserDisplayPreferences() {
     const { loading, submitChanges, updateField, values } =
@@ -53,34 +53,35 @@ export default function UserDisplayPreferences() {
             id='displayPreferencesPage'
             title={globalize.translate('Display')}
         >
-            <div className='settingsContainer padded-left padded-right padded-bottom-page'>
-                <form onSubmit={handleSubmitForm} style={{ margin: 'auto' }}>
-                    <Stack spacing={4}>
-                        <LocalizationPreferences
-                            onChange={handleFieldChange}
-                            values={values}
-                        />
-                        <DisplayPreferences
-                            onChange={handleFieldChange}
-                            values={values}
-                        />
-                        <LibraryPreferences
-                            onChange={handleFieldChange}
-                            values={values}
-                        />
-                        <NextUpPreferences
-                            onChange={handleFieldChange}
-                            values={values}
-                        />
-                        <ItemDetailPreferences
-                            onChange={handleFieldChange}
-                            values={values}
-                        />
+            <div className='rf-preferences padded-left padded-right padded-bottom-page'>
+                <Title kind='page' level={1}>
+                    {globalize.translate('Display')}
+                </Title>
+                <form onSubmit={handleSubmitForm}>
+                    <LocalizationPreferences
+                        onChange={handleFieldChange}
+                        values={values}
+                    />
+                    <DisplayPreferences
+                        onChange={handleFieldChange}
+                        values={values}
+                    />
+                    <LibraryPreferences
+                        onChange={handleFieldChange}
+                        values={values}
+                    />
+                    <NextUpPreferences
+                        onChange={handleFieldChange}
+                        values={values}
+                    />
+                    <ItemDetailPreferences
+                        onChange={handleFieldChange}
+                        values={values}
+                    />
 
-                        <Button type='submit' size='large'>
-                            {globalize.translate('Save')}
-                        </Button>
-                    </Stack>
+                    <Button type='submit' size='large'>
+                        {globalize.translate('Save')}
+                    </Button>
                 </form>
             </div>
         </Page>

@@ -1,7 +1,6 @@
 /*
  * Classic vs Frosted beyond tokens, on the surfaces a signed-in household actually looks at: the
- * application toolbar and Display preferences (#173), then the home shelves and the library grid
- * (#175). Same contract as the wizard's
+ * application toolbar (#173), then the home shelves and the library grid (#175). Same contract as the wizard's
  * `apps/wizard/wizardMaterial.scss` (#145/#169) — the material is read from the `data-rf-surface-*`
  * recipe that `PresentationProvider` projects onto `<html>` and from `--rf-*` tokens, never from a
  * theme id.
@@ -56,47 +55,6 @@
 }
 
 :root[data-rf-surface-elevation='level3'] .MuiAppBar-colorDefault:not([data-rf-header-separator].MuiPaper-elevation0) {
-    box-shadow: var(--rf-elevation-level3, none);
-}
-
-/*
- * Display preferences.
- *
- * The page's form is the only box on it, and it carries no material at all today: `settingsContainer`
- * is styled nowhere in the tree, and the class appears in no stylesheet the build emits. The form is
- * already inset by the container's `padded-left` / `padded-right`, so giving it a surface needs no
- * padding of its own — which is what keeps this material-only.
- */
-:root[data-rf-surface-variant] #displayPreferencesPage form {
-    border-radius: var(--rf-shape-radius-lg, 0);
-}
-
-:root[data-rf-surface-variant='opaque'] #displayPreferencesPage form {
-    background: var(--rf-color-surface, #202020);
-}
-
-:root[data-rf-surface-variant='glass'] #displayPreferencesPage form {
-    @include glass.rf-glass-surface;
-}
-
-:root[data-rf-surface-border='hairline'] #displayPreferencesPage form {
-    outline: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
-    outline-offset: -1px;
-}
-
-:root[data-rf-surface-elevation='level0'] #displayPreferencesPage form {
-    box-shadow: var(--rf-elevation-level0, none);
-}
-
-:root[data-rf-surface-elevation='level1'] #displayPreferencesPage form {
-    box-shadow: var(--rf-elevation-level1, none);
-}
-
-:root[data-rf-surface-elevation='level2'] #displayPreferencesPage form {
-    box-shadow: var(--rf-elevation-level2, none);
-}
-
-:root[data-rf-surface-elevation='level3'] #displayPreferencesPage form {
     box-shadow: var(--rf-elevation-level3, none);
 }
 

@@ -7,7 +7,6 @@ import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
 import React, { Fragment } from 'react';
 
 import { appHost } from 'components/apphost';
@@ -17,6 +16,7 @@ import globalize from 'lib/globalize';
 
 import { useScreensavers } from '../hooks/useScreensavers';
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
+import { PreferenceSection } from './PreferenceSection';
 
 interface DisplayPreferencesProps {
     onChange: (event: SelectChangeEvent | React.SyntheticEvent) => void;
@@ -30,11 +30,7 @@ export function DisplayPreferences({
     const { screensavers } = useScreensavers();
 
     return (
-        <Stack spacing={3}>
-            <Typography variant='h2'>
-                {globalize.translate('Display')}
-            </Typography>
-
+        <PreferenceSection title={globalize.translate('Display')}>
             {appHost.supports(AppFeature.DisplayMode) && (
                 <FormControl fullWidth>
                     <InputLabel id='display-settings-layout-label'>
@@ -250,6 +246,6 @@ export function DisplayPreferences({
                     {globalize.translate('EnableBlurHashHelp')}
                 </FormHelperText>
             </FormControl>
-        </Stack>
+        </PreferenceSection>
     );
 }

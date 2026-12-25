@@ -5,7 +5,6 @@ import Link from '@mui/material/Link';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 
 import {
@@ -18,6 +17,7 @@ import globalize from 'lib/globalize';
 import datetime from 'scripts/datetime';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
+import { PreferenceSection } from './PreferenceSection';
 
 interface LocalizationPreferencesProps {
     onChange: (event: SelectChangeEvent) => void;
@@ -35,11 +35,7 @@ export function LocalizationPreferences({
         return null;
     }
     return (
-        <Stack spacing={3}>
-            <Typography variant='h2'>
-                {globalize.translate('Localization')}
-            </Typography>
-
+        <PreferenceSection title={globalize.translate('Localization')}>
             {appHost.supports(AppFeature.DisplayLanguage) && (
                 <FormControl fullWidth>
                     <InputLabel id='display-settings-language-label'>
@@ -65,6 +61,7 @@ export function LocalizationPreferences({
                     </Select>
                     <FormHelperText
                         component={Stack}
+                        sx={{ alignItems: 'flex-start' }}
                         id='display-settings-language-description'
                     >
                         <span>
@@ -109,6 +106,6 @@ export function LocalizationPreferences({
                     </Select>
                 </FormControl>
             )}
-        </Stack>
+        </PreferenceSection>
     );
 }

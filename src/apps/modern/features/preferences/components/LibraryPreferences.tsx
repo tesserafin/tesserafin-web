@@ -5,15 +5,14 @@ import FormHelperText from '@mui/material/FormHelperText';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
-import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 
 import globalize from 'lib/globalize';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
+import { PreferenceSection } from './PreferenceSection';
 
 interface LibraryPreferencesProps {
     // The page's own handler already accepts both shapes — `UserDisplayPreferences` types it as
@@ -28,11 +27,7 @@ export function LibraryPreferences({
     values
 }: Readonly<LibraryPreferencesProps>) {
     return (
-        <Stack spacing={3}>
-            <Typography variant='h2'>
-                {globalize.translate('HeaderLibraries')}
-            </Typography>
-
+        <PreferenceSection title={globalize.translate('HeaderLibraries')}>
             {/*
              * #139 gate 5 — the same choice the first-run wizard offers, reachable afterwards by
              * anyone, for themselves. No administrator right and no content-pack permission is
@@ -174,6 +169,6 @@ export function LibraryPreferences({
                     )}
                 </FormHelperText>
             </FormControl>
-        </Stack>
+        </PreferenceSection>
     );
 }

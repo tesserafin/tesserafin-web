@@ -1,0 +1,22 @@
+.rf-preferences {
+    display: grid;
+    gap: var(--rf-spacing-lg, 24px);
+    padding-block: var(--rf-spacing-lg, 24px);
+
+    > form {
+        display: grid;
+        gap: var(--rf-spacing-lg, 24px);
+        width: min(48rem, 100%);
+    }
+}
+
+.rf-preference-section {
+    display: grid;
+    gap: var(--rf-spacing-lg, 24px);
+    padding: var(--rf-spacing-lg, 24px);
+    border-radius: var(--rf-shape-radius-lg, 0);
+
+    @media (width <= 40rem) {
+        padding: var(--rf-spacing-md, 16px);
+    }
+}
