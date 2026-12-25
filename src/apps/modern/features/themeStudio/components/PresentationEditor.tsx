@@ -1,11 +1,6 @@
 import Button from 'ui/components/Button/Button';
 import Checkbox from '@mui/material/Checkbox';
-import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import FormHelperText from '@mui/material/FormHelperText';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import React, { type FC } from 'react';
@@ -19,6 +14,7 @@ import {
     type Group,
     type Order
 } from 'themes/platform/vocabulary';
+import { SelectField } from 'ui/components/Field/SelectField';
 
 import { SECTIONS } from '../sections';
 import { SettingsTitle } from './ComponentPicker';
@@ -126,29 +122,35 @@ const GroupFields: FC<FieldProps<Group>> = ({ field, path, ...draft }) => (
 );
 
 const ChoiceField: FC<FieldProps<Choice>> = ({ field, path, read, write }) => {
-    const id = `presentation-${attributeOf(path)}`;
-    const helpId = field.help && `${id}-help`;
+    const name = `presentation-${attributeOf(path)}`;
+    const helpId = field.help && `${name}-help`;
+    const values = valuesOf(field);
 
     return (
-        <FormControl fullWidth size='small'>
-            <InputLabel id={id}>{field.label}</InputLabel>
-            <Select
-                labelId={id}
+        <div>
+            <SelectField
+                name={name}
                 label={field.label}
                 aria-describedby={helpId}
-                value={read(path)}
-                onChange={(event) => write(path, event.target.value)}
-            >
-                {valuesOf(field).map((value) => (
-                    <MenuItem key={value} value={value}>
-                        {field.options[value]}
-                    </MenuItem>
-                ))}
-            </Select>
+                value={String(read(path))}
+                options={values.map((value) => ({
+                    value: String(value),
+                    label: field.options[value]
+                }))}
+                // A number stays a number in the draft.
+                onChange={(chosen) =>
+                    write(
+                        path,
+                        values.find((value) => String(value) === chosen)
+                    )
+                }
+            />
             {field.help && (
-                <FormHelperText id={helpId}>{field.help}</FormHelperText>
+                <span id={helpId} data-rf-slot='field-help'>
+                    {field.help}
+                </span>
             )}
-        </FormControl>
+        </div>
     );
 };
 

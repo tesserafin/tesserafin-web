@@ -52,7 +52,11 @@ export const TokenEditor: FC<TokenEditorProps> = ({ tokens, onChange }) => {
                 ).length;
 
                 return (
-                    <Accordion key={group} defaultExpanded={index === 0}>
+                    <Accordion
+                        key={group}
+                        defaultExpanded={index === 0}
+                        slotProps={{ transition: { unmountOnExit: true } }}
+                    >
                         <AccordionSummary>
                             <Typography component='span'>
                                 {group}

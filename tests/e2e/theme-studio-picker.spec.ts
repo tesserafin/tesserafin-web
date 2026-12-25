@@ -22,11 +22,8 @@ test('pick a preview component, edit, return and undo without applying', async (
     ).toBeFocused();
     await expect(button('Undo')).toBeDisabled();
     await page
-        .locator(
-            '[role="combobox"][aria-labelledby~="presentation-media-card-title-placement"]'
-        )
-        .click();
-    await page.locator('[role="option"][data-value="overlay"]').click();
+        .locator('select[name="presentation-media-card-title-placement"]')
+        .selectOption('overlay');
     await expect(card).toHaveAttribute('data-rf-title-placement', 'overlay');
     await button('Back to preview').click();
     await expect(picker).toBeFocused();

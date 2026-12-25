@@ -1,12 +1,9 @@
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Button from 'ui/components/Button/Button';
+import { SelectField } from 'ui/components/Field/SelectField';
 import Divider from '@mui/material/Divider';
-import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
@@ -42,17 +39,22 @@ import { useProtectedSurface } from 'themes/platform/protectedSurface';
 
 import './ThemeStudio.scss';
 
-const PROFILES: { id: PreviewProfile; label: string }[] = [
-    { id: 'pointer', label: 'Desktop / pointer' },
-    { id: 'touch', label: 'Mobile / touch' },
-    { id: 'remote', label: 'TV / remote' }
+const PROFILES: { value: PreviewProfile; label: string }[] = [
+    { value: 'pointer', label: 'Desktop / pointer' },
+    { value: 'touch', label: 'Mobile / touch' },
+    { value: 'remote', label: 'TV / remote' }
 ];
 
-const SURFACES: { id: PreviewSurface; label: string }[] = [
-    { id: 'home', label: 'Home' },
-    { id: 'library', label: 'Library' },
-    { id: 'itemDetails', label: 'Item details' },
-    { id: 'login', label: 'Sign in' }
+const SURFACES: { value: PreviewSurface; label: string }[] = [
+    { value: 'home', label: 'Home' },
+    { value: 'library', label: 'Library' },
+    { value: 'itemDetails', label: 'Item details' },
+    { value: 'login', label: 'Sign in' }
+];
+
+const MODES = [
+    { value: 'dark', label: 'Dark' },
+    { value: 'light', label: 'Light' }
 ];
 
 /**
@@ -472,87 +474,35 @@ export const ThemeStudio: FC<{
                                     flexWrap: 'wrap'
                                 }}
                             >
-                                <FormControl
-                                    size='small'
-                                    sx={{ minWidth: 180 }}
-                                >
-                                    <InputLabel id='studio-profile'>
-                                        Preview profile
-                                    </InputLabel>
-                                    <Select
-                                        labelId='studio-profile'
-                                        label='Preview profile'
-                                        value={profile}
-                                        onChange={(event) =>
-                                            setProfile(
-                                                event.target
-                                                    .value as PreviewProfile
-                                            )
-                                        }
-                                    >
-                                        {PROFILES.map((item) => (
-                                            <MenuItem
-                                                key={item.id}
-                                                value={item.id}
-                                            >
-                                                {item.label}
-                                            </MenuItem>
-                                        ))}
-                                    </Select>
-                                </FormControl>
+                                <SelectField
+                                    name='studio-profile'
+                                    label='Preview profile'
+                                    value={profile}
+                                    options={PROFILES}
+                                    onChange={(value) =>
+                                        setProfile(value as PreviewProfile)
+                                    }
+                                />
 
-                                <FormControl
-                                    size='small'
-                                    sx={{ minWidth: 150 }}
-                                >
-                                    <InputLabel id='studio-surface'>
-                                        Screen
-                                    </InputLabel>
-                                    <Select
-                                        labelId='studio-surface'
-                                        label='Screen'
-                                        value={surface}
-                                        onChange={(event) =>
-                                            setSurface(
-                                                event.target
-                                                    .value as PreviewSurface
-                                            )
-                                        }
-                                    >
-                                        {SURFACES.map((item) => (
-                                            <MenuItem
-                                                key={item.id}
-                                                value={item.id}
-                                            >
-                                                {item.label}
-                                            </MenuItem>
-                                        ))}
-                                    </Select>
-                                </FormControl>
+                                <SelectField
+                                    name='studio-surface'
+                                    label='Screen'
+                                    value={surface}
+                                    options={SURFACES}
+                                    onChange={(value) =>
+                                        setSurface(value as PreviewSurface)
+                                    }
+                                />
 
-                                <FormControl
-                                    size='small'
-                                    sx={{ minWidth: 130 }}
-                                >
-                                    <InputLabel id='studio-mode'>
-                                        Mode
-                                    </InputLabel>
-                                    <Select
-                                        labelId='studio-mode'
-                                        label='Mode'
-                                        value={mode}
-                                        onChange={(event) =>
-                                            setMode(
-                                                event.target.value as
-                                                    | 'light'
-                                                    | 'dark'
-                                            )
-                                        }
-                                    >
-                                        <MenuItem value='dark'>Dark</MenuItem>
-                                        <MenuItem value='light'>Light</MenuItem>
-                                    </Select>
-                                </FormControl>
+                                <SelectField
+                                    name='studio-mode'
+                                    label='Mode'
+                                    value={mode}
+                                    options={MODES}
+                                    onChange={(value) =>
+                                        setMode(value as 'light' | 'dark')
+                                    }
+                                />
                             </Stack>
 
                             <Stack

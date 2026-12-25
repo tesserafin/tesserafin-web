@@ -78,25 +78,15 @@ function clickButtonLabelled(text: string) {
     });
 }
 
-/** Opens the MUI select labelled by `labelId` and picks `value`, as a pointer user would. */
-function choose(labelId: string, value: string) {
-    const combobox = container.querySelector(
-        `[role="combobox"][aria-labelledby~="${labelId}"]`
+/** Picks `value` in the list called `name`, as a person would. */
+function choose(name: string, value: string) {
+    const select = container.querySelector<HTMLSelectElement>(
+        `select[name="${name}"]`
     );
-    if (!combobox) throw new Error(`No select labelled "${labelId}"`);
+    if (!select) throw new Error(`No list called "${name}"`);
     act(() => {
-        combobox.dispatchEvent(
-            new MouseEvent('mousedown', { bubbles: true, button: 0 })
-        );
-    });
-    // Scoped to THIS select's listbox: MUI keeps a closing menu mounted for its exit transition,
-    // and an unscoped query clicked "large" in the previous select's list instead.
-    const option = document.querySelector<HTMLElement>(
-        `[role="listbox"][aria-labelledby~="${labelId}"] [role="option"][data-value="${value}"]`
-    );
-    if (!option) throw new Error(`No option "${value}" for "${labelId}"`);
-    act(() => {
-        option.click();
+        select.value = value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
     });
 }
 
@@ -178,10 +168,11 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
                 root = createRoot(container);
             });
             render();
-            const combobox = container.querySelector(
-                '[role="combobox"][aria-labelledby~="presentation-section-title-align"]'
-            );
-            expect(combobox?.textContent).toBe('Centre');
+            expect(
+                container.querySelector<HTMLSelectElement>(
+                    'select[name="presentation-section-title-align"]'
+                )?.value
+            ).toBe('center');
 
             const stored = loadDraft();
             if (!stored) throw new Error('the draft must be persisted');

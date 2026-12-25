@@ -60,11 +60,8 @@ test('a second device follows the account until it chooses a local theme', async
             page.locator('[data-studio-settings=header]')
         ).toBeFocused();
         await page
-            .locator(
-                '[aria-labelledby~="presentation-header-anchor"][role="combobox"]'
-            )
-            .click();
-        await page.locator('[role="option"][data-value="static"]').click();
+            .locator('select[name="presentation-header-anchor"]')
+            .selectOption('static');
         await page
             .getByRole('button', { name: 'Publish to my account' })
             .click();
