@@ -5,31 +5,19 @@ import type { TesserafinTokens, TokensOverride } from 'ui/tokens/types';
 
 import type { ThemeDraft } from './draftFormat';
 
-const all = (group: object, value: string) =>
-    Object.fromEntries(Object.keys(group).map((name) => [name, value]));
-
-/** The tokens of a draft in a state that the page itself has from a media query (`themeCss.ts`). */
-export function previewTokens(
-    { manifest: { profiles = {} }, tokens }: ThemeDraft,
-    state: Readonly<
-        Record<'remote' | 'reducedTransparency' | 'reducedMotion', boolean>
-    >
-): TesserafinTokens {
+/** The tokens of a draft for someone who asked their system for less transparency (`themeCss.ts`). */
+export function withoutTransparency({
+    manifest: { profiles },
+    tokens
+}: ThemeDraft): TesserafinTokens {
     const overrides: (TokensOverride | undefined)[] = [
-        ...(state.remote ? [profiles.remote] : []),
-        ...(state.reducedTransparency
-            ? [
-                  { color: opaqueSurfaces(tokens.color) },
-                  profiles.reducedTransparency,
-                  { blur: all(tokens.blur, '0') }
-              ]
-            : []),
-        ...(state.reducedMotion
-            ? [
-                  profiles.reducedMotion,
-                  { motion: { duration: all(tokens.motion.duration, '0ms') } }
-              ]
-            : [])
+        { color: opaqueSurfaces(tokens.color) },
+        profiles?.reducedTransparency,
+        {
+            blur: Object.fromEntries(
+                Object.keys(tokens.blur).map((name) => [name, '0'])
+            )
+        }
     ];
     return overrides.reduce<TesserafinTokens>(
         (merged, override) => deepmerge(merged, override ?? {}),

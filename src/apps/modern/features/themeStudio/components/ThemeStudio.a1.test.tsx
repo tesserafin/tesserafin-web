@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,6 +10,7 @@ import { parseDraft, serialiseDraft } from '../draftFormat';
 import { loadDraft } from '../draftStorage';
 import { appliedManifest } from '../testing/applied';
 
+import { previewed } from '../testing/preview';
 import { ThemeStudio } from './ThemeStudio';
 
 /*
@@ -64,7 +66,11 @@ afterEach(() => {
 
 function render() {
     act(() => {
-        root.render(<ThemeStudio />);
+        root.render(
+            <MemoryRouter>
+                <ThemeStudio />
+            </MemoryRouter>
+        );
     });
 }
 
@@ -90,11 +96,6 @@ function choose(name: string, value: string) {
     });
 }
 
-const preview = () =>
-    container.querySelector<HTMLElement>(
-        '[data-testid="theme-studio-preview"]'
-    );
-
 /**
  * Each flow drives the whole Studio through real MUI selects and inputs. Alone a flow takes 1-3 s;
  * under the full suite's parallel load it has crossed the 5 s default, so the budget is explicit.
@@ -103,31 +104,20 @@ const FLOW_TIMEOUT = 15_000;
 
 describe('Theme Studio — THEME-A1 settings are real', () => {
     it(
-        'acts in the preview through the real primitives',
+        'shows each choice in the preview, on every screen',
         () => {
             render();
             clickButtonLabelled('Copy Tesserafin Classic');
-
             choose('presentation-title-size', 'small');
-            choose('presentation-media-card-title-lines', '3');
-            // The choices are on the preview as they are on a page.
-            expect(preview()?.dataset.rfTitleSize).toBe('small');
             expect(
-                preview()?.querySelector('[data-rf-slot="media-card"]')
-                    ?.className
-            ).toContain('rf-media-card--title-3');
-
+                previewed(container)?.manifest.presentation?.title?.size
+            ).toBe('small');
+            choose('studio-device', 'tv');
             choose('presentation-tabs-mark', 'fill');
-            choose('studio-surface', 'library');
-            expect(preview()?.getAttribute('data-rf-tabs-mark')).toBe('fill');
-
-            choose('presentation-grid-people', 'large');
-            choose('studio-surface', 'itemDetails');
-            expect(
-                preview()
-                    ?.querySelector('[aria-label="Preview cast"]')
-                    ?.getAttribute('data-rf-grid-size')
-            ).toBe('large');
+            expect(previewed(container)?.manifest.presentation).toMatchObject({
+                title: { size: 'small' },
+                tabs: { mark: 'fill' }
+            });
         },
         FLOW_TIMEOUT
     );

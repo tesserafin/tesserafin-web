@@ -10,6 +10,7 @@ import { presentationAttributes } from './platform/attributes';
 import type { ShownTheme } from './platform/contract';
 import { resolvePresentation } from './platform/resolvePresentation';
 import { officialTheme, readChoice, themeChoice } from './registry';
+import { studioFrame } from './studioFrame';
 import { changeTheme } from './themeTransition';
 
 export interface ShownThemes {
@@ -24,6 +25,7 @@ export interface ShownThemes {
 const MEMORY = 'tesserafin.theme';
 
 function remember(theme: ShownTheme): void {
+    if (studioFrame) return;
     const { id, mode, background, auto, css, presentation, text } = theme;
     // The application holds the rest of an official theme.
     const own = css === undefined ? undefined : { css, presentation, text };

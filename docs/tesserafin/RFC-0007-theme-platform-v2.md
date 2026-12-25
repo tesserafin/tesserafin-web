@@ -376,6 +376,8 @@ compiled scope carries `:not([data-rf-protected])`. While one of those screens i
 applies anywhere in the document — not on the screen and not on an ancestor that could hide or cover
 it. Tokens and recipes still apply there. The Studio is protected for recovery as much as for
 trust: a theme whose CSS breaks the app can always be removed from a Studio its CSS cannot reach.
+Its preview is the application itself, in a frame (`studioFrame.ts`): that page alone draws the draft,
+with its CSS and fonts, under the same scope and on the same protected pages as an applied theme.
 
 ### 7.3 Theme packages, asset roles and fonts
 

@@ -208,10 +208,12 @@ async function applyRecipeThroughStudio(
     const start = page.getByRole('button', { name: /Copy Tesserafin Glass/i });
     const editor = page.locator('[data-testid="theme-studio-page-library"]');
 
-    await expect(start.or(editor).first()).toBeVisible({ timeout: 30_000 });
+    const pages = page.getByRole('tab', { name: 'Pages', exact: true });
+    await expect(start.or(pages).first()).toBeVisible({ timeout: 30_000 });
     if (await start.isVisible().catch(() => false)) {
         await start.click();
     }
+    await pages.click();
     await expect(
         editor,
         'the Studio must offer a real Library composition control'

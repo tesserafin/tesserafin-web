@@ -1,6 +1,7 @@
 import { flushSync } from 'react-dom';
 
 import { isMotionReduced } from './motionChoice';
+import { studioFrame } from './studioFrame';
 
 import './themeTransition.scss';
 
@@ -8,9 +9,13 @@ const CHANGING = 'data-rf-changing-theme';
 /** How long the picture of the last theme may wait for the fonts of the next one, in ms. */
 const PATIENCE = 250;
 
-/** Nobody sees the first theme arrive, and nobody who asked for less motion sees any. */
+/**
+ * Nobody sees the first theme arrive, and nobody who asked for less motion sees any. What is edited
+ * in the Studio answers at once.
+ */
 const isStill = () =>
     !document.startViewTransition ||
+    studioFrame !== null ||
     document.visibilityState !== 'visible' ||
     document.querySelector('[data-rf-slot="splash"]') !== null ||
     isMotionReduced();

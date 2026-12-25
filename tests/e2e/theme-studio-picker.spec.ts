@@ -11,7 +11,7 @@ test('pick a preview component, edit, return and undo without applying', async (
         page.getByRole('button', { name, exact: true });
     await button('Copy Tesserafin Classic').click();
     const picker = button('Pick component');
-    const preview = page.getByTestId('theme-studio-preview');
+    const preview = page.frameLocator('[data-testid="theme-studio-preview"]');
     const card = preview.locator('[data-rf-slot="media-card"]').first();
     await picker.click();
     await card.hover();
@@ -25,6 +25,15 @@ test('pick a preview component, edit, return and undo without applying', async (
         .locator('select[name="presentation-media-card-title-placement"]')
         .selectOption('overlay');
     await expect(card).toHaveAttribute('data-rf-title-placement', 'overlay');
+    // The theme of this device is another one, and stays so.
+    await expect(preview.locator('html')).toHaveAttribute(
+        'data-rf-theme',
+        /^own\./
+    );
+    await expect(page.locator('html')).not.toHaveAttribute(
+        'data-rf-theme',
+        /^own\./
+    );
     await button('Back to preview').click();
     await expect(picker).toBeFocused();
     await button('Undo').click();

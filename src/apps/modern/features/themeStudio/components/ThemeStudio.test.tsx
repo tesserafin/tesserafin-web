@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,6 +9,7 @@ import { createDraft } from '../draftState';
 import { getOfficialSource } from '../officialSources';
 import { appliedManifest } from '../testing/applied';
 
+import { previewed } from '../testing/preview';
 import { ThemeStudio } from './ThemeStudio';
 
 /*
@@ -46,7 +48,11 @@ function requireSource(id: string) {
 
 function render() {
     act(() => {
-        root.render(<ThemeStudio />);
+        root.render(
+            <MemoryRouter>
+                <ThemeStudio />
+            </MemoryRouter>
+        );
     });
 }
 
@@ -110,11 +116,7 @@ describe('Theme Studio — the whole path', () => {
         await act(async () => {
             await new Promise((resolve) => setTimeout(resolve, 20));
         });
-        expect(
-            container
-                .querySelector('[data-testid="theme-studio-preview"]')
-                ?.getAttribute('data-rf-theme')
-        ).toBe('official.cinema');
+        expect(previewed(container)?.basedOn.id).toBe('official.cinema');
         expect(appliedManifest()).toBeUndefined();
     }, 15000);
 
@@ -126,7 +128,7 @@ describe('Theme Studio — the whole path', () => {
             container.querySelector('[data-testid="theme-studio-preview"]')
         ).not.toBeNull();
         expect(
-            container.querySelector('[data-testid="theme-studio-token-editor"]')
+            container.querySelector('[data-testid="theme-studio-essentials"]')
         ).not.toBeNull();
 
         // The whole point of "explicit Apply": creating and previewing a draft changes nothing.
@@ -140,7 +142,13 @@ describe('Theme Studio — the whole path', () => {
         const onApply = vi.fn(async () => undefined);
         const click = (text: string) =>
             act(async () => findButton(text)?.click());
-        act(() => root.render(<ThemeStudio onApply={onApply} />));
+        act(() =>
+            root.render(
+                <MemoryRouter>
+                    <ThemeStudio onApply={onApply} />
+                </MemoryRouter>
+            )
+        );
         clickButtonLabelled('Copy Tesserafin Classic');
         expect(findButton('Stop using this theme')).toBeUndefined();
 
@@ -148,7 +156,13 @@ describe('Theme Studio — the whole path', () => {
         expect(appliedManifest()?.id).toBe('local.my-theme');
         expect(onApply).toHaveBeenLastCalledWith(true);
 
-        act(() => root.render(<ThemeStudio applied onApply={onApply} />));
+        act(() =>
+            root.render(
+                <MemoryRouter>
+                    <ThemeStudio applied onApply={onApply} />
+                </MemoryRouter>
+            )
+        );
         await click('Stop using this theme');
         expect(onApply).toHaveBeenLastCalledWith(false);
         expect(appliedManifest()).toBeUndefined();
@@ -224,35 +238,34 @@ describe('Theme Studio — the whole path', () => {
         }
     });
 
-    it('renders the preview with real ui primitives, not look-alikes', () => {
+    it('shows the last draft that can be drawn', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
-        const preview = container.querySelector(
-            '[data-testid="theme-studio-preview"]'
-        );
-        expect(
-            preview?.querySelector('[data-rf-slot="media-shelf"]')
-        ).not.toBeNull();
-        expect(
-            preview?.querySelector('[data-rf-slot="media-card"]')
-        ).not.toBeNull();
-    });
-
-    it('projects the draft tokens onto the preview container only', () => {
-        render();
-        clickButtonLabelled('Copy Tesserafin Classic');
-        const preview = container.querySelector(
-            '[data-testid="theme-studio-preview"]'
-        ) as HTMLElement;
-        expect(
-            preview.style.getPropertyValue('--rf-color-background')
-        ).not.toBe('');
-        // Nothing leaked to the document root.
-        expect(
-            document.documentElement.style.getPropertyValue(
-                '--rf-color-background'
-            )
-        ).toBe('');
+        const type = (value: string) => {
+            const input = container.querySelector<HTMLInputElement>(
+                '[data-testid="theme-studio-essentials"] [data-token-path="color.dark.primary"]'
+            )!;
+            const { set } = Object.getOwnPropertyDescriptor(
+                HTMLInputElement.prototype,
+                'value'
+            )!;
+            act(() => {
+                set!.call(input, value);
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+        };
+        const shown = () => previewed(container)?.tokens.color.dark;
+        type('#ff7a00');
+        // What was drawn in the main colour goes with it.
+        expect(shown()).toMatchObject({
+            primary: '#ff7a00',
+            progressFill: '#ff7a00',
+            focus: '#ff7a00',
+            success: '#18b8b2'
+        });
+        type('#ff');
+        expect(findButton('Apply to Tesserafin')?.disabled).toBe(true);
+        expect(shown()?.primary).toBe('#ff7a00');
     });
 });
 

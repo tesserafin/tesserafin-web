@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,6 +8,7 @@ import { PROTECTED_ATTRIBUTE } from 'themes/platform/attributes';
 
 import { loadDraft } from '../draftStorage';
 
+import { previewed } from '../testing/preview';
 import { ThemeStudio } from './ThemeStudio';
 
 /**
@@ -56,7 +58,14 @@ afterEach(() => {
     window.localStorage.clear();
 });
 
-const render = () => act(() => root.render(<ThemeStudio />));
+const render = () =>
+    act(() =>
+        root.render(
+            <MemoryRouter>
+                <ThemeStudio />
+            </MemoryRouter>
+        )
+    );
 
 function clickButton(text: string) {
     const button = [...container.querySelectorAll('button')].find((candidate) =>
@@ -86,10 +95,6 @@ function typeCss(value: string) {
     });
 }
 
-const previewStyle = () =>
-    container.querySelector('[data-testid="theme-studio-preview"] > style')
-        ?.textContent ?? '';
-
 const FLOW_TIMEOUT = 15_000;
 
 describe('Theme Studio — Web source layer', () => {
@@ -112,13 +117,13 @@ describe('Theme Studio — Web source layer', () => {
     );
 
     it(
-        'applies accepted CSS to the preview only, scoped to it, and saves it with the draft',
+        'applies accepted CSS to the preview, and saves it with the draft',
         () => {
             render();
             clickButton('Copy Tesserafin Classic');
             typeCss('[data-rf-slot="media-card"] { border-radius: 0; }');
-            expect(previewStyle()).toContain(
-                '[data-rf-studio-preview] [data-rf-slot="media-card"] {\n    border-radius: 0;\n}'
+            expect(previewed(container)?.manifest.web?.css).toContain(
+                'border-radius: 0'
             );
             expect(loadDraft()?.manifest.web).toEqual({
                 css: '[data-rf-slot="media-card"] { border-radius: 0; }'
@@ -139,7 +144,7 @@ describe('Theme Studio — Web source layer', () => {
             expect(container.textContent).toContain(
                 'classes and ids are internal'
             );
-            expect(previewStyle()).toBe('');
+            expect(previewed(container)?.manifest.web).toBeUndefined();
         },
         FLOW_TIMEOUT
     );

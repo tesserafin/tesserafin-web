@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -76,52 +77,17 @@ function choose(name: string, value: string) {
     });
 }
 
-const bar = (state: 'rest' | 'scrolled') =>
-    container.querySelector<HTMLElement>(`[data-rf-preview-header="${state}"]`);
-const nav = () =>
-    container.querySelector<HTMLElement>(
-        '[data-testid="theme-studio-preview-header"] nav'
-    );
-
 describe('Theme Studio — THEME-B1 header settings are real', () => {
-    it(
-        'acts on the preview bar, at rest and scrolled',
-        () => {
-            act(() => root.render(<ThemeStudio />));
-            clickButtonLabelled('Copy Tesserafin Classic');
-            expect(bar('rest')?.dataset.rfHeaderMaterial).toBe('transparent');
-            expect(bar('scrolled')?.dataset.rfHeaderMaterial).toBe('surface');
-
-            choose('presentation-header-material-scrolled', 'glass');
-            choose('presentation-header-material-rest', 'glass');
-            choose('presentation-header-density', 'spacious');
-            expect(bar('rest')?.dataset.rfHeaderMaterial).toBe('glass');
-            expect(bar('rest')?.dataset.rfHeaderDensity).toBe('spacious');
-            // The sibling set first is kept, not reset to the default it would fall back to.
-            expect(bar('scrolled')?.dataset.rfHeaderMaterial).toBe('glass');
-        },
-        FLOW_TIMEOUT
-    );
-
-    it(
-        'hides the brand name visually but keeps it as the link name',
-        () => {
-            act(() => root.render(<ThemeStudio />));
-            clickButtonLabelled('Copy Tesserafin Classic');
-            choose('presentation-header-brand-show', 'mark');
-            const brand = container.querySelector(
-                '[data-rf-header-brand="mark"]'
-            );
-            expect(brand?.textContent).toContain('Médiathèque');
-            expect(brand?.querySelector('img')).not.toBeNull();
-        },
-        FLOW_TIMEOUT
-    );
-
     it(
         'reaches the live record on Apply',
         () => {
-            act(() => root.render(<ThemeStudio />));
+            act(() =>
+                root.render(
+                    <MemoryRouter>
+                        <ThemeStudio />
+                    </MemoryRouter>
+                )
+            );
             clickButtonLabelled('Copy Tesserafin Glass');
             choose('presentation-header-shape', 'floating');
             choose('presentation-header-separator', 'hairline');

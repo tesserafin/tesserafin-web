@@ -60,16 +60,22 @@ test('a second device follows the account until it has a theme of its own', asyn
             .getByRole('button', { name: 'Copy Tesserafin Classic' })
             .click();
         await page
-            .locator('[data-token-path="color.dark.primary"]')
+            .locator(
+                '#studio-part-essentials [data-token-path="color.dark.primary"]'
+            )
             .fill('#65dac5');
         await page.getByRole('button', { name: 'Pick component' }).click();
-        await page.locator('[data-rf-preview-header=rest]').click();
+        await page
+            .frameLocator('[data-testid="theme-studio-preview"]')
+            .locator('.MuiAppBar-root')
+            .click({ position: { x: 4, y: 4 } });
         await expect(
             page.locator('[data-studio-settings=header]')
         ).toBeFocused();
         await page
             .locator('select[name="presentation-header-anchor"]')
             .selectOption('static');
+        await page.getByRole('tab', { name: 'File', exact: true }).click();
         await page
             .getByRole('button', { name: 'Publish to my account' })
             .click();

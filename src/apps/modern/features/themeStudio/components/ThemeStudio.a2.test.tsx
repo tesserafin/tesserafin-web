@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,6 +11,7 @@ import { getOfficialSource } from '../officialSources';
 import { createDraft } from '../draftState';
 import { appliedManifest } from '../testing/applied';
 
+import { previewed } from '../testing/preview';
 import { ThemeStudio } from './ThemeStudio';
 
 /**
@@ -60,7 +62,14 @@ afterEach(() => {
     window.localStorage.clear();
 });
 
-const render = () => act(() => root.render(<ThemeStudio />));
+const render = () =>
+    act(() =>
+        root.render(
+            <MemoryRouter>
+                <ThemeStudio />
+            </MemoryRouter>
+        )
+    );
 
 function clickButton(text: string) {
     const button = [...container.querySelectorAll('button')].find((candidate) =>
@@ -95,11 +104,6 @@ const helper = (slot: string) =>
         `[data-text-slot="${slot}"] .MuiFormHelperText-root`
     )?.textContent;
 
-const previewHeadings = () =>
-    [
-        ...container.querySelectorAll('[data-testid="theme-studio-preview"] h2')
-    ].map((node) => node.textContent);
-
 /**
  * Each flow drives the whole Studio through real MUI selects and inputs. Alone a flow takes 1-3 s;
  * under the full suite's parallel load it has crossed the 5 s default, so the budget is explicit.
@@ -108,18 +112,18 @@ const FLOW_TIMEOUT = 15_000;
 
 describe('Theme Studio — THEME-A2 texts are real', () => {
     it(
-        'shows the application text, then the edit in the preview through the page resolution',
+        'shows the application text, then the edit in the preview',
         () => {
             render();
             clickButton('Copy Tesserafin Classic');
             expect(helper('home.nextUp.title')).toBe(
                 'Application text: “Next Up”'
             );
-            expect(previewHeadings()).toContain('Next Up');
 
             type('home.nextUp.title', 'Up next for you');
-            expect(previewHeadings()).toContain('Up next for you');
-            expect(previewHeadings()).not.toContain('Next Up');
+            expect(previewed(container)?.manifest.text?.slots).toEqual({
+                'home.nextUp.title': { 'en-us': 'Up next for you' }
+            });
         },
         FLOW_TIMEOUT
     );
