@@ -90,7 +90,7 @@ test.describe('primary pages at every form factor', () => {
                 await searchControl.click();
                 await page.waitForURL('**/#/search**', { timeout: 15_000 });
                 const field = page
-                    .locator('.searchFields input:visible')
+                    .locator('.rf-search__field input:visible')
                     .first();
                 await expect(field).toBeVisible({ timeout: 15_000 });
                 await field.fill(MOVIE_TITLE);

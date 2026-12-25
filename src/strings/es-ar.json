@@ -1737,7 +1737,6 @@
     "PluginsLoadError": "Ocurrió un error mientras se cargaban los complementos.",
     "RepositoriesPageLoadError": "Falló la carga de repositorios",
     "MessageRestoreDisclaimer": "PRECAUCIÓN: Estas a punto de restaurar un backup anterior. Tu servidor se va a mostrar no operativo durante todo el proceso y cualquier nueva información creada a partir del respaldo se va a perder.",
-    "RetryWithGlobalSearch": "Reintentar con una búsqueda global",
     "MessageBackupInProgress": "Respaldo en progreso",
     "MessageForgotPasswordPinReset": "Ingresa el PIN acá para terminar el restablecimiento de la contraseña",
     "MessageBackupDisclaimer": "Dependiendo del tamaño de tu biblioteca, el proceso de respaldo puede demorar una banda.",

@@ -1709,7 +1709,6 @@
     "PageNotFound": "Dit is niet de pagina die je zoekt.",
     "HeaderPageNotFound": "Pagina niet gevonden",
     "SettingsPageLoadError": "Laden van instellingenpagina mislukt",
-    "RetryWithGlobalSearch": "Alles doorzoeken",
     "StreamCountExceedsLimit": "Het aantal streams overschrijdt de limiet",
     "LabelGroupShowsIntoCollectionsHelp": "Series in een collectie worden in overzichten als één item gegroepeerd weergegeven.",
     "LabelGroupShowsIntoCollections": "Series groeperen in collecties",

@@ -1748,7 +1748,6 @@
     "PluginsLoadError": "플러그인을 불러오는 동안 오류가 발생했습니다.",
     "ReadInputAtNativeFramerateHelp": "이 옵션을 활성화하면 라이브 스트리밍이 조기에 중단되는 등의 일부 문제가 해결될 수 있습니다.",
     "RepositoriesPageLoadError": "저장소를 불러오는 데 실패했습니다",
-    "RetryWithGlobalSearch": "전역 검색으로 다시 시도하세요",
     "SettingsPageLoadError": "설정 페이지를 불러오는 데 실패했습니다",
     "StorageType.CDRom": "CD-ROM",
     "StorageType.Network": "네트워크",

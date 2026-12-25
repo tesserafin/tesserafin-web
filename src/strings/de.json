@@ -1712,7 +1712,6 @@
     "PageNotFound": "Dies ist nicht die Seite, die du suchst.",
     "SettingsPageLoadError": "Einstellungsseite konnte nicht geladen werden",
     "StreamCountExceedsLimit": "Die Anzahl der Streams überschreitet das Limit",
-    "RetryWithGlobalSearch": "Erneuter Versuch mit einer globalen Suche",
     "CustomSplashScreenSize": "Benutzerdefinierte Bilder sollten das Seitenverhältnis 16x9 und eine Mindestgröße von 1920x1080 haben.",
     "DeleteCustomImage": "Benutzerdefiniertes Bild löschen",
     "LabelGroupShowsIntoCollectionsHelp": "Serien in einer Sammlung werden bei der Anzeige von Serienlisten als ein gruppiertes Element dargestellt.",

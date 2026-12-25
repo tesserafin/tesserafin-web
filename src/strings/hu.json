@@ -1702,7 +1702,6 @@
     "ImageDeleteFailed": "A kép törlése nem sikerült",
     "ImageUploadCancelled": "A kép feltöltése megszakítva",
     "ImageUploadFailed": "A kép feltöltése sikertelen",
-    "RetryWithGlobalSearch": "Újra globális kereséssel",
     "SaveLyricsIntoMediaFolders": "Feliratok mentése a média mappába",
     "SearchForLyrics": "Feliratok keresése",
     "Retry": "Újra",

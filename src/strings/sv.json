@@ -1714,7 +1714,6 @@
     "ImageUploadFailed": "Uppladdning av bilden misslyckades",
     "UploadCustomImage": "Ladda upp anpassad bild",
     "StreamCountExceedsLimit": "Antalet strömmar överskrider gränsen",
-    "RetryWithGlobalSearch": "Försök igen med en global sökning",
     "SettingsPageLoadError": "Kunde inte ladda inställningssidan",
     "HeaderPageNotFound": "Sidan kunde inte hittas",
     "LabelGroupShowsIntoCollections": "Gruppera serier i samlingar",

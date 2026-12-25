@@ -1697,7 +1697,6 @@
     "DeleteServerConfirmation": "Kas sa oled kindel, et soovid selle serveri kustutada?",
     "LabelDevice": "Seade",
     "MetadataNfoLoadError": "Metaandmete NFO seadete laadimine ebaõnnestus",
-    "RetryWithGlobalSearch": "Proovige uuesti globaalse otsinguga",
     "DisplayLoadError": "Kuva konfiguratsiooniandmete laadimisel ilmnes viga.",
     "SettingsPageLoadError": "Seadete lehe laadimine ebaõnnestus",
     "LogLoadFailure": "Logifaili laadimine ebaõnnestus. Sellele võidakse endiselt aktiivselt kirjutada.",

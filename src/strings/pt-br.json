@@ -1716,7 +1716,6 @@
     "ImageUploadFailed": "Upload de imagem falhou",
     "LogLoadFailure": "Falha ao carregar o arquivo de registros. Pode estar ainda sendo gravado.",
     "UploadCustomImage": "Enviar imagem personalizada",
-    "RetryWithGlobalSearch": "Retentar com a pesquisa global",
     "PageNotFound": "Essa não é a pagina que você está procurando.",
     "Retry": "Retentar",
     "DownloadManager": "Downloads",

@@ -1706,7 +1706,6 @@
     "LabelTileHeight": "Hauteur des tuiles",
     "LabelTileHeightHelp": "Nombre maximum d'images par tuile dans la direction Y.",
     "SettingsPageLoadError": "Échec du chargement de la page des paramètres",
-    "RetryWithGlobalSearch": "Réessayez avec une recherche globale",
     "HeaderPageNotFound": "Page introuvable",
     "PageNotFound": "Ceci n'est pas la page que vous cherchez.",
     "MetadataNfoLoadError": "Échec du chargement des paramètres NFO des métadonnées",

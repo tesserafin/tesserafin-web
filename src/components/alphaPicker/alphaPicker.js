@@ -6,9 +6,7 @@
 import focusManager from '../focusManager';
 import layoutManager from '../layoutManager';
 import dom from '../../utils/dom';
-import globalize from '../../lib/globalize';
 import './style.scss';
-import '../../elements/emby-button/paper-icon-button-light';
 
 const selectedButtonClass = 'alphaPickerButton-selected';
 
@@ -47,7 +45,7 @@ function mapLetters(letters, vertical) {
     });
 }
 
-function render(element, options) {
+function render(element) {
     element.classList.add('alphaPicker');
 
     if (layoutManager.tv) {
@@ -63,8 +61,6 @@ function render(element, options) {
     let html = '';
     let letters;
 
-    const alphaPickerButtonClassName = getAlphaPickerButtonClassName(vertical);
-
     let rowClassName = 'alphaPickerRow';
 
     if (vertical) {
@@ -72,12 +68,8 @@ function render(element, options) {
     }
 
     html += `<div class="${rowClassName}">`;
-    if (options.mode === 'keyboard') {
-        html += `<button data-value=" " is="paper-icon-button-light" class="${alphaPickerButtonClassName}" aria-label="${globalize.translate('ButtonSpace')}"><span class="material-icons alphaPickerButtonIcon space_bar" aria-hidden="true"></span></button>`;
-    } else {
-        letters = ['#'];
-        html += mapLetters(letters, vertical).join('');
-    }
+    letters = ['#'];
+    html += mapLetters(letters, vertical).join('');
 
     letters = [
         'A',
@@ -109,18 +101,7 @@ function render(element, options) {
     ];
     html += mapLetters(letters, vertical).join('');
 
-    if (options.mode === 'keyboard') {
-        html += `<button data-value="backspace" is="paper-icon-button-light" class="${alphaPickerButtonClassName}" aria-label="${globalize.translate('ButtonBackspace')}"><span class="material-icons alphaPickerButtonIcon backspace" aria-hidden="true"></span></button>`;
-        html += '</div>';
-
-        letters = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-        html += `<div class="${rowClassName}">`;
-        html += '<br/>';
-        html += mapLetters(letters, vertical).join('');
-        html += '</div>';
-    } else {
-        html += '</div>';
-    }
+    html += '</div>';
 
     element.innerHTML = html;
 
@@ -155,26 +136,6 @@ export class AlphaPicker {
             if (document.activeElement === alphaFocusedElement) {
                 const value = alphaFocusedElement.getAttribute('data-value');
                 self.value(value, true);
-            }
-        }
-
-        function onAlphaPickerInKeyboardModeClick(e) {
-            const alphaPickerButton = dom.parentWithClass(
-                e.target,
-                'alphaPickerButton'
-            );
-
-            if (alphaPickerButton) {
-                const value = alphaPickerButton.getAttribute('data-value');
-
-                element.dispatchEvent(
-                    new CustomEvent('alphavalueclicked', {
-                        cancelable: false,
-                        detail: {
-                            value
-                        }
-                    })
-                );
             }
         }
 
@@ -239,13 +200,6 @@ export class AlphaPicker {
                     );
                 }
 
-                if (options.mode === 'keyboard') {
-                    element.addEventListener(
-                        'click',
-                        onAlphaPickerInKeyboardModeClick
-                    );
-                }
-
                 if (options.valueChangeEvent !== 'click') {
                     element.addEventListener(
                         'focus',
@@ -268,10 +222,6 @@ export class AlphaPicker {
                 }
 
                 element.removeEventListener(
-                    'click',
-                    onAlphaPickerInKeyboardModeClick
-                );
-                element.removeEventListener(
                     'focus',
                     onAlphaPickerFocusIn,
                     true
@@ -283,7 +233,7 @@ export class AlphaPicker {
             }
         };
 
-        render(element, options);
+        render(element);
 
         this.enabled(true);
         this.visible(true);
@@ -299,23 +249,21 @@ export class AlphaPicker {
                 value = value.toUpperCase();
                 this._currentValue = value;
 
-                if (this.options.mode !== 'keyboard') {
-                    selected = element.querySelector(`.${selectedButtonClass}`);
+                selected = element.querySelector(`.${selectedButtonClass}`);
 
-                    try {
-                        btn = element.querySelector(
-                            `.alphaPickerButton[data-value='${value}']`
-                        );
-                    } catch (err) {
-                        console.error('error in querySelector:', err);
-                    }
+                try {
+                    btn = element.querySelector(
+                        `.alphaPickerButton[data-value='${value}']`
+                    );
+                } catch (err) {
+                    console.error('error in querySelector:', err);
+                }
 
-                    if (btn && btn !== selected) {
-                        btn.classList.add(selectedButtonClass);
-                    }
-                    if (selected && selected !== btn) {
-                        selected.classList.remove(selectedButtonClass);
-                    }
+                if (btn && btn !== selected) {
+                    btn.classList.add(selectedButtonClass);
+                }
+                if (selected && selected !== btn) {
+                    selected.classList.remove(selectedButtonClass);
                 }
             } else {
                 this._currentValue = value;

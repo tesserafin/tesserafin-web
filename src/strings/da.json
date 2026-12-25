@@ -1720,7 +1720,6 @@
     "SettingsPageLoadError": "Kunne ikke indlæse indstillingsside",
     "ReadInputAtNativeFramerate": "Læs input ved den oprindelige billedfrekvens",
     "ReadInputAtNativeFramerateHelp": "Aktivering af denne indstilling kan løse nogle problemer, f.eks. at live streams stopper for tidligt.",
-    "RetryWithGlobalSearch": "Prøv igen med en global søgning",
     "PageNotFound": "Dette er ikke den side, du leder efter.",
     "LogLoadFailure": "Kunne ikke indlæse logfilen. Den kan stadig blive skrevet til aktivt.",
     "LabelGroupShowsIntoCollectionsHelp": "Serier i en samling vises som ét samlet element, når serielister vises.",

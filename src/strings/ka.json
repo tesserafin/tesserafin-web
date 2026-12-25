@@ -1357,7 +1357,6 @@
     "LibraryNameInvalid": "ბიბლიოთეკის სახელი ცარიელი ვერ იქნება.",
     "MetadataImagesLoadError": "მეტამონაცემთა პარამეტრების ჩატვირთვა ჩავარდა",
     "SettingsPageLoadError": "პარამეტრების გვერდის ჩატვირთვა ჩავარდა",
-    "RetryWithGlobalSearch": "სცადეთ თავიდან გლობალური ძებნით",
     "TranscodingLoadError": "ტრანსკოდირების პარამეტრების ჩატვირთვა ჩავარდა",
     "LiveTVPageLoadError": "ჩანაწერების გვერდის ჩატვირთვა ჩავარდა",
     "ApiKeysLoadError": "API-ის გასაღებების ჩატვირთვა ჩავარდა",

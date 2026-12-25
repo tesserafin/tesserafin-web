@@ -1712,7 +1712,6 @@
     "LibraryNameInvalid": "Kütüphane adı boş olamaz.",
     "MetadataNfoLoadError": "Meta veri NFO ayarları yüklenemedi",
     "SettingsPageLoadError": "Ayarlar sayfası yüklenemedi",
-    "RetryWithGlobalSearch": "Küresel arama ile yeniden deneyin",
     "StreamCountExceedsLimit": "Akış sayısı sınırı aşıldı",
     "UploadCustomImage": "Özel Görsel Yükle",
     "PageNotFound": "Aradığınız sayfa bu değil.",

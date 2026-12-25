@@ -167,7 +167,9 @@ export async function openLibrary(page: Page) {
  */
 export function searchResultCard(page: Page) {
     return page
-        .locator('.searchResults a[href*="#/details"]:not([tabindex="-1"])')
+        .locator(
+            '.rf-search__results:not(:has(#rf-search-Suggestions)) a[href*="#/details"]:not([tabindex="-1"])'
+        )
         .first();
 }
 
@@ -228,7 +230,7 @@ export async function openItemDetail(page: Page) {
     });
     await searchControl.click();
     await page.waitForURL('**/#/search**', { timeout: 15_000 });
-    const field = page.locator('.searchFields input:visible').first();
+    const field = page.locator('.rf-search__field input:visible').first();
     await expect(field).toBeVisible({ timeout: 15_000 });
     await field.fill(MOVIE_TITLE);
     const card = searchResultCard(page);

@@ -94,7 +94,7 @@ export async function openDetailByName(
         .first()
         .click();
     await page.waitForURL('**/#/search**', { timeout: 15_000 });
-    const field = page.locator('.searchFields input:visible').first();
+    const field = page.locator('.rf-search__field input:visible').first();
     await expect(field).toBeVisible({ timeout: 15_000 });
     await field.fill(title);
     // The shell's own result card, whichever shell is live - see b2.searchResultCard for why it is

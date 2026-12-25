@@ -14,12 +14,12 @@ import {
 } from '../utils/homeReturnPosition';
 
 /** One return per history entry; a refetch must never pull the viewer back again. */
-export function useHomeReturnPosition() {
+export function useHomeReturnPosition(queries = 'Home') {
     const { user } = useApi();
     const location = useLocation();
     const navigate = useNavigate();
     const navigation = useNavigationType();
-    const fetching = useIsFetching({ queryKey: ['Home', user?.Id] });
+    const fetching = useIsFetching({ queryKey: [queries, user?.Id] });
     const root = useRef<HTMLDivElement>(null);
     const key = homeReturnKey(
         user?.ServerId ?? '',

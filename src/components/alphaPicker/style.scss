@@ -108,10 +108,6 @@
     text-align: center;
 }
 
-.alphaPickerButtonIcon {
-    font-size: 100% !important;
-}
-
 .alphaPicker-fixed.alphaPicker-tv {
     @include conditional-max(bottom, 1%, env(safe-area-inset-bottom));
 }

@@ -1,3 +1,5 @@
+import CloseIcon from '@mui/icons-material/Close';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BaseItemKind } from 'lib/tesserafin-sdk';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { type FC, type MouseEvent, useCallback, useState } from 'react';
@@ -269,35 +271,29 @@ export const SearchSelectionBar: FC<SearchSelectionBarProps> = ({
 
     return (
         <div
-            className='searchSelectionBar'
+            className='rf-search__selection'
             role='toolbar'
             aria-label={globalize.translate('Select')}
         >
             <button
                 type='button'
-                className='searchSelectionBar-button'
+                data-rf-slot='icon-button'
                 aria-label={globalize.translate('ButtonCancel')}
                 title={globalize.translate('ButtonCancel')}
                 onClick={onCancel}
             >
-                <svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
-                    <path d='M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z' />
-                </svg>
+                <CloseIcon />
             </button>
-            <span className='searchSelectionBar-count' aria-live='polite'>
-                {selected.length}
-            </span>
+            <span aria-live='polite'>{selected.length}</span>
             <button
                 type='button'
-                className='searchSelectionBar-button'
+                data-rf-slot='icon-button'
                 aria-label={globalize.translate('ButtonMore')}
                 title={globalize.translate('ButtonMore')}
                 disabled={!selected.length}
                 onClick={showMenu}
             >
-                <svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
-                    <path d='M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z' />
-                </svg>
+                <MoreVertIcon />
             </button>
         </div>
     );
