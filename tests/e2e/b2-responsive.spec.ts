@@ -8,7 +8,7 @@ import {
     applyFormFactor,
     expectTvLayout,
     measureLayoutStable,
-    navLibrary,
+    openLibrary,
     navSearch,
     searchResultCard,
     signIn,
@@ -64,39 +64,23 @@ test.describe('primary pages at every form factor', () => {
                 // 1. HOME.
                 await record('home');
 
-                // 2. THE NAVIGATION ITSELF. At desktop and TV the sidebar is permanent; below
-                //    MUI's `md` it is a temporary drawer that has to be OPENED, and a drawer that
-                //    cannot be opened is the mobile failure this clause exists to catch.
+                // 2. THE NAVIGATION ITSELF, and on a phone the menu behind its dock.
                 if (factor === 'mobile') {
-                    const menuButton = page
-                        .getByRole('button', {
-                            name: /menu|open drawer|ouvrir/i
-                        })
-                        .first();
+                    await page.locator('[data-rf-nav="dock"] > button').click();
                     await expect(
-                        menuButton,
-                        'below the md breakpoint the shell must offer a control that opens the navigation drawer'
-                    ).toBeVisible({ timeout: 25_000 });
-                    await menuButton.click();
-                    // The drawer's own content is the settled state to wait on.
-                    await expect(
-                        page
-                            .getByRole('link', { name: /home|accueil/i })
-                            .first()
+                        page.locator('[data-rf-nav="menu"] a').first()
                     ).toBeVisible({ timeout: 15_000 });
-                    await record('drawer-open');
+                    await record('menu-open');
+                    await page.keyboard.press('Escape');
+                    await expect(
+                        page.locator('[data-rf-nav="menu"]')
+                    ).toBeHidden();
                 } else {
                     await record('navigation');
                 }
 
-                // 3. LIBRARY, from that navigation: on a phone, the drawer that is still open.
-                const libraryLink = navLibrary(page);
-                await expect(
-                    libraryLink,
-                    'the navigation must offer the seeded library'
-                ).toBeVisible({ timeout: 15_000 });
-                await libraryLink.click();
-                await page.waitForURL(/#\/library/, { timeout: 25_000 });
+                // 3. LIBRARY, from that navigation.
+                await openLibrary(page);
                 await record('library');
 
                 // 4. SEARCH, and then the item DETAIL page reached from it — the deepest

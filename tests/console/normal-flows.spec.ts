@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 
 import { expect, test } from '../support/test';
-import { BASE_URL, MOVIE_TITLE, navLibrary, signIn } from '../e2e/support/b2';
+import { BASE_URL, MOVIE_TITLE, openLibrary, signIn } from '../e2e/support/b2';
 import {
     admin,
     expectPlaybackAdvances,
@@ -106,8 +106,7 @@ test('first sign-in', async ({ page }) => {
 test('library navigation', async ({ page }) => {
     await signIn(page);
     await measure(page, 'library', async () => {
-        await navLibrary(page).click();
-        await page.waitForURL('**/#/library/**');
+        await openLibrary(page);
         await expect(
             page.getByText(MOVIE_TITLE, { exact: false }).first()
         ).toBeVisible();

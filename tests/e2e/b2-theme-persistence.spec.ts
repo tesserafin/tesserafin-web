@@ -4,7 +4,7 @@ import {
     THEMES,
     USER,
     adminUserId,
-    navLibrary,
+    openLibrary,
     navSearch,
     shownTheme,
     signIn,
@@ -91,13 +91,7 @@ test.describe('theme switching and persistence', () => {
         // is used rather than Home because the Home *tab* exists only on the home route itself,
         // while the library entry is in the persistent navigation at every route — and the clause
         // under test is "a route change", not "a particular route".
-        const libraryLink = navLibrary(page);
-        await expect(
-            libraryLink,
-            'the persistent navigation must offer the seeded library at every route'
-        ).toBeVisible({ timeout: 25_000 });
-        await libraryLink.click();
-        await page.waitForURL(/#\/(movies|list|library)/, { timeout: 15_000 });
+        await openLibrary(page);
         await expect
             .poll(
                 () =>
