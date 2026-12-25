@@ -10,3 +10,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#442 Titles in the typeface of the theme](pr-442/README.md)
 - [#443 Navigation drawn by the theme](pr-443/README.md)
 - [#444 Progress, waiting, badges and pictures of people](pr-444/README.md)
+- [#445 Page and theme changes](pr-445/README.md)
