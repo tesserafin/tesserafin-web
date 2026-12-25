@@ -1,6 +1,6 @@
 /**
- * Frosted-glass surface treatment (RFC-0005 §8.2). Token-driven: renders flat under Reefin
- * Classic (`--rf-backdrop-filter-md: none`, opaque `--rf-color-surface`) and frosted under Reefin
+ * Frosted-glass surface treatment (RFC-0005 §8.2). Token-driven: renders flat under Tesserafin
+ * Classic (`--rf-backdrop-filter-md: none`, opaque `--rf-color-surface`) and frosted under Tesserafin
  * Glass (`--rf-backdrop-filter-md: blur(16px)`, translucent `--rf-color-surface`) — consumers
  * never branch on the active theme. Shared between `Surface` and `MediaCard` so both surfaces
  * degrade identically.
