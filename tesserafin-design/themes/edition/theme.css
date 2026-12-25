@@ -18,6 +18,11 @@
 [data-rf-slot="home-hero"] {
     border-radius: 0;
 }
+/* On a picture, paper: ink is lost there when the page is light. */
+[data-rf-slot="home-hero"] [data-rf-slot="button"] {
+    --rf-button-main-tone: #fbf7ef;
+    --rf-button-main-on-tone: #1a1712;
+}
 /* A cover: a name between two rules. It is lifted like a page. */
 [data-rf-slot="splash"] {
     border-bottom: 2px solid var(--rf-color-text);

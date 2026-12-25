@@ -180,6 +180,10 @@
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] {
     border-radius: 0;
 }
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] [data-rf-slot="button"] {
+    --rf-button-main-tone: #fbf7ef;
+    --rf-button-main-on-tone: #1a1712;
+}
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="splash"] {
     border-bottom: 2px solid var(--rf-color-text);
 }
