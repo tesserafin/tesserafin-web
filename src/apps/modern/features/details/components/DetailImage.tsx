@@ -4,7 +4,7 @@ import { Ambient } from 'ui';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 import { backdropUrl, logoUrl, posterUrl } from '../utils/images';
-import { hasBackdrop } from '../utils/itemPredicates';
+import { artworkShape, hasBackdrop } from '../utils/itemPredicates';
 import type { HeroLayout } from '../utils/itemDetailsRecipe';
 
 /**
@@ -42,7 +42,11 @@ const DetailImage: FC<{
             {/* The poster's own address, so that the layer adds no request. */}
             {poster && ambient ? <Ambient src={poster} /> : null}
 
-            <div className='rf-item-details__poster' data-detail-image='poster'>
+            <div
+                className='rf-item-details__poster'
+                data-detail-image='poster'
+                data-rf-aspect={artworkShape(item)}
+            >
                 {poster ? (
                     <img
                         className='rf-item-details__poster-image'
