@@ -106,6 +106,33 @@ test('a page change animates the two pages, each way', async ({
         });
 });
 
+for (const motion of ['fade', 'rise', 'zoom', 'dip', 'turn', 'toss']) {
+    test(`a theme changes pages its own way: ${motion}`, async ({
+        page,
+        serve
+    }) => {
+        await page.setViewportSize({ width: 1280, height: 600 });
+        await openHome(page, serve);
+        await page.evaluate((value) => {
+            document.documentElement.dataset.rfMotionPage = value;
+        }, motion);
+        const before = (await changesOf(page)).length;
+        await page.locator(`a[href*="id=${MOVIE.Id}&"]`).last().click();
+        await expect(page.locator('#itemDetailPage')).toBeVisible();
+        await expect
+            .poll(async () => (await changesOf(page))[before])
+            .toEqual({
+                direction: 'forward',
+                animations: [
+                    motion === 'turn' ? 'rf-page-uncover' : 'rf-page-arrive',
+                    'rf-page-leave'
+                ].sort(),
+                scrollY: 0,
+                overflow: 0
+            });
+    });
+}
+
 test('nothing moves for a viewer who asked for less motion', async ({
     page,
     serve

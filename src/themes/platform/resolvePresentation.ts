@@ -55,6 +55,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     avatar: { shape: 'pill' },
     progress: { ends: 'round', fill: 'solid', head: 'none' },
+    motion: { page: 'slide' },
     loading: { style: 'ring' },
     mediaCard: {
         shape: 'rectangle',

@@ -66,6 +66,7 @@
         },
         "avatar": { "shape": "soft" },
         "progress": { "ends": "round", "fill": "glow", "head": "none" },
+        "motion": { "page": "zoom" },
         "loading": { "style": "dots" },
         "slider": {
             "track": "tube",

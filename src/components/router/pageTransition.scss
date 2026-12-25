@@ -3,20 +3,31 @@
  * live window; the page that arrives is live, and animates under it. The shell keeps layers of its own
  * (`view-transition-name`) above that picture, and shows its new state at once.
  *
- * Only opacity and transform move, so a busy page cannot hold the animations back.
+ * A theme chooses with `presentation.motion.page`, or sets on the page:
+ *
+ *   --rf-page-in, --rf-page-out                    where the pages come from and go to (`transform`)
+ *   --rf-page-in-opacity, --rf-page-out-opacity    and through what
+ *   --rf-page-out-clip                             what is left of the page that goes (`clip-path`)
+ *   --rf-page-in-duration, -delay, -easing         when
+ *   --rf-page-out-duration, -easing
+ *
+ * `--rf-page-way` is 1 going deeper, -1 coming back, 0 between destinations, along the line.
  */
 
 :root[data-rf-navigation] .rf-page {
     // `backwards` only: an animation that keeps its end state would hold on to a layer, and to the
     // place of everything the page fixes to the window.
-    animation: rf-page-arrive var(--rf-motion-duration-normal, 200ms) var(--rf-motion-easing-decelerate, ease-out) calc(var(--rf-motion-duration-fast, 120ms) * 0.4) backwards;
+    animation: rf-page-arrive var(--rf-page-in-duration, var(--rf-motion-duration-normal)) var(--rf-page-in-easing, var(--rf-motion-easing-decelerate)) var(--rf-page-in-delay, calc(var(--rf-motion-duration-fast) * 0.4)) backwards;
+    // The top of the page: it may be much longer than the window.
+    transform-origin: 50% 50vh;
 }
 
 ::view-transition-old(.rf-page) {
     // Gone at rest, not by the end of its animation: a browser short of time can drop the animation
     // a few frames before the picture it was hiding.
     opacity: 0;
-    animation: rf-page-leave calc(var(--rf-motion-duration-fast, 120ms) * 0.75) var(--rf-motion-easing-decelerate, ease-out);
+    transform-origin: 50% 50vh;
+    animation: rf-page-leave var(--rf-page-out-duration, calc(var(--rf-motion-duration-fast) * 0.75)) var(--rf-page-out-easing, var(--rf-motion-easing-decelerate));
 }
 
 /* What is under the pointer is the live page, never a picture. */
@@ -48,34 +59,107 @@
 }
 
 /* Going deeper, pages travel towards the start of the line; coming back, towards its end. */
+:root {
+    --rf-page-way: 0;
+}
+
 :root[data-rf-navigation='forward'],
 :root[dir='rtl'][data-rf-navigation='back'] {
-    --rf-page-from: 1.5rem;
-    --rf-page-to: -1.5rem;
+    --rf-page-way: 1;
 }
 
 :root[data-rf-navigation='back'],
 :root[dir='rtl'][data-rf-navigation='forward'] {
-    --rf-page-from: -1.5rem;
-    --rf-page-to: 1.5rem;
+    --rf-page-way: -1;
+}
+
+:where([data-rf-motion-page='slide']) {
+    --rf-page-in: translateX(calc(var(--rf-page-way) * 1.5rem));
+    --rf-page-out: translateX(calc(var(--rf-page-way) * -1.5rem));
+}
+
+/* A page comes from below, and goes back there. */
+:where([data-rf-motion-page='rise']) {
+    --rf-page-in: translateY(calc(min(1, 1 + var(--rf-page-way)) * 2.5rem));
+    --rf-page-out: translateY(calc(max(0, -1 * var(--rf-page-way)) * 2.5rem));
+}
+
+/* One goes into a page. The one found again may be scrolled far from its top: it only appears. */
+:where([data-rf-motion-page='zoom']) {
+    --rf-page-in: scale(calc(1 - max(0, var(--rf-page-way)) * 0.06));
+    --rf-page-out: scale(calc(1 + var(--rf-page-way) * 0.06));
+    --rf-page-out-duration: var(--rf-motion-duration-fast);
+}
+
+/* Through the dark, as between two scenes. */
+:where([data-rf-motion-page='dip']) {
+    --rf-page-in-delay: var(--rf-motion-duration-fast);
+    --rf-page-in-duration: calc(var(--rf-motion-duration-normal) * 1.25);
+    --rf-page-in-easing: linear;
+    --rf-page-out-duration: var(--rf-motion-duration-fast);
+    --rf-page-out-easing: linear;
+}
+
+/* The page is turned: the next one appears where the last one is gone, for a page is not opaque. */
+:where([data-rf-motion-page='turn']) {
+    --_ahead: min(1, 1 + var(--rf-page-way));
+    --rf-page-in-delay: 0ms;
+    --rf-page-in-duration: calc(var(--rf-motion-duration-normal) * 1.5);
+    --rf-page-in-easing: var(--rf-motion-easing-standard);
+    --rf-page-out-opacity: 1;
+    --rf-page-out-clip: inset(0 calc(var(--_ahead) * 100%) 0 calc((1 - var(--_ahead)) * 100%));
+    --rf-page-out-duration: var(--rf-page-in-duration);
+    --rf-page-out-easing: var(--rf-page-in-easing);
+}
+
+/* Cards on a table: one is thrown away, the next lands. */
+:where([data-rf-motion-page='toss']) {
+    --rf-page-in: translate(calc(var(--rf-page-way) * 9vw), 1.5rem) rotate(calc(var(--rf-page-way) * 1.5deg));
+    --rf-page-in-duration: calc(var(--rf-motion-duration-normal) * 1.4);
+    --rf-page-in-easing: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --rf-page-out: translate(calc(var(--rf-page-way) * -14vw), 2rem) rotate(calc(var(--rf-page-way) * -4deg));
+    --rf-page-out-duration: var(--rf-motion-duration-fast);
+    --rf-page-out-easing: var(--rf-motion-easing-accelerate);
+}
+
+:where([data-rf-motion-page='none']) {
+    --rf-page-in-delay: 0ms;
+    --rf-page-in-duration: 0ms;
+    --rf-page-out-duration: 0ms;
+}
+
+:root[data-rf-motion-page='turn'][data-rf-navigation] .rf-page {
+    animation-name: rf-page-uncover;
+}
+
+@keyframes rf-page-uncover {
+    from {
+        clip-path: inset(0 calc((1 - var(--_ahead)) * 100%) 0 calc(var(--_ahead) * 100%));
+    }
+
+    to {
+        clip-path: inset(0);
+    }
 }
 
 @keyframes rf-page-leave {
     from {
         opacity: 1;
         transform: none;
+        clip-path: inset(0);
     }
 
     to {
-        opacity: 0;
-        transform: translateX(var(--rf-page-to, 0));
+        opacity: var(--rf-page-out-opacity, 0);
+        transform: var(--rf-page-out, none);
+        clip-path: var(--rf-page-out-clip, inset(0));
     }
 }
 
 @keyframes rf-page-arrive {
     from {
-        opacity: 0;
-        transform: translateX(var(--rf-page-from, 0));
+        opacity: var(--rf-page-in-opacity, 0);
+        transform: var(--rf-page-in, none);
     }
 }
 

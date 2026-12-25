@@ -342,6 +342,23 @@ export const VOCABULARY = group('Presentation', {
         'Their height is a token: Sizes — progress bar.'
     ),
 
+    motion: group(
+        'Movement',
+        {
+            page: choice('From one page to the next', {
+                fade: 'One fades into the other',
+                slide: 'They slide along',
+                rise: 'It comes from below',
+                zoom: 'One goes into it',
+                dip: 'Through the dark',
+                turn: 'The page is turned',
+                toss: 'Thrown like cards',
+                none: 'At once'
+            })
+        },
+        'How fast is a token: Motion. Nothing moves for a person who asks for less motion.'
+    ),
+
     loading: group('Waiting', {
         style: choice('While something loads', {
             ring: 'A ring that turns',
