@@ -3,6 +3,7 @@ import keyboardNavigation from 'scripts/keyboardNavigation';
 import 'themes/official';
 import 'ui/tokens/derived.css';
 import 'styles/focus.scss';
+import 'ui/components/Overlay/Overlay.scss';
 import './fixture.css';
 
 const params = new URLSearchParams(window.location.search);
@@ -34,12 +35,9 @@ let sequence = 0;
 function show(nested: boolean) {
     const dialog = dialogHelper.createDialog({
         enableHistory: false,
-        scrollY: false,
-        entryAnimation: 'scaleup',
-        exitAnimation: 'scaledown'
+        scrollY: false
     });
     dialog.id = `dialog-${++sequence}`;
-    dialog.setAttribute('role', 'dialog');
     dialog.setAttribute(
         'aria-label',
         nested ? 'Nested dialog' : 'First dialog'

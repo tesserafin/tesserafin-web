@@ -262,6 +262,7 @@ const TrackMenu: FC<MenuProps> = ({
             <button
                 type='button'
                 className='rf-track-menu__backdrop'
+                data-rf-slot='veil'
                 tabIndex={-1}
                 aria-label={globalize.translate('ButtonBack')}
                 onClick={() => onClose(true)}
@@ -269,13 +270,17 @@ const TrackMenu: FC<MenuProps> = ({
             <div
                 ref={panelRef}
                 className='rf-track-menu__panel'
-                data-rf-slot='track-menu'
+                data-rf-slot='menu'
                 role='menu'
                 tabIndex={-1}
                 aria-labelledby={titleId}
                 onKeyDown={onKeyDown}
             >
-                <h2 id={titleId} className='rf-track-menu__title'>
+                <h2
+                    id={titleId}
+                    className='rf-track-menu__title'
+                    data-rf-slot='dialog-title'
+                >
                     {title}
                 </h2>
                 <div className='rf-track-menu__list'>
@@ -285,6 +290,7 @@ const TrackMenu: FC<MenuProps> = ({
                             data-track={row.key}
                             type='button'
                             className='rf-track-menu__item'
+                            data-rf-slot='menu-item'
                             {...(row.checked == null
                                 ? {
                                       role: 'menuitem',

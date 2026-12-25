@@ -281,6 +281,58 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    overlay: group('Menus and dialogs', {
+        material: choice('Material', {
+            solid: 'Opaque',
+            glass: 'Frosted glass',
+            tinted: 'Tinted with the main colour'
+        }),
+        shape: choice('Shape', CORNERS),
+        edge: choice('Border', {
+            none: 'None',
+            hairline: 'Hairline',
+            thick: 'Thick'
+        }),
+        depth: choice('Shadow', {
+            flat: 'None',
+            raised: 'Soft',
+            hard: 'Hard, as if printed',
+            glow: 'Glows in the main colour'
+        }),
+        veil: choice('The page behind', {
+            dim: 'Darker',
+            dark: 'Almost gone',
+            blur: 'Out of focus',
+            tint: 'In the main colour',
+            none: 'Stays as it is'
+        }),
+        dialog: choice('Dialogs stand', {
+            center: 'In the middle',
+            sheet: 'At the bottom',
+            side: 'At the side'
+        }),
+        phone: choice('On a phone, menus and dialogs', {
+            sheet: 'Come from below',
+            same: 'Stand where they do on a computer'
+        }),
+        enter: choice(
+            'They arrive',
+            {
+                fade: 'By fading in',
+                rise: 'By rising',
+                grow: 'By growing',
+                unfold: 'By unfolding',
+                none: 'At once'
+            },
+            'Nothing moves for a person who asks for less motion.'
+        ),
+        items: choice('Entries of a menu', {
+            plain: 'From edge to edge',
+            rounded: 'Rounded, within the edges',
+            ruled: 'A line between each'
+        })
+    }),
+
     mediaCard: group(
         'Media cards',
         {

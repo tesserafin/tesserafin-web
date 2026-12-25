@@ -41,6 +41,17 @@
             "thumb": "bar",
             "fill": "notches"
         },
+        "overlay": {
+            "material": "solid",
+            "shape": "ticket",
+            "edge": "hairline",
+            "depth": "raised",
+            "veil": "dark",
+            "dialog": "center",
+            "phone": "sheet",
+            "enter": "fade",
+            "items": "plain"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

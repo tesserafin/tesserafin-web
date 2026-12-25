@@ -321,8 +321,7 @@ function populatePlaylists(
 function getEditorHtml(items: string[], options: PlaylistEditorOptions) {
     let html = '';
 
-    html +=
-        '<div class="formDialogContent smoothScrollY" style="padding-top:2em;">';
+    html += '<div class="formDialogContent smoothScrollY">';
     html += '<div class="dialogContentInner dialog-content-centered">';
     html += '<form style="margin:auto;">';
 
@@ -488,13 +487,11 @@ export class PlaylistEditor {
         const items = options.items || [];
         currentServerId = options.serverId;
 
-        const dialogOptions = {
+        const dlg: DialogElement = dialogHelper.createDialog({
             removeOnClose: true,
             scrollY: false,
-            size: layoutManager.tv ? 'fullscreen' : 'small'
-        };
-
-        const dlg: DialogElement = dialogHelper.createDialog(dialogOptions);
+            size: 'small'
+        });
 
         dlg.classList.add('formDialog');
 

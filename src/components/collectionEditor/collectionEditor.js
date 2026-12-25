@@ -134,8 +134,7 @@ function populateCollections(panel) {
 function getEditorHtml() {
     let html = '';
 
-    html +=
-        '<div class="formDialogContent smoothScrollY" style="padding-top:2em;">';
+    html += '<div class="formDialogContent smoothScrollY">';
     html += '<div class="dialogContentInner dialog-content-centered">';
     html += '<form class="newCollectionForm" style="margin:auto;">';
 
@@ -233,18 +232,11 @@ class CollectionEditor {
         const items = options.items || {};
         currentServerId = options.serverId;
 
-        const dialogOptions = {
+        const dlg = dialogHelper.createDialog({
             removeOnClose: true,
-            scrollY: false
-        };
-
-        if (layoutManager.tv) {
-            dialogOptions.size = 'fullscreen';
-        } else {
-            dialogOptions.size = 'small';
-        }
-
-        const dlg = dialogHelper.createDialog(dialogOptions);
+            scrollY: false,
+            size: 'small'
+        });
 
         dlg.classList.add('formDialog');
 

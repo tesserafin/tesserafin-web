@@ -62,10 +62,11 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'button',
     'button-icon',
     'checkbox',
+    'dialog',
+    'dialog-title',
     'field',
     'field-help',
     'field-label',
-    'filter-drawer',
     'home-composition',
     'home-hero',
     'icon-button',
@@ -73,6 +74,8 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'media-card',
     'media-grid',
     'media-shelf',
+    'menu',
+    'menu-item',
     'nav-item',
     'pagination',
     'player-stats',
@@ -88,7 +91,7 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'switch',
     'tab',
     'tabs',
-    'track-menu'
+    'veil'
 ]);
 
 /** Attributes on `<html>` that the scope owns. A theme selecting on them could escape its scope. */

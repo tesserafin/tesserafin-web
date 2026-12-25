@@ -5,6 +5,7 @@ import inputManager from '../../scripts/inputManager';
 import { toBoolean } from '../../utils/string.ts';
 import { hide } from '../loading/loading.ts';
 import dom from '../../utils/dom';
+import { settled } from '../../utils/settled';
 
 import { history } from 'RootAppRouter';
 
@@ -12,15 +13,6 @@ import './dialoghelper.scss';
 import '../../styles/scrollstyles.scss';
 
 let globalOnOpenCallback;
-
-function enableAnimation() {
-    // too slow
-    if (browser.tv) {
-        return false;
-    }
-
-    return browser.supportsCssAnimation();
-}
 
 function removeCenterFocus(dlg) {
     if (layoutManager.tv) {
@@ -168,11 +160,7 @@ function DialogHashHandler(dlg, hash, resolve) {
 
     dlg.addEventListener('_close', onDialogClosed);
 
-    const center = !dlg.classList.contains('dialog-fixedSize');
-    if (center) {
-        dlg.classList.add('centeredDialog');
-    }
-
+    nameAfterTitle(dlg, hash);
     dlg.classList.remove('hide');
 
     addBackdropOverlay(dlg);
@@ -193,7 +181,7 @@ function DialogHashHandler(dlg, hash, resolve) {
         removeScrollLockOnClose = true;
     }
 
-    animateDialogOpen(dlg);
+    takeFocus(dlg);
 
     if (isHistoryEnabled(dlg)) {
         const state = history.location.state || {};
@@ -212,17 +200,25 @@ function DialogHashHandler(dlg, hash, resolve) {
     }
 }
 
+/** A dialog is called what its title says. */
+function nameAfterTitle(dlg, hash) {
+    const title = dlg.querySelector(
+        '.formDialogHeaderTitle, .actionSheetTitle'
+    );
+    if (!title) return;
+    title.dataset.rfSlot = 'dialog-title';
+    title.id ||= `${hash}-title`;
+    dlg.setAttribute('aria-labelledby', title.id);
+}
+
 function addBackdropOverlay(dlg) {
     const backdrop = document.createElement('div');
     backdrop.classList.add('dialogBackdrop');
+    backdrop.dataset.rfSlot = 'veil';
 
     const backdropParent = dlg.dialogContainer || dlg;
     backdropParent.parentNode.insertBefore(backdrop, backdropParent);
     dlg.backdrop = backdrop;
-
-    // trigger reflow or the backdrop will not animate
-    void backdrop.offsetWidth;
-    backdrop.classList.add('dialogBackdropOpened');
 
     let clickedElement;
 
@@ -290,98 +286,42 @@ function isOpened(dlg) {
 }
 
 export function close(dlg) {
-    if (!dlg.classList.contains('hide')) {
+    if (!isOpened(dlg) || 'rfLeaving' in dlg.dataset) return;
+
+    dlg.dispatchEvent(
+        new CustomEvent('closing', {
+            bubbles: false,
+            cancelable: false
+        })
+    );
+
+    dlg.dataset.rfLeaving = '';
+    settled(dlg).then(() => {
+        focusManager.popScope(dlg);
+
+        delete dlg.dataset.rfLeaving;
+        dlg.classList.add('hide');
         dlg.dispatchEvent(
-            new CustomEvent('closing', {
+            new CustomEvent('_close', {
                 bubbles: false,
                 cancelable: false
             })
         );
-
-        const onAnimationFinish = () => {
-            focusManager.popScope(dlg);
-
-            dlg.classList.add('hide');
-            dlg.dispatchEvent(
-                new CustomEvent('_close', {
-                    bubbles: false,
-                    cancelable: false
-                })
-            );
-        };
-
-        animateDialogClose(dlg, onAnimationFinish);
-    }
+    });
 }
 
-const getAnimationEndHandler = (dlg, callback) =>
-    function handler() {
-        dom.removeEventListener(dlg, dom.whichAnimationEvent(), handler, {
-            once: true
-        });
-        callback();
-    };
+/** At once: what is pressed while a dialog comes is meant for it. */
+function takeFocus(dlg) {
+    focusManager.pushScope(dlg);
 
-function animateDialogOpen(dlg) {
-    const onAnimationFinish = () => {
-        focusManager.pushScope(dlg);
-
-        if (dlg.getAttribute('data-autofocus') === 'true') {
-            focusManager.autoFocus(dlg);
-        }
-
-        if (document.activeElement && !dlg.contains(document.activeElement)) {
-            // Blur foreign element to prevent triggering of an action from the previous scope
-            document.activeElement.blur();
-        }
-    };
-
-    if (enableAnimation()) {
-        dom.addEventListener(
-            dlg,
-            dom.whichAnimationEvent(),
-            getAnimationEndHandler(dlg, onAnimationFinish),
-            { once: true }
-        );
-
-        return;
+    if (dlg.getAttribute('data-autofocus') === 'true') {
+        focusManager.autoFocus(dlg);
     }
 
-    onAnimationFinish();
-}
-
-function animateDialogClose(dlg, onAnimationFinish) {
-    if (enableAnimation()) {
-        let animated = true;
-
-        switch (dlg.animationConfig.exit.name) {
-            case 'fadeout':
-                dlg.style.animation = `fadeout ${dlg.animationConfig.exit.timing.duration}ms ease-out normal both`;
-                break;
-            case 'scaledown':
-                dlg.style.animation = `scaledown ${dlg.animationConfig.exit.timing.duration}ms ease-out normal both`;
-                break;
-            case 'slidedown':
-                dlg.style.animation = `slidedown ${dlg.animationConfig.exit.timing.duration}ms ease-out normal both`;
-                break;
-            default:
-                animated = false;
-                break;
-        }
-
-        dom.addEventListener(
-            dlg,
-            dom.whichAnimationEvent(),
-            getAnimationEndHandler(dlg, onAnimationFinish),
-            { once: true }
-        );
-
-        if (animated) {
-            return;
-        }
+    if (document.activeElement && !dlg.contains(document.activeElement)) {
+        // Blur foreign element to prevent triggering of an action from the previous scope
+        document.activeElement.blur();
     }
-
-    onAnimationFinish();
 }
 
 const supportsOverscrollBehavior =
@@ -415,20 +355,8 @@ function removeBackdrop(dlg) {
     }
 
     dlg.backdrop = null;
-
-    const onAnimationFinish = () => {
-        tryRemoveElement(backdrop);
-    };
-
-    if (enableAnimation()) {
-        backdrop.classList.remove('dialogBackdropOpened');
-
-        // this is not firing animationend
-        setTimeout(onAnimationFinish, 300);
-        return;
-    }
-
-    onAnimationFinish();
+    backdrop.dataset.rfLeaving = '';
+    settled(backdrop).then(() => tryRemoveElement(backdrop));
 }
 
 function centerFocus(elem, horiz, on) {
@@ -466,46 +394,17 @@ export function createDialog(options = {}) {
     // Also have to disable for firefox because it's causing select elements to not be clickable
     if (options.modal !== false) {
         dlg.setAttribute('modal', 'modal');
+        dlg.setAttribute('aria-modal', 'true');
     }
+    dlg.setAttribute('role', 'dialog');
 
     if (options.autoFocus !== false) {
         dlg.setAttribute('data-autofocus', 'true');
     }
 
-    const defaultEntryAnimation = 'scaleup';
-    const defaultExitAnimation = 'scaledown';
-    const entryAnimation = options.entryAnimation || defaultEntryAnimation;
-    const exitAnimation = options.exitAnimation || defaultExitAnimation;
-
-    // If it's not fullscreen then lower the default animation speed to make it open really fast
-    const entryAnimationDuration =
-        options.entryAnimationDuration ||
-        (options.size !== 'fullscreen' ? 180 : 280);
-    const exitAnimationDuration =
-        options.exitAnimationDuration ||
-        (options.size !== 'fullscreen' ? 120 : 220);
-
-    dlg.animationConfig = {
-        // scale up
-        entry: {
-            name: entryAnimation,
-            timing: {
-                duration: entryAnimationDuration,
-                easing: 'ease-out'
-            }
-        },
-        // fade out
-        exit: {
-            name: exitAnimation,
-            timing: {
-                duration: exitAnimationDuration,
-                easing: 'ease-out',
-                fill: 'both'
-            }
-        }
-    };
-
     dlg.classList.add('dialog');
+    // A reader or a slideshow takes the whole screen: it is no box of the theme.
+    if (options.size !== 'fullscreen') dlg.dataset.rfSlot = 'dialog';
 
     if (options.scrollX) {
         dlg.classList.add('scrollX');
@@ -526,29 +425,7 @@ export function createDialog(options = {}) {
         dlg.setAttribute('data-removeonclose', 'true');
     }
 
-    if (options.size) {
-        dlg.classList.add('dialog-fixedSize');
-        dlg.classList.add(`dialog-${options.size}`);
-    }
-
-    if (enableAnimation()) {
-        switch (dlg.animationConfig.entry.name) {
-            case 'fadein':
-                dlg.style.animation = `fadein ${entryAnimationDuration}ms ease-out normal`;
-                break;
-            case 'scaleup':
-                dlg.style.animation = `scaleup ${entryAnimationDuration}ms ease-out normal both`;
-                break;
-            case 'slideup':
-                dlg.style.animation = `slideup ${entryAnimationDuration}ms ease-out normal`;
-                break;
-            case 'slidedown':
-                dlg.style.animation = `slidedown ${entryAnimationDuration}ms ease-out normal`;
-                break;
-            default:
-                break;
-        }
-    }
+    if (options.size) dlg.classList.add(`dialog-${options.size}`);
 
     return dlg;
 }

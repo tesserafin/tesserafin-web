@@ -5,5 +5,7 @@ declare module 'react' {
     interface HTMLAttributes<T> {
         /** What a control is to a theme, and to the stylesheet that draws it. */
         'data-rf-slot'?: string;
+        /** Where a dialog stands, when it is not for the theme to say. */
+        'data-rf-place'?: 'side';
     }
 }

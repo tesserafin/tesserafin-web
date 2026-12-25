@@ -100,24 +100,12 @@ function showEditor(itemId, serverId, options) {
         options = options || {};
         currentResolve = resolve;
 
-        const dialogOptions = {
+        const dlg = dialogHelper.createDialog({
             removeOnClose: true,
             scrollY: false
-        };
-
-        if (layoutManager.tv) {
-            dialogOptions.size = 'fullscreen';
-        }
-
-        const dlg = dialogHelper.createDialog(dialogOptions);
+        });
 
         dlg.classList.add('formDialog');
-        dlg.classList.add('recordingDialog');
-
-        if (!layoutManager.tv) {
-            dlg.style['min-width'] = '20%';
-            dlg.classList.add('dialog-fullscreen-lowres');
-        }
 
         let html = '';
 

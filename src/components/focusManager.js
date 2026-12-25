@@ -174,7 +174,11 @@ function isFocusContainer(elem, direction) {
 
     const classList = elem.classList;
 
-    if (classList.contains('focuscontainer')) {
+    // A remote stays in what is in front of the page.
+    if (
+        classList.contains('focuscontainer') ||
+        elem.matches?.('[aria-modal="true"], [data-rf-slot="menu"]')
+    ) {
         return true;
     }
 

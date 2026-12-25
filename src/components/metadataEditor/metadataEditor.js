@@ -1367,18 +1367,11 @@ function centerFocus(elem, horiz, on) {
 function show(itemId, serverId, resolve) {
     loading.show();
 
-    const dialogOptions = {
+    const dlg = dialogHelper.createDialog({
         removeOnClose: true,
-        scrollY: false
-    };
-
-    if (layoutManager.tv) {
-        dialogOptions.size = 'fullscreen';
-    } else {
-        dialogOptions.size = 'small';
-    }
-
-    const dlg = dialogHelper.createDialog(dialogOptions);
+        scrollY: false,
+        size: 'tall'
+    });
 
     dlg.classList.add('formDialog');
 

@@ -143,17 +143,10 @@ function showEditor(options, resolve) {
     currentItemId = options.itemId;
     currentServerId = options.serverId;
 
-    const dialogOptions = {
-        removeOnClose: true
-    };
-
-    if (layoutManager.tv) {
-        dialogOptions.size = 'fullscreen';
-    } else {
-        dialogOptions.size = 'small';
-    }
-
-    const dlg = dialogHelper.createDialog(dialogOptions);
+    const dlg = dialogHelper.createDialog({
+        removeOnClose: true,
+        size: 'small'
+    });
 
     dlg.classList.add('formDialog');
 

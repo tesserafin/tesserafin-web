@@ -461,7 +461,7 @@ describe('the track menus', () => {
         );
     const title = () =>
         document.querySelector('.rf-track-menu__title')?.textContent;
-    const menu = () => document.querySelector('[data-rf-slot="track-menu"]');
+    const menu = () => document.querySelector('.rf-track-menu__panel');
     const rows = () => [
         ...document.querySelectorAll<HTMLElement>('[role^="menuitem"]')
     ];

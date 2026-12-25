@@ -272,9 +272,7 @@ describe('Library accessibility — every composition', () => {
         await act(async () => {
             trigger?.click();
         });
-        expect(
-            container.querySelector('[data-rf-slot="filter-drawer"]')
-        ).not.toBeNull();
+        expect(document.querySelector('.rf-filter-drawer')).not.toBeNull();
 
         expect(describeViolations(await scan())).toEqual([]);
     });

@@ -1,145 +1,51 @@
+/* A menu of the older pages. What it looks like is in `ui/components/Overlay`. */
 .actionSheet {
     display: flex;
-    justify-content: center;
-    padding: 0;
-    border: none;
-    max-height: 84%;
-    border-radius: var(--rf-shape-radius-md) !important;
-}
-
-.actionsheet-not-fullscreen {
+    flex-direction: column;
     max-width: 90%;
-    max-height: 90%;
-}
+    max-height: 84%;
+    padding-block: 0.4em;
 
-.actionsheet-fullscreen {
-    max-height: none;
-    border-radius: 0 !important;
-}
-
-.actionSheetContent-centered {
-    text-align: center;
-    align-items: center;
-}
-
-.actionSheetContent {
-    margin: 0 !important;
-    padding: 0.4em 0 !important;
-    flex-direction: column;
-    display: flex;
-    justify-content: center;
-    flex-grow: 1;
-    overflow: hidden;
-}
-
-.actionSheetMenuItem {
-    font-weight: inherit;
-    box-shadow: none;
-    flex-shrink: 0;
-    border-radius: 0;
-    margin: 0;
-}
-
-.actionSheetMenuItem:focus {
-    transform: none !important;
-}
-
-.actionsheetListItemBody {
-    [dir="ltr"] & {
-        padding: 0.4em 1em 0.4em 0.6em !important;
+    .layout-tv & {
+        min-width: 40%;
     }
-
-    [dir="rtl"] & {
-        padding: 0.4em 0.6em 0.4em 1em !important;
-    }
-}
-
-.actionSheetItemText {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    vertical-align: middle;
-    flex-grow: 1;
-    display: flex;
-    justify-content: flex-start;
-}
-
-.actionSheetItemAsideText {
-    opacity: 0.7;
-    font-size: 90%;
-    display: flex;
-    justify-content: flex-end;
-    flex-shrink: 0;
-
-    [dir="ltr"] & {
-        margin-left: 5em;
-        margin-right: 0.5em;
-    }
-
-    [dir="rtl"] & {
-        margin-right: 5em;
-        margin-left: 0.5em;
-    }
-}
-
-.actionSheetScroller {
-    /* Override default style being applied by polymer */
-    margin-bottom: 0 !important;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.actionSheetScroller-tv {
-    max-height: 64%;
-    max-width: 60%;
-    width: auto;
-}
-
-.actionsheetDivider {
-    height: 0.07em;
-    background: var(--rf-color-divider);
-    margin: 0.25em 0;
-    flex-shrink: 0;
 }
 
 .actionSheetTitle {
-    margin: 0.6em 0 0.7em !important;
-    padding: 0 0.75rem;
-    flex-grow: 0;
+    margin: 0.6em 1rem 0.7em;
+    font-size: var(--rf-typography-font-size-lg);
 }
 
-.actionSheetText {
-    margin-top: 0;
-    padding: 0 0.75rem;
-    flex-grow: 0;
+.actionSheetScroller {
+    display: flex;
+    flex-direction: column;
 }
 
-.actionsheetMenuItemIcon {
-    padding: 0 !important;
-
-    [dir="ltr"] & {
-        margin: 0 0.85em 0 0.45em !important;
-    }
-
-    [dir="rtl"] & {
-        margin: 0 0.45em 0 0.85em !important;
-    }
+.actionSheetMenuItem {
+    flex-shrink: 0;
 }
 
-.actionsheet-xlargeFont {
-    font-size: 112% !important;
+.actionSheetItemText {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.btnCloseActionSheet {
-    position: fixed;
-    top: 0.75em;
+.actionSheetItemSecondary {
+    display: block;
+    color: var(--rf-color-text-muted);
+}
 
-    [dir="ltr"] & {
-        left: 0.5em;
-    }
+.actionSheetItemAsideText {
+    margin-inline-start: 4em;
+    color: var(--rf-color-text-muted);
+    font-size: 90%;
+}
 
-    [dir="rtl"] & {
-        right: 0.5em;
-    }
+.actionsheetDivider {
+    flex-shrink: 0;
+    height: 1px;
+    margin-block: 0.25em;
+    background: var(--rf-color-divider);
 }

@@ -347,9 +347,7 @@ test.describe('Library page composition, against the live route', () => {
         // --- The drawer, opened --------------------------------------------------------------
         const beforeOpen = await settledLedger(page, ledger);
         await page.locator('.rf-filter-drawer__trigger').click();
-        await expect(
-            page.locator('[data-rf-slot="filter-drawer"]')
-        ).toBeVisible();
+        await expect(page.locator('.rf-filter-drawer')).toBeVisible();
         expect(
             sortLedger(ledger),
             'opening a drawer is not a data event'
@@ -357,9 +355,7 @@ test.describe('Library page composition, against the live route', () => {
         expect(await renderedItems(page)).toEqual(officialItems);
 
         await page.keyboard.press('Escape');
-        await expect(
-            page.locator('[data-rf-slot="filter-drawer"]')
-        ).toHaveCount(0);
+        await expect(page.locator('.rf-filter-drawer')).toHaveCount(0);
         expect(
             sortLedger(ledger),
             'closing a drawer is not a data event either'
@@ -449,7 +445,7 @@ test.describe('Library page composition, against the live route', () => {
         const trigger = page.locator('.rf-filter-drawer__trigger');
         await expect(trigger).toBeVisible();
         await trigger.click();
-        const panel = page.locator('[data-rf-slot="filter-drawer"]');
+        const panel = page.locator('.rf-filter-drawer');
         await expect(panel).toBeVisible();
 
         // Focus entered the panel …
@@ -459,7 +455,7 @@ test.describe('Library page composition, against the live route', () => {
                     document
                         .querySelector(selector)
                         ?.contains(document.activeElement) ?? false,
-                '[data-rf-slot="filter-drawer"]'
+                '.rf-filter-drawer'
             )
         ).toBe(true);
 
@@ -518,13 +514,9 @@ test.describe('Library page composition, against the live route', () => {
         );
 
         await page.keyboard.press('Enter');
-        await expect(
-            page.locator('[data-rf-slot="filter-drawer"]')
-        ).toBeVisible();
+        await expect(page.locator('.rf-filter-drawer')).toBeVisible();
 
         await page.keyboard.press('Escape');
-        await expect(
-            page.locator('[data-rf-slot="filter-drawer"]')
-        ).toHaveCount(0);
+        await expect(page.locator('.rf-filter-drawer')).toHaveCount(0);
     });
 });

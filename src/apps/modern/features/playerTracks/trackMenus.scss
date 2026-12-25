@@ -1,13 +1,12 @@
-@use '../../../../ui/styles/focus';
-
-// DEBT-WEB-2: the player's audio and subtitle menus. Reads the surface recipe the OSD reads
-// (`data-rf-surface-variant` on <html>), never a theme id. The menu always sits over video.
-
+/* The player's menus: over their button, or in the middle of a TV. Drawn by `ui/components/Overlay`. */
 .rf-track-menu {
+    /* The video stays in sight while one chooses its subtitles. */
+    --rf-veil-color: rgb(0 0 0 / 45%);
+    --rf-veil-blur: none;
+
     position: fixed;
     inset: 0;
     z-index: 999999;
-    color: #fff;
 }
 
 .rf-track-menu__backdrop {
@@ -15,8 +14,6 @@
     inset: 0;
     padding: 0;
     border: 0;
-    // The dim the old dialog backdrop gave: the menu reads over any frame, the video stays visible.
-    background: rgba(0, 0, 0, 0.45);
     cursor: default;
     appearance: none;
 }
@@ -28,17 +25,24 @@
     min-width: 14em;
     max-width: 90vw;
     max-height: 80vh;
-    padding: 0.4em 0;
-    border-radius: var(--rf-shape-radius-md, 0.2em);
-    background: rgba(20, 20, 20, 0.97);
-    box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.4);
+    padding-block: 0.4em;
+
+    .rf-track-menu--touch & {
+        font-size: 112%;
+    }
+
+    .rf-track-menu--tv & {
+        inset: 0;
+        width: fit-content;
+        min-width: 24em;
+        height: fit-content;
+        margin: auto;
+    }
 }
 
 .rf-track-menu__title {
-    margin: 0.6em 0 0.5em;
-    padding: 0 1em;
-    font-size: 1.25em;
-    font-weight: 500;
+    padding: 0.6em 1rem 0.5em;
+    margin: 0;
 }
 
 .rf-track-menu__list {
@@ -49,24 +53,7 @@
 }
 
 .rf-track-menu__item {
-    display: flex;
-    align-items: center;
-    gap: 0.75em;
-    min-height: 2.75em;
-    padding: 0.4em 1em 0.4em 0.6em;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-        background: rgba(255, 255, 255, 0.12);
-    }
-
-    @include focus.inside;
+    flex-shrink: 0;
 }
 
 .rf-track-menu__check {
@@ -94,61 +81,11 @@
 
 .rf-track-menu__secondary,
 .rf-track-menu__aside {
-    opacity: 0.7;
     font-size: 90%;
+    opacity: 0.7;
 }
 
 .rf-track-menu__aside {
     flex-shrink: 0;
     margin-inline-start: 2em;
-}
-
-.rf-track-menu--touch .rf-track-menu__panel {
-    font-size: 112%;
-}
-
-// TV: the whole screen on the theme's background, the list centred, the focused row filled with
-// the primary colour as the old TV menu did - unmistakable from the sofa.
-.rf-track-menu--tv {
-    .rf-track-menu__panel {
-        inset: 0;
-        align-items: center;
-        justify-content: center;
-        max-width: none;
-        max-height: none;
-        border-radius: 0;
-        background: var(--rf-color-background, #101010);
-        color: var(--rf-color-text, #fff);
-        box-shadow: none;
-    }
-
-    .rf-track-menu__list {
-        min-width: 24em;
-        max-width: 60%;
-        max-height: 64%;
-    }
-
-    .rf-track-menu__item:hover {
-        background: transparent;
-    }
-
-    .rf-track-menu__item:focus {
-        --rf-focus-ring: none;
-
-        background: var(--rf-color-primary, #00a4dc);
-        color: var(--rf-color-on-primary, #000);
-    }
-}
-
-// Frosted: the menu is the same frosted panel the controls float on (the TV menu is the screen).
-:root[data-rf-surface-variant='glass'] .rf-track-menu:not(.rf-track-menu--tv) .rf-track-menu__panel {
-    border-radius: calc(var(--rf-shape-radius-lg, 0.4em) * 2);
-    background: rgba(12, 14, 20, 0.72);
-    backdrop-filter: var(--rf-backdrop-filter-md, none);
-    outline: 1px solid rgba(255, 255, 255, 0.12);
-    outline-offset: -1px;
-
-    @media (prefers-reduced-transparency: reduce) {
-        background: rgba(12, 14, 20, 0.95);
-    }
 }

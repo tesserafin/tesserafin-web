@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ tv: false, animated: false }));
+const state = vi.hoisted(() => ({ tv: false }));
 const input = vi.hoisted(
     () => new Map<HTMLElement, (event: CustomEvent) => void>()
 );
@@ -17,9 +17,7 @@ vi.mock('../focusManager', () => ({
             dialog.querySelector('button')?.focus()
     }
 }));
-vi.mock('../../scripts/browser', () => ({
-    default: { supportsCssAnimation: () => state.animated }
-}));
+vi.mock('../../scripts/browser', () => ({ default: {} }));
 vi.mock('../layoutManager', () => ({ default: state }));
 vi.mock('../../scripts/inputManager', () => ({
     default: {
@@ -41,8 +39,7 @@ vi.mock('../../utils/dom', () => ({
             element: HTMLElement,
             event: string,
             listener: EventListener
-        ) => element.removeEventListener(event, listener),
-        whichAnimationEvent: () => 'animationend'
+        ) => element.removeEventListener(event, listener)
     }
 }));
 vi.mock('RootAppRouter', () => ({ history: {} }));
@@ -65,7 +62,6 @@ function show() {
 beforeEach(() => {
     document.body.replaceChildren();
     state.tv = false;
-    state.animated = false;
     input.clear();
     focus.mockClear();
 });
@@ -144,17 +140,30 @@ describe('legacy dialog focus return', () => {
         expect(document.activeElement).toBe(document.body);
     });
 
-    it('waits for the close animation before restoring focus', async () => {
-        state.animated = true;
+    it('gives the focus back once it has left the screen', async () => {
         const opener = button();
         opener.focus();
         const { dialog, item, closed } = show();
-        dialog.dispatchEvent(new Event('animationend'));
-        expect(document.activeElement).toBe(item);
+        let leave = () => {};
+        const finished = new Promise<void>((resolve) => {
+            leave = resolve;
+        });
+        dialog.getAnimations = () => [{ finished } as unknown as Animation];
         close(dialog);
+        await new Promise((resolve) => setTimeout(resolve));
         expect(document.activeElement).toBe(item);
-        dialog.dispatchEvent(new Event('animationend'));
+        leave();
         await closed;
         expect(document.activeElement).toBe(opener);
+    });
+
+    it('is called what its title says', () => {
+        const dialog = createDialog({ enableHistory: false });
+        dialog.innerHTML = '<h3 class="formDialogHeaderTitle">Rename</h3>';
+        void open(dialog);
+        const title = dialog.querySelector('h3');
+        expect(dialog.getAttribute('role')).toBe('dialog');
+        expect(dialog.getAttribute('aria-labelledby')).toBe(title?.id);
+        expect(title?.id).toBeTruthy();
     });
 });

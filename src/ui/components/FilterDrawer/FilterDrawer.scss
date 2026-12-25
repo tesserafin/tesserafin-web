@@ -1,96 +1,26 @@
-/**
- * FilterDrawer (RFC-0007 §4.7, `presentation.page.library.filters`). Only `--rf-*` custom
- * properties, with static fallbacks — no historical class name and no generated MUI selector, per
- * RFC-0005 §6/§7.3.
- */
-
-@use '../../styles/glass-surface' as glass;
-
 .rf-filter-drawer {
-    display: inline-flex;
-}
+    --_width: 24rem;
 
-.rf-filter-drawer__backdrop {
-    position: fixed;
-    inset: 0;
-    padding: 0;
-    background: var(--rf-color-veil);
-    border: 0;
-    cursor: default;
-}
-
-/*
- * 1200 is MUI's drawer level, above the app bar's 1100 (THEME-PRESENTATION-1). At 1 and 2 the
- * panel opened UNDER the header: its close button sat beneath the user avatar on a phone.
- */
-.rf-filter-drawer__backdrop,
-.rf-filter-drawer__panel {
-    z-index: 1200;
-}
-
-.rf-filter-drawer__panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--rf-spacing-md, 16px);
-
-    /*
-     * `min(…, 100vw)` rather than a bare width: on a narrow phone a fixed 22rem panel is wider than
-     * the viewport, and a fixed element wider than the viewport is precisely what produces the
-     * horizontal page overflow the responsive gate forbids.
-     */
-    width: min(22rem, 100vw);
-    padding: var(--rf-spacing-md, 16px);
+    gap: var(--rf-spacing-md);
+    padding: var(--rf-spacing-md);
     overflow-y: auto;
-    color: var(--rf-color-text, #fff);
-
-    /*
-     * The shared surface, not a bare `--rf-color-surface`: under Frosted that colour is 55% opaque,
-     * and with no blur behind it the filters were drawn straight over the page's own text.
-     */
-    @include glass.rf-glass-surface;
-
-    border-left: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
-
-    /* Motion is opt-in: the panel is usable with none, and the reduced-motion profile gets none. */
-    @media (prefers-reduced-motion: no-preference) {
-        animation:
-            rf-filter-drawer-in var(--rf-motion-duration-fast, 150ms)
-            var(--rf-motion-easing-standard, ease);
-    }
-}
-
-@keyframes rf-filter-drawer-in {
-    from {
-        transform: translateX(1rem);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
 }
 
 .rf-filter-drawer__header {
     display: flex;
-    align-items: baseline;
+    gap: var(--rf-spacing-sm);
+    align-items: center;
     justify-content: space-between;
-    gap: var(--rf-spacing-sm, 8px);
-}
 
-.rf-filter-drawer__title {
-    margin: 0;
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-lg, 1.17rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
+    h2 {
+        margin: 0;
+    }
 }
 
 .rf-filter-drawer__body {
     display: flex;
     flex-direction: column;
-    gap: var(--rf-spacing-md, 16px);
+    gap: var(--rf-spacing-md);
 }

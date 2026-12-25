@@ -138,18 +138,11 @@ function discoverDevices(view) {
 
 function TunerPicker() {
     this.show = function () {
-        const dialogOptions = {
+        const dlg = dialogHelper.createDialog({
             removeOnClose: true,
-            scrollY: false
-        };
-
-        if (layoutManager.tv) {
-            dialogOptions.size = 'fullscreen';
-        } else {
-            dialogOptions.size = 'small';
-        }
-
-        const dlg = dialogHelper.createDialog(dialogOptions);
+            scrollY: false,
+            size: 'small'
+        });
         dlg.classList.add('formDialog');
         let html = '';
         html += '<div class="formDialogHeader">';
