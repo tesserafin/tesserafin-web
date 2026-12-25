@@ -47,6 +47,14 @@
     border-radius: var(--rf-shape-radius-md, 8px);
 }
 
+.rf-item-details__poster[data-rf-aspect='square'] {
+    aspect-ratio: 1;
+}
+
+.rf-item-details__poster[data-rf-aspect='wide'] {
+    aspect-ratio: 16 / 9;
+}
+
 .rf-item-details__poster-image {
     display: block;
     width: 100%;

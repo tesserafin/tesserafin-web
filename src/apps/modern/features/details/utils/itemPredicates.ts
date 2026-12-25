@@ -8,6 +8,25 @@ import { playbackManager } from 'components/playback/playbackmanager';
 
 import type { DetailItem, DetailUser } from '../adapters/itemDetailsApi';
 
+/** The shape of an item's own picture: a cover is square, a still is wide, the rest are posters. */
+export function artworkShape(item: DetailItem): 'poster' | 'square' | 'wide' {
+    switch (item.Type) {
+        case 'Audio':
+        case 'MusicAlbum':
+        case 'MusicArtist':
+        case 'MusicGenre':
+        case 'Playlist':
+        case 'TvChannel':
+            return 'square';
+        case 'Episode':
+        case 'MusicVideo':
+        case 'Video':
+            return 'wide';
+        default:
+            return 'poster';
+    }
+}
+
 /** Types whose children are read in order, one row each. */
 export const ROW_TYPES = ['MusicAlbum', 'Playlist', 'Season'];
 /** Types whose children render as a list rather than as cards. */
