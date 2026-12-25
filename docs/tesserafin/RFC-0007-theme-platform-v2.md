@@ -336,7 +336,8 @@ What is said in passing is `toast` and `tooltip`, from `presentation.message`.
 
 How far something is, is `progress`: `--rf-progress-at` says it, from 0 to 1, for a bar or, with
 `data-rf-progress="ring"`, around a number. `presentation.progress` draws it everywhere, and
-`presentation.mediaCard.progress` says where it stands on an artwork. With less motion, it fades instead of moving.
+`presentation.mediaCard.progress` says where it stands on an artwork. When nobody knows how long it
+takes, it is `loading`, from `presentation.loading`. With less motion, it fades instead of moving.
 
 ### 7.2 The compiler boundary
 

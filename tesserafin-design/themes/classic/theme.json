@@ -31,6 +31,7 @@
             "switch": "round"
         },
         "progress": { "ends": "round", "fill": "solid", "head": "none" },
+        "loading": { "style": "ring" },
         "slider": {
             "track": "medium",
             "ends": "round",

@@ -179,11 +179,10 @@ export const loginForm = (page: Page) => ({
 });
 
 /**
- * The app's loading indicator while it is on. Its element stays in the page for good, so finding
- * `.docspinner` alone says nothing.
+ * The app's loading indicator while it is on. Its element stays in the page for good.
  */
 export const activeSpinner = (page: Page) =>
-    page.locator('.docspinner.mdlSpinnerActive');
+    page.locator('.rf-page-loading:not([hidden])');
 
 /** Opens the app and signs in through its form, unless the browser is signed in already. */
 export async function signIn(page: Page, user = USER, password = PASSWORD) {

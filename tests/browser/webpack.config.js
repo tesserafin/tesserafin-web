@@ -93,7 +93,8 @@ module.exports = [
             'playbackmanager',
             'appRouter',
             'layoutManager',
-            'appSettings'
+            'appSettings',
+            'globalize'
         ])
     }),
     component({

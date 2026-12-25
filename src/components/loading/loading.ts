@@ -1,31 +1,24 @@
+import globalize from 'lib/globalize';
+
 import './loading.scss';
 
-let loader: HTMLDivElement | undefined;
-
-function createLoader(): HTMLDivElement {
-    const elem = document.createElement('div');
-    elem.setAttribute('dir', 'ltr');
-    elem.classList.add('docspinner');
-    elem.classList.add('mdl-spinner');
-
-    elem.innerHTML =
-        '<div class="mdl-spinner__layer mdl-spinner__layer-1"><div class="mdl-spinner__circle-clipper mdl-spinner__left"><div class="mdl-spinner__circle mdl-spinner__circleLeft"></div></div><div class="mdl-spinner__circle-clipper mdl-spinner__right"><div class="mdl-spinner__circle mdl-spinner__circleRight"></div></div></div><div class="mdl-spinner__layer mdl-spinner__layer-2"><div class="mdl-spinner__circle-clipper mdl-spinner__left"><div class="mdl-spinner__circle mdl-spinner__circleLeft"></div></div><div class="mdl-spinner__circle-clipper mdl-spinner__right"><div class="mdl-spinner__circle mdl-spinner__circleRight"></div></div></div><div class="mdl-spinner__layer mdl-spinner__layer-3"><div class="mdl-spinner__circle-clipper mdl-spinner__left"><div class="mdl-spinner__circle mdl-spinner__circleLeft"></div></div><div class="mdl-spinner__circle-clipper mdl-spinner__right"><div class="mdl-spinner__circle mdl-spinner__circleRight"></div></div></div><div class="mdl-spinner__layer mdl-spinner__layer-4"><div class="mdl-spinner__circle-clipper mdl-spinner__left"><div class="mdl-spinner__circle mdl-spinner__circleLeft"></div></div><div class="mdl-spinner__circle-clipper mdl-spinner__right"><div class="mdl-spinner__circle mdl-spinner__circleRight"></div></div></div>';
-
-    document.body.appendChild(elem);
-    return elem;
-}
+/** What says that the page is on its way: `ui/components/Loading/Loading.scss` draws it. */
+let loader: HTMLSpanElement | undefined;
 
 export function show() {
     if (!loader) {
-        loader = createLoader();
+        loader = document.createElement('span');
+        loader.className = 'rf-page-loading';
+        loader.dataset.rfSlot = 'loading';
+        loader.setAttribute('role', 'progressbar');
+        loader.setAttribute('aria-label', globalize.translate('Loading'));
+        document.body.appendChild(loader);
     }
-    loader.classList.add('mdlSpinnerActive');
+    loader.hidden = false;
 }
 
 export function hide() {
-    if (loader) {
-        loader.classList.remove('mdlSpinnerActive');
-    }
+    if (loader) loader.hidden = true;
 }
 
 const loading = {
