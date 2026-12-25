@@ -47,6 +47,7 @@
             "thumb": "square",
             "fill": "solid"
         },
+        "focus": { "style": "ring", "place": "touching" },
         "list": {
             "rows": "ruled",
             "density": "spacious",

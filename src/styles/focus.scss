@@ -10,6 +10,25 @@
     inherits: false;
 }
 
+/* `presentation.focus`: a theme chooses the line, never its colour nor whether there is one. */
+:where([data-rf-focus-style='thick']) {
+    --rf-focus-width: 4px;
+}
+
+:where([data-rf-focus-style='double']) {
+    --rf-focus-width: 6px;
+    --rf-focus-line: double;
+}
+
+:where([data-rf-focus-style='dotted']) {
+    --rf-focus-width: 4px;
+    --rf-focus-line: dotted;
+}
+
+:where([data-rf-focus-place='touching']) {
+    --rf-focus-offset: calc(0 * 1px);
+}
+
 /* Material says it with a class on what holds the control. */
 :focus-visible,
 .Mui-focusVisible {

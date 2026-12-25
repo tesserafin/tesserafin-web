@@ -303,6 +303,23 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    focus: group(
+        'Where the keyboard is',
+        {
+            style: choice('The control has', {
+                ring: 'A line around it',
+                thick: 'A thick line',
+                double: 'Two lines',
+                dotted: 'Dots, like the lights of a cinema'
+            }),
+            place: choice('It stands', {
+                apart: 'Around it, with a gap',
+                touching: 'Against it'
+            })
+        },
+        'Always shown, in the colour made for it. Not that of a pointer.'
+    ),
+
     list: group(
         'Lists',
         {
