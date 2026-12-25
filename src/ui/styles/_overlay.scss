@@ -34,3 +34,46 @@
         backdrop-filter: none;
     }
 }
+
+/* A line of a menu, whoever draws it. */
+@mixin entry {
+    --rf-focus-offset: calc(-1 * var(--rf-focus-width, 2px));
+
+    display: flex;
+    gap: 0.9em;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--rf-control-height, 2.6rem);
+    padding: 0.35em 1em;
+    margin-inline: var(--rf-menu-item-inset, 0);
+    color: inherit;
+    font-family: var(--rf-menu-font, inherit);
+    font-size: var(--rf-menu-size, inherit);
+    font-weight: var(--rf-menu-weight, inherit);
+    line-height: inherit;
+    letter-spacing: var(--rf-menu-letters, inherit);
+    text-align: start;
+    text-transform: var(--rf-menu-case, inherit);
+    background: transparent;
+    border-radius: var(--rf-menu-item-radius, 0);
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+        min-height: 48px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background: var(--rf-menu-hover, var(--rf-state-hover));
+        }
+    }
+
+    &:active {
+        background: var(--rf-menu-active, var(--rf-state-focus));
+    }
+}
+
+@mixin chosen {
+    color: var(--rf-menu-selected-ink, inherit);
+    background: var(--rf-menu-selected, var(--rf-state-selected));
+}

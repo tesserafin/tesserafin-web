@@ -11,6 +11,7 @@
  *   --rf-overlay-enter                    the keyframes it comes with
  *   --rf-veil-color, --rf-veil-blur
  *   --rf-dialog-title-{font,weight}
+ *   --rf-menu-{font,size,weight,letters,case}
  *   --rf-menu-item-{inset,radius,rule}    the ends and the corners of an entry, and the line before it
  *   --rf-menu-{hover,active,selected}, --rf-menu-selected-ink
  */
@@ -180,21 +181,11 @@ $form: '#{$place}:where(:has(input, select, textarea, .dialog-small, .dialog-tal
     }
 }
 
-/* A TV has no time to blur, and its remote needs an entry that shows from the sofa. */
-.layout-tv {
-    :is([data-rf-slot='dialog'], [data-rf-slot='menu'], [data-rf-slot='veil']) {
-        --rf-overlay-fill: 100%;
+/* A TV has no time to blur. */
+.layout-tv :is([data-rf-slot='dialog'], [data-rf-slot='menu'], [data-rf-slot='veil']) {
+    --rf-overlay-fill: 100%;
 
-        backdrop-filter: none;
-    }
-
-    [data-rf-slot='menu-item']:focus {
-        --rf-focus-ring: none;
-        --rf-menu-hover: var(--rf-color-primary);
-
-        color: var(--rf-color-on-primary);
-        background: var(--rf-color-primary);
-    }
+    backdrop-filter: none;
 }
 
 [data-rf-slot='dialog-title'] {
@@ -205,39 +196,19 @@ $form: '#{$place}:where(:has(input, select, textarea, .dialog-small, .dialog-tal
 }
 
 [data-rf-slot='menu-item'] {
-    --rf-focus-offset: calc(-1 * var(--rf-focus-width, 2px));
+    @include overlay.entry;
 
-    display: flex;
-    gap: 0.9em;
-    align-items: center;
-    box-sizing: border-box;
-    min-height: var(--rf-control-height, 2.6rem);
-    padding: 0.35em 1em;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    margin-inline: var(--rf-menu-item-inset, 0);
-    background: transparent;
     border: 0;
-    border-radius: var(--rf-menu-item-radius, 0);
-    cursor: pointer;
 
     + [data-rf-slot='menu-item'] {
         border-block-start: var(--rf-menu-item-rule, 0) solid var(--rf-color-divider);
     }
 
-    @media (pointer: coarse) {
-        min-height: 48px;
-    }
-
-    @media (hover: hover) {
-        &:hover {
-            background: var(--rf-menu-hover, var(--rf-state-hover));
-        }
-    }
-
-    &:active {
-        background: var(--rf-menu-active, var(--rf-state-focus));
+    &.Mui-selected,
+    &[aria-checked='true'],
+    &[aria-current='true'],
+    &[aria-selected='true'] {
+        @include overlay.chosen;
     }
 
     /* The theme's letters and room, in what Material puts inside. */
@@ -250,14 +221,15 @@ $form: '#{$place}:where(:has(input, select, textarea, .dialog-small, .dialog-tal
         min-width: 0;
         color: inherit;
     }
+}
 
-    &.Mui-selected,
-    &[aria-checked='true'],
-    &[aria-current='true'],
-    &[aria-selected='true'] {
-        color: var(--rf-menu-selected-ink, inherit);
-        background: var(--rf-menu-selected, var(--rf-state-selected));
-    }
+/* What the remote is on shows from the sofa. */
+.layout-tv [data-rf-slot='menu-item']:focus {
+    --rf-focus-ring: none;
+    --rf-menu-hover: var(--rf-color-primary);
+
+    color: var(--rf-color-on-primary);
+    background: var(--rf-color-primary);
 }
 
 @keyframes rf-overlay-fade {
