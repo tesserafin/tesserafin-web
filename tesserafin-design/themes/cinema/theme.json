@@ -66,6 +66,13 @@
             "progress": "foot",
             "artwork": "cover"
         },
+        "player": {
+            "place": "edge",
+            "material": "band",
+            "play": "centre",
+            "line": "edge",
+            "title": "foot"
+        },
         "overlay": {
             "material": "solid",
             "shape": "ticket",

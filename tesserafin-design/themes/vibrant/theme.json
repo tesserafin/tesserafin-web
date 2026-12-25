@@ -67,6 +67,13 @@
             "progress": "row",
             "artwork": "disc"
         },
+        "player": {
+            "place": "island",
+            "material": "surface",
+            "play": "centre",
+            "line": "inline",
+            "title": "top"
+        },
         "overlay": {
             "material": "solid",
             "shape": "soft",

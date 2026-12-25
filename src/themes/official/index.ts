@@ -91,6 +91,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "progress": "row",
                 "artwork": "cover"
             },
+            "player": {
+                "place": "edge",
+                "material": "fade",
+                "play": "row",
+                "line": "above",
+                "title": "top"
+            },
             "overlay": {
                 "material": "solid",
                 "shape": "rounded",
@@ -255,6 +262,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "material": "surface",
                 "progress": "edge",
                 "artwork": "bleed"
+            },
+            "player": {
+                "place": "edge",
+                "material": "surface",
+                "play": "row",
+                "line": "inline",
+                "title": "foot"
             },
             "overlay": {
                 "material": "solid",
@@ -460,6 +474,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "material": "surface",
                 "progress": "foot",
                 "artwork": "cover"
+            },
+            "player": {
+                "place": "edge",
+                "material": "band",
+                "play": "centre",
+                "line": "edge",
+                "title": "foot"
             },
             "overlay": {
                 "material": "solid",
@@ -669,6 +690,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "progress": "row",
                 "artwork": "disc"
             },
+            "player": {
+                "place": "island",
+                "material": "surface",
+                "play": "centre",
+                "line": "inline",
+                "title": "top"
+            },
             "overlay": {
                 "material": "solid",
                 "shape": "soft",
@@ -876,6 +904,13 @@ const THEMES: readonly ThemeSummary[] = [
                 "material": "glass",
                 "progress": "row",
                 "artwork": "cover"
+            },
+            "player": {
+                "place": "island",
+                "material": "glass",
+                "play": "row",
+                "line": "above",
+                "title": "foot"
             },
             "overlay": {
                 "material": "glass",

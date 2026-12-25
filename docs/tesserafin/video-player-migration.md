@@ -3,8 +3,7 @@
 The player page is `/video`. Its route (`apps/modern/routes/video`) is one lazy modern route in
 **both** route families since DEBT-WEB-2, by the rule `/details` follows: a slice migrated to React
 lives in that route's tree, so a family that kept the bare view-manager page would lose it. The TV
-layout (the remote) is the legacy family. The route renders the legacy view
-(`apps/legacy/controllers/playback/video`) and, around it, what has been migrated so far.
+layout (the remote) is the legacy family. Nothing of the legacy view is left; the sections on DEBT-WEB-2 to 4 tell how it went.
 
 ## Migrated
 
@@ -108,18 +107,25 @@ Not changed by DEBT-WEB-2: the engine. `playbackManager.setAudioStreamIndex` on 
 item still resolves a device profile asynchronously before acting; a replacement landing inside
 that window is the engine's to guard, not the menu's.
 
-## Still in `playback/video/index.js` (inventory for the next slices)
+## The controls (themes, 2026-12-25)
 
-| Area | Functions | Notes |
-|---|---|---|
-| OSD visibility and idle | `showOsd`, `hideOsd`, `toggleOsd`, `startOsdHideTimer`, `resetIdle`, `slideDownToShow`/`slideUpToHide`, `showMainOsdControls`/`hideMainOsdControls`, `setSubtitleClearance`, pointer/touch handlers | `SHOW_VIDEO_OSD` drives the modern top bar |
-| Title and media info | `getDisplayItem`, `updateDisplayItem`, `setTitle`, `updateNowPlayingInfo` | Live TV program refresh (`refreshProgramInfoIfNeeded`) |
-| Position, time, trickplay, chapters | `updateTimeDisplay`, `updateTimeText`, `nowPlayingDurationTextClick`, slider `getBubbleHtml`/`updateBubbleHtml`/`getMarkerInfo`, `updateTrickplayBubbleHtml`, `getChapterBubbleHtml` | Trickplay URLs carry a capability (#153-A1) |
-| Transport | play/pause, rewind/fast-forward, previous/next chapter and track, `updatePlaylist`, `updatePlayPauseState` | |
-| Volume | `updatePlayerVolumeState`, mute, slider, `onWheel` | |
-| Window | fullscreen, PiP, AirPlay buttons, `onFullscreenChanged` | |
-| Up next | `showComingUpNextIfNeeded`, `showComingUpNext`, `onPromptSkip`, `resetUpNextDialog` | |
-| Recording and rating buttons | `updateRecordingButton`, `btnUserRating` | Legacy custom elements |
-| Keyboard and remote | `onKeyDown`, `onInputCommand`, `onClickCapture` | Suspended while a menu is open |
-| Player binding and lifecycle | `bindToPlayer`, `releaseCurrentPlayer`, `onStateChanged`, `onPlaybackStart`/`Stopped`, `enableStopOnBack`, `onViewHideStopPlayback`, `updatePlaybackRate` | |
-| SyncPlay | `showIcon` and the SyncPlay manager listeners | |
+The legacy controller, its template, `styles/videoosd.scss`, `components/upnextdialog` and the
+recording button are gone. `apps/modern/features/videoPlayer` has the whole player:
+
+| Part | Where |
+|---|---|
+| Binding to the engine, end of the film, stop on leaving | `videoPlayback.ts` (a store, `openVideo` for the life of the page) |
+| Times, live programmes, chapters, trickplay, when to say what follows | `timeline.ts` (pure) |
+| Controls shown and hidden, subtitle clearance | `useShownControls.ts` |
+| Keyboard, remote, wheel | `useShortcuts.ts` |
+| Picture (pause, fullscreen, touch), line and preview, buttons, what follows | `components/` |
+
+A theme arranges it with `presentation.player` (`place`, `material`, `play`, `line`, `title`) and
+draws the slots `player-top`, `player-title`, `player-controls`, `player-transport`,
+`player-extras`, `player-chapter`, `player-preview` and `player-next`; the properties are listed at
+the head of `components/videoPlayer.scss`.
+
+What changed for a person: the time left is a button, so the keyboard reaches it; without a player
+the page goes home after three seconds instead of staying empty; the arrows on the line move the
+film once, a second after the last press, on every layout; what follows has its picture, and shows
+beside the controls. Still outside: the button that skips a segment (`playback/skipsegment.ts`).

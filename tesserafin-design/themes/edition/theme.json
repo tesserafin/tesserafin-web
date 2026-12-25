@@ -66,6 +66,13 @@
             "progress": "edge",
             "artwork": "bleed"
         },
+        "player": {
+            "place": "edge",
+            "material": "surface",
+            "play": "row",
+            "line": "inline",
+            "title": "foot"
+        },
         "overlay": {
             "material": "solid",
             "shape": "square",
