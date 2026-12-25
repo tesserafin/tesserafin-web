@@ -29,3 +29,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#mobile-motion Page transitions on Android](pr-mobile-motion/README.md)
 - [#mobile-screens Mobile: sign-in, theme picker and player](pr-mobile-screens/README.md)
 - [#tv-sizes In proportion on a television, one margin](pr-tv-sizes/README.md)
+- [#mobile-navigation Mobile: navigation, lists and watched mark](pr-mobile-navigation/README.md)
