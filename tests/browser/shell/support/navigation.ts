@@ -5,15 +5,9 @@ import { type ServerOptions, type User, VIEWER } from '../../support/server';
 import { type Serve, expect, test } from '../../support/test';
 import { MOVIES, MUSIC, viewAnswers } from '../../support/views';
 
-/** A theme puts the links in the bar or in a column, and a phone has them in its drawer. */
+/** Whatever the theme puts the navigation in. */
 const link = (address = '') =>
-    [
-        '[data-rf-slot="app-topnav"]',
-        '[data-rf-slot="app-sidenav"]',
-        '.MuiDrawer-root'
-    ]
-        .map((navigation) => `${navigation} a${address}`)
-        .join();
+    `[data-rf-slot="nav"] a[data-rf-slot="nav-item"]${address}`;
 
 export const serveShell = (
     serve: Serve,
@@ -25,7 +19,7 @@ export const serveShell = (
         ...options
     });
 
-/** Waits for a link the navigation has once it is complete. The drawer of a phone stays closed. */
+/** Waits for a link the navigation has once it is complete. The menu of a phone stays closed. */
 export const navigationReady = (page: Page) =>
     page.waitForSelector(link('[href="#/favorites"]'), {
         state: 'attached',
@@ -39,16 +33,10 @@ export async function openHome(page: Page): Promise<void> {
 
 /** Where the navigation leads, in order. The links to the home page lead nowhere new. */
 export const destinations = (page: Page) =>
-    page.$$eval(link(':not([href="#/"], [href="#/home"])'), (links) =>
-        links.map((node) => {
-            const label = node.cloneNode(true) as HTMLElement;
-            // An icon is the text of its name.
-            for (const icon of label.querySelectorAll(
-                '.MuiButton-icon, .MuiListItemIcon-root'
-            ))
-                icon.remove();
-            return label.textContent?.trim() ?? '';
-        })
+    page.$$eval(
+        link(':not([href="#/"], [href="#/home"])') +
+            ' > [data-rf-slot="nav-name"]',
+        (names) => names.map((name) => name.textContent)
     );
 
 export const PACKS = 'Content packs';

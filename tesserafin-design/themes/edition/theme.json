@@ -61,9 +61,18 @@
             "progressStyle": "bar"
         },
         "navigation": {
-            "shell": "rail",
-            "labels": "active",
-            "position": "start"
+            "place": "side",
+            "items": "names",
+            "mark": "line",
+            "shape": "square",
+            "group": "ruled",
+            "family": "display"
+        },
+        "tabs": {
+            "mark": "line",
+            "shape": "square",
+            "group": "edge",
+            "family": "display"
         },
         "page": {
             "home": {

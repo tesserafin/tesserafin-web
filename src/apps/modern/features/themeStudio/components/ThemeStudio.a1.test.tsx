@@ -117,11 +117,9 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
                     ?.className
             ).toContain('rf-media-card--title-3');
 
-            choose('presentation-navigation-tabs', 'pills');
+            choose('presentation-tabs-mark', 'fill');
             choose('studio-surface', 'library');
-            expect(
-                preview()?.querySelector('[data-rf-slot="tabs"]')?.className
-            ).toContain('rf-tabs--pills');
+            expect(preview()?.getAttribute('data-rf-tabs-mark')).toBe('fill');
 
             choose('presentation-grid-people', 'large');
             choose('studio-surface', 'itemDetails');
@@ -147,7 +145,7 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             // The edited keys, and Glass's own A1 keys kept beside them.
             expect(applied?.title).toEqual({ size: 'large', align: 'center' });
             expect(applied?.grid).toEqual({ library: 'small' });
-            expect(applied?.navigation?.tabs).toBe('pills');
+            expect(applied?.tabs?.mark).toBe('fill');
             const resolved = resolvePresentation({
                 presentation: applied ?? {}
             });

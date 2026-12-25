@@ -3,27 +3,30 @@ import { type Theme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import React, { FC, StrictMode, useCallback, useEffect, useState } from 'react';
+import React, { FC, StrictMode, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import AppBody from 'components/AppBody';
 import OffsetAppBar from 'components/OffsetAppBar';
 import AppToolbar from 'components/toolbar/AppToolbar';
 import ServerButton from 'components/toolbar/ServerButton';
-import { DRAWER_WIDTH } from 'components/ResponsiveDrawer';
+import NavMenu from 'components/navigation/NavMenu';
+import NavSections from 'components/navigation/NavSections';
+import SideNav from 'components/navigation/SideNav';
 import { appRouter } from 'components/router/appRouter';
 import { useApi } from 'hooks/useApi';
 import { useLocale } from 'hooks/useLocale';
 import { enterProtectedSurface } from 'themes/platform/protectedSurface';
 
-import AppDrawer from './components/drawer/AppDrawer';
+import { useDashboardDestinations } from './components/navigation/useDashboardDestinations';
 import HelpButton from './components/toolbar/HelpButton';
 import { DASHBOARD_APP_PATHS } from './routes/routes';
 
 import './AppOverrides.scss';
 
 export const Component: FC = () => {
-    const [isDrawerActive, setIsDrawerActive] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [headerHeight, setHeaderHeight] = useState(48);
     const location = useLocation();
     const { user } = useApi();
     const { dateFnsLocale } = useLocale();
@@ -32,12 +35,8 @@ export const Component: FC = () => {
     const isMetadataManager = location.pathname.startsWith(
         `/${DASHBOARD_APP_PATHS.MetadataManager}`
     );
-    const isDrawerAvailable = Boolean(user) && !isMetadataManager;
-    const isDrawerOpen = isDrawerActive && isDrawerAvailable;
-
-    const onToggleDrawer = useCallback(() => {
-        setIsDrawerActive(!isDrawerActive);
-    }, [isDrawerActive, setIsDrawerActive]);
+    const hasNavigation = Boolean(user) && !isMetadataManager;
+    const sections = <NavSections sections={useDashboardDestinations()} />;
 
     // Update body class
     useEffect(() => {
@@ -67,57 +66,45 @@ export const Component: FC = () => {
                     <OffsetAppBar
                         dense
                         elevation={4}
-                        sx={{
-                            width: {
-                                xs: '100%',
-                                md: isDrawerAvailable
-                                    ? `calc(100% - ${DRAWER_WIDTH}px)`
-                                    : '100%'
-                            },
-                            ml: {
-                                xs: 0,
-                                md: isDrawerAvailable ? DRAWER_WIDTH : 0
-                            }
-                        }}
+                        onHeightChange={setHeaderHeight}
                     >
                         <AppToolbar
                             isBackButtonAvailable={appRouter.canGoBack()}
-                            isDrawerAvailable={
-                                !isMediumScreen && isDrawerAvailable
-                            }
-                            isDrawerOpen={isDrawerOpen}
-                            onDrawerButtonClick={onToggleDrawer}
+                            isDrawerAvailable={!isMediumScreen && hasNavigation}
+                            isDrawerOpen={isMenuOpen}
+                            onDrawerButtonClick={() => setIsMenuOpen(true)}
                             buttons={<HelpButton />}
                             className='dashboard-appBar'
                         >
-                            {isMetadataManager && <ServerButton />}
+                            <ServerButton />
                         </AppToolbar>
                     </OffsetAppBar>
 
-                    {isDrawerAvailable && (
-                        <AppDrawer
-                            open={isDrawerOpen}
-                            onClose={onToggleDrawer}
-                            onOpen={onToggleDrawer}
-                        />
+                    {hasNavigation && !isMediumScreen && (
+                        <NavMenu
+                            open={isMenuOpen}
+                            onOpen={() => setIsMenuOpen(true)}
+                            onClose={() => setIsMenuOpen(false)}
+                        >
+                            {sections}
+                        </NavMenu>
                     )}
                 </StrictMode>
 
-                <Box
-                    component='main'
-                    sx={{
-                        position: 'relative',
-                        boxSizing: 'border-box',
-                        width: '100%',
-                        flexGrow: 1,
-                        paddingInlineStart: {
-                            md: isDrawerAvailable ? `${DRAWER_WIDTH}px` : 0
-                        }
-                    }}
-                >
-                    <AppBody>
-                        <Outlet />
-                    </AppBody>
+                <Box sx={{ display: 'flex', flexGrow: 1 }}>
+                    {hasNavigation && isMediumScreen && (
+                        <SideNav kind='menu' top={headerHeight}>
+                            {sections}
+                        </SideNav>
+                    )}
+                    <Box
+                        component='main'
+                        sx={{ position: 'relative', minWidth: 0, flexGrow: 1 }}
+                    >
+                        <AppBody>
+                            <Outlet />
+                        </AppBody>
+                    </Box>
                 </Box>
             </Box>
         </LocalizationProvider>

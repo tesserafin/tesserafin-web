@@ -140,12 +140,6 @@
     color: #ffc52e;
     font-size: 4.5rem;
 }
-[data-rf-slot="app-topnav"] a,
-[data-rf-slot="tab"] {
-    font-family: "Yatra One", serif;
-    font-weight: 400;
-    font-size: 1.1rem;
-}
 [data-rf-slot="library-composition"] {
     min-height: 90vh;
     background: repeating-conic-gradient(

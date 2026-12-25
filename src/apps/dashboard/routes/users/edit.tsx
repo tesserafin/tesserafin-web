@@ -1,12 +1,10 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { useUser } from 'hooks/api/useUser';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import { useNavigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
 import globalize from 'lib/globalize';
 import Stack from '@mui/material/Stack';
 import { UserTab } from 'apps/dashboard/features/users/constants/userTab';
@@ -16,18 +14,20 @@ import ParentalControl from 'apps/dashboard/features/users/components/ParentalCo
 import Password from 'apps/dashboard/features/users/components/Password';
 import Passkeys from 'apps/dashboard/features/users/components/Passkeys';
 import Alert from '@mui/material/Alert';
+import { Tabs } from 'ui/components/Tabs/Tabs';
+
+const TABS = [
+    [UserTab.Profile, 'Profile'],
+    [UserTab.Access, 'TabAccess'],
+    [UserTab.ParentalControl, 'TabParentalControl'],
+    [UserTab.Password, 'HeaderPassword'],
+    [UserTab.Passkeys, 'Passkeys']
+] as const;
 
 export const Component = () => {
     const navigate = useNavigate();
     const { userId, tab } = useParams();
     const { data: user, isPending, isError } = useUser({ userId });
-
-    const handleTabChange = useCallback(
-        (event: React.SyntheticEvent, newValue: UserTab) => {
-            navigate(`/dashboard/users/${userId}/${newValue}`);
-        },
-        [navigate]
-    );
 
     if (isPending) return <Loading />;
 
@@ -41,30 +41,17 @@ export const Component = () => {
                 ) : (
                     <Stack spacing={2}>
                         <Typography variant='h1'>{user.Name}</Typography>
-                        <Tabs value={tab} onChange={handleTabChange}>
-                            <Tab
-                                label={globalize.translate('Profile')}
-                                value={UserTab.Profile}
-                            />
-                            <Tab
-                                label={globalize.translate('TabAccess')}
-                                value={UserTab.Access}
-                            />
-                            <Tab
-                                label={globalize.translate(
-                                    'TabParentalControl'
-                                )}
-                                value={UserTab.ParentalControl}
-                            />
-                            <Tab
-                                label={globalize.translate('HeaderPassword')}
-                                value={UserTab.Password}
-                            />
-                            <Tab
-                                label={globalize.translate('Passkeys')}
-                                value={UserTab.Passkeys}
-                            />
-                        </Tabs>
+                        <Tabs
+                            items={TABS.map(([id, name]) => ({
+                                id,
+                                label: globalize.translate(name)
+                            }))}
+                            value={TABS.findIndex(([id]) => id === tab)}
+                            onChange={(_, { id }) =>
+                                navigate(`/dashboard/users/${userId}/${id}`)
+                            }
+                            aria-label={user.Name ?? undefined}
+                        />
 
                         {tab == UserTab.Profile && <Profile userDto={user} />}
                         {tab == UserTab.Access && (

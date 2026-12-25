@@ -1,3 +1,4 @@
+import Folder from '@mui/icons-material/Folder';
 import React, {
     type FC,
     useCallback,
@@ -6,6 +7,7 @@ import React, {
     useState
 } from 'react';
 
+import { NavItem } from 'components/navigation/NavItem';
 import { useSlotText } from 'hooks/useSlotText';
 
 import { HeaderPreview } from './HeaderPreview';
@@ -203,26 +205,27 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                 {(sourceCss || packageCss) && (
                     <style>{packageCss + sourceCss}</style>
                 )}
-                <nav
-                    className={`rf-studio-preview__nav rf-studio-preview__nav--${presentation.navigation.shell}`}
-                    aria-label='Preview navigation'
-                >
-                    {PREVIEW_NAV_ITEMS.map((navItem, index) => (
-                        <span
-                            key={navItem.id}
-                            className='rf-studio-preview__nav-item'
-                            data-active={index === 0 ? 'true' : undefined}
-                        >
-                            {presentation.navigation.labels === 'never'
-                                ? navItem.label.charAt(0)
-                                : navItem.label}
-                        </span>
-                    ))}
-                </nav>
+                {presentation.navigation.place === 'side' && (
+                    <nav
+                        data-rf-slot='nav'
+                        data-rf-nav='side'
+                        aria-label='Preview navigation'
+                    >
+                        {PREVIEW_NAV_ITEMS.map(({ id, label }, index) => (
+                            <NavItem
+                                key={id}
+                                name={label}
+                                icon={<Folder />}
+                                current={index === 0}
+                            />
+                        ))}
+                    </nav>
+                )}
 
                 <HeaderPreview
                     compact={profile === 'touch'}
                     header={presentation.header}
+                    place={presentation.navigation.place}
                 />
 
                 <div className='rf-studio-preview__body'>

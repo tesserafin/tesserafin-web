@@ -43,7 +43,7 @@ describe('export / import round trip', () => {
 });
 
 /*
- * THEME-IDENTITY-1 added `itemDetails.facts` and the `immersive` hero, and made `navigation.shell`
+ * THEME-IDENTITY-1 added `itemDetails.facts` and the `immersive` hero, and made `navigation.place`
  * a layout input. A Glass-based draft carries all three; export/import must keep them, and an old
  * draft that never heard of them must still import (backward compatibility).
  */
@@ -54,7 +54,7 @@ describe('export / import keeps the THEME-IDENTITY-1 keys', () => {
         'Local author'
     );
 
-    it('round-trips immersive, inline facts and the topbar shell', () => {
+    it('round-trips immersive, inline facts and the place of the navigation', () => {
         const result = parseDraft(serialiseDraft(glassDraft));
         expect(result.issues).toEqual([]);
         const presentation = result.valid
@@ -62,7 +62,7 @@ describe('export / import keeps the THEME-IDENTITY-1 keys', () => {
             : undefined;
         expect(presentation?.page?.itemDetails?.hero).toBe('immersive');
         expect(presentation?.page?.itemDetails?.facts).toBe('inline');
-        expect(presentation?.navigation?.shell).toBe('topbar');
+        expect(presentation?.navigation?.place).toBe('header');
         expect(presentation?.page?.itemDetails?.controls).toBe('pill');
         expect(presentation?.page?.itemDetails?.people).toBe('portraits');
     });
@@ -105,7 +105,7 @@ describe('export / import keeps the THEME-A1 keys', () => {
             };
             manifest.presentation.grid = { people: 'large', library: 'small' };
             manifest.presentation.mediaCard.titleLines = 2;
-            manifest.presentation.navigation.tabs = 'pills';
+            manifest.presentation.tabs = { mark: 'fill' };
         });
         const first = parseDraft(edited);
         expect(first.issues).toEqual([]);
@@ -125,7 +125,7 @@ describe('export / import keeps the THEME-A1 keys', () => {
             library: 'small'
         });
         expect(presentation?.mediaCard?.titleLines).toBe(2);
-        expect(presentation?.navigation?.tabs).toBe('pills');
+        expect(presentation?.tabs?.mark).toBe('fill');
     });
 
     it('still imports a draft written before any of them existed', () => {
@@ -141,7 +141,7 @@ describe('export / import keeps the THEME-A1 keys', () => {
         ['an unknown grid context', { grid: { posters: 'large' } }],
         ['a title-line count as a string', { mediaCard: { titleLines: '2' } }],
         ['four title lines', { mediaCard: { titleLines: 4 } }],
-        ['an unknown tab style', { navigation: { tabs: 'ribbon' } }]
+        ['an unknown tab style', { tabs: { mark: 'ribbon' } }]
     ])('rejects %s rather than importing it', (_name, change) => {
         const hostile = mutate((envelope) => {
             const manifest = envelope.manifest as {

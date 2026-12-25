@@ -18,8 +18,6 @@ export interface HeaderRowProps {
     alwaysWrap?: boolean;
 }
 
-const WRAP = { xs: 'wrap', lg: 'nowrap' } as const;
-
 /**
  * The header's main row, fed with data (THEME-B2 §3.2, §8): the application passes live controls,
  * the Theme Studio passes sample ones, and both are arranged by this one component.
@@ -41,7 +39,7 @@ export const HeaderRow: FC<HeaderRowProps> = ({
     className,
     alwaysWrap = false
 }) => {
-    const flexWrap = alwaysWrap ? 'wrap' : WRAP;
+    const flexWrap = alwaysWrap ? 'wrap' : 'nowrap';
     if (layout === 'centered') {
         return (
             <Toolbar
@@ -69,8 +67,7 @@ export const HeaderRow: FC<HeaderRowProps> = ({
                         flexWrap: 'wrap',
                         alignItems: 'center',
                         justifyContent: 'flex-end',
-                        // The actions keep their own width: the destinations give way (the row
-                        // wraps) before an action is pushed onto a line of its own.
+                        // The destinations give way before an action does.
                         minWidth: 'max-content'
                     }}
                 >
@@ -88,7 +85,7 @@ export const HeaderRow: FC<HeaderRowProps> = ({
             <Box
                 sx={{
                     display: 'flex',
-                    flexGrow: 1,
+                    flex: '1 0 auto',
                     justifyContent: 'flex-end'
                 }}
             >

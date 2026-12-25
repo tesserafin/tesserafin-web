@@ -403,7 +403,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         expect(applied?.page?.itemDetails?.facts).toBe('inline');
         expect(applied?.page?.itemDetails?.controls).toBe('pill');
         expect(applied?.page?.itemDetails?.people).toBe('portraits');
-        expect(applied?.navigation?.shell).toBe('topbar');
+        expect(applied?.navigation?.place).toBe('header');
         expect(applied?.mediaCard?.titlePlacement).toBe('overlay');
     });
 

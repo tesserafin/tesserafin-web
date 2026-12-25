@@ -7,7 +7,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MediaCard } from 'ui/components/MediaCard/MediaCard';
 import { MediaGrid } from 'ui/components/MediaGrid/MediaGrid';
 import { MediaShelf } from 'ui/components/MediaShelf/MediaShelf';
-import { Tabs } from 'ui/components/Tabs/Tabs';
 import { Title } from 'ui/components/Title/Title';
 import type { ThemePresentation } from 'themes/platform/contract';
 
@@ -133,39 +132,6 @@ describe('MediaCard title lines', () => {
     it('draws one line by default, as before', () => {
         renderWith({}, card());
         expect(classes()).not.toContain('rf-media-card--title-');
-    });
-});
-
-describe('Tabs style', () => {
-    const tabs = (variant?: 'underline' | 'pills') => (
-        <Tabs
-            items={[{ id: 'a', label: 'A' }]}
-            value={0}
-            onChange={noop}
-            variant={variant}
-        />
-    );
-    const classes = () =>
-        container.querySelector('[data-rf-slot="tabs"]')?.className ?? '';
-
-    it('takes the theme default when the caller says nothing', () => {
-        renderWith({ navigation: { tabs: 'pills' } }, tabs());
-        expect(classes()).toContain('rf-tabs--pills');
-    });
-
-    it('keeps a stated variant', () => {
-        renderWith({ navigation: { tabs: 'pills' } }, tabs('underline'));
-        expect(classes()).toContain('rf-tabs--underline');
-    });
-
-    it('keeps the tablist contract under both', () => {
-        renderWith({ navigation: { tabs: 'pills' } }, tabs());
-        expect(container.querySelector('[role="tablist"]')).not.toBeNull();
-        expect(
-            container
-                .querySelector('[role="tab"]')
-                ?.getAttribute('aria-selected')
-        ).toBe('true');
     });
 });
 

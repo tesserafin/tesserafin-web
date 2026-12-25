@@ -320,6 +320,14 @@ A title is `title`, and `data-rf-title` says of what: a `page`, a `section`, a `
 or the `hero`. All are written in one typeface, a token of the theme (`typography.display`), and
 `presentation.title` says the rest. Buttons and menus take that typeface with `family: "display"`.
 
+The ways from one place to another are one family too. A `nav` holds the destinations, each a
+`nav-item` with its `nav-icon` and its `nav-name`, and `data-rf-nav` says where it is: in the
+`header`, in a column at the `side`, or in a `menu`, which always writes every name. `tabs` holds
+the parts of a page, each a `tab`. The one shown carries `data-rf-current`, and the mark that says
+so, one per `nav` or `tabs`, slides from one to the next: `presentation.navigation` and
+`presentation.tabs`, `--rf-nav-*` and `--rf-tabs-*`. Which places are listed, and in what order, is
+never the theme's business (§6.1).
+
 What comes in front of the page is one family, whoever opens it: `dialog`, `menu` with its
 `menu-item`s, and the `veil` between them and the page, from `presentation.overlay`.
 A theme says where a form stands; a question stays in the middle, and what one filters stays in sight.

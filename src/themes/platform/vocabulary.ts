@@ -114,6 +114,24 @@ const LETTERS = choice('Letters', {
     smallCapitals: 'Small capitals'
 });
 
+const MARK = choice('The current one has', {
+    ink: 'The main colour',
+    line: 'A line',
+    tint: 'A tint behind it',
+    fill: 'The main colour behind it',
+    frame: 'A frame',
+    dot: 'A dot'
+});
+
+const GROUPING = choice('Together, they are', {
+    free: 'On the page itself',
+    edge: 'Along a line',
+    ruled: 'Separated by lines',
+    band: 'On a band',
+    joined: 'In a frame',
+    island: 'On an island'
+});
+
 const DENSITY = {
     compact: 'Compact',
     comfortable: 'Comfortable',
@@ -409,23 +427,42 @@ export const VOCABULARY = group('Presentation', {
     navigation: group(
         'Navigation',
         {
-            shell: choice(
+            place: choice(
                 'Place',
-                { topbar: 'In the header', sidebar: 'Sidebar', rail: 'Rail' },
+                { header: 'In the header', side: 'In a column' },
                 'A narrow window always uses the menu.'
             ),
-            labels: choice('Rail and sidebar labels', {
-                always: 'Always',
-                active: 'Current page only',
-                never: 'Icons only'
+            side: choice('The column stands', {
+                start: 'Before the page',
+                end: 'After the page'
             }),
-            position: choice('Side', { start: 'Start', end: 'End' }),
-            tabs: choice('Tabs in a page', {
-                underline: 'Underlined',
-                pills: 'Pills'
-            })
+            items: choice('A destination shows', {
+                both: 'Its picture and its name',
+                names: 'Its name',
+                pictures: 'Its picture',
+                current: 'Its picture, and the name of the current one',
+                stacked: 'Its name under its picture',
+                unfold: 'Its picture, and its name when the column is used'
+            }),
+            mark: MARK,
+            shape: choice('Shape', CORNERS),
+            group: GROUPING,
+            family: FAMILY,
+            letters: LETTERS
         },
         'How the navigation looks. What it lists depends on the account and its libraries.'
+    ),
+
+    tabs: group(
+        'Tabs',
+        {
+            mark: MARK,
+            shape: choice('Shape', CORNERS),
+            group: GROUPING,
+            family: FAMILY,
+            letters: LETTERS
+        },
+        'The parts of a page, such as those of a library.'
     ),
 
     header: group(
@@ -468,14 +505,6 @@ export const VOCABULARY = group('Presentation', {
                 label: choice('Name', {
                     server: "The server's",
                     product: 'Tesserafin'
-                })
-            }),
-            nav: group('Destinations', {
-                style: choice('Style', {
-                    plain: 'Plain',
-                    underline: 'Underlined',
-                    segmented: 'Segmented',
-                    floating: 'Floating pill'
                 })
             }),
             layout: choice('Destinations are', {

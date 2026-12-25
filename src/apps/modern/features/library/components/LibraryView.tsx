@@ -77,8 +77,8 @@ const DESTINATION_LABEL_KEY: Record<LibraryDestination, string> = {
  * L15a delivered the model as tested vocabulary and queries and routed none of it. L15b mounts the
  * four destinations, wires the Browse controls, and repoints `appRouter.getRouteUrl()`'s
  * `CollectionType.Movies`/`Tvshows` branches at this route — **in that order**. The order is the
- * whole point: `getRouteUrl()` is the single URL builder behind home cards, `MainDrawerContent` and
- * `UserViewNav` alike, so repointing it before the destinations existed would have moved every
+ * whole point: `getRouteUrl()` is the single URL builder behind home cards, the navigation
+ * alike, so repointing it before the destinations existed would have moved every
  * entry point onto a route that could not render what they asked for.
  *
  * ## Four destinations, not seven or eight tabs

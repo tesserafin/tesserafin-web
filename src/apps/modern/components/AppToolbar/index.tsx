@@ -1,4 +1,3 @@
-import Stack from '@mui/material/Stack';
 import { type Theme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import React, { type FC } from 'react';
@@ -9,33 +8,26 @@ import BaseToolbar from 'components/toolbar/AppToolbar';
 import { HeaderActionTooltip } from 'components/toolbar/HeaderActionButton';
 import HeaderTooltip from 'components/toolbar/HeaderTooltip';
 import ServerButton from 'components/toolbar/ServerButton';
-import globalize from 'lib/globalize';
 import { effectiveHeader } from 'themes/platform/headerRecipe';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
 import RemotePlayButton from './RemotePlayButton';
 import SearchButton from './SearchButton';
-import UserViewNav from './userViews/UserViewNav';
-
-import './AppTopNav.scss';
+import { HeaderNav } from '../navigation/HeaderNav';
 
 interface AppToolbarProps {
-    isDrawerAvailable: boolean;
-    isDrawerOpen: boolean;
-    onDrawerButtonClick: (event: React.MouseEvent<HTMLElement>) => void;
-    /**
-     * `false` when the destinations live in the persistent column instead (`navigation.shell`
-     * `sidebar` / `rail`). They are never in both places: two copies of the same links is two tab
-     * stops per destination and two landmarks claiming to be the navigation.
-     */
-    isViewNavInBar?: boolean;
+    isMenuAvailable: boolean;
+    isMenuOpen: boolean;
+    onMenuButtonClick: () => void;
+    /** Whether the destinations are here, and not in a column or a menu. */
+    isNavigationInHeader: boolean;
 }
 
 const AppToolbar: FC<AppToolbarProps> = ({
-    isDrawerAvailable,
-    isDrawerOpen,
-    onDrawerButtonClick,
-    isViewNavInBar = true
+    isMenuAvailable,
+    isMenuOpen,
+    onMenuButtonClick,
+    isNavigationInHeader
 }) => {
     const location = useLocation();
     const { header } = usePresentation();
@@ -56,20 +48,8 @@ const AppToolbar: FC<AppToolbarProps> = ({
     // Check if the current path is a public path to hide user content
     const isPublicPath = PUBLIC_PATHS.includes(location.pathname);
 
-    const destinations = !isPublicPath && isViewNavInBar && (
-        <nav
-            className='rf-app-topnav'
-            data-rf-slot='app-topnav'
-            data-rf-nav-style={header.nav.style}
-            aria-label={globalize.translate('HeaderNavigation')}
-        >
-            <UserViewNav />
-        </nav>
-    );
-    // `centered` centres the destinations; with none in the bar (a sidebar or rail shell, a public
-    // path) there is nothing to centre, and it is `start`.
-    const centered =
-        layout === 'centered' && !isDrawerAvailable && Boolean(destinations);
+    const destinations = isNavigationInHeader && <HeaderNav />;
+    const centered = layout === 'centered' && isNavigationInHeader;
 
     return (
         <BaseToolbar
@@ -84,24 +64,17 @@ const AppToolbar: FC<AppToolbarProps> = ({
                     </HeaderActionTooltip.Provider>
                 )
             }
-            isDrawerAvailable={isDrawerAvailable}
-            isDrawerOpen={isDrawerOpen}
-            onDrawerButtonClick={onDrawerButtonClick}
+            isDrawerAvailable={isMenuAvailable}
+            isDrawerOpen={isMenuOpen}
+            onDrawerButtonClick={onMenuButtonClick}
             isBackButtonAvailable={isBackButtonAvailable}
             isUserMenuAvailable={!isPublicPath}
             className='padded-left padded-right'
             layout={centered ? 'centered' : undefined}
             center={centered ? destinations : undefined}
         >
-            {!isDrawerAvailable &&
-                (centered ? (
-                    <ServerButton brand={header.brand} />
-                ) : (
-                    <Stack direction='row' spacing={0.5}>
-                        <ServerButton brand={header.brand} />
-                        {destinations}
-                    </Stack>
-                ))}
+            <ServerButton brand={header.brand} />
+            {!centered && destinations}
         </BaseToolbar>
     );
 };

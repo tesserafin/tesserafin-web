@@ -10,7 +10,7 @@ import {
 /**
  * The activation, asserted at its source (issue #15, L15b). This module is what
  * `appRouter.getRouteUrl()` and `/home`'s card adapter both call, so these assertions cover every
- * library entry point in the app at once — home cards, the mobile drawer, `UserViewNav`,
+ * library entry point in the app at once — home cards, the navigation,
  * `UserViewsMenu`, the card builders and item context menus.
  *
  * It is tested here rather than through `appRouter` itself because that module transitively imports

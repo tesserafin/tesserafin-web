@@ -1,4 +1,4 @@
-import React, { StrictMode, useCallback, useRef, useState } from 'react';
+import React, { StrictMode, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import { type Theme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -8,14 +8,13 @@ import AppBody from 'components/AppBody';
 import CustomCss from 'components/CustomCss';
 import OffsetAppBar from 'components/OffsetAppBar';
 import { useApi } from 'hooks/useApi';
+import { PUBLIC_PATHS } from 'components/router/appRouter';
 import { useHeaderLead } from 'components/toolbar/headerLead';
 import { effectiveHeader } from 'themes/platform/headerRecipe';
 import { usePresentation } from 'ui';
 
-import AppSideNav from './components/AppSideNav/AppSideNav';
-import { isSideNavShown } from './components/AppSideNav/sideNav';
 import AppToolbar from './components/AppToolbar';
-import AppDrawer, { isDrawerPath } from './components/drawers/AppDrawer';
+import { AppNavMenu, AppSideNav } from './components/navigation/AppNavigation';
 import { useTvAutoFocus } from './hooks/useTvAutoFocus';
 import LibraryToolbar from './features/libraries/components/LibraryToolbar';
 import { LibraryProvider } from './features/libraries/hooks/useLibrary';
@@ -25,7 +24,7 @@ import './AppOverrides.scss';
 import './surfaceMaterial.scss';
 
 export const Component = () => {
-    const [isDrawerActive, setIsDrawerActive] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [appBarHeight, setAppBarHeight] = useState(48);
     const { header, navigation } = usePresentation();
     const { user } = useApi();
@@ -34,20 +33,11 @@ export const Component = () => {
     useTvAutoFocus(mainRef, location.pathname + location.search);
 
     const isMediumScreen = useMediaQuery((t: Theme) => t.breakpoints.up('md'));
-    const isDrawerAvailable =
-        isDrawerPath(location.pathname) && Boolean(user) && !isMediumScreen;
-    const isDrawerOpen = isDrawerActive && isDrawerAvailable;
-    /*
-     * `navigation.shell` (THEME-IDENTITY-1): `sidebar` and `rail` move the destinations out of the
-     * bar into a persistent column — on the same routes and wide screens where the bar would show
-     * them, and nowhere else. Narrower than `md` the drawer serves every shell.
-     */
-    const sideNav = isSideNavShown({
-        shell: navigation.shell,
-        isMediumScreen,
-        isNavigationRoute: isDrawerPath(location.pathname),
-        isSignedIn: Boolean(user)
-    });
+    // The player has the whole window, and only somebody signed in has somewhere to go.
+    const hasNavigation =
+        Boolean(user) &&
+        location.pathname !== '/video' &&
+        !PUBLIC_PATHS.includes(location.pathname);
 
     // THEME-B2 `overlap: hero`: the recipe asks, the page must declare a lead image, and a compact
     // window always keeps the spacer.
@@ -56,10 +46,6 @@ export const Component = () => {
         compact: !isMediumScreen,
         lead: hasLead
     });
-
-    const onToggleDrawer = useCallback(() => {
-        setIsDrawerActive(!isDrawerActive);
-    }, [isDrawerActive, setIsDrawerActive]);
 
     return (
         <LibraryProvider>
@@ -88,33 +74,39 @@ export const Component = () => {
                         overlap={overlap}
                     >
                         <AppToolbar
-                            isViewNavInBar={!sideNav}
-                            isDrawerAvailable={
-                                !isMediumScreen && isDrawerAvailable
+                            isMenuAvailable={hasNavigation && !isMediumScreen}
+                            isMenuOpen={isMenuOpen}
+                            onMenuButtonClick={() => setIsMenuOpen(true)}
+                            isNavigationInHeader={
+                                hasNavigation &&
+                                isMediumScreen &&
+                                navigation.place === 'header'
                             }
-                            isDrawerOpen={isDrawerOpen}
-                            onDrawerButtonClick={onToggleDrawer}
                         />
                         {isLibraryPath(location.pathname) && <LibraryToolbar />}
                     </OffsetAppBar>
 
-                    {isDrawerAvailable && (
-                        <AppDrawer
-                            open={isDrawerOpen}
-                            onClose={onToggleDrawer}
-                            onOpen={onToggleDrawer}
+                    {hasNavigation && !isMediumScreen && (
+                        <AppNavMenu
+                            open={isMenuOpen}
+                            onOpen={() => setIsMenuOpen(true)}
+                            onClose={() => setIsMenuOpen(false)}
                         />
                     )}
                 </StrictMode>
 
                 <Box sx={{ display: 'flex', flexGrow: 1 }}>
-                    {sideNav && (
-                        <AppSideNav
-                            offsetTop={
-                                header.anchor === 'static' ? 0 : appBarHeight
-                            }
-                        />
-                    )}
+                    {hasNavigation &&
+                        isMediumScreen &&
+                        navigation.place === 'side' && (
+                            <AppSideNav
+                                top={
+                                    header.anchor === 'static'
+                                        ? 0
+                                        : appBarHeight
+                                }
+                            />
+                        )}
                     <Box
                         component='main'
                         ref={mainRef}

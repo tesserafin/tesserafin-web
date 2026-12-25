@@ -17,7 +17,8 @@ import type { PreviewSurface } from './PreviewCanvas';
 // cards' settings, while the gap opens the grid's.
 const targets: Record<string, string> = {
     header: '[data-rf-preview-header]',
-    navigation: '.rf-studio-preview__nav, [data-rf-slot="tabs"]',
+    navigation: '[data-rf-slot="nav"]',
+    tabs: '[data-rf-slot="tabs"]',
     mediaCard: '[data-rf-slot="media-card"]',
     title: '[data-rf-slot="title"]',
     grid: '[data-rf-slot="media-grid"]',

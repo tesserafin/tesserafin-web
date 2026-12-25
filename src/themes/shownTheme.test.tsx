@@ -93,7 +93,7 @@ it('draws a theme as the attributes and the style of the document', () => {
 
     drawTheme(officialTheme('official.glass'));
     expect(root.dataset.rfSurfaceVariant).toBe('glass');
-    expect(root.getAttribute('data-rf-header-nav-style')).toBe('floating');
+    expect(root.getAttribute('data-rf-navigation-group')).toBe('island');
     expect(root.getAttribute('data-rf-page-home-shelves-next-up-layout')).toBe(
         'row'
     );

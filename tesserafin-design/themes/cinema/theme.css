@@ -22,12 +22,6 @@
 [data-rf-slot="media-card"][data-rf-shape="rectangle"] {
     box-shadow: 0 0.75rem 2.25rem rgba(0, 0, 0, 0.5);
 }
-[data-rf-slot="tab"] {
-    font-family: "Big Shoulders Display", sans-serif;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
 /* The screen: square, centred, between two curtains. */
 [data-rf-slot="home-hero"] {
     border-radius: 0;
@@ -60,11 +54,4 @@
 }
 [data-rf-slot="home-hero"] [data-rf-slot="button"] {
     align-self: center;
-}
-[data-rf-slot="app-topnav"] a {
-    font-family: "Big Shoulders Display", sans-serif;
-    font-weight: 800;
-    font-size: 1.1rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
 }

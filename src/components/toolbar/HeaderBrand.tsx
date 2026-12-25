@@ -26,7 +26,7 @@ export const HeaderBrand: FC<{
             {show === 'mark' ? (
                 <span style={visuallyHidden}>{name}</span>
             ) : (
-                name
+                <span className='rf-brand-name'>{name}</span>
             )}
         </>
     );

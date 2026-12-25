@@ -69,9 +69,15 @@ const THEMES: readonly ThemeSummary[] = [
                 "progressStyle": "bar"
             },
             "navigation": {
-                "shell": "sidebar",
-                "labels": "always",
-                "position": "start"
+                "place": "side",
+                "items": "both",
+                "mark": "tint",
+                "shape": "soft",
+                "group": "band"
+            },
+            "tabs": {
+                "mark": "line",
+                "group": "edge"
             },
             "page": {
                 "home": {
@@ -175,9 +181,18 @@ const THEMES: readonly ThemeSummary[] = [
                 "progressStyle": "bar"
             },
             "navigation": {
-                "shell": "rail",
-                "labels": "active",
-                "position": "start"
+                "place": "side",
+                "items": "names",
+                "mark": "line",
+                "shape": "square",
+                "group": "ruled",
+                "family": "display"
+            },
+            "tabs": {
+                "mark": "line",
+                "shape": "square",
+                "group": "edge",
+                "family": "display"
             },
             "page": {
                 "home": {
@@ -325,9 +340,20 @@ const THEMES: readonly ThemeSummary[] = [
                 "corners": "none"
             },
             "navigation": {
-                "shell": "topbar",
-                "labels": "always",
-                "position": "start"
+                "place": "header",
+                "items": "names",
+                "mark": "line",
+                "shape": "square",
+                "group": "free",
+                "family": "display",
+                "letters": "capitals"
+            },
+            "tabs": {
+                "mark": "line",
+                "shape": "square",
+                "group": "free",
+                "family": "display",
+                "letters": "capitals"
             },
             "page": {
                 "home": {
@@ -389,10 +415,7 @@ const THEMES: readonly ThemeSummary[] = [
                     "scrolled": "surface"
                 },
                 "separator": "none",
-                "overlap": "hero",
-                "nav": {
-                    "style": "plain"
-                }
+                "overlap": "hero"
             },
             "grid": {
                 "library": "medium",
@@ -478,10 +501,18 @@ const THEMES: readonly ThemeSummary[] = [
                 "titleLines": 2
             },
             "navigation": {
-                "shell": "topbar",
-                "labels": "always",
-                "position": "start",
-                "tabs": "pills"
+                "place": "header",
+                "items": "both",
+                "mark": "fill",
+                "shape": "pill",
+                "group": "free",
+                "family": "display"
+            },
+            "tabs": {
+                "mark": "fill",
+                "shape": "pill",
+                "group": "free",
+                "family": "display"
             },
             "page": {
                 "home": {
@@ -550,10 +581,7 @@ const THEMES: readonly ThemeSummary[] = [
                     "scrolled": "surface"
                 },
                 "separator": "none",
-                "overlap": "none",
-                "nav": {
-                    "style": "plain"
-                }
+                "overlap": "none"
             },
             "grid": {
                 "library": "medium",
@@ -629,15 +657,16 @@ const THEMES: readonly ThemeSummary[] = [
                 "progressStyle": "bar"
             },
             "navigation": {
-                "shell": "topbar",
-                "labels": "always",
-                "position": "start",
-                "tabs": "pills"
+                "place": "header",
+                "items": "both",
+                "mark": "fill",
+                "shape": "pill",
+                "group": "island"
             },
-            "header": {
-                "nav": {
-                    "style": "floating"
-                }
+            "tabs": {
+                "mark": "fill",
+                "shape": "pill",
+                "group": "island"
             },
             "title": {
                 "size": "large"

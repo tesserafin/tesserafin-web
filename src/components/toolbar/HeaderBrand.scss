@@ -1,7 +1,9 @@
 /* The mark and the name of the server, in the bar. */
 [data-rf-slot='brand'] {
     display: inline-flex;
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    min-width: 44px;
+    max-width: 18rem;
     align-items: center;
     gap: 0.5em;
     min-height: 44px;
@@ -15,7 +17,14 @@
 
     img {
         width: var(--rf-brand-mark, 1.25em);
+        flex: none;
         height: var(--rf-brand-mark, 1.25em);
+    }
+
+    .rf-brand-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     &[data-rf-size='small'] {

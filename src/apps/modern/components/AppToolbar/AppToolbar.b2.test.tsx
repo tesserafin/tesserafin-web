@@ -55,8 +55,8 @@ vi.mock('components/toolbar/ServerButton', () => ({
 vi.mock('components/toolbar/UserMenuButton', () => ({
     default: () => <button type='button'>UserMenu</button>
 }));
-vi.mock('./userViews/UserViewNav', () => ({
-    default: () => <a href='#/films'>Films</a>
+vi.mock('../navigation/HeaderNav', () => ({
+    HeaderNav: () => <a href='#/films'>Films</a>
 }));
 const { stubMenu } = vi.hoisted(() => ({
     stubMenu: async (label: string) => {
@@ -89,16 +89,16 @@ const THEME = createTheme({ cssVariables: true });
 let host: HTMLDivElement;
 let root: Root;
 
-const render = (isViewNavInBar = true) =>
+const render = (isNavigationInHeader = true) =>
     act(() => {
         root.render(
             <ThemeProvider theme={THEME}>
                 <MemoryRouter initialEntries={['/home']}>
                     <AppToolbar
-                        isDrawerAvailable={false}
-                        isDrawerOpen={false}
-                        isViewNavInBar={isViewNavInBar}
-                        onDrawerButtonClick={() => undefined}
+                        isMenuAvailable={false}
+                        isMenuOpen={false}
+                        isNavigationInHeader={isNavigationInHeader}
+                        onMenuButtonClick={() => undefined}
                     />
                 </MemoryRouter>
             </ThemeProvider>
@@ -175,7 +175,7 @@ describe('modern header arrangement (THEME-B2)', () => {
         }
     });
 
-    it('centered with no destinations in the bar (sidebar shell) is start: nothing to centre', () => {
+    it('centered with no destinations in the bar (a column) is start: nothing to centre', () => {
         state.header = { layout: 'centered' };
         render(false);
         expect(host.querySelector('[data-rf-header-layout]')).toBeNull();

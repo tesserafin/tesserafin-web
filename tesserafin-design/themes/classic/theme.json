@@ -59,9 +59,15 @@
             "progressStyle": "bar"
         },
         "navigation": {
-            "shell": "sidebar",
-            "labels": "always",
-            "position": "start"
+            "place": "side",
+            "items": "both",
+            "mark": "tint",
+            "shape": "soft",
+            "group": "band"
+        },
+        "tabs": {
+            "mark": "line",
+            "group": "edge"
         },
         "page": {
             "home": {

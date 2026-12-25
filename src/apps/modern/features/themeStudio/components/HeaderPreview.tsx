@@ -1,13 +1,17 @@
 import Cast from '@mui/icons-material/Cast';
 import CastConnected from '@mui/icons-material/CastConnected';
 import HomeIcon from '@mui/icons-material/Home';
+import Movie from '@mui/icons-material/Movie';
+import MusicNote from '@mui/icons-material/MusicNote';
 import SearchIcon from '@mui/icons-material/Search';
+import Tv from '@mui/icons-material/Tv';
 import AppBar from '@mui/material/AppBar';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import { NavItem } from 'components/navigation/NavItem';
 import React, { type FC } from 'react';
 
 import { headerBarProps } from 'components/OffsetAppBar';
@@ -15,15 +19,17 @@ import HeaderSearch from 'components/toolbar/HeaderSearch';
 import HeaderActionButton from 'components/toolbar/HeaderActionButton';
 import { HeaderBrand } from 'components/toolbar/HeaderBrand';
 import HeaderRow from 'components/toolbar/HeaderRow';
-import type { HeaderRecipe } from 'themes/platform/contract';
+import type { HeaderRecipe, Presentation } from 'themes/platform/contract';
 import { effectiveHeader } from 'themes/platform/headerRecipe';
 
 /** Long on purpose: the bar must hold a real household's server name without losing an action. */
 const SAMPLE_SERVER = 'Médiathèque du salon de Marguerite';
-const SAMPLE_DESTINATIONS = ['Films', 'Séries', 'Musique'];
+const SAMPLE_DESTINATIONS = [
+    ['Films', <Movie key='' />],
+    ['Séries', <Tv key='' />],
+    ['Musique', <MusicNote key='' />]
+] as const;
 const SAMPLE_REMOTE_DEVICE = 'Living room TV';
-
-const noop = () => undefined;
 
 /** One bar of the preview, in one state. */
 const PreviewBar: FC<{
@@ -33,7 +39,8 @@ const PreviewBar: FC<{
     centered: boolean;
     overlap: boolean;
     compact: boolean;
-}> = ({ header, state, labelled, centered, overlap, compact }) => {
+    place: Presentation['navigation']['place'];
+}> = ({ header, state, labelled, centered, overlap, compact, place }) => {
     const remoteActive = state === 'scrolled';
     const actions = [
         remoteActive ? (
@@ -65,32 +72,15 @@ const PreviewBar: FC<{
             />
         )
     ];
-    const destinations = (
+    const destinations = place === 'header' && (
         <nav
-            className='rf-app-topnav'
-            data-rf-nav-style={header.nav.style}
+            data-rf-slot='nav'
+            data-rf-nav='header'
             aria-label={`Preview navigation, ${state}`}
         >
-            <Button
-                variant='text'
-                color='primary'
-                aria-current='page'
-                startIcon={<HomeIcon />}
-                href='#'
-                onClick={noop}
-            >
-                Home
-            </Button>
-            {SAMPLE_DESTINATIONS.map((name) => (
-                <Button
-                    key={name}
-                    variant='text'
-                    color='inherit'
-                    href='#'
-                    onClick={noop}
-                >
-                    {name}
-                </Button>
+            <NavItem name='Home' icon={<HomeIcon />} current />
+            {SAMPLE_DESTINATIONS.map(([name, icon]) => (
+                <NavItem key={name} name={name} icon={icon} />
             ))}
         </nav>
     );
@@ -144,18 +134,8 @@ const PreviewBar: FC<{
                             </IconButton>
                         }
                     >
-                        {centered ? (
-                            brand
-                        ) : (
-                            <Stack
-                                direction='row'
-                                spacing={0.5}
-                                sx={{ minWidth: 0 }}
-                            >
-                                {brand}
-                                {destinations}
-                            </Stack>
-                        )}
+                        {brand}
+                        {!centered && destinations}
                     </HeaderRow>
                 </AppBar>
             </Box>
@@ -166,7 +146,7 @@ const PreviewBar: FC<{
 /**
  * The application header, drawn by the Theme Studio from the product's own pieces (THEME-B1/B2
  * §8): the same `HeaderRow` arranging it, the same `headerBarProps` material, `HeaderBrand`,
- * `rf-app-topnav` destinations, `HeaderActionButton`s, and the same
+ * `NavItem`s, `HeaderActionButton`s, and the same
  * `effectiveHeader` rules — fed with sample data instead of the session.
  *
  * Drawn at rest and scrolled, as a wide window. The resting bar shows no remote session; the
@@ -174,8 +154,9 @@ const PreviewBar: FC<{
  */
 export const HeaderPreview: FC<{
     header: HeaderRecipe;
+    place: Presentation['navigation']['place'];
     compact?: boolean;
-}> = ({ header, compact = false }) => {
+}> = ({ header, place, compact = false }) => {
     const { layout, labels, overlap } = effectiveHeader(header, {
         compact,
         lead: true
@@ -190,6 +171,7 @@ export const HeaderPreview: FC<{
                     labelled={labels === 'iconsAndLabels'}
                     centered={layout === 'centered'}
                     compact={compact}
+                    place={place}
                     overlap={overlap}
                 />
             ))}
