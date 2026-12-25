@@ -10,12 +10,12 @@ const PAGES = [
     [
         'the home page',
         '/#/home',
-        '[data-rf-slot="home-composition"] .rf-media-card'
+        '[data-rf-slot="home-composition"] [data-rf-slot="media-card"]'
     ],
     [
         'a library',
         `/#/library/${MOVIES.Id}`,
-        '[data-rf-slot="library-composition"] .rf-media-card'
+        '[data-rf-slot="library-composition"] [data-rf-slot="media-card"]'
     ],
     [
         'the Display preferences',

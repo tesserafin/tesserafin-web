@@ -54,13 +54,15 @@ const SURFACES: {
         // Glass shows the libraries as circles: a shaped card has no edge of its own to draw.
         name: 'a card of the home page',
         route: '/#/home',
-        surface: '[data-rf-slot="home-composition"] .rf-media-card',
+        surface:
+            '[data-rf-slot="home-composition"] [data-rf-slot="media-card"]',
         differs: ['boxShadow']
     },
     {
         name: 'a card of a library',
         route: `/#/library/${MOVIES.Id}`,
-        surface: '[data-rf-slot="library-composition"] .rf-media-card',
+        surface:
+            '[data-rf-slot="library-composition"] [data-rf-slot="media-card"]',
         differs: ['boxShadow', 'outlineStyle']
     }
 ];
