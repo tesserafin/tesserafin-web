@@ -9,6 +9,7 @@
  */
 @use '../../styles/corners';
 @use '../../styles/focus';
+@use '../../styles/overlay';
 
 @include corners.choices(field);
 
@@ -191,6 +192,61 @@ select[data-rf-slot='field'] {
         rotate: 45deg;
         pointer-events: none;
         content: '';
+    }
+}
+
+/*
+ * Its list is a menu of the theme. A finger keeps the list of its phone, which is made for it, and so
+ * does a browser that cannot let a page draw one.
+ */
+@supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+        .rf-select-field > select,
+        select[data-rf-slot='field'] {
+            &,
+            &::picker(select) {
+                appearance: base-select;
+            }
+
+            align-items: center;
+
+            &::picker-icon {
+                display: none;
+            }
+
+            &::picker(select) {
+                @include overlay.material;
+
+                box-sizing: border-box;
+                min-width: anchor-size(width);
+                max-height: min(24rem, 60vh);
+                padding: 0.4em 0;
+                margin-block: 0.35rem;
+                font-size: var(--rf-typography-font-size-md);
+                animation: var(--rf-overlay-enter, rf-overlay-grow) var(--rf-motion-duration-fast) var(--rf-motion-easing-decelerate) both;
+
+                @media (prefers-reduced-motion: reduce) {
+                    animation: none;
+                }
+            }
+
+            option {
+                @include overlay.entry;
+
+                &:checked {
+                    @include overlay.chosen;
+                }
+
+                &:disabled {
+                    opacity: 0.55;
+                    cursor: default;
+                }
+
+                + option {
+                    border-block-start: var(--rf-menu-item-rule, 0) solid var(--rf-color-divider);
+                }
+            }
+        }
     }
 }
 
