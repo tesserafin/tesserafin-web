@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
+import { Badge } from 'ui/components/Badge/Badge';
 import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -147,7 +147,7 @@ const LibraryToolbar: FC = () => {
                         marginLeft: 1
                     }}
                 >
-                    <Chip label={itemCountDisplay} />
+                    <Badge>{itemCountDisplay}</Badge>
                 </Box>
             )}
 

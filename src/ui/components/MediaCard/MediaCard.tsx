@@ -1,6 +1,7 @@
 import React, { type FC, type MouseEvent, type ReactNode } from 'react';
 
 import { usePresentation } from '../../presentation/PresentationContext';
+import { Badge } from '../Badge/Badge';
 import { Progress } from '../Progress/Progress';
 
 import './MediaCard.scss';
@@ -155,17 +156,19 @@ export const MediaCard: FC<MediaCardProps> = ({
                     />
                 )}
             {!!unplayedCount && (
-                <span
-                    className='rf-media-card__count'
+                <Badge
+                    className='rf-media-card__badge'
+                    tone='main'
                     role='img'
                     aria-label={unplayedLabel ?? String(unplayedCount)}
                 >
                     {unplayedCount > 99 ? '99+' : unplayedCount}
-                </span>
+                </Badge>
             )}
             {played && !unplayedCount && (
-                <span
-                    className='rf-media-card__played'
+                <Badge
+                    className='rf-media-card__badge'
+                    tone='main'
                     role='img'
                     aria-label={playedLabel}
                 >
@@ -176,7 +179,7 @@ export const MediaCard: FC<MediaCardProps> = ({
                     >
                         <path d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' />
                     </svg>
-                </span>
+                </Badge>
             )}
         </>
     );

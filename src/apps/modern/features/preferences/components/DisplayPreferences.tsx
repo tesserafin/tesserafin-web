@@ -1,6 +1,6 @@
 import Button from 'ui/components/Button/Button';
 import Checkbox from '@mui/material/Checkbox';
-import Chip from '@mui/material/Chip';
+import { Badge } from 'ui/components/Badge/Badge';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
@@ -57,12 +57,9 @@ function renderThemeOption({ id, name, experimental }: Theme) {
             >
                 <span>{name}</span>
                 {experimental && (
-                    <Chip
-                        size='small'
-                        color='primary'
-                        variant='outlined'
-                        label={globalize.translate('LabelExperimentalTheme')}
-                    />
+                    <Badge tone='main'>
+                        {globalize.translate('LabelExperimentalTheme')}
+                    </Badge>
                 )}
             </Stack>
         </MenuItem>

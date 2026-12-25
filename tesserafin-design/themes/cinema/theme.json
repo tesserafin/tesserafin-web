@@ -36,6 +36,12 @@
             "mark": "check",
             "switch": "thin"
         },
+        "badge": {
+            "shape": "ticket",
+            "fill": "solid",
+            "family": "display",
+            "letters": "capitals"
+        },
         "progress": { "ends": "square", "fill": "segments", "head": "none" },
         "loading": { "style": "leader" },
         "slider": {
@@ -63,6 +69,8 @@
             "tooltip": "overlay"
         },
         "mediaCard": {
+            "family": "display",
+            "letters": "capitals",
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",
             "hoverEffect": "zoom",

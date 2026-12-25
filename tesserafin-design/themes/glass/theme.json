@@ -58,6 +58,12 @@
             "mark": "check",
             "switch": "filled"
         },
+        "badge": {
+            "shape": "pill",
+            "fill": "tint",
+            "family": "inherit",
+            "letters": "normal"
+        },
         "progress": { "ends": "round", "fill": "glow", "head": "none" },
         "loading": { "style": "dots" },
         "slider": {

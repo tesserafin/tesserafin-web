@@ -30,6 +30,12 @@
             "mark": "check",
             "switch": "round"
         },
+        "badge": {
+            "shape": "pill",
+            "fill": "solid",
+            "family": "inherit",
+            "letters": "normal"
+        },
         "progress": { "ends": "round", "fill": "solid", "head": "none" },
         "loading": { "style": "ring" },
         "slider": {

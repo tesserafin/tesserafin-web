@@ -47,6 +47,12 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     message: { place: 'corner', style: 'inverse', tooltip: 'inverse' },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
+    badge: {
+        shape: 'pill',
+        fill: 'solid',
+        family: 'inherit',
+        letters: 'normal'
+    },
     progress: { ends: 'round', fill: 'solid', head: 'none' },
     loading: { style: 'ring' },
     mediaCard: {
@@ -59,6 +65,8 @@ export const DEFAULT_PRESENTATION: Presentation = {
         shadow: 'none',
         border: 'none',
         progress: 'bottom',
+        family: 'inherit',
+        letters: 'normal',
         badges: 'visible'
     },
     navigation: {

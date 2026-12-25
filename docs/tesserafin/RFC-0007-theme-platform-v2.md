@@ -339,6 +339,10 @@ How far something is, is `progress`: `--rf-progress-at` says it, from 0 to 1, fo
 `presentation.mediaCard.progress` says where it stands on an artwork. When nobody knows how long it
 takes, it is `loading`, from `presentation.loading`. With less motion, it fades instead of moving.
 
+A number or a word about what it stands on is a `badge`, from `presentation.badge`; with
+`data-rf-tone` it says how serious it is. Whatever its colour, one cannot see through it: it may stand
+on a picture.
+
 ### 7.2 The compiler boundary
 
 `src/themes/platform/webSource.ts` is a pure function from untrusted text to insertable CSS. It is

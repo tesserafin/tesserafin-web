@@ -323,10 +323,12 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
             );
         });
 
-        const count = container.querySelector('.rf-media-card__count');
+        const count = container.querySelector('[data-rf-slot="badge"]');
         expect(count?.textContent).toBe('8');
         expect(count?.getAttribute('aria-label')).toBe('8 non vus');
-        expect(container.querySelector('.rf-media-card__played')).toBeNull();
+        expect(
+            container.querySelectorAll('[data-rf-slot="badge"]')
+        ).toHaveLength(1);
     });
 
     it('turns into one toggle while selecting, with no link or action inside', () => {

@@ -1,7 +1,7 @@
 import Alert from '@mui/material/Alert';
 import Button from 'ui/components/Button/Button';
 import { Title } from 'ui/components/Title/Title';
-import Chip from '@mui/material/Chip';
+import { Badge } from 'ui/components/Badge/Badge';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -212,12 +212,9 @@ export function PasskeysSettings({
                             <div className='rf-passkeys__name'>
                                 <span>{p.Name}</span>
                                 {p.IsSynced && (
-                                    <Chip
-                                        size='small'
-                                        label={globalize.translate(
-                                            'PasskeySynced'
-                                        )}
-                                    />
+                                    <Badge>
+                                        {globalize.translate('PasskeySynced')}
+                                    </Badge>
                                 )}
                             </div>
                             <div className='rf-passkeys__meta'>

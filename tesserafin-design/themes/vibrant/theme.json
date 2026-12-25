@@ -37,6 +37,12 @@
             "mark": "check",
             "switch": "round"
         },
+        "badge": {
+            "shape": "cut",
+            "fill": "solid",
+            "family": "inherit",
+            "letters": "bold"
+        },
         "progress": { "ends": "round", "fill": "stripes", "head": "none" },
         "loading": { "style": "parasol" },
         "slider": {
@@ -63,6 +69,8 @@
             "tooltip": "inverse"
         },
         "mediaCard": {
+            "family": "inherit",
+            "letters": "bold",
             "shape": "ogee",
             "imageAspect": "poster",
             "titlePlacement": "below",

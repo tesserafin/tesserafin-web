@@ -40,6 +40,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "round"
             },
+            "badge": {
+                "shape": "pill",
+                "fill": "solid",
+                "family": "inherit",
+                "letters": "normal"
+            },
             "progress": {
                 "ends": "round",
                 "fill": "solid",
@@ -158,6 +164,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "cross",
                 "switch": "square"
             },
+            "badge": {
+                "shape": "square",
+                "fill": "outline",
+                "family": "inherit",
+                "letters": "smallCapitals"
+            },
             "progress": {
                 "ends": "square",
                 "fill": "solid",
@@ -190,6 +202,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "tooltip": "inverse"
             },
             "mediaCard": {
+                "family": "display",
+                "letters": "normal",
                 "imageAspect": "backdrop",
                 "titlePlacement": "below",
                 "hoverEffect": "none"
@@ -323,6 +337,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "thin"
             },
+            "badge": {
+                "shape": "ticket",
+                "fill": "solid",
+                "family": "display",
+                "letters": "capitals"
+            },
             "progress": {
                 "ends": "square",
                 "fill": "segments",
@@ -356,6 +376,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "tooltip": "overlay"
             },
             "mediaCard": {
+                "family": "display",
+                "letters": "capitals",
                 "imageAspect": "backdrop",
                 "titlePlacement": "overlay",
                 "hoverEffect": "zoom",
@@ -491,6 +513,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "mark": "check",
                 "switch": "round"
             },
+            "badge": {
+                "shape": "cut",
+                "fill": "solid",
+                "family": "inherit",
+                "letters": "bold"
+            },
             "progress": {
                 "ends": "round",
                 "fill": "stripes",
@@ -523,6 +551,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "tooltip": "inverse"
             },
             "mediaCard": {
+                "family": "inherit",
+                "letters": "bold",
                 "shape": "ogee",
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -657,6 +687,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "soft",
                 "mark": "check",
                 "switch": "filled"
+            },
+            "badge": {
+                "shape": "pill",
+                "fill": "tint",
+                "family": "inherit",
+                "letters": "normal"
             },
             "progress": {
                 "ends": "round",
