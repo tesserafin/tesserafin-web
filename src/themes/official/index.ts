@@ -114,6 +114,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "soft",
                 "group": "band"
             },
+            "title": {
+                "page": "large"
+            },
             "tabs": {
                 "mark": "line",
                 "group": "edge"
@@ -353,6 +356,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "title": {
                 "size": "large",
+                "page": "poster",
                 "mark": "over",
                 "spacing": "loose"
             }
@@ -555,6 +559,7 @@ const THEMES: readonly ThemeSummary[] = [
             "title": {
                 "letters": "capitals",
                 "size": "large",
+                "page": "large",
                 "align": "center",
                 "mark": "sides"
             }
@@ -763,6 +768,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "title": {
                 "size": "large",
+                "page": "large",
                 "mark": "block"
             }
         }
@@ -883,7 +889,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "group": "island"
             },
             "title": {
-                "size": "large"
+                "size": "large",
+                "page": "large"
             },
             "page": {
                 "home": {

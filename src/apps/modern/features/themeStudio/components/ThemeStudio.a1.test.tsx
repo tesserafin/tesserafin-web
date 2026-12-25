@@ -143,7 +143,11 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
 
             const applied = appliedManifest()?.presentation;
             // The edited keys, and Glass's own A1 keys kept beside them.
-            expect(applied?.title).toEqual({ size: 'large', align: 'center' });
+            expect(applied?.title).toEqual({
+                size: 'large',
+                page: 'large',
+                align: 'center'
+            });
             expect(applied?.grid).toEqual({ library: 'small' });
             expect(applied?.tabs?.mark).toBe('fill');
             const resolved = resolvePresentation({

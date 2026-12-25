@@ -184,6 +184,7 @@
         },
         "title": {
             "size": "large",
+            "page": "large",
             "mark": "block"
         }
     },

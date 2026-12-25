@@ -118,6 +118,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
     title: {
         letters: 'normal',
         size: 'medium',
+        page: 'near',
         align: 'start',
         mark: 'none',
         spacing: 'normal'

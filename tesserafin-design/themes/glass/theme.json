@@ -123,7 +123,8 @@
             "group": "island"
         },
         "title": {
-            "size": "large"
+            "size": "large",
+            "page": "large"
         },
         "page": {
             "home": {

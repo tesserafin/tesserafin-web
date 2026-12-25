@@ -5,6 +5,7 @@
  * app. A theme chooses with `presentation.title`, or sets:
  *
  *   --rf-title-size                       of one kind, before what the theme chose for all
+ *   --rf-title-page                       how much larger that of a page is
  *   --rf-title-color
  *   --rf-title-{font,weight,scale,spacing,case,caps,line}
  *   --rf-title-mark-color, --rf-title-mark-width   what goes with the title of a section
@@ -17,6 +18,14 @@
     :where([data-rf-title-size='#{$size}']) {
         --rf-title-scale: #{$scale};
     }
+}
+
+:where([data-rf-title-page='large']) {
+    --rf-title-page: 1.35;
+}
+
+:where([data-rf-title-page='poster']) {
+    --rf-title-page: 2;
 }
 
 @mixin written($size) {
@@ -63,7 +72,7 @@
     @include written(var(--rf-typography-font-size-lg));
 
     &[data-rf-title='page'] {
-        @include written(var(--rf-typography-font-size-xl));
+        @include written(calc(var(--rf-typography-font-size-xl) * var(--rf-title-page, 1)));
     }
 
     &[data-rf-title='group'] {

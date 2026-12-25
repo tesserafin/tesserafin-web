@@ -129,11 +129,15 @@ describe('export / import keeps the THEME-A1 keys', () => {
     });
 
     it('still imports a draft written before any of them existed', () => {
-        // `validText` is a Classic copy, and Classic declares none of the four.
-        const presentation = JSON.parse(validText).manifest.presentation;
-        expect(presentation.title).toBeUndefined();
-        expect(presentation.grid).toBeUndefined();
-        expect(parseDraft(validText).issues).toEqual([]);
+        const older = mutate((envelope) => {
+            const { presentation } = envelope.manifest as {
+                presentation: Record<string, unknown>;
+            };
+            for (const group of ['title', 'grid', 'tabs']) {
+                delete presentation[group];
+            }
+        });
+        expect(parseDraft(older).issues).toEqual([]);
     });
 
     it.each([

@@ -178,6 +178,7 @@
         "title": {
             "letters": "capitals",
             "size": "large",
+            "page": "large",
             "align": "center",
             "mark": "sides"
         }
