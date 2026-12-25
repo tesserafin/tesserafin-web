@@ -17,3 +17,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#449 Cinéma, and how each theme starts](pr-449/README.md)
 - [#450 the page of an item](pr-450/README.md)
 - [#451 Appearance](pr-451/README.md)
+- [#452 Search](pr-452/README.md)
