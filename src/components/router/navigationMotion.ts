@@ -60,8 +60,9 @@ export function navigationMotion(
     return isTopLevel(to) ? 'lateral' : 'forward';
 }
 
-/** React Router numbers the entries it creates; a native hash link leaves its entry without one. */
-const historyIndex = (): number | undefined => window.history.state?.idx;
+/** React Router only numbers the entries it creates, not that of a native hash link; a browser, all. */
+const historyIndex = (): number | undefined =>
+    window.navigation?.currentEntry?.index ?? window.history.state?.idx;
 
 let latest: NavigationMotion | undefined;
 
