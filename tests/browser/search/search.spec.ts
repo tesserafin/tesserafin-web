@@ -131,7 +131,8 @@ test('is written with a remote on a television', async ({ page, serve }) => {
     for (const name of ['h', 'e', 'Space', 'b', 'c', 'Backspace'])
         await key(name).click();
     await expect(page.getByRole('searchbox')).toHaveValue('the b');
-    await expect(page.locator('[data-rf-slot="media-card"]')).toHaveText(
-        /The Boat/
-    );
+    // The cards of the last search stay until those of this one are there.
+    const cards = page.locator('[data-rf-slot="media-card"]');
+    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveText(/The Boat/);
 });
