@@ -113,23 +113,16 @@ EmbyTextAreaPrototype.attachedCallback = function () {
 
     this.rows = 1;
     this.classList.add('emby-textarea');
+    this.dataset.rfSlot = 'field';
 
     const parentNode = this.parentNode;
     const label = this.ownerDocument.createElement('label');
     label.innerText = this.getAttribute('label') || '';
+    label.dataset.rfSlot = 'field-label';
     label.classList.add('textareaLabel');
 
     label.htmlFor = this.id;
     parentNode.insertBefore(label, this);
-
-    this.addEventListener('focus', function () {
-        label.classList.add('textareaLabelFocused');
-        label.classList.remove('textareaLabelUnfocused');
-    });
-    this.addEventListener('blur', function () {
-        label.classList.remove('textareaLabelFocused');
-        label.classList.add('textareaLabelUnfocused');
-    });
 
     this.label = function (text) {
         label.innerText = text;

@@ -34,8 +34,6 @@ const unmarked = (page: Page) =>
     page.evaluate(() => {
         const control = document.activeElement;
         if (!control || control === document.body) return null;
-        // A field shows its focus with its border.
-        if (control.matches('.MuiInputBase-input, .emby-input')) return null;
         const root = getComputedStyle(document.documentElement);
         const probe = document.body.appendChild(document.createElement('i'));
         probe.style.color = root.getPropertyValue('--rf-color-focus');
@@ -44,7 +42,7 @@ const unmarked = (page: Page) =>
         const ringed = [
             control,
             control.parentElement,
-            control.closest('.rf-media-card, .rf-header-search'),
+            control.closest('.rf-media-card, [data-rf-slot="field"]'),
             ...(control.parentElement?.children ?? [])
         ].some((node) => {
             if (!node) return false;

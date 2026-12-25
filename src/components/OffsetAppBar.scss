@@ -4,7 +4,6 @@
  * Keyed on data attributes the modern shell sets; the admin dashboard sets none.
  */
 
-@use '../ui/styles/focus';
 @use '../ui/styles/glass-surface' as glass;
 
 .MuiAppBar-root[data-rf-header-material='glass'] {
@@ -95,14 +94,6 @@
     width: clamp(10rem, 16vw, 18rem);
     max-width: 100%;
     margin-inline: 0.375rem;
-    color: inherit;
-    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
-    background: color-mix(in srgb, currentColor 7%, transparent);
-    border-radius: var(--rf-shape-radius-lg, 16px);
-
-    &:has(input:focus-visible) {
-        @include focus.ring;
-    }
 
     input,
     button {
@@ -116,8 +107,6 @@
         min-width: 0;
         flex: 1;
         padding-inline-start: 0.875rem;
-
-        --rf-focus-ring: none;
 
         &::placeholder {
             color: inherit;

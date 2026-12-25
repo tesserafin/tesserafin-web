@@ -20,10 +20,16 @@ const HeaderSearch: FC<{
             </button>
         </>
     );
-    if (!onSearch) return <div className='rf-header-search'>{controls}</div>;
+    if (!onSearch)
+        return (
+            <div className='rf-header-search' data-rf-slot='field'>
+                {controls}
+            </div>
+        );
     return (
         <form
             className='rf-header-search'
+            data-rf-slot='field'
             role='search'
             aria-label={label}
             onSubmit={(event) => {

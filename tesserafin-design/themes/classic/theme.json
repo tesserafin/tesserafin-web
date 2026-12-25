@@ -23,6 +23,7 @@
             "hover": "lift",
             "press": "shrink"
         },
+        "field": { "style": "framed", "shape": "rounded", "label": "above" },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",

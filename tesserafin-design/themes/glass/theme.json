@@ -51,6 +51,7 @@
             "press": "shrink"
         },
         "iconButton": { "shape": "pill", "fill": "glass" },
+        "field": { "style": "glass", "shape": "soft", "label": "inside" },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "overlay",

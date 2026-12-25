@@ -30,6 +30,7 @@
             "press": "sink"
         },
         "iconButton": { "shape": "soft", "fill": "tonal" },
+        "field": { "style": "filled", "shape": "soft", "label": "above" },
         "mediaCard": {
             "shape": "ogee",
             "imageAspect": "poster",

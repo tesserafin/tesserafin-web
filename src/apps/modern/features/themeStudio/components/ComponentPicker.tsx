@@ -144,6 +144,7 @@ export function ComponentPicker({
                 </Button>
                 <select
                     className='rf-theme-studio__jump'
+                    data-rf-slot='field'
                     aria-label='Go to settings'
                     value=''
                     onChange={(event) => open(event.target.value)}

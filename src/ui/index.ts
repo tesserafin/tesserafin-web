@@ -40,10 +40,10 @@ export { MediaShelf } from './components/MediaShelf/MediaShelf';
 export type { PaginationProps } from './components/Pagination/Pagination';
 export { Pagination } from './components/Pagination/Pagination';
 export type {
-    SortSelectOption,
-    SortSelectProps
-} from './components/SortSelect/SortSelect';
-export { SortSelect } from './components/SortSelect/SortSelect';
+    SelectFieldProps,
+    SelectOption
+} from './components/Field/SelectField';
+export { SelectField } from './components/Field/SelectField';
 export type {
     SurfaceProps,
     SurfaceVariant

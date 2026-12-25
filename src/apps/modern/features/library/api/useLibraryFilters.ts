@@ -4,7 +4,7 @@ import { useGetQueryFiltersLegacy } from 'hooks/useFetchItems';
 import type { ParentId } from 'types/library';
 
 /**
- * Available genres/years for the `/library/:libraryId` filter `SortSelect`s (RFC-0005 §11 WP-C
+ * Available genres/years for the `/library/:libraryId` filter `SelectField`s (RFC-0005 §11 WP-C
  * step 3). `hooks/useFetchItems.ts`'s `useGetQueryFiltersLegacy` already wraps
  * `getFilterApi(api).getQueryFiltersLegacy()` - the exact endpoint
  * `features/libraries/components/filter/FilterButton.tsx` uses to feed its own

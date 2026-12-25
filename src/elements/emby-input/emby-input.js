@@ -1,36 +1,9 @@
-import dom from '../../utils/dom';
 import './emby-input.scss';
 import 'webcomponents.js/webcomponents-lite';
 
 const EmbyInputPrototype = Object.create(HTMLInputElement.prototype);
 
 let inputId = 0;
-let supportsFloatingLabel = false;
-
-if (Object.getOwnPropertyDescriptor && Object.defineProperty) {
-    const descriptor = Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        'value'
-    );
-
-    // descriptor returning null in webos
-    if (descriptor?.configurable) {
-        const baseSetMethod = descriptor.set;
-        descriptor.set = function (value) {
-            baseSetMethod.call(this, value);
-
-            this.dispatchEvent(
-                new CustomEvent('valueset', {
-                    bubbles: false,
-                    cancelable: false
-                })
-            );
-        };
-
-        Object.defineProperty(HTMLInputElement.prototype, 'value', descriptor);
-        supportsFloatingLabel = true;
-    }
-}
 
 EmbyInputPrototype.createdCallback = function () {
     if (!this.id) {
@@ -43,75 +16,19 @@ EmbyInputPrototype.createdCallback = function () {
     }
 
     this.classList.add('emby-input');
+    this.dataset.rfSlot = 'field';
 
-    const parentNode = this.parentNode;
-    const document = this.ownerDocument;
-    const label = document.createElement('label');
+    const label = this.ownerDocument.createElement('label');
     label.innerText = this.getAttribute('label') || '';
     label.classList.add('inputLabel');
-    label.classList.add('inputLabelUnfocused');
-
+    label.dataset.rfSlot = 'field-label';
     label.htmlFor = this.id;
-    parentNode.insertBefore(label, this);
+    this.parentNode.insertBefore(label, this);
     this.labelElement = label;
-
-    dom.addEventListener(
-        this,
-        'focus',
-        function () {
-            onChange.call(this);
-
-            label.classList.add('inputLabelFocused');
-            label.classList.remove('inputLabelUnfocused');
-        },
-        {
-            passive: true
-        }
-    );
-
-    dom.addEventListener(
-        this,
-        'blur',
-        function () {
-            onChange.call(this);
-            label.classList.remove('inputLabelFocused');
-            label.classList.add('inputLabelUnfocused');
-        },
-        {
-            passive: true
-        }
-    );
-
-    dom.addEventListener(this, 'change', onChange, {
-        passive: true
-    });
-    dom.addEventListener(this, 'input', onChange, {
-        passive: true
-    });
-    dom.addEventListener(this, 'valueset', onChange, {
-        passive: true
-    });
 };
-
-function onChange() {
-    const label = this.labelElement;
-    if (this.value) {
-        label.classList.remove('inputLabel-float');
-    } else {
-        const instanceSupportsFloat =
-            supportsFloatingLabel &&
-            this.type !== 'date' &&
-            this.type !== 'time';
-
-        if (instanceSupportsFloat) {
-            label.classList.add('inputLabel-float');
-        }
-    }
-}
 
 EmbyInputPrototype.attachedCallback = function () {
     this.labelElement.htmlFor = this.id;
-    onChange.call(this);
 };
 
 EmbyInputPrototype.label = function (text) {

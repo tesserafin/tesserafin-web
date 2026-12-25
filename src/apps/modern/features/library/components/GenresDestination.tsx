@@ -25,7 +25,7 @@ export interface GenresDestinationProps {
  *
  * The link target uses the genre `Name`, not its `Id`, because Browse's genre filter is
  * `genres: [name]` on `getItems` (`useLibraryItems.ts`) — matching by id would need `genreIds`,
- * a different param, and would silently disagree with the genre `SortSelect` in the Browse bar.
+ * a different param, and would silently disagree with the genre `SelectField` in the Browse bar.
  */
 export const GenresDestination: FC<GenresDestinationProps> = ({
     libraryId,

@@ -1,6 +1,7 @@
 import React, { type FC } from 'react';
 
 import globalize from 'lib/globalize';
+import { SelectField } from 'ui';
 
 import type { TrackOption, TrackSelection } from '../hooks/useTrackSelection';
 import type { DetailSelectorName } from '../constants/sections';
@@ -26,22 +27,17 @@ const Selector: FC<SelectorProps> = ({
     hidden = options.length === 0,
     onChange
 }) => (
-    <div className='rf-item-details__track' hidden={hidden}>
-        <label htmlFor={`itemDetails-${name}`}>{label}</label>
-        <select
-            id={`itemDetails-${name}`}
-            data-detail-select={name}
-            value={value}
-            disabled={disabled || options.length === 0}
-            onChange={(event) => onChange?.(event.target.value)}
-        >
-            {options.map((option) => (
-                <option key={option.value} value={option.value}>
-                    {option.label}
-                </option>
-            ))}
-        </select>
-    </div>
+    <SelectField
+        className='rf-item-details__track'
+        id={`itemDetails-${name}`}
+        data-detail-select={name}
+        label={label}
+        options={options}
+        value={value}
+        hidden={hidden}
+        disabled={disabled || options.length === 0}
+        onChange={onChange}
+    />
 );
 
 interface TrackSelectionsProps {
