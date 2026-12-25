@@ -8,12 +8,20 @@
     gap: 0.5em;
     min-height: 44px;
     padding: 0 0.5em;
+
+    /* The mark, not the button around it, stands on the margin of the page. */
+    margin-inline-start: -0.5em;
     border-radius: var(--rf-shape-radius-sm);
     color: inherit;
     font-family: var(--rf-typography-font-family-base);
     font-weight: var(--rf-typography-font-weight-bold);
     line-height: 1.25;
     text-decoration: none;
+
+    /* Beside destinations, which fold into their own menu, the name is whole. */
+    @media (width >= 900px) {
+        flex-shrink: 0;
+    }
 
     img {
         width: var(--rf-brand-mark, 1.25em);

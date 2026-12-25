@@ -12,7 +12,7 @@
     align-content: start;
     gap: var(--rf-spacing-md, 16px) var(--rf-spacing-xl, 32px);
     padding:
-        var(--rf-spacing-xl, 32px) var(--rf-spacing-lg, 24px)
+        var(--rf-spacing-xl, 32px) var(--rf-page-margin, 24px)
         var(--rf-spacing-xl, 32px);
     color: var(--rf-color-text, #fff);
     font-family: var(--rf-typography-font-family-base, sans-serif);
@@ -380,7 +380,7 @@
 @media (width <= 60rem) {
     .rf-item-details {
         grid-template-columns: minmax(0, 1fr);
-        padding: var(--rf-spacing-md, 16px);
+        padding-block: var(--rf-spacing-md, 16px);
     }
 
     .rf-item-details__poster {

@@ -807,6 +807,11 @@ export const VOCABULARY = group('Presentation', {
     ),
 
     page: group('Pages', {
+        margin: choice('At their sides', {
+            narrow: 'A thin margin',
+            normal: 'A margin',
+            wide: 'A wide margin'
+        }),
         home: group('Home', {
             sections: order('Sections', {
                 hero: 'Featured title',

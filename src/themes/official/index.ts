@@ -139,6 +139,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "group": "edge"
             },
             "page": {
+                "margin": "normal",
                 "home": {
                     "sections": [
                         "hero",
@@ -323,6 +324,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "display"
             },
             "page": {
+                "margin": "wide",
                 "home": {
                     "sections": [
                         "hero",
@@ -546,6 +548,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "letters": "capitals"
             },
             "page": {
+                "margin": "wide",
                 "home": {
                     "sections": [
                         "hero",
@@ -768,6 +771,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "display"
             },
             "page": {
+                "margin": "narrow",
                 "home": {
                     "sections": [
                         "hero",
@@ -988,6 +992,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "page": "large"
             },
             "page": {
+                "margin": "normal",
                 "home": {
                     "sections": [
                         "hero",

@@ -232,6 +232,22 @@ describe('Theme Studio — the Home composition control is real', () => {
     });
 });
 
+describe('Theme Studio — what all pages share', () => {
+    it('offers the margin once, above the pages', () => {
+        render();
+        clickButtonLabelled('Copy Tesserafin Classic');
+        const pages = container.querySelector(
+            '[data-testid="theme-studio-presentation-pages"]'
+        );
+        expect(pages?.firstElementChild?.getAttribute('data-testid')).toBe(
+            'theme-studio-page'
+        );
+        expect(
+            pages?.querySelectorAll('select[name="presentation-page-margin"]')
+        ).toHaveLength(1);
+    });
+});
+
 describe('Theme Studio — composition survives export and import', () => {
     it('round-trips the Home recipe through the exported document', async () => {
         render();

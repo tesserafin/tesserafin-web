@@ -65,6 +65,7 @@ import './ui/components/Title/Title.scss';
 import './ui/components/Toggle/Toggle.scss';
 import './styles/livetv.scss';
 import './styles/dashboard.scss';
+import './styles/pageMargin.scss';
 import './styles/librarybrowser.scss';
 
 async function init() {

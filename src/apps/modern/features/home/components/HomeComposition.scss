@@ -30,7 +30,7 @@
     flex-direction: column;
     gap: var(--rf-spacing-lg, 24px);
     padding-block: var(--rf-spacing-md, 16px);
-    padding-inline: max(4px, var(--rf-spacing-md, 16px));
+    padding-inline: max(4px, var(--rf-page-margin, 16px));
 
     /*
      * WHY THE SCROLLER IS TOUCHED AT ALL, when the gutter belongs to the composition.

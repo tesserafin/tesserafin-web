@@ -138,6 +138,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         chapters: 'medium'
     },
     page: {
+        margin: 'normal',
         home: {
             sections: [
                 'libraries',

@@ -1,0 +1,21 @@
+/*
+ * What every page and the header leave free at their sides (`presentation.page.margin`): one value, so
+ * that a title stands under the mark of the header whatever the page. A television keeps the edge that
+ * some of them hide.
+ */
+:root {
+    --_page-margin: clamp(var(--rf-spacing-md), 2.2vw, 3rem);
+    --rf-page-margin: max(var(--_page-margin), var(--_page-margin-least, 0px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+
+:root[data-rf-page-margin='narrow'] {
+    --_page-margin: var(--rf-spacing-md);
+}
+
+:root[data-rf-page-margin='wide'] {
+    --_page-margin: clamp(var(--rf-spacing-md), 5vw, 7rem);
+}
+
+:root.layout-tv {
+    --_page-margin-least: 3.3vw;
+}

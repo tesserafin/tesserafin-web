@@ -145,6 +145,7 @@
             "letters": "capitals"
         },
         "page": {
+            "margin": "wide",
             "home": {
                 "sections": [
                     "hero",
