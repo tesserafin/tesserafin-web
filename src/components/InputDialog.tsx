@@ -52,7 +52,6 @@ const InputDialog = ({
                         value={text}
                         helperText={helperText}
                         onChange={onTextChange}
-                        variant='standard'
                     />
                 </Stack>
             </DialogContent>
