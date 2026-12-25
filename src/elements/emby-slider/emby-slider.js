@@ -8,7 +8,6 @@ import layoutManager from '../../components/layoutManager';
 import keyboardnavigation from '../../scripts/keyboardNavigation';
 import './emby-slider.scss';
 import 'webcomponents.js/webcomponents-lite';
-import '../emby-input/emby-input';
 import globalize from '../../lib/globalize';
 import { decimalCount } from '../../utils/number';
 
@@ -16,15 +15,20 @@ const EmbySliderPrototype = Object.create(HTMLInputElement.prototype);
 
 let supportsValueSetOverride = false;
 
-if (Object.getOwnPropertyDescriptor && Object.defineProperty) {
-    const descriptor = Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        'value'
-    );
-    // descriptor returning null in webos
-    if (descriptor?.configurable) {
-        supportsValueSetOverride = true;
-    }
+// A page moves the slider by giving it a value, which no event tells. The descriptor is null on webOS.
+const nativeValue = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value'
+);
+if (nativeValue?.configurable) {
+    Object.defineProperty(EmbySliderPrototype, 'value', {
+        ...nativeValue,
+        set(value) {
+            nativeValue.set.call(this, value);
+            this.dispatchEvent(new CustomEvent('valueset'));
+        }
+    });
+    supportsValueSetOverride = true;
 }
 
 let supportsValueAutoSnap = false;

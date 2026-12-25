@@ -1,0 +1,305 @@
+/*
+ * What one writes or picks in. `data-rf-slot="field"` is its frame, whatever is inside: Material's
+ * inputs, the older elements, a plain `<select>`. A theme chooses with `presentation.field`, or sets:
+ *
+ *   --rf-field-{tone,ink}                      what is behind the text, and the text
+ *   --rf-field-fill                            how much of the tone, in percent
+ *   --rf-field-edge{,-width,-color}            the border: how much of its colour, in percent
+ *   --rf-field-{radius,corner,shadow,padding}
+ */
+@use '../../styles/corners';
+@use '../../styles/focus';
+
+@include corners.choices(field);
+
+@each $style, $fill, $edge, $width in (
+    framed 100% 20% 1px,
+    filled 100% 0% 1px,
+    outlined 0% 45% 1px,
+    underlined 0% 60% 0 0 1px
+) {
+    :where([data-rf-field-style='#{$style}']) {
+        --rf-field-fill: #{$fill};
+        --rf-field-edge: #{$edge};
+    }
+}
+
+:where([data-rf-field-style='underlined']) {
+    --rf-field-edge-width: 0 0 1px;
+    --rf-field-radius: 0;
+    --rf-field-padding: 0.15em;
+}
+
+:where([data-rf-field-style='glass']) {
+    --rf-field-edge: 22%;
+    --rf-field-blur: var(--rf-backdrop-filter-md, none);
+}
+
+[data-rf-slot='field'] {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: var(--rf-control-height, 2.5rem);
+    color: var(--rf-field-ink, inherit);
+    background-color: color-mix(in srgb, var(--rf-field-tone, var(--rf-color-field)) var(--rf-field-fill, 100%), transparent);
+    border: 0 solid color-mix(in srgb, var(--rf-field-edge-color, currentcolor) var(--rf-field-edge, 20%), transparent);
+    border-width: var(--rf-field-edge-width, 1px);
+    box-shadow: var(--rf-field-shadow, none);
+    backdrop-filter: var(--rf-field-blur, none);
+    font-family: inherit;
+    font-size: var(--rf-typography-font-size-md);
+    font-weight: inherit;
+    transition: background-color var(--rf-motion-duration-fast), border-color var(--rf-motion-duration-fast);
+
+    @include corners.corners(field);
+
+    &:is(input, select, textarea) {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0.35em var(--rf-field-padding, 0.75em);
+        line-height: 1.4;
+    }
+
+    /* A phone zooms on a field whose text is smaller. */
+    @media (pointer: coarse) {
+        min-height: max(var(--rf-control-height, 2.5rem), 44px);
+        font-size: max(var(--rf-typography-font-size-md), 16px);
+    }
+
+    @media (hover: hover) {
+        &:hover:not(:disabled, .Mui-disabled) {
+            border-color: color-mix(in srgb, var(--rf-field-edge-color, currentcolor) max(var(--rf-field-edge, 20%), 45%), transparent);
+        }
+    }
+
+    &:disabled,
+    &.Mui-disabled {
+        opacity: 0.55;
+    }
+
+    &[aria-invalid='true'],
+    &.Mui-error {
+        --rf-field-edge: 100%;
+        --rf-field-edge-color: var(--rf-color-error);
+    }
+
+    /* The frame shows the focus of what is in it. */
+    &:has(input:focus-visible, select:focus-visible, textarea:focus-visible, [role='combobox']:focus-visible, [contenteditable]:focus-visible) {
+        @include focus.ring;
+    }
+
+    :is(input, select, textarea, [role='combobox'], [contenteditable]) {
+        --rf-focus-ring: none;
+    }
+
+    option,
+    optgroup {
+        color: var(--rf-color-text);
+        background-color: var(--rf-color-surface-raised);
+    }
+}
+
+/* The arrow of a plain list of choices, in the colour of its text. */
+select[data-rf-slot='field'] {
+    padding-inline-end: calc(var(--rf-field-padding, 0.75em) + 1.5em);
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentcolor 50%),
+        linear-gradient(135deg, currentcolor 50%, transparent 50%);
+    background-position:
+        calc(100% - var(--rf-field-padding, 0.75em) - 0.34em) 55%,
+        calc(100% - var(--rf-field-padding, 0.75em)) 55%;
+    background-size: 0.36em 0.36em;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+
+    &:dir(rtl) {
+        background-position:
+            calc(var(--rf-field-padding, 0.75em)) 55%,
+            calc(var(--rf-field-padding, 0.75em) + 0.34em) 55%;
+    }
+}
+
+[data-rf-slot='field'][type='color'] {
+    padding: 0.25em;
+}
+
+[data-rf-slot='field-label'] {
+    color: var(--rf-field-label-color, var(--rf-color-text-muted));
+    font-size: var(--rf-typography-font-size-sm);
+    line-height: 1.4;
+}
+
+[data-rf-slot='field-help'] {
+    margin: 0.4em 0 0;
+    color: var(--rf-color-text-muted);
+    font-size: var(--rf-typography-font-size-sm);
+    line-height: 1.45;
+
+    &.Mui-error {
+        color: var(--rf-color-error);
+    }
+}
+
+/* A choice among a few, its label in the frame. */
+.rf-select-field {
+    --_padding: var(--rf-field-padding, 0.75em);
+
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+
+    &[hidden] {
+        display: none;
+    }
+
+    > label {
+        grid-area: 1 / 1;
+        padding-inline-start: var(--_padding);
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    > select {
+        grid-area: 1 / 2;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        padding-block: 0;
+        padding-inline: 0.5em calc(var(--_padding) + 1.35em);
+        color: inherit;
+        background: none;
+        border: 0;
+        font: inherit;
+        text-overflow: ellipsis;
+        appearance: none;
+        cursor: pointer;
+    }
+
+    &::after {
+        position: absolute;
+        top: 50%;
+        inset-inline-end: calc(var(--_padding) + 0.15em);
+        width: 0.4em;
+        height: 0.4em;
+        margin-top: -0.35em;
+        border: solid currentcolor;
+        border-width: 0 0.13em 0.13em 0;
+        opacity: 0.7;
+        rotate: 45deg;
+        pointer-events: none;
+        content: '';
+    }
+}
+
+/* `label: inside`: a caption over the value. Material does it by itself. */
+:where([data-rf-field-label='inside']) {
+    .rf-select-field {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: calc(var(--rf-control-height, 2.5rem) + 0.75rem);
+
+        > label {
+            z-index: 1;
+            align-self: start;
+            padding-top: 0.6em;
+            font-size: var(--rf-typography-font-size-xs);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        > select {
+            grid-area: 1 / 1;
+            padding-block-start: 1.05em;
+            padding-inline-start: var(--_padding);
+        }
+    }
+
+    :is(.inputContainer, .selectContainer, .textareaContainer) {
+        position: relative;
+
+        > [data-rf-slot='field-label'] {
+            position: absolute;
+            top: 0.55em;
+            z-index: 1;
+            margin: 0;
+            padding-inline-start: calc(var(--rf-field-padding, 0.75em) * 1.2 + 1px);
+            font-size: var(--rf-typography-font-size-xs);
+            pointer-events: none;
+        }
+
+        > [data-rf-slot='field']:not([type='color']) {
+            min-height: calc(var(--rf-control-height, 2.5rem) + 0.75rem);
+            padding-block: 1.45em 0.3em;
+        }
+    }
+}
+
+/* One value and no other: it is told, not offered. */
+.rf-select-field:has(> select:disabled) {
+    --rf-field-fill: 0%;
+    --rf-field-edge: 0%;
+    --rf-field-shadow: none;
+    --rf-field-blur: none;
+
+    &::after {
+        display: none;
+    }
+
+    > * {
+        opacity: 1;
+        cursor: default;
+    }
+}
+
+/* Material draws a line under its fields, and the label inside. */
+.MuiFilledInput-root[data-rf-slot='field'] {
+    &::before,
+    &::after {
+        display: none;
+    }
+}
+
+:where([data-rf-field-label='above']) {
+    .MuiFormControl-root > .MuiInputLabel-root {
+        position: static;
+        max-width: 100%;
+        margin-bottom: 0.35em;
+        overflow: visible;
+        white-space: normal;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .MuiFilledInput-root[data-rf-slot='field'] {
+        &.MuiInputBase-adornedStart {
+            padding-inline-start: var(--rf-field-padding, 0.75em);
+        }
+
+        &.MuiInputBase-multiline {
+            padding: 0.55em var(--rf-field-padding, 0.75em);
+        }
+
+        &:not(.MuiInputBase-multiline) > .MuiInputBase-input {
+            padding-block: 0.35em;
+            padding-inline-start: var(--rf-field-padding, 0.75em);
+        }
+
+        &:not(.MuiInputBase-multiline) > .MuiInputBase-input:not(.MuiSelect-select) {
+            padding-inline-end: var(--rf-field-padding, 0.75em);
+        }
+
+        &.MuiAutocomplete-inputRoot {
+            padding-block: 0.15em;
+            padding-inline-start: calc(var(--rf-field-padding, 0.75em) - 0.4em);
+        }
+    }
+}
+
+/* Material shows a hint only once the label has left its place, which `above` never has it in. */
+@layer base {
+    [data-rf-field-label='above'] .MuiInputLabel-root + .MuiInputBase-root .MuiInputBase-input::placeholder {
+        opacity: 0.55 !important;
+    }
+}

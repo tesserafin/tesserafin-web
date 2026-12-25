@@ -1,42 +1,3 @@
-.emby-select {
-    display: block;
-    margin: 0;
-    margin-bottom: 0 !important;
-
-    /* Remove select styling */
-
-    /* Font size must the 16px or larger to prevent iOS page zoom on focus */
-    font-size: 110%;
-
-    /* General select styles: change as needed */
-    font-family: inherit;
-    font-weight: inherit;
-
-    /* Prevent padding from causing width overflow */
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-    width: 100%;
-
-    [dir="ltr"] & {
-        padding: 0.5em 1.9em 0.5em 0.5em;
-    }
-
-    [dir="rtl"] & {
-        padding: 0.5em 0.5em 0.5em 1.9em;
-    }
-}
-
-.emby-select[disabled] {
-    background: none !important;
-    border-color: transparent !important;
-    color: inherit !important;
-    appearance: none;
-}
-
-.emby-select::-moz-focus-inner {
-    border: 0;
-}
-
 .emby-select-focusscale {
     transition: transform 180ms ease-out !important;
     transform-origin: center center;
@@ -45,10 +6,6 @@
 .emby-select-focusscale:focus {
     transform: scale(1.04);
     z-index: 1;
-}
-
-.emby-select + .fieldDescription {
-    margin-top: 0.25em;
 }
 
 .selectContainer {
@@ -61,54 +18,8 @@
     margin-bottom: 0.25em;
 }
 
-.selectLabelFocused {
-    color: var(--rf-color-primary);
-}
-
 .trackSelections > .selectContainer {
     margin: 0.4em 0;
-}
-
-/* Opaque, unlike a field: the options open with the same colour. */
-.emby-select-withcolor {
-    appearance: none;
-    color: inherit;
-    background: var(--rf-color-surface-raised);
-    border: 0.16em solid var(--rf-color-field);
-    border-radius: var(--rf-shape-radius-sm);
-
-    > option {
-        color: inherit;
-        background: var(--rf-color-surface-raised);
-    }
-
-    &:focus {
-        border-color: var(--rf-color-primary) !important;
-    }
-}
-
-.selectArrowContainer {
-    position: absolute;
-    top: 0.2em;
-    color: inherit;
-    pointer-events: none;
-
-    [dir="ltr"] & {
-        right: 0.3em;
-    }
-
-    [dir="rtl"] & {
-        left: 0.3em;
-    }
-}
-
-.emby-select[disabled] + .selectArrowContainer {
-    display: none;
-}
-
-.selectArrow {
-    margin-top: 1.2em;
-    font-size: 1.7em;
 }
 
 .emby-select-iconbutton {

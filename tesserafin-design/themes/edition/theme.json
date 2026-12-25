@@ -24,6 +24,7 @@
             "press": "none"
         },
         "iconButton": { "shape": "square", "fill": "none" },
+        "field": { "style": "underlined", "shape": "square", "label": "above" },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

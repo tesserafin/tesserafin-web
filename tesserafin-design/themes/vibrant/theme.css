@@ -4,6 +4,11 @@
     --rf-button-shade: #2a0f3d;
     --rf-button-second-tone: var(--rf-color-surface);
     --rf-button-second-fill: 100%;
+    --rf-field-tone: var(--rf-color-surface);
+    --rf-field-ink: var(--rf-color-text);
+    --rf-field-edge: 100%;
+    --rf-field-edge-width: 2px;
+    --rf-field-edge-color: #2a0f3d;
     --rf-icon-button-tone: var(--rf-color-surface);
     --rf-icon-button-ink: var(--rf-color-text);
     --rf-icon-button-edge: 100%;

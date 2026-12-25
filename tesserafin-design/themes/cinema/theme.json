@@ -28,6 +28,7 @@
             "press": "sink"
         },
         "iconButton": { "shape": "pill", "fill": "outline" },
+        "field": { "style": "outlined", "shape": "square", "label": "above" },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

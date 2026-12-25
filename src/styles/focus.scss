@@ -21,12 +21,6 @@
     --rf-focus-ring: none;
 }
 
-/* Material's fields draw their focus with their border. */
-.MuiInputBase-input,
-.MuiInputBase-root [contenteditable] {
-    --rf-focus-ring: none;
-}
-
 .MuiTab-root,
 .MuiMenuItem-root,
 .MuiListItemButton-root,

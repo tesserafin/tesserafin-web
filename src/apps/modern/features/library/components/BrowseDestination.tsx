@@ -21,12 +21,7 @@ import { useLocalStorage } from 'usehooks-ts';
 import { useApi } from 'hooks/useApi';
 import { useUserSettings } from 'hooks/useUserSettings';
 import globalize from 'lib/globalize';
-import {
-    FilterDrawer,
-    LoadingState,
-    SortSelect,
-    type SortSelectOption
-} from 'ui';
+import { FilterDrawer, LoadingState, SelectField, type SelectOption } from 'ui';
 import type { LibraryRecipe } from 'themes/platform/contract';
 
 import { useLibraryFilters } from '../api/useLibraryFilters';
@@ -78,7 +73,7 @@ import LibraryItemsGrid, {
 const ContinuousLibraryGrid = lazy(() => import('./ContinuousLibraryGrid'));
 
 // Translated when the page renders: this module can load before the dictionary does.
-const getSortOptions = (): SortSelectOption[] => [
+const getSortOptions = (): SelectOption[] => [
     { value: ItemSortBy.SortName, label: globalize.translate('Name') },
     {
         value: ItemSortBy.DateCreated,
@@ -95,7 +90,7 @@ const getSortOptions = (): SortSelectOption[] => [
     { value: ItemSortBy.Random, label: globalize.translate('OptionRandom') }
 ];
 
-const getOrderOptions = (): SortSelectOption[] => [
+const getOrderOptions = (): SelectOption[] => [
     { value: SortOrder.Ascending, label: globalize.translate('Ascending') },
     { value: SortOrder.Descending, label: globalize.translate('Descending') }
 ];
@@ -451,7 +446,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         setSearchParams(nextParams, { replace: true });
     }, [viewMode, searchParams, setStoredViewMode, setSearchParams]);
 
-    const genreOptions: SortSelectOption[] = useMemo(
+    const genreOptions: SelectOption[] = useMemo(
         () => [
             { value: FILTER_ALL_VALUE, label: globalize.translate('All') },
             ...(filtersQuery.data?.Genres ?? []).map((genre) => ({
@@ -462,7 +457,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         [filtersQuery.data?.Genres]
     );
 
-    const yearOptions: SortSelectOption[] = useMemo(
+    const yearOptions: SelectOption[] = useMemo(
         () => [
             { value: FILTER_ALL_VALUE, label: globalize.translate('All') },
             ...[...(filtersQuery.data?.Years ?? [])]
@@ -472,7 +467,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         [filtersQuery.data?.Years]
     );
 
-    const studioOptions: SortSelectOption[] = useMemo(
+    const studioOptions: SelectOption[] = useMemo(
         () => [
             { value: FILTER_ALL_VALUE, label: globalize.translate('All') },
             ...(studiosQuery.data?.Items ?? [])
@@ -485,7 +480,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
         [studiosQuery.data?.Items]
     );
 
-    const granularityOptions: SortSelectOption[] = useMemo(
+    const granularityOptions: SelectOption[] = useMemo(
         () => [
             { value: 'primary', label: globalize.translate('Series') },
             { value: 'episodes', label: globalize.translate('Episodes') }
@@ -505,27 +500,27 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
      */
     const filterControls = (
         <>
-            <SortSelect
+            <SelectField
                 label={globalize.translate('Sort')}
                 options={getSortOptions()}
                 value={queryState.sortBy}
                 onChange={onSortByChange}
             />
-            <SortSelect
+            <SelectField
                 label={globalize.translate('LabelSortOrder')}
                 options={getOrderOptions()}
                 value={queryState.sortOrder}
                 onChange={onSortOrderChange}
                 disabled={queryState.sortBy === ItemSortBy.Random}
             />
-            <SortSelect
+            <SelectField
                 label={globalize.translate('Genre')}
                 options={genreOptions}
                 value={queryState.genre ?? FILTER_ALL_VALUE}
                 onChange={onGenreChange}
                 disabled={filtersQuery.isPending}
             />
-            <SortSelect
+            <SelectField
                 label={globalize.translate('LabelYear')}
                 options={yearOptions}
                 value={
@@ -535,7 +530,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                 disabled={filtersQuery.isPending}
             />
             {/* Studios: a filter, not a destination (design §3.2). */}
-            <SortSelect
+            <SelectField
                 label={globalize.translate('LabelStudio')}
                 options={studioOptions}
                 value={queryState.studioIds?.[0] ?? FILTER_ALL_VALUE}
@@ -547,7 +542,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
              * so the control is *absent* there rather than disabled (`resolveGranularity`).
              */}
             {isTvshows && (
-                <SortSelect
+                <SelectField
                     label={globalize.translate('LabelGranularity')}
                     options={granularityOptions}
                     value={granularity}

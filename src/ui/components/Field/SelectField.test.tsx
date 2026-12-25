@@ -3,9 +3,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SortSelect, type SortSelectOption } from './SortSelect';
+import { SelectField, type SelectOption } from './SelectField';
 
-const OPTIONS: SortSelectOption[] = [
+const OPTIONS: SelectOption[] = [
     { value: 'name', label: 'Name' },
     { value: 'year', label: 'Release year' },
     { value: 'rating', label: 'Rating' }
@@ -38,11 +38,11 @@ afterEach(() => {
     container.remove();
 });
 
-describe('SortSelect', () => {
+describe('SelectField', () => {
     it('renders the label, options and slot attribute', () => {
         act(() => {
             root.render(
-                <SortSelect
+                <SelectField
                     label='Sort by'
                     options={OPTIONS}
                     value='name'
@@ -51,7 +51,7 @@ describe('SortSelect', () => {
             );
         });
 
-        const wrapper = container.querySelector('[data-rf-slot="sort-select"]');
+        const wrapper = container.querySelector('[data-rf-slot="field"]');
         expect(wrapper).not.toBeNull();
         expect(container.textContent).toContain('Sort by');
 
@@ -63,7 +63,7 @@ describe('SortSelect', () => {
     it('wires the label to the select via htmlFor/id', () => {
         act(() => {
             root.render(
-                <SortSelect
+                <SelectField
                     label='Sort by'
                     options={OPTIONS}
                     value='name'
@@ -82,7 +82,7 @@ describe('SortSelect', () => {
     it('reflects the controlled value', () => {
         act(() => {
             root.render(
-                <SortSelect
+                <SelectField
                     label='Sort by'
                     options={OPTIONS}
                     value='rating'
@@ -99,7 +99,7 @@ describe('SortSelect', () => {
         const onChange = vi.fn();
         act(() => {
             root.render(
-                <SortSelect
+                <SelectField
                     label='Sort by'
                     options={OPTIONS}
                     value='name'
@@ -119,7 +119,7 @@ describe('SortSelect', () => {
     it('disables the control when disabled is set', () => {
         act(() => {
             root.render(
-                <SortSelect
+                <SelectField
                     label='Sort by'
                     options={OPTIONS}
                     value='name'

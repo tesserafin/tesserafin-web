@@ -218,6 +218,25 @@ export const VOCABULARY = group('Presentation', {
         'They answer the pointer and a press as the other buttons do.'
     ),
 
+    field: group('Fields', {
+        style: choice(
+            'Style',
+            {
+                framed: 'Filled, with a hairline',
+                filled: 'Filled',
+                outlined: 'Outlined',
+                underlined: 'A line below',
+                glass: 'Frosted glass'
+            },
+            'What one writes in, the lists of choices and the search of the header.'
+        ),
+        shape: choice('Shape', CORNERS),
+        label: choice('Label', {
+            above: 'Above the field',
+            inside: 'In the field'
+        })
+    }),
+
     mediaCard: group(
         'Media cards',
         {

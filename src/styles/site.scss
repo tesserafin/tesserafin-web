@@ -92,13 +92,11 @@ body {
 }
 
 .fieldDescription {
-    padding-left: 0.15em;
+    margin-top: 0.4em;
+    font-size: var(--rf-typography-font-size-sm);
     font-weight: 400;
+    line-height: 1.45;
     white-space: normal !important;
-
-    + .fieldDescription {
-        margin-top: 0.3em;
-    }
 }
 
 .content-primary,

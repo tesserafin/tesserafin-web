@@ -3,6 +3,8 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
 import React, {
     useEffect,
     useId,
@@ -62,8 +64,6 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
     onSubmit,
     onClose
 }) => {
-    const nameId = useId();
-    const descriptionId = useId();
     const errorId = useId();
     const [name, setName] = useState(initialName);
     const [description, setDescription] = useState(initialDescription ?? '');
@@ -108,32 +108,40 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
             <DialogTitle>{title}</DialogTitle>
             <form onSubmit={handleSubmit} data-content-packs='form'>
                 <DialogContent>
-                    <label htmlFor={nameId}>
-                        {globalize.translate('LabelName')}
-                    </label>
-                    <input
-                        id={nameId}
-                        name='contentPackName'
-                        type='text'
-                        value={name}
-                        autoFocus
-                        // The one client-side rule, stated to assistive technology as well as
-                        // enforced in the submit handler.
-                        required
-                        aria-invalid={touched && isEmpty}
-                        aria-describedby={message ? errorId : undefined}
-                        onChange={(event) => setName(event.target.value)}
-                    />
-
-                    <label htmlFor={descriptionId}>
-                        {globalize.translate('LabelContentPackDescription')}
-                    </label>
-                    <textarea
-                        id={descriptionId}
-                        name='contentPackDescription'
-                        value={description}
-                        onChange={(event) => setDescription(event.target.value)}
-                    />
+                    <Stack spacing={2}>
+                        <TextField
+                            fullWidth
+                            autoFocus
+                            // The one client-side rule, stated to assistive technology as well as
+                            // enforced in the submit handler.
+                            required
+                            name='contentPackName'
+                            label={globalize.translate('LabelName')}
+                            value={name}
+                            error={touched && isEmpty}
+                            onChange={(event) => setName(event.target.value)}
+                            slotProps={{
+                                htmlInput: {
+                                    'aria-describedby': message
+                                        ? errorId
+                                        : undefined
+                                }
+                            }}
+                        />
+                        <TextField
+                            fullWidth
+                            multiline
+                            minRows={3}
+                            name='contentPackDescription'
+                            label={globalize.translate(
+                                'LabelContentPackDescription'
+                            )}
+                            value={description}
+                            onChange={(event) =>
+                                setDescription(event.target.value)
+                            }
+                        />
+                    </Stack>
 
                     {message && (
                         <p

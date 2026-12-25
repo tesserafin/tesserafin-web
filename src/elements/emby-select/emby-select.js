@@ -55,20 +55,6 @@ function getLabel(select) {
     return elem;
 }
 
-function onFocus() {
-    const label = getLabel(this);
-    if (label) {
-        label.classList.add('selectLabelFocused');
-    }
-}
-
-function onBlur() {
-    const label = getLabel(this);
-    if (label) {
-        label.classList.remove('selectLabelFocused');
-    }
-}
-
 function onMouseDown(e) {
     // e.button=0 for primary (left) mouse button click
     if (!e.button && !enableNativeMenu()) {
@@ -93,7 +79,7 @@ EmbySelectPrototype.createdCallback = function () {
         inputId++;
     }
 
-    this.classList.add('emby-select-withcolor');
+    this.dataset.rfSlot = 'field';
 
     if (layoutManager.tv) {
         this.classList.add('emby-select-focusscale');
@@ -101,9 +87,6 @@ EmbySelectPrototype.createdCallback = function () {
 
     this.addEventListener('mousedown', onMouseDown);
     this.addEventListener('keydown', onKeyDown);
-
-    this.addEventListener('focus', onFocus);
-    this.addEventListener('blur', onBlur);
 };
 
 EmbySelectPrototype.attachedCallback = function () {
@@ -115,16 +98,10 @@ EmbySelectPrototype.attachedCallback = function () {
 
     const label = this.ownerDocument.createElement('label');
     label.innerText = this.getAttribute('label') || '';
+    label.dataset.rfSlot = 'field-label';
     label.classList.add('selectLabel');
     label.htmlFor = this.id;
     this.parentNode?.insertBefore(label, this);
-
-    if (this.classList.contains('emby-select-withcolor')) {
-        this.parentNode?.insertAdjacentHTML(
-            'beforeend',
-            '<div class="selectArrowContainer"><div style="visibility:hidden;display:none;">0</div><span class="selectArrow material-icons keyboard_arrow_down" aria-hidden="true"></span></div>'
-        );
-    }
 };
 
 EmbySelectPrototype.setLabel = function (text) {

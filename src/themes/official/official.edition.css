@@ -160,6 +160,7 @@
     --rf-button-main-tone: var(--rf-color-text);
     --rf-button-main-on-tone: var(--rf-color-background);
     --rf-button-scale: 1.12;
+    --rf-field-label-color: var(--rf-color-text);
 }
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] h2 {
     font-family: "Newsreader", Georgia, serif;

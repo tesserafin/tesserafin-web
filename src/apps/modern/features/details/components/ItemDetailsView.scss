@@ -285,45 +285,18 @@
     }
 }
 
-/* Track selectors: a label / control pair per row. */
+/* Track selectors. */
 .rf-item-details__tracks {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 26rem);
-    align-items: center;
-    justify-content: start;
-    gap: var(--rf-spacing-xs, 4px) var(--rf-spacing-md, 16px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rf-spacing-sm, 8px);
     width: 100%;
-    max-width: 34rem;
+    max-width: 52rem;
 }
 
 .rf-item-details__track {
-    display: contents;
-
-    label {
-        color: var(--rf-color-text-muted, rgb(255 255 255 / 70%));
-        font-size: var(--rf-typography-font-size-sm, 0.875rem);
-    }
-
-    select {
-        width: 100%;
-        height: 2.25rem;
-        padding: 0 var(--rf-spacing-sm, 8px);
-        color: var(--rf-color-text, #fff);
-        background: var(--rf-color-surface-variant, rgb(255 255 255 / 8%));
-        border: 1px solid var(--rf-color-divider, rgb(255 255 255 / 12%));
-        border-radius: var(--rf-shape-radius-sm, 4px);
-        font-family: inherit;
-        font-size: var(--rf-typography-font-size-sm, 0.875rem);
-
-        &:disabled {
-            color: var(--rf-color-text-muted, rgb(255 255 255 / 70%));
-            cursor: not-allowed;
-        }
-    }
-}
-
-.rf-item-details__track[hidden] {
-    display: none;
+    flex: 0 1 16rem;
+    min-width: 0;
 }
 
 /* Body copy: tagline, overview, tags, links, person facts. */
@@ -459,9 +432,8 @@
 }
 
 /*
- * `page.itemDetails.controls: pill`: the same controls in the same order, arranged as a player's.
- * Play is large, and each track selector is a chip with its label as a
- * caption.
+ * `page.itemDetails.controls: pill`: the same controls in the same order, arranged as a player's,
+ * around a large Play.
  */
 .rf-item-details[data-rf-controls='pill'] {
     .rf-item-details__actions {
@@ -478,66 +450,6 @@
     .rf-item-details__user-data button {
         width: 2.75rem;
         height: 2.75rem;
-    }
-
-    .rf-item-details__tracks {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--rf-spacing-sm, 8px);
-        max-width: 48rem;
-    }
-
-    .rf-item-details__track {
-        position: relative;
-        display: flex;
-        flex: 0 1 15rem;
-        min-width: 0;
-        border-radius: 14px;
-        outline: 1px solid var(--rf-color-divider, rgb(255 255 255 / 12%));
-        outline-offset: -1px;
-
-        @include glass.rf-glass-surface;
-
-        &:has(select:focus-visible) {
-            @include focus.ring;
-        }
-
-        label {
-            position: absolute;
-            top: 7px;
-            left: 16px;
-            margin: 0;
-            font-size: var(--rf-typography-font-size-xs, 0.75rem);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            pointer-events: none;
-        }
-
-        select {
-            height: 3.25rem;
-            padding: 1.1rem 2.25rem 0 16px;
-            color: var(--rf-color-text, #fff);
-            background-color: transparent;
-            background-image:
-                linear-gradient(45deg, transparent 50%, currentcolor 50%),
-                linear-gradient(135deg, currentcolor 50%, transparent 50%);
-            background-position:
-                calc(100% - 20px) 58%,
-                calc(100% - 15px) 58%;
-            background-repeat: no-repeat;
-            background-size: 5px 5px;
-            border: 0;
-            border-radius: inherit;
-            font-size: var(--rf-typography-font-size-sm, 0.875rem);
-            text-overflow: ellipsis;
-            appearance: none;
-
-            --rf-focus-ring: none;
-        }
-    }
-
-    .rf-item-details__track[hidden] {
-        display: none;
     }
 }
 
@@ -594,7 +506,7 @@
 }
 
 @media (width <= 60rem) {
-    .rf-item-details[data-rf-controls='pill'] .rf-item-details__track {
+    .rf-item-details__track {
         flex: 1 1 calc(50% - var(--rf-spacing-sm, 8px));
     }
 }

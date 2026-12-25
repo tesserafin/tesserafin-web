@@ -21,7 +21,7 @@ import { FIRST_PAGE } from './pagination';
  * are unit-testable without React Router.
  */
 
-/** Sort fields exposed by the v1 `SortSelect` (mission scope: "SortName/DateCreated/CommunityRating/ProductionYear/Random au minimum"). */
+/** Sort fields exposed by the v1 `SelectField` (mission scope: "SortName/DateCreated/CommunityRating/ProductionYear/Random au minimum"). */
 export const SUPPORTED_SORT_BY: readonly ItemSortBy[] = [
     ItemSortBy.SortName,
     ItemSortBy.DateCreated,
@@ -35,7 +35,7 @@ export const SUPPORTED_SORT_ORDER: readonly SortOrder[] = [
     SortOrder.Descending
 ];
 
-/** Sentinel query-param value for "no filter" (genre/year `SortSelect`'s "All" option). */
+/** Sentinel query-param value for "no filter" (genre/year `SelectField`'s "All" option). */
 export const FILTER_ALL_VALUE = 'all';
 
 export const DEFAULT_SORT_BY = ItemSortBy.SortName;

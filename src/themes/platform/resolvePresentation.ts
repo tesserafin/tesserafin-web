@@ -25,6 +25,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         press: 'shrink'
     },
     iconButton: { shape: 'pill', fill: 'none' },
+    field: { style: 'framed', shape: 'rounded', label: 'above' },
     mediaCard: {
         shape: 'rectangle',
         imageAspect: 'poster',

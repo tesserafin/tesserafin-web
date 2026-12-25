@@ -177,8 +177,10 @@ export const MATERIAL_THEME = createTheme({
         // How a control answers a press is the theme's choice.
         MuiButtonBase: { defaultProps: { disableRipple: true } },
         MuiFormControl: { defaultProps: { variant: 'filled' } },
-        MuiFormHelperText: { styleOverrides: { root: { fontSize: '1rem' } } },
+        MuiFormHelperText: { defaultProps: { 'data-rf-slot': 'field-help' } },
         MuiIconButton: { defaultProps: { 'data-rf-slot': 'icon-button' } },
+        MuiInputBase: { defaultProps: { 'data-rf-slot': 'field' } },
+        MuiInputLabel: { defaultProps: { 'data-rf-slot': 'field-label' } },
         MuiListItemIcon: {
             styleOverrides: { root: { minWidth: LIST_ICON_WIDTH } }
         },

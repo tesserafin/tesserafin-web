@@ -29,6 +29,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "hover": "lift",
                 "press": "shrink"
             },
+            "field": {
+                "style": "framed",
+                "shape": "rounded",
+                "label": "above"
+            },
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -100,6 +105,11 @@ const THEMES: readonly ThemeSummary[] = [
             "iconButton": {
                 "shape": "square",
                 "fill": "none"
+            },
+            "field": {
+                "style": "underlined",
+                "shape": "square",
+                "label": "above"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -214,6 +224,11 @@ const THEMES: readonly ThemeSummary[] = [
             "iconButton": {
                 "shape": "pill",
                 "fill": "outline"
+            },
+            "field": {
+                "style": "outlined",
+                "shape": "square",
+                "label": "above"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -334,6 +349,11 @@ const THEMES: readonly ThemeSummary[] = [
             "iconButton": {
                 "shape": "soft",
                 "fill": "tonal"
+            },
+            "field": {
+                "style": "filled",
+                "shape": "soft",
+                "label": "above"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -458,6 +478,11 @@ const THEMES: readonly ThemeSummary[] = [
             "iconButton": {
                 "shape": "pill",
                 "fill": "glass"
+            },
+            "field": {
+                "style": "glass",
+                "shape": "soft",
+                "label": "inside"
             },
             "mediaCard": {
                 "imageAspect": "poster",
