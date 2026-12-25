@@ -4,7 +4,7 @@ import { MediaCard, MediaGrid } from 'ui';
 
 import type { ItemDetailsRecipe } from 'themes/platform/contract';
 
-import type { DetailItem } from '../adapters/itemDetailsApi';
+import { type DetailItem, scaledImageUrl } from '../adapters/itemDetailsApi';
 
 interface PeopleGridProps {
     people: DetailItem[];
@@ -12,6 +12,19 @@ interface PeopleGridProps {
     /** `presentation.page.itemDetails.people`. */
     layout?: ItemDetailsRecipe['people'];
 }
+
+/** An item names the picture of its people itself: there is nothing more to ask. */
+const portraitUrl = (person: DetailItem, serverId?: string) =>
+    person.Id && person.PrimaryImageTag
+        ? scaledImageUrl(
+              { ...person, ServerId: serverId },
+              {
+                  type: 'Primary',
+                  tag: person.PrimaryImageTag as string,
+                  maxWidth: 300
+              }
+          )
+        : undefined;
 
 /** Up to two initials, by code point — a portrait with no picture still names its person. */
 const initials = (name: string) =>
@@ -44,6 +57,7 @@ const PeopleGrid: FC<PeopleGridProps> = ({
                     key={person.Id ?? person.Name}
                     title={person.Name ?? ''}
                     subtitle={(person.Role as string) ?? undefined}
+                    imageUrl={portraitUrl(person, serverId)}
                     imageAspect={layout === 'portraits' ? 'square' : 'poster'}
                     placeholderIcon={
                         layout === 'portraits' ? (
