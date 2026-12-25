@@ -1,9 +1,31 @@
+const fs = require('fs');
 const path = require('path');
 const CopyPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const sass = require('sass');
 const { DefinePlugin, IgnorePlugin } = require('webpack');
 const packageJson = require('./package.json');
+
+let words;
+
+/**
+ * For `styles/icons.scss`: whether the code has this word, which may then be the name of an icon. Too
+ * many rather than one missing. Always in development, where a file may name another at any time.
+ */
+const isNamedInSource = ([name]) => {
+    if (process.env.NODE_ENV !== 'production') return sass.sassTrue;
+    words ??= new Set(
+        fs
+            .globSync('src/**/*.{js,jsx,ts,tsx,html}', { cwd: __dirname })
+            .flatMap((file) =>
+                fs
+                    .readFileSync(path.resolve(__dirname, file), 'utf8')
+                    .match(/\w+/g)
+            )
+    );
+    return words.has(name.assertString().text) ? sass.sassTrue : sass.sassFalse;
+};
 
 const Assets = [
     'libarchive.js/dist/worker-bundle.js',
@@ -367,7 +389,20 @@ const config = {
                                     }
                                 }
                             },
-                            'sass-loader'
+                            {
+                                loader: 'sass-loader',
+                                options: {
+                                    implementation: sass,
+                                    sassOptions: {
+                                        // Theirs to answer.
+                                        quietDeps: true,
+                                        functions: {
+                                            'is-named-in-source($name)':
+                                                isNamedInSource
+                                        }
+                                    }
+                                }
+                            }
                         ]
                     }
                 ]
