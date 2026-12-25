@@ -171,6 +171,7 @@ export const MATERIAL_THEME = createTheme({
         MuiAutocomplete: {
             defaultProps: { slotProps: { paper: { 'data-rf-slot': 'menu' } } }
         },
+        MuiAvatar: { defaultProps: { 'data-rf-slot': 'avatar' } },
         MuiBackdrop: { defaultProps: { 'data-rf-slot': 'veil' } },
         // How a control answers a press is the theme's choice.
         MuiButtonBase: { defaultProps: { disableRipple: true } },

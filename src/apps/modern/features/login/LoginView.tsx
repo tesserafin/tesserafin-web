@@ -274,6 +274,7 @@ export const LoginView: FC<LoginViewProps> = ({
                                     >
                                         <span
                                             className='rf-login__avatar'
+                                            data-rf-slot='avatar'
                                             aria-hidden='true'
                                             style={
                                                 user.imageUrl

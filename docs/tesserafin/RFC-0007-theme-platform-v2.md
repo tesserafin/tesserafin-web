@@ -341,7 +341,8 @@ takes, it is `loading`, from `presentation.loading`. With less motion, it fades 
 
 A number or a word about what it stands on is a `badge`, from `presentation.badge`; with
 `data-rf-tone` it says how serious it is. Whatever its colour, one cannot see through it: it may stand
-on a picture.
+on a picture. Somebody's picture is an `avatar`, and `avatar-button`, which opens one's own menu, has
+its outline (`presentation.avatar`).
 
 ### 7.2 The compiler boundary
 

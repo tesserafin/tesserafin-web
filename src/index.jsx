@@ -47,6 +47,7 @@ import './styles/site.scss';
 import './styles/flexstyles.scss';
 import './styles/scrollstyles.scss';
 import './styles/focus.scss';
+import './ui/components/Avatar/Avatar.scss';
 import './ui/components/Badge/Badge.scss';
 import './ui/components/Button/Button.scss';
 import './ui/components/Field/Field.scss';

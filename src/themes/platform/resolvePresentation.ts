@@ -53,6 +53,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         family: 'inherit',
         letters: 'normal'
     },
+    avatar: { shape: 'pill' },
     progress: { ends: 'round', fill: 'solid', head: 'none' },
     loading: { style: 'ring' },
     mediaCard: {

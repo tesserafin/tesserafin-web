@@ -55,6 +55,7 @@ const KEYFRAMES_PREFIX = 'rft-';
  */
 export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'alpha-picker',
+    'avatar',
     'avatar-button',
     'badge',
     'brand',

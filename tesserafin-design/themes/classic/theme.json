@@ -36,6 +36,7 @@
             "family": "inherit",
             "letters": "normal"
         },
+        "avatar": { "shape": "pill" },
         "progress": { "ends": "round", "fill": "solid", "head": "none" },
         "loading": { "style": "ring" },
         "slider": {

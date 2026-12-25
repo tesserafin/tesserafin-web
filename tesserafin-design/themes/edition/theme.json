@@ -37,6 +37,7 @@
             "family": "inherit",
             "letters": "smallCapitals"
         },
+        "avatar": { "shape": "square" },
         "progress": { "ends": "square", "fill": "solid", "head": "tick" },
         "loading": { "style": "line" },
         "slider": {

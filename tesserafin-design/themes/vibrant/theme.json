@@ -43,6 +43,7 @@
             "family": "inherit",
             "letters": "bold"
         },
+        "avatar": { "shape": "soft" },
         "progress": { "ends": "round", "fill": "stripes", "head": "none" },
         "loading": { "style": "parasol" },
         "slider": {

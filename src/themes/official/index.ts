@@ -46,6 +46,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "inherit",
                 "letters": "normal"
             },
+            "avatar": {
+                "shape": "pill"
+            },
             "progress": {
                 "ends": "round",
                 "fill": "solid",
@@ -169,6 +172,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "outline",
                 "family": "inherit",
                 "letters": "smallCapitals"
+            },
+            "avatar": {
+                "shape": "square"
             },
             "progress": {
                 "ends": "square",
@@ -342,6 +348,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "solid",
                 "family": "display",
                 "letters": "capitals"
+            },
+            "avatar": {
+                "shape": "pill"
             },
             "progress": {
                 "ends": "square",
@@ -519,6 +528,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "inherit",
                 "letters": "bold"
             },
+            "avatar": {
+                "shape": "soft"
+            },
             "progress": {
                 "ends": "round",
                 "fill": "stripes",
@@ -693,6 +705,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "tint",
                 "family": "inherit",
                 "letters": "normal"
+            },
+            "avatar": {
+                "shape": "soft"
             },
             "progress": {
                 "ends": "round",

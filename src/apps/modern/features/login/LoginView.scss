@@ -92,7 +92,6 @@
     justify-content: center;
     width: 100%;
     aspect-ratio: 1;
-    border-radius: var(--rf-shape-radius-md, 8px);
     background-color: var(--rf-color-surface-variant, #303030);
     background-size: cover;
     background-position: center;
@@ -107,13 +106,18 @@
     white-space: nowrap;
 }
 
+/* A card is a wall of its own, whatever a picture looks like elsewhere. */
+.rf-login__users[data-rf-login-users='cards'] {
+    --rf-avatar-radius: var(--rf-shape-radius-md);
+    --rf-avatar-corner: round;
+}
+
 .rf-login__users[data-rf-login-users='avatars'] {
     .rf-login__user {
         width: 7rem;
     }
 
     .rf-login__avatar {
-        border-radius: 50%;
         font-size: 2rem;
     }
 }
@@ -132,7 +136,6 @@
     .rf-login__avatar {
         flex: 0 0 3rem;
         width: 3rem;
-        border-radius: 50%;
         font-size: 1.25rem;
     }
 

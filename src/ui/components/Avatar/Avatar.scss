@@ -1,0 +1,20 @@
+@use '../../styles/corners';
+
+/*
+ * Somebody's picture, or their first letter (`avatar`), and the button that opens one's own menu
+ * (`avatar-button`), which has its outline. A theme chooses with `presentation.avatar`, or sets:
+ *
+ *   --rf-avatar-radius, --rf-avatar-corner   its shape
+ *   --rf-avatar-edge, --rf-avatar-shadow     a border, a shadow
+ */
+@include corners.choices(avatar, 0.5em);
+
+[data-rf-slot='avatar'],
+[data-rf-slot='avatar-button'] {
+    @include corners.corners(avatar, 0.5em);
+}
+
+[data-rf-slot='avatar'] {
+    border: var(--rf-avatar-edge, 0);
+    box-shadow: var(--rf-avatar-shadow, none);
+}
