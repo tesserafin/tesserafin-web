@@ -160,9 +160,9 @@
             "type": "object",
             "description": "Ambient backdrop treatment: CSS filter factors where 1 leaves the artwork unchanged.",
             "additionalProperties": false,
-            "required": ["ambientBrightness", "ambientSaturation"],
+            "required": ["ambientStrength", "ambientSaturation"],
             "properties": {
-                "ambientBrightness": { "$ref": "#/$defs/ratio" },
+                "ambientStrength": { "$ref": "#/$defs/ratio" },
                 "ambientSaturation": {
                     "type": "number",
                     "minimum": 0,

@@ -476,7 +476,7 @@
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
-                        "ambientBrightness": {
+                        "ambientStrength": {
                             "$ref": "#/$defs/ratio"
                         },
                         "ambientSaturation": {

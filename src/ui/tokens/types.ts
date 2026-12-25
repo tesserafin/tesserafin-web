@@ -133,7 +133,7 @@ export interface TesserafinSizeTokens {
 
 /** CSS filter factors applied to the ambient backdrop; 1 leaves the artwork unchanged. */
 export interface TesserafinEffectTokens {
-    ambientBrightness: number;
+    ambientStrength: number;
     ambientSaturation: number;
 }
 

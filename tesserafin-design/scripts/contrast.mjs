@@ -234,3 +234,21 @@ export function measurePalette(colorGroup) {
         };
     });
 }
+
+/**
+ * The page's text over an artwork that shows through the page's background (`effect.ambientStrength`),
+ * at its worst: an artwork entirely white, or entirely black.
+ */
+export function contrastOverArtwork(colorGroup, foreground, strength) {
+    const page = parseColor(colorGroup.background);
+    const text = parseColor(colorGroup[foreground]);
+    return Math.min(
+        ...[0, 255].map((level) => {
+            const behind = compositeOver(
+                [level, level, level, strength],
+                compositeOver(page, [255, 255, 255, 1])
+            );
+            return contrastRatio(compositeOver(text, behind), behind);
+        })
+    );
+}

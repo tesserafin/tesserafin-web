@@ -63,7 +63,7 @@ describe('the new token groups', () => {
             'focus.width': 'positiveLength',
             'size.shelfItemWidth': 'length',
             'size.heroViewportHeight': 'viewportPercent',
-            'effect.ambientBrightness': 'fraction',
+            'effect.ambientStrength': 'fraction',
             'effect.ambientSaturation': 'factor'
         });
     });
