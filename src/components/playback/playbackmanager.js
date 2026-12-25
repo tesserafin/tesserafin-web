@@ -691,15 +691,15 @@ export class PlaybackManager {
                 ? player.tryPair(targetInfo)
                 : Promise.resolve();
 
-            Events.trigger(self, 'pairing');
+            loading.show();
 
             promise.then(
                 function () {
-                    Events.trigger(self, 'paired');
+                    loading.hide();
                     setCurrentPlayerInternal(player, targetInfo);
                 },
                 function () {
-                    Events.trigger(self, 'pairerror');
+                    loading.hide();
                     if (currentPairingId === targetInfo.id) {
                         currentPairingId = null;
                     }

@@ -34,7 +34,6 @@ import './elements/emby-button/paper-icon-button-light';
 // Import auto-running components
 // NOTE: This is an anti-pattern
 import './components/playback/displayMirrorManager';
-import './components/playback/playerSelectionMenu';
 import './components/themeMediaPlayer';
 import './scripts/mouseManager';
 import './scripts/screensavermanager';
@@ -168,7 +167,6 @@ function loadPlatformFeatures() {
     }
 
     if (appHost.supports(AppFeature.RemoteControl)) {
-        import('./components/playback/playerSelectionMenu');
         import('./components/playback/remotecontrolautoplay');
     }
 
