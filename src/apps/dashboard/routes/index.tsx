@@ -76,7 +76,7 @@ export const Component = () => {
         <Page
             id='dashboardPage'
             title={globalize.translate('TabDashboard')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <ConfirmDialog
                 open={isRestartConfirmDialogOpen}

@@ -93,11 +93,7 @@ export const Component = () => {
     }, [log, scrollToBottom, wasAtBottom]);
 
     return (
-        <Page
-            id='logPage'
-            title={fileName}
-            className='mainAnimatedPage type-interior'
-        >
+        <Page id='logPage' title={fileName} className='type-interior'>
             <Toast
                 open={isCopiedToastOpen}
                 onClose={handleToastClose}

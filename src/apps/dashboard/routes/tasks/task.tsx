@@ -156,7 +156,7 @@ const TaskPage = () => {
         <Page
             id='scheduledTaskPage'
             title={task.Name}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <ConfirmDialog
                 open={isRemoveConfirmOpen}

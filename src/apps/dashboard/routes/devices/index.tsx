@@ -274,7 +274,7 @@ const DevicesPage = () => {
         <TablePage
             id='devicesPage'
             title={globalize.translate('HeaderDevices')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
             table={mrTable}
             isError={isDevicesError || isUsersError}
             errorMessage={globalize.translate('DevicesLoadError')}

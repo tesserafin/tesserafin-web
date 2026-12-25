@@ -3,7 +3,6 @@ import { debug } from 'utils/debug';
 import { importModule } from '@uupaa/dynamic-import-polyfill';
 // Used below for $(view).appendTo(...) - no longer implicitly loaded via lib/legacy.
 import 'jquery';
-import './viewManager/viewContainer.scss';
 
 const getMainAnimatedPages = () => {
     return document.querySelector('.mainAnimatedPages');
@@ -34,8 +33,6 @@ export function loadView(options) {
             view = document.createElement('div');
             view.innerHTML = newView;
         }
-
-        view.classList.add('mainAnimatedPage');
 
         const mainAnimatedPages = getMainAnimatedPages();
 

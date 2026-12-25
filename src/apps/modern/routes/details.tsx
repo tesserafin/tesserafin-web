@@ -20,10 +20,7 @@ const Details = () => {
     const [searchParams] = useSearchParams();
 
     return (
-        <Page
-            id='itemDetailPage'
-            className='mainAnimatedPage libraryPage itemDetailPage'
-        >
+        <Page id='itemDetailPage' className='libraryPage itemDetailPage'>
             <ItemDetailsPage searchParams={searchParams} />
         </Page>
     );

@@ -44,9 +44,7 @@ const LibraryPage: FC<LibraryPageProps> = ({ type }) => {
     return (
         <Page
             id={PAGE_IDS[type]}
-            className={
-                'mainAnimatedPage libraryPage pageWithAbsoluteTabs withTabs'
-            }
+            className={'libraryPage pageWithAbsoluteTabs withTabs'}
             backDropType={PAGE_BACKDROPS[type]}
         >
             <PageTabContent

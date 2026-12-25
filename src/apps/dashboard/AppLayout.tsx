@@ -107,8 +107,12 @@ export const Component: FC = () => {
                     component='main'
                     sx={{
                         position: 'relative',
+                        boxSizing: 'border-box',
                         width: '100%',
-                        flexGrow: 1
+                        flexGrow: 1,
+                        paddingInlineStart: {
+                            md: isDrawerAvailable ? `${DRAWER_WIDTH}px` : 0
+                        }
                     }}
                 >
                     <AppBody>

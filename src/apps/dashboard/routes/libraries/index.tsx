@@ -62,7 +62,7 @@ export const Component = () => {
         <Page
             id='mediaLibraryPage'
             title={globalize.translate('HeaderLibraries')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isVirtualFoldersError ? (

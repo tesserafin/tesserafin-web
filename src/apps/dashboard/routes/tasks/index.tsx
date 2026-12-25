@@ -24,7 +24,7 @@ export const Component = () => {
         <Page
             id='scheduledTasksPage'
             title={globalize.translate('TabScheduledTasks')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 <Box className='readOnlyContent'>

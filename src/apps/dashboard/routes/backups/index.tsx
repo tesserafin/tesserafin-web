@@ -162,7 +162,7 @@ export const Component = () => {
         <Page
             id='backupsPage'
             title={globalize.translate('HeaderBackups')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <BackupProgressDialog open={backupInProgress} />
             <RestoreProgressDialog open={restoreInProgress} />

@@ -212,7 +212,7 @@ const LibraryView: FC = () => {
 
     if (infoQuery.isPending) {
         return (
-            <Page id='libraryPage' className='mainAnimatedPage libraryPage'>
+            <Page id='libraryPage' className='libraryPage'>
                 <div className='rf-library-view'>
                     <LoadingState
                         variant='block'
@@ -230,7 +230,7 @@ const LibraryView: FC = () => {
         const failure = classifyLibraryFailure(infoQuery.error);
 
         return (
-            <Page id='libraryPage' className='mainAnimatedPage libraryPage'>
+            <Page id='libraryPage' className='libraryPage'>
                 <div className='rf-library-view'>
                     {failure === 'not-found' && (
                         <EmptyState
@@ -275,7 +275,7 @@ const LibraryView: FC = () => {
     return (
         <Page
             id='libraryPage'
-            className='mainAnimatedPage libraryPage'
+            className='libraryPage'
             title={libraryName}
             backDropType={[primaryItemType]}
         >

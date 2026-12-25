@@ -86,7 +86,7 @@ export const Component = () => {
         <Page
             id='metadataImagesConfigurationPage'
             title={globalize.translate('LabelMetadata')}
-            className='type-interior mainAnimatedPage'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isConfigError || isCulturesError || isCountriesError ? (

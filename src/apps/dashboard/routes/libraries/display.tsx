@@ -103,7 +103,7 @@ export const Component = () => {
         <Page
             id='libraryDisplayPage'
             title={globalize.translate('Display')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isConfigError || isNamedConfigError ? (

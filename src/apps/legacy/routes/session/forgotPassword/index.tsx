@@ -91,7 +91,7 @@ export const ForgotPasswordPage = () => {
     return (
         <Page
             id='forgotPasswordPage'
-            className='standalonePage forgotPasswordPage mainAnimatedPage'
+            className='standalonePage forgotPasswordPage'
             shouldAutoFocus
         >
             <div className='padded-left padded-right padded-bottom-page'>

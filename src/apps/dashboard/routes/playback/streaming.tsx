@@ -64,7 +64,7 @@ export const Component = () => {
         <Page
             id='streamingSettingsPage'
             title={globalize.translate('TabStreaming')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 <Form method='POST'>

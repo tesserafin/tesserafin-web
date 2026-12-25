@@ -59,7 +59,7 @@ export const Component = () => {
         <Page
             id='metadataProvidersPage'
             title={globalize.translate('HeaderMetadataProviders')}
-            className='type-interior mainAnimatedPage'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isError ? (

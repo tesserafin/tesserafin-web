@@ -17,7 +17,7 @@ const ContentPacks: FC = () => {
     return (
         <Page
             id='contentPacksPage'
-            className='mainAnimatedPage libraryPage'
+            className='libraryPage'
             title={globalize.translate('ContentPacks')}
         >
             {packId ? <ContentPackBrowse /> : <ContentPackMosaic />}

@@ -24,7 +24,7 @@ const PersonalPage: FC<PropsWithChildren<PersonalPageProps>> = ({
     const name = globalize.translate(title);
 
     return (
-        <Page id={id} title={name} className='mainAnimatedPage libraryPage'>
+        <Page id={id} title={name} className='libraryPage'>
             <div
                 ref={returnRoot}
                 className='rf-library-view'

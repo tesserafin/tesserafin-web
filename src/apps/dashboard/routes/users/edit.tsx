@@ -32,11 +32,7 @@ export const Component = () => {
     if (isPending) return <Loading />;
 
     return (
-        <Page
-            id='usersEditPage'
-            title={user?.Name}
-            className='mainAnimatedPage type-interior'
-        >
+        <Page id='usersEditPage' title={user?.Name} className='type-interior'>
             <Box className='content-primary'>
                 {isError ? (
                     <Alert severity='error' sx={{ marginBottom: 2 }}>

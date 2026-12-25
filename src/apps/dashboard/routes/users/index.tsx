@@ -184,7 +184,7 @@ const UserProfiles = () => {
     return (
         <Page
             id='userProfilesPage'
-            className='mainAnimatedPage type-interior userProfilesPage fullWidthContent'
+            className='type-interior userProfilesPage fullWidthContent'
             title={globalize.translate('HeaderUsers')}
         >
             <Toast

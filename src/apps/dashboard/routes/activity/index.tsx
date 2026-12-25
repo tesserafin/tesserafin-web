@@ -325,7 +325,7 @@ const ActivityPage = () => {
         <TablePage
             id='serverActivityPage'
             title={globalize.translate('HeaderActivity')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
             table={table}
             isError={isUsersError || isLogEntriesError}
             errorMessage={globalize.translate('ActivitiesLoadError')}

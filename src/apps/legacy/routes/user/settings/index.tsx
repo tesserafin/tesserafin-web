@@ -54,7 +54,7 @@ const UserSettingsPage: FC = () => {
     return (
         <Page
             id='myPreferencesMenuPage'
-            className='libraryPage userPreferencesPage noSecondaryNavPage mainAnimatedPage'
+            className='libraryPage userPreferencesPage noSecondaryNavPage'
             title={globalize.translate('Settings')}
             shouldAutoFocus
         >

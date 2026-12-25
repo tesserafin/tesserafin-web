@@ -116,7 +116,7 @@ export const QuickConnectPage = () => {
         <Page
             id='quickConnectPreferencesPage'
             title={globalize.translate('QuickConnect')}
-            className='mainAnimatedPage libraryPage userPreferencesPage noSecondaryNavPage'
+            className='libraryPage userPreferencesPage noSecondaryNavPage'
         >
             <div className='rf-login'>
                 <div className='rf-login__content rf-qc-approve'>

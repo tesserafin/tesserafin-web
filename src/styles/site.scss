@@ -78,10 +78,6 @@ body {
     user-select: none;
 }
 
-.mainAnimatedPage {
-    contain: style size !important;
-}
-
 .pageContainer {
     overflow-x: visible !important;
 }
@@ -105,6 +101,29 @@ body {
     /* provides room for the music controls */
     padding-bottom: 5em !important;
     padding-bottom: calc(env(safe-area-inset-bottom) + 5em) !important;
+}
+
+/* A page is as high as what it holds, and never less than the room it is given. */
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+.skinBody {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-width: 0;
+
+    &:empty {
+        display: none;
+    }
+
+    > .page {
+        position: relative;
+        flex: 1 0 auto;
+        min-width: 0;
+    }
 }
 
 .infoBanner {

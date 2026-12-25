@@ -224,7 +224,7 @@ const UserProfile: FunctionComponent = () => {
         <Page
             id='userProfilePage'
             title={user.Name}
-            className='mainAnimatedPage libraryPage userPreferencesPage userPasswordPage noSecondaryNavPage'
+            className='libraryPage userPreferencesPage userPasswordPage noSecondaryNavPage'
         >
             <div
                 ref={element}

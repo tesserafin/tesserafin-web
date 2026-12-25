@@ -41,7 +41,7 @@ const FallbackRoute = () => {
         <Page
             id='fallbackPage'
             title={globalize.translate('HeaderPageNotFound')}
-            className='mainAnimatedPage libraryPage'
+            className='libraryPage'
             shouldAutoFocus
         >
             <div className='padded-left padded-right'>

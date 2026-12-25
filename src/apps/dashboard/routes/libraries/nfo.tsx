@@ -92,7 +92,7 @@ export const Component = () => {
         <Page
             id='metadataNfoPage'
             title={globalize.translate('TabNfoSettings')}
-            className='type-interior mainAnimatedPage'
+            className='type-interior'
         >
             <SimpleAlert
                 open={isAlertOpen}

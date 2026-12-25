@@ -75,9 +75,7 @@ export const Component = () => {
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
-                    ...(header.anchor === 'fixed'
-                        ? { height: '100%' }
-                        : { minHeight: '100%' })
+                    minHeight: '100%'
                 }}
             >
                 <StrictMode>
@@ -109,7 +107,7 @@ export const Component = () => {
                     )}
                 </StrictMode>
 
-                <Box sx={{ display: 'flex', flexGrow: 1, minHeight: 0 }}>
+                <Box sx={{ display: 'flex', flexGrow: 1 }}>
                     {sideNav && (
                         <AppSideNav
                             offsetTop={

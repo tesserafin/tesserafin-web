@@ -172,7 +172,7 @@ export const Component = () => {
         <Page
             id='networkingPage'
             title={globalize.translate('TabNetworking')}
-            className='type-interior mainAnimatedPage'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isError ? (
