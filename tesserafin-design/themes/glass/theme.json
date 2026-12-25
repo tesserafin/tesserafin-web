@@ -64,6 +64,7 @@
             "family": "inherit",
             "letters": "normal"
         },
+        "avatar": { "shape": "soft" },
         "progress": { "ends": "round", "fill": "glow", "head": "none" },
         "loading": { "style": "dots" },
         "slider": {

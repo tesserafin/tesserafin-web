@@ -42,6 +42,7 @@
             "family": "display",
             "letters": "capitals"
         },
+        "avatar": { "shape": "pill" },
         "progress": { "ends": "square", "fill": "segments", "head": "none" },
         "loading": { "style": "leader" },
         "slider": {

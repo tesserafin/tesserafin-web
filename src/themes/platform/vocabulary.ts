@@ -318,6 +318,10 @@ export const VOCABULARY = group('Presentation', {
         'What is left to watch, how many there are, how serious it is.'
     ),
 
+    avatar: group('Pictures of people', {
+        shape: choice('Shape', { ...CORNERS, pill: 'Round' })
+    }),
+
     progress: group(
         'Progress bars',
         {
