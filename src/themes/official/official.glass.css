@@ -156,3 +156,10 @@
         --rf-color-osd-background: rgba(8, 8, 8, 0.85);
     }
 }
+
+:root[data-rf-theme="official.glass"]:not([data-rf-protected]) {
+    --rf-slider-thumb: 1.3em;
+    --rf-slider-thumb-color: #fff;
+    --rf-slider-thumb-scale: 0.86;
+    --rf-slider-thumb-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+}

@@ -1,4 +1,5 @@
 import React, {
+    type CSSProperties,
     type FC,
     type KeyboardEvent,
     useEffect,
@@ -341,7 +342,13 @@ export const OffsetPanel: FC = () => {
             <input
                 ref={sliderRef}
                 type='range'
-                className='rf-subtitle-offset__slider'
+                data-rf-slot='slider'
+                style={
+                    {
+                        '--rf-slider-at':
+                            (offset - OFFSET_MIN) / (OFFSET_MAX - OFFSET_MIN)
+                    } as CSSProperties
+                }
                 min={OFFSET_MIN}
                 max={OFFSET_MAX}
                 step={OFFSET_STEP}

@@ -16,6 +16,7 @@ import vibrantTokens from '../../../tesserafin-design/themes/vibrant/tokens.json
 import vibrantCss from '../../../tesserafin-design/themes/vibrant/theme.css?raw';
 import glassManifest from '../../../tesserafin-design/themes/glass/theme.json';
 import glassTokens from '../../../tesserafin-design/themes/glass/tokens.json';
+import glassCss from '../../../tesserafin-design/themes/glass/theme.css?raw';
 import classicFile0 from '../../../tesserafin-design/themes/classic/fonts/figtree-400-latin.woff2';
 import classicFile1 from '../../../tesserafin-design/themes/classic/fonts/figtree-400-latin-ext.woff2';
 import classicFile2 from '../../../tesserafin-design/themes/classic/fonts/figtree-500-latin.woff2';
@@ -110,7 +111,7 @@ const SOURCES: readonly OfficialSource[] = [
     {
         manifest: glassManifest as ThemeManifest,
         tokens: glassTokens as TesserafinTokens,
-        css: '',
+        css: glassCss,
         files: {}
     }
 ];

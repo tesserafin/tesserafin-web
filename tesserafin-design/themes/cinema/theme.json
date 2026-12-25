@@ -35,6 +35,12 @@
             "mark": "check",
             "switch": "thin"
         },
+        "slider": {
+            "track": "medium",
+            "ends": "square",
+            "thumb": "bar",
+            "fill": "notches"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

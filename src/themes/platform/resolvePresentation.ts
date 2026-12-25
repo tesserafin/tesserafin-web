@@ -32,6 +32,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         mark: 'check',
         switch: 'round'
     },
+    slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
     mediaCard: {
         shape: 'rectangle',
         imageAspect: 'poster',

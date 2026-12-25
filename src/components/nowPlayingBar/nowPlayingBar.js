@@ -59,7 +59,7 @@ function getNowPlayingBarHtml() {
     html +=
         '<div class="nowPlayingBarPositionContainer sliderContainer" dir="ltr">';
     html +=
-        '<input type="range" is="emby-slider" pin step=".01" min="0" max="100" value="0" class="slider-medium-thumb nowPlayingBarPositionSlider" data-slider-keep-progress="true"/>';
+        '<input type="range" is="emby-slider" pin step=".01" min="0" max="100" value="0" class="nowPlayingBarPositionSlider" data-slider-keep-progress="true"/>';
     html += '</div>';
 
     html += '<div class="nowPlayingBarInfoContainer">';
@@ -89,7 +89,7 @@ function getNowPlayingBarHtml() {
     html +=
         '<div class="sliderContainer nowPlayingBarVolumeSliderContainer hide" style="width:9em;vertical-align:middle;display:inline-flex;">';
     html +=
-        '<input type="range" is="emby-slider" pin step="1" min="0" max="100" value="0" class="slider-medium-thumb nowPlayingBarVolumeSlider"/>';
+        '<input type="range" is="emby-slider" pin step="1" min="0" max="100" value="0" class="nowPlayingBarVolumeSlider"/>';
     html += '</div>';
 
     html += `<button is="paper-icon-button-light" class="btnAirPlay mediaButton" title="${globalize.translate('AirPlay')}"><span class="material-icons airplay" aria-hidden="true"></span></button>`;

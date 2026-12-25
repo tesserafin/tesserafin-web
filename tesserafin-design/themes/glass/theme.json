@@ -58,6 +58,12 @@
             "mark": "check",
             "switch": "filled"
         },
+        "slider": {
+            "track": "tube",
+            "ends": "round",
+            "thumb": "round",
+            "fill": "solid"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "overlay",

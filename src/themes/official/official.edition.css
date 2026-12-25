@@ -161,6 +161,7 @@
     --rf-button-main-on-tone: var(--rf-color-background);
     --rf-button-scale: 1.12;
     --rf-field-label-color: var(--rf-color-text);
+    --rf-slider-track: 1px;
     --rf-toggle-edge-width: 1px;
     --rf-toggle-tone: transparent;
     --rf-toggle-ink: var(--rf-color-primary);
