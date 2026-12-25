@@ -303,6 +303,39 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    nowPlaying: group(
+        'What is playing',
+        {
+            place: choice(
+                'It stands',
+                {
+                    bar: 'Along the bottom of the window',
+                    island: 'On an island above the page',
+                    corner: 'In the corner, as a card'
+                },
+                'On a phone, a card in the corner is an island.'
+            ),
+            material: choice('Material', {
+                surface: 'That of the raised surfaces',
+                glass: 'Frosted glass',
+                tone: 'The main colour',
+                artwork: 'The artwork, out of focus'
+            }),
+            progress: choice('Where the track is', {
+                edge: 'On its upper edge',
+                foot: 'On its lower edge',
+                row: 'On a line of its own, with the times'
+            }),
+            artwork: choice('The artwork', {
+                cover: 'As it is',
+                bleed: 'As high as the bar',
+                disc: 'A record that turns',
+                none: 'Not shown'
+            })
+        },
+        'The music that goes on while one looks for something else.'
+    ),
+
     badge: group(
         'Badges',
         {

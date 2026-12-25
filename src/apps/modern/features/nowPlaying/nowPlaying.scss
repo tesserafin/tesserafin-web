@@ -1,0 +1,400 @@
+/*
+ * What is playing, under every page: `data-rf-slot="now-playing"`. A theme chooses with
+ * `presentation.nowPlaying`, or sets:
+ *
+ *   --rf-now-playing-tone, --rf-now-playing-ink   its colour, and that of what is on it
+ *   --rf-now-playing-radius, --rf-now-playing-edge, --rf-now-playing-shadow
+ *   --rf-now-playing-artwork-{size,radius}
+ *   --rf-now-playing-gap                          around an island, or a card
+ *
+ * The room it takes is `--rf-now-playing-room`, for what stands at the bottom of a page.
+ */
+:where([data-rf-now-playing-material='glass']) {
+    --rf-now-playing-fill: 62%;
+    --rf-now-playing-blur: blur(24px) saturate(1.4);
+}
+
+:where([data-rf-now-playing-material='tone']) {
+    --rf-now-playing-tone: var(--rf-color-primary);
+    --rf-now-playing-ink: var(--rf-color-on-primary);
+}
+
+:where([data-rf-now-playing-place='island'], [data-rf-now-playing-place='corner']) {
+    --rf-now-playing-gap: 0.75rem;
+    --rf-now-playing-radius: var(--rf-shape-radius-lg);
+    --rf-now-playing-shadow: var(--rf-elevation-level3);
+}
+
+:root:has(.rf-now-playing:not([data-rf-away])) {
+    --rf-now-playing-room: calc(var(--rf-now-playing-height, 4.5rem) + var(--rf-now-playing-gap, 0px));
+}
+
+:where([data-rf-now-playing-progress='row']):has(.rf-now-playing) {
+    --rf-now-playing-height: 5.25rem;
+}
+
+.rf-now-playing {
+    --_gap: calc(var(--rf-now-playing-gap, 0px));
+    --_tone: var(--rf-now-playing-tone, var(--rf-color-surface-raised));
+    --_artwork: var(--rf-now-playing-artwork-size, 3.25rem);
+
+    position: fixed;
+    inset: auto var(--_gap) calc(var(--rf-dock-height, 0px) + var(--_gap));
+
+    /* Over the page, under the drawers and the menus. */
+    z-index: 1100;
+    container-type: inline-size;
+    isolation: isolate;
+    transition:
+        translate var(--rf-motion-duration-slow) var(--rf-motion-easing-decelerate),
+        visibility var(--rf-motion-duration-slow);
+    color: var(--rf-now-playing-ink, var(--rf-color-text));
+    background: color-mix(in srgb, var(--_tone) var(--rf-now-playing-fill, 100%), transparent);
+    border: var(--rf-now-playing-edge, 0);
+    border-radius: var(--rf-now-playing-radius, 0);
+    box-shadow: var(--rf-now-playing-shadow, var(--rf-elevation-level2));
+    backdrop-filter: var(--rf-now-playing-blur, none);
+
+    /* Keeps playing while pages change above it: see `components/router/pageTransition.scss`. */
+    view-transition-name: rf-now-playing;
+
+    @media (prefers-reduced-transparency: reduce) {
+        background: var(--_tone);
+        backdrop-filter: none;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+        background: var(--_tone);
+    }
+
+    /* On its own colour, the main one would not be seen. */
+    :where([data-rf-now-playing-material='tone']) & {
+        --rf-slider-tone: currentcolor;
+        --rf-button-main-tone: var(--rf-color-on-primary);
+        --rf-button-main-on-tone: var(--rf-color-primary);
+    }
+
+    @starting-style {
+        translate: 0 calc(100% + 2 * var(--_gap));
+    }
+
+    &[data-rf-away] {
+        translate: 0 calc(100% + 2 * var(--_gap));
+        visibility: hidden;
+        view-transition-name: none;
+    }
+
+    [data-rf-reduced-motion] & {
+        transition: none;
+    }
+}
+
+.rf-now-playing__inside {
+    display: grid;
+    grid-template: 'item controls extras' 1fr / minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0 1rem;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--rf-now-playing-height, 4.5rem);
+    padding-block: 0.4rem;
+    padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+}
+
+/* All of the bar that is not a control opens the queue. */
+.rf-now-playing__item {
+    display: flex;
+    grid-area: item;
+    gap: 0.85rem;
+    align-items: center;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        border-radius: inherit;
+    }
+}
+
+.rf-now-playing__words {
+    display: grid;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.rf-now-playing__title,
+.rf-now-playing__subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rf-now-playing__title {
+    font-weight: var(--rf-typography-font-weight-bold, 600);
+}
+
+.rf-now-playing__subtitle {
+    font-size: var(--rf-typography-font-size-sm);
+    opacity: 0.78;
+}
+
+.rf-now-playing__artwork {
+    flex: none;
+    width: var(--_artwork);
+    height: var(--_artwork);
+    object-fit: cover;
+    border-radius: var(--rf-now-playing-artwork-radius, var(--rf-shape-radius-sm));
+
+    :where([data-rf-now-playing-artwork='none']) & {
+        display: none;
+    }
+
+    :where([data-rf-now-playing-artwork='bleed']) & {
+        align-self: stretch;
+        width: var(--rf-now-playing-height, 4.5rem);
+        height: auto;
+        min-height: var(--rf-now-playing-height, 4.5rem);
+        margin-block: -0.4rem;
+        margin-inline-start: -0.75rem;
+        border-radius: 0;
+    }
+
+    /* The hole and the groove of a record. */
+    :where([data-rf-now-playing-artwork='disc']) & {
+        border-radius: 50%;
+        mask: radial-gradient(circle, transparent 0 9%, #000 calc(9% + 1px));
+        animation: rf-now-playing-turn 8s linear infinite;
+    }
+
+    :where([data-rf-paused]) & {
+        animation-play-state: paused;
+    }
+
+    [data-rf-reduced-motion] & {
+        animation: none !important;
+    }
+}
+
+@keyframes rf-now-playing-turn {
+    to {
+        rotate: 1turn;
+    }
+}
+
+.rf-now-playing__controls,
+.rf-now-playing__extras {
+    z-index: 1;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+
+    /* Between the controls, one still opens the queue. */
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+
+    [aria-pressed='true'] {
+        color: var(--rf-slider-tone, var(--rf-color-primary));
+    }
+
+    [data-rf-slot='icon-button'] {
+        flex: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+    }
+}
+
+.rf-now-playing__controls {
+    grid-area: controls;
+    justify-content: center;
+}
+
+.rf-now-playing__extras {
+    grid-area: extras;
+    justify-content: end;
+}
+
+input.rf-now-playing__volume {
+    width: 6.5rem;
+    margin-inline: 0.25rem 0.75rem;
+}
+
+.rf-now-playing__progress {
+    position: absolute;
+    inset-inline: var(--rf-now-playing-radius, 0);
+    top: 0;
+    z-index: 1;
+    translate: 0 -50%;
+
+    :where([data-rf-now-playing-progress='foot']) & {
+        top: auto;
+        bottom: 0;
+        translate: 0 50%;
+    }
+
+    /* The edge of the bar, not a line of its own. */
+    :root:not([data-rf-now-playing-progress='row']) & [data-rf-slot='slider'] {
+        --_track: min(0.35em, var(--rf-slider-track, 0.2em));
+    }
+}
+
+.rf-now-playing__time {
+    display: none;
+    min-width: 3.2em;
+    font-size: var(--rf-typography-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    opacity: 0.78;
+}
+
+/* Where one would let go. */
+.rf-now-playing__held {
+    position: absolute;
+    bottom: calc(100% + 0.35rem);
+    inset-inline-start: clamp(1.5rem, calc(var(--rf-slider-at) * 100%), 100% - 1.5rem);
+    padding: 0.2em 0.6em;
+    color: var(--rf-color-text);
+    font-size: var(--rf-typography-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    background: var(--rf-color-surface-raised);
+    border-radius: var(--rf-shape-radius-sm);
+    box-shadow: var(--rf-elevation-level2);
+    translate: -50% 0;
+    pointer-events: none;
+
+    :where([data-rf-now-playing-progress='row']) & {
+        display: none;
+    }
+
+    &:dir(rtl) {
+        translate: 50% 0;
+    }
+}
+
+/* With less room, what one needs least goes first. */
+@container (width <= 60rem) {
+    .rf-now-playing [data-rf-part='spare'] {
+        display: none;
+    }
+}
+
+@mixin own-line {
+    position: static;
+    display: flex;
+    grid-area: progress;
+    gap: 0.5rem;
+    align-items: center;
+    translate: none;
+
+    .rf-now-playing__time {
+        display: block;
+    }
+}
+
+@container (width > 44rem) {
+    :where([data-rf-now-playing-progress='row']) .rf-now-playing__inside {
+        grid-template:
+            'item controls extras' auto
+            'item progress extras' auto / minmax(0, 1fr) minmax(16rem, 1.4fr) minmax(0, 1fr);
+    }
+}
+
+:where([data-rf-now-playing-progress='row']) .rf-now-playing__progress {
+    @include own-line;
+}
+
+/* A phone: what plays, and the two controls one needs. */
+@container (width <= 44rem) {
+    .rf-now-playing__inside {
+        grid-template: 'item controls' 1fr 'progress progress' auto / minmax(0, 1fr) auto;
+    }
+
+    /* Thin, and without the times: there is a page for the rest. */
+    .rf-now-playing__progress {
+        --rf-slider-track: 0.25em;
+        --rf-slider-thumb-scale: 0;
+    }
+
+    .rf-now-playing__progress .rf-now-playing__time {
+        display: none;
+    }
+
+    .rf-now-playing__extras,
+    .rf-now-playing__controls [data-rf-part='extra'] {
+        display: none;
+    }
+}
+
+/* A card at the end of the window: the artwork and the words, the place, then the controls. */
+@media (width > 44rem) {
+    :where([data-rf-now-playing-place='corner']) {
+        .rf-now-playing {
+            inset-inline-start: auto;
+            width: 21rem;
+        }
+
+        .rf-now-playing__inside {
+            grid-template:
+                'item item' auto
+                'progress progress' auto
+                'controls extras' auto / auto minmax(0, 1fr);
+            gap: 0.35rem;
+            padding: 0.75rem;
+        }
+
+        .rf-now-playing__extras,
+        .rf-now-playing__controls [data-rf-part='extra'] {
+            display: flex;
+        }
+
+        .rf-now-playing__progress {
+            --rf-slider-track: inherit;
+            --rf-slider-thumb-scale: inherit;
+
+            @include own-line;
+        }
+
+        .rf-now-playing__progress .rf-now-playing__time {
+            display: block;
+        }
+    }
+
+    /* It covers a corner only: a page need not end above it. */
+    :root[data-rf-now-playing-place='corner']:has(.rf-now-playing:not([data-rf-away])) {
+        --rf-now-playing-room: initial;
+    }
+}
+
+/* The artwork, enlarged behind it all. */
+.rf-now-playing__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    border-radius: inherit;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(28px) saturate(1.5);
+        scale: 1.3;
+    }
+
+    /* The words are read on it, whatever the picture. */
+    &::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        background: color-mix(in srgb, var(--_tone) 72%, transparent);
+    }
+
+    :root:not([data-rf-now-playing-material='artwork']) & {
+        display: none;
+    }
+}

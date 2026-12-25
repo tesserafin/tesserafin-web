@@ -170,10 +170,6 @@ async function loadPlugins() {
 }
 
 function loadPlatformFeatures() {
-    if (!browser.tv && !browser.xboxOne && !browser.ps4) {
-        import('./components/nowPlayingBar/nowPlayingBar');
-    }
-
     if (appHost.supports(AppFeature.RemoteControl)) {
         import('./components/playback/remotecontrolautoplay');
     }

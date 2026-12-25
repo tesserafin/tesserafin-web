@@ -67,6 +67,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "thumb": "round",
                 "fill": "solid"
             },
+            "nowPlaying": {
+                "place": "island",
+                "material": "surface",
+                "progress": "row",
+                "artwork": "cover"
+            },
             "overlay": {
                 "material": "solid",
                 "shape": "rounded",
@@ -198,6 +204,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "thumb": "square",
                 "fill": "solid"
+            },
+            "nowPlaying": {
+                "place": "bar",
+                "material": "surface",
+                "progress": "edge",
+                "artwork": "bleed"
             },
             "overlay": {
                 "material": "solid",
@@ -378,6 +390,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "thumb": "bar",
                 "fill": "notches"
+            },
+            "nowPlaying": {
+                "place": "bar",
+                "material": "surface",
+                "progress": "foot",
+                "artwork": "cover"
             },
             "overlay": {
                 "material": "solid",
@@ -562,6 +580,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "thumb": "round",
                 "fill": "stripes"
             },
+            "nowPlaying": {
+                "place": "corner",
+                "material": "tone",
+                "progress": "row",
+                "artwork": "disc"
+            },
             "overlay": {
                 "material": "solid",
                 "shape": "soft",
@@ -743,6 +767,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "round",
                 "thumb": "round",
                 "fill": "solid"
+            },
+            "nowPlaying": {
+                "place": "island",
+                "material": "glass",
+                "progress": "row",
+                "artwork": "cover"
             },
             "overlay": {
                 "material": "glass",

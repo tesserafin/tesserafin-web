@@ -53,6 +53,12 @@
             "thumb": "round",
             "fill": "stripes"
         },
+        "nowPlaying": {
+            "place": "corner",
+            "material": "tone",
+            "progress": "row",
+            "artwork": "disc"
+        },
         "overlay": {
             "material": "solid",
             "shape": "soft",

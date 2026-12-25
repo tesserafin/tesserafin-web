@@ -47,6 +47,12 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     message: { place: 'corner', style: 'inverse', tooltip: 'inverse' },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
+    nowPlaying: {
+        place: 'bar',
+        material: 'surface',
+        progress: 'edge',
+        artwork: 'cover'
+    },
     badge: {
         shape: 'pill',
         fill: 'solid',

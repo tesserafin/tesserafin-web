@@ -74,6 +74,12 @@
             "thumb": "round",
             "fill": "solid"
         },
+        "nowPlaying": {
+            "place": "island",
+            "material": "glass",
+            "progress": "row",
+            "artwork": "cover"
+        },
         "overlay": {
             "material": "glass",
             "shape": "soft",
