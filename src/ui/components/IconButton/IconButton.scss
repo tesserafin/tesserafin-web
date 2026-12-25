@@ -107,3 +107,18 @@
     translate: none !important;
     scale: none !important;
 }
+
+/* One that no older class gives a size. */
+@layer base {
+    button[data-rf-slot='icon-button']:not([class]) {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        cursor: pointer;
+    }
+}

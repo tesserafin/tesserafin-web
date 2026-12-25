@@ -111,7 +111,7 @@ test.describe('library', () => {
         const grid = page.locator('[data-rf-slot="media-grid"]');
         await expect(grid).toHaveClass(/rf-media-grid--comfortable/);
 
-        const densityToggle = page.getByRole('button', { name: /density/i });
+        const densityToggle = page.getByRole('button', { name: 'Compact' });
         await densityToggle.click();
         await expect(densityToggle).toHaveAttribute('aria-pressed', 'true');
         await expect(grid).toHaveClass(/rf-media-grid--compact/);
@@ -131,7 +131,7 @@ test.describe('library', () => {
         await page.waitForLoadState('networkidle');
 
         await expect(
-            page.getByRole('button', { name: /density/i })
+            page.getByRole('button', { name: 'Compact' })
         ).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('[data-rf-slot="media-grid"]')).toHaveClass(
             /rf-media-grid--compact/

@@ -319,7 +319,7 @@ test('switching list and grid at depth keeps the same item in view', async ({
     const before = indexOf(await firstVisibleName(page));
     // In place, as a remote or a shortcut would: a pointer would first have to scroll up to it.
     await page
-        .getByRole('button', { name: 'View mode' })
+        .getByRole('button', { name: 'List', exact: true })
         .evaluate((button: HTMLElement) => button.click());
     await expect.poll(() => page.url()).toContain('view=list');
     await quiet(page);
