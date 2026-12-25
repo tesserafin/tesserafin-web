@@ -16,7 +16,7 @@ import {
 } from 'themes/platform/vocabulary';
 import { SelectField } from 'ui/components/Field/SelectField';
 
-import { SECTIONS } from '../sections';
+import { isPages, SECTIONS } from '../sections';
 import { SettingsTitle } from './StudioLayout';
 import { t } from '../words';
 
@@ -63,7 +63,7 @@ export const PresentationEditor: FC<PresentationEditorProps> = ({
     return (
         <Stack spacing={3} data-testid={`theme-studio-presentation-${part}`}>
             {[...SECTIONS]
-                .filter(([id]) => id.startsWith('page.') === (part === 'pages'))
+                .filter(([id]) => isPages(id) === (part === 'pages'))
                 .map(([id, group]) => (
                     <Stack
                         key={id}

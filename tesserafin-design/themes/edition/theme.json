@@ -138,6 +138,7 @@
             "family": "display"
         },
         "page": {
+            "margin": "wide",
             "home": {
                 "sections": [
                     "hero",

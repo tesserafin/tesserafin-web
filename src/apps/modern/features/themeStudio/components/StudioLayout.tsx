@@ -13,7 +13,7 @@ import { flushSync } from 'react-dom';
 import { Tabs } from 'ui';
 import Button from 'ui/components/Button/Button';
 
-import { SECTIONS } from '../sections';
+import { isPages, SECTIONS } from '../sections';
 import { t } from '../words';
 
 function reveal(node: HTMLElement) {
@@ -55,9 +55,7 @@ export function StudioLayout({ children }: { children: ReactNode }) {
     };
     const edit = (section: string) => {
         // The part is on the page before its heading can take the focus.
-        flushSync(() =>
-            setPart(section.startsWith('page.') ? 'pages' : 'components')
-        );
+        flushSync(() => setPart(isPages(section) ? 'pages' : 'components'));
         const heading = layout.current?.querySelector<HTMLElement>(
             `[data-studio-settings="${section}"]`
         );
