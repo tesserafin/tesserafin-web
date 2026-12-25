@@ -62,11 +62,11 @@ const isStill = () =>
     document.documentElement.dataset.rfMotionArtwork !== 'carry' ||
     isMotionReduced();
 
-/** The page still shows `from`. */
-export function takeArtwork(from: Address, to: Address): void {
+/** The page still shows `from`. Nothing goes along to a page that is `apart`, nor back from it. */
+export function takeArtwork(from: Address, to: Address, apart = false): void {
     const [left, opened] = [itemOf(from), itemOf(to)];
     awaited = undefined;
-    if (isStill() || (!left && !opened)) name(undefined);
+    if (apart || isStill() || (!left && !opened)) name(undefined);
     else if (opened) {
         if (name(artwork(opened))) awaited = poster;
     } else if (name(poster())) awaited = () => artwork(left!);

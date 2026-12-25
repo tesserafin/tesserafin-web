@@ -148,16 +148,6 @@ function getMediaStreamTextTracks(mediaSource) {
     });
 }
 
-function zoomIn(elem) {
-    return new Promise((resolve) => {
-        const duration = 240;
-        elem.style.animation = `htmlvideoplayer-zoomin ${duration}ms ease-in normal`;
-        dom.addEventListener(elem, dom.whichAnimationEvent(), resolve, {
-            once: true
-        });
-    });
-}
-
 function normalizeTrackEventText(text, useHtml) {
     const result = text
         .replace(/\\N/gi, '\n') // Correct newline characters
@@ -1103,7 +1093,15 @@ export class HtmlVideoPlayer {
     onNavigatedToOsd = () => {
         const dlg = this.#videoDialog;
         if (dlg) {
-            dlg.classList.remove('videoPlayerContainer-onTop');
+            // The film goes under its controls once they are there: nothing else may be seen in between.
+            const goUnder = () => {
+                if (!document.getElementById('videoOsdPage')) return false;
+                setBackdropTransparency(TRANSPARENCY_LEVEL.Full);
+                dlg.classList.remove('videoPlayerContainer-onTop');
+                return true;
+            };
+            if (!goUnder())
+                document.addEventListener('viewshow', goUnder, { once: true });
 
             this.onStartedAndNavigatedToOsd();
         }
@@ -2016,13 +2014,6 @@ export class HtmlVideoPlayer {
                 if (options.fullscreen) {
                     // At this point, we must hide the scrollbar placeholder, so it's not being displayed while the item is being loaded
                     document.body.classList.add('hide-scroll');
-
-                    // don't animate on smart tv's, too slow
-                    if (!browser.slow && browser.supportsCssAnimation()) {
-                        return zoomIn(playerDlg).then(function () {
-                            return videoElement;
-                        });
-                    }
                 }
 
                 return videoElement;

@@ -3,8 +3,8 @@ import type { DataRouter, Location, RouterState } from 'react-router-dom';
 import { takeArtwork } from './artworkMotion';
 import { rememberPosition } from './pagePosition';
 
-/** How the page being opened relates to the one being left. */
-export type NavigationMotion = 'forward' | 'back' | 'lateral';
+/** How the page being opened relates to the one being left; `player`: one of them is the player. */
+export type NavigationMotion = 'forward' | 'back' | 'lateral' | 'player';
 
 /** Destinations of the navigation. Every other page is opened from the content of one of them. */
 const TOP_LEVEL_PAGES: ReadonlySet<string> = new Set([
@@ -29,6 +29,8 @@ const TOP_LEVEL_PAGES: ReadonlySet<string> = new Set([
     'login',
     'selectserver'
 ]);
+
+const PLAYER = '/video';
 
 type Address = Pick<Location, 'pathname' | 'search'>;
 
@@ -58,6 +60,7 @@ export function navigationMotion(
     to: Address,
     delta: number | undefined
 ): NavigationMotion {
+    if (from.pathname === PLAYER || to.pathname === PLAYER) return 'player';
     if (isTopLevel(from) && isTopLevel(to)) return 'lateral';
     if (delta !== undefined) return delta < 0 ? 'back' : 'forward';
     return isTopLevel(to) ? 'lateral' : 'forward';
@@ -92,7 +95,6 @@ export function withPageMotion(router: DataRouter): DataRouter {
             index = historyIndex();
             rememberPosition();
             if (pageKey(from) === pageKey(location)) return;
-            takeArtwork(from, location);
             const isMove =
                 state.historyAction === 'POP' &&
                 index !== undefined &&
@@ -102,6 +104,7 @@ export function withPageMotion(router: DataRouter): DataRouter {
                 location,
                 isMove ? index! - fromIndex! : undefined
             );
+            takeArtwork(from, location, latest === 'player');
         };
 
         const deliver = (...update: Parameters<Notify>) => {
