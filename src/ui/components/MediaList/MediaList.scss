@@ -366,3 +366,42 @@
         display: none;
     }
 }
+
+/* The lists of the dashboard are Material's: they read the same choices. The drawer is a navigation. */
+.MuiListItem-root:not(.MuiDrawer-root *) {
+    background: var(--rf-list-fill, transparent);
+    border-block-end: var(--rf-list-rule, 0);
+    border-radius: var(--rf-list-radius, var(--rf-shape-radius-sm));
+
+    &:nth-child(odd) {
+        background: var(--rf-list-stripe, var(--rf-list-fill, transparent));
+    }
+
+    & + & {
+        margin-block-start: var(--rf-list-gap, 0);
+    }
+
+    > .MuiListItemButton-root {
+        border-radius: inherit;
+
+        @media (hover: hover) {
+            &:hover {
+                @include reached;
+
+                :is(.MuiListItemIcon-root, .MuiListItemText-root *) {
+                    color: inherit;
+                }
+            }
+
+            /* What a press does beside the row is on the same ground. */
+            &:hover ~ .MuiListItemSecondaryAction-root .MuiIconButton-root {
+                color: var(--rf-list-hover-ink, inherit);
+            }
+
+            :where([data-rf-list-highlight='fill']) &:hover .MuiAvatar-root {
+                color: var(--rf-color-primary);
+                background: var(--rf-color-on-primary);
+            }
+        }
+    }
+}
