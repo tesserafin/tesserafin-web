@@ -512,6 +512,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
     return (
         <div
             className='rf-item-details'
+            data-rf-slot='item-details'
             data-rf-hero={hero.treatment}
             data-rf-controls={recipe.controls}
         >

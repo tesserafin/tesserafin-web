@@ -120,3 +120,12 @@
         transform: translateX(108%);
     }
 }
+/* The poster in its lit case, beside the door of the room. */
+[data-rf-slot="item-artwork"] {
+    box-sizing: border-box;
+    border: 0.35rem solid #8a6428;
+    border-radius: 0;
+    outline: 1px solid #ffdf9b;
+    outline-offset: -0.2rem;
+    box-shadow: 0 0 2.5rem rgb(255 190 90 / 30%);
+}

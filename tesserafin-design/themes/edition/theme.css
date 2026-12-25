@@ -43,3 +43,11 @@
         transform: translateY(-101%);
     }
 }
+/* A plate: the picture in a white margin, and a thin line around it. */
+[data-rf-slot="item-artwork"] {
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--rf-color-text) 35%, transparent);
+    border-radius: 0;
+    background: var(--rf-color-surface);
+}

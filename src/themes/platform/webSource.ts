@@ -69,6 +69,8 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'home-composition',
     'home-hero',
     'icon-button',
+    'item-artwork',
+    'item-details',
     'library-composition',
     'loading',
     'media-card',
