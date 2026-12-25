@@ -25,9 +25,9 @@
 }
 
 .rf-login__title {
-    margin: 0;
+    --rf-title-size: var(--rf-typography-font-size-xxl);
+
     text-align: center;
-    font-size: var(--rf-typography-font-size-xxl, 1.75rem);
 }
 
 .rf-login__status {

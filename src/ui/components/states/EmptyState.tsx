@@ -32,7 +32,9 @@ export const EmptyState: FC<EmptyStateProps> = ({
                     {icon}
                 </span>
             )}
-            <p className='rf-empty-state__title'>{title}</p>
+            <p data-rf-slot='title' data-rf-title='group'>
+                {title}
+            </p>
             {description && (
                 <p className='rf-empty-state__description'>{description}</p>
             )}

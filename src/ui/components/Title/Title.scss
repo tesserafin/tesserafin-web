@@ -1,0 +1,139 @@
+/*
+ * A title is `data-rf-slot="title"`, and `data-rf-title` says of what: a `page`, a `section`, a
+ * `group` in it, a `dialog`, or the `hero`, the one thing a page shows first. All are written in the
+ * typeface the theme gives its titles (`typography.display`), like every other `h1` and `h2` of the
+ * app. A theme chooses with `presentation.title`, or sets:
+ *
+ *   --rf-title-size                       of one kind, before what the theme chose for all
+ *   --rf-title-color
+ *   --rf-title-{font,weight,scale,spacing,case,caps,line}
+ *   --rf-title-mark-color, --rf-title-mark-width   what goes with the title of a section
+ */
+@use '../../styles/voice';
+
+@include voice.letters(title);
+
+@each $size, $scale in (small 0.85, large 1.25, huge 1.6) {
+    :where([data-rf-title-size='#{$size}']) {
+        --rf-title-scale: #{$scale};
+    }
+}
+
+@mixin written($size) {
+    @include voice.voice(
+        title,
+        calc(var(--rf-title-size, #{$size}) * var(--rf-typography-display-scale)),
+        var(--rf-typography-display-font-family),
+        var(--rf-typography-display-font-weight),
+        var(--rf-typography-display-letter-spacing)
+    );
+
+    line-height: var(--rf-title-line, var(--rf-typography-display-line-height));
+}
+
+/* What an older page says is a heading, and Material's names for the same: see `themes/material.ts`. */
+@layer base {
+    h1,
+    .MuiTypography-h1 {
+        @include written(var(--rf-typography-font-size-xl));
+    }
+
+    h2,
+    .MuiTypography-h2 {
+        @include written(var(--rf-typography-font-size-lg));
+    }
+
+    :is(h3, h4),
+    :is(.MuiTypography-h3, .MuiTypography-h4, .MuiTypography-h5, .MuiTypography-h6) {
+        font-size: 1.1em;
+        font-weight: var(--rf-typography-font-weight-medium);
+        line-height: var(--rf-typography-line-height-tight);
+    }
+}
+
+:where([data-rf-slot='title']) {
+    margin: 0;
+}
+
+[data-rf-slot='title'] {
+    color: var(--rf-title-color, var(--rf-color-text));
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    @include written(var(--rf-typography-font-size-lg));
+
+    &[data-rf-title='page'] {
+        @include written(var(--rf-typography-font-size-xl));
+    }
+
+    &[data-rf-title='group'] {
+        @include written(var(--rf-typography-font-size-md));
+    }
+
+    /* On whatever the dialog is made of. */
+    &[data-rf-title='dialog'] {
+        color: var(--rf-title-color, inherit);
+    }
+
+    &[data-rf-title='hero'] {
+        @include written(min(1.5 * var(--rf-typography-font-size-xxl), 7vw));
+    }
+}
+
+/* The title of a section, and what goes with it. */
+$section: "[data-rf-slot='title'][data-rf-title='section']";
+$line: var(--rf-title-mark-width, 1px);
+$ink: var(--rf-title-mark-color, color-mix(in srgb, currentcolor 35%, transparent));
+
+:where([data-rf-title-spacing='loose']) #{$section} {
+    margin-block: var(--rf-spacing-md) var(--rf-spacing-xs);
+}
+
+:where([data-rf-title-align='center']) #{$section} {
+    flex-grow: 1;
+    justify-content: center;
+    text-align: center;
+}
+
+:where([data-rf-title-mark='bar'], [data-rf-title-mark='rule'], [data-rf-title-mark='sides']) #{$section} {
+    display: flex;
+    flex-grow: 1;
+    gap: 0.6em;
+    align-items: center;
+}
+
+:where([data-rf-title-mark='rule'], [data-rf-title-mark='sides']) #{$section}::after,
+:where([data-rf-title-mark='sides']) #{$section}::before {
+    flex: 1;
+    min-width: 1em;
+    height: #{$line};
+    background: #{$ink};
+    content: '';
+}
+
+:where([data-rf-title-mark='bar']) #{$section}::before {
+    flex: none;
+    width: var(--rf-title-mark-width, 0.22em);
+    height: 0.95em;
+    background: var(--rf-title-mark-color, var(--rf-color-primary));
+    border-radius: var(--rf-title-mark-radius, 1px);
+    content: '';
+}
+
+:where([data-rf-title-mark='over']) #{$section} {
+    flex-grow: 1;
+    padding-block-start: 0.55em;
+    border-block-start: var(--rf-title-mark-width, 2px) solid var(--rf-title-mark-color, currentcolor);
+}
+
+:where([data-rf-title-mark='block']) #{$section} {
+    flex-grow: 0;
+    width: fit-content;
+    padding: 0.25em 0.75em;
+    color: var(--rf-title-color, var(--rf-color-on-primary));
+    background: var(--rf-title-mark-color, var(--rf-color-primary));
+}
+
+:where([data-rf-title-mark='block'][data-rf-title-align='center']) #{$section} {
+    margin-inline: auto;
+}

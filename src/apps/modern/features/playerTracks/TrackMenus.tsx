@@ -21,6 +21,7 @@ import {
 } from 'components/playback/trackMenuItem';
 import globalize from 'lib/globalize';
 import { getKeyName } from 'scripts/keyboardNavigation';
+import { Title } from 'ui/components/Title/Title';
 
 import {
     type Choice,
@@ -243,13 +244,13 @@ const TrackMenu: FC<MenuProps> = ({
                 aria-labelledby={titleId}
                 onKeyDown={onKeyDown}
             >
-                <h2
+                <Title
+                    kind='dialog'
                     id={titleId}
                     className='rf-track-menu__title'
-                    data-rf-slot='dialog-title'
                 >
                     {title}
-                </h2>
+                </Title>
                 <div className='rf-track-menu__list'>
                     {rows.map((row) => (
                         <button

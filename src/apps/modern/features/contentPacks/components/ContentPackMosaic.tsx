@@ -9,7 +9,8 @@ import {
     LoadingState,
     MediaCard,
     MediaGrid,
-    Surface
+    Surface,
+    Title
 } from 'ui';
 
 import type { ContentPackDto } from '../adapters/contentPacksApi';
@@ -144,13 +145,14 @@ const ContentPackMosaic: FC = () => {
 
     return (
         <Surface className='rf-content-packs'>
-            <h1
+            <Title
+                kind='page'
                 ref={headingRef}
                 tabIndex={-1}
                 data-content-packs='mosaic-heading'
             >
                 {globalize.translate('ContentPacks')}
-            </h1>
+            </Title>
 
             {/*
              * Announced, not merely shown. A pack that was deleted from its own route disappears

@@ -196,13 +196,6 @@
     gap: var(--rf-spacing-sm, 8px);
 }
 
-.rf-studio-preview__section-title {
-    margin: 0;
-    color: var(--rf-color-text, #fff);
-    font-size: var(--rf-typography-font-size-lg, 1.25rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-}
-
 /* The synopsis toggle, drawn like the details page's link-styled button. */
 .rf-studio-preview__overview-toggle {
     align-self: start;

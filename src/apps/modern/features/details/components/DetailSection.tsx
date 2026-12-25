@@ -6,7 +6,7 @@ import React, {
 } from 'react';
 
 import type { ItemDetailsSection } from 'themes/platform/contract';
-import { SectionTitle } from 'ui';
+import { Title } from 'ui';
 
 import type {
     DetailSectionColumn,
@@ -55,13 +55,9 @@ const DetailSection: FC<DetailSectionProps> = ({
             aria-label={heading && headingHidden ? heading : undefined}
         >
             {heading && !headingHidden ? (
-                <SectionTitle
-                    className='rf-item-details__section-title'
-                    data-detail-heading={name}
-                    lang={headingLang}
-                >
+                <Title data-detail-heading={name} lang={headingLang}>
                     {heading}
-                </SectionTitle>
+                </Title>
             ) : null}
             {children}
         </section>

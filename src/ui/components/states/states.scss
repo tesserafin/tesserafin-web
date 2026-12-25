@@ -82,20 +82,12 @@
     color: var(--rf-color-text-muted, rgba(255, 255, 255, 0.7));
 }
 
-.rf-empty-state__title,
-.rf-error-state__title {
-    margin: 0;
-    color: var(--rf-color-text, #fff);
-    font-size: var(--rf-typography-font-size-lg, 1.17rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
+.rf-error-state {
+    --rf-title-color: var(--rf-color-error);
 }
 
 .rf-empty-state__description,
 .rf-error-state__message {
     margin: 0;
     font-size: var(--rf-typography-font-size-sm, 0.875rem);
-}
-
-.rf-error-state__title {
-    color: var(--rf-color-error, #c62828);
 }

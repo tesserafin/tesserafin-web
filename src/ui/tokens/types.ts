@@ -68,6 +68,15 @@ export interface TesserafinTypographyTokens {
         normal: string;
         loose: string;
     };
+    /** The typeface of the titles, and how it is set. */
+    display: {
+        fontFamily: string;
+        fontWeight: number;
+        /** Unitless: makes up for a face that is smaller than that of the text. */
+        scale: string;
+        lineHeight: string;
+        letterSpacing: string;
+    };
 }
 
 export interface TesserafinShapeTokens {

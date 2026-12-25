@@ -10,15 +10,16 @@
  *   --rf-overlay-shadow
  *   --rf-overlay-enter                    the keyframes it comes with
  *   --rf-veil-color, --rf-veil-blur
- *   --rf-dialog-title-{font,weight}
- *   --rf-menu-{font,size,weight,letters,case}
+ *   --rf-menu-{font,weight,scale,spacing,case,caps}
  *   --rf-menu-item-{inset,radius,rule}    the ends and the corners of an entry, and the line before it
  *   --rf-menu-{hover,active,selected}, --rf-menu-selected-ink
  */
 @use '../../styles/corners';
 @use '../../styles/overlay';
+@use '../../styles/voice';
 
 @include corners.choices(overlay, 0.9rem);
+@include voice.choices(overlay, menu);
 
 :where([data-rf-overlay-material='glass']) {
     --rf-overlay-fill: 72%;
@@ -186,13 +187,6 @@ $form: '#{$place}:where(:has(input, select, textarea, .dialog-small, .dialog-tal
     --rf-overlay-fill: 100%;
 
     backdrop-filter: none;
-}
-
-[data-rf-slot='dialog-title'] {
-    font-family: var(--rf-dialog-title-font, inherit);
-    font-size: var(--rf-typography-font-size-xl);
-    font-weight: var(--rf-dialog-title-weight, var(--rf-typography-font-weight-medium));
-    line-height: var(--rf-typography-line-height-tight);
 }
 
 [data-rf-slot='menu-item'] {

@@ -150,9 +150,13 @@ export const MATERIAL_THEME = createTheme({
     typography: {
         fontFamily: 'var(--rf-typography-font-family-base)',
         button: { textTransform: 'none' },
-        h1: { fontSize: '1.8rem' },
-        h2: { fontSize: '1.5rem' },
-        h3: { fontSize: '1.17rem' }
+        // Drawn by `ui/components/Title`.
+        h1: undefined,
+        h2: undefined,
+        h3: undefined,
+        h4: undefined,
+        h5: undefined,
+        h6: undefined
     },
     components: {
         MuiAlert: {
@@ -185,7 +189,9 @@ export const MATERIAL_THEME = createTheme({
                 slotProps: { paper: { 'data-rf-slot': 'dialog' } }
             }
         },
-        MuiDialogTitle: { defaultProps: { 'data-rf-slot': 'dialog-title' } },
+        MuiDialogTitle: {
+            defaultProps: { 'data-rf-slot': 'title', 'data-rf-title': 'dialog' }
+        },
         MuiFormControl: { defaultProps: { variant: 'filled' } },
         MuiFormHelperText: { defaultProps: { 'data-rf-slot': 'field-help' } },
         MuiIconButton: { defaultProps: { 'data-rf-slot': 'icon-button' } },

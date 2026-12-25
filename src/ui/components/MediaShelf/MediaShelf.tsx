@@ -2,7 +2,7 @@ import React, { type FC, type ReactNode, type Ref } from 'react';
 
 import type { ShelfRecipe } from 'themes/platform/contract';
 
-import { SectionTitle } from '../SectionTitle/SectionTitle';
+import { Title } from '../Title/Title';
 
 import './MediaShelf.scss';
 
@@ -65,13 +65,9 @@ export const MediaShelf: FC<MediaShelfProps> = ({
             id={id}
         >
             <div className='rf-media-shelf__header'>
-                <SectionTitle
-                    className='rf-media-shelf__title'
-                    id={headingId}
-                    lang={titleLang}
-                >
+                <Title id={headingId} lang={titleLang}>
                     {title}
-                </SectionTitle>
+                </Title>
                 {viewAllHref && viewAllLabel && (
                     <a className='rf-media-shelf__view-all' href={viewAllHref}>
                         {viewAllLabel}

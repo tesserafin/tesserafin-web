@@ -21,6 +21,7 @@ import React, {
 import globalize from 'lib/globalize';
 import { useProtectedSurface } from 'themes/platform/protectedSurface';
 import { Surface } from 'ui/components/Surface/Surface';
+import { Title } from 'ui/components/Title/Title';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
 import './LoginView.scss';
@@ -135,9 +136,9 @@ export const LoginView: FC<LoginViewProps> = ({
 
     const content = (
         <div className='rf-login__content'>
-            <h1 id={titleId} className='rf-login__title'>
+            <Title kind='page' id={titleId} className='rf-login__title'>
                 {globalize.translate('HeaderPleaseSignIn')}
-            </h1>
+            </Title>
 
             {users === undefined && (
                 <p className='rf-login__status' role='status'>

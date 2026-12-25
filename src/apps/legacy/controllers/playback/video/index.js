@@ -1953,12 +1953,12 @@ export default function (view) {
                 ms *= value;
                 ms += programStartDateMs;
                 return (
-                    '<h1 class="sliderBubbleText">' +
+                    '<div class="sliderBubbleText">' +
                     getDisplayTimeWithoutAmPm(
                         new Date(parseInt(ms, 10)),
                         true
                     ) +
-                    '</h1>'
+                    '</div>'
                 );
             }
 
@@ -1988,9 +1988,9 @@ export default function (view) {
         }
 
         return (
-            '<h1 class="sliderBubbleText">' +
+            '<div class="sliderBubbleText">' +
             datetime.getDisplayRunningTime(ticks) +
-            '</h1>'
+            '</div>'
         );
     };
 

@@ -2,10 +2,7 @@
 :root {
     --rf-button-main-tone: var(--rf-color-text);
     --rf-button-main-on-tone: var(--rf-color-background);
-    --rf-button-scale: 1.12;
     --rf-field-label-color: var(--rf-color-text);
-    --rf-menu-font: "Newsreader", Georgia, serif;
-    --rf-menu-size: 1.1em;
     --rf-overlay-edge: 60%;
     --rf-slider-track: 1px;
     --rf-toggle-edge-width: 1px;
@@ -13,19 +10,10 @@
     --rf-toggle-ink: var(--rf-color-primary);
     --rf-toggle-edge-on: currentcolor;
 }
-[data-rf-slot="home-hero"] h2 {
-    font-family: "Newsreader", Georgia, serif;
-    font-weight: 400;
-    line-height: 1;
-}
 [data-rf-slot="home-hero"] p {
-    font-family: "Newsreader", Georgia, serif;
+    font-family: var(--rf-typography-display-font-family);
     font-style: italic;
     font-size: var(--rf-typography-font-size-md);
-}
-[data-rf-slot="media-shelf"] {
-    border-top: 2px solid var(--rf-color-text);
-    padding-top: 0.75rem;
 }
 [data-rf-slot="home-hero"] {
     border-radius: 0;

@@ -108,14 +108,10 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             render();
             clickButtonLabelled('Copy Tesserafin Classic');
 
-            choose('presentation-section-title-size', 'small');
+            choose('presentation-title-size', 'small');
             choose('presentation-media-card-title-lines', '3');
-            // Home: the shelves' headings and cards.
-            expect(
-                preview()
-                    ?.querySelector('h2.rf-section-title')
-                    ?.getAttribute('data-rf-title-size')
-            ).toBe('small');
+            // The choices are on the preview as they are on a page.
+            expect(preview()?.dataset.rfTitleSize).toBe('small');
             expect(
                 preview()?.querySelector('[data-rf-slot="media-card"]')
                     ?.className
@@ -143,23 +139,19 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
         () => {
             render();
             clickButtonLabelled('Copy Tesserafin Glass');
-            choose('presentation-section-title-align', 'center');
+            choose('presentation-title-align', 'center');
             choose('presentation-grid-library', 'small');
             clickButtonLabelled('Apply to Tesserafin');
 
             const applied = appliedManifest()?.presentation;
             // The edited keys, and Glass's own A1 keys kept beside them.
-            expect(applied?.sectionTitle).toEqual({
-                size: 'large',
-                weight: 'bold',
-                align: 'center'
-            });
+            expect(applied?.title).toEqual({ size: 'large', align: 'center' });
             expect(applied?.grid).toEqual({ library: 'small' });
             expect(applied?.navigation?.tabs).toBe('pills');
             const resolved = resolvePresentation({
                 presentation: applied ?? {}
             });
-            expect(resolved.sectionTitle.align).toBe('center');
+            expect(resolved.title.align).toBe('center');
             expect(resolved.grid.library).toBe('small');
 
             // A reload of the Studio reads the persisted draft back into the controls.
@@ -170,7 +162,7 @@ describe('Theme Studio — THEME-A1 settings are real', () => {
             render();
             expect(
                 container.querySelector<HTMLSelectElement>(
-                    'select[name="presentation-section-title-align"]'
+                    'select[name="presentation-title-align"]'
                 )?.value
             ).toBe('center');
 

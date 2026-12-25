@@ -93,15 +93,15 @@ describe('export / import keeps the THEME-IDENTITY-1 keys', () => {
 });
 
 describe('export / import keeps the THEME-A1 keys', () => {
-    it('round-trips section titles, title lines, tabs and grid sizes', () => {
+    it('round-trips titles, title lines, tabs and grid sizes', () => {
         const edited = mutate((envelope) => {
             const manifest = envelope.manifest as {
                 presentation: Record<string, Record<string, unknown>>;
             };
-            manifest.presentation.sectionTitle = {
+            manifest.presentation.title = {
                 size: 'small',
                 align: 'center',
-                case: 'uppercase'
+                letters: 'capitals'
             };
             manifest.presentation.grid = { people: 'large', library: 'small' };
             manifest.presentation.mediaCard.titleLines = 2;
@@ -115,10 +115,10 @@ describe('export / import keeps the THEME-A1 keys', () => {
         const presentation = again.valid
             ? again.draft.manifest.presentation
             : undefined;
-        expect(presentation?.sectionTitle).toEqual({
+        expect(presentation?.title).toEqual({
             size: 'small',
             align: 'center',
-            case: 'uppercase'
+            letters: 'capitals'
         });
         expect(presentation?.grid).toEqual({
             people: 'large',
@@ -131,13 +131,13 @@ describe('export / import keeps the THEME-A1 keys', () => {
     it('still imports a draft written before any of them existed', () => {
         // `validText` is a Classic copy, and Classic declares none of the four.
         const presentation = JSON.parse(validText).manifest.presentation;
-        expect(presentation.sectionTitle).toBeUndefined();
+        expect(presentation.title).toBeUndefined();
         expect(presentation.grid).toBeUndefined();
         expect(parseDraft(validText).issues).toEqual([]);
     });
 
     it.each([
-        ['an unknown title size', { sectionTitle: { size: 'huge' } }],
+        ['an unknown title size', { title: { size: 'gigantic' } }],
         ['an unknown grid context', { grid: { posters: 'large' } }],
         ['a title-line count as a string', { mediaCard: { titleLines: '2' } }],
         ['four title lines', { mediaCard: { titleLines: 4 } }],

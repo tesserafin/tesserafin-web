@@ -1,14 +1,5 @@
 /* A darkened auditorium: marquee lettering, brass, velvet. Its buttons are tickets. */
 :root {
-    --rf-button-font: "Big Shoulders Display", sans-serif;
-    --rf-button-weight: 800;
-    --rf-button-spacing: 0.12em;
-    --rf-button-scale: 1.2;
-    --rf-menu-font: "Big Shoulders Display", sans-serif;
-    --rf-menu-weight: 800;
-    --rf-menu-size: 1.15em;
-    --rf-menu-letters: 0.08em;
-    --rf-menu-case: uppercase;
     --rf-overlay-tone: #2a0d15;
     --rf-overlay-image:
         linear-gradient(
@@ -20,20 +11,6 @@
         0 0 / 3.5rem 100%;
     --rf-overlay-edge: 70%;
     --rf-overlay-edge-color: var(--rf-color-primary);
-}
-[data-rf-slot="home-hero"] h2 {
-    font-family: "Big Shoulders Display", sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.25rem, 7vw, 6.5rem);
-    line-height: 0.92;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-}
-[data-rf-slot="media-shelf"] h2,
-[data-rf-slot="media-shelf"] h3 {
-    font-family: "Big Shoulders Display", sans-serif;
-    font-weight: 800;
-    letter-spacing: 0.18em;
 }
 [data-rf-slot="home-composition"] {
     background-image: radial-gradient(

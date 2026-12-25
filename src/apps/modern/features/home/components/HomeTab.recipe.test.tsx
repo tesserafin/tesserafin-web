@@ -303,7 +303,7 @@ describe('Home composition — two shipped themes, two compositions', () => {
             </PresentationProvider>
         );
         expect(
-            container.querySelector('.rf-home-hero__title')?.textContent
+            container.querySelector('#rf-home-hero-title')?.textContent
         ).toBe('First Movie');
         expect(
             apiCalls.filter((call) => call.startsWith('getLatestMedia:')).sort()

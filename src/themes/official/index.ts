@@ -127,8 +127,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "square",
                 "main": "solid",
                 "second": "outline",
-                "family": "serif",
-                "press": "none"
+                "press": "none",
+                "family": "display"
             },
             "iconButton": {
                 "shape": "square",
@@ -160,7 +160,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "dialog": "side",
                 "phone": "sheet",
                 "enter": "unfold",
-                "items": "ruled"
+                "items": "ruled",
+                "family": "display"
             },
             "message": {
                 "place": "bottom",
@@ -246,10 +247,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "library": "large",
                 "episodes": "large"
             },
-            "sectionTitle": {
-                "family": "serif",
+            "title": {
                 "size": "large",
-                "weight": "medium",
+                "mark": "over",
                 "spacing": "loose"
             }
         }
@@ -275,7 +275,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "second": "outline",
                 "letters": "capitals",
                 "hover": "glow",
-                "press": "sink"
+                "press": "sink",
+                "family": "display"
             },
             "iconButton": {
                 "shape": "pill",
@@ -307,7 +308,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "dialog": "center",
                 "phone": "sheet",
                 "enter": "fade",
-                "items": "plain"
+                "items": "plain",
+                "family": "display",
+                "letters": "capitals"
             },
             "message": {
                 "place": "bottom",
@@ -395,13 +398,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "library": "medium",
                 "episodes": "large"
             },
-            "sectionTitle": {
-                "family": "sans",
+            "title": {
+                "letters": "capitals",
                 "size": "large",
-                "weight": "bold",
-                "spacing": "normal",
                 "align": "center",
-                "case": "uppercase"
+                "mark": "sides"
             }
         }
     },
@@ -460,7 +461,8 @@ const THEMES: readonly ThemeSummary[] = [
                 "dialog": "center",
                 "phone": "sheet",
                 "enter": "grow",
-                "items": "rounded"
+                "items": "rounded",
+                "letters": "bold"
             },
             "message": {
                 "place": "top",
@@ -557,13 +559,9 @@ const THEMES: readonly ThemeSummary[] = [
                 "library": "medium",
                 "episodes": "large"
             },
-            "sectionTitle": {
-                "family": "sans",
+            "title": {
                 "size": "large",
-                "weight": "bold",
-                "spacing": "normal",
-                "align": "start",
-                "case": "none"
+                "mark": "block"
             }
         }
     },
@@ -641,9 +639,8 @@ const THEMES: readonly ThemeSummary[] = [
                     "style": "floating"
                 }
             },
-            "sectionTitle": {
-                "size": "large",
-                "weight": "bold"
+            "title": {
+                "size": "large"
             },
             "page": {
                 "home": {

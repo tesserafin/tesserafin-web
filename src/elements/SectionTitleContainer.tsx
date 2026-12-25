@@ -1,4 +1,5 @@
 import React, { FunctionComponent } from 'react';
+import { Title } from 'ui';
 import IconButtonElement from './IconButtonElement';
 
 type IProps = {
@@ -23,7 +24,7 @@ const SectionTitleContainer: FunctionComponent<IProps> = ({
         <div
             className={`${SectionClassName} sectionTitleContainer flex align-items-center`}
         >
-            <h2 className='sectionTitle'>{title}</h2>
+            <Title className='sectionTitle'>{title}</Title>
 
             {isBtnVisible && (
                 <IconButtonElement

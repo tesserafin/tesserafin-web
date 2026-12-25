@@ -123,7 +123,7 @@ test('Cinéma and Édition are selectable, persist, and render their own palette
             )
         ).toBeVisible();
         await expect(
-            page.locator('main .rf-section-title').first()
+            page.locator('main [data-rf-title="section"]').first()
         ).toBeVisible({ timeout: 15000 });
         if (id === 'official.cinema') {
             await expect(page.locator('.rf-home-hero__image')).toBeVisible({

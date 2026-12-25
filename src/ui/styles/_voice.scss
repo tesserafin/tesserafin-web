@@ -1,0 +1,48 @@
+/*
+ * How words are written. A theme chooses the `family` and the `letters` of a group, or sets
+ * --rf-<name>-{font,weight,scale,spacing,case,caps}. The family `display` is that of the titles, set
+ * as they are (`typography.display`).
+ */
+@mixin choices($group, $name: $group) {
+    :where([data-rf-#{$group}-family='display']) {
+        --rf-#{$name}-font: var(--rf-typography-display-font-family);
+        --rf-#{$name}-weight: var(--rf-typography-display-font-weight);
+        --rf-#{$name}-scale: var(--rf-typography-display-scale);
+        --rf-#{$name}-spacing: var(--rf-typography-display-letter-spacing);
+    }
+
+    @each $family in (serif, mono) {
+        :where([data-rf-#{$group}-family='#{$family}']) {
+            --rf-#{$name}-font: var(--rf-typography-font-family-#{$family});
+        }
+    }
+
+    @include letters($group, $name);
+}
+
+@mixin letters($group, $name: $group) {
+    :where([data-rf-#{$group}-letters='bold']) {
+        --rf-#{$name}-weight: var(--rf-typography-font-weight-bold);
+    }
+
+    :where([data-rf-#{$group}-letters='capitals']) {
+        --rf-#{$name}-case: uppercase;
+        --rf-#{$name}-spacing: 0.08em;
+    }
+
+    /* Small capitals are as high as an x: they are drawn a little larger. */
+    :where([data-rf-#{$group}-letters='smallCapitals']) {
+        --rf-#{$name}-caps: all-small-caps;
+        --rf-#{$name}-caps-scale: 1.15;
+        --rf-#{$name}-spacing: 0.06em;
+    }
+}
+
+@mixin voice($name, $size: 1em, $font: inherit, $weight: inherit, $spacing: normal) {
+    font-family: var(--rf-#{$name}-font, #{$font});
+    font-size: calc(#{$size} * var(--rf-#{$name}-scale, 1) * var(--rf-#{$name}-caps-scale, 1));
+    font-weight: var(--rf-#{$name}-weight, #{$weight});
+    font-variant-caps: var(--rf-#{$name}-caps, normal);
+    letter-spacing: var(--rf-#{$name}-spacing, #{$spacing});
+    text-transform: var(--rf-#{$name}-case, none);
+}

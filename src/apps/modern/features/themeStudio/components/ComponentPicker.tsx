@@ -19,7 +19,7 @@ const targets: Record<string, string> = {
     header: '[data-rf-preview-header]',
     navigation: '.rf-studio-preview__nav, [data-rf-slot="tabs"]',
     mediaCard: '[data-rf-slot="media-card"]',
-    sectionTitle: '.rf-section-title',
+    title: '[data-rf-slot="title"]',
     grid: '[data-rf-slot="media-grid"]',
     surface: '.rf-studio-preview__hero',
     'page.home': '.rf-studio-preview__home',

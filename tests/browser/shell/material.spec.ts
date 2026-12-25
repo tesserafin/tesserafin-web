@@ -118,10 +118,10 @@ test('a plain rule wins over Material, and Material over a bare element', async 
     await page.evaluate(() =>
         document.head.insertAdjacentHTML(
             'afterbegin',
-            '<style>h2 { letter-spacing: 3px }</style>'
+            '<style>h2 { letter-spacing: 3px } @layer base { h2 { margin: 9px } }</style>'
         )
     );
     await expect(title).toHaveCSS('letter-spacing', '3px');
-    // The stylesheet of the application gives a bare h2 the weight 400.
-    await expect(title).toHaveCSS('font-weight', '300');
+    // The margin Material gives it, not that of a bare h2.
+    await expect(title).toHaveCSS('margin-top', '0px');
 });

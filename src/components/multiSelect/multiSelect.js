@@ -149,7 +149,7 @@ function showSelectionCommands() {
 
         html +=
             '<button is="paper-icon-button-light" class="btnCloseSelectionPanel autoSize"><span class="material-icons close" aria-hidden="true"></span></button>';
-        html += '<h1 class="itemSelectionCount"></h1>';
+        html += '<span class="itemSelectionCount"></span>';
 
         const moreIcon = 'more_vert';
         html += `<button is="paper-icon-button-light" class="btnSelectionPanelOptions autoSize"><span class="material-icons ${moreIcon}" aria-hidden="true"></span></button>`;

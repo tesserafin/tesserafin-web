@@ -39,6 +39,11 @@
     --rf-typography-line-height-tight: 1.2;
     --rf-typography-line-height-normal: 1.5;
     --rf-typography-line-height-loose: 1.75;
+    --rf-typography-display-font-family: "Yatra One", serif;
+    --rf-typography-display-font-weight: 400;
+    --rf-typography-display-scale: 1.15;
+    --rf-typography-display-line-height: 1.05;
+    --rf-typography-display-letter-spacing: 0;
     --rf-shape-radius-sm: 6px;
     --rf-shape-radius-md: 10px;
     --rf-shape-radius-lg: 18px;
@@ -258,11 +263,7 @@
     padding-right: 14%;
 }
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="home-hero"] h2 {
-    color: #ffc52e;
-    font-family: "Yatra One", serif;
-    font-weight: 400;
-    font-size: clamp(2.25rem, 5.4vw, 5rem);
-    line-height: 1.02;
+    --rf-title-color: #ffc52e;
     text-shadow: 0.05em 0.05em 0 #2a0f3d;
 }
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="home-hero"] p {
@@ -272,21 +273,15 @@
     --rf-button-main-tone: #ffc52e;
     --rf-button-main-on-tone: #2a0f3d;
 }
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="media-shelf"] h2,
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="media-shelf"] h3 {
+:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="title"][data-rf-title="section"] {
+    --rf-title-mark-color: #b00048;
+    --rf-title-color: #fff4d9;
     padding: 0.35em 0.9em 0.2em;
-    background: #b00048;
-    color: #fff4d9;
-    font-family: "Yatra One", serif;
-    font-weight: 400;
-    font-size: clamp(1.4rem, 2.4vw, 2rem);
-    line-height: 1.25;
     box-shadow: 0.3rem 0.3rem 0 #2a0f3d;
     transform: rotate(-1.2deg);
 }
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="media-shelf"]:nth-of-type(odd) h2,
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="media-shelf"]:nth-of-type(odd) h3 {
-    background: #005a52;
+:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="media-shelf"]:nth-of-type(odd) [data-rf-title="section"] {
+    --rf-title-mark-color: #005a52;
     transform: rotate(1deg);
 }
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="media-shelf"] {
@@ -301,15 +296,11 @@
     color: #ffc52e;
     font-size: 4.5rem;
 }
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="library-composition"] h1,
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="app-topnav"] a,
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="tab"] {
     font-family: "Yatra One", serif;
     font-weight: 400;
     font-size: 1.1rem;
-}
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="library-composition"] h1 {
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
 }
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="library-composition"] {
     min-height: 90vh;

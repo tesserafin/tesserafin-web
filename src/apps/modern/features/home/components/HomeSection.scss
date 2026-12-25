@@ -10,11 +10,3 @@
     flex-direction: column;
     gap: var(--rf-spacing-sm, 8px);
 }
-
-.rf-home-section__title {
-    margin: 0;
-    color: var(--rf-color-text, #fff);
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-lg, 1.17rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-}

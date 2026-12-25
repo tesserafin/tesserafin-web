@@ -99,11 +99,20 @@ const CORNERS = {
     ticket: 'Ticket'
 } as const;
 
-const FAMILY = {
+/** How the words of something are written: the same two questions everywhere. */
+const FAMILY = choice('Typeface', {
     inherit: 'Same as the text',
+    display: 'That of the titles',
     serif: 'Serif',
     mono: 'Monospaced'
-} as const;
+});
+
+const LETTERS = choice('Letters', {
+    normal: 'As written',
+    bold: 'Bold',
+    capitals: 'Capitals',
+    smallCapitals: 'Small capitals'
+});
 
 const DENSITY = {
     compact: 'Compact',
@@ -184,13 +193,8 @@ export const VOCABULARY = group('Presentation', {
             raised: 'Soft',
             hard: 'Hard, as if printed'
         }),
-        family: choice('Typeface', FAMILY),
-        letters: choice('Letters', {
-            normal: 'As written',
-            bold: 'Bold',
-            capitals: 'Capitals',
-            smallCapitals: 'Small capitals'
-        }),
+        family: FAMILY,
+        letters: LETTERS,
         hover: choice('Under the pointer', {
             tint: 'Changes shade',
             lift: 'Rises',
@@ -330,7 +334,9 @@ export const VOCABULARY = group('Presentation', {
             plain: 'From edge to edge',
             rounded: 'Rounded, within the edges',
             ruled: 'A line between each'
-        })
+        }),
+        family: FAMILY,
+        letters: LETTERS
     }),
 
     message: group('Messages', {
@@ -494,23 +500,35 @@ export const VOCABULARY = group('Presentation', {
         'A narrow window keeps the header simple: full width, at the start, icons only.'
     ),
 
-    sectionTitle: group('Section titles', {
-        family: choice('Typeface', {
-            inherit: 'Same as the text',
-            serif: 'Serif',
-            sans: 'Sans serif'
-        }),
-        size: choice('Size', { auto: "The page's own", ...SIZE }),
-        weight: choice('Weight', {
-            auto: "The page's own",
-            regular: 'Regular',
-            medium: 'Medium',
-            bold: 'Bold'
-        }),
-        align: choice('Alignment', { start: 'Start', center: 'Centre' }),
-        case: choice('Case', { none: 'As written', uppercase: 'Capitals' }),
-        spacing: choice('Space around', { normal: 'Normal', loose: 'Loose' })
-    }),
+    title: group(
+        'Titles',
+        {
+            letters: LETTERS,
+            size: choice('Size', {
+                small: 'Small',
+                medium: 'Medium',
+                large: 'Large',
+                huge: 'Very large'
+            }),
+            align: choice('Those of sections stand', {
+                start: 'At the start',
+                center: 'In the middle'
+            }),
+            mark: choice('Those of sections have', {
+                none: 'Nothing',
+                bar: 'A bar before them',
+                rule: 'A line after them',
+                sides: 'A line on each side',
+                over: 'A line above them',
+                block: 'Colour behind them'
+            }),
+            spacing: choice('Space around those', {
+                normal: 'Normal',
+                loose: 'Loose'
+            })
+        },
+        'Their typeface, its weight and its spacing are tokens: Typography — titles.'
+    ),
 
     grid: group(
         'Grids',

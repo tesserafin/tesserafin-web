@@ -29,6 +29,10 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
     'typography.fontWeight': 'weight',
     'typography.fontFamily': 'free',
     'typography.lineHeight': 'unitless',
+    'typography.display.fontWeight': 'weight',
+    'typography.display.scale': 'unitless',
+    'typography.display.lineHeight': 'unitless',
+    'typography.display.letterSpacing': 'length',
     'shape.radius': 'length',
     spacing: 'length',
     // Elevation values are CSS box-shadows on Web and a level on other renderers, so the only
@@ -48,6 +52,7 @@ const GROUP_KIND: Record<string, TokenLeafKind> = {
 const GROUP_LABEL: Record<string, string> = {
     'color.dark': 'Colour — dark',
     'color.light': 'Colour — light',
+    'typography.display': 'Typography — titles',
     'typography.fontFamily': 'Typography — families',
     'typography.fontSize': 'Typography — sizes',
     'typography.fontWeight': 'Typography — weights',

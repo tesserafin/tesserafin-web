@@ -39,6 +39,11 @@
     --rf-typography-line-height-tight: 1.2;
     --rf-typography-line-height-normal: 1.5;
     --rf-typography-line-height-loose: 1.75;
+    --rf-typography-display-font-family: "Newsreader", Georgia, serif;
+    --rf-typography-display-font-weight: 400;
+    --rf-typography-display-scale: 1.15;
+    --rf-typography-display-line-height: 1.05;
+    --rf-typography-display-letter-spacing: -0.02em;
     --rf-shape-radius-sm: 2px;
     --rf-shape-radius-md: 3px;
     --rf-shape-radius-lg: 5px;
@@ -159,10 +164,7 @@
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) {
     --rf-button-main-tone: var(--rf-color-text);
     --rf-button-main-on-tone: var(--rf-color-background);
-    --rf-button-scale: 1.12;
     --rf-field-label-color: var(--rf-color-text);
-    --rf-menu-font: "Newsreader", Georgia, serif;
-    --rf-menu-size: 1.1em;
     --rf-overlay-edge: 60%;
     --rf-slider-track: 1px;
     --rf-toggle-edge-width: 1px;
@@ -170,19 +172,10 @@
     --rf-toggle-ink: var(--rf-color-primary);
     --rf-toggle-edge-on: currentcolor;
 }
-:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] h2 {
-    font-family: "Newsreader", Georgia, serif;
-    font-weight: 400;
-    line-height: 1;
-}
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] p {
-    font-family: "Newsreader", Georgia, serif;
+    font-family: var(--rf-typography-display-font-family);
     font-style: italic;
     font-size: var(--rf-typography-font-size-md);
-}
-:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="media-shelf"] {
-    border-top: 2px solid var(--rf-color-text);
-    padding-top: 0.75rem;
 }
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] {
     border-radius: 0;

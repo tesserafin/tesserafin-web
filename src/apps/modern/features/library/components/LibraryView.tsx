@@ -15,9 +15,10 @@ import {
     EmptyState,
     ErrorState,
     LoadingState,
+    type TabItem,
     Tabs,
-    usePresentation,
-    type TabItem
+    Title,
+    usePresentation
 } from 'ui';
 
 import { useLibraryInfo } from '../api/useLibraryInfo';
@@ -292,7 +293,7 @@ const LibraryView: FC = () => {
                 data-rf-library-card-aspect={recipe.cardAspect}
                 data-rf-library-filters={recipe.filters}
             >
-                <h1 className='rf-library-view__title'>{libraryName}</h1>
+                <Title kind='page'>{libraryName}</Title>
 
                 <Tabs
                     className='rf-library-view__destinations'

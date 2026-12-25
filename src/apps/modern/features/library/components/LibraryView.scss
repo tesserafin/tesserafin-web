@@ -11,14 +11,6 @@
     padding: var(--rf-spacing-md, 16px);
 }
 
-.rf-library-view__title {
-    margin: 0;
-    color: var(--rf-color-text, #fff);
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-xl, 1.6rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-}
-
 .rf-library-view__controls {
     display: flex;
     flex-wrap: wrap;

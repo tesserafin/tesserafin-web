@@ -30,7 +30,9 @@ export const ErrorState: FC<ErrorStateProps> = ({
 
     return (
         <div className={classes} data-rf-slot='state-error' role='alert'>
-            <p className='rf-error-state__title'>{title}</p>
+            <p data-rf-slot='title' data-rf-title='group'>
+                {title}
+            </p>
             <p className='rf-error-state__message'>{message}</p>
             {retryLabel && onRetry && (
                 <button

@@ -194,7 +194,7 @@ describe('Theme Studio component selection', () => {
             };
             pick('[data-rf-preview-header] button', 'header');
             pick('.rf-studio-preview__nav-item', 'navigation');
-            pick('.rf-section-title', 'sectionTitle');
+            pick('[data-rf-slot="title"]', 'title');
             pick('.rf-studio-preview__home', 'page.home');
             choose('studio-surface', 'library');
             pick('.rf-studio-preview__library-filters', 'page.library');
