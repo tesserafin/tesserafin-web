@@ -13,7 +13,7 @@ import {
     DRAFT_KIND
 } from './draftFormat';
 import type { OfficialThemeSource } from './officialSources';
-import { setTokenValue } from './tokenModel';
+import { getTokenValue, setTokenValue } from './tokenModel';
 import {
     EXTENSION,
     type ThemePackageFile,
@@ -105,7 +105,13 @@ export interface DraftHistory {
 }
 
 export type DraftAction =
-    | { type: 'set-token'; path: string; value: string | number }
+    | {
+          type: 'set-token';
+          path: string;
+          value: string | number;
+          /** The colours that were the same go with it. */
+          linked?: boolean;
+      }
     | { type: 'set-presentation'; presentation: ThemePresentation }
     | { type: 'set-text'; slots: ThemeTextSlots }
     | { type: 'set-source-css'; css: string }
@@ -124,6 +130,18 @@ export type DraftAction =
 export function initHistory(draft: ThemeDraft): DraftHistory {
     return { past: [], present: draft, future: [], origin: draft };
 }
+
+/** What is drawn in the colour of another thing, until an author gives it one of its own. */
+const FOLLOWERS: Readonly<Record<string, readonly string[]>> = {
+    primary: ['progressFill', 'focus'],
+    background: ['scrollbarTrack']
+};
+const followersOf = (path: string): string[] => {
+    const at = path.lastIndexOf('.') + 1;
+    return (FOLLOWERS[path.slice(at)] ?? []).map(
+        (follower) => path.slice(0, at) + follower
+    );
+};
 
 /** Pushes a new present, discarding any redo branch — the standard linear-history rule. */
 function commit(history: DraftHistory, next: ThemeDraft): DraftHistory {
@@ -151,10 +169,15 @@ export function draftReducer(
 
     switch (action.type) {
         case 'set-token': {
-            const tokens = setTokenValue(
-                history.present.tokens,
-                action.path,
-                action.value
+            const { path, value, linked } = action;
+            const before = history.present.tokens;
+            const old = getTokenValue(before, path);
+            const paths = [path, ...(linked ? followersOf(path) : [])].filter(
+                (at) => getTokenValue(before, at) === old
+            );
+            const tokens = paths.reduce(
+                (next, at) => setTokenValue(next, at, value),
+                before
             );
             return commit(history, { ...history.present, tokens });
         }

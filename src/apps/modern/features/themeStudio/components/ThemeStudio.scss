@@ -1,35 +1,139 @@
 /**
- * Studio chrome. Deliberately NOT token-driven, unlike `PreviewCanvas.scss`: this is the app's own
- * UI and must keep the user's real active theme, so that editing a draft to something unreadable
- * never makes the editor itself unreadable.
+ * The Studio has the window to itself, as a tool does: a bar, the form, and the application beside it.
+ * It keeps the colours of the person's own theme, so that a draft one cannot read never makes the form
+ * itself unreadable.
  */
 
-.rf-theme-studio {
-    max-width: 1600px;
-    margin: 0 auto;
-}
-
 .rf-theme-studio__layout {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
     display: grid;
-    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.35fr);
-    gap: 2rem;
-    align-items: start;
+    grid-template: auto minmax(0, 1fr) / minmax(20rem, 26rem) minmax(0, 1fr);
+    grid-template-areas:
+        'bar bar'
+        'form stage';
+    color: var(--rf-color-text);
+    background: var(--rf-color-background);
 }
 
-@media (max-width: 1100px) {
-    .rf-theme-studio__layout {
-        grid-template-columns: 1fr;
-    }
+/* What is under it cannot be seen, nor reached with a keyboard. */
+:root:has(.rf-theme-studio__layout) :is(.MuiAppBar-root, [data-rf-slot='nav'], [data-rf-slot='now-playing']) {
+    visibility: hidden;
+}
+
+.rf-theme-studio__bar,
+.rf-theme-studio__stage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rf-spacing-sm);
+}
+
+.rf-theme-studio__bar {
+    grid-area: bar;
+    padding: var(--rf-spacing-sm) var(--rf-spacing-md);
+    border-block-end: 1px solid var(--rf-color-divider);
+}
+
+.rf-theme-studio__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rf-theme-studio__editor {
+    grid-area: form;
+    overflow-y: auto;
+    padding: 0 var(--rf-spacing-md) var(--rf-spacing-xl);
+    border-inline-end: 1px solid var(--rf-color-divider);
+    scrollbar-gutter: stable;
+}
+
+.rf-theme-studio__editor .rf-theme-studio__tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex-wrap: wrap;
+    margin-inline: calc(-1 * var(--rf-spacing-md));
+    padding: var(--rf-spacing-sm) var(--rf-spacing-md);
+    background: var(--rf-color-background);
+}
+
+.rf-theme-studio__part {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--rf-spacing-md);
+    padding-block-start: var(--rf-spacing-md);
 }
 
 .rf-theme-studio__preview {
-    position: sticky;
-    top: 1rem;
+    grid-area: stage;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-spacing-sm);
+    min-height: 0;
+    padding: var(--rf-spacing-sm) var(--rf-spacing-md);
+    background: var(--rf-color-surface);
 }
 
-@media (max-width: 1100px) {
-    .rf-theme-studio__preview {
-        position: static;
+.rf-theme-studio__stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    > iframe {
+        position: absolute;
+        inset-block-start: 0;
+        left: 50%;
+        height: var(--_height, 100%);
+        background: var(--rf-color-background);
+        border: 0;
+        box-shadow: 0 0 0 1px var(--rf-color-divider);
+        transform: translateX(-50%) scale(var(--_scale, 1));
+        transform-origin: 50% 0;
+    }
+}
+
+/* On a phone, what one changes stays in sight above the form, and each bar keeps to one line. */
+@media (width <= 60rem) {
+    .rf-theme-studio__layout {
+        grid-template: auto 45% minmax(0, 1fr) / minmax(0, 1fr);
+        grid-template-areas:
+            'bar'
+            'stage'
+            'form';
+    }
+
+    .rf-theme-studio__editor {
+        border-inline-end: 0;
+        border-block-start: 1px solid var(--rf-color-divider);
+    }
+
+    .rf-theme-studio__bar,
+    .rf-theme-studio__stage-bar,
+    .rf-theme-studio__editor .rf-theme-studio__tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        > * {
+            flex-shrink: 0;
+        }
+    }
+
+    .rf-theme-studio__name {
+        display: none;
+    }
+
+    /* The one thing the bar is for never scrolls away. */
+    .rf-theme-studio__bar > :last-child {
+        position: sticky;
+        inset-inline-end: 0;
     }
 }
 
@@ -94,7 +198,7 @@
     }
 }
 
-.rf-theme-studio__jump {
+.rf-theme-studio__stage-bar > .rf-theme-studio__jump {
     width: auto;
 }
 
@@ -108,18 +212,6 @@
     }
 }
 
-.rf-theme-studio [data-studio-settings],
-.rf-theme-studio__preview button[aria-pressed] {
+.rf-theme-studio [data-studio-settings] {
     scroll-margin-block-start: 6rem;
-}
-
-.rf-theme-studio__picking [data-studio-highlight] {
-    &,
-    & * {
-        cursor: crosshair;
-    }
-
-    outline: 3px solid white;
-    outline-offset: -4px;
-    box-shadow: inset 0 0 0 6px black;
 }

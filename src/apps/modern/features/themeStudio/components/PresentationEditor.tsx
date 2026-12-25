@@ -17,7 +17,7 @@ import {
 import { SelectField } from 'ui/components/Field/SelectField';
 
 import { SECTIONS } from '../sections';
-import { SettingsTitle } from './ComponentPicker';
+import { SettingsTitle } from './StudioLayout';
 
 type Path = readonly string[];
 type Tree = Record<string, unknown>;
@@ -30,10 +30,14 @@ interface FieldProps<F> {
     write: (path: Path, value: unknown) => void;
 }
 
-const get = (tree: unknown, path: Path): unknown =>
+export const get = (tree: unknown, path: Path): unknown =>
     path.reduce((node, key) => (node as Tree | undefined)?.[key], tree);
 
-const set = (tree: unknown, [key, ...rest]: Path, value: unknown): Tree => ({
+export const set = (
+    tree: unknown,
+    [key, ...rest]: Path,
+    value: unknown
+): Tree => ({
     ...(tree as Tree | undefined),
     [key]: rest.length
         ? set((tree as Tree | undefined)?.[key], rest, value)
@@ -41,36 +45,41 @@ const set = (tree: unknown, [key, ...rest]: Path, value: unknown): Tree => ({
 });
 
 export interface PresentationEditorProps {
+    /** What is on every page, or each page on its own. */
+    part: 'components' | 'pages';
     presentation: ThemePresentation;
     onChange: (presentation: ThemePresentation) => void;
 }
 
 /** The form of everything a theme can choose, read from the vocabulary. */
 export const PresentationEditor: FC<PresentationEditorProps> = ({
+    part,
     presentation,
     onChange
 }) => {
     const complete = resolvePresentation({ presentation });
 
     return (
-        <Stack spacing={3} data-testid='theme-studio-presentation-editor'>
-            {[...SECTIONS].map(([id, group]) => (
-                <Stack
-                    key={id}
-                    spacing={2}
-                    data-testid={`theme-studio-${attributeOf(id.split('.'))}`}
-                >
-                    <SettingsTitle section={id} />
-                    <GroupFields
-                        field={group}
-                        path={id.split('.')}
-                        read={(path) => get(complete, path)}
-                        write={(path, value) =>
-                            onChange(set(presentation, path, value))
-                        }
-                    />
-                </Stack>
-            ))}
+        <Stack spacing={3} data-testid={`theme-studio-presentation-${part}`}>
+            {[...SECTIONS]
+                .filter(([id]) => id.startsWith('page.') === (part === 'pages'))
+                .map(([id, group]) => (
+                    <Stack
+                        key={id}
+                        spacing={2}
+                        data-testid={`theme-studio-${attributeOf(id.split('.'))}`}
+                    >
+                        <SettingsTitle section={id} />
+                        <GroupFields
+                            field={group}
+                            path={id.split('.')}
+                            read={(path) => get(complete, path)}
+                            write={(path, value) =>
+                                onChange(set(presentation, path, value))
+                            }
+                        />
+                    </Stack>
+                ))}
         </Stack>
     );
 };
@@ -121,8 +130,14 @@ const GroupFields: FC<FieldProps<Group>> = ({ field, path, ...draft }) => (
     </>
 );
 
-const ChoiceField: FC<FieldProps<Choice>> = ({ field, path, read, write }) => {
-    const name = `presentation-${attributeOf(path)}`;
+export const ChoiceField: FC<FieldProps<Choice> & { prefix?: string }> = ({
+    field,
+    path,
+    read,
+    write,
+    prefix = 'presentation'
+}) => {
+    const name = `${prefix}-${attributeOf(path)}`;
     const helpId = field.help && `${name}-help`;
     const values = valuesOf(field);
 

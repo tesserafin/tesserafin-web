@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +8,9 @@ import { resolvePresentation } from 'themes/platform/resolvePresentation';
 
 import { appliedManifest } from '../testing/applied';
 
+import { SECTIONS } from '../sections';
+import { previewFrame } from '../testing/preview';
+import { TARGETS } from './ComponentPicker';
 import { ThemeStudio } from './ThemeStudio';
 
 /**
@@ -56,6 +60,15 @@ afterEach(() => {
 /** Flows drive the whole Studio through real MUI selects: an explicit budget under suite load. */
 const FLOW_TIMEOUT = 15_000;
 
+const render = () =>
+    act(() =>
+        root.render(
+            <MemoryRouter>
+                <ThemeStudio />
+            </MemoryRouter>
+        )
+    );
+
 function clickButtonLabelled(text: string) {
     const button = [...container.querySelectorAll('button')].find((candidate) =>
         candidate.textContent?.includes(text)
@@ -76,79 +89,23 @@ function choose(name: string, value: string) {
     });
 }
 
-const preview = () =>
-    container.querySelector<HTMLElement>(
-        '[data-testid="theme-studio-preview-header"]'
-    );
-const bar = (state: 'rest' | 'scrolled') =>
-    container.querySelector<HTMLElement>(`[data-rf-preview-header="${state}"]`);
-const names = (state: 'rest' | 'scrolled') =>
-    [...(bar(state)?.querySelectorAll<HTMLElement>('a, button') ?? [])].map(
-        (el) => el.getAttribute('aria-label') ?? el.textContent?.trim()
-    );
-
 describe('Theme Studio — THEME-B2 header settings are real', () => {
-    it(
-        'centred layout keeps the order: brand, destinations, actions, account',
-        () => {
-            act(() => root.render(<ThemeStudio />));
-            clickButtonLabelled('Copy Tesserafin Classic');
-            const before = names('rest');
-            choose('presentation-header-layout', 'centered');
-            expect(
-                bar('rest')?.querySelector('[data-rf-header-layout="centered"]')
-            ).not.toBeNull();
-            expect(names('rest')).toEqual(before);
-        },
-        FLOW_TIMEOUT
-    );
-
-    it(
-        'labels: each action shows its name; a live session keeps its device name',
-        () => {
-            act(() => root.render(<ThemeStudio />));
-            clickButtonLabelled('Copy Tesserafin Glass');
-            choose('presentation-header-actions-labels', 'iconsAndLabels');
-            expect(
-                bar('rest')?.querySelector('.rf-header-action--labelled')
-                    ?.textContent
-            ).toBe('Cast');
-            expect(names('scrolled')).toContain('Cast: Living room TV');
-        },
-        FLOW_TIMEOUT
-    );
-
-    it(
-        'overlap draws the resting bar over a lead image, with the scrim hook',
-        () => {
-            act(() => root.render(<ThemeStudio />));
-            clickButtonLabelled('Copy Tesserafin Classic');
-            expect(
-                preview()?.querySelector('[data-rf-preview-lead]')
-            ).toBeNull();
-            choose('presentation-header-overlap', 'hero');
-            expect(
-                preview()?.querySelector('[data-rf-preview-lead]')
-            ).not.toBeNull();
-            expect(bar('rest')?.dataset.rfHeaderOverlap).toBe('hero');
-            expect(bar('scrolled')?.dataset.rfHeaderOverlap).toBeUndefined();
-        },
-        FLOW_TIMEOUT
-    );
-
     it(
         'reaches the live record on Apply, siblings kept',
         () => {
-            act(() => root.render(<ThemeStudio />));
+            act(() =>
+                root.render(
+                    <MemoryRouter>
+                        <ThemeStudio />
+                    </MemoryRouter>
+                )
+            );
             clickButtonLabelled('Copy Tesserafin Glass');
             choose('presentation-header-actions-labels', 'iconsAndLabels');
             choose('presentation-header-layout', 'centered');
             choose('presentation-header-overlap', 'hero');
             choose('presentation-header-anchor', 'sticky');
             choose('presentation-header-search', 'field');
-            expect(
-                bar('rest')?.querySelector('input[type="search"]')
-            ).not.toBeNull();
             clickButtonLabelled('Apply to Tesserafin');
             const applied = appliedManifest()?.presentation;
             expect(applied?.header).toMatchObject({
@@ -173,17 +130,24 @@ describe('Theme Studio — THEME-B2 header settings are real', () => {
 
 describe('Theme Studio component selection', () => {
     it(
-        'opens the nearest settings across pages without changing the draft',
+        'opens the settings of what one points at, and changes nothing',
         () => {
-            act(() => root.render(<ThemeStudio />));
+            render();
             clickButtonLabelled('Copy Tesserafin Classic');
+            const frame = previewFrame(container)!;
+            const page = document.implementation.createHTMLDocument();
+            Object.defineProperty(frame, 'contentDocument', { value: page });
+            page.body.innerHTML = `
+                <header class="MuiAppBar-root"><nav data-rf-slot="nav"><a>Films</a></nav><i></i></header>
+                <div data-rf-slot="item-details"><h1 data-rf-slot="title"><b>Name</b></h1>
+                <div data-rf-slot="media-grid"><a data-rf-slot="media-card"><u>Card</u></a></div><p></p></div>`;
+            act(() => frame.dispatchEvent(new Event('load')));
+            const followed = vi.fn();
+            page.body.addEventListener('click', followed);
+
             const pick = (selector: string, section: string) => {
                 clickButtonLabelled('Pick component');
-                const element = container.querySelector<HTMLElement>(
-                    `[data-testid="theme-studio-preview"] ${selector}`
-                );
-                if (!element) throw new Error(selector);
-                act(() => element.click());
+                act(() => page.querySelector<HTMLElement>(selector)?.click());
                 expect(
                     document.activeElement?.getAttribute('data-studio-settings')
                 ).toBe(section);
@@ -192,19 +156,25 @@ describe('Theme Studio component selection', () => {
                     'Pick component'
                 );
             };
-            pick('[data-rf-preview-header] [data-rf-slot="brand"]', 'header');
-            pick('[data-rf-slot="nav-item"]', 'navigation');
-            pick('[data-rf-slot="title"]', 'title');
-            pick('.rf-studio-preview__home', 'page.home');
-            choose('studio-surface', 'library');
-            pick('.rf-studio-preview__library-filters', 'page.library');
+            pick('nav a', 'navigation');
+            pick('header i', 'header');
+            pick('h1 b', 'title');
+            pick('u', 'mediaCard');
             pick('[data-rf-slot="media-grid"]', 'grid');
-            pick('[data-rf-slot="media-card"]', 'mediaCard');
-            choose('studio-surface', 'itemDetails');
-            pick('.rf-studio-preview__facts', 'page.itemDetails');
-            pick('.rf-studio-preview__hero', 'surface');
+            pick('p', 'page.itemDetails');
+            expect(followed).not.toHaveBeenCalled();
+            // Nothing stays of it once something was chosen.
+            page.querySelector('u')?.dispatchEvent(
+                new MouseEvent('click', { bubbles: true })
+            );
+            expect(followed).toHaveBeenCalledOnce();
             expect(appliedManifest()).toBeUndefined();
         },
         FLOW_TIMEOUT
     );
+
+    it('names parts of the form that exist, by what a page has', () => {
+        for (const section of Object.keys(TARGETS))
+            expect(SECTIONS.has(section), section).toBe(true);
+    });
 });

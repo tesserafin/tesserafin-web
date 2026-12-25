@@ -69,10 +69,12 @@ async function applyRecipeThroughStudio(
      * "no" for a page that had not drawn anything yet, so the click was skipped and the editor was
      * then waited for on a page still showing the start step.
      */
-    await expect(start.or(editor).first()).toBeVisible({ timeout: 30_000 });
+    const pages = page.getByRole('tab', { name: 'Pages', exact: true });
+    await expect(start.or(pages).first()).toBeVisible({ timeout: 30_000 });
     if (await start.isVisible().catch(() => false)) {
         await start.click();
     }
+    await pages.click();
     await expect(
         editor,
         'the Studio must offer a real Home composition control'

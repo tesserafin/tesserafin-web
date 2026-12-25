@@ -2,7 +2,6 @@ import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Button from 'ui/components/Button/Button';
 import { SelectField } from 'ui/components/Field/SelectField';
-import Divider from '@mui/material/Divider';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
@@ -10,9 +9,11 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useCallback, useRef, useState } from 'react';
 
+import { Link } from 'react-router-dom';
+
 import { themeChoice } from 'themes/registry';
 import { packageStudio } from '../accountStudio';
-import { ComponentPicker, StudioLayout } from './ComponentPicker';
+import { StudioLayout, StudioPart, StudioTabs } from './StudioLayout';
 import { ContrastReport } from './ContrastReport';
 import {
     attachCopyFiles,
@@ -26,31 +27,20 @@ import { useThemeStudio } from '../useThemeStudio';
 
 import { PresentationEditor } from './PresentationEditor';
 import { TextSlotsEditor } from './TextSlotsEditor';
-import type { ThemeTextSlots } from 'themes/platform/contract';
-import {
-    PreviewCanvas,
-    type PreviewProfile,
-    type PreviewSurface
-} from './PreviewCanvas';
-import { TokenEditor, TokenEditorLegend } from './TokenEditor';
+import type {
+    ThemePresentation,
+    ThemeTextSlots
+} from 'themes/platform/contract';
+import { Essentials } from './Essentials';
+import { LivePreview, type StudioScreen } from './LivePreview';
+import { TokenEditor } from './TokenEditor';
 import { PackageEditor } from './PackageEditor';
 import { WebSourceEditor } from './WebSourceEditor';
 import { useProtectedSurface } from 'themes/platform/protectedSurface';
 
 import './ThemeStudio.scss';
 
-const PROFILES: { value: PreviewProfile; label: string }[] = [
-    { value: 'pointer', label: 'Desktop / pointer' },
-    { value: 'touch', label: 'Mobile / touch' },
-    { value: 'remote', label: 'TV / remote' }
-];
-
-const SURFACES: { value: PreviewSurface; label: string }[] = [
-    { value: 'home', label: 'Home' },
-    { value: 'library', label: 'Library' },
-    { value: 'itemDetails', label: 'Item details' },
-    { value: 'login', label: 'Sign in' }
-];
+const HOME: readonly StudioScreen[] = [{ label: 'Home', path: '/home' }];
 
 const MODES = [
     { value: 'dark', label: 'Dark' },
@@ -58,11 +48,7 @@ const MODES = [
 ];
 
 /**
- * The Theme Studio alpha.
- *
- * The whole path, in one screen: start from an official theme → edit a local draft → see it under
- * three interaction profiles and four accessibility states → validate → export or import → apply
- * explicitly.
+ * The Theme Studio: a form on one side, and on the other the application as the draft draws it.
  *
  * Drafts stay on this device. Apply shows one here, publishing shares a validated snapshot with the
  * other devices of the account.
@@ -73,12 +59,12 @@ export const ThemeStudio: FC<{
     /** Shows the draft that was just applied on this device, or stops showing it. */
     onApply?: (applied: boolean) => Promise<void>;
     onPublish?: (base: string, snapshot: string) => Promise<void>;
-}> = ({ applied, onApply, onPublish }) => {
+    /** Where the preview can go at once. One goes anywhere from there. */
+    screens?: readonly StudioScreen[];
+}> = ({ applied, onApply, onPublish, screens = HOME }) => {
     // The Studio removes a broken theme, so no theme CSS may reach it (RFC-0007 §7.2).
     useProtectedSurface();
     const [mode, setMode] = useState<'light' | 'dark'>('dark');
-    const [profile, setProfile] = useState<PreviewProfile>('pointer');
-    const [surface, setSurface] = useState<PreviewSurface>('home');
     const [reducedMotion, setReducedMotion] = useState(false);
     const [reducedTransparency, setReducedTransparency] = useState(false);
     const [newName, setNewName] = useState('My theme');
@@ -109,6 +95,22 @@ export const ThemeStudio: FC<{
     // Stable, so the memoised text editor does not re-render on every token or recipe edit.
     const onTextChange = useCallback(
         (slots: ThemeTextSlots) => dispatch({ type: 'set-text', slots }),
+        [dispatch]
+    );
+
+    const onToken = useCallback(
+        (path: string, value: string | number) =>
+            dispatch({ type: 'set-token', path, value }),
+        [dispatch]
+    );
+    const onEssential = useCallback(
+        (path: string, value: string | number) =>
+            dispatch({ type: 'set-token', path, value, linked: true }),
+        [dispatch]
+    );
+    const onPresentation = useCallback(
+        (next: ThemePresentation) =>
+            dispatch({ type: 'set-presentation', presentation: next }),
         [dispatch]
     );
 
@@ -155,21 +157,9 @@ export const ThemeStudio: FC<{
         [importDraft]
     );
 
-    return (
-        <Stack spacing={3} className='rf-theme-studio'>
-            <Stack spacing={1}>
-                <Typography variant='h2'>Theme Studio</Typography>
-                <Typography
-                    variant='body2'
-                    sx={{
-                        color: 'text.secondary'
-                    }}
-                >
-                    Start with a built-in theme. Edit offline, apply changes in
-                    this browser or publish a snapshot to your account.
-                </Typography>
-            </Stack>
-
+    const presentation = state.draft?.manifest.presentation ?? {};
+    const alerts = (
+        <>
             {copyError && (
                 <Alert severity='warning'>
                     The saved copies could not be updated. Check browser storage
@@ -203,7 +193,27 @@ export const ThemeStudio: FC<{
                     Your current draft is untouched.
                 </Alert>
             )}
+        </>
+    );
 
+    return (
+        <Stack spacing={3} className='rf-theme-studio'>
+            {!state.draft && (
+                <Stack spacing={1}>
+                    <Typography variant='h2'>Theme Studio</Typography>
+                    <Typography
+                        variant='body2'
+                        sx={{
+                            color: 'text.secondary'
+                        }}
+                    >
+                        Start with a built-in theme. Edit offline, apply changes
+                        in this browser or publish a snapshot to your account.
+                    </Typography>
+                </Stack>
+            )}
+
+            {!state.draft && alerts}
             {!state.draft ? (
                 <Stack spacing={2} className='rf-theme-studio__start'>
                     {copies.length > 0 && (
@@ -315,120 +325,125 @@ export const ThemeStudio: FC<{
                 </Stack>
             ) : (
                 <StudioLayout>
+                    <div className='rf-theme-studio__bar'>
+                        <Link
+                            to='/appearance'
+                            data-rf-slot='button'
+                            data-rf-button='quiet'
+                        >
+                            Close
+                        </Link>
+                        <strong className='rf-theme-studio__name'>
+                            {state.draft.manifest.name}
+                        </strong>
+                        <Button
+                            variant='outlined'
+                            onClick={() => dispatch({ type: 'undo' })}
+                            disabled={!state.canUndo}
+                        >
+                            Undo
+                        </Button>
+                        <Button
+                            variant='outlined'
+                            onClick={() => dispatch({ type: 'redo' })}
+                            disabled={!state.canRedo}
+                        >
+                            Redo
+                        </Button>
+                        <SelectField
+                            name='studio-mode'
+                            label='Mode'
+                            value={mode}
+                            options={MODES}
+                            onChange={(value) =>
+                                setMode(value as 'light' | 'dark')
+                            }
+                        />
+                        {applied && (
+                            <Button variant='outlined' onClick={stopApplying}>
+                                Stop using this theme
+                            </Button>
+                        )}
+                        <Button
+                            variant='contained'
+                            onClick={applyHere}
+                            disabled={state.issues.length > 0}
+                            data-testid='theme-studio-apply'
+                        >
+                            Apply to Tesserafin
+                        </Button>
+                    </div>
+
                     <section
                         className='rf-theme-studio__editor'
                         aria-label='Theme editor'
                     >
-                        <Stack spacing={2}>
-                            <Stack
-                                direction='row'
-                                spacing={1}
-                                sx={{
-                                    flexWrap: 'wrap'
-                                }}
+                        <StudioTabs />
+                        {alerts}
+                        {state.issues.length > 0 && (
+                            <Alert
+                                severity='error'
+                                data-testid='theme-studio-validation'
                             >
-                                <Button
-                                    onClick={() => dispatch({ type: 'undo' })}
-                                    disabled={!state.canUndo}
-                                >
-                                    Undo
-                                </Button>
-                                <Button
-                                    onClick={() => dispatch({ type: 'redo' })}
-                                    disabled={!state.canRedo}
-                                >
-                                    Redo
-                                </Button>
-                                <Button
-                                    onClick={() => dispatch({ type: 'reset' })}
-                                    disabled={!state.dirty}
-                                >
-                                    Reset
-                                </Button>
-                                <Button
-                                    disabled={state.issues.length > 0}
-                                    onClick={() => {
-                                        if (
-                                            !state.draft ||
-                                            !saveCopy(state.draft)
-                                        ) {
-                                            setCopyError(true);
-                                            return;
-                                        }
-                                        setCopies(savedCopies());
-                                        setCopyError(false);
-                                        discard();
-                                    }}
-                                >
-                                    Save a copy and close
-                                </Button>
-                                <Button onClick={handleExport}>Export</Button>
-                                <Button
-                                    onClick={() => fileInput.current?.click()}
-                                >
-                                    Import
-                                </Button>
-                                <Button color='error' onClick={discard}>
-                                    Discard draft
-                                </Button>
-                            </Stack>
-
-                            <Typography
-                                variant='body2'
-                                sx={{
-                                    color: 'text.secondary'
-                                }}
-                            >
-                                Based on {state.draft.basedOn.name}{' '}
-                                {state.draft.basedOn.version} · id{' '}
-                                <code>{state.draft.manifest.id}</code>
-                            </Typography>
-
-                            {state.issues.length > 0 && (
-                                <Alert
-                                    severity='error'
-                                    data-testid='theme-studio-validation'
-                                >
-                                    <AlertTitle>
-                                        {state.issues.length} value
-                                        {state.issues.length === 1 ? '' : 's'}{' '}
-                                        cannot be applied yet
-                                    </AlertTitle>
-                                    <ul>
-                                        {state.issues
-                                            .slice(0, 8)
-                                            .map((issue) => (
-                                                <li
-                                                    key={`${issue.path}-${issue.message}`}
-                                                >
-                                                    {issue.message}
-                                                </li>
-                                            ))}
-                                    </ul>
-                                </Alert>
-                            )}
-
-                            <Divider />
-                            <TokenEditorLegend />
-                            <TokenEditor
+                                <AlertTitle>
+                                    {state.issues.length} value
+                                    {state.issues.length === 1 ? '' : 's'}{' '}
+                                    cannot be applied yet
+                                </AlertTitle>
+                                <ul>
+                                    {state.issues.slice(0, 8).map((issue) => (
+                                        <li
+                                            key={`${issue.path}-${issue.message}`}
+                                        >
+                                            {issue.message}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Alert>
+                        )}
+                        <StudioPart part='essentials'>
+                            <Essentials
                                 tokens={state.draft.tokens}
-                                onChange={(path, value) =>
-                                    dispatch({ type: 'set-token', path, value })
+                                mode={mode}
+                                presentation={presentation}
+                                onToken={onEssential}
+                                onPresentation={onPresentation}
+                            />
+                        </StudioPart>
+                        <StudioPart part='colours'>
+                            <ContrastReport
+                                colors={
+                                    state.draft.tokens.color[mode] ??
+                                    state.draft.tokens.color.dark
                                 }
                             />
-                            <Divider />
+                            <TokenEditor
+                                part='colours'
+                                open='Colour — dark'
+                                tokens={state.draft.tokens}
+                                onChange={onToken}
+                            />
+                        </StudioPart>
+                        <StudioPart part='measures'>
+                            <TokenEditor
+                                part='measures'
+                                tokens={state.draft.tokens}
+                                onChange={onToken}
+                            />
+                        </StudioPart>
+                        <StudioPart part='components'>
                             <PresentationEditor
-                                presentation={
-                                    state.draft.manifest.presentation ?? {}
-                                }
-                                onChange={(presentation) =>
-                                    dispatch({
-                                        type: 'set-presentation',
-                                        presentation
-                                    })
-                                }
+                                part='components'
+                                presentation={presentation}
+                                onChange={onPresentation}
                             />
-                            <Divider />
+                        </StudioPart>
+                        <StudioPart part='pages'>
+                            <PresentationEditor
+                                part='pages'
+                                presentation={presentation}
+                                onChange={onPresentation}
+                            />
                             <Typography variant='h3' component='h3'>
                                 Texts
                             </Typography>
@@ -436,14 +451,8 @@ export const ThemeStudio: FC<{
                                 slots={state.draft.manifest.text?.slots}
                                 onChange={onTextChange}
                             />
-                            <Divider />
-                            <WebSourceEditor
-                                css={state.draft.manifest.web?.css ?? ''}
-                                onChange={(css) =>
-                                    dispatch({ type: 'set-source-css', css })
-                                }
-                            />
-                            <Divider />
+                        </StudioPart>
+                        <StudioPart part='files'>
                             <PackageEditor
                                 manifest={state.draft.manifest}
                                 onAsset={(role, file) =>
@@ -456,95 +465,65 @@ export const ThemeStudio: FC<{
                                     dispatch({ type: 'remove-font', index })
                                 }
                             />
-                        </Stack>
-                    </section>
-
-                    <section
-                        className='rf-theme-studio__preview'
-                        aria-label='Theme preview'
-                    >
-                        <Stack spacing={2}>
-                            <Stack
-                                direction='row'
-                                spacing={2}
-                                sx={{
-                                    flexWrap: 'wrap'
-                                }}
-                            >
-                                <SelectField
-                                    name='studio-profile'
-                                    label='Preview profile'
-                                    value={profile}
-                                    options={PROFILES}
-                                    onChange={(value) =>
-                                        setProfile(value as PreviewProfile)
-                                    }
-                                />
-
-                                <SelectField
-                                    name='studio-surface'
-                                    label='Screen'
-                                    value={surface}
-                                    options={SURFACES}
-                                    onChange={(value) =>
-                                        setSurface(value as PreviewSurface)
-                                    }
-                                />
-
-                                <SelectField
-                                    name='studio-mode'
-                                    label='Mode'
-                                    value={mode}
-                                    options={MODES}
-                                    onChange={(value) =>
-                                        setMode(value as 'light' | 'dark')
-                                    }
-                                />
-                            </Stack>
-
-                            <Stack
-                                direction='row'
-                                spacing={2}
-                                sx={{
-                                    flexWrap: 'wrap'
-                                }}
-                            >
-                                <FormControlLabel
-                                    control={
-                                        <Switch
-                                            checked={reducedMotion}
-                                            onChange={(event) =>
-                                                setReducedMotion(
-                                                    event.target.checked
-                                                )
-                                            }
-                                        />
-                                    }
-                                    label='Reduced motion'
-                                />
-                                <FormControlLabel
-                                    control={
-                                        <Switch
-                                            checked={reducedTransparency}
-                                            onChange={(event) =>
-                                                setReducedTransparency(
-                                                    event.target.checked
-                                                )
-                                            }
-                                        />
-                                    }
-                                    label='Reduced transparency'
-                                />
-                            </Stack>
-
-                            <ContrastReport
-                                colors={
-                                    state.draft.tokens.color[mode] ??
-                                    state.draft.tokens.color.dark
+                            <WebSourceEditor
+                                css={state.draft.manifest.web?.css ?? ''}
+                                onChange={(css) =>
+                                    dispatch({ type: 'set-source-css', css })
                                 }
                             />
+                        </StudioPart>
+                        <StudioPart part='theme'>
+                            <Typography
+                                variant='body2'
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                Based on {state.draft.basedOn.name}{' '}
+                                {state.draft.basedOn.version} · id{' '}
+                                <code>{state.draft.manifest.id}</code>
+                                <br />
+                                {applied
+                                    ? 'This device shows the theme you applied.'
+                                    : 'This device follows your settings.'}
+                            </Typography>
+                            <Button
+                                variant='outlined'
+                                disabled={state.issues.length > 0}
+                                onClick={() => {
+                                    if (
+                                        !state.draft ||
+                                        !saveCopy(state.draft)
+                                    ) {
+                                        setCopyError(true);
+                                        return;
+                                    }
+                                    setCopies(savedCopies());
+                                    setCopyError(false);
+                                    discard();
+                                }}
+                            >
+                                Save a copy and close
+                            </Button>
+                            <Button variant='outlined' onClick={handleExport}>
+                                Export
+                            </Button>
+                            <Button
+                                variant='outlined'
+                                onClick={() => fileInput.current?.click()}
+                            >
+                                Import
+                            </Button>
+                            <Button
+                                variant='outlined'
+                                onClick={() => dispatch({ type: 'reset' })}
+                                disabled={!state.dirty}
+                            >
+                                Reset
+                            </Button>
+                            <Button color='error' onClick={discard}>
+                                Discard draft
+                            </Button>
                             {onPublish && (
-                                <Stack spacing={1}>
+                                <>
                                     <Typography variant='body2'>
                                         Share this theme’s colours, text and
                                         page layouts with your account. Device
@@ -577,59 +556,51 @@ export const ThemeStudio: FC<{
                                             your connection and theme package.
                                         </Alert>
                                     )}
-                                </Stack>
+                                </>
                             )}
-                            {state.presentation && (
-                                <ComponentPicker
-                                    key={surface}
-                                    surface={surface}
-                                >
-                                    <PreviewCanvas
-                                        draft={state.draft}
-                                        presentation={state.presentation}
-                                        profile={profile}
-                                        mode={mode}
-                                        reducedMotion={reducedMotion}
-                                        reducedTransparency={
-                                            reducedTransparency
-                                        }
-                                        surface={surface}
-                                    />
-                                </ComponentPicker>
-                            )}
+                        </StudioPart>
+                    </section>
 
-                            <Stack
-                                direction='row'
-                                spacing={2}
-                                sx={{
-                                    alignItems: 'center'
-                                }}
-                            >
-                                <Button
-                                    variant='contained'
-                                    onClick={applyHere}
-                                    disabled={state.issues.length > 0}
-                                    data-testid='theme-studio-apply'
-                                >
-                                    Apply to Tesserafin
-                                </Button>
-                                {applied && (
-                                    <Button onClick={stopApplying}>
-                                        Stop using this theme
-                                    </Button>
-                                )}
-                                <Typography
-                                    variant='body2'
-                                    sx={{
-                                        color: 'text.secondary'
-                                    }}
-                                >
-                                    {applied
-                                        ? 'This device shows the theme you applied.'
-                                        : 'This device follows your settings.'}
-                                </Typography>
-                            </Stack>
-                        </Stack>
+                    <section
+                        className='rf-theme-studio__preview'
+                        aria-label='Theme preview'
+                    >
+                        <LivePreview
+                            draft={state.draft}
+                            broken={state.issues.length > 0}
+                            mode={mode}
+                            screens={screens}
+                            reducedMotion={reducedMotion}
+                            reducedTransparency={reducedTransparency}
+                        />
+                        <div className='rf-theme-studio__stage-bar'>
+                            <FormControlLabel
+                                control={
+                                    <Switch
+                                        checked={reducedMotion}
+                                        onChange={(event) =>
+                                            setReducedMotion(
+                                                event.target.checked
+                                            )
+                                        }
+                                    />
+                                }
+                                label='Reduced motion'
+                            />
+                            <FormControlLabel
+                                control={
+                                    <Switch
+                                        checked={reducedTransparency}
+                                        onChange={(event) =>
+                                            setReducedTransparency(
+                                                event.target.checked
+                                            )
+                                        }
+                                    />
+                                }
+                                label='Reduced transparency'
+                            />
+                        </div>
                     </section>
                 </StudioLayout>
             )}

@@ -1,6 +1,7 @@
 import { debug } from 'utils/debug';
 
 import { LayoutMode } from 'constants/layoutMode';
+import { framedLayout } from 'themes/studioFrame';
 
 import { appHost } from './apphost';
 import browser from '../scripts/browser';
@@ -68,7 +69,7 @@ class LayoutManager {
     }
 
     init() {
-        const saved = this.getSavedLayout();
+        const saved = framedLayout || this.getSavedLayout();
         if (saved) {
             this.setLayout(saved, false);
         } else {

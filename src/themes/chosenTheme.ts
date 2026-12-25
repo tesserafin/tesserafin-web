@@ -3,6 +3,7 @@
 import type { ShownTheme } from './platform/contract';
 import { lightDevice, officialTheme } from './registry';
 import { showThemes } from './shownTheme';
+import { studioFrame } from './studioFrame';
 
 /** What stands, instead of an official theme, for the draft applied on this device. */
 export const APPLIED_DRAFT = 'draft';
@@ -39,6 +40,7 @@ let shown: ChosenThemes | undefined;
 
 /** Shows what a person chose. Of several calls, only the last one counts. */
 export async function showChosenThemes(chosen: ChosenThemes): Promise<void> {
+    if (studioFrame) return;
     const call = ++latest;
     shown = chosen;
     const { account, dashboard } = chosen;
@@ -49,6 +51,13 @@ export async function showChosenThemes(chosen: ChosenThemes): Promise<void> {
         app,
         dashboard: dashboard ? officialTheme(dashboard) : undefined
     });
+}
+
+if (studioFrame) {
+    const frame = studioFrame;
+    void import('apps/modern/features/themeStudio/framedTheme').then(
+        ({ followStudio }) => followStudio(frame)
+    );
 }
 
 // The device went from light to dark: a theme that follows it does too.

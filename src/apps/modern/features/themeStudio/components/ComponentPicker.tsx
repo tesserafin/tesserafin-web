@@ -1,201 +1,154 @@
 import Button from 'ui/components/Button/Button';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import React, {
-    createContext,
-    useContext,
-    useEffect,
-    useRef,
-    useState,
-    type ReactNode
-} from 'react';
+import React, { useEffect, useEffectEvent, useState } from 'react';
 
 import { SECTIONS } from '../sections';
-import type { PreviewSurface } from './PreviewCanvas';
+import { useInspector } from './StudioLayout';
 
-// What opens which part of the form. The nearest match wins, so a card inside a grid opens the
-// cards' settings, while the gap opens the grid's.
-const targets: Record<string, string> = {
-    header: '[data-rf-preview-header]',
-    navigation: '[data-rf-slot="nav"]',
-    tabs: '[data-rf-slot="tabs"]',
-    mediaCard: '[data-rf-slot="media-card"]',
-    title: '[data-rf-slot="title"]',
-    grid: '[data-rf-slot="media-grid"]',
-    surface: '.rf-studio-preview__hero',
-    'page.home': '.rf-studio-preview__home',
-    'page.library': '[data-rf-library-layout]',
-    'page.itemDetails': '.rf-studio-preview__detail',
-    'page.login': '[data-rf-preview-login]'
+const slots = (...names: string[]) =>
+    names.map((name) => `[data-rf-slot="${name}"]`).join(', ');
+
+/**
+ * What opens which part of the form. The nearest match wins, so a card inside a grid opens the
+ * settings of the cards, and the gap between two cards those of the grid.
+ */
+export const TARGETS: Readonly<Record<string, string>> = {
+    nowPlaying: slots('now-playing'),
+    avatar: slots('avatar', 'avatar-button'),
+    iconButton: slots('icon-button', 'action-tile'),
+    button: slots('button'),
+    field: slots('field'),
+    toggle: slots('checkbox', 'radio', 'switch'),
+    slider: slots('slider'),
+    badge: slots('badge'),
+    progress: slots('progress'),
+    mediaCard: slots('media-card'),
+    list: slots('media-list'),
+    tabs: slots('tabs'),
+    title: slots('title'),
+    navigation: slots('nav'),
+    overlay: slots('dialog', 'menu', 'toast', 'tooltip'),
+    header: '.MuiAppBar-root',
+    grid: slots('media-grid'),
+    'page.home': slots('home-composition'),
+    'page.library': slots('library-composition'),
+    'page.itemDetails': slots('item-details'),
+    surface: slots('surface')
 };
-const selector = Object.values(targets).join(', ');
-function targetOf(node: EventTarget | null) {
-    return node instanceof Element ? node.closest<HTMLElement>(selector) : null;
-}
+const ANY = Object.values(TARGETS).join(', ');
+/** By what it can do, not by its class: a node of another document is of another `Element`. */
+const targetOf = (node: EventTarget | null) =>
+    (node as Element | null)?.closest?.<HTMLElement>(ANY) ?? null;
 
-function reveal(node: HTMLElement) {
-    node.focus({ preventScroll: true });
-    node.scrollIntoView?.({ block: 'start' });
-}
+const HIGHLIGHT = `
+[data-studio-highlight], [data-studio-highlight] * { cursor: crosshair !important; }
+[data-studio-highlight] {
+    outline: 3px solid white !important;
+    outline-offset: -4px !important;
+    box-shadow: inset 0 0 0 6px black !important;
+}`;
 
-interface Inspector {
-    selected?: string;
-    edit: (section: string) => void;
-    back: () => void;
-    picker: React.RefObject<HTMLButtonElement | null>;
-}
-
-const InspectorContext = createContext<Inspector | null>(null);
-
-export function StudioLayout({ children }: { children: ReactNode }) {
-    const layout = useRef<HTMLDivElement>(null);
-    const picker = useRef<HTMLButtonElement>(null);
-    const [selected, setSelected] = useState<string>();
-    const edit = (section: string) => {
-        const heading = layout.current?.querySelector<HTMLElement>(
-            `[data-studio-settings="${section}"]`
-        );
-        if (!heading) return;
-        setSelected(section);
-        reveal(heading);
-    };
-    const back = () => {
-        setSelected(undefined);
-        if (picker.current) reveal(picker.current);
-    };
-
-    return (
-        <InspectorContext.Provider value={{ selected, edit, back, picker }}>
-            <div className='rf-theme-studio__layout' ref={layout}>
-                {children}
-            </div>
-        </InspectorContext.Provider>
-    );
-}
-
-export function SettingsTitle({ section }: { section: string }) {
-    const inspector = useContext(InspectorContext);
-    return (
-        <Stack
-            direction='row'
-            sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1 }}
-        >
-            <Typography
-                variant='h3'
-                component='h3'
-                tabIndex={-1}
-                data-studio-settings={section}
-            >
-                {SECTIONS.get(section)?.label}
-            </Typography>
-            {inspector?.selected === section && (
-                <Button onClick={inspector.back}>Back to preview</Button>
-            )}
-        </Stack>
-    );
-}
-
+/** One points at something in the application, and its settings open. */
 export function ComponentPicker({
-    children,
-    surface
+    page
 }: {
-    children: ReactNode;
-    surface: PreviewSurface;
+    /** The document in the frame, once it is there. */
+    page: Document | undefined;
 }) {
-    const inspector = useContext(InspectorContext);
+    const inspector = useInspector();
     const [picking, setPicking] = useState(false);
-    const hovered = useRef<HTMLElement | null>(null);
-    const highlight = (node: HTMLElement | null) => {
-        if (hovered.current === node) return;
-        hovered.current?.removeAttribute('data-studio-highlight');
-        hovered.current = node;
-        node?.setAttribute('data-studio-highlight', '');
-    };
-    useEffect(() => {
-        if (!picking) return;
-        const cancel = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                setPicking(false);
-                inspector?.picker.current?.focus();
-            }
-        };
-        window.addEventListener('keydown', cancel);
-        return () => {
-            window.removeEventListener('keydown', cancel);
-            hovered.current?.removeAttribute('data-studio-highlight');
-            hovered.current = null;
-        };
-    }, [picking, inspector?.picker]);
-
-    if (!inspector) return children;
     const open = (section: string) => {
         setPicking(false);
         inspector.edit(section);
     };
+    const pick = useEffectEvent((node: HTMLElement | null) => {
+        const section = Object.keys(TARGETS).find((key) =>
+            node?.matches(TARGETS[key])
+        );
+        if (section) open(section);
+    });
+    const cancel = useEffectEvent(() => {
+        setPicking(false);
+        inspector.picker.current?.focus();
+    });
+
+    useEffect(() => {
+        if (!picking) return;
+        const stop = new AbortController();
+        const { signal } = stop;
+        const onKey = ({ key }: KeyboardEvent) => {
+            if (key === 'Escape') cancel();
+        };
+        window.addEventListener('keydown', onKey, { signal });
+        if (!page) return () => stop.abort();
+
+        let hovered: HTMLElement | null = null;
+        const highlight = (node: HTMLElement | null) => {
+            if (hovered === node) return;
+            hovered?.removeAttribute('data-studio-highlight');
+            hovered = node;
+            node?.setAttribute('data-studio-highlight', '');
+        };
+        const style = page.createElement('style');
+        style.textContent = HIGHLIGHT;
+        page.head.append(style);
+        const always = { capture: true, signal };
+        page.addEventListener('keydown', onKey, always);
+        page.addEventListener(
+            'pointerover',
+            ({ target }) => highlight(targetOf(target)),
+            always
+        );
+        // What one points at does nothing else.
+        for (const type of ['pointerdown', 'mousedown', 'click'])
+            page.addEventListener(
+                type,
+                (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (type === 'click') pick(targetOf(event.target));
+                },
+                always
+            );
+        return () => {
+            stop.abort();
+            highlight(null);
+            style.remove();
+        };
+    }, [page, picking]);
+
     return (
-        <Stack spacing={1}>
-            <Stack direction='row' sx={{ flexWrap: 'wrap', gap: 1 }}>
-                <Button
-                    ref={inspector.picker}
-                    variant={picking ? 'contained' : 'outlined'}
-                    aria-pressed={picking}
-                    onClick={() => setPicking(!picking)}
-                >
-                    {picking ? 'Cancel selection' : 'Pick component'}
-                </Button>
-                <select
-                    className='rf-theme-studio__jump'
-                    data-rf-slot='field'
-                    aria-label='Go to settings'
-                    value=''
-                    onChange={(event) => open(event.target.value)}
-                >
-                    <option disabled value=''>
-                        Go to settings…
+        <>
+            <Button
+                ref={inspector.picker}
+                variant={picking ? 'contained' : 'outlined'}
+                aria-pressed={picking}
+                onClick={() => setPicking(!picking)}
+            >
+                {picking ? 'Cancel selection' : 'Pick component'}
+            </Button>
+            <select
+                className='rf-theme-studio__jump'
+                data-rf-slot='field'
+                aria-label='Go to settings'
+                value=''
+                onChange={(event) => open(event.target.value)}
+            >
+                <option disabled value=''>
+                    Go to settings…
+                </option>
+                {[...SECTIONS].map(([section, { label }]) => (
+                    <option key={section} value={section}>
+                        {label}
                     </option>
-                    {[...SECTIONS]
-                        .filter(
-                            ([section]) =>
-                                !section.startsWith('page.') ||
-                                section === `page.${surface}`
-                        )
-                        .map(([section, { label }]) => (
-                            <option key={section} value={section}>
-                                {label}
-                            </option>
-                        ))}
-                </select>
-            </Stack>
+                ))}
+            </select>
             {picking && (
                 <Typography role='status' variant='body2'>
                     Select a component in the preview to edit its settings.
                     Press Escape to cancel.
                 </Typography>
             )}
-            <div
-                className={picking ? 'rf-theme-studio__picking' : undefined}
-                onPointerOver={
-                    picking
-                        ? (event) => highlight(targetOf(event.target))
-                        : undefined
-                }
-                onPointerLeave={() => highlight(null)}
-                onClickCapture={
-                    picking
-                        ? (event) => {
-                              event.preventDefault();
-                              event.stopPropagation();
-                              const node = targetOf(event.target);
-                              const section = Object.keys(targets).find((key) =>
-                                  node?.matches(targets[key])
-                              );
-                              if (section) open(section);
-                          }
-                        : undefined
-                }
-            >
-                {children}
-            </div>
-        </Stack>
+        </>
     );
 }

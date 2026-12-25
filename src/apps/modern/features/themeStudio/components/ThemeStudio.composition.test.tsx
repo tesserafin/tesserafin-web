@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -58,7 +59,11 @@ function requireSource(id: string) {
 
 function render() {
     act(() => {
-        root.render(<ThemeStudio />);
+        root.render(
+            <MemoryRouter>
+                <ThemeStudio />
+            </MemoryRouter>
+        );
     });
 }
 

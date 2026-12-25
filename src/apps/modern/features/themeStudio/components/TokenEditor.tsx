@@ -1,4 +1,3 @@
-import Alert from '@mui/material/Alert';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
@@ -17,6 +16,10 @@ import { toTokenFields, type TokenField } from '../tokenModel';
 
 export interface TokenEditorProps {
     tokens: TesserafinTokens;
+    /** The colours, or everything else. */
+    part: 'colours' | 'measures';
+    /** The group that is open at first. */
+    open?: string;
     onChange: (path: string, value: string | number) => void;
 }
 
@@ -32,20 +35,27 @@ export interface TokenEditorProps {
  * nothing: a length needs a unit, a duration needs ms or s, a colour needs a recognised notation.
  * The message names which.
  */
-export const TokenEditor: FC<TokenEditorProps> = ({ tokens, onChange }) => {
+export const TokenEditor: FC<TokenEditorProps> = ({
+    tokens,
+    part,
+    open,
+    onChange
+}) => {
     const groups = useMemo(() => {
         const byGroup = new Map<string, TokenField[]>();
         for (const field of toTokenFields(tokens)) {
+            if (field.path.startsWith('color.') !== (part === 'colours'))
+                continue;
             const bucket = byGroup.get(field.group) ?? [];
             bucket.push(field);
             byGroup.set(field.group, bucket);
         }
         return [...byGroup.entries()];
-    }, [tokens]);
+    }, [tokens, part]);
 
     return (
-        <Stack spacing={1} data-testid='theme-studio-token-editor'>
-            {groups.map(([group, fields], index) => {
+        <Stack spacing={1} data-testid={`theme-studio-token-editor-${part}`}>
+            {groups.map(([group, fields]) => {
                 const invalidCount = fields.filter(
                     (field) =>
                         explainTokenValue(field.kind, field.value) !== null
@@ -54,7 +64,7 @@ export const TokenEditor: FC<TokenEditorProps> = ({ tokens, onChange }) => {
                 return (
                     <Accordion
                         key={group}
-                        defaultExpanded={index === 0}
+                        defaultExpanded={group === open}
                         slotProps={{ transition: { unmountOnExit: true } }}
                     >
                         <AccordionSummary>
@@ -82,12 +92,36 @@ export const TokenEditor: FC<TokenEditorProps> = ({ tokens, onChange }) => {
     );
 };
 
+const RGBA =
+    /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*(?:[,/]\s*([\d.]+%?))?\s*\)$/;
+
+/** A colour without its transparency, for the browser's own picker. */
+export const toHex = (colour: string): string => {
+    if (/^#[\da-f]{6}$/i.test(colour)) return colour;
+    if (/^#[\da-f]{3}$/i.test(colour))
+        return colour.replace(/[\da-f]/gi, '$&$&');
+    const channels = RGBA.exec(colour)?.slice(1, 4);
+    return `#${(channels ?? ['0', '0', '0'])
+        .map((channel) => Number(channel).toString(16).padStart(2, '0'))
+        .join('')}`;
+};
+
+/** Another colour, as transparent as the one before. */
+export const withHex = (colour: string, hex: string): string => {
+    const alpha = RGBA.exec(colour)?.[4];
+    if (!alpha) return hex;
+    const channels = [1, 3, 5].map((at) =>
+        Number.parseInt(hex.slice(at, at + 2), 16)
+    );
+    return `rgba(${channels.join(', ')}, ${alpha})`;
+};
+
 interface TokenInputProps {
     field: TokenField;
     onChange: (path: string, value: string | number) => void;
 }
 
-const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
+export const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
     const error = explainTokenValue(field.kind, field.value);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -115,15 +149,14 @@ const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
                 <input
                     type='color'
                     aria-label={`${field.label} colour picker`}
-                    // A native colour input only understands #rrggbb, so it shows black for an
-                    // rgba() token. It is an accelerator beside the text field, never the source of
-                    // truth — the text field below is what holds the token's real value.
-                    value={
-                        /^#[0-9a-fA-F]{6}$/.test(String(field.value))
-                            ? String(field.value)
-                            : '#000000'
+                    // It only knows #rrggbb. How much one sees through a colour stays as it is.
+                    value={toHex(String(field.value))}
+                    onChange={({ target }) =>
+                        onChange(
+                            field.path,
+                            withHex(String(field.value), target.value)
+                        )
                     }
-                    onChange={handleChange}
                     style={{
                         width: 44,
                         height: 44,
@@ -147,13 +180,5 @@ const TokenInput: FC<TokenInputProps> = ({ field, onChange }) => {
         </Stack>
     );
 };
-
-export const TokenEditorLegend: FC = () => (
-    <Alert severity='info' variant='outlined'>
-        Every field is a token from the published contract. A theme cannot set
-        anything that is not here — that closure is what makes an imported theme
-        safe to apply.
-    </Alert>
-);
 
 export default TokenEditor;

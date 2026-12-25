@@ -29,6 +29,7 @@
  */
 import axe, { type Result, type RunOptions } from 'axe-core';
 import { act } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -82,6 +83,8 @@ function describeViolations(violations: Result[]): string[] {
 
 async function scan(): Promise<Result[]> {
     const results = await axe.run(container, {
+        // The page in the frame has scans of its own.
+        iframes: false,
         rules: RULES_JSDOM_CANNOT_RUN,
         // WCAG 2.0/2.1/2.2 A and AA. Not "best-practice", which mixes in opinions that are not
         // conformance requirements — a gate that fails on an opinion gets disabled, and then the
@@ -123,7 +126,11 @@ afterEach(() => {
 describe('Theme Studio — automated accessibility scan', () => {
     it('has no WCAG A/AA violation on the start step', async () => {
         act(() => {
-            root.render(<ThemeStudio />);
+            root.render(
+                <MemoryRouter>
+                    <ThemeStudio />
+                </MemoryRouter>
+            );
         });
         expect(describeViolations(await scan())).toEqual([]);
     });
@@ -138,7 +145,11 @@ describe('Theme Studio — automated accessibility scan', () => {
         timeout: 30_000
     }, async () => {
         act(() => {
-            root.render(<ThemeStudio />);
+            root.render(
+                <MemoryRouter>
+                    <ThemeStudio />
+                </MemoryRouter>
+            );
         });
         clickButtonLabelled('Copy Tesserafin Classic');
         // The editor is where the density is: ~50 token fields, accordions, selects, switches, the
@@ -150,7 +161,11 @@ describe('Theme Studio — automated accessibility scan', () => {
         timeout: 30_000
     }, async () => {
         act(() => {
-            root.render(<ThemeStudio />);
+            root.render(
+                <MemoryRouter>
+                    <ThemeStudio />
+                </MemoryRouter>
+            );
         });
         clickButtonLabelled('Copy Tesserafin Classic');
         clickButtonLabelled('Spacing');

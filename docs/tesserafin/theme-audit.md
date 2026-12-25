@@ -35,7 +35,7 @@ to another device.
 | Area | Editable today | Remaining work |
 | --- | --- | --- |
 | Navigation | Header arrangement, position, materials, search, rail, sidebar, tab and destination styles | Preview nested scrolling and live remote sessions with real controls |
-| Home | Section order, hero, shelf density, headings, card treatments | Preview personal media in place of Studio fixtures |
+| Home | Section order, hero, shelf density, headings, card treatments | The Studio previews the person's own home |
 | Libraries | Grid sizes, shelf layout, filters, card aspect | Check long translated titles and dense libraries on physical TVs |
 | Details | Hero, sections, facts, people, action and selector styling | Preview all combinations of long titles, missing artwork and permissions |
 | Search, login and setup | Shared palette and component styles | Dedicated design controls for each screen |
