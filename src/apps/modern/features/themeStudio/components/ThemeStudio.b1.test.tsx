@@ -136,8 +136,7 @@ describe('Theme Studio — THEME-B1 header settings are real', () => {
             });
             expect(resolved.header).toMatchObject({
                 shape: 'floating',
-                separator: 'hairline',
-                nav: { style: 'floating' }
+                separator: 'hairline'
             });
         },
         FLOW_TIMEOUT

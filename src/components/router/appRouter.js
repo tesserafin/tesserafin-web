@@ -441,7 +441,7 @@ class AppRouter {
              * Movies and Tvshows point at the canonical four-destination library route
              * (issue #15, L15b — `docs/tesserafin/design-library-navigation.md`). This is the
              * activation: `getRouteUrl()` is the one URL builder behind home cards,
-             * `MainDrawerContent` and `UserViewNav`/`UserViewsMenu` alike, so changing it here
+             * the navigation alike, so changing it here
              * moves every entry point at once — which is why L15a mounted the destinations first.
              *
              * `section === 'latest'` used to append `tab=1`, i.e. the Suggestions tab, because that

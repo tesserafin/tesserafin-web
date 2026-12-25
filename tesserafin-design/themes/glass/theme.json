@@ -87,15 +87,16 @@
             "progressStyle": "bar"
         },
         "navigation": {
-            "shell": "topbar",
-            "labels": "always",
-            "position": "start",
-            "tabs": "pills"
+            "place": "header",
+            "items": "both",
+            "mark": "fill",
+            "shape": "pill",
+            "group": "island"
         },
-        "header": {
-            "nav": {
-                "style": "floating"
-            }
+        "tabs": {
+            "mark": "fill",
+            "shape": "pill",
+            "group": "island"
         },
         "title": {
             "size": "large"

@@ -68,9 +68,20 @@
             "corners": "none"
         },
         "navigation": {
-            "shell": "topbar",
-            "labels": "always",
-            "position": "start"
+            "place": "header",
+            "items": "names",
+            "mark": "line",
+            "shape": "square",
+            "group": "free",
+            "family": "display",
+            "letters": "capitals"
+        },
+        "tabs": {
+            "mark": "line",
+            "shape": "square",
+            "group": "free",
+            "family": "display",
+            "letters": "capitals"
         },
         "page": {
             "home": {
@@ -132,10 +143,7 @@
                 "scrolled": "surface"
             },
             "separator": "none",
-            "overlap": "hero",
-            "nav": {
-                "style": "plain"
-            }
+            "overlap": "hero"
         },
         "grid": {
             "library": "medium",

@@ -17,36 +17,6 @@
     container-type: inline-size;
 }
 
-.rf-studio-preview__nav {
-    display: flex;
-    gap: var(--rf-spacing-md);
-    padding: var(--rf-spacing-md) var(--rf-spacing-lg);
-    background: var(--rf-color-surface);
-    backdrop-filter: var(--rf-backdrop-filter-md);
-    border-bottom: 1px solid var(--rf-color-divider);
-}
-
-.rf-studio-preview__nav--rail {
-    flex-direction: column;
-    gap: var(--rf-spacing-sm);
-}
-
-.rf-studio-preview__nav-item {
-    color: var(--rf-color-text-muted);
-    font-size: var(--rf-typography-font-size-sm);
-    font-weight: var(--rf-typography-font-weight-medium);
-    padding: var(--rf-spacing-xs) var(--rf-spacing-sm);
-    border-radius: var(--rf-shape-radius-md);
-    transition-property: color;
-    transition-duration: var(--rf-motion-duration-fast);
-    transition-timing-function: var(--rf-motion-easing-standard);
-}
-
-.rf-studio-preview__nav-item[data-active='true'] {
-    color: var(--rf-color-on-primary);
-    background: var(--rf-color-primary);
-}
-
 /* The library preview's filter row: inline chips, or the single chip a drawer trigger stands for. */
 .rf-studio-preview__library-filters {
     display: flex;
@@ -134,16 +104,6 @@
  */
 .rf-studio-preview--remote {
     font-size: var(--rf-typography-font-size-lg);
-
-    .rf-studio-preview__nav-item {
-        font-size: var(--rf-typography-font-size-md);
-        padding: var(--rf-spacing-sm) var(--rf-spacing-md);
-    }
-}
-
-.rf-studio-preview--touch .rf-studio-preview__nav {
-    gap: var(--rf-spacing-sm);
-    padding: var(--rf-spacing-sm);
 }
 
 /*

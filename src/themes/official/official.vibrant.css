@@ -296,12 +296,6 @@
     color: #ffc52e;
     font-size: 4.5rem;
 }
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="app-topnav"] a,
-:root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="tab"] {
-    font-family: "Yatra One", serif;
-    font-weight: 400;
-    font-size: 1.1rem;
-}
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="library-composition"] {
     min-height: 90vh;
     background: repeating-conic-gradient( from 0deg at 100% 0, rgba(255, 122, 0, 0.3) 0 5deg, transparent 5deg 10deg );

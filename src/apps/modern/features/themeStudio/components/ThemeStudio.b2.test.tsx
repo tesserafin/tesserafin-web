@@ -192,8 +192,8 @@ describe('Theme Studio component selection', () => {
                     'Pick component'
                 );
             };
-            pick('[data-rf-preview-header] button', 'header');
-            pick('.rf-studio-preview__nav-item', 'navigation');
+            pick('[data-rf-preview-header] [data-rf-slot="brand"]', 'header');
+            pick('[data-rf-slot="nav-item"]', 'navigation');
             pick('[data-rf-slot="title"]', 'title');
             pick('.rf-studio-preview__home', 'page.home');
             choose('studio-surface', 'library');

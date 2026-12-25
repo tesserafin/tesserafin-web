@@ -5,8 +5,8 @@
  *
  * Two modules build library hrefs, and they cannot import each other:
  *
- * - `components/router/appRouter.js`'s `getRouteUrl()` — the builder behind `MainDrawerContent`,
- *   `UserViewNav`/`UserViewsMenu`, the card builders and item context menus;
+ * - `components/router/appRouter.js`'s `getRouteUrl()` — the builder behind the navigation, the
+ *   card builders and item context menus;
  * - `apps/modern/features/home/utils/mediaCardProps.ts` — `/home`'s card adapter, which
  *   deliberately re-implements `getRouteUrl`'s library subset instead of importing the `appRouter`
  *   singleton, because that singleton transitively constructs `RootAppRouter`'s whole route tree

@@ -1,7 +1,8 @@
-/* The corners a theme chooses for a kind of control: `--rf-<name>-radius` and `--rf-<name>-corner`. */
+/* The corners a theme chooses for a kind of control: `--rf-<name>-radius` and `--rf-<name>-corner`,
+   from `presentation.<group>.shape`. */
 
 /* The choices, for whatever carries the theme. Without a choice, the radius of the tokens. */
-@mixin choices($name, $size: 0.65em) {
+@mixin choices($name, $size: 0.65em, $group: $name) {
     @each $shape, $radius, $corner in (
         pill 999px round,
         square 0 round,
@@ -9,7 +10,7 @@
         cut $size bevel,
         ticket $size scoop
     ) {
-        :where([data-rf-#{$name}-shape='#{$shape}']) {
+        :where([data-rf-#{$group}-shape='#{$shape}']) {
             --rf-#{$name}-radius: #{$radius};
             --rf-#{$name}-corner: #{$corner};
         }
@@ -20,12 +21,12 @@
  * A browser without `corner-shape` cuts straight across, and shows the whole box under the focus
  * ring, which a clip would take away.
  */
-@mixin corners($name, $size: 0.65em) {
+@mixin corners($name, $size: 0.65em, $group: $name) {
     border-radius: var(--rf-#{$name}-radius, var(--rf-shape-radius-sm));
     corner-shape: var(--rf-#{$name}-corner, round);
 
     @supports not (corner-shape: bevel) {
-        :where([data-rf-#{$name}-shape='cut'], [data-rf-#{$name}-shape='ticket']) &:not(:focus-visible) {
+        :where([data-rf-#{$group}-shape='cut'], [data-rf-#{$group}-shape='ticket']) &:not(:focus-visible) {
             border-radius: 0;
             clip-path:
                 polygon(

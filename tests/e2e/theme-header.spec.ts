@@ -141,7 +141,7 @@ test('Cinéma and Édition are selectable, persist, and render their own palette
                 )
                 .toBeLessThanOrEqual(width);
             if (id === 'official.edition' && width >= 1024) {
-                const rail = page.locator('.rf-app-sidenav');
+                const rail = page.locator('.rf-side');
                 await expect(rail).toBeVisible();
                 await expect
                     .poll(() =>

@@ -5,10 +5,6 @@ import React, {
     useState
 } from 'react';
 
-import { usePresentation } from '../../presentation/PresentationContext';
-
-import './Tabs.scss';
-
 /** One tab entry rendered by {@link Tabs}. */
 export interface TabItem {
     /** Stable identifier, also used to derive the DOM `id` of the tab button. */
@@ -24,13 +20,6 @@ export interface TabsProps {
     /** Index of the currently selected tab (controlled). */
     value: number;
     onChange: (index: number, item: TabItem) => void;
-    /**
-     * `underline` mirrors the familiar Jellyfin/Classic tab strip; `pills` is the rounded,
-     * floating-chip treatment prepared for the Glass theme (RFC-0005 §8.2) - both read the same
-     * `--rf-*` tokens, only the shape/emphasis differs. Omitted, the theme's
-     * `presentation.navigation.tabs` applies (THEME-A1).
-     */
-    variant?: 'underline' | 'pills';
     className?: string;
     /** Accessible name for the `tablist` when no visible heading already labels it. */
     'aria-label'?: string;
@@ -54,23 +43,16 @@ const nextEnabledIndex = (
 };
 
 /**
- * Accessible tab strip (`role="tablist"`/`role="tab"`, roving tabindex, manual activation) —
- * RFC-0005 §6 `Tabs`. Arrow keys move focus between tabs without selecting them; Enter/Space
- * activates the focused tab, matching the native `role="tab"` authoring practice the existing
- * `/home` E2E journey (`tests/e2e/home.spec.ts`) already exercises against the MUI tab strip it
- * replaces. Public slot: `data-rf-slot="tabs"`.
+ * The parts of a page, one of them shown (`role="tablist"`). Arrow keys move the focus without
+ * choosing; Enter or Space chooses. Drawn by `Nav.scss`.
  */
 export const Tabs: FC<TabsProps> = ({
     items,
     value,
     onChange,
-    variant: variantProp,
     className,
     'aria-label': ariaLabel
 }) => {
-    // Read unconditionally (rules of hooks); a stated variant still wins.
-    const themeVariant = usePresentation().navigation.tabs;
-    const variant = variantProp ?? themeVariant;
     const [focusedIndex, setFocusedIndex] = useState(value);
     const tabRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -116,13 +98,9 @@ export const Tabs: FC<TabsProps> = ({
         }
     };
 
-    const classes = ['rf-tabs', `rf-tabs--${variant}`, className]
-        .filter(Boolean)
-        .join(' ');
-
     return (
         <div
-            className={classes}
+            className={className}
             data-rf-slot='tabs'
             role='tablist'
             aria-label={ariaLabel}
@@ -140,8 +118,8 @@ export const Tabs: FC<TabsProps> = ({
                         type='button'
                         id={item.id}
                         role='tab'
-                        className='rf-tabs__tab'
                         data-rf-slot='tab'
+                        data-rf-current={selected ? '' : undefined}
                         aria-selected={selected}
                         aria-controls={item.panelId}
                         disabled={item.disabled}

@@ -55,8 +55,6 @@ const KEYFRAMES_PREFIX = 'rft-';
  */
 export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'alpha-picker',
-    'app-sidenav',
-    'app-topnav',
     'avatar-button',
     'brand',
     'button',
@@ -75,7 +73,12 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'media-shelf',
     'menu',
     'menu-item',
+    'nav',
+    'nav-group',
+    'nav-icon',
     'nav-item',
+    'nav-name',
+    'nav-section',
     'pagination',
     'player-stats',
     'radio',

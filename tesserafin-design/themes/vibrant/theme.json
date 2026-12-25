@@ -69,10 +69,18 @@
             "titleLines": 2
         },
         "navigation": {
-            "shell": "topbar",
-            "labels": "always",
-            "position": "start",
-            "tabs": "pills"
+            "place": "header",
+            "items": "both",
+            "mark": "fill",
+            "shape": "pill",
+            "group": "free",
+            "family": "display"
+        },
+        "tabs": {
+            "mark": "fill",
+            "shape": "pill",
+            "group": "free",
+            "family": "display"
         },
         "page": {
             "home": {
@@ -141,10 +149,7 @@
                 "scrolled": "surface"
             },
             "separator": "none",
-            "overlap": "none",
-            "nav": {
-                "style": "plain"
-            }
+            "overlap": "none"
         },
         "grid": {
             "library": "medium",

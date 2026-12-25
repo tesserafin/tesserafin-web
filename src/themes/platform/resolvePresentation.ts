@@ -61,10 +61,21 @@ export const DEFAULT_PRESENTATION: Presentation = {
         badges: 'visible'
     },
     navigation: {
-        shell: 'topbar',
-        labels: 'always',
-        position: 'start',
-        tabs: 'underline'
+        place: 'header',
+        side: 'start',
+        items: 'both',
+        mark: 'ink',
+        shape: 'rounded',
+        group: 'free',
+        family: 'inherit',
+        letters: 'normal'
+    },
+    tabs: {
+        mark: 'line',
+        shape: 'rounded',
+        group: 'edge',
+        family: 'inherit',
+        letters: 'normal'
     },
     header: {
         anchor: 'fixed',
@@ -74,7 +85,6 @@ export const DEFAULT_PRESENTATION: Presentation = {
         material: { rest: 'transparent', scrolled: 'surface' },
         separator: 'shadow',
         brand: { show: 'markAndName', size: 'medium', label: 'server' },
-        nav: { style: 'plain' },
         layout: 'start',
         actions: { labels: 'icons' },
         overlap: 'none'

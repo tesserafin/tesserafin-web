@@ -52,15 +52,14 @@ test.describe('with a remote', () => {
         expect((await press(page, 'ArrowRight')).text).toBe('Music');
         expect((await press(page, 'ArrowLeft')).text).toBe('Movies');
 
-        // Up through the tabs to the bar, then across to the column.
-        await press(page, 'ArrowUp');
+        // Up to the bar, then across to the column.
         expect((await press(page, 'ArrowUp')).inMain).toBe(false);
         // A closed menu, mounted but hidden, must not take the focus on the way.
         expect(await press(page, 'ArrowRight')).toMatchObject({
             inMain: false,
             href: '#/home'
         });
-        expect((await press(page, 'ArrowDown')).href).toBe('#/home?tab=1');
+        expect((await press(page, 'ArrowDown')).href).toBe('#/favorites');
     });
 
     test('OK opens a destination, focus follows into it, and Back returns', async ({

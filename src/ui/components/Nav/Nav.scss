@@ -1,0 +1,559 @@
+/*
+ * The ways from one place to another: a `nav` holds the destinations of the application, each a
+ * `nav-item`, and `tabs` the parts of a page, each a `tab`. `data-rf-nav` says where the nav is: in
+ * the `header`, in a column at the `side`, or in a `menu`, which always has every name.
+ *
+ * A theme chooses with `presentation.navigation` and `presentation.tabs`, or sets for one of the
+ * two, `--rf-nav-*` or `--rf-tabs-*`:
+ *
+ *   ink, current-ink              what is written, and the current one
+ *   tone, on-tone                 the colour of the mark of the current one, and what is on it
+ *   fill, edge, line, dot         the mark: percents of its tone behind and around, a line, a dot
+ *   radius, corner, gap, padding
+ *   surface, shadow               what they are on together
+ *   font, weight, scale, spacing, case, caps
+ *
+ * and of a nav, --rf-nav-width, that of a column, and --rf-nav-icon, the size of a picture.
+ *
+ * There is one mark, and it goes from one place to the next.
+ */
+@use '../../styles/corners';
+@use '../../styles/focus';
+@use '../../styles/voice';
+
+$corner: 0.45rem;
+
+/* A finger on a phone, and what is read from afar on a TV. */
+$height: max(44px, 2.5rem);
+
+@each $name, $group in (nav: navigation, tabs: tabs) {
+    @include corners.choices($name, $corner, $group);
+    @include voice.choices($group, $name);
+
+    :where([data-rf-#{$group}-mark='line']) {
+        --rf-#{$name}-line: 3px;
+    }
+
+    :where([data-rf-#{$group}-mark='tint']) {
+        --rf-#{$name}-fill: 20%;
+        --rf-#{$name}-current-ink: var(--rf-color-text);
+    }
+
+    :where([data-rf-#{$group}-mark='fill']) {
+        --rf-#{$name}-fill: 100%;
+        --rf-#{$name}-current-ink: var(--rf-#{$name}-on-tone, var(--rf-color-on-primary));
+    }
+
+    :where([data-rf-#{$group}-mark='frame']) {
+        --rf-#{$name}-edge: 100%;
+        --rf-#{$name}-current-ink: var(--rf-color-text);
+    }
+
+    :where([data-rf-#{$group}-mark='dot']) {
+        --rf-#{$name}-dot: 0.4rem;
+        --rf-#{$name}-fill: 100%;
+        --rf-#{$name}-current-ink: var(--rf-color-text);
+    }
+}
+
+/* One that leads somewhere. */
+@mixin item($name, $group) {
+    @include focus.inside;
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: 0.6em;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: $height;
+    padding: 0 var(--rf-#{$name}-padding, 0.9em);
+    margin: 0;
+    color: var(--rf-#{$name}-ink, var(--rf-color-text-muted));
+    line-height: 1.25;
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--rf-motion-duration-fast) var(--rf-motion-easing-standard);
+
+    @include voice.voice($name, var(--_size, var(--rf-typography-font-size-md)), var(--rf-typography-font-family-base), var(--rf-typography-font-weight-medium));
+    @include corners.corners($name, $corner, $group);
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--rf-color-text);
+            background-color: var(--rf-state-hover);
+        }
+    }
+
+    &:active {
+        background-color: var(--rf-state-focus);
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    &[data-rf-current] {
+        color: var(--rf-#{$name}-current-ink, var(--rf-color-primary));
+        background-color: transparent;
+    }
+}
+
+/* The mark of the current one. */
+@mixin mark($name, $group) {
+    --_tone: var(--rf-#{$name}-tone, var(--rf-color-primary));
+    --_line: var(--rf-#{$name}-line, 0) solid var(--_tone);
+
+    position: absolute;
+    z-index: -1;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--_tone) var(--rf-#{$name}-fill, 0%), transparent);
+    border: var(--rf-#{$name}-edge-width, 2px) solid color-mix(in srgb, var(--_tone) var(--rf-#{$name}-edge, 0%), transparent);
+    background-clip: border-box;
+    box-shadow: var(--rf-#{$name}-mark-shadow, none);
+    content: '';
+    pointer-events: none;
+
+    @include corners.corners($name, $corner, $group);
+
+    :where([data-rf-#{$group}-mark='line']) & {
+        border: 0;
+        border-block-end: var(--_line);
+        border-radius: 0;
+        clip-path: none;
+    }
+}
+
+@mixin dot {
+    width: var(--_dot);
+    height: var(--_dot);
+    border: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    clip-path: none;
+}
+
+@each $box, $item, $name, $group in ('nav' 'nav-item' nav navigation, 'tabs' 'tab' tabs tabs) {
+    [data-rf-slot='#{$box}'] {
+        --_dot: var(--rf-#{$name}-dot, 0.4rem);
+
+        position: relative;
+        anchor-scope: --rf-current;
+        isolation: isolate;
+    }
+
+    [data-rf-slot='#{$item}'] {
+        @include item($name, $group);
+    }
+
+    @supports (anchor-name: --rf-current) {
+        [data-rf-slot='#{$item}'][data-rf-current] {
+            anchor-name: --rf-current;
+        }
+
+        [data-rf-slot='#{$box}']:has([data-rf-current])::before {
+            @include mark($name, $group);
+
+            inset: anchor(--rf-current top) anchor(--rf-current right) anchor(--rf-current bottom) anchor(--rf-current left);
+            transition: inset var(--rf-motion-duration-normal) var(--rf-motion-easing-standard);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+
+        :where([data-rf-#{$group}-mark='dot']) [data-rf-slot='#{$box}']:has([data-rf-current])::before {
+            @include dot;
+
+            inset: auto auto anchor(--rf-current bottom) anchor(--rf-current center);
+            margin: 0 0 4px calc(var(--_dot) / -2);
+        }
+    }
+
+    @supports not (anchor-name: --rf-current) {
+        [data-rf-slot='#{$item}'][data-rf-current]::before {
+            @include mark($name, $group);
+
+            inset: 0;
+        }
+
+        :where([data-rf-#{$group}-mark='dot']) [data-rf-slot='#{$item}'][data-rf-current]::before {
+            @include dot;
+
+            inset: auto auto 4px calc(50% - var(--_dot) / 2);
+        }
+    }
+}
+
+/* From a distance, a ring alone is not enough. */
+.layout-tv :is([data-rf-slot='nav-item'], [data-rf-slot='tab']):focus {
+    --rf-focus-ring: none;
+
+    color: var(--rf-color-on-primary);
+    background: var(--rf-color-primary);
+}
+
+[data-rf-slot='nav-icon'] {
+    display: inline-flex;
+    flex: none;
+    font-size: var(--rf-nav-icon, 1.35rem);
+
+    > * {
+        font-size: inherit;
+    }
+}
+
+[data-rf-slot='nav-name'] {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+}
+
+/* What they are on, together: in a row, then one under the other. */
+$rows: (
+    "[data-rf-slot='nav'][data-rf-nav='header']" nav navigation,
+    "[data-rf-slot='tabs']" tabs tabs
+);
+
+@mixin sheet($name) {
+    background: var(--rf-#{$name}-surface, var(--rf-color-surface));
+    box-shadow: var(--rf-#{$name}-shadow, var(--rf-elevation-level2));
+    backdrop-filter: var(--rf-backdrop-filter-md, none);
+
+    @media (prefers-reduced-transparency: reduce) {
+        background: var(--rf-color-surface-raised);
+        backdrop-filter: none;
+    }
+}
+
+@mixin frame {
+    outline: 1px solid var(--rf-color-divider);
+    outline-offset: -1px;
+}
+
+@each $row, $name, $group in $rows {
+    #{$row} {
+        display: flex;
+        gap: var(--rf-#{$name}-gap, 4px);
+        align-items: center;
+    }
+
+    :where([data-rf-#{$group}-group='joined'], [data-rf-#{$group}-group='island']) #{$row} {
+        @include frame;
+        @include corners.corners($name, $corner, $group);
+
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    :where([data-rf-#{$group}-group='joined']) #{$row} {
+        --rf-#{$name}-gap: 0;
+    }
+
+    :where([data-rf-#{$group}-group='island']) #{$row} {
+        @include sheet($name);
+
+        padding-inline: 4px;
+    }
+}
+
+[data-rf-slot='tabs'] {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+:where([data-rf-tabs-group='edge']) [data-rf-slot='tabs'] {
+    box-shadow: inset 0 -1px 0 var(--rf-color-divider);
+}
+
+:where([data-rf-tabs-group='band']) [data-rf-slot='tabs'] {
+    background: var(--rf-tabs-surface, var(--rf-color-surface));
+    border-radius: var(--rf-shape-radius-sm);
+}
+
+/* In the header: one line, whatever wraps is under `More`. */
+[data-rf-nav='header'] {
+    --_size: calc((var(--rf-typography-font-size-sm) + var(--rf-typography-font-size-md)) / 2);
+
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.rf-nav-line {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: 8px var(--rf-nav-gap, 4px);
+    min-width: 0;
+    height: $height;
+    overflow: clip;
+}
+
+/* A column, which stays in place while the page scrolls beside it. */
+.rf-side {
+    position: sticky;
+    top: var(--rf-side-top, 0);
+    z-index: 2;
+    flex: none;
+    align-self: flex-start;
+    width: var(--rf-nav-width, 15rem);
+    height: calc(100dvh - var(--rf-side-top, 0px));
+
+    /* Stays still while pages change beside it: see `components/router/pageTransition.scss`. */
+    view-transition-name: rf-side-nav;
+}
+
+[data-rf-nav='side'],
+[data-rf-nav='menu'] {
+    --_size: var(--rf-typography-font-size-sm);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-nav-gap, 2px);
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 100%;
+    padding: var(--rf-spacing-md) var(--rf-spacing-sm);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+
+    :where([data-rf-slot='nav-item']) {
+        width: 100%;
+    }
+}
+
+[data-rf-nav='menu'] {
+    --_size: var(--rf-typography-font-size-md);
+}
+
+[data-rf-slot='nav-section'],
+[data-rf-slot='nav-group'] {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--rf-nav-gap, 2px);
+}
+
+[data-rf-slot='nav-section'] + [data-rf-slot='nav-section'] {
+    margin-block-start: var(--rf-spacing-md);
+}
+
+[data-rf-slot='nav-section'] > [data-rf-slot='title'] {
+    padding: 0 0.9rem;
+    margin-block: var(--rf-spacing-sm);
+}
+
+/* Places kept together, under one that opens on them. */
+[data-rf-slot='nav-group'] {
+    display: block;
+
+    > summary {
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        > :last-child {
+            margin-inline-start: auto;
+            transition: rotate var(--rf-motion-duration-fast) var(--rf-motion-easing-standard);
+        }
+    }
+
+    &[open] > summary > :last-child {
+        rotate: 180deg;
+    }
+
+    > a {
+        padding-inline-start: calc(1.5em + var(--rf-nav-icon, 1.35rem));
+    }
+}
+
+/* What a column is on. That of the dashboard is on a band. */
+:where([data-rf-navigation-group='band']) [data-rf-nav='side'],
+.rf-side > [data-rf-nav='menu'] {
+    height: 100%;
+    background: var(--rf-nav-surface, var(--rf-color-surface));
+    border-inline-end: 1px solid var(--rf-color-divider);
+    backdrop-filter: var(--rf-backdrop-filter-md, none);
+}
+
+:where([data-rf-navigation-group='edge']) [data-rf-nav='side'] {
+    height: 100%;
+    border-inline-end: 1px solid var(--rf-color-divider);
+}
+
+:where([data-rf-navigation-group='ruled']) [data-rf-nav='side'] {
+    --rf-nav-gap: 0;
+
+    padding-inline: var(--rf-spacing-md);
+
+    [data-rf-slot='nav-item'] {
+        padding-inline: 0.75rem;
+    }
+}
+
+:where([data-rf-navigation-group='joined'], [data-rf-navigation-group='island']) [data-rf-nav='side'] {
+    @include frame;
+
+    width: auto;
+    max-height: calc(100% - 2 * var(--rf-spacing-sm));
+    padding: var(--rf-spacing-sm);
+    margin: var(--rf-spacing-sm);
+    border-radius: min(var(--rf-nav-radius, var(--rf-shape-radius-md)), 1.5rem);
+}
+
+:where([data-rf-navigation-group='island']) [data-rf-nav='side'] {
+    @include sheet(nav);
+}
+
+:where([data-rf-navigation-side='end']) .rf-side:has([data-rf-nav='side']) {
+    order: 2;
+}
+
+:where([data-rf-navigation-side='end']:is([data-rf-navigation-group='band'], [data-rf-navigation-group='edge'])) [data-rf-nav='side'] {
+    border-inline: 1px solid var(--rf-color-divider);
+    border-inline-end: 0;
+}
+
+/* In a column, a line and a dot are at the side of the name. */
+@supports (anchor-name: --rf-current) {
+    :where([data-rf-navigation-mark='line']) [data-rf-slot='nav']:is([data-rf-nav='side'], [data-rf-nav='menu']):has([data-rf-current])::before {
+        border-block-end: 0;
+        border-inline-start: var(--_line);
+    }
+
+    :where([data-rf-navigation-mark='dot']) [data-rf-slot='nav']:is([data-rf-nav='side'], [data-rf-nav='menu']):has([data-rf-current])::before {
+        inset: anchor(--rf-current center) auto auto anchor(--rf-current left);
+        margin: calc(var(--_dot) / -2) 0 0 4px;
+    }
+
+    :where([data-rf-navigation-mark='dot'][dir='rtl']) [data-rf-slot='nav']:is([data-rf-nav='side'], [data-rf-nav='menu']):has([data-rf-current])::before {
+        inset: anchor(--rf-current center) anchor(--rf-current right) auto auto;
+        margin: calc(var(--_dot) / -2) 4px 0 0;
+    }
+}
+
+@supports not (anchor-name: --rf-current) {
+    :where([data-rf-navigation-mark='line']) :is([data-rf-nav='side'], [data-rf-nav='menu']) [data-rf-slot='nav-item'][data-rf-current]::before {
+        border-block-end: 0;
+        border-inline-start: var(--_line);
+    }
+
+    :where([data-rf-navigation-mark='dot']) :is([data-rf-nav='side'], [data-rf-nav='menu']) [data-rf-slot='nav-item'][data-rf-current]::before {
+        inset: calc(50% - var(--_dot) / 2) auto auto;
+        margin-inline-start: 4px;
+    }
+}
+
+/* What a destination shows. A menu shows everything. */
+$places: ":is([data-rf-nav='header'], [data-rf-nav='side'])";
+
+@mixin unwritten {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+
+:where([data-rf-navigation-items='names']) #{$places} [data-rf-slot='nav-icon'] {
+    display: none;
+}
+
+:where([data-rf-navigation-items='pictures']) #{$places} [data-rf-slot='nav-name'],
+:where([data-rf-navigation-items='current']) #{$places} :not([data-rf-current]) > [data-rf-slot='nav-name'],
+:where([data-rf-navigation-items='unfold']) [data-rf-nav='header'] :not([data-rf-current]) > [data-rf-slot='nav-name'] {
+    @include unwritten;
+}
+
+:where([data-rf-navigation-items='stacked']) #{$places} [data-rf-slot='nav-item'],
+:where([data-rf-navigation-items='current']) [data-rf-nav='side'] [data-rf-slot='nav-item'] {
+    --_size: var(--rf-typography-font-size-xs);
+
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+    padding-block: 4px;
+    text-align: center;
+}
+
+:where([data-rf-navigation-items='stacked']) .rf-nav-line {
+    height: max(52px, 3.2rem);
+}
+
+:where([data-rf-navigation-items='stacked'], [data-rf-navigation-items='current'], [data-rf-navigation-items='pictures'], [data-rf-navigation-items='unfold']) .rf-side:has([data-rf-nav='side']) {
+    --rf-nav-width: 5.5rem;
+}
+
+:where([data-rf-navigation-items='stacked'], [data-rf-navigation-items='current'], [data-rf-navigation-items='pictures'], [data-rf-navigation-items='unfold']) [data-rf-nav='side'] {
+    padding-inline: 4px;
+
+    [data-rf-slot='title'] {
+        @include unwritten;
+    }
+
+    [data-rf-slot='nav-name'] {
+        max-width: 100%;
+    }
+}
+
+:where([data-rf-navigation-items='pictures']) [data-rf-nav='side'] [data-rf-slot='nav-item'] {
+    justify-content: center;
+}
+
+/* A column that opens over the page, for the pointer, the keys and a remote. */
+:where([data-rf-navigation-items='unfold']) [data-rf-nav='side'] {
+    height: 100%;
+    background-color: var(--rf-nav-surface, var(--rf-color-surface));
+    transition: width var(--rf-motion-duration-normal) var(--rf-motion-easing-standard);
+
+    [data-rf-slot='nav-item'] {
+        padding-inline-start: calc((5.5rem - 8px - var(--rf-nav-icon, 1.35rem)) / 2);
+    }
+
+    &:is(:hover, :focus-within) {
+        width: 15rem;
+        background-color: var(--rf-color-surface-raised);
+        box-shadow: var(--rf-elevation-level3);
+    }
+
+    &:not(:hover, :focus-within) [data-rf-slot='nav-name'] {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+/* The lines between them, which their corners do not bend. */
+@mixin rule {
+    position: absolute;
+    background: var(--rf-color-divider);
+    content: '';
+    pointer-events: none;
+}
+
+:where([data-rf-navigation-group='ruled']) [data-rf-nav='side'] [data-rf-slot='nav-item']::after {
+    @include rule;
+
+    inset: auto 0 0;
+    height: 1px;
+}
+
+:where([data-rf-navigation-group='ruled'], [data-rf-navigation-group='joined']) [data-rf-nav='header'] [data-rf-slot='nav-item'] + [data-rf-slot='nav-item']::after,
+:where([data-rf-tabs-group='ruled'], [data-rf-tabs-group='joined']) [data-rf-slot='tab'] + [data-rf-slot='tab']::after {
+    @include rule;
+
+    inset-block: 20%;
+    inset-inline-start: 0;
+    width: 1px;
+}
