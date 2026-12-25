@@ -1,10 +1,10 @@
 import React, { FC, useCallback } from 'react';
-import Add from '@mui/icons-material/Add';
 import Button from 'ui/components/Button/Button';
 import type { QueryKey } from '@tanstack/react-query';
 
 import globalize from 'lib/globalize';
 import { queryClient } from 'utils/query/queryClient';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface NewCollectionButtonProps {
     isTextVisible: boolean;
@@ -41,10 +41,14 @@ const NewCollectionButton: FC<NewCollectionButtonProps> = ({
     return (
         <Button
             variant='contained'
-            startIcon={isTextVisible ? <Add /> : undefined}
+            startIcon={isTextVisible ? <Icon name='add' /> : undefined}
             onClick={showCollectionEditor}
         >
-            {isTextVisible ? globalize.translate('NewCollection') : <Add />}
+            {isTextVisible ? (
+                globalize.translate('NewCollection')
+            ) : (
+                <Icon name='add' />
+            )}
         </Button>
     );
 };

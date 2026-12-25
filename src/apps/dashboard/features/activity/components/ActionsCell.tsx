@@ -1,10 +1,10 @@
 import IconButton from '@mui/material/IconButton';
-import PermMedia from '@mui/icons-material/PermMedia';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
 import type { ActivityLogEntryCell } from 'apps/dashboard/features/activity/types/ActivityLogEntryCell';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const ActionsCell = ({ row }: ActivityLogEntryCell) =>
     row.original.ItemId ? (
@@ -14,7 +14,7 @@ const ActionsCell = ({ row }: ActivityLogEntryCell) =>
             component={Link}
             to={`/details?id=${row.original.ItemId}`}
         >
-            <PermMedia fontSize='inherit' />
+            <Icon name='perm_media' size='inherit' />
         </IconButton>
     ) : undefined;
 

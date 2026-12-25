@@ -1,11 +1,8 @@
 import React from 'react';
-import ContentCopy from '@mui/icons-material/ContentCopy';
-import FileDownload from '@mui/icons-material/FileDownload';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface LogButtonGroupProps {
     copyToClipboard: () => void;
@@ -23,14 +20,14 @@ const LogButtonGroup = ({
     <Stack direction='row' spacing={1} sx={{ mt: 2 }}>
         <Button
             variant='outlined'
-            startIcon={<ContentCopy />}
+            startIcon={<Icon name='content_copy' />}
             onClick={copyToClipboard}
         >
             {globalize.translate('Copy')}
         </Button>
         <Button
             variant='outlined'
-            startIcon={<FileDownload />}
+            startIcon={<Icon name='download' />}
             onClick={downloadFile}
         >
             {globalize.translate('Download')}
@@ -38,7 +35,11 @@ const LogButtonGroup = ({
         <Button
             variant='outlined'
             startIcon={
-                isWatchModeEnabled ? <VisibilityOffIcon /> : <VisibilityIcon />
+                isWatchModeEnabled ? (
+                    <Icon name='visibility_off' />
+                ) : (
+                    <Icon name='visibility' />
+                )
             }
             onClick={toggleWatchMode}
         >

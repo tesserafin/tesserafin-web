@@ -1,6 +1,4 @@
 import { type DeviceInfoDto } from 'lib/tesserafin-sdk';
-import Delete from '@mui/icons-material/Delete';
-import Edit from '@mui/icons-material/Edit';
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import IconButton from '@mui/material/IconButton';
@@ -27,6 +25,7 @@ import ConfirmDialog from 'components/ConfirmDialog';
 import { useApi } from 'hooks/useApi';
 import { type UsersRecords, useUsersDetails } from 'hooks/useUsers';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const getUserCell = (users: UsersRecords) =>
     function UserCell({ renderedCellValue, row }: DeviceInfoCell) {
@@ -240,13 +239,13 @@ const DevicesPage = () => {
                 >
                     <Tooltip title={globalize.translate('Edit')}>
                         <IconButton onClick={() => table.setEditingRow(row)}>
-                            <Edit />
+                            <Icon name='edit' />
                         </IconButton>
                     </Tooltip>
                     {/* Don't include Tooltip when disabled */}
                     {isDeletable ? (
                         <IconButton color='error' disabled>
-                            <Delete />
+                            <Icon name='delete' />
                         </IconButton>
                     ) : (
                         <Tooltip title={globalize.translate('Delete')}>
@@ -254,7 +253,7 @@ const DevicesPage = () => {
                                 color='error'
                                 onClick={onDeleteDevice(row.original.Id)}
                             >
-                                <Delete />
+                                <Icon name='delete' />
                             </IconButton>
                         </Tooltip>
                     )}
@@ -264,7 +263,11 @@ const DevicesPage = () => {
 
         // Custom toolbar contents
         renderTopToolbarCustomActions: () => (
-            <Button color='error' startIcon={<Delete />} onClick={onDeleteAll}>
+            <Button
+                color='error'
+                startIcon={<Icon name='delete' />}
+                onClick={onDeleteAll}
+            >
                 {globalize.translate('DeleteAll')}
             </Button>
         )

@@ -1,4 +1,3 @@
-import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import Button from 'ui/components/Button/Button';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -9,6 +8,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { LibraryRoutes } from 'apps/modern/features/libraries/constants/libraryRoutes';
 import useCurrentTab from 'hooks/useCurrentTab';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const LIBRARY_VIEW_MENU_ID = 'library-view-menu';
 
@@ -46,7 +46,7 @@ const LibraryViewMenu: FC = () => {
                 variant='text'
                 size='large'
                 color='inherit'
-                endIcon={<ArrowDropDown />}
+                endIcon={<Icon name='arrow_drop_down' />}
                 aria-controls={LIBRARY_VIEW_MENU_ID}
                 aria-haspopup='true'
                 onClick={onMenuButtonClick}

@@ -4,8 +4,6 @@ import Avatar from '@mui/material/Avatar';
 import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemLink from 'components/ListItemLink';
-import DvrIcon from '@mui/icons-material/Dvr';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
 import getProviderConfigurationUrl from '../utils/getProviderConfigurationUrl';
 import ListItemText from '@mui/material/ListItemText';
 import getProviderName from '../utils/getProviderName';
@@ -15,11 +13,10 @@ import globalize from 'lib/globalize';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import LocationSearchingIcon from '@mui/icons-material/LocationSearching';
-import DeleteIcon from '@mui/icons-material/Delete';
 import ChannelMapper from 'components/channelMapper/channelMapper';
 import { ServerConnections } from 'lib/serverConnections';
 import { useDeleteProvider } from '../api/useDeleteProvider';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface ProviderProps {
     provider: ListingsProviderInfo;
@@ -93,7 +90,7 @@ const Provider = ({ provider }: ProviderProps) => {
                 key={provider.Id}
                 secondaryAction={
                     <IconButton ref={actionsRef} onClick={showContextMenu}>
-                        <MoreVertIcon />
+                        <Icon name='more_vert' />
                     </IconButton>
                 }
             >
@@ -111,7 +108,7 @@ const Provider = ({ provider }: ProviderProps) => {
                                 color: 'primary.contrastText'
                             }}
                         >
-                            <DvrIcon />
+                            <Icon name='dvr' />
                         </Avatar>
                     </ListItemAvatar>
                     <ListItemText
@@ -132,7 +129,7 @@ const Provider = ({ provider }: ProviderProps) => {
             <Menu anchorEl={anchorEl} open={isMenuOpen} onClose={onMenuClose}>
                 <MenuItem onClick={showChannelMapper}>
                     <ListItemIcon>
-                        <LocationSearchingIcon />
+                        <Icon name='location_searching' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('MapChannels')}
@@ -140,7 +137,7 @@ const Provider = ({ provider }: ProviderProps) => {
                 </MenuItem>
                 <MenuItem onClick={showDeleteDialog}>
                     <ListItemIcon>
-                        <DeleteIcon />
+                        <Icon name='delete' />
                     </ListItemIcon>
                     <ListItemText>{globalize.translate('Delete')}</ListItemText>
                 </MenuItem>

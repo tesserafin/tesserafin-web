@@ -1,9 +1,3 @@
-import Airplay from '@mui/icons-material/Airplay';
-import Fullscreen from '@mui/icons-material/Fullscreen';
-import FullscreenExit from '@mui/icons-material/FullscreenExit';
-import PictureInPictureAlt from '@mui/icons-material/PictureInPictureAlt';
-import VolumeOff from '@mui/icons-material/VolumeOff';
-import VolumeUp from '@mui/icons-material/VolumeUp';
 import React, { type CSSProperties, type FC, type Ref } from 'react';
 
 import { appHost } from 'components/apphost';
@@ -19,6 +13,7 @@ import type { ItemDto } from 'types/base/models/item-dto';
 import { controls, setVolume, type VideoPlayback } from '../videoPlayback';
 import { Control } from './Control';
 import { RecordButton } from './RecordButton';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const Favorite: FC<{ id: string }> = ({ id }) => {
     const { api, user } = useApi();
@@ -50,7 +45,11 @@ const Volume: FC<{ video: VideoPlayback }> = ({ video }) => {
                     part='extra'
                     onClick={controls.toggleMute}
                 >
-                    {isMuted ? <VolumeOff /> : <VolumeUp />}
+                    {isMuted ? (
+                        <Icon name='volume_off' />
+                    ) : (
+                        <Icon name='volume_up' />
+                    )}
                 </Control>
             )}
             {can('SetVolume') && (
@@ -106,7 +105,7 @@ export const Extras: FC<ExtrasProps> = ({
                     label={globalize.translate('AirPlay')}
                     onClick={controls.toggleAirPlay}
                 >
-                    <Airplay />
+                    <Icon name='airplay' />
                 </Control>
             )}
             {can('PictureInPicture') && (
@@ -115,7 +114,7 @@ export const Extras: FC<ExtrasProps> = ({
                     part='extra'
                     onClick={controls.togglePictureInPicture}
                 >
-                    <PictureInPictureAlt />
+                    <Icon name='picture_in_picture_alt' />
                 </Control>
             )}
             {can('ToggleFullscreen') && !isAlwaysFull && (
@@ -126,7 +125,11 @@ export const Extras: FC<ExtrasProps> = ({
                     shortcut='F'
                     onClick={controls.toggleFullscreen}
                 >
-                    {isFullscreen ? <FullscreenExit /> : <Fullscreen />}
+                    {isFullscreen ? (
+                        <Icon name='fullscreen_exit' />
+                    ) : (
+                        <Icon name='fullscreen' />
+                    )}
                 </Control>
             )}
         </div>

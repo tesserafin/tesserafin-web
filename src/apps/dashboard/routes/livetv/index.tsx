@@ -10,8 +10,6 @@ import Loading from 'components/loading/LoadingComponent';
 import TunerDeviceCard from 'apps/dashboard/features/livetv/components/TunerDeviceCard';
 import useLiveTasks from 'apps/dashboard/features/tasks/hooks/useLiveTasks';
 import Button from 'ui/components/Button/Button';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import AddIcon from '@mui/icons-material/Add';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStartTask } from 'apps/dashboard/features/tasks/api/useStartTask';
 import { TaskState } from 'lib/tesserafin-sdk/generated/models/task-state';
@@ -23,6 +21,7 @@ import Alert from '@mui/material/Alert';
 import List from '@mui/material/List';
 import Provider from 'apps/dashboard/features/livetv/components/Provider';
 import Grid from '@mui/material/Grid';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const CONFIG_KEY = 'livetv';
 
@@ -95,7 +94,7 @@ export const Component = () => {
 
                         <Button
                             sx={{ alignSelf: 'flex-start' }}
-                            startIcon={<AddIcon />}
+                            startIcon={<Icon name='add' />}
                             component={Link}
                             to='/dashboard/livetv/tuner'
                         >
@@ -131,7 +130,7 @@ export const Component = () => {
                             <Stack direction='row' spacing={1.5}>
                                 <Button
                                     sx={{ alignSelf: 'flex-start' }}
-                                    startIcon={<AddIcon />}
+                                    startIcon={<Icon name='add' />}
                                     onClick={showProviderMenu}
                                     ref={providerButtonRef}
                                 >
@@ -139,7 +138,7 @@ export const Component = () => {
                                 </Button>
                                 <Button
                                     sx={{ alignSelf: 'flex-start' }}
-                                    startIcon={<RefreshIcon />}
+                                    startIcon={<Icon name='refresh' />}
                                     variant='outlined'
                                     onClick={refreshGuideData}
                                     loading={

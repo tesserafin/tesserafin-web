@@ -64,6 +64,7 @@
             "family": "inherit",
             "letters": "normal"
         },
+        "icon": { "shape": "rounded", "fill": "active", "weight": "regular" },
         "avatar": { "shape": "soft" },
         "progress": { "ends": "round", "fill": "glow", "head": "none" },
         "motion": { "page": "zoom", "part": "rise", "theme": "iris" },

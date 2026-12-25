@@ -5,11 +5,11 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { getDefaultBackgroundClass } from 'components/cardbuilder/utils/builder';
 import CardActionArea from '@mui/material/CardActionArea';
 import Stack from '@mui/material/Stack';
 import { Link, To } from 'react-router-dom';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface BaseCardProps {
     title?: string;
@@ -125,7 +125,7 @@ const BaseCard = ({
                     <Box>
                         {action ? (
                             <IconButton ref={actionRef} onClick={onActionClick}>
-                                <MoreVertIcon />
+                                <Icon name='more_vert' />
                             </IconButton>
                         ) : null}
                     </Box>

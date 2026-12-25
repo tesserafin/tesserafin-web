@@ -1,5 +1,3 @@
-import CloseIcon from '@mui/icons-material/Close';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BaseItemKind } from 'lib/tesserafin-sdk';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { type FC, type MouseEvent, useCallback, useState } from 'react';
@@ -7,6 +5,7 @@ import React, { type FC, type MouseEvent, useCallback, useState } from 'react';
 import itemHelper from 'components/itemHelper';
 import { ServerConnections } from 'lib/serverConnections';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /**
  * Multi-select for search results (DEBT-WEB-1), the behaviour `components/multiSelect` gave the old
@@ -282,7 +281,7 @@ export const SearchSelectionBar: FC<SearchSelectionBarProps> = ({
                 title={globalize.translate('ButtonCancel')}
                 onClick={onCancel}
             >
-                <CloseIcon />
+                <Icon name='close' />
             </button>
             <span aria-live='polite'>{selected.length}</span>
             <button
@@ -293,7 +292,7 @@ export const SearchSelectionBar: FC<SearchSelectionBarProps> = ({
                 disabled={!selected.length}
                 onClick={showMenu}
             >
-                <MoreVertIcon />
+                <Icon name='more_vert' />
             </button>
         </div>
     );

@@ -1,10 +1,10 @@
 import React, { FC, useCallback } from 'react';
 import Button from 'ui/components/Button/Button';
-import Queue from '@mui/icons-material/Queue';
 
 import { playbackManager } from 'components/playback/playbackmanager';
 import globalize from 'lib/globalize';
 import type { ItemDto } from 'types/base/models/item-dto';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface QueueButtonProps {
     item: ItemDto | undefined;
@@ -43,10 +43,14 @@ const QueueButton: FC<QueueButtonProps> = ({
         <Button
             variant='outlined'
             title={globalize.translate('AddToPlayQueue')}
-            startIcon={isTextVisible ? <Queue /> : undefined}
+            startIcon={isTextVisible ? <Icon name='queue' /> : undefined}
             onClick={queue}
         >
-            {isTextVisible ? globalize.translate('AddToPlayQueue') : <Queue />}
+            {isTextVisible ? (
+                globalize.translate('AddToPlayQueue')
+            ) : (
+                <Icon name='queue' />
+            )}
         </Button>
     );
 };

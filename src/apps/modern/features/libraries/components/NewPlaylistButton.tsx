@@ -1,10 +1,10 @@
 import React, { FC, useCallback } from 'react';
-import PlaylistAdd from '@mui/icons-material/PlaylistAdd';
 import Button from 'ui/components/Button/Button';
 import type { QueryKey } from '@tanstack/react-query';
 
 import globalize from 'lib/globalize';
 import { queryClient } from 'utils/query/queryClient';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface NewPlaylistButtonProps {
     isTextVisible: boolean;
@@ -41,13 +41,13 @@ const NewPlaylistButton: FC<NewPlaylistButtonProps> = ({
     return (
         <Button
             variant='contained'
-            startIcon={isTextVisible ? <PlaylistAdd /> : undefined}
+            startIcon={isTextVisible ? <Icon name='playlist_add' /> : undefined}
             onClick={showPlaylistEditor}
         >
             {isTextVisible ? (
                 globalize.translate('NewPlaylist')
             ) : (
-                <PlaylistAdd />
+                <Icon name='playlist_add' />
             )}
         </Button>
     );

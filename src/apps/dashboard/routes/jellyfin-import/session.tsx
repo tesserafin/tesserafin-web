@@ -12,8 +12,6 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
 import {
     type AdoptionMappingDto,
     AdoptionSessionState,
@@ -34,6 +32,7 @@ import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
 import { useUsers } from 'hooks/useUsers';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const BACK = '/dashboard/jellyfin-import';
 
@@ -451,14 +450,14 @@ export const Component = () => {
                                                         )
                                                     }
                                                 >
-                                                    <DeleteIcon />
+                                                    <Icon name='delete' />
                                                 </IconButton>
                                             </Stack>
                                         )
                                     )}
                                     <Box>
                                         <Button
-                                            startIcon={<AddIcon />}
+                                            startIcon={<Icon name='add' />}
                                             variant='text'
                                             onClick={() =>
                                                 setMapping(

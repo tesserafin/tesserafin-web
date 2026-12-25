@@ -2,13 +2,6 @@ import { Progress } from 'ui/components/Progress/Progress';
 import { LocationType } from 'lib/tesserafin-sdk/generated/models/location-type';
 import React from 'react';
 import Box from '@mui/material/Box';
-import FiberSmartRecordIcon from '@mui/icons-material/FiberSmartRecord';
-import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
-import CheckIcon from '@mui/icons-material/Check';
-import VideocamIcon from '@mui/icons-material/Videocam';
-import FolderIcon from '@mui/icons-material/Folder';
-import PhotoAlbumIcon from '@mui/icons-material/PhotoAlbum';
-import PhotoIcon from '@mui/icons-material/Photo';
 import classNames from 'classnames';
 
 import datetime from 'scripts/datetime';
@@ -22,12 +15,13 @@ import { ItemStatus } from 'types/base/models/item-status';
 import type { NullableString } from 'types/base/common/shared/types';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { ProgressOptions } from 'types/progressOptions';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const TypeIcon = {
-    Video: <VideocamIcon className='indicatorIcon' />,
-    Folder: <FolderIcon className='indicatorIcon' />,
-    PhotoAlbum: <PhotoAlbumIcon className='indicatorIcon' />,
-    Photo: <PhotoIcon className='indicatorIcon' />
+    Video: <Icon name='videocam' className='indicatorIcon' />,
+    Folder: <Icon name='folder' className='indicatorIcon' />,
+    PhotoAlbum: <Icon name='photo_album' className='indicatorIcon' />,
+    Photo: <Icon name='photo' className='indicatorIcon' />
 };
 
 const getTypeIcon = (itemType: NullableString) => {
@@ -108,7 +102,12 @@ const useIndicator = (item: ItemDto) => {
         let status;
 
         if (item.Type === ItemKind.SeriesTimer) {
-            return <FiberSmartRecordIcon className={indicatorIconClass} />;
+            return (
+                <Icon
+                    name='fiber_smart_record'
+                    className={indicatorIconClass}
+                />
+            );
         } else if (item.TimerId || item.SeriesTimerId) {
             status = item.Status || ItemStatus.Cancelled;
         } else if (item.Type === ItemKind.Timer) {
@@ -119,7 +118,8 @@ const useIndicator = (item: ItemDto) => {
 
         if (item.SeriesTimerId) {
             return (
-                <FiberSmartRecordIcon
+                <Icon
+                    name='fiber_smart_record'
                     className={`${indicatorIconClass} ${
                         status === ItemStatus.Cancelled
                             ? 'timerIndicator-inactive'
@@ -129,7 +129,9 @@ const useIndicator = (item: ItemDto) => {
             );
         }
 
-        return <FiberManualRecordIcon className={indicatorIconClass} />;
+        return (
+            <Icon name='fiber_manual_record' className={indicatorIconClass} />
+        );
     };
 
     const getTypeIndicator = () => {
@@ -172,7 +174,7 @@ const useIndicator = (item: ItemDto) => {
             ) {
                 return (
                     <Box className='playedIndicator indicator'>
-                        <CheckIcon className='indicatorIcon' />
+                        <Icon name='check' className='indicatorIcon' />
                     </Box>
                 );
             }

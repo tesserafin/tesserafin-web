@@ -10,7 +10,6 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import DeleteIcon from '@mui/icons-material/Delete';
 import React, { useCallback, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -21,6 +20,7 @@ import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/Refu
 import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export const Component = () => {
     const navigate = useNavigate();
@@ -149,7 +149,7 @@ export const Component = () => {
                                                         )
                                                     }
                                                 >
-                                                    <DeleteIcon />
+                                                    <Icon name='delete' />
                                                 </IconButton>
                                             </Tooltip>
                                         }

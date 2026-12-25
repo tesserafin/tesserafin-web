@@ -2,12 +2,12 @@ import React, { FunctionComponent, useCallback, useState } from 'react';
 import { type BackupManifestDto } from 'lib/tesserafin-sdk';
 import IconButton from '@mui/material/IconButton';
 import ListItem from '@mui/material/ListItem';
-import Restore from '@mui/icons-material/Restore';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Tooltip from '@mui/material/Tooltip';
 import globalize from 'lib/globalize';
 import BackupInfoDialog from './BackupInfoDialog';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type BackupProps = {
     backup: BackupManifestDto;
@@ -44,7 +44,7 @@ const Backup: FunctionComponent<BackupProps> = ({ backup, onRestore }) => {
                         title={globalize.translate('LabelRestore')}
                     >
                         <IconButton onClick={restore}>
-                            <Restore />
+                            <Icon name='restore' />
                         </IconButton>
                     </Tooltip>
                 }

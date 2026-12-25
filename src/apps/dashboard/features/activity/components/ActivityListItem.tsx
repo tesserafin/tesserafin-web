@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { type ActivityLogEntry, LogLevel } from 'lib/tesserafin-sdk';
-import Notifications from '@mui/icons-material/Notifications';
 import Avatar from '@mui/material/Avatar';
 import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
@@ -11,6 +10,7 @@ import { getLocale } from 'utils/dateFnsLocale';
 import Stack from '@mui/material/Stack';
 import getLogLevelTone from '../utils/getLogLevelTone';
 import ListItemLink from 'components/ListItemLink';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type ActivityListItemProps = {
     item: ActivityLogEntry;
@@ -46,7 +46,7 @@ const ActivityListItem = ({
                             color: `${color}.contrastText`
                         }}
                     >
-                        <Notifications />
+                        <Icon name='notifications' />
                     </Avatar>
                 </ListItemAvatar>
 

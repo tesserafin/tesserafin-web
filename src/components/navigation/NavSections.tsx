@@ -1,8 +1,8 @@
-import ExpandMore from '@mui/icons-material/ExpandMore';
 import React, { type FC, useId } from 'react';
 
 import type { Destination, DestinationSection } from './destinations';
 import { NavItem, type NavItemProps } from './NavItem';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** Places kept together, shown when one asks for them or is in one of them. */
 const NavGroup: FC<{ destination: Destination }> = ({
@@ -17,7 +17,7 @@ const NavGroup: FC<{ destination: Destination }> = ({
                 {icon}
             </span>
             <span data-rf-slot='nav-name'>{name}</span>
-            <ExpandMore />
+            <Icon name='expand_more' />
         </summary>
         {within.map(({ id, ...destination }) => (
             <NavItem key={id} {...destination} />

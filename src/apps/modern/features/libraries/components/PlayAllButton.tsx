@@ -1,7 +1,6 @@
 import { CollectionType } from 'lib/tesserafin-sdk';
 import React, { FC, useCallback } from 'react';
 import Button from 'ui/components/Button/Button';
-import PlayArrow from '@mui/icons-material/PlayArrow';
 
 import { useLibrary } from 'apps/modern/features/libraries/hooks/useLibrary';
 import { playbackManager } from 'components/playback/playbackmanager';
@@ -10,6 +9,7 @@ import { getFiltersQuery } from 'utils/items';
 import { LibraryViewSettings } from 'types/library';
 import { LibraryTab } from 'types/libraryTab';
 import type { ItemDto } from 'types/base/models/item-dto';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface PlayAllButtonProps {
     item: ItemDto | undefined;
@@ -86,14 +86,14 @@ const PlayAllButton: FC<PlayAllButtonProps> = ({
     return (
         <Button
             title={globalize.translate('HeaderPlayAll')}
-            startIcon={isTextVisible ? <PlayArrow /> : undefined}
+            startIcon={isTextVisible ? <Icon name='play_arrow' /> : undefined}
             onClick={play}
             disabled={isPending || totalRecordCount === 0}
         >
             {isTextVisible ? (
                 globalize.translate('HeaderPlayAll')
             ) : (
-                <PlayArrow />
+                <Icon name='play_arrow' />
             )}
         </Button>
     );

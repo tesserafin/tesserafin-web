@@ -1,4 +1,3 @@
-import SkipNext from '@mui/icons-material/SkipNext';
 import React, {
     type FC,
     type RefObject,
@@ -21,6 +20,7 @@ import { enableNextVideoInfoOverlay } from 'scripts/settings/userSettings';
 import Button from 'ui/components/Button/Button';
 
 import { seek, type VideoPlayback } from '../videoPlayback';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** Long enough to read it; then it comes and goes with the controls. */
 const ALONE = 8000;
@@ -60,7 +60,7 @@ const Skip: FC<{
         >
             <Button
                 ref={button}
-                endIcon={<SkipNext />}
+                endIcon={<Icon name='skip_next' />}
                 onClick={() => segment.EndTicks && seek(segment.EndTicks)}
             >
                 {globalize.translate(

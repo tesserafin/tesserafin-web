@@ -1,8 +1,8 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-import ImageNotSupported from '@mui/icons-material/ImageNotSupported';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import React, { type FC } from 'react';
+
+import { Icon } from 'ui/components/Icon/Icon';
 
 import { LoadingSkeleton } from './LoadingSkeleton';
 
@@ -11,15 +11,13 @@ interface ImageProps {
     alt?: string;
     url?: string;
     aspectRatio?: number;
-    FallbackIcon?: SvgIconComponent;
 }
 
 const Image: FC<ImageProps> = ({
     isLoading,
     alt,
     url,
-    aspectRatio = 16 / 9,
-    FallbackIcon = ImageNotSupported
+    aspectRatio = 16 / 9
 }) => (
     <Paper
         sx={{
@@ -48,12 +46,7 @@ const Image: FC<ImageProps> = ({
                         justifyContent: 'center'
                     }}
                 >
-                    <FallbackIcon
-                        sx={{
-                            height: '25%',
-                            width: 'auto'
-                        }}
-                    />
+                    <Icon name='image_not_supported' size={48} />
                 </Box>
             )}
         </LoadingSkeleton>

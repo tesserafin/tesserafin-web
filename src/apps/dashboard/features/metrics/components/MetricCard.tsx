@@ -2,12 +2,12 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
-import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import React, { type FC } from 'react';
 
 import { useLocale } from 'hooks/useLocale';
 import { toDecimalString } from 'utils/number';
+import { Icon, type IconName } from 'ui/components/Icon/Icon';
 
 interface Metric {
     label: string;
@@ -16,10 +16,10 @@ interface Metric {
 
 export interface MetricCardProps {
     metrics: Metric[];
-    Icon: typeof SvgIcon;
+    icon: IconName;
 }
 
-const MetricCard: FC<MetricCardProps> = ({ metrics, Icon }) => {
+const MetricCard: FC<MetricCardProps> = ({ metrics, icon }) => {
     const { dateTimeLocale } = useLocale();
 
     return (
@@ -59,7 +59,7 @@ const MetricCard: FC<MetricCardProps> = ({ metrics, Icon }) => {
                         </Typography>
                     </Box>
                 ))}
-                <Icon fontSize='large' />
+                <Icon name={icon} size='large' />
             </Stack>
         </Card>
     );

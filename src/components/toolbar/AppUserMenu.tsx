@@ -1,14 +1,3 @@
-import AccountCircle from '@mui/icons-material/AccountCircle';
-import AppSettingsAlt from '@mui/icons-material/AppSettingsAlt';
-import Close from '@mui/icons-material/Close';
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import Download from '@mui/icons-material/Download';
-import Edit from '@mui/icons-material/Edit';
-import Fingerprint from '@mui/icons-material/Fingerprint';
-import Logout from '@mui/icons-material/Logout';
-import PhonelinkLock from '@mui/icons-material/PhonelinkLock';
-import Settings from '@mui/icons-material/Settings';
-import Storage from '@mui/icons-material/Storage';
 import Divider from '@mui/material/Divider';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -25,6 +14,7 @@ import { useQuickConnectEnabled } from 'hooks/useQuickConnect';
 import globalize from 'lib/globalize';
 import shell from 'scripts/shell';
 import Dashboard from 'utils/dashboard';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export const ID = 'app-user-menu';
 
@@ -84,7 +74,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                 onClick={onMenuClose}
             >
                 <ListItemIcon>
-                    <AccountCircle />
+                    <Icon name='account_circle' />
                 </ListItemIcon>
                 <ListItemText>{globalize.translate('Profile')}</ListItemText>
             </MenuItem>
@@ -94,7 +84,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                 onClick={onMenuClose}
             >
                 <ListItemIcon>
-                    <Settings />
+                    <Icon name='settings' />
                 </ListItemIcon>
                 <ListItemText>{globalize.translate('Settings')}</ListItemText>
             </MenuItem>
@@ -105,7 +95,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                     onClick={onMenuClose}
                 >
                     <ListItemIcon>
-                        <Fingerprint />
+                        <Icon name='fingerprint' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('Passkeys')}
@@ -119,7 +109,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
             {appHost.supports(AppFeature.DownloadManagement) && (
                 <MenuItem onClick={onDownloadManagerClick}>
                     <ListItemIcon>
-                        <Download />
+                        <Icon name='download' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('DownloadManager')}
@@ -130,7 +120,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
             {appHost.supports(AppFeature.ClientSettings) && (
                 <MenuItem onClick={onClientSettingsClick}>
                     <ListItemIcon>
-                        <AppSettingsAlt />
+                        <Icon name='app_settings_alt' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('ClientSettings')}
@@ -148,7 +138,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                     onClick={onMenuClose}
                 >
                     <ListItemIcon>
-                        <DashboardIcon />
+                        <Icon name='dashboard' />
                     </ListItemIcon>
                     <ListItemText
                         primary={globalize.translate('TabDashboard')}
@@ -161,7 +151,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                     onClick={onMenuClose}
                 >
                     <ListItemIcon>
-                        <Edit />
+                        <Icon name='edit' />
                     </ListItemIcon>
                     <ListItemText
                         primary={globalize.translate('MetadataManager')}
@@ -177,7 +167,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                     onClick={onMenuClose}
                 >
                     <ListItemIcon>
-                        <PhonelinkLock />
+                        <Icon name='phonelink_lock' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('QuickConnect')}
@@ -188,7 +178,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
             {appHost.supports(AppFeature.MultiServer) && (
                 <MenuItem onClick={onSelectServerClick}>
                     <ListItemIcon>
-                        <Storage />
+                        <Icon name='storage' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('SelectServer')}
@@ -198,7 +188,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
 
             <MenuItem onClick={onLogoutClick}>
                 <ListItemIcon>
-                    <Logout />
+                    <Icon name='logout' />
                 </ListItemIcon>
                 <ListItemText>
                     {globalize.translate('ButtonSignOut')}
@@ -209,7 +199,7 @@ const AppUserMenu: FC<AppUserMenuProps> = ({ anchorEl, open, onMenuClose }) => {
                 <Divider key='exit-menu-divider' />,
                 <MenuItem key='exit-menu-button' onClick={onExitAppClick}>
                     <ListItemIcon>
-                        <Close />
+                        <Icon name='close' />
                     </ListItemIcon>
                     <ListItemText>
                         {globalize.translate('ButtonExitApp')}

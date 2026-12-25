@@ -46,6 +46,7 @@ import {
     syncSubtitleOffset
 } from './subtitleOffset';
 import './playerPanels.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** The stats panel refreshes on the player's time updates, at most this often. */
 const STATS_REFRESH_MS = 700;
@@ -86,7 +87,7 @@ const CloseButton: FC<{
         onClick={onClick}
         {...controlProps}
     >
-        <span className='material-icons close' aria-hidden='true' />
+        <Icon name='close' />
     </button>
 );
 

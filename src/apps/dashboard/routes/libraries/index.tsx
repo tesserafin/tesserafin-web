@@ -14,11 +14,10 @@ import LibraryCard from 'apps/dashboard/features/libraries/components/LibraryCar
 import Loading from 'components/loading/LoadingComponent';
 import MediaLibraryCreator from 'components/mediaLibraryCreator/mediaLibraryCreator';
 import getCollectionTypeOptions from 'apps/dashboard/features/libraries/utils/collectionTypeOptions';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import Add from '@mui/icons-material/Add';
 import Alert from '@mui/material/Alert';
 import { useApi } from 'hooks/useApi';
 import { invalidateVirtualFolders } from 'apps/dashboard/features/libraries/api/invalidateVirtualFolders';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export const Component = () => {
     const { user } = useApi();
@@ -84,14 +83,14 @@ export const Component = () => {
                             }}
                         >
                             <Button
-                                startIcon={<Add />}
+                                startIcon={<Icon name='add' />}
                                 onClick={showMediaLibraryCreator}
                             >
                                 {globalize.translate('ButtonAddMediaLibrary')}
                             </Button>
                             <Button
                                 onClick={onScanLibraries}
-                                startIcon={<RefreshIcon />}
+                                startIcon={<Icon name='refresh' />}
                                 loading={
                                     librariesTask &&
                                     librariesTask.State !== TaskState.Idle

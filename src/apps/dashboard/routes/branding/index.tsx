@@ -3,8 +3,6 @@ import {
     getImageApi,
     getSystemApi
 } from 'lib/tesserafin-sdk';
-import Delete from '@mui/icons-material/Delete';
-import Upload from '@mui/icons-material/Upload';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
@@ -35,6 +33,7 @@ import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/serverConnections';
 import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const BRANDING_CONFIG_KEY = 'branding';
 const BrandingOption = {
@@ -283,7 +282,7 @@ export const Component = () => {
                                     <Button
                                         component='label'
                                         variant='outlined'
-                                        startIcon={<Upload />}
+                                        startIcon={<Icon name='upload' />}
                                         disabled={!isSplashscreenEnabled}
                                     >
                                         <input
@@ -300,7 +299,7 @@ export const Component = () => {
                                     <Button
                                         variant='outlined'
                                         color='error'
-                                        startIcon={<Delete />}
+                                        startIcon={<Icon name='delete' />}
                                         disabled={!isSplashscreenEnabled}
                                         onClick={onSplashscreenDelete}
                                     >

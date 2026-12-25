@@ -16,7 +16,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
 import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
-import SearchIcon from '@mui/icons-material/Search';
 import Alert from '@mui/material/Alert';
 import Button from 'ui/components/Button/Button';
 import {
@@ -39,6 +38,7 @@ import {
     HEVC_VP9_HW_DECODING_TYPES
 } from 'apps/dashboard/features/playback/constants/codecs';
 import SimpleAlert from 'components/SimpleAlert';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const CONFIG_KEY = 'encoding';
 
@@ -896,7 +896,7 @@ export const Component = () => {
                                                         showTranscodingPathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )
@@ -931,7 +931,7 @@ export const Component = () => {
                                                         showFallbackFontPathPicker
                                                     }
                                                 >
-                                                    <SearchIcon />
+                                                    <Icon name='search' />
                                                 </IconButton>
                                             </InputAdornment>
                                         )

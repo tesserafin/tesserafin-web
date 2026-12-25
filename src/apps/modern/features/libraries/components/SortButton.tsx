@@ -1,8 +1,5 @@
 import { ItemSortBy, SortOrder } from 'lib/tesserafin-sdk';
 import React, { FC, useCallback } from 'react';
-import ArrowDownward from '@mui/icons-material/ArrowDownward';
-import ArrowUpward from '@mui/icons-material/ArrowUpward';
-import SortByAlphaIcon from '@mui/icons-material/SortByAlpha';
 import Button from 'ui/components/Button/Button';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -13,6 +10,7 @@ import Popover from '@mui/material/Popover';
 import globalize from 'lib/globalize';
 import { LibraryViewSettings } from 'types/library';
 import { LibraryTab } from 'types/libraryTab';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type SortOption = {
     label: string;
@@ -225,7 +223,7 @@ const SortButton: FC<SortButtonProps> = ({
                 aria-describedby={id}
                 onClick={handleClick}
             >
-                <SortByAlphaIcon />
+                <Icon name='sort_by_alpha' />
             </Button>
             <Popover
                 id={id}
@@ -257,9 +255,15 @@ const SortButton: FC<SortButtonProps> = ({
                                 {libraryViewSettings.SortBy === option.value &&
                                     (libraryViewSettings.SortOrder ===
                                     SortOrder.Ascending ? (
-                                        <ArrowUpward fontSize='small' />
+                                        <Icon
+                                            name='arrow_upward'
+                                            size='small'
+                                        />
                                     ) : (
-                                        <ArrowDownward fontSize='small' />
+                                        <Icon
+                                            name='arrow_downward'
+                                            size='small'
+                                        />
                                     ))}
                             </ListItemIcon>
                         </MenuItem>

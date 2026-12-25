@@ -1,10 +1,6 @@
 import { ImageType } from 'lib/tesserafin-sdk';
 import React, { type FC, useCallback, useState } from 'react';
 
-import Check from '@mui/icons-material/Check';
-import Settings from '@mui/icons-material/Settings';
-import ViewListIcon from '@mui/icons-material/ViewList';
-import ViewModuleIcon from '@mui/icons-material/ViewModule';
 import Button from 'ui/components/Button/Button';
 import Collapse from '@mui/material/Collapse';
 import Divider from '@mui/material/Divider';
@@ -21,6 +17,7 @@ import Switch from '@mui/material/Switch';
 import globalize from 'lib/globalize';
 import { LibraryViewSettings, ViewMode } from 'types/library';
 import { LibraryTab } from 'types/libraryTab';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const IMAGE_TYPE_EXCLUDED_VIEWS = [
     LibraryTab.Episodes,
@@ -122,7 +119,11 @@ const ViewSettingsButton: FC<ViewSettingsButtonProps> = ({
                 aria-describedby={id}
                 onClick={handleClick}
             >
-                {isGridView ? <ViewModuleIcon /> : <ViewListIcon />}
+                {isGridView ? (
+                    <Icon name='view_module' />
+                ) : (
+                    <Icon name='view_list' />
+                )}
             </Button>
 
             <Popover
@@ -145,7 +146,9 @@ const ViewSettingsButton: FC<ViewSettingsButtonProps> = ({
                 <MenuList>
                     <MenuItem onClick={onGridViewClick}>
                         <ListItemIcon>
-                            {isGridView ? <Check fontSize='small' /> : null}
+                            {isGridView ? (
+                                <Icon name='check' size='small' />
+                            ) : null}
                         </ListItemIcon>
                         <ListItemText>
                             {globalize.translate('GridView')}
@@ -157,7 +160,7 @@ const ViewSettingsButton: FC<ViewSettingsButtonProps> = ({
                                 ml: 2
                             }}
                         >
-                            <Settings fontSize='small' />
+                            <Icon name='settings' size='small' />
                         </IconButton>
                     </MenuItem>
 
@@ -186,7 +189,10 @@ const ViewSettingsButton: FC<ViewSettingsButtonProps> = ({
                                         <ListItemIcon>
                                             {libraryViewSettings.ImageType ===
                                                 imageType.value && (
-                                                <Check fontSize='small' />
+                                                <Icon
+                                                    name='check'
+                                                    size='small'
+                                                />
                                             )}
                                         </ListItemIcon>
                                         <ListItemText>
@@ -267,7 +273,9 @@ const ViewSettingsButton: FC<ViewSettingsButtonProps> = ({
 
                     <MenuItem onClick={onListViewClick}>
                         <ListItemIcon>
-                            {isGridView ? null : <Check fontSize='small' />}
+                            {isGridView ? null : (
+                                <Icon name='check' size='small' />
+                            )}
                         </ListItemIcon>
                         <ListItemText>
                             {globalize.translate('ListView')}

@@ -1,4 +1,3 @@
-import MoreHoriz from '@mui/icons-material/MoreHoriz';
 import React, { type FC } from 'react';
 
 import { NavItem } from 'components/navigation/NavItem';
@@ -6,6 +5,7 @@ import { useFirstLine } from 'hooks/useFirstLine';
 import globalize from 'lib/globalize';
 
 import { useDestinations } from './useDestinations';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface DockProps {
     isMenuOpen: boolean;
@@ -43,7 +43,7 @@ export const Dock: FC<DockProps> = ({ isMenuOpen, onMenuButtonClick }) => {
             </div>
             <NavItem
                 name={globalize.translate('ButtonMore')}
-                icon={<MoreHoriz />}
+                icon={<Icon name='more_horiz' />}
                 current={destinations
                     .slice(count)
                     .some(({ current }) => current)}

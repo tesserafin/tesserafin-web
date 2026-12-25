@@ -1,5 +1,3 @@
-import ArrowBack from '@mui/icons-material/ArrowBack';
-import MenuIcon from '@mui/icons-material/Menu';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import React, { type FC, type PropsWithChildren, ReactNode } from 'react';
@@ -10,6 +8,7 @@ import globalize from 'lib/globalize';
 
 import HeaderRow from './HeaderRow';
 import UserMenuButton from './UserMenuButton';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface AppToolbarProps {
     buttons?: ReactNode;
@@ -75,7 +74,7 @@ const AppToolbar: FC<PropsWithChildren<AppToolbarProps>> = ({
                                 )}
                                 onClick={onDrawerButtonClick}
                             >
-                                <MenuIcon />
+                                <Icon name='menu' />
                             </IconButton>
                         </Tooltip>
                     )}
@@ -91,7 +90,7 @@ const AppToolbar: FC<PropsWithChildren<AppToolbarProps>> = ({
                                 aria-label={globalize.translate('ButtonBack')}
                                 onClick={onBackButtonClick}
                             >
-                                <ArrowBack />
+                                <Icon name='arrow_back' />
                             </IconButton>
                         </Tooltip>
                     )}

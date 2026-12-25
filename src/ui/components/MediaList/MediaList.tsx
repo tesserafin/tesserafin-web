@@ -1,8 +1,8 @@
-import PlayArrow from '@mui/icons-material/PlayArrow';
 import React, { type FC, type ReactNode } from 'react';
 
 import { Badge } from '../Badge/Badge';
 import { Progress } from '../Progress/Progress';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export interface MediaRowProps {
     title: string;
@@ -71,7 +71,9 @@ export const MediaRow: FC<MediaRowProps> = ({
                 ) : (
                     <span className='rf-media-row__number'>{number}</span>
                 )}
-                {!href && <PlayArrow className='rf-media-row__play' />}
+                {!href && (
+                    <Icon name='play_arrow' className='rf-media-row__play' />
+                )}
             </span>
             {imageAspect && (
                 <span

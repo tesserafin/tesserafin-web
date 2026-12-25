@@ -57,6 +57,7 @@ import './ui/components/Link/Link.scss';
 import './ui/components/Loading/Loading.scss';
 import './ui/components/MediaList/MediaList.scss';
 import './ui/components/Message/Message.scss';
+import './ui/components/Icon/Icon.scss';
 import './ui/components/Nav/Nav.scss';
 import './ui/components/Progress/Progress.scss';
 import './ui/components/Slider/Slider.scss';
@@ -109,8 +110,6 @@ build: ${__JF_BUILD_VERSION__}`
         'localusersignedout',
         globalize.updateCurrentCulture
     );
-
-    import('./styles/icons.scss');
 
     // Load iOS specific styles
     if (browser.iOS) {

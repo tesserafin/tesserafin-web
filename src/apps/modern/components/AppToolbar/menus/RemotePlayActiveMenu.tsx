@@ -1,6 +1,3 @@
-import Check from '@mui/icons-material/Check';
-import Close from '@mui/icons-material/Close';
-import SettingsRemote from '@mui/icons-material/SettingsRemote';
 import Divider from '@mui/material/Divider';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -14,6 +11,7 @@ import { Link } from 'react-router-dom';
 
 import { enable, isEnabled } from 'scripts/autocast';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface RemotePlayActiveMenuProps extends MenuProps {
     onMenuClose: () => void;
@@ -125,7 +123,7 @@ const RemotePlayActiveMenu: FC<RemotePlayActiveMenuProps> = ({
                 <MenuItem onClick={toggleDisplayMirror}>
                     {isDisplayMirrorEnabled && (
                         <ListItemIcon>
-                            <Check />
+                            <Icon name='check' />
                         </ListItemIcon>
                     )}
                     <ListItemText inset={!isDisplayMirrorEnabled}>
@@ -137,7 +135,7 @@ const RemotePlayActiveMenu: FC<RemotePlayActiveMenuProps> = ({
             <MenuItem onClick={toggleAutoCast}>
                 {isAutoCastEnabled && (
                     <ListItemIcon>
-                        <Check />
+                        <Icon name='check' />
                     </ListItemIcon>
                 )}
                 <ListItemText inset={!isAutoCastEnabled}>
@@ -149,7 +147,7 @@ const RemotePlayActiveMenu: FC<RemotePlayActiveMenuProps> = ({
 
             <MenuItem component={Link} to='/queue' onClick={onMenuClose}>
                 <ListItemIcon>
-                    <SettingsRemote />
+                    <Icon name='settings_remote' />
                 </ListItemIcon>
                 <ListItemText>
                     {globalize.translate('HeaderRemoteControl')}
@@ -158,7 +156,7 @@ const RemotePlayActiveMenu: FC<RemotePlayActiveMenuProps> = ({
             <Divider />
             <MenuItem onClick={disconnectRemotePlayer}>
                 <ListItemIcon>
-                    <Close />
+                    <Icon name='close' />
                 </ListItemIcon>
                 <ListItemText>{globalize.translate('Disconnect')}</ListItemText>
             </MenuItem>

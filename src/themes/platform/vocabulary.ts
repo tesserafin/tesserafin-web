@@ -437,6 +437,24 @@ export const VOCABULARY = group('Presentation', {
         'What is left to watch, how many there are, how serious it is.'
     ),
 
+    icon: group('Icons', {
+        shape: choice('Shape', {
+            rounded: 'Rounded',
+            outlined: 'Plain',
+            sharp: 'Sharp'
+        }),
+        fill: choice('Drawing', {
+            solid: 'Filled',
+            line: 'A line',
+            active: 'A line, filled when it is on'
+        }),
+        weight: choice('Weight', {
+            light: 'Light',
+            regular: 'Regular',
+            bold: 'Bold'
+        })
+    }),
+
     avatar: group('Pictures of people', {
         shape: choice('Shape', { ...CORNERS, pill: 'Round' })
     }),

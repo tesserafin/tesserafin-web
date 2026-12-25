@@ -1,4 +1,3 @@
-import MoreHoriz from '@mui/icons-material/MoreHoriz';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
@@ -14,6 +13,7 @@ import { usePresentation } from 'ui';
 
 import { isNameWritten } from './isNameWritten';
 import { useDestinations } from './useDestinations';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const linkProps = ({ to, href }: Destination) =>
     to
@@ -61,7 +61,7 @@ export const HeaderNav: FC = () => {
                 <>
                     <NavItem
                         name={globalize.translate('ButtonMore')}
-                        icon={<MoreHoriz />}
+                        icon={<Icon name='more_horiz' />}
                         current={others.some(({ current }) => current)}
                         aria-haspopup='menu'
                         aria-expanded={Boolean(anchor)}

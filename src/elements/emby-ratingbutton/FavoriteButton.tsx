@@ -1,14 +1,13 @@
 import React, { type FC, useCallback } from 'react';
 import { type QueryKey, useQueryClient } from '@tanstack/react-query';
 import IconButton from '@mui/material/IconButton';
-import Favorite from '@mui/icons-material/Favorite';
-import FavoriteBorder from '@mui/icons-material/FavoriteBorder';
 
 import { ItemAction } from 'constants/itemAction';
 import { useToggleFavoriteMutation } from 'hooks/useFetchItems';
 import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
 import globalize from 'lib/globalize';
 import { ActionTile } from 'ui';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface FavoriteButtonProps {
     className?: string;
@@ -42,7 +41,17 @@ const FavoriteButton: FC<FavoriteButtonProps> = ({
     if (isTile) {
         return (
             <ActionTile
-                icon={shown ? <Favorite /> : <FavoriteBorder />}
+                icon={
+                    <Icon
+                        name='favorite'
+                        filled={shown}
+                        style={
+                            shown
+                                ? { color: 'var(--rf-color-error)' }
+                                : undefined
+                        }
+                    />
+                }
                 label={globalize.translate('Favorite')}
                 aria-pressed={shown}
                 onClick={toggle}
@@ -63,7 +72,11 @@ const FavoriteButton: FC<FavoriteButtonProps> = ({
             aria-pressed={shown}
             onClick={toggle}
         >
-            {shown ? <Favorite color='error' /> : <FavoriteBorder />}
+            <Icon
+                name='favorite'
+                filled={shown}
+                style={shown ? { color: 'var(--rf-color-error)' } : undefined}
+            />
         </IconButton>
     );
 };

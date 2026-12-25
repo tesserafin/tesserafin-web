@@ -12,6 +12,7 @@ import {
 } from 'hooks/useFetchItems';
 import { ServerConnections } from 'lib/serverConnections';
 import globalize from 'lib/globalize';
+import { Icon } from 'ui/components/Icon/Icon';
 import type { MediaCardAction } from 'ui';
 
 import type { SearchCardOptions } from '../types';
@@ -29,19 +30,9 @@ import type { SearchCardOptions } from '../types';
  * other `MediaCard` surface offers it either.
  */
 
-const icon = (path: string) => (
-    <svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
-        <path d={path} />
-    </svg>
-);
-const PLAY = icon('M8 5v14l11-7z');
-const CHECK = icon('M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z');
-const FAVORITE = icon(
-    'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
-);
-const MORE = icon(
-    'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z'
-);
+const PLAY = <Icon name='play_arrow' />;
+const CHECK = <Icon name='check' />;
+const MORE = <Icon name='more_vert' />;
 
 const playableId = (item: BaseItemDto) =>
     item.Type === 'Program' || item.Type === 'LiveTvProgram'
@@ -211,7 +202,7 @@ export const useSearchCardActions = () => {
                     label: globalize.translate(
                         favorite ? 'Favorite' : 'AddToFavorites'
                     ),
-                    icon: FAVORITE,
+                    icon: <Icon name='favorite' filled={favorite} />,
                     pressed: favorite,
                     onClick: () =>
                         void toggleFavorite({

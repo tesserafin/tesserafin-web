@@ -10,11 +10,6 @@ import getNowPlayingName from '../../sessions/utils/getNowPlayingName';
 import getSessionNowPlayingTime from '../../sessions/utils/getSessionNowPlayingTime';
 import getNowPlayingImageUrl from '../../sessions/utils/getNowPlayingImageUrl';
 import { getDefaultBackgroundClass } from 'components/cardbuilder/utils/builder';
-import Comment from '@mui/icons-material/Comment';
-import PlayArrow from '@mui/icons-material/PlayArrow';
-import Pause from '@mui/icons-material/Pause';
-import Stop from '@mui/icons-material/Stop';
-import Info from '@mui/icons-material/Info';
 import { Progress } from 'ui/components/Progress/Progress';
 import CardActions from '@mui/material/CardActions';
 import IconButton from '@mui/material/IconButton';
@@ -25,6 +20,7 @@ import getSessionNowPlayingStreamInfo from '../../sessions/utils/getSessionNowPl
 import { useSendPlayStateCommand } from '../../sessions/api/usePlayPauseSession';
 import InputDialog from 'components/InputDialog';
 import { useSendMessage } from '../../sessions/api/useSendMessage';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type DeviceCardProps = {
     device: SessionInfoDto;
@@ -274,24 +270,24 @@ const DeviceCard = ({ device }: DeviceCardProps) => {
                         <>
                             <IconButton onClick={onPlayPauseSession}>
                                 {device.PlayState?.IsPaused ? (
-                                    <PlayArrow />
+                                    <Icon name='play_arrow' />
                                 ) : (
-                                    <Pause />
+                                    <Icon name='pause' />
                                 )}
                             </IconButton>
                             <IconButton onClick={onStopSession}>
-                                <Stop />
+                                <Icon name='stop' />
                             </IconButton>
                         </>
                     )}
                     {isPlayingMedia && (
                         <IconButton onClick={showPlaybackInfo}>
-                            <Info />
+                            <Icon name='info' />
                         </IconButton>
                     )}
                     {canControl && (
                         <IconButton onClick={showMessageDialog}>
-                            <Comment />
+                            <Icon name='comment' />
                         </IconButton>
                     )}
                 </Stack>

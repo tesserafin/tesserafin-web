@@ -1,8 +1,3 @@
-import Bookmark from '@mui/icons-material/Bookmark';
-import Favorite from '@mui/icons-material/Favorite';
-import Home from '@mui/icons-material/Home';
-import Widgets from '@mui/icons-material/Widgets';
-import Icon from '@mui/material/Icon';
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -19,6 +14,7 @@ import { CollectionType } from 'lib/tesserafin-sdk/generated/models/collection-t
 
 import { useAncestors } from '../../features/libraries/hooks/api/useAncestors';
 import LibraryIcon from '../LibraryIcon';
+import { Icon, type IconName } from 'ui/components/Icon/Icon';
 
 const PLACES = ['contentpacks', 'home', 'favorites', 'watchlist'];
 
@@ -76,7 +72,9 @@ export function useDestinations(): DestinationSection[] {
         current: here === id
     });
 
-    const packs = [place('contentpacks', 'ContentPacks', <Widgets />)];
+    const packs = [
+        place('contentpacks', 'ContentPacks', <Icon name='widgets' />)
+    ];
     const packsFirst = isContentPackFirst(user);
 
     return [
@@ -84,9 +82,9 @@ export function useDestinations(): DestinationSection[] {
             id: 'places',
             destinations: [
                 ...(packsFirst ? packs : []),
-                place('home', 'Home', <Home />),
-                place('favorites', 'Favorites', <Favorite />),
-                place('watchlist', 'Watchlist', <Bookmark />)
+                place('home', 'Home', <Icon name='home' />),
+                place('favorites', 'Favorites', <Icon name='favorite' />),
+                place('watchlist', 'Watchlist', <Icon name='bookmark' />)
             ]
         },
         {
@@ -94,7 +92,7 @@ export function useDestinations(): DestinationSection[] {
             destinations: menuLinks.map(({ name, icon, url }) => ({
                 id: `${name} ${url}`,
                 name,
-                icon: <Icon>{icon ?? 'link'}</Icon>,
+                icon: <Icon name={(icon ?? 'link') as IconName} />,
                 href: url
             }))
         },

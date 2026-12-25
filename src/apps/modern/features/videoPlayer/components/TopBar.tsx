@@ -1,4 +1,3 @@
-import ArrowBack from '@mui/icons-material/ArrowBack';
 import React, { type FC } from 'react';
 
 import RemotePlayButton from 'apps/modern/components/AppToolbar/RemotePlayButton';
@@ -8,6 +7,7 @@ import globalize from 'lib/globalize';
 import type { VideoTitle } from '../videoTitle';
 import { Caption } from './Caption';
 import { Control } from './Control';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const goBack = () => {
     appRouter.back().catch((error: unknown) => {
@@ -27,7 +27,7 @@ export const TopBar: FC<{ title: VideoTitle | null; isShown: boolean }> = ({
     >
         <div className='rf-player__heading'>
             <Control label={globalize.translate('ButtonBack')} onClick={goBack}>
-                <ArrowBack />
+                <Icon name='arrow_back' />
             </Control>
             {title && <Caption title={title} />}
         </div>

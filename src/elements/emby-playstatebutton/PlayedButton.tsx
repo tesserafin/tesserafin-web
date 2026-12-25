@@ -2,13 +2,13 @@ import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind
 import { type QueryKey, useQueryClient } from '@tanstack/react-query';
 import React, { type FC, useCallback } from 'react';
 import IconButton from '@mui/material/IconButton';
-import CheckIcon from '@mui/icons-material/Check';
 
 import { ItemAction } from 'constants/itemAction';
 import globalize from 'lib/globalize';
 import { ActionTile } from 'ui';
 import { useTogglePlayedMutation } from 'hooks/useFetchItems';
 import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface PlayedButtonProps {
     className?: string;
@@ -47,7 +47,7 @@ const PlayedButton: FC<PlayedButtonProps> = ({
     if (isTile) {
         return (
             <ActionTile
-                icon={<CheckIcon />}
+                icon={<Icon name='check' />}
                 label={globalize.translate(playedName)}
                 aria-pressed={shown}
                 onClick={toggle}
@@ -64,7 +64,10 @@ const PlayedButton: FC<PlayedButtonProps> = ({
             aria-pressed={shown}
             onClick={toggle}
         >
-            <CheckIcon color={shown ? 'error' : undefined} />
+            <Icon
+                name='check'
+                style={shown ? { color: 'var(--rf-color-error)' } : undefined}
+            />
         </IconButton>
     );
 };

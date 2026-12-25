@@ -1,5 +1,3 @@
-import Apps from '@mui/icons-material/Apps';
-import GridView from '@mui/icons-material/GridView';
 import { BaseItemKind, CollectionType } from 'lib/tesserafin-sdk';
 import React, { type FC, useCallback, useMemo, useState } from 'react';
 import {
@@ -55,6 +53,7 @@ import GenresDestination from './GenresDestination';
 import SuggestionsDestination from './SuggestionsDestination';
 
 import './LibraryView.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** `Movie`/`Series` per v1's two supported collection types. */
 const getPrimaryItemType = (
@@ -325,7 +324,11 @@ const LibraryView: FC = () => {
                             )}
                             onClick={onToggleDensity}
                         >
-                            {density === 'compact' ? <Apps /> : <GridView />}
+                            {density === 'compact' ? (
+                                <Icon name='apps' />
+                            ) : (
+                                <Icon name='grid_view' />
+                            )}
                         </button>
                     </div>
                 </div>

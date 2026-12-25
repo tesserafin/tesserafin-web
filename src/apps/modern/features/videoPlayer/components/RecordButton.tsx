@@ -1,5 +1,3 @@
-import FiberManualRecord from '@mui/icons-material/FiberManualRecord';
-import FiberSmartRecord from '@mui/icons-material/FiberSmartRecord';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { type FC, type Ref } from 'react';
 
@@ -9,6 +7,7 @@ import { getItemQuery, useItem } from 'hooks/useItem';
 import globalize from 'lib/globalize';
 
 import { Control } from './Control';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** Records the programme on the air, then its series, then neither. */
 export const RecordButton: FC<{
@@ -50,9 +49,9 @@ export const RecordButton: FC<{
             onClick={() => void toggle()}
         >
             {isRecorded && SeriesTimerId ? (
-                <FiberSmartRecord />
+                <Icon name='fiber_smart_record' />
             ) : (
-                <FiberManualRecord />
+                <Icon name='fiber_manual_record' />
             )}
         </Control>
     );

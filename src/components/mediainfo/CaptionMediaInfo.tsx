@@ -1,7 +1,7 @@
 import React, { type FC } from 'react';
 import classNames from 'classnames';
-import ClosedCaptionIcon from '@mui/icons-material/ClosedCaption';
 import Box from '@mui/material/Box';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface CaptionMediaInfoProps {
     className?: string;
@@ -16,7 +16,7 @@ const CaptionMediaInfo: FC<CaptionMediaInfoProps> = ({ className }) => {
 
     return (
         <Box className={cssClass}>
-            <ClosedCaptionIcon />
+            <Icon name='closed_caption' />
         </Box>
     );
 };

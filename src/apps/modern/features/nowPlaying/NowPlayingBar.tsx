@@ -1,16 +1,3 @@
-import Airplay from '@mui/icons-material/Airplay';
-import Lyrics from '@mui/icons-material/Lyrics';
-import MoreVert from '@mui/icons-material/MoreVert';
-import Pause from '@mui/icons-material/Pause';
-import PlayArrow from '@mui/icons-material/PlayArrow';
-import Repeat from '@mui/icons-material/Repeat';
-import RepeatOne from '@mui/icons-material/RepeatOne';
-import Shuffle from '@mui/icons-material/Shuffle';
-import SkipNext from '@mui/icons-material/SkipNext';
-import SkipPrevious from '@mui/icons-material/SkipPrevious';
-import Stop from '@mui/icons-material/Stop';
-import VolumeOff from '@mui/icons-material/VolumeOff';
-import VolumeUp from '@mui/icons-material/VolumeUp';
 import React, {
     type CSSProperties,
     type FC,
@@ -41,6 +28,7 @@ import {
 } from './nowPlaying';
 
 import './nowPlaying.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const TICKS_PER_SECOND = 1e7;
 
@@ -152,7 +140,11 @@ const Volume: FC<{ playing: NowPlaying }> = ({ playing }) => {
                     part='extra'
                     onClick={controls.toggleMute}
                 >
-                    {isMuted ? <VolumeOff /> : <VolumeUp />}
+                    {isMuted ? (
+                        <Icon name='volume_off' />
+                    ) : (
+                        <Icon name='volume_up' />
+                    )}
                 </Control>
             )}
             {can('SetVolume') && (
@@ -211,7 +203,7 @@ const ItemActions: FC<{ id: string }> = ({ id }) => {
                 part='extra'
                 onClick={openMenu}
             >
-                <MoreVert />
+                <Icon name='more_vert' />
             </Control>
         </>
     );
@@ -227,7 +219,7 @@ const LyricsControl: FC = () => {
             part='extra'
             onClick={() => void (isOpen ? navigate(-1) : navigate('/lyrics'))}
         >
-            <Lyrics />
+            <Icon name='lyrics' />
         </Control>
     );
 };
@@ -278,14 +270,14 @@ const Bar: FC<{ playing: NowPlaying; isShown: boolean }> = ({
                         part='spare'
                         onClick={controls.toggleShuffle}
                     >
-                        <Shuffle />
+                        <Icon name='shuffle' />
                     </Control>
                     <Control
                         label={globalize.translate('ButtonPreviousTrack')}
                         part='extra'
                         onClick={controls.previous}
                     >
-                        <SkipPrevious />
+                        <Icon name='skip_previous' />
                     </Control>
                     <Control
                         label={globalize.translate(
@@ -294,13 +286,17 @@ const Bar: FC<{ playing: NowPlaying; isShown: boolean }> = ({
                         kind='main'
                         onClick={controls.playPause}
                     >
-                        {isPaused ? <PlayArrow /> : <Pause />}
+                        {isPaused ? (
+                            <Icon name='play_arrow' />
+                        ) : (
+                            <Icon name='pause' />
+                        )}
                     </Control>
                     <Control
                         label={globalize.translate('ButtonNextTrack')}
                         onClick={controls.next}
                     >
-                        <SkipNext />
+                        <Icon name='skip_next' />
                     </Control>
                     {can('SetRepeatMode') && (
                         <Control
@@ -310,9 +306,9 @@ const Bar: FC<{ playing: NowPlaying; isShown: boolean }> = ({
                             onClick={controls.cycleRepeat}
                         >
                             {repeat === 'RepeatOne' ? (
-                                <RepeatOne />
+                                <Icon name='repeat_one' />
                             ) : (
-                                <Repeat />
+                                <Icon name='repeat' />
                             )}
                         </Control>
                     )}
@@ -323,7 +319,7 @@ const Bar: FC<{ playing: NowPlaying; isShown: boolean }> = ({
                         part='spare'
                         onClick={controls.stop}
                     >
-                        <Stop />
+                        <Icon name='stop' />
                     </Control>
                     <Volume playing={playing} />
                     {can('AirPlay') && (
@@ -332,7 +328,7 @@ const Bar: FC<{ playing: NowPlaying; isShown: boolean }> = ({
                             part='extra'
                             onClick={controls.toggleAirPlay}
                         >
-                            <Airplay />
+                            <Icon name='airplay' />
                         </Control>
                     )}
                     {item.Type === 'Audio' && item.HasLyrics && (

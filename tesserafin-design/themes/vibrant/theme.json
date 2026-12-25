@@ -43,6 +43,7 @@
             "family": "inherit",
             "letters": "bold"
         },
+        "icon": { "shape": "rounded", "fill": "solid", "weight": "bold" },
         "avatar": { "shape": "soft" },
         "progress": { "ends": "round", "fill": "stripes", "head": "none" },
         "motion": { "page": "toss", "part": "pop", "theme": "shutter" },

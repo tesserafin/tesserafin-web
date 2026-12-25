@@ -15,6 +15,7 @@ const slots = (...names: string[]) =>
 export const TARGETS: Readonly<Record<string, string>> = {
     nowPlaying: slots('now-playing'),
     avatar: slots('avatar', 'avatar-button'),
+    icon: slots('icon'),
     iconButton: slots('icon-button', 'action-tile'),
     button: slots('button'),
     field: slots('field'),

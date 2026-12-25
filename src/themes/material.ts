@@ -2,6 +2,9 @@ import Fade from '@mui/material/Fade';
 import { type Overlays, createTheme } from '@mui/material/styles';
 import type {} from '@mui/x-date-pickers/themeAugmentation';
 import type {} from '@mui/material/themeCssVarsAugmentation';
+import { createElement } from 'react';
+
+import { materialIcon } from 'ui/components/Icon/materialIcon';
 
 /**
  * The one Material theme. Its colours are the custom properties of whatever theme the page shows, so
@@ -24,6 +27,17 @@ const ROLES = {
     success: 'success'
 } as const;
 const STATUSES = ['error', 'warning', 'info', 'success'] as const;
+
+const EXPAND = materialIcon('arrow_drop_down');
+const CLOSE = materialIcon('close');
+const sign = (name: Parameters<typeof materialIcon>[0]) =>
+    createElement(materialIcon(name), { fontSize: 'inherit' });
+const ALERT_ICONS = {
+    error: sign('error'),
+    warning: sign('warning'),
+    info: sign('info'),
+    success: sign('check_circle')
+};
 
 /** `{ primaryTrack: … }`: one entry per role, named the way Material names it. */
 const perRole = (suffix: string, value: (token: string) => string) =>
@@ -160,6 +174,7 @@ export const MATERIAL_THEME = createTheme({
     },
     components: {
         MuiAlert: {
+            defaultProps: { iconMapping: ALERT_ICONS },
             styleOverrides: {
                 // Block content does not fill the container width otherwise.
                 message: { flexGrow: 1 }
@@ -169,7 +184,11 @@ export const MATERIAL_THEME = createTheme({
             styleOverrides: { colorTransparent: { color: color('text') } }
         },
         MuiAutocomplete: {
-            defaultProps: { slotProps: { paper: { 'data-rf-slot': 'menu' } } }
+            defaultProps: {
+                popupIcon: createElement(EXPAND),
+                clearIcon: createElement(CLOSE, { fontSize: 'small' }),
+                slotProps: { paper: { 'data-rf-slot': 'menu' } }
+            }
         },
         MuiAvatar: { defaultProps: { 'data-rf-slot': 'avatar' } },
         MuiBackdrop: { defaultProps: { 'data-rf-slot': 'veil' } },
@@ -233,11 +252,15 @@ export const MATERIAL_THEME = createTheme({
                 slotProps: { input: { 'data-rf-slot': 'radio' } }
             }
         },
+        MuiSelect: { defaultProps: { IconComponent: EXPAND } },
         MuiSnackbarContent: { defaultProps: { 'data-rf-slot': 'toast' } },
         MuiSwitch: {
             defaultProps: {
                 slotProps: { input: { 'data-rf-slot': 'switch' } }
             }
+        },
+        MuiTableSortLabel: {
+            defaultProps: { IconComponent: materialIcon('arrow_downward') }
         },
         MuiTextField: { defaultProps: { variant: 'filled' } },
         MuiTooltip: {

@@ -1,5 +1,3 @@
-import CloseIcon from '@mui/icons-material/Close';
-import SearchIcon from '@mui/icons-material/Search';
 import React, { type FC, useRef } from 'react';
 import { useNavigationType } from 'react-router-dom';
 
@@ -8,6 +6,7 @@ import globalize from 'lib/globalize';
 import browser from 'scripts/browser';
 
 import SearchKeys from './SearchKeys';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface SearchFieldProps {
     query: string;
@@ -34,7 +33,7 @@ const SearchField: FC<SearchFieldProps> = ({
     return (
         <search className='rf-search__top'>
             <div className='rf-search__field' data-rf-slot='field'>
-                <SearchIcon />
+                <Icon name='search' />
                 {library && (
                     <button
                         type='button'
@@ -48,7 +47,7 @@ const SearchField: FC<SearchFieldProps> = ({
                         }}
                     >
                         {library}
-                        <CloseIcon />
+                        <Icon name='close' />
                     </button>
                 )}
                 <input
@@ -80,7 +79,7 @@ const SearchField: FC<SearchFieldProps> = ({
                             input.current?.focus();
                         }}
                     >
-                        <CloseIcon />
+                        <Icon name='close' />
                     </button>
                 )}
             </div>

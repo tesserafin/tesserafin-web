@@ -1,8 +1,6 @@
 import React, { type FC, useCallback, useEffect, useState } from 'react';
-import CastConnected from '@mui/icons-material/CastConnected';
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
-import Cast from '@mui/icons-material/Cast';
 import type {} from '@mui/material/themeCssVarsAugmentation';
 import Tooltip from '@mui/material/Tooltip';
 
@@ -15,6 +13,7 @@ import RemotePlayMenu, { ID } from './menus/RemotePlayMenu';
 import RemotePlayActiveMenu, {
     ID as ACTIVE_ID
 } from './menus/RemotePlayActiveMenu';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const usePlayerInfo = () => {
     const [playerInfo, setPlayerInfo] = useState(
@@ -89,7 +88,7 @@ const RemotePlayButton: FC<{ labelled?: boolean }> = ({ labelled }) => {
                             variant='text'
                             size='large'
                             className='rf-header-remote-session'
-                            startIcon={<CastConnected />}
+                            startIcon={<Icon name='cast_connected' />}
                             aria-label={globalize.translate('ButtonCast')}
                             aria-controls={ACTIVE_ID}
                             aria-haspopup='true'
@@ -110,7 +109,7 @@ const RemotePlayButton: FC<{ labelled?: boolean }> = ({ labelled }) => {
                     aria-controls={ID}
                     aria-haspopup='true'
                     onClick={onRemotePlayButtonClick}
-                    icon={<Cast />}
+                    icon={<Icon name='cast' filled={false} />}
                 />
             )}
 

@@ -1,8 +1,8 @@
 import React, { type FC } from 'react';
 import classNames from 'classnames';
-import StarIcon from '@mui/icons-material/Star';
 import Box from '@mui/material/Box';
 import type {} from '@mui/material/themeCssVarsAugmentation';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface StarIconsProps {
     className?: string;
@@ -18,11 +18,10 @@ const StarIcons: FC<StarIconsProps> = ({ className, communityRating }) => {
 
     return (
         <Box className={cssClass}>
-            <StarIcon
-                fontSize={'small'}
-                sx={(theme) => ({
-                    color: theme.vars.palette.starIcon.main
-                })}
+            <Icon
+                name='star'
+                size='small'
+                style={{ color: 'var(--rf-color-rating)' }}
             />
             {communityRating.toFixed(1)}
         </Box>

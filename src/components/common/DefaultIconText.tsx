@@ -1,6 +1,6 @@
 import { BaseItemKind } from 'lib/tesserafin-sdk/generated/models/base-item-kind';
 import React, { type FC } from 'react';
-import Icon from '@mui/material/Icon';
+import { Icon, type IconName } from 'ui/components/Icon/Icon';
 import { getItemTypeIcon, getLibraryIcon } from 'utils/image';
 import DefaultName from './DefaultName';
 import type { ItemDto } from 'types/base/models/item-dto';
@@ -28,11 +28,9 @@ const DefaultIconText: FC<DefaultIconTextProps> = ({
         return (
             <Icon
                 className='cardImageIcon'
-                sx={{ color: 'inherit', fontSize: '5em' }}
-                aria-hidden='true'
-            >
-                {icon}
-            </Icon>
+                name={icon as IconName}
+                style={{ color: 'inherit', fontSize: '5em' }}
+            />
         );
     }
 

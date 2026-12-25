@@ -1,4 +1,3 @@
-import MoreVert from '@mui/icons-material/MoreVert';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { type FC, useSyncExternalStore } from 'react';
 
@@ -17,6 +16,7 @@ import { getWatchState } from 'utils/watchState';
 
 import type { DetailItem, DetailUser } from '../adapters/itemDetailsApi';
 import { itemHref, primaryImageUrl } from '../utils/links';
+import { Icon } from 'ui/components/Icon/Icon';
 
 interface ItemRowsProps {
     /** What they are in. */
@@ -91,7 +91,7 @@ const TrackActions: FC<{ item: DetailItem; user: DetailUser }> = ({
                 aria-label={`${globalize.translate('ButtonMore')} – ${item.Name}`}
                 onClick={openMenu}
             >
-                <MoreVert />
+                <Icon name='more_vert' />
             </button>
         </>
     );

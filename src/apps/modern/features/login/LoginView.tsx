@@ -5,9 +5,6 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Fingerprint from '@mui/icons-material/Fingerprint';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import React, {
     type FC,
     type FormEvent,
@@ -25,6 +22,7 @@ import { Title } from 'ui/components/Title/Title';
 import { usePresentation } from 'ui/presentation/PresentationContext';
 
 import './LoginView.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 /** A user the server lists on its sign-in page (`/Users/Public`). */
 export interface LoginUser {
@@ -212,9 +210,9 @@ export const LoginView: FC<LoginViewProps> = ({
                                                 }
                                             >
                                                 {showPassword ? (
-                                                    <VisibilityOff />
+                                                    <Icon name='visibility_off' />
                                                 ) : (
-                                                    <Visibility />
+                                                    <Icon name='visibility' />
                                                 )}
                                             </IconButton>
                                         </InputAdornment>
@@ -318,7 +316,7 @@ export const LoginView: FC<LoginViewProps> = ({
                     type='button'
                     variant='outlined'
                     fullWidth
-                    startIcon={<Fingerprint />}
+                    startIcon={<Icon name='fingerprint' />}
                     disabled={busy}
                     onClick={passkey.onSignIn}
                     className='rf-login__passkey'

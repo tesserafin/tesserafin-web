@@ -2,7 +2,6 @@ import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import AddIcon from '@mui/icons-material/Add';
 import { useBackups } from 'apps/dashboard/features/backups/api/useBackups';
 import Page from 'components/Page';
 import globalize from 'lib/globalize';
@@ -27,6 +26,7 @@ import RestoreProgressDialog from 'apps/dashboard/features/backups/components/Re
 import { useApi } from 'hooks/useApi';
 import useLiveTasks from 'apps/dashboard/features/tasks/hooks/useLiveTasks';
 import ConfirmDialog from 'components/ConfirmDialog';
+import { Icon } from 'ui/components/Icon/Icon';
 
 export const Component = () => {
     const { api } = useApi();
@@ -219,7 +219,7 @@ export const Component = () => {
 
                         <Button
                             sx={{ alignSelf: 'flex-start' }}
-                            startIcon={<AddIcon />}
+                            startIcon={<Icon name='add' />}
                             onClick={onCreateClick}
                         >
                             {globalize.translate('ButtonCreateBackup')}

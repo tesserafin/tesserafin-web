@@ -50,6 +50,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "inherit",
                 "letters": "normal"
             },
+            "icon": {
+                "shape": "rounded",
+                "fill": "solid",
+                "weight": "regular"
+            },
             "avatar": {
                 "shape": "pill"
             },
@@ -220,6 +225,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "outline",
                 "family": "inherit",
                 "letters": "smallCapitals"
+            },
+            "icon": {
+                "shape": "sharp",
+                "fill": "line",
+                "weight": "light"
             },
             "avatar": {
                 "shape": "square"
@@ -433,6 +443,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "solid",
                 "family": "display",
                 "letters": "capitals"
+            },
+            "icon": {
+                "shape": "sharp",
+                "fill": "solid",
+                "weight": "regular"
             },
             "avatar": {
                 "shape": "pill"
@@ -649,6 +664,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "inherit",
                 "letters": "bold"
             },
+            "icon": {
+                "shape": "rounded",
+                "fill": "solid",
+                "weight": "bold"
+            },
             "avatar": {
                 "shape": "soft"
             },
@@ -863,6 +883,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "fill": "tint",
                 "family": "inherit",
                 "letters": "normal"
+            },
+            "icon": {
+                "shape": "rounded",
+                "fill": "active",
+                "weight": "regular"
             },
             "avatar": {
                 "shape": "soft"

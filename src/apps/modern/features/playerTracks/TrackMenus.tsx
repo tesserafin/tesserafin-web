@@ -1,6 +1,3 @@
-import Audiotrack from '@mui/icons-material/Audiotrack';
-import ClosedCaption from '@mui/icons-material/ClosedCaption';
-import Settings from '@mui/icons-material/Settings';
 import React, {
     type FC,
     type KeyboardEvent,
@@ -56,6 +53,7 @@ import {
     syncSubtitleOffset
 } from 'apps/modern/features/playerPanels/subtitleOffset';
 import './trackMenus.scss';
+import { Icon } from 'ui/components/Icon/Icon';
 
 type SettingKind = 'aspectratio' | 'playbackrate' | 'quality' | 'repeatmode';
 type MenuKind = 'audio' | 'subtitles' | 'secondary' | 'settings' | SettingKind;
@@ -276,9 +274,9 @@ const TrackMenu: FC<MenuProps> = ({
                                   })}
                             onClick={row.onSelect}
                         >
-                            <span
-                                className='rf-track-menu__check material-icons check'
-                                aria-hidden='true'
+                            <Icon
+                                name='check'
+                                className='rf-track-menu__check'
                             />
                             <span className='rf-track-menu__text'>
                                 <span className='rf-track-menu__name'>
@@ -630,16 +628,20 @@ const TrackMenus: FC = () => {
                     {tracks.subtitles.length > 0 &&
                         trigger(
                             'subtitles',
-                            <ClosedCaption />,
+                            <Icon name='closed_caption' />,
                             open('subtitles')
                         )}
                     {tracks.audio.length > 1 &&
-                        trigger('audio', <Audiotrack />, open('audio'))}
+                        trigger(
+                            'audio',
+                            <Icon name='audiotrack' />,
+                            open('audio')
+                        )}
                 </>,
                 host.slot
             )}
             {createPortal(
-                trigger('settings', <Settings />, openSettings),
+                trigger('settings', <Icon name='settings' />, openSettings),
                 host.settingsSlot
             )}
             {menu &&

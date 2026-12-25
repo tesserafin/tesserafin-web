@@ -1,37 +1,32 @@
 import React from 'react';
-import Cast from '@mui/icons-material/Cast';
-import Computer from '@mui/icons-material/Computer';
-import Devices from '@mui/icons-material/Devices';
-import Smartphone from '@mui/icons-material/Smartphone';
-import Tablet from '@mui/icons-material/Tablet';
-import Tv from '@mui/icons-material/Tv';
 
 import browser from 'scripts/browser';
 import type { PlayTarget } from 'types/playTarget';
+import { Icon } from 'ui/components/Icon/Icon';
 
 const PlayTargetIcon = ({ target }: { target: PlayTarget }) => {
     if (!target.deviceType && target.isLocalPlayer) {
         if (browser.tv) {
-            return <Tv />;
+            return <Icon name='tv' />;
         } else if (browser.mobile) {
-            return <Smartphone />;
+            return <Icon name='smartphone' />;
         }
-        return <Computer />;
+        return <Icon name='computer' />;
     }
 
     switch (target.deviceType) {
         case 'smartphone':
-            return <Smartphone />;
+            return <Icon name='smartphone' />;
         case 'tablet':
-            return <Tablet />;
+            return <Icon name='tablet' />;
         case 'desktop':
-            return <Computer />;
+            return <Icon name='computer' />;
         case 'cast':
-            return <Cast />;
+            return <Icon name='cast' />;
         case 'tv':
-            return <Tv />;
+            return <Icon name='tv' />;
         default:
-            return <Devices />;
+            return <Icon name='devices' />;
     }
 };
 
