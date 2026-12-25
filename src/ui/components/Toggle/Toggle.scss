@@ -194,6 +194,7 @@ $marks: (
     background: none !important;
 
     > svg,
+    > span:has(> svg),
     .MuiSwitch-track,
     .MuiSwitch-thumb {
         display: none;
