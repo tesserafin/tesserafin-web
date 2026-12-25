@@ -169,3 +169,24 @@
     --rf-slider-thumb-scale: 0.86;
     --rf-slider-thumb-shadow: 0 1px 4px rgb(0 0 0 / 45%);
 }
+:root[data-rf-theme="official.glass"]:not([data-rf-protected]) [data-rf-slot="splash"][data-rf-leaving] {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+}
+:root[data-rf-theme="official.glass"]:not([data-rf-protected]):not([data-rf-reduced-motion]) [data-rf-slot="splash"][data-rf-leaving] {
+    animation: rft-glass-clears 0.7s ease-out forwards;
+}
+@keyframes rft-glass-clears {
+    from {
+        background-color: var(--rf-color-background);
+        backdrop-filter: blur(40px);
+    }
+    30% {
+        background-color: color-mix( in srgb, var(--rf-color-background) 70%, transparent );
+        backdrop-filter: blur(40px);
+    }
+    to {
+        background-color: transparent;
+        backdrop-filter: blur(0);
+    }
+}

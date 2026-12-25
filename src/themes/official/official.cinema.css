@@ -151,3 +151,44 @@
     box-shadow: 0 0 2.5rem rgb(255 190 90 / 28%);
     text-shadow: 0 0 0.6em rgb(255 200 110 / 45%);
 }
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="splash"] {
+    background: transparent;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="splash"]::before,
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="splash"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    background: linear-gradient(transparent 70%, rgb(0 0 0 / 55%)), repeating-linear-gradient( 90deg, #5d1628 0, #7a1f36 1.6rem, #3a0d18 3.2rem, #5d1628 4.4rem );
+    box-shadow: 0 0 3rem #000;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="splash"]::before {
+    left: 0;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="splash"]::after {
+    right: 0;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]) [data-rf-slot="splash-logo"] {
+    z-index: 1;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]):not([data-rf-reduced-motion]) [data-rf-slot="splash"][data-rf-leaving] {
+    animation: none;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]):not([data-rf-reduced-motion]) [data-rf-slot="splash"][data-rf-leaving]::before {
+    animation: rft-cinema-curtain-left 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.1s forwards;
+}
+:root[data-rf-theme="official.cinema"]:not([data-rf-protected]):not([data-rf-reduced-motion]) [data-rf-slot="splash"][data-rf-leaving]::after {
+    animation: rft-cinema-curtain-right 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.1s forwards;
+}
+@keyframes rft-cinema-curtain-left {
+    to {
+        transform: translateX(-108%);
+    }
+}
+@keyframes rft-cinema-curtain-right {
+    to {
+        transform: translateX(108%);
+    }
+}

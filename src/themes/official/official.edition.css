@@ -180,3 +180,22 @@
 :root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="home-hero"] {
     border-radius: 0;
 }
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="splash"] {
+    border-bottom: 2px solid var(--rf-color-text);
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]) [data-rf-slot="splash-logo"] {
+    padding-block: 2rem;
+    border-block: 2px solid var(--rf-color-text);
+    background-origin: content-box;
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]):not([data-rf-reduced-motion]) [data-rf-slot="splash"][data-rf-leaving] {
+    animation: rft-edition-cover 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.05s forwards;
+}
+:root[data-rf-theme="official.edition"]:not([data-rf-protected]):not([data-rf-reduced-motion]) [data-rf-slot="splash"][data-rf-leaving] [data-rf-slot="splash-logo"] {
+    animation: none;
+}
+@keyframes rft-edition-cover {
+    to {
+        transform: translateY(-101%);
+    }
+}

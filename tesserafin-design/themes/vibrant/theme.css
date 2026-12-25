@@ -165,3 +165,34 @@
         padding: 1.25rem;
     }
 }
+/* The stall is closed: its shutter goes up when it opens. */
+[data-rf-slot="splash"] {
+    border-bottom: 0.8rem solid #2a0f3d;
+    background: repeating-linear-gradient(
+        #d6005a 0 2.2rem,
+        #a80047 2.2rem 2.5rem
+    );
+}
+[data-rf-slot="splash-logo"] {
+    padding: 1.2rem 2rem;
+    border: 3px solid #2a0f3d;
+    border-radius: 1rem;
+    background-color: #fff4d9;
+    background-origin: content-box;
+    box-shadow: 8px 8px 0 #2a0f3d;
+    transform: rotate(-3deg);
+}
+[data-rf-slot="splash"][data-rf-leaving] {
+    animation: vibrant-shutter 0.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+[data-rf-slot="splash"][data-rf-leaving] [data-rf-slot="splash-logo"] {
+    animation: none;
+}
+@keyframes vibrant-shutter {
+    15% {
+        transform: translateY(1.2%);
+    }
+    to {
+        transform: translateY(-102%);
+    }
+}
