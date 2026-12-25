@@ -29,8 +29,15 @@
             "hover": "lift",
             "press": "sink"
         },
-        "iconButton": { "shape": "soft", "fill": "tonal" },
-        "field": { "style": "filled", "shape": "soft", "label": "above" },
+        "iconButton": {
+            "shape": "soft",
+            "fill": "tonal"
+        },
+        "field": {
+            "style": "filled",
+            "shape": "soft",
+            "label": "above"
+        },
         "toggle": {
             "settings": "boxes",
             "shape": "soft",
@@ -43,19 +50,40 @@
             "family": "inherit",
             "letters": "bold"
         },
-        "icon": { "shape": "rounded", "fill": "solid", "weight": "bold" },
-        "avatar": { "shape": "soft" },
-        "progress": { "ends": "round", "fill": "stripes", "head": "none" },
-        "motion": { "page": "toss", "part": "pop", "theme": "shutter" },
-        "loading": { "style": "parasol" },
+        "icon": {
+            "shape": "rounded",
+            "fill": "solid",
+            "weight": "bold"
+        },
+        "avatar": {
+            "shape": "soft"
+        },
+        "progress": {
+            "ends": "round",
+            "fill": "stripes",
+            "head": "none"
+        },
+        "motion": {
+            "page": "toss",
+            "part": "pop",
+            "theme": "shutter"
+        },
+        "loading": {
+            "style": "parasol"
+        },
         "slider": {
             "track": "thick",
             "ends": "round",
             "thumb": "round",
             "fill": "stripes"
         },
-        "link": { "line": "marker" },
-        "focus": { "style": "double", "place": "apart" },
+        "link": {
+            "line": "marker"
+        },
+        "focus": {
+            "style": "double",
+            "place": "apart"
+        },
         "list": {
             "rows": "striped",
             "density": "comfortable",
@@ -169,6 +197,9 @@
                     "chapters",
                     "related"
                 ]
+            },
+            "settings": {
+                "layout": "tiles"
             }
         },
         "header": {

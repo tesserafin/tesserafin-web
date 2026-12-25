@@ -897,6 +897,12 @@ export const VOCABULARY = group('Presentation', {
             },
             'The name, the play button, the tracks and every warning are always there.'
         ),
+        settings: group('Settings', {
+            layout: choice('Layout', {
+                list: 'A list',
+                tiles: 'Tiles, a sign on each'
+            })
+        }),
         login: group(
             'Sign-in',
             {

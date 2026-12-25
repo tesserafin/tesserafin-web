@@ -1,0 +1,76 @@
+/*
+ * The way to each page of settings: rows of a `media-list`, or the same rows as tiles
+ * (`presentation.page.settings`). A theme may set:
+ *
+ *   --rf-settings-tile-size  the least width of a tile
+ *   --rf-settings-icon-size  how large a sign is, on a tile
+ */
+.rf-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--rf-spacing-lg);
+    padding-block: var(--rf-spacing-lg);
+}
+
+.rf-settings__who {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+[data-rf-settings-layout] {
+    [data-rf-slot='media-row'] {
+        min-height: 3.25rem;
+    }
+
+    .rf-media-row__lead {
+        font-size: 1.5rem;
+
+        > [data-rf-slot='icon'] {
+            font-size: inherit;
+        }
+    }
+}
+
+/* A tile brings its own ground, so the ink that goes with it; the row reached has another. */
+:where([data-rf-settings-layout='tiles'] [data-rf-slot='media-row']) {
+    color: var(--rf-color-text);
+}
+
+[data-rf-settings-layout='tiles'] {
+    [data-rf-slot='media-list'] {
+        grid-template-columns: repeat(auto-fill, minmax(min(var(--rf-settings-tile-size, 11rem), 45%), 1fr));
+        gap: var(--rf-spacing-md);
+    }
+
+    [data-rf-slot='media-row'] {
+        --_fill: var(--rf-color-surface-raised);
+
+        flex-direction: column;
+        gap: 0.75rem;
+        justify-content: center;
+        min-height: 9rem;
+        padding: 1rem;
+        text-align: center;
+        border: var(--rf-card-border, 0);
+        border-radius: var(--rf-card-radius, var(--rf-shape-radius-md));
+        box-shadow: var(--rf-card-shadow, none);
+    }
+
+    .rf-media-row__lead {
+        font-size: var(--rf-settings-icon-size, 2.5rem);
+    }
+
+    .rf-media-row__words {
+        flex: none;
+        max-width: 100%;
+    }
+
+    .rf-media-row__link {
+        text-align: center;
+    }
+
+    .rf-media-row__title {
+        white-space: normal;
+    }
+}

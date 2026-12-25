@@ -12,9 +12,17 @@
     "modes": ["dark", "light"],
     "profiles": {
         "remote": {
-            "blur": { "sm": "6px", "md": "10px", "lg": "14px" },
+            "blur": {
+                "sm": "6px",
+                "md": "10px",
+                "lg": "14px"
+            },
             "density": "spacious",
-            "spacing": { "md": "20px", "lg": "32px", "xl": "44px" },
+            "spacing": {
+                "md": "20px",
+                "lg": "32px",
+                "xl": "44px"
+            },
             "typography": {
                 "fontSize": {
                     "md": "1.125rem",
@@ -24,7 +32,11 @@
             }
         },
         "lowPower": {
-            "blur": { "sm": "2px", "md": "4px", "lg": "6px" },
+            "blur": {
+                "sm": "2px",
+                "md": "4px",
+                "lg": "6px"
+            },
             "elevation": {
                 "level2": "0 1px 3px rgba(0, 0, 0, 0.28)",
                 "level3": "0 2px 6px rgba(0, 0, 0, 0.32)"
@@ -32,8 +44,12 @@
         },
         "reducedTransparency": {
             "color": {
-                "dark": { "osdBackground": "rgba(8, 8, 8, 0.85)" },
-                "light": { "osdBackground": "rgba(8, 8, 8, 0.85)" }
+                "dark": {
+                    "osdBackground": "rgba(8, 8, 8, 0.85)"
+                },
+                "light": {
+                    "osdBackground": "rgba(8, 8, 8, 0.85)"
+                }
             }
         }
     },
@@ -50,8 +66,15 @@
             "hover": "glow",
             "press": "shrink"
         },
-        "iconButton": { "shape": "pill", "fill": "glass" },
-        "field": { "style": "glass", "shape": "soft", "label": "inside" },
+        "iconButton": {
+            "shape": "pill",
+            "fill": "glass"
+        },
+        "field": {
+            "style": "glass",
+            "shape": "soft",
+            "label": "inside"
+        },
         "toggle": {
             "settings": "switches",
             "shape": "soft",
@@ -64,19 +87,40 @@
             "family": "inherit",
             "letters": "normal"
         },
-        "icon": { "shape": "rounded", "fill": "active", "weight": "regular" },
-        "avatar": { "shape": "soft" },
-        "progress": { "ends": "round", "fill": "glow", "head": "none" },
-        "motion": { "page": "zoom", "part": "rise", "theme": "iris" },
-        "loading": { "style": "dots" },
+        "icon": {
+            "shape": "rounded",
+            "fill": "active",
+            "weight": "regular"
+        },
+        "avatar": {
+            "shape": "soft"
+        },
+        "progress": {
+            "ends": "round",
+            "fill": "glow",
+            "head": "none"
+        },
+        "motion": {
+            "page": "zoom",
+            "part": "rise",
+            "theme": "iris"
+        },
+        "loading": {
+            "style": "dots"
+        },
         "slider": {
             "track": "tube",
             "ends": "round",
             "thumb": "round",
             "fill": "solid"
         },
-        "link": { "line": "hover" },
-        "focus": { "style": "thick", "place": "apart" },
+        "link": {
+            "line": "hover"
+        },
+        "focus": {
+            "style": "thick",
+            "place": "apart"
+        },
         "list": {
             "rows": "cards",
             "density": "comfortable",
@@ -179,6 +223,9 @@
                     "schedule",
                     "related"
                 ]
+            },
+            "settings": {
+                "layout": "list"
             }
         }
     },

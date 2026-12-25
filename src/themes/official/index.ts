@@ -177,6 +177,9 @@ const THEMES: readonly ThemeSummary[] = [
                         "chapters",
                         "related"
                     ]
+                },
+                "settings": {
+                    "layout": "tiles"
                 }
             }
         }
@@ -368,6 +371,9 @@ const THEMES: readonly ThemeSummary[] = [
                         "chapters",
                         "related"
                     ]
+                },
+                "settings": {
+                    "layout": "list"
                 }
             },
             "header": {
@@ -585,6 +591,9 @@ const THEMES: readonly ThemeSummary[] = [
                         "chapters",
                         "related"
                     ]
+                },
+                "settings": {
+                    "layout": "tiles"
                 }
             },
             "header": {
@@ -811,6 +820,9 @@ const THEMES: readonly ThemeSummary[] = [
                         "chapters",
                         "related"
                     ]
+                },
+                "settings": {
+                    "layout": "tiles"
                 }
             },
             "header": {
@@ -1020,6 +1032,9 @@ const THEMES: readonly ThemeSummary[] = [
                         "schedule",
                         "related"
                     ]
+                },
+                "settings": {
+                    "layout": "list"
                 }
             }
         }
