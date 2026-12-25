@@ -85,11 +85,16 @@ build: ${__JF_BUILD_VERSION__}`
         setServerName(SystemInfo.ServerName);
     });
 
+    // The words, then the plugins which may name themselves with them, and the address of the server
+    // are asked for together: the first page waits for the slowest, not for their sum.
+    const plugins = loadCoreDictionary().then(loadPlugins);
+    const address = serverAddress();
+
     // Initialize app host
     await appHost.init();
 
     // Initialize the api client
-    const serverUrl = await serverAddress();
+    const serverUrl = await address;
     if (serverUrl) {
         ServerConnections.initApiClient(serverUrl);
     }
@@ -97,8 +102,6 @@ build: ${__JF_BUILD_VERSION__}`
     // Initialize automatic (default) cast target
     initializeAutoCast();
 
-    // Load the translation dictionary
-    await loadCoreDictionary();
     // Update localization on user changes
     Events.on(
         ServerConnections,
@@ -116,9 +119,6 @@ build: ${__JF_BUILD_VERSION__}`
         import('./styles/ios.scss');
     }
 
-    // Load frontend plugins
-    await loadPlugins();
-
     // Register API request error handlers
     ServerConnections.getApiClients().forEach((apiClient) => {
         Events.off(apiClient, 'requestfail', appRouter.onRequestFail);
@@ -131,6 +131,10 @@ build: ${__JF_BUILD_VERSION__}`
 
     // Start server notifications
     initializeServerConnections();
+
+    // Everything that listens to the connection is in place: it need not wait for the plugins.
+    ServerConnections.beginConnection();
+    await plugins;
 
     // Render the app
     renderApp();

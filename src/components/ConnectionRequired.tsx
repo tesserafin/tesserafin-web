@@ -255,7 +255,7 @@ const ConnectionRequired: FunctionComponent<ConnectionRequiredProps> = ({
         const connection = Promise.resolve(
             ServerConnections.firstConnection
                 ? null
-                : ServerConnections.connect()
+                : ServerConnections.takeConnection()
         );
         connection
             .then((firstConnection) => {

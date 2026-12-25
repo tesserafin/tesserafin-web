@@ -1,10 +1,9 @@
 import DefaultConfig from '../../config.json';
 import fetchLocal from '../../utils/fetchLocal.ts';
 
-let data;
+let config;
 
-async function getConfig() {
-    if (data) return Promise.resolve(data);
+async function fetchConfig() {
     try {
         const response = await fetchLocal('config.json', {
             cache: 'no-store'
@@ -14,14 +13,17 @@ async function getConfig() {
             throw new Error('network response was not ok');
         }
 
-        data = await response.json();
-
-        return data;
+        return await response.json();
     } catch (error) {
         console.warn('failed to fetch the web config file:', error);
-        data = DefaultConfig;
-        return data;
+        return DefaultConfig;
     }
+}
+
+/** The file is read once: who asks while it is on its way waits for the same answer. */
+export function getConfig() {
+    config ??= fetchConfig();
+    return config;
 }
 
 export function getIncludeCorsCredentials() {
