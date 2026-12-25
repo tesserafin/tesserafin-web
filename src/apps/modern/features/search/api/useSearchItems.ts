@@ -4,7 +4,7 @@ import {
     type BaseItemDto
 } from 'lib/tesserafin-sdk';
 import { useQuery } from '@tanstack/react-query';
-import { useApi } from '../../../../../hooks/useApi';
+import { useApi } from 'hooks/useApi';
 import {
     addSection,
     getCardOptionsFromType,
