@@ -257,9 +257,7 @@ test.describe('playback failure', () => {
             .poll(
                 () =>
                     page
-                        .locator(
-                            'video, .videoOsdBottom, .videoPlayerContainer'
-                        )
+                        .locator('video, .rf-player, .videoPlayerContainer')
                         .count(),
                 {
                     timeout: 25_000,

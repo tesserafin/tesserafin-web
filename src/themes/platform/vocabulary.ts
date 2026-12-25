@@ -392,6 +392,36 @@ export const VOCABULARY = group('Presentation', {
         'The music that goes on while one looks for something else.'
     ),
 
+    player: group(
+        'The film',
+        {
+            place: choice('Its controls stand', {
+                edge: 'Along the bottom of the picture',
+                island: 'On an island over the picture'
+            }),
+            material: choice('Material', {
+                fade: 'The picture, darker towards the edge',
+                band: 'Black bands, as in a cinema',
+                surface: 'That of the raised surfaces',
+                glass: 'Frosted glass'
+            }),
+            play: choice('Play and pause', {
+                row: 'With the other controls',
+                centre: 'Large, in the middle of the picture'
+            }),
+            line: choice('Where the film is', {
+                above: 'On a line of its own, with the times',
+                inline: 'On the same line as the controls',
+                edge: 'On the edge of the controls'
+            }),
+            title: choice('The title', {
+                top: 'At the top, small',
+                foot: 'Over the controls, large'
+            })
+        },
+        'What lies over a film, and leaves it alone when nobody moves.'
+    ),
+
     badge: group(
         'Badges',
         {

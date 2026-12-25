@@ -393,7 +393,7 @@ producers({
     id: 'trickplay',
     surface:
         '/Videos/{id}/Trickplay/{width}/{n}.jpg and /Trickplay/{width}/tiles.m3u8',
-    producer: 'apps/legacy/controllers/playback/video/index.js',
+    producer: 'apps/modern/features/videoPlayer/components/Preview.tsx',
     consumer: 'CSS background-image on the chapter thumb element',
     construction: 'sync, inside the scrubber handler',
     identities: 'item and mediaSource known',

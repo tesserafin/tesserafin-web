@@ -61,6 +61,13 @@ export const DEFAULT_PRESENTATION: Presentation = {
         progress: 'edge',
         artwork: 'cover'
     },
+    player: {
+        place: 'edge',
+        material: 'fade',
+        play: 'row',
+        line: 'above',
+        title: 'top'
+    },
     badge: {
         shape: 'pill',
         fill: 'solid',

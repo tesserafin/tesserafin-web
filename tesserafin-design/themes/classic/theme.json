@@ -60,6 +60,13 @@
             "progress": "row",
             "artwork": "cover"
         },
+        "player": {
+            "place": "edge",
+            "material": "fade",
+            "play": "row",
+            "line": "above",
+            "title": "top"
+        },
         "overlay": {
             "material": "solid",
             "shape": "rounded",

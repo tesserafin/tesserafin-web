@@ -1,6 +1,10 @@
+import Audiotrack from '@mui/icons-material/Audiotrack';
+import ClosedCaption from '@mui/icons-material/ClosedCaption';
+import Settings from '@mui/icons-material/Settings';
 import React, {
     type FC,
     type KeyboardEvent,
+    type ReactNode,
     useCallback,
     useEffect,
     useId,
@@ -599,16 +603,14 @@ const TrackMenus: FC = () => {
 
     const trigger = (
         kind: 'audio' | 'subtitles' | 'settings',
-        icon: string,
-        onClick: (e: React.MouseEvent<HTMLButtonElement>) => void,
-        size = 'xlargePaperIconButton'
+        icon: ReactNode,
+        onClick: (e: React.MouseEvent<HTMLButtonElement>) => void
     ) => {
         const label = globalize.translate(TITLES[kind]);
         return (
             <button
                 type='button'
                 data-rf-slot='icon-button'
-                className='paper-icon-button-light autoSize'
                 title={label}
                 aria-label={label}
                 aria-haspopup='menu'
@@ -616,10 +618,7 @@ const TrackMenus: FC = () => {
                 data-track-menu={kind}
                 onClick={onClick}
             >
-                <span
-                    className={`${size} material-icons ${icon}`}
-                    aria-hidden='true'
-                />
+                {icon}
             </button>
         );
     };
@@ -631,21 +630,16 @@ const TrackMenus: FC = () => {
                     {tracks.subtitles.length > 0 &&
                         trigger(
                             'subtitles',
-                            'closed_caption',
+                            <ClosedCaption />,
                             open('subtitles')
                         )}
                     {tracks.audio.length > 1 &&
-                        trigger('audio', 'audiotrack', open('audio'))}
+                        trigger('audio', <Audiotrack />, open('audio'))}
                 </>,
                 host.slot
             )}
             {createPortal(
-                trigger(
-                    'settings',
-                    'settings',
-                    openSettings,
-                    'largePaperIconButton'
-                ),
+                trigger('settings', <Settings />, openSettings),
                 host.settingsSlot
             )}
             {menu &&

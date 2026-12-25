@@ -88,6 +88,13 @@
             "progress": "row",
             "artwork": "cover"
         },
+        "player": {
+            "place": "island",
+            "material": "glass",
+            "play": "row",
+            "line": "above",
+            "title": "foot"
+        },
         "overlay": {
             "material": "glass",
             "shape": "soft",

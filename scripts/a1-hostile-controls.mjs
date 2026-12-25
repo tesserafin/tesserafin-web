@@ -40,7 +40,8 @@ const GATE = 'ci/credential-transport-inventory.mjs';
 const ROSTER_GATE = 'ci/verify-a1-acceptance-roster.mjs';
 const CONTRACT = 'tests/playbackCredential/support/familyContract.ts';
 const DELETE_HELPER = 'src/scripts/deleteHelper.js';
-const VIDEO_OSD = 'src/apps/legacy/controllers/playback/video/index.js';
+const VIDEO_PREVIEW =
+    'src/apps/modern/features/videoPlayer/components/Preview.tsx';
 const HTML_VIDEO = 'src/plugins/htmlVideoPlayer/plugin.js';
 
 /** The assertion commands, kept short so a control is a few seconds, not a few minutes. */
@@ -313,10 +314,10 @@ const CONTROLS = [
         id: 'c19',
         rebuild: true,
         name: 'drop the media-source binding from the Trickplay capability',
-        file: VIDEO_OSD,
-        find: '        ).trickplayValue(\n            item.Id,\n            mediaSourceId,',
+        file: VIDEO_PREVIEW,
+        find: "broker.trickplayValue(\n                id ?? '',\n                mediaSourceId,",
         replace:
-            '        ).trickplayValue(\n            item.Id,\n            null,',
+            "broker.trickplayValue(\n                id ?? '',\n                null as never,",
         assertion: ACCEPT('trickplay'),
         // Same shape as c18: the server refuses a `Trickplay` capability that names no media
         // source, so no tile is ever served and that is the assertion that fires.

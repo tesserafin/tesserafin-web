@@ -173,7 +173,9 @@ test.describe('#153-A1 trickplay', () => {
             // The OSD hides itself; a pointer movement brings it back, and the slider only
             // exists while it is up.
             await page.mouse.move(700, 450);
-            const slider = page.locator('.osdPositionSlider:visible').first();
+            const slider = page
+                .locator('.rf-player-line [data-rf-slot="slider"]:visible')
+                .first();
             await expect(
                 slider,
                 'the OSD must show a position slider'
@@ -193,14 +195,10 @@ test.describe('#153-A1 trickplay', () => {
                     box!.y + box!.height / 2
                 );
                 await page.waitForTimeout(1_200);
-                // `.chapterThumbWrapper`, not `.chapterThumb`: the controller creates the
-                // wrapper and writes `background-image` onto it, then serializes the whole
-                // container through `bubble.innerHTML = container.outerHTML`, so the url lives
-                // in an inline style attribute. Reading the wrong element found nothing and
-                // said nothing about whether the url ever reached the DOM.
+                // The url lives in an inline style: the durable token must not reach the DOM.
                 const seen = await page.evaluate(() => {
                     const thumb = document.querySelector(
-                        '.chapterThumbWrapper'
+                        '.rf-player-preview__tile'
                     ) as HTMLElement | null;
                     return (
                         thumb?.style.backgroundImage ||

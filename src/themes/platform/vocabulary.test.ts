@@ -14,7 +14,7 @@ describe('the vocabulary as a schema', () => {
     });
 
     it.each([
-        ['an unknown group', { player: {} }],
+        ['an unknown group', { projector: {} }],
         ['an unknown key', { surface: { texture: 'paper' } }],
         ['an unknown value', { surface: { variant: 'paper' } }],
         ['a number written as text', { mediaCard: { titleLines: '2' } }],

@@ -1,0 +1,661 @@
+/*
+ * The film's controls: `player-top` over the picture, `player-controls` under it, and between them
+ * `player-transport` when it is in the middle. A theme chooses with `presentation.player`, or sets:
+ *
+ *   --rf-player-ground, --rf-player-ink     what the controls are on, and what is written on it
+ *   --rf-player-blur                        how much of the picture is seen through it
+ *   --rf-player-radius, --rf-player-edge, --rf-player-shadow
+ *   --rf-player-gap                         around an island
+ *   --rf-player-width                       the widest an island gets
+ *   --rf-player-control, --rf-player-main   the size of a button, and of play and pause
+ *   --rf-player-centre-main                 the same in the middle of the picture
+ *   --rf-player-shade                       the picture while the controls are there
+ */
+@use '../../../../../ui/styles/focus';
+
+:where([data-rf-player-material='band']) {
+    --rf-player-ground: #000;
+}
+
+:where([data-rf-player-material='surface']) {
+    --rf-player-ground: var(--rf-color-surface-raised);
+    --rf-player-ink: var(--rf-color-text);
+    --rf-player-accent: var(--rf-color-primary);
+    --rf-player-shadow: var(--rf-elevation-level3);
+}
+
+:where([data-rf-player-material='glass']) {
+    --rf-player-ground: rgb(12 14 20 / 55%);
+    --rf-player-blur: var(--rf-backdrop-filter-md, blur(24px));
+    --rf-player-edge: 1px solid rgb(255 255 255 / 14%);
+}
+
+/* Over the film, whatever else the shell lays out. */
+#videoOsdPage {
+    position: fixed;
+    inset: 0;
+}
+
+.rf-player {
+    /* Over a film, light on dark in both modes, unless the theme brings a ground of its own. */
+    --_ink: var(--rf-player-ink, var(--rf-color-osd-text, #fff));
+    --_fade: var(--rf-color-osd-background, rgb(8 8 8 / 85%));
+    --_side: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    container-type: inline-size;
+    color: var(--_ink);
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.rf-player__stage {
+    position: absolute;
+    inset: 0;
+    background: var(--rf-player-shade, transparent);
+    transition: opacity 300ms ease-out;
+
+    [data-rf-away] > & {
+        background: transparent;
+    }
+}
+
+@mixin ground {
+    background: var(--rf-player-ground, var(--_fade));
+    border: var(--rf-player-edge, 0);
+    box-shadow: var(--rf-player-shadow, none);
+    backdrop-filter: var(--rf-player-blur, none);
+
+    @media (prefers-reduced-transparency: reduce) {
+        background: color-mix(in srgb, var(--rf-player-ground, var(--_fade)) 0%, var(--rf-player-solid, #0c0e14));
+        backdrop-filter: none;
+    }
+}
+
+.rf-player__top,
+.rf-player__controls {
+    position: absolute;
+    inset-inline: 0;
+    transition:
+        opacity 300ms ease-out,
+        translate 300ms ease-out;
+
+    [data-rf-away] > & {
+        opacity: 0;
+    }
+}
+
+.rf-player__top {
+    top: 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: calc(0.6rem + env(safe-area-inset-top)) var(--_side) 0.6rem;
+}
+
+.rf-player__heading {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    min-width: 0;
+}
+
+.rf-player__cast {
+    display: flex;
+    flex: none;
+    align-items: center;
+
+    button {
+        min-width: 2.5rem;
+        height: 2.5rem;
+        padding-block: 0;
+    }
+}
+
+.rf-player__controls {
+    bottom: 0;
+    display: grid;
+    grid-template:
+        'caption caption caption' auto
+        'status status status' auto
+        'line line line' auto
+        'transport end extras' auto / auto minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0.75rem var(--_side) calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+:where(:root:not([data-rf-player-material='surface'])) .rf-player {
+    --rf-slider-rest: rgb(255 255 255 / 35%);
+}
+
+:where([data-rf-player-material='fade'], [data-rf-player-material='band'], [data-rf-player-material='glass']) .rf-player {
+    --rf-color-primary: var(--rf-color-osd-accent);
+}
+
+/* What is written on the picture itself stays legible over a bright one. */
+:where([data-rf-player-material='fade']) .rf-player {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 80%), 0 0 0.5em rgb(0 0 0 / 50%);
+}
+
+/* Along the edge of the picture. */
+:where([data-rf-player-place='edge']) {
+    .rf-player__top,
+    .rf-player__controls {
+        @include ground;
+    }
+
+    .rf-player__top {
+        border-width: 0 0 1px;
+    }
+
+    .rf-player__controls {
+        border-width: 1px 0 0;
+    }
+
+    &:where([data-rf-player-material='fade']) {
+        .rf-player__top {
+            padding-bottom: 4rem;
+            background: linear-gradient(180deg, var(--_fade), transparent);
+            pointer-events: none;
+        }
+
+        .rf-player__heading,
+        .rf-player__cast {
+            pointer-events: auto;
+        }
+
+        .rf-player__controls {
+            padding-top: 6rem;
+            background: linear-gradient(0deg, var(--_fade), color-mix(in srgb, var(--_fade) 70%, transparent) 55%, transparent);
+        }
+    }
+}
+
+/* Without a title, a sheet for two buttons is too much of one. */
+:where([data-rf-player-place='edge'][data-rf-player-material='surface'][data-rf-player-title='foot']) .rf-player__top {
+    color: var(--rf-color-osd-text, #fff);
+    background: linear-gradient(180deg, var(--_fade), transparent);
+    border: 0;
+    box-shadow: none;
+}
+
+/* On an island: the way out, the title and the controls each have their piece of ground. */
+:where([data-rf-player-place='island']) {
+    --_radius: var(--rf-player-radius, calc(var(--rf-shape-radius-lg, 0.5rem) * 1.5));
+
+    .rf-player__top {
+        padding: calc(var(--rf-player-gap, 1.25rem) + env(safe-area-inset-top)) max(var(--rf-player-gap, 1.25rem), var(--_side)) 0;
+    }
+
+    .rf-player__heading,
+    .rf-player__cast,
+    .rf-player__controls {
+        @include ground;
+
+        border-radius: var(--_radius);
+    }
+
+    .rf-player__heading,
+    .rf-player__cast {
+        padding: 0.3rem;
+    }
+
+    .rf-player__heading:has(.rf-player__caption) {
+        padding-inline-end: 1.25rem;
+    }
+
+    .rf-player__controls {
+        bottom: calc(var(--rf-player-gap, 1.25rem) + env(safe-area-inset-bottom));
+        width: min(var(--rf-player-width, 68rem), 100% - 2 * max(var(--rf-player-gap, 1.25rem), env(safe-area-inset-left)));
+        margin-inline: auto;
+        padding: 0.9rem 1.25rem;
+    }
+}
+
+.rf-player__caption {
+    grid-area: caption;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.rf-player__parent,
+.rf-player__name {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rf-player__parent {
+    font-size: var(--rf-typography-font-size-sm);
+    opacity: 0.85;
+}
+
+.rf-player__name {
+    font-size: var(--rf-player-title-size, 1.1rem);
+    font-weight: var(--rf-typography-font-weight-bold, 600);
+
+    :where([data-rf-player-title='foot']) & {
+        font-family: var(--rf-typography-display-font-family, inherit);
+        font-size: var(--rf-player-title-size, clamp(1.4rem, 3.2cqi, 2.4rem));
+        line-height: 1.15;
+    }
+}
+
+.rf-player__status {
+    display: flex;
+    grid-area: status;
+    gap: 0.6em;
+    align-items: center;
+    margin: 0;
+    font-size: var(--rf-typography-font-size-sm);
+}
+
+.rf-player__transport,
+.rf-player__extras {
+    display: flex;
+    align-items: center;
+
+    [data-rf-slot='icon-button'] {
+        flex: none;
+        width: var(--rf-player-control, 2.75rem);
+        height: var(--rf-player-control, 2.75rem);
+        padding: 0;
+        font-size: calc(var(--rf-player-control, 2.75rem) * 0.55);
+    }
+
+    svg {
+        width: 1em;
+        height: 1em;
+        font-size: inherit;
+    }
+}
+
+.rf-player__transport {
+    grid-area: transport;
+    gap: 0.35rem;
+
+    [data-rf-button='main'] {
+        width: var(--rf-player-main, 3.25rem);
+        height: var(--rf-player-main, 3.25rem);
+        margin-inline: 0.25rem;
+        font-size: calc(var(--rf-player-main, 3.25rem) * 0.58);
+    }
+}
+
+/* In the middle of the picture. The film still takes the clicks between the buttons. */
+.rf-player__centre {
+    --rf-player-control: 3.75rem;
+    --rf-player-main: var(--rf-player-centre-main, 6rem);
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--rf-color-osd-text, #fff);
+    filter: drop-shadow(0 2px 10px rgb(0 0 0 / 55%));
+    pointer-events: none;
+    transition:
+        opacity 300ms ease-out,
+        scale 300ms ease-out;
+
+    [data-rf-away] > & {
+        opacity: 0;
+    }
+
+    :root:not([data-rf-reduced-motion]) [data-rf-away] > & {
+        scale: 0.9;
+    }
+
+    .rf-player__transport {
+        gap: clamp(0.5rem, 2.5cqi, 2rem);
+        justify-content: center;
+    }
+
+    button {
+        pointer-events: auto;
+    }
+}
+
+.rf-player__extras {
+    grid-area: extras;
+    gap: 0.15rem;
+    justify-content: end;
+}
+
+.rf-player__slot {
+    display: contents;
+}
+
+.rf-player__record {
+    color: var(--rf-color-error);
+
+    &[aria-pressed='false'] {
+        color: inherit;
+    }
+}
+
+input.rf-player__volume {
+    width: 6.5rem;
+    margin-inline: 0.35rem 0.85rem;
+}
+
+.rf-player__end {
+    grid-area: end;
+    overflow: hidden;
+    font-size: var(--rf-typography-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.85;
+}
+
+.rf-player-line {
+    display: flex;
+    grid-area: line;
+    gap: 0.75rem;
+    align-items: center;
+    min-width: 0;
+}
+
+.rf-player-line__time {
+    flex: none;
+    padding: 0.25rem;
+    color: inherit;
+    font: inherit;
+    font-size: var(--rf-typography-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    text-shadow: inherit;
+    background: none;
+    border: 0;
+}
+
+button.rf-player-line__time {
+    border-radius: var(--rf-shape-radius-sm);
+    cursor: pointer;
+}
+
+.rf-player-line__track {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 1.75rem;
+
+    /* A thin line vanishes over a bright picture. */
+    [data-rf-slot='slider'] {
+        --_track: max(0.3em, var(--rf-slider-track, 0.3em));
+
+        height: 100%;
+    }
+
+    /* A finger needs more to take hold of. */
+    @media (pointer: coarse) {
+        height: 2.75rem;
+    }
+}
+
+.rf-player-line__chapter {
+    position: absolute;
+    width: 3px;
+    height: max(0.3em, var(--rf-slider-track, 0.3em));
+    background: rgb(0 0 0 / 65%);
+    translate: -50% 0;
+    pointer-events: none;
+}
+
+/* The line is the edge of the controls; the times stand with the buttons. */
+:where([data-rf-player-line='edge']) {
+    .rf-player__controls {
+        padding-top: 1.5rem;
+        grid-template:
+            'caption caption caption extras' auto
+            'status status status extras' auto
+            'transport line end extras' auto / auto auto minmax(0, 1fr) auto;
+    }
+
+    .rf-player-line {
+        gap: 0.25rem;
+        align-self: center;
+    }
+
+    .rf-player-line__track {
+        position: absolute;
+        inset: 0 0 auto;
+        translate: 0 -50%;
+    }
+
+    .rf-player-line__time + .rf-player-line__time::before,
+    .rf-player-line__track + .rf-player-line__time::before {
+        content: '/';
+        margin-inline-end: 0.75rem;
+        opacity: 0.6;
+    }
+}
+
+:where([data-rf-player-line='inline']) {
+    .rf-player__controls {
+        grid-template:
+            'caption caption caption' auto
+            'status status status' auto
+            'transport line extras' auto / auto minmax(0, 1fr) auto;
+    }
+
+    .rf-player__end {
+        display: none;
+    }
+}
+
+/* Play and pause are elsewhere, and leave no room behind them. */
+:where([data-rf-player-play='centre']:not([data-rf-player-line='above'])) .rf-player-line {
+    margin-inline-start: -1.25rem;
+}
+
+/* What one would find there. At both ends of the line, it stays in the window. */
+.rf-player-preview {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    z-index: 1;
+    display: grid;
+    overflow: hidden;
+    color: var(--rf-color-osd-text, #fff);
+    background: rgb(8 8 8 / 85%);
+    border-radius: var(--rf-player-preview-radius, var(--rf-shape-radius-md, 0.4rem));
+    box-shadow: 0 0.4rem 1.6rem rgb(0 0 0 / 60%);
+    inset-inline-start: calc(var(--_place) * 100%);
+    translate: calc(var(--_place) * -100%) 0;
+    pointer-events: none;
+}
+
+.rf-player-preview__tile {
+    background-repeat: no-repeat;
+}
+
+.rf-player-preview__picture {
+    height: clamp(6rem, 20vh, 12rem);
+}
+
+.rf-player-preview__words {
+    display: flex;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.35rem 0.7rem;
+    font-size: var(--rf-typography-font-size-sm);
+    text-shadow: none;
+    white-space: nowrap;
+}
+
+.rf-player-preview__chapter {
+    overflow: hidden;
+    max-width: 16rem;
+    text-overflow: ellipsis;
+    opacity: 0.85;
+}
+
+.rf-player-preview__time {
+    margin-inline: auto 0;
+    font-weight: var(--rf-typography-font-weight-bold, 600);
+    font-variant-numeric: tabular-nums;
+}
+
+/* What follows, over the credits. */
+.rf-player-next {
+    --rf-player-ink: var(--rf-color-text);
+
+    position: absolute;
+    bottom: calc(var(--rf-osd-clearance, 0px) + 1rem);
+    z-index: 1;
+    display: grid;
+    grid-template: 'picture words' 1fr 'picture actions' auto / auto minmax(0, 1fr);
+    gap: 0.5rem 1.1rem;
+    box-sizing: border-box;
+    width: min(32rem, 100% - 2 * var(--_side));
+    padding: 0.9rem;
+    color: var(--rf-color-text);
+    text-shadow: none;
+    background: var(--rf-color-surface-raised);
+    border: var(--rf-player-next-edge, 0);
+    border-radius: var(--rf-player-radius, var(--rf-shape-radius-lg));
+    box-shadow: var(--rf-player-shadow, var(--rf-elevation-level3));
+    inset-inline-end: var(--_side);
+    transition:
+        opacity 300ms ease-out,
+        translate 300ms ease-out;
+
+    @starting-style {
+        opacity: 0;
+        translate: 0 1rem;
+    }
+
+    [data-rf-reduced-motion] & {
+        transition: none;
+    }
+}
+
+.rf-player-next__picture {
+    grid-area: picture;
+    align-self: center;
+    width: 10rem;
+    max-height: 7rem;
+    object-fit: cover;
+    border-radius: var(--rf-shape-radius-md);
+}
+
+.rf-player-next__words {
+    grid-area: words;
+    min-width: 0;
+
+    > * {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.rf-player-next__when {
+    color: var(--rf-color-primary);
+    font-size: var(--rf-typography-font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.rf-player-next__name {
+    font-family: var(--rf-typography-display-font-family, inherit);
+    font-size: 1.2rem;
+}
+
+.rf-player-next__parent {
+    font-size: var(--rf-typography-font-size-sm);
+    opacity: 0.8;
+}
+
+.rf-player-next__actions {
+    display: flex;
+    grid-area: actions;
+    gap: 0.5rem;
+}
+
+@container (width <= 68rem) {
+    .rf-player__controls [data-rf-part='spare'] {
+        display: none;
+    }
+}
+
+/* A phone held upright: the line, what moves the film, then the rest. */
+@container (width <= 44rem) {
+    .rf-player .rf-player-line {
+        margin-inline-start: 0;
+    }
+
+    .rf-player__controls {
+        grid-template:
+            'caption' auto
+            'status' auto
+            'line' auto
+            'transport' auto
+            'extras' auto / minmax(0, 1fr);
+    }
+
+    .rf-player__end,
+    .rf-player__extras [data-rf-part='extra'] {
+        display: none;
+    }
+
+    .rf-player__transport {
+        justify-content: center;
+    }
+
+    .rf-player__extras {
+        justify-content: space-evenly;
+    }
+
+    .rf-player__centre .rf-player__transport {
+        --rf-player-control: 3.25rem;
+        --rf-player-main: 5rem;
+    }
+
+    .rf-player-next__picture {
+        width: 7rem;
+    }
+}
+
+.layout-tv {
+    --rf-player-control: 3.5rem;
+    --rf-player-main: 4.25rem;
+}
+
+/* A band leaves with what is on it, an island goes a little way. */
+:where(:root:not([data-rf-player-material='fade'], [data-rf-reduced-motion])) {
+    --_leave: 100%;
+
+    &:where([data-rf-player-place='island']) {
+        --_leave: 1.5rem;
+    }
+
+    .rf-player[data-rf-away] > .rf-player__top {
+        translate: 0 calc(-1 * var(--_leave));
+    }
+
+    .rf-player[data-rf-away] > .rf-player__controls {
+        translate: 0 var(--_leave);
+    }
+}
+
+/* Subtitles rise above the controls while they show (`--rf-osd-clearance` is set by the player). */
+.htmlvideoplayer::-webkit-media-text-track-container,
+.videoSubtitles {
+    transition: transform 300ms ease-out;
+}
+
+.videoOsd-shown .htmlvideoplayer::-webkit-media-text-track-container,
+.videoOsd-shown .videoSubtitles {
+    transform: translateY(calc(-1 * var(--rf-osd-clearance, 0px)));
+}
