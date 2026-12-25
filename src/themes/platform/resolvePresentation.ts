@@ -62,6 +62,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     navigation: {
         place: 'header',
+        phone: 'dock',
         side: 'start',
         items: 'both',
         mark: 'ink',

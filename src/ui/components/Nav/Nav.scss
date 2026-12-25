@@ -1,7 +1,8 @@
 /*
  * The ways from one place to another: a `nav` holds the destinations of the application, each a
  * `nav-item`, and `tabs` the parts of a page, each a `tab`. `data-rf-nav` says where the nav is: in
- * the `header`, in a column at the `side`, or in a `menu`, which always has every name.
+ * the `header`, in a column at the `side`, in a `dock` at the bottom of a phone, or in a `menu`,
+ * which always has every name.
  *
  * A theme chooses with `presentation.navigation` and `presentation.tabs`, or sets for one of the
  * two, `--rf-nav-*` or `--rf-tabs-*`:
@@ -297,6 +298,10 @@ $rows: (
     overflow: clip;
 }
 
+:where([data-rf-navigation-items='stacked']) .rf-nav-line {
+    height: max(52px, 3.2rem);
+}
+
 /* A column, which stays in place while the page scrolls beside it. */
 .rf-side {
     position: sticky;
@@ -454,8 +459,74 @@ $rows: (
     }
 }
 
+/* At the bottom of a phone, under what plays. What stands at the bottom of a page makes room for it. */
+:root:has([data-rf-nav='dock']) {
+    --rf-dock-height: calc(3.75rem + max(env(safe-area-inset-bottom), var(--rf-dock-lift, 0px)));
+
+    /* It keeps clear of the edge of the screen: what stands on it need not. */
+    --rf-dock-room: 0;
+}
+
+:where([data-rf-navigation-group='joined'], [data-rf-navigation-group='island']) {
+    --rf-dock-lift: 0.6rem;
+}
+
+[data-rf-nav='dock'] {
+    --_size: var(--rf-typography-font-size-xs);
+
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1100;
+    display: flex;
+    box-sizing: border-box;
+    height: var(--rf-dock-height);
+    padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+    background: var(--rf-nav-surface, var(--rf-color-surface-raised));
+    backdrop-filter: var(--rf-backdrop-filter-md, none);
+
+    /* Stays still while pages change above it: see `components/router/pageTransition.scss`. */
+    view-transition-name: rf-dock;
+
+    .rf-nav-line {
+        flex: 1 1 0;
+        height: 100%;
+    }
+
+    [data-rf-slot='nav-item'] {
+        flex: 1 1 4.4rem;
+        flex-direction: column;
+        gap: 3px;
+        justify-content: center;
+        height: 100%;
+        padding-inline: 2px;
+        text-align: center;
+    }
+
+    > [data-rf-slot='nav-item'] {
+        flex: 0 0 4.4rem;
+    }
+
+    [data-rf-slot='nav-name'] {
+        max-width: 100%;
+    }
+}
+
+:where([data-rf-navigation-group='edge'], [data-rf-navigation-group='band']) [data-rf-nav='dock'] {
+    border-block-start: 1px solid var(--rf-color-divider);
+}
+
+:where([data-rf-navigation-group='joined'], [data-rf-navigation-group='island']) [data-rf-nav='dock'] {
+    @include frame;
+    @include sheet(nav);
+
+    inset: auto max(0.6rem, env(safe-area-inset-right)) max(env(safe-area-inset-bottom), 0.6rem) max(0.6rem, env(safe-area-inset-left));
+    height: 3.75rem;
+    padding: 0 4px;
+    border-radius: min(var(--rf-nav-radius, var(--rf-shape-radius-md)), 2rem);
+}
+
 /* What a destination shows. A menu shows everything. */
-$places: ":is([data-rf-nav='header'], [data-rf-nav='side'])";
+$places: ":is([data-rf-nav='header'], [data-rf-nav='side'], [data-rf-nav='dock'])";
 
 @mixin unwritten {
     position: absolute;
@@ -466,6 +537,15 @@ $places: ":is([data-rf-nav='header'], [data-rf-nav='side'])";
 
 :where([data-rf-navigation-items='names']) #{$places} [data-rf-slot='nav-icon'] {
     display: none;
+}
+
+:where([data-rf-navigation-items='current']) [data-rf-nav='dock'] [data-rf-current] {
+    flex-flow: row;
+    gap: 0.5em;
+}
+
+:where([data-rf-navigation-items='names']) [data-rf-nav='dock'] {
+    --_size: var(--rf-typography-font-size-sm);
 }
 
 :where([data-rf-navigation-items='pictures']) #{$places} [data-rf-slot='nav-name'],
@@ -483,10 +563,6 @@ $places: ":is([data-rf-nav='header'], [data-rf-nav='side'])";
     justify-content: center;
     padding-block: 4px;
     text-align: center;
-}
-
-:where([data-rf-navigation-items='stacked']) .rf-nav-line {
-    height: max(52px, 3.2rem);
 }
 
 :where([data-rf-navigation-items='stacked'], [data-rf-navigation-items='current'], [data-rf-navigation-items='pictures'], [data-rf-navigation-items='unfold']) .rf-side:has([data-rf-nav='side']) {

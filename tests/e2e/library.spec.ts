@@ -359,12 +359,9 @@ test.describe('library activation', () => {
 
 const { defaultBrowserType: _phoneBrowser, ...PHONE } = devices['Pixel 5'];
 
-/*
- * The app bar exposes *two* buttons whose accessible name contains "menu" — "Open Menu" (the
- * hamburger) and "User Menu" — so a `/menu/i` name match resolves to two elements and `.first()`
- * only happens to pick the right one. Anchored to the hamburger explicitly.
- */
-const OPEN_MENU = /^(open menu|ouvrir le menu)$/i;
+/** The dock of a phone: what it has no room for is behind its button. */
+const MORE = '[data-rf-nav="dock"] > button';
+const MENU = '[data-rf-nav="menu"]';
 
 /**
  * The same route on a phone viewport. Two things are only true on mobile: the drawer is the way out
@@ -391,46 +388,22 @@ test.describe('library activation (mobile)', () => {
         await signIn(page);
     });
 
-    /**
-     * `AppLayout` shows the menu button when `isDrawerAvailable` knows the route: on a destination it did
-     * not know, a phone user would have no way to another library.
-     */
-    test('the drawer opens from a destination and navigates away', async ({
+    test('the menu opens from a destination and navigates away', async ({
         page
     }) => {
         await page.goto(`/#/library/${libraryId}/genres`);
-        await page.waitForLoadState('networkidle');
-
-        const menuButton = page.getByRole('button', { name: OPEN_MENU });
-        await expect(menuButton).toBeVisible({ timeout: 15_000 });
-        await menuButton.click();
-
-        const drawer = page.getByRole('presentation').last();
-        await expect(drawer.getByText(/home|accueil/i).first()).toBeVisible();
-
-        await drawer
-            .getByText(/home|accueil/i)
-            .first()
-            .click();
+        await page.locator(MORE).click({ timeout: 15_000 });
+        await page.locator(`${MENU} a[href$="#/home"]`).click();
         await expect(page).toHaveURL(/#\/home/);
     });
 
-    /** The drawer's own library link must use the repointed URL, like every other entry point. */
-    test('the drawer links a movies library to the canonical route', async ({
+    test('the dock links a movies library to the canonical route', async ({
         page
     }) => {
         await page.goto(`/#/library/${libraryId}`);
-        await page.waitForLoadState('networkidle');
-
-        await page.getByRole('button', { name: OPEN_MENU }).click();
-
-        // The drawer's `ListItemLink` renders the anchor *as* the MuiListItemButton, so the class
-        // and the href are on the same element.
         await expect(
-            page.locator(
-                `a.MuiListItemButton-root[href*="library/${libraryId}"]`
-            )
-        ).toBeVisible({ timeout: 15_000 });
+            page.locator(`[data-rf-nav="dock"] a[href*="library/${libraryId}"]`)
+        ).toHaveAttribute('data-rf-current', '', { timeout: 15_000 });
     });
 
     /** Four destinations, one row, no horizontal page scroll at 360px. */

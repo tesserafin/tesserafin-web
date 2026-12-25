@@ -15,6 +15,7 @@ import { usePresentation } from 'ui';
 
 import AppToolbar from './components/AppToolbar';
 import { AppNavMenu, AppSideNav } from './components/navigation/AppNavigation';
+import { Dock } from './components/navigation/Dock';
 import { useTvAutoFocus } from './hooks/useTvAutoFocus';
 import LibraryToolbar from './features/libraries/components/LibraryToolbar';
 import { LibraryProvider } from './features/libraries/hooks/useLibrary';
@@ -74,7 +75,11 @@ export const Component = () => {
                         overlap={overlap}
                     >
                         <AppToolbar
-                            isMenuAvailable={hasNavigation && !isMediumScreen}
+                            isMenuAvailable={
+                                hasNavigation &&
+                                !isMediumScreen &&
+                                navigation.phone === 'menu'
+                            }
                             isMenuOpen={isMenuOpen}
                             onMenuButtonClick={() => setIsMenuOpen(true)}
                             isNavigationInHeader={
@@ -88,6 +93,9 @@ export const Component = () => {
 
                     {hasNavigation && !isMediumScreen && (
                         <AppNavMenu
+                            anchor={
+                                navigation.phone === 'dock' ? 'right' : 'left'
+                            }
                             open={isMenuOpen}
                             onOpen={() => setIsMenuOpen(true)}
                             onClose={() => setIsMenuOpen(false)}
@@ -124,6 +132,14 @@ export const Component = () => {
                     </Box>
                 </Box>
             </Box>
+            {hasNavigation &&
+                !isMediumScreen &&
+                navigation.phone === 'dock' && (
+                    <Dock
+                        isMenuOpen={isMenuOpen}
+                        onMenuButtonClick={() => setIsMenuOpen(true)}
+                    />
+                )}
             <CustomCss />
         </LibraryProvider>
     );

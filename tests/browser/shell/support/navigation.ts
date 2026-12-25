@@ -31,13 +31,18 @@ export async function openHome(page: Page): Promise<void> {
     await navigationReady(page);
 }
 
-/** Where the navigation leads, in order. The links to the home page lead nowhere new. */
+/**
+ * Where the navigation leads, in order. The links to the home page lead nowhere new. A phone has two,
+ * the dock then its menu: the first one counts.
+ */
 export const destinations = (page: Page) =>
-    page.$$eval(
-        link(':not([href="#/"], [href="#/home"])') +
-            ' > [data-rf-slot="nav-name"]',
-        (names) => names.map((name) => name.textContent)
-    );
+    page
+        .locator('[data-rf-slot="nav"]')
+        .first()
+        .locator(
+            'a[data-rf-slot="nav-item"]:not([href="#/"], [href="#/home"]) > [data-rf-slot="nav-name"]'
+        )
+        .allTextContents();
 
 export const PACKS = 'Content packs';
 

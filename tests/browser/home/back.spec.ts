@@ -44,6 +44,9 @@ for (const theme of ['official.classic', 'official.glass']) {
             page,
             serve
         }) => {
+            // Low enough for the shelf to be under the first screen.
+            if (layout === 'desktop')
+                await page.setViewportSize({ width: 1280, height: 600 });
             await openHome(page, serve, { theme, layout });
             const shelf = latestShelf(page);
             await expect(page.locator('html')).toHaveAttribute(

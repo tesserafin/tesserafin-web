@@ -322,7 +322,8 @@ or the `hero`. All are written in one typeface, a token of the theme (`typograph
 
 The ways from one place to another are one family too. A `nav` holds the destinations, each a
 `nav-item` with its `nav-icon` and its `nav-name`, and `data-rf-nav` says where it is: in the
-`header`, in a column at the `side`, or in a `menu`, which always writes every name. `tabs` holds
+`header`, in a column at the `side`, in a `dock` at the bottom of a phone, or in a `menu`, which
+always writes every name. `tabs` holds
 the parts of a page, each a `tab`. The one shown carries `data-rf-current`, and the mark that says
 so, one per `nav` or `tabs`, slides from one to the next: `presentation.navigation` and
 `presentation.tabs`, `--rf-nav-*` and `--rf-tabs-*`. Which places are listed, and in what order, is

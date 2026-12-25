@@ -46,26 +46,22 @@ test.describe('with a remote', () => {
     test('arrows move through the page and up into the navigation', async ({
         page
     }) => {
-        expect((await press(page, 'ArrowDown')).href).toBe(
-            '#/library/view-movies'
-        );
+        expect((await focus(page)).href).toBe('#/library/view-movies');
         expect((await press(page, 'ArrowRight')).text).toBe('Music');
         expect((await press(page, 'ArrowLeft')).text).toBe('Movies');
 
-        // Up to the bar, then across to the column.
-        expect((await press(page, 'ArrowUp')).inMain).toBe(false);
-        // A closed menu, mounted but hidden, must not take the focus on the way.
-        expect(await press(page, 'ArrowRight')).toMatchObject({
+        // Up to the column, down in it, then back to the page.
+        expect(await press(page, 'ArrowUp')).toMatchObject({
             inMain: false,
             href: '#/home'
         });
         expect((await press(page, 'ArrowDown')).href).toBe('#/favorites');
+        expect((await press(page, 'ArrowRight')).inMain).toBe(true);
     });
 
     test('OK opens a destination, focus follows into it, and Back returns', async ({
         page
     }) => {
-        await press(page, 'ArrowDown');
         expect((await press(page, 'ArrowRight')).text).toBe('Music');
         await page.keyboard.press('Enter');
         await page.waitForURL(/#\/music\?/);

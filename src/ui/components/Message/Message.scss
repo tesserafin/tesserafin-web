@@ -43,7 +43,7 @@
 .MuiSnackbar-root[class] {
     position: fixed;
     inset: auto;
-    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-block-end: calc(var(--rf-dock-height, env(safe-area-inset-bottom)) + 1rem);
     inset-inline-start: max(1rem, env(safe-area-inset-left));
     z-index: 9999999;
     display: flex;

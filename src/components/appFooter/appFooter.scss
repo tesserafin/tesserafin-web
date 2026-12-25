@@ -5,12 +5,15 @@
     left: 0;
     right: 0;
     z-index: 1201 !important; // mui drawer uses z-index 1200
-    bottom: 0;
+    bottom: var(--rf-dock-height, 0);
+
+    /* What leaves goes down, behind the dock. */
+    clip-path: inset(-100vh 0 0);
     transition: transform 180ms linear;
     contain: layout style;
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: var(--rf-dock-room, env(safe-area-inset-bottom));
 }
 
 .appfooter:empty {

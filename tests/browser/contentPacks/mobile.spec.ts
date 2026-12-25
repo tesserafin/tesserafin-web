@@ -1,4 +1,4 @@
-/** The content packs on a phone, whose navigation is a drawer. */
+/** The content packs on a phone, whose navigation is a dock and the menu behind it. */
 import { expect, test } from '../support/test';
 import {
     PAGE,
@@ -15,22 +15,16 @@ import { servePacks } from './support/packs';
 const MIN_TARGET = 40;
 
 test.describe('mobile', () => {
-    test('reaches Content packs through the drawer', async ({
-        page,
-        serve
-    }) => {
+    test('reaches Content packs through the menu', async ({ page, serve }) => {
         const server = await servePacks(serve);
 
         await page.goto('/#/home');
-        // The hamburger exists only where the drawer does, so finding it is itself the assertion
-        // that this route is a drawer route.
-        const menu = page.getByRole('button', { name: /menu/i }).first();
-        await menu.waitFor({ state: 'visible', timeout: 45_000 });
-        await menu.click();
-
-        const destination = page.locator('a[href="#/contentpacks"]').first();
-        await destination.waitFor({ state: 'visible', timeout: 45_000 });
-        await destination.click();
+        await page
+            .locator('[data-rf-nav="dock"] > button')
+            .click({ timeout: 45_000 });
+        await page
+            .locator('[data-rf-nav="menu"] a[href="#/contentpacks"]')
+            .click();
 
         await page.waitForSelector(`${PAGE} ${sel('mosaic-heading')}`, {
             timeout: 45_000

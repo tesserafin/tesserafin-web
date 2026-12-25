@@ -75,6 +75,7 @@ test('a page change animates the two pages, each way', async ({
     page,
     serve
 }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
     await openHome(page, serve);
     const card = page.locator(`a[href*="id=${MOVIE.Id}&"]`).last();
     await card.scrollIntoViewIfNeeded();

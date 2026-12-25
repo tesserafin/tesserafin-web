@@ -81,12 +81,6 @@
     }
 }
 
-.rf-library-view__destinations {
-    /* Four destinations fit a 360px viewport without overflow — the counted reason the design
-       (§5) stops at four. The wrap is a safety net for very long translations, not the layout. */
-    flex-wrap: wrap;
-}
-
 .rf-library-view__alpha-picker {
     display: flex;
     flex-wrap: wrap;

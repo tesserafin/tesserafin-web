@@ -182,6 +182,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "navigation": {
                 "place": "side",
+                "phone": "menu",
                 "items": "names",
                 "mark": "line",
                 "shape": "square",
