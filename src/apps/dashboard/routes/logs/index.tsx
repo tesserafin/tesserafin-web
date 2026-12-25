@@ -93,7 +93,7 @@ export const Component = () => {
         <Page
             id='logPage'
             title={globalize.translate('TabLogs')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 <Form method='POST'>

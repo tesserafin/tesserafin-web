@@ -24,10 +24,7 @@ const ErrorBoundary: FC<ErrorBoundaryParams> = ({
     }, []);
 
     return (
-        <Page
-            id='errorBoundary'
-            className={classNames('mainAnimatedPage', pageClasses)}
-        >
+        <Page id='errorBoundary' className={classNames(pageClasses)}>
             <Box className='content-primary'>
                 <Alert severity='error'>
                     <AlertTitle>{error.name}</AlertTitle>

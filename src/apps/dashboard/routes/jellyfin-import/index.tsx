@@ -56,7 +56,7 @@ export const Component = () => {
         <Page
             id='jellyfinImportPage'
             title={globalize.translate('HeaderJellyfinImport')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 <Stack spacing={3}>

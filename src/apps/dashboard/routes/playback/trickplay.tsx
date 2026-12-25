@@ -88,7 +88,7 @@ export const Component = () => {
     return (
         <Page
             id='trickplayConfigurationPage'
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
             title={globalize.translate('Trickplay')}
         >
             <Box className='content-primary'>

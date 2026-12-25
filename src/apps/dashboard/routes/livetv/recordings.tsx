@@ -218,7 +218,7 @@ export const Component = () => {
         <Page
             id='liveTvSettingsPage'
             title={globalize.translate('HeaderDVR')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isError ? (

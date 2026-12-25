@@ -76,7 +76,7 @@ export const Component = () => {
         <Page
             id='playbackConfigurationPage'
             title={globalize.translate('ButtonResume')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 <Form method='POST'>

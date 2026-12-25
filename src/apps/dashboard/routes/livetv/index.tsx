@@ -80,7 +80,7 @@ export const Component = () => {
         <Page
             id='liveTvStatusPage'
             title={globalize.translate('LiveTV')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isConfigError || isTasksError ? (

@@ -177,7 +177,7 @@ export const Component = () => {
         <Page
             id='dashboardGeneralPage'
             title={globalize.translate('General')}
-            className='type-interior mainAnimatedPage'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 {isConfigError || isLocalizationOptionsError ? (

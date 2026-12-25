@@ -209,7 +209,7 @@ export const Component = () => {
         <Page
             id='brandingPage'
             title={globalize.translate('HeaderBranding')}
-            className='mainAnimatedPage type-interior'
+            className='type-interior'
         >
             <Box className='content-primary'>
                 <Form method='POST' onSubmit={onSubmit}>

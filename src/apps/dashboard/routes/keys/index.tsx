@@ -176,7 +176,7 @@ const ApiKeysPage = () => {
                 id='apiKeysPage'
                 title={globalize.translate('HeaderApiKeys')}
                 subtitle={globalize.translate('HeaderApiKeysHelp')}
-                className='mainAnimatedPage type-interior'
+                className='type-interior'
                 table={table}
                 isError={isError}
                 errorMessage={globalize.translate('ApiKeysLoadError')}

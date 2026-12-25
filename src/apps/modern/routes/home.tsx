@@ -20,7 +20,7 @@ const Home = () => {
     return (
         <Page
             id='indexPage'
-            className='mainAnimatedPage homePage libraryPage allLibraryPage'
+            className='homePage libraryPage allLibraryPage'
             backDropType={[
                 BaseItemKind.Movie,
                 BaseItemKind.Series,
