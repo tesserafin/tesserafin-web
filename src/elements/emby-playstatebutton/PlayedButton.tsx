@@ -7,6 +7,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import { ItemAction } from 'constants/itemAction';
 import globalize from 'lib/globalize';
 import { useTogglePlayedMutation } from 'hooks/useFetchItems';
+import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
 
 interface PlayedButtonProps {
     className?: string;
@@ -24,58 +25,31 @@ const PlayedButton: FC<PlayedButtonProps> = ({
     queryKey
 }) => {
     const queryClient = useQueryClient();
-    const { mutateAsync: togglePlayedMutation } = useTogglePlayedMutation();
+    const { mutateAsync: togglePlayed } = useTogglePlayedMutation();
 
-    const getTitle = useCallback(() => {
-        let buttonTitle;
-        if (itemType !== BaseItemKind.AudioBook) {
-            buttonTitle = isPlayed
-                ? globalize.translate('Watched')
-                : globalize.translate('MarkPlayed');
-        } else {
-            buttonTitle = isPlayed
-                ? globalize.translate('Played')
-                : globalize.translate('MarkPlayed');
-        }
+    const save = useCallback(
+        async (current: boolean) => {
+            if (!itemId) throw new Error('Item has no Id');
+            await togglePlayed({ itemId, isPlayed: current });
+            await queryClient.invalidateQueries({ queryKey });
+        },
+        [itemId, queryClient, queryKey, togglePlayed]
+    );
+    const [shown, toggle] = useOptimisticToggle(isPlayed, save);
 
-        return buttonTitle;
-    }, [itemType, isPlayed]);
-
-    const onClick = useCallback(async () => {
-        try {
-            if (!itemId) {
-                throw new Error('Item has no Id');
-            }
-
-            await togglePlayedMutation(
-                {
-                    itemId,
-                    isPlayed
-                },
-                {
-                    onSuccess: async () => {
-                        await queryClient.invalidateQueries({
-                            queryKey,
-                            type: 'all',
-                            refetchType: 'active'
-                        });
-                    }
-                }
-            );
-        } catch (e) {
-            console.error(e);
-        }
-    }, [itemId, togglePlayedMutation, isPlayed, queryClient, queryKey]);
+    const playedName =
+        itemType === BaseItemKind.AudioBook ? 'Played' : 'Watched';
 
     return (
         <IconButton
             data-action={ItemAction.None}
-            title={getTitle()}
+            title={globalize.translate(shown ? playedName : 'MarkPlayed')}
             className={className}
             size='small'
-            onClick={onClick}
+            aria-pressed={shown}
+            onClick={toggle}
         >
-            <CheckIcon color={isPlayed ? 'error' : undefined} />
+            <CheckIcon color={shown ? 'error' : undefined} />
         </IconButton>
     );
 };

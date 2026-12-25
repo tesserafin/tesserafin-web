@@ -5,6 +5,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 
 import { ItemAction } from 'constants/itemAction';
 import { useToggleFavoriteMutation } from 'hooks/useFetchItems';
+import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
 import globalize from 'lib/globalize';
 
 interface FavoriteButtonProps {
@@ -21,47 +22,32 @@ const FavoriteButton: FC<FavoriteButtonProps> = ({
     queryKey
 }) => {
     const queryClient = useQueryClient();
-    const { mutateAsync: toggleFavoriteMutation } = useToggleFavoriteMutation();
+    const { mutateAsync: toggleFavorite } = useToggleFavoriteMutation();
 
-    const onClick = useCallback(async () => {
-        try {
-            if (!itemId) {
-                throw new Error('Item has no Id');
-            }
-
-            await toggleFavoriteMutation(
-                {
-                    itemId,
-                    isFavorite
-                },
-                {
-                    onSuccess: async () => {
-                        await queryClient.invalidateQueries({
-                            queryKey,
-                            type: 'all',
-                            refetchType: 'active'
-                        });
-                    }
-                }
-            );
-        } catch (e) {
-            console.error(e);
-        }
-    }, [isFavorite, itemId, queryClient, queryKey, toggleFavoriteMutation]);
+    const save = useCallback(
+        async (current: boolean) => {
+            if (!itemId) throw new Error('Item has no Id');
+            await toggleFavorite({ itemId, isFavorite: current });
+            await queryClient.invalidateQueries({ queryKey });
+        },
+        [itemId, queryClient, queryKey, toggleFavorite]
+    );
+    const [shown, toggle] = useOptimisticToggle(isFavorite, save);
 
     return (
         <IconButton
             data-action={ItemAction.None}
             className={className}
             title={
-                isFavorite
+                shown
                     ? globalize.translate('Favorite')
                     : globalize.translate('AddToFavorites')
             }
             size='small'
-            onClick={onClick}
+            aria-pressed={shown}
+            onClick={toggle}
         >
-            <FavoriteIcon color={isFavorite ? 'error' : undefined} />
+            <FavoriteIcon color={shown ? 'error' : undefined} />
         </IconButton>
     );
 };

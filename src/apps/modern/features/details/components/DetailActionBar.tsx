@@ -2,6 +2,7 @@ import PlayArrow from '@mui/icons-material/PlayArrow';
 import React, {
     Suspense,
     lazy,
+    useCallback,
     useEffect,
     useRef,
     useState,
@@ -13,6 +14,7 @@ import { appHost } from 'components/apphost';
 import { AppFeature } from 'constants/appFeature';
 import globalize from 'lib/globalize';
 import datetime from 'scripts/datetime';
+import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
 import PlayedButton from 'elements/emby-playstatebutton/PlayedButton';
 import FavoriteButton from 'elements/emby-ratingbutton/FavoriteButton';
 
@@ -158,6 +160,20 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
         IsResumeDismissed?: boolean;
     };
 
+    const { mutateAsync: updateLibrary } = updatePersonalLibrary;
+    const saveWatchlist = useCallback(
+        (current: boolean) =>
+            updateLibrary({
+                itemId: item.Id!,
+                patch: { IsInWatchlist: !current }
+            }),
+        [item.Id, updateLibrary]
+    );
+    const [inWatchlist, toggleWatchlist] = useOptimisticToggle(
+        Boolean(userData.IsInWatchlist),
+        saveWatchlist
+    );
+
     const canDownload =
         item.Type === 'Book' &&
         item.CanDownload === true &&
@@ -250,18 +266,10 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
                     data-rf-slot='button'
                     data-rf-button='second'
                     data-detail-action='btnWatchlist'
-                    disabled={updatePersonalLibrary.isPending}
-                    onClick={() =>
-                        updatePersonalLibrary.mutate({
-                            itemId: item.Id!,
-                            patch: { IsInWatchlist: !userData.IsInWatchlist }
-                        })
-                    }
+                    onClick={toggleWatchlist}
                 >
                     {globalize.translate(
-                        userData.IsInWatchlist
-                            ? 'RemoveFromWatchlist'
-                            : 'AddToWatchlist'
+                        inWatchlist ? 'RemoveFromWatchlist' : 'AddToWatchlist'
                     )}
                 </button>
             )}

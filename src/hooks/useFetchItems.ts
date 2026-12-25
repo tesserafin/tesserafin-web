@@ -1,3 +1,4 @@
+import toast from 'components/toast/toast';
 import {
     loadArtistApi,
     loadFilterApi,
@@ -612,7 +613,8 @@ export const useToggleFavoriteMutation = () => {
     const currentApi = useApi();
     return useMutation({
         mutationFn: ({ itemId, isFavorite }: ToggleFavoriteMutationProp) =>
-            fetchUpdateFavoriteStatus(currentApi, itemId, isFavorite)
+            fetchUpdateFavoriteStatus(currentApi, itemId, isFavorite),
+        onError: () => toast(globalize.translate('ErrorDefault'))
     });
 };
 
@@ -649,7 +651,8 @@ export const useTogglePlayedMutation = () => {
     const currentApi = useApi();
     return useMutation({
         mutationFn: ({ itemId, isPlayed }: TogglePlayedMutationProp) =>
-            fetchUpdatePlayedState(currentApi, itemId, isPlayed)
+            fetchUpdatePlayedState(currentApi, itemId, isPlayed),
+        onError: () => toast(globalize.translate('ErrorDefault'))
     });
 };
 
