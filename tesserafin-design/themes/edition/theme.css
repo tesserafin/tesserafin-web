@@ -18,3 +18,23 @@
 [data-rf-slot="home-hero"] {
     border-radius: 0;
 }
+/* A cover: a name between two rules. It is lifted like a page. */
+[data-rf-slot="splash"] {
+    border-bottom: 2px solid var(--rf-color-text);
+}
+[data-rf-slot="splash-logo"] {
+    padding-block: 2rem;
+    border-block: 2px solid var(--rf-color-text);
+    background-origin: content-box;
+}
+[data-rf-slot="splash"][data-rf-leaving] {
+    animation: edition-cover 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.05s forwards;
+}
+[data-rf-slot="splash"][data-rf-leaving] [data-rf-slot="splash-logo"] {
+    animation: none;
+}
+@keyframes edition-cover {
+    to {
+        transform: translateY(-101%);
+    }
+}
