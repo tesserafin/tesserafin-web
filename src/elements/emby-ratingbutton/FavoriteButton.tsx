@@ -1,7 +1,8 @@
 import React, { type FC, useCallback } from 'react';
 import { type QueryKey, useQueryClient } from '@tanstack/react-query';
 import IconButton from '@mui/material/IconButton';
-import FavoriteIcon from '@mui/icons-material/Favorite';
+import Favorite from '@mui/icons-material/Favorite';
+import FavoriteBorder from '@mui/icons-material/FavoriteBorder';
 
 import { ItemAction } from 'constants/itemAction';
 import { useToggleFavoriteMutation } from 'hooks/useFetchItems';
@@ -47,7 +48,7 @@ const FavoriteButton: FC<FavoriteButtonProps> = ({
             aria-pressed={shown}
             onClick={toggle}
         >
-            <FavoriteIcon color={shown ? 'error' : undefined} />
+            {shown ? <Favorite color='error' /> : <FavoriteBorder />}
         </IconButton>
     );
 };
