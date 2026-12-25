@@ -3,6 +3,8 @@
  * be a stable, cross-route API — components and their prop types, never MUI internals.
  */
 
+export type { ActionTileProps } from './components/ActionTile/ActionTile';
+export { ActionTile } from './components/ActionTile/ActionTile';
 export type { PresentationProviderProps } from './presentation/PresentationContext';
 export {
     PresentationProvider,

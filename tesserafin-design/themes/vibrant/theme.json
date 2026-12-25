@@ -146,7 +146,7 @@
                 "hero": "poster",
                 "name": "text",
                 "facts": "inline",
-                "controls": "pill",
+                "controls": "icons",
                 "people": "portraits",
                 "sections": [
                     "overview",

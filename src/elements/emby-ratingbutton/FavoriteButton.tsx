@@ -8,19 +8,23 @@ import { ItemAction } from 'constants/itemAction';
 import { useToggleFavoriteMutation } from 'hooks/useFetchItems';
 import { useOptimisticToggle } from 'hooks/useOptimisticToggle';
 import globalize from 'lib/globalize';
+import { ActionTile } from 'ui';
 
 interface FavoriteButtonProps {
     className?: string;
     isFavorite: boolean | undefined;
     itemId: string | null | undefined;
     queryKey?: QueryKey;
+    /** Its name is written under it, as for the actions around it. */
+    isTile?: boolean;
 }
 
 const FavoriteButton: FC<FavoriteButtonProps> = ({
     className,
     isFavorite = false,
     itemId,
-    queryKey
+    queryKey,
+    isTile
 }) => {
     const queryClient = useQueryClient();
     const { mutateAsync: toggleFavorite } = useToggleFavoriteMutation();
@@ -34,6 +38,17 @@ const FavoriteButton: FC<FavoriteButtonProps> = ({
         [itemId, queryClient, queryKey, toggleFavorite]
     );
     const [shown, toggle] = useOptimisticToggle(isFavorite, save);
+
+    if (isTile) {
+        return (
+            <ActionTile
+                icon={shown ? <Favorite /> : <FavoriteBorder />}
+                label={globalize.translate('Favorite')}
+                aria-pressed={shown}
+                onClick={toggle}
+            />
+        );
+    }
 
     return (
         <IconButton
