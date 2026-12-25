@@ -43,6 +43,11 @@
             )
                 document.documentElement.dataset.rfReducedMotion = '';
         } catch {}
+        // And for the size of the text: src/themes/textSize.ts.
+        try {
+            const size = localStorage.getItem('tesserafin.textSize');
+            if (size) document.documentElement.dataset.rfTextSize = size;
+        } catch {}
     </script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="./favicons/touchicon.png">
