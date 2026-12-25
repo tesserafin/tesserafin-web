@@ -11,6 +11,7 @@ import React, {
 } from 'react';
 
 import autoFocuser from 'components/autoFocuser';
+import { latestPosition } from 'components/router/pagePosition';
 import viewManager from 'components/viewManager/viewManager';
 import { setDocumentTitle } from 'utils/documentTitle';
 
@@ -33,9 +34,9 @@ export type PageProps = CustomPageProps &
  * content which returns to the place it was left at has the last word; and before the page is
  * painted, so that no frame of it shows at the old position.
  */
-const StartAtTop = () => {
+const StartingPlace = () => {
     useLayoutEffect(() => {
-        window.scrollTo(0, 0);
+        window.scrollTo(0, latestPosition());
     }, []);
 
     return null;
@@ -112,7 +113,7 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
                 )}
                 data-backdroptype={backDropType?.join(',')}
             >
-                <StartAtTop />
+                <StartingPlace />
                 {children}
             </div>
         </StrictMode>

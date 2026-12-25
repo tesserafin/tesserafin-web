@@ -1,6 +1,7 @@
+import { CARD_LINK } from 'apps/modern/utils/mediaCardNavigation';
+
 const SHELF =
     ':is([data-rf-slot="media-shelf"], [data-rf-slot="media-grid"])[id]';
-const CARD = 'a[data-rf-slot="media-card"][href]';
 const SCROLLER = '.rf-media-shelf__scroller';
 
 export interface HomeReturnPosition {
@@ -39,7 +40,7 @@ export function rememberHomePosition(
         shelf: shelf.id,
         shelfIndex: shelves.indexOf(shelf),
         href: card.getAttribute('href')!,
-        cardIndex: [...shelf.querySelectorAll(CARD)].indexOf(card)
+        cardIndex: [...shelf.querySelectorAll(CARD_LINK)].indexOf(card)
     });
     if (positions.size > MAX_POSITIONS)
         positions.delete(positions.keys().next().value!);
@@ -75,22 +76,27 @@ export function restoreHomePosition(
     const shelf =
         shelves.find((row) => row.id === saved.shelf) ??
         shelves[Math.min(saved.shelfIndex, shelves.length - 1)];
-    const cards = [...(shelf?.querySelectorAll<HTMLAnchorElement>(CARD) ?? [])];
-    const target =
-        cards.find((card) => card.getAttribute('href') === saved.href) ??
-        cards[Math.min(saved.cardIndex, cards.length - 1)];
+    const cards = [
+        ...(shelf?.querySelectorAll<HTMLAnchorElement>(CARD_LINK) ?? [])
+    ];
+    const opened = cards.find(
+        (card) => card.getAttribute('href') === saved.href
+    );
+    const target = opened ?? cards[Math.min(saved.cardIndex, cards.length - 1)];
     target?.focus({ preventScroll: true });
-    // A removed row/card or a changed recipe can put the replacement outside the viewport.
-    // Keep exact offsets when it is already visible; reveal it only when necessary.
-    const box = target?.getBoundingClientRect();
+    // The opened card is where the viewer left it, be it in part; one that takes its place, after a
+    // row or a card has gone, comes whole into sight.
+    const card = target?.closest('[data-rf-slot="media-card"]');
+    const box = card?.getBoundingClientRect();
+    if (!box) return;
+    const [across, down] = opened ? [box.width, box.height] : [0, 0];
     if (
-        box &&
-        (box.top < 0 ||
-            box.bottom > window.innerHeight ||
-            box.left < 0 ||
-            box.right > window.innerWidth)
+        box.top < -down ||
+        box.bottom > window.innerHeight + down ||
+        box.left < -across ||
+        box.right > window.innerWidth + across
     ) {
-        target?.scrollIntoView({
+        card?.scrollIntoView({
             block: 'nearest',
             inline: 'nearest',
             behavior: 'instant'

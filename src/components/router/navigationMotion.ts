@@ -1,5 +1,7 @@
 import type { DataRouter, Location, RouterState } from 'react-router-dom';
 
+import { rememberPosition } from './pagePosition';
+
 /** How the page being opened relates to the one being left. */
 export type NavigationMotion = 'forward' | 'back' | 'lateral';
 
@@ -87,6 +89,7 @@ export function withPageMotion(router: DataRouter): DataRouter {
             if (state.location === from) return;
             location = state.location;
             index = historyIndex();
+            rememberPosition();
             if (pageKey(from) === pageKey(location)) return;
             const isMove =
                 state.historyAction === 'POP' &&
