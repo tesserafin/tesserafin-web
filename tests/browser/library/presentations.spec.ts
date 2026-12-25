@@ -468,10 +468,23 @@ test('the library gone from the viewer while away: refusal shown, no loop, no ol
     await expect(page.locator(CARD)).toHaveCount(0, { timeout: 15_000 });
     await expect(page.locator(ROOT)).toHaveCount(0);
     await expect(page.getByText('no longer here')).toHaveCount(0);
-    // Three attempts at each of the two pages in view, and no more.
-    await expect.poll(() => pagesAsked(server).length).toBe(6);
+    // Three attempts at each page, and no more. The page of the opened item is always asked for; its
+    // neighbour is too when the return could still draw what it had.
+    const attempts = () => {
+        const asked = pagesAsked(server).map((one) => JSON.stringify(one));
+        return [...new Set(asked)].map(
+            (start) => asked.filter((other) => other === start).length
+        );
+    };
+    await expect
+        .poll(() => {
+            const counts = attempts();
+            return counts.length > 0 && counts.every((count) => count === 3);
+        })
+        .toBe(true);
     await page.waitForTimeout(800);
-    expect(pagesAsked(server)).toHaveLength(6);
+    expect(attempts().every((count) => count === 3)).toBe(true);
+    expect(attempts().length).toBeLessThanOrEqual(2);
 });
 
 test('a target past a shrunken end settles on the last item, no loop', async ({
