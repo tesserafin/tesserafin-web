@@ -1712,7 +1712,6 @@
     "HeaderPageNotFound": "Không tìm thấy trang",
     "SettingsPageLoadError": "Tải trang cài đặt thất bại",
     "StreamCountExceedsLimit": "Số lượng luồng vượt quá giới hạn",
-    "RetryWithGlobalSearch": "Thử lại với tìm kiếm toàn hệ thống",
     "CustomSplashScreenSize": "Hình ảnh tùy chỉnh phải theo tỷ lệ khung hình 16x9 ở kích thước tối thiểu là 1920x1080.",
     "DeleteCustomImage": "Xóa Hình Ảnh Tùy Chỉnh",
     "ImageDeleteFailed": "Xóa hình ảnh thất bại",

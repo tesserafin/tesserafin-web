@@ -1714,7 +1714,6 @@
     "ImageDeleteFailed": "Kuvan poistaminen epäonnistui",
     "ImageUploadCancelled": "Kuvan lähetys peruttiin",
     "ImageUploadFailed": "Kuvan lähetys epäonnistui",
-    "RetryWithGlobalSearch": "Yritä uudelleen globaalilla haulla",
     "StreamCountExceedsLimit": "Lähetyksien määrä ylittää raja-arvon",
     "UploadCustomImage": "Lähetä mukautettu kuva",
     "UseCustomTagDelimitersHelp": "Leikkaa artisti/genre tagit mukautetulla merkillä.",

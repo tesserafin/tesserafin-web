@@ -1712,7 +1712,6 @@
     "PageNotFound": "Toto nie je stránka, ktorú hľadáš.",
     "SettingsPageLoadError": "Nepodarilo sa načítať stránku s nastaveniami",
     "StreamCountExceedsLimit": "Počet streamov prekračuje limit",
-    "RetryWithGlobalSearch": "Skúsiť globálne vyhľadávanie",
     "UploadCustomImage": "Nahrať vlastný obrázok",
     "CustomSplashScreenSize": "Vlastné obrázky by mali mať pomer strán 16x9 a minimálne rozlíšenie 1920x1080.",
     "ReadInputAtNativeFramerateHelp": "Povolenie tejto možnosti môže vyriešiť niektoré problémy, napr. predčasné zastavenie živých streamov.",

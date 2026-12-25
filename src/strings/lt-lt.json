@@ -1487,7 +1487,6 @@
     "RememberAudioSelectionsHelp": "Pabandyti nustatyti garso takelį, kuris labiausiai atitiktų paskutinį vaizdo įrašą.",
     "RenderPgsSubtitle": "Eksperimentinis PGS subtitrų atvaizdavimas",
     "RepositoriesPageLoadError": "Nepavyko įkelti saugyklų",
-    "RetryWithGlobalSearch": "Pakartoti bandymą su visuotine paieška",
     "SaveSubtitlesIntoMediaFoldersHelp": "Jei subtitrus laikysite šalia vaizdo įrašų failų, juos bus lengviau tvarkyti.",
     "SaveSubtitlesIntoMediaFolders": "Išsaugoti subtitrus į medijos aplankus",
     "SelectPreferredTranscodeVideoAudioCodecHelp": "Pasirinkite pageidaujamą garso kodeką, į kurį norite perkoduoti vaizdo įrašų turinį. Jei pageidaujamas kodekas nepalaikomas, serveris naudos kitą geriausią galimą kodeką.",

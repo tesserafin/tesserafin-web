@@ -1714,7 +1714,6 @@
     "ImageDeleteFailed": "Sletting av bilde mislykket",
     "ImageUploadCancelled": "Opplastning av bilde avbrutt",
     "ImageUploadFailed": "Opplastning av bilde mislykket",
-    "RetryWithGlobalSearch": "Prøv på nytt med globalt søk",
     "LimitSegmentLengthHelp": "Aktivering av denne innstillingen kan hindre HLS-spilleren fra å henge seg opp ved spoling på enkelte enheter som f. eks. webOS TV-er.",
     "LabelGroupShowsIntoCollections": "Grupper serier inn i samlinger",
     "LabelGroupShowsIntoCollectionsHelp": "Serier i en samling vil vises som ett samlet element når serielister vises.",

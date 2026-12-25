@@ -1744,7 +1744,6 @@
     "PluginsLoadError": "Pri nalaganju vtičnikov je prišlo do napake",
     "ReadInputAtNativeFramerateHelp": "Omogočanje te možnosti lahko odpravi nekatere težave, npr. prezgodnjo ustavitev prenosov v živo.",
     "StorageType.Fixed": "Fiksno",
-    "RetryWithGlobalSearch": "Poskusi znova z globalnim iskanjem",
     "MessageWaitingForServer": "Čakanje na strežnik...",
     "MetadataNfoLoadError": "Nalaganje nastavitev NFO metapodatkov ni uspelo",
     "Retry": "Poskusi znova",

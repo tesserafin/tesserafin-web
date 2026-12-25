@@ -1708,7 +1708,6 @@
     "DownloadManager": "Descargas",
     "StreamCountExceedsLimit": "El número de transmisiones excede el límite",
     "LabelRestore": "Restablecer",
-    "RetryWithGlobalSearch": "Reintentar con búsqueda global",
     "RepositoriesPageLoadError": "No se han podido cargar los repositorios",
     "Retry": "Reintentar",
     "StorageType.CDRom": "CD-ROM",

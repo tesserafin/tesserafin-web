@@ -1704,7 +1704,6 @@
     "AutoSubtitleStylingHelp": "Šis režīms automātiski pārslēgs starp vietējo un pielāgoto subtitru stilizēšanas mehānismiem, atkarībā no ierīces tipa.",
     "LibraryInvalidItemIdError": "Bibliotēka ir nederīgā stāvoklī un to nevar rediģēt. Jūs, iespējams, saskaraties ar kļūmi - ceļš datubāzē nav pareizais ceļš failu sistēmā.",
     "MediaSegmentProvidersHelp": "Ieslēgt un novērtēt savus vēlamos mediju segmentu sniedzējus prioritātes kārtībā.",
-    "RetryWithGlobalSearch": "Atkārtot ar globālu meklējumu",
     "LabelDelimiterWhitelistHelp": "Vienumi, kur tiks izslēgti no tegu sadalīšanas. Viens vienums rindiņā.",
     "LabelGroupShowsIntoCollectionsHelp": "Šovi kolekcijā tiks parādīti kā sagrupēts vienums, kad tiek parādīts šovu saraksts.",
     "PreferNonstandardArtistsTag": "Priekšroku dot ARTISTS tegam, ja pieejams",

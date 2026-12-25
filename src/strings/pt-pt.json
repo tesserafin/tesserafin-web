@@ -1707,7 +1707,6 @@
     "LogLoadFailure": "Falha ao carregar o ficheiro de registo de alterações. É possível que atualmente esteja a ser escrito.",
     "MetadataNfoLoadError": "Falha ao carregar as definições de metadados NFO",
     "SettingsPageLoadError": "Falha ao carregar a página de definições",
-    "RetryWithGlobalSearch": "Tentar novamente com uma pesquisa global",
     "StreamCountExceedsLimit": "O número de transmissões excede o limite",
     "ReadInputAtNativeFramerateHelp": "Ativar esta opção pode resolver alguns problemas, por exemplo, transmissões em direto que param prematuramente.",
     "ReadInputAtNativeFramerate": "Reproduzir à taxa de fotogramas nativa",

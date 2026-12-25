@@ -1,0 +1,146 @@
+/*
+ * The page where one looks for something: its field, the kinds of what was found, and a shelf of each.
+ */
+@use '../../../../../ui/styles/overlay';
+
+.rf-search__top {
+    max-width: 52rem;
+}
+
+.rf-search__field {
+    --_size: max(var(--rf-control-height, 2.5rem) * 1.3, 3.25rem);
+
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    height: var(--_size);
+    padding-inline: max(var(--rf-field-padding, 0.75em), 0.3em) 0.35em;
+    font-size: var(--rf-typography-font-size-lg);
+
+    > svg {
+        flex: none;
+        width: 1.4em;
+        height: 1.4em;
+        opacity: 0.75;
+    }
+
+    > input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        color: inherit;
+        background: none;
+        border: 0;
+        font: inherit;
+        appearance: none;
+
+        &::placeholder {
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        /* Ours is there for a keyboard and a remote too. */
+        &::-webkit-search-cancel-button {
+            display: none;
+        }
+    }
+
+    > [data-rf-slot='icon-button'] {
+        flex: none;
+        width: 2.4em;
+        height: 2.4em;
+    }
+}
+
+.rf-search__scope {
+    flex: 0 1 auto;
+    min-width: 3em;
+    max-width: 45%;
+    gap: 0.35em;
+    white-space: nowrap;
+
+    svg {
+        flex: none;
+        width: 1.1em;
+        height: 1.1em;
+    }
+}
+
+/* Three rows a remote goes through in a few presses. */
+.rf-search__keys {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: var(--rf-spacing-xs);
+    margin-block-start: var(--rf-spacing-sm);
+
+    > button {
+        min-width: 0;
+        padding-inline: 0;
+    }
+}
+
+.rf-search__space {
+    grid-column: span 2;
+}
+
+.rf-search__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--rf-spacing-md);
+
+    > [data-rf-slot='tabs'] {
+        min-width: 0;
+    }
+
+    > [data-rf-slot='button'] {
+        flex: none;
+        margin-inline-start: auto;
+    }
+}
+
+.rf-search__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-spacing-lg);
+    transition: opacity var(--rf-motion-duration-normal);
+
+    /* The answers to the letters before: still there to be seen, a little less. */
+    &[aria-busy='true'] {
+        opacity: 0.6;
+        transition-delay: 0.3s;
+    }
+
+    /* The focus of the first and the last card needs its room. */
+    .rf-media-shelf__scroller {
+        padding-inline: 4px;
+        margin-inline: -4px;
+        scroll-padding-inline: 4px;
+    }
+}
+
+/* Stands over the header, which has nothing to say meanwhile. */
+.rf-search__selection {
+    @include overlay.material;
+
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    gap: var(--rf-spacing-md);
+    padding-block: max(var(--rf-spacing-sm), env(safe-area-inset-top, 0px)) var(--rf-spacing-sm);
+    padding-inline: max(var(--rf-spacing-md), env(safe-area-inset-left, 0px)) max(var(--rf-spacing-md), env(safe-area-inset-right, 0px));
+    border-radius: 0;
+
+    > span {
+        flex: 1;
+        font-size: var(--rf-typography-font-size-lg);
+        font-variant-numeric: tabular-nums;
+    }
+
+    > [data-rf-slot='icon-button'] {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}

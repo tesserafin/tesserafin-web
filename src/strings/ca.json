@@ -1712,7 +1712,6 @@
     "PageNotFound": "Aquesta no és la pàgina que esteu cercant.",
     "MetadataImagesLoadError": "No s'han pogut carregar les configuracions de metadades",
     "StreamCountExceedsLimit": "El nombre de fluxos excedeix el límit",
-    "RetryWithGlobalSearch": "Reintenta amb una cerca global",
     "LabelGroupShowsIntoCollections": "Agrupa sèries en col·leccions",
     "LabelGroupShowsIntoCollectionsHelp": "Les sèries que estiguin dins d'una col·lecció es mostraran com a un únic element agrupat quan es mostrin les llistes de sèries.",
     "CustomSplashScreenSize": "Les imatges personalitzades haurien de ser en 16x9 de ràtio d'aspecte i a una mida mínima de 1920x1080.",

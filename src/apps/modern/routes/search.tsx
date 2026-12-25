@@ -1,45 +1,18 @@
-import { type CollectionType } from 'lib/tesserafin-sdk';
-import React, { type FC } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useDebounceValue } from 'usehooks-ts';
+import React from 'react';
 
-import SearchFields from 'apps/modern/features/search/components/SearchFields';
-import SearchResults from 'apps/modern/features/search/components/SearchResults';
-import SearchSuggestions from 'apps/modern/features/search/components/SearchSuggestions';
 import Page from 'components/Page';
-import useSearchParam from 'hooks/useSearchParam';
 import globalize from 'lib/globalize';
 
-const COLLECTION_TYPE_PARAM = 'collectionType';
-const PARENT_ID_PARAM = 'parentId';
-const QUERY_PARAM = 'query';
+import SearchView from '../features/search/components/SearchView';
 
-const Search: FC = () => {
-    const [searchParams] = useSearchParams();
-    const parentIdQuery = searchParams.get(PARENT_ID_PARAM) || undefined;
-    const collectionTypeQuery = (searchParams.get(COLLECTION_TYPE_PARAM) ||
-        undefined) as CollectionType | undefined;
-    const [query, setQuery] = useSearchParam(QUERY_PARAM);
-    const [debouncedQuery] = useDebounceValue(query, 500);
+const SearchPage = () => (
+    <Page
+        id='searchPage'
+        title={globalize.translate('Search')}
+        className='libraryPage'
+    >
+        <SearchView />
+    </Page>
+);
 
-    return (
-        <Page
-            id='searchPage'
-            title={globalize.translate('Search')}
-            className='libraryPage allLibraryPage noSecondaryNavPage'
-        >
-            <SearchFields query={query} onSearch={setQuery} />
-            {!debouncedQuery ? (
-                <SearchSuggestions parentId={parentIdQuery} />
-            ) : (
-                <SearchResults
-                    parentId={parentIdQuery}
-                    collectionType={collectionTypeQuery}
-                    query={debouncedQuery}
-                />
-            )}
-        </Page>
-    );
-};
-
-export default Search;
+export default SearchPage;

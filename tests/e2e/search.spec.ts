@@ -32,7 +32,7 @@ async function openSearch(page: Page) {
     ).toBeVisible({ timeout: 25_000 });
     await searchControl.click();
     await page.waitForURL('**/#/search**', { timeout: 15_000 });
-    return page.locator('.searchFields input:visible').first();
+    return page.locator('.rf-search__field input:visible').first();
 }
 
 test.describe('search', () => {
@@ -55,7 +55,7 @@ test.describe('search', () => {
         // result state, never on a fixed delay.
         const card = page
             .locator(
-                `.searchResults a[href*="${expectedId}"]:not([tabindex="-1"])`
+                `.rf-search__results:not(:has(#rf-search-Suggestions)) a[href*="${expectedId}"]:not([tabindex="-1"])`
             )
             .first();
         await expect(
@@ -126,13 +126,18 @@ test.describe('search', () => {
 
         await field.fill(MOVIE_TITLE);
         await expect(
-            page.locator('.searchResults a[href*="details"]').first()
+            page
+                .locator(
+                    '.rf-search__results:not(:has(#rf-search-Suggestions)) a[href*="details"]'
+                )
+                .first()
         ).toBeVisible({ timeout: 25_000 });
 
-        expect(
-            searchCalls.length,
-            'the search page must query the server for the term'
-        ).toBeGreaterThan(0);
+        await expect
+            .poll(() => searchCalls.length, {
+                message: 'the search page must query the server for the term'
+            })
+            .toBeGreaterThan(0);
         await Promise.all(searchCalls);
 
         const imageResponse = await image;
@@ -151,11 +156,13 @@ test.describe('search', () => {
         await field.fill(NO_MATCH);
 
         await expect(
-            page.locator('.noItemsMessage'),
+            page.locator('[data-rf-slot="state-empty"]'),
             'a search with no matches must say so'
         ).toBeVisible({ timeout: 25_000 });
         await expect(
-            page.locator('.searchResults a[href*="#/details"]'),
+            page.locator(
+                '.rf-search__results:not(:has(#rf-search-Suggestions)) a[href*="#/details"]'
+            ),
             'a search with no matches must not still be showing result cards'
         ).toHaveCount(0);
     });
@@ -177,11 +184,13 @@ test.describe('search', () => {
         // Wait on a settled state before asserting an absence: the "no results" message is
         // the product's own end state for this query, so this is not a bare sleep.
         await expect(
-            page.locator('.noItemsMessage'),
+            page.locator('[data-rf-slot="state-empty"]'),
             'the restricted user must be told there is nothing to show'
         ).toBeVisible({ timeout: 25_000 });
         await expect(
-            page.locator(`.searchResults a[href*="${withheldId}"]`),
+            page.locator(
+                `.rf-search__results:not(:has(#rf-search-Suggestions)) a[href*="${withheldId}"]`
+            ),
             'search must not surface an item from a library the user was not granted'
         ).toHaveCount(0);
     });

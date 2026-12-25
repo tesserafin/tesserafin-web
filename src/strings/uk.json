@@ -1712,7 +1712,6 @@
     "PageNotFound": "Це не та сторінка, яку ви шукаєте.",
     "SettingsPageLoadError": "Не вдалося завантажити сторінку налаштувань",
     "StreamCountExceedsLimit": "Кількість потоків перевищує ліміт",
-    "RetryWithGlobalSearch": "Повторити спробу з глобальним пошуком",
     "DeleteCustomImage": "Видалити користувацьке зображення",
     "ImageDeleteFailed": "Не вдалося видалити зображення",
     "ImageUploadCancelled": "Завантаження зображення скасовано",

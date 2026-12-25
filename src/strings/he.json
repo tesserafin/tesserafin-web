@@ -1713,7 +1713,6 @@
     "SettingsPageLoadError": "נכשל בטעינת דף ההגדרות",
     "ReadInputAtNativeFramerate": "קרא את הקלט בקצב תמונות המקורי",
     "ReadInputAtNativeFramerateHelp": "הפעלת אפשרות זו יכולה לפתור כמה בעיות, למשל שידור חי שעוצר לפני הזמן.",
-    "RetryWithGlobalSearch": "נסה שוב עם חיפוש גלובלי",
     "StreamCountExceedsLimit": "מספר ההזרמות עבר את הגבול",
     "LabelGroupShowsIntoCollectionsHelp": "תוכניות באוסף יופיעו בתור פריט אחד בהצגת רשימת התוכניות.",
     "LabelGroupShowsIntoCollections": "קיבוץ תוכניות לאוספים",

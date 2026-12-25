@@ -3,6 +3,7 @@ import { AXE_VERSION, formatViolations, scanPage } from './support/axe';
 import {
     MOVIE_TITLE,
     type ThemeName,
+    activeSpinner,
     adminUserId,
     openLibrary,
     navSearch,
@@ -47,6 +48,8 @@ async function scanAndRecord(
     label: string,
     theme: ThemeName
 ) {
+    // The page is what is scanned, not the sign that it is on its way.
+    await expect(activeSpinner(page)).toHaveCount(0);
     const result = await scanPage(page);
 
     // The engine must be the pinned one and must actually have run rules. A scan that evaluated
@@ -125,7 +128,9 @@ test.describe('accessibility scans of the pages of a signed-in user', () => {
             const searchControl = navSearch(page);
             await searchControl.click();
             await page.waitForURL('**/#/search**', { timeout: 15_000 });
-            const field = page.locator('.searchFields input:visible').first();
+            const field = page
+                .locator('.rf-search__field input:visible')
+                .first();
             await expect(field).toBeVisible({ timeout: 15_000 });
             await field.fill(MOVIE_TITLE);
             const card = searchResultCard(page);

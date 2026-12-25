@@ -1711,7 +1711,6 @@
     "HeaderPageNotFound": "Stránka nebyla nalezena",
     "PageNotFound": "Toto není stránka, kterou hledáš.",
     "SettingsPageLoadError": "Načtení stránky nastavení se nezdařilo",
-    "RetryWithGlobalSearch": "Zkusit hledat globálně",
     "StreamCountExceedsLimit": "Počet streamů překračuje limit",
     "LabelGroupShowsIntoCollections": "Seskupit seriály do kolekcí",
     "LabelGroupShowsIntoCollectionsHelp": "Seriály v kolekci budou zobrazeny jako jedna seskupená položka v seznamech seriálů.",

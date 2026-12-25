@@ -217,7 +217,7 @@ test.describe('TV: movement and activation with visible focus', () => {
         await page.waitForURL('**/#/search**', { timeout: 20_000 });
 
         // And the destination has to be operable from the remote too: the field must take text.
-        const field = page.locator('.searchFields input:visible').first();
+        const field = page.locator('.rf-search__field input:visible').first();
         await expect(field).toBeVisible({ timeout: 15_000 });
         await field.focus();
         await page.keyboard.type(MOVIE_TITLE);

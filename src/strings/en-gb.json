@@ -1711,7 +1711,6 @@
     "PageNotFound": "This is not the page you are looking for.",
     "MetadataImagesLoadError": "Failed to load metadata settings",
     "SettingsPageLoadError": "Failed to load settings page",
-    "RetryWithGlobalSearch": "Retry with a global search",
     "CustomSplashScreenSize": "Custom images should be in a 16x9 aspect ratio at a minimum size of 1920x1080.",
     "ImageDeleteFailed": "Image deletion failed",
     "ImageUploadCancelled": "Image upload cancelled",

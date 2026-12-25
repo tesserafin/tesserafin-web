@@ -1742,7 +1742,6 @@
     "StreamCountExceedsLimit": "串流數量超出限制",
     "HeaderBackups": "備份",
     "UploadCustomImage": "上傳自訂圖片",
-    "RetryWithGlobalSearch": "使用全局搜尋重試",
     "LimitSegmentLengthHelp": "啟用這個選項可能有助於避免 HLS 播放器在部分設備（例如 webOS 電視）上快轉時卡頓。",
     "LimitSegmentLength": "使用更短的 HLS 片段",
     "LabelGroupShowsIntoCollections": "將節目分組成系列",

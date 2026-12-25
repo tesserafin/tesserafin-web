@@ -1712,7 +1712,6 @@
     "SettingsPageLoadError": "Încărcarea paginii de setări a eșuat",
     "LabelDelimiterWhitelist": "Lista albă de delimitare",
     "StreamCountExceedsLimit": "Numărul de fluxuri depășește limita",
-    "RetryWithGlobalSearch": "Reîncearcă cu o căutare globală",
     "ReadInputAtNativeFramerate": "Citește input-ul la rata de cadre nativă",
     "ReadInputAtNativeFramerateHelp": "Activarea acestei opțiuni poate rezolva unele probleme, de exemplu, oprirea prematură a fluxurilor în direct.",
     "UploadCustomImage": "Încarcă imaginea personalizată",
