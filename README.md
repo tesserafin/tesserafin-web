@@ -12,3 +12,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#444 Progress, waiting, badges and pictures of people](pr-444/README.md)
 - [#445 Page and theme changes](pr-445/README.md)
 - [#446 What is playing](pr-446/README.md)
+- [#447 Lists, links, focus and the page of an item](pr-447/README.md)
