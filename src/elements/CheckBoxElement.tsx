@@ -3,6 +3,8 @@ import React, { type FC } from 'react';
 
 import globalize from 'lib/globalize';
 
+import './emby-checkbox/emby-checkbox';
+
 const createCheckBoxElement = ({
     labelClassName,
     className,
