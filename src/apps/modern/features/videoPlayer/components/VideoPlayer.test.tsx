@@ -33,6 +33,7 @@ const manager = vi.hoisted(() => ({
     isFullscreen: vi.fn(() => false),
     isPlayingVideo: vi.fn(() => true),
     nextItem: vi.fn(),
+    getNextItem: vi.fn(),
     currentTime: () => 0,
     duration: () => 0,
     playPause: vi.fn(),
@@ -52,6 +53,13 @@ vi.mock('components/playback/playbackmanager', () => ({
     playbackManager: manager
 }));
 vi.mock('components/router/appRouter', () => ({ appRouter: router }));
+const segment = vi.hoisted(() => ({
+    offered: null as object | null
+}));
+vi.mock('components/playback/skipsegment', () => ({
+    getOfferedSegment: () => segment.offered,
+    subscribeOfferedSegment: () => () => undefined
+}));
 vi.mock('components/backdrop/backdrop', () => ({
     setBackdropTransparency: vi.fn(),
     TRANSPARENCY_LEVEL: { Full: 'full', None: 'none' }
@@ -281,4 +289,35 @@ it('says what follows near the end of an episode, until refused', async () => {
     expect(start.textContent).toBe('HeaderStartNow');
     act(() => refuse.click());
     expect(card()).toBeNull();
+});
+
+it('offers to skip the introduction, and leaves the credits to what follows', async () => {
+    const skip = () => container.querySelector('[data-rf-slot="player-skip"]');
+    segment.offered = { Id: 'intro', Type: 'Intro', EndTicks: 9e8 };
+    await show();
+    act(() => skip()!.querySelector('button')!.click());
+    expect(manager.seek).toHaveBeenCalledExactlyOnceWith(9e8, player);
+    act(() => vi.advanceTimersByTime(9000));
+    expect(skip()?.hasAttribute('inert')).toBe(true);
+    act(() => root.unmount());
+
+    segment.offered = { Id: 'outro', Type: 'Outro', EndTicks: HOUR };
+    manager.getNextItem.mockReturnValue({});
+    await show();
+    expect(skip()).toBeNull();
+    segment.offered = null;
+});
+
+it('says how loud it has become, for a moment', async () => {
+    await show();
+    const level = () =>
+        container.querySelector('[data-rf-slot="player-level"] [role]');
+    act(() => Events.trigger(player, 'volumechange'));
+    expect(level()).toBeNull();
+
+    player.getVolume = () => 60;
+    act(() => Events.trigger(player, 'volumechange'));
+    expect(level()?.getAttribute('aria-valuenow')).toBe('60');
+    act(() => vi.advanceTimersByTime(1600));
+    expect(level()).toBeNull();
 });

@@ -128,4 +128,7 @@ the head of `components/videoPlayer.scss`.
 What changed for a person: the time left is a button, so the keyboard reaches it; without a player
 the page goes home after three seconds instead of staying empty; the arrows on the line move the
 film once, a second after the last press, on every layout; what follows has its picture, and shows
-beside the controls. Still outside: the button that skips a segment (`playback/skipsegment.ts`).
+beside the controls.
+The button that skips a segment and the volume and brightness signs were injected into the body;
+they are the slots `player-skip` and `player-level`, and `playback/skipsegment.ts` only says what
+may be skipped.

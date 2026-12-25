@@ -583,6 +583,48 @@ button.rf-player-line__time {
     gap: 0.5rem;
 }
 
+/* An introduction one may skip: over the controls, or alone in their corner. */
+.rf-player-skip {
+    position: absolute;
+    bottom: calc(var(--rf-osd-clearance, 0px) + 1rem);
+    z-index: 1;
+    font-size: 1.1rem;
+    text-shadow: none;
+    inset-inline-end: calc(var(--_side) + 1rem);
+    transition:
+        opacity 300ms ease-out,
+        bottom 300ms ease-out;
+
+    &[data-rf-away] {
+        opacity: 0;
+    }
+
+    [data-rf-away] > & {
+        bottom: 4rem;
+    }
+}
+
+/* How loud, how bright. */
+.rf-player-level {
+    position: absolute;
+    top: max(12%, 5.5rem);
+    left: 50%;
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    width: 15rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: var(--rf-player-radius, var(--rf-shape-radius-lg));
+    translate: -50% 0;
+    pointer-events: none;
+
+    @include ground;
+
+    [data-rf-slot='progress'] {
+        flex: 1;
+    }
+}
+
 @container (width <= 68rem) {
     .rf-player__controls [data-rf-part='spare'] {
         display: none;
