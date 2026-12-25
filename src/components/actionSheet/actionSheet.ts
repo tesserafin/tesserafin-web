@@ -1,5 +1,7 @@
 import dialogHelper from '../dialogHelper/dialogHelper';
 import layoutManager from '../layoutManager';
+import { moveInMenu } from '../menuKeys';
+import { getKeyName } from '../../scripts/keyboardNavigation';
 import './actionSheet.scss';
 import '../../styles/scrollstyles.scss';
 
@@ -54,14 +56,15 @@ function icon(name: string) {
     return node;
 }
 
-function entry(item: MenuEntry, withIcons: boolean) {
+function entry(item: MenuEntry, withIcons: boolean, isChoice: boolean) {
     const button = element('button', 'actionSheetMenuItem');
     button.setAttribute('type', 'button');
     button.setAttribute('data-id', String(item.id || item.value));
     button.setAttribute('data-rf-slot', 'menu-item');
-    if (item.selected) button.setAttribute('aria-current', 'true');
-    if (item.selected && layoutManager.tv)
-        button.setAttribute('autofocus', 'true');
+    button.setAttribute('role', isChoice ? 'menuitemradio' : 'menuitem');
+    if (isChoice)
+        button.setAttribute('aria-checked', String(Boolean(item.selected)));
+    if (item.selected) button.setAttribute('autofocus', 'true');
 
     // One icon indents them all.
     if (withIcons)
@@ -96,14 +99,15 @@ export function show({
     const menu: HTMLElement = dialogHelper.createDialog({
         removeOnClose: true,
         scrollY: false,
-        modal: layoutManager.tv,
-        autoFocus: layoutManager.tv
+        modal: false
     });
     menu.classList.add('actionSheet');
     menu.dataset.rfSlot = 'menu';
+    menu.setAttribute('role', 'menu');
 
     const entries = Array.from(items);
-    const withIcons = entries.some((item) => item.icon || item.selected);
+    const isChoice = entries.some((item) => item.selected);
+    const withIcons = isChoice || entries.some((item) => item.icon);
     const list = element('div', 'actionSheetScroller scrollY');
     if (layoutManager.tv)
         list.classList.add(
@@ -115,8 +119,8 @@ export function show({
     for (const item of entries)
         list.append(
             item.divider
-                ? element('div', 'actionsheetDivider')
-                : entry(item, withIcons)
+                ? element('hr', 'actionsheetDivider')
+                : entry(item, withIcons, isChoice)
         );
     if (title) menu.append(element('h2', 'actionSheetTitle', title));
     menu.append(list);
@@ -135,6 +139,12 @@ export function show({
             )
                 resolve(chosen as string);
             dialogHelper.close(menu);
+        });
+
+        menu.addEventListener('keydown', (event) => {
+            if (!moveInMenu(getKeyName(event), menu)) return;
+            event.preventDefault();
+            event.stopPropagation();
         });
 
         menu.addEventListener('close', () => {
