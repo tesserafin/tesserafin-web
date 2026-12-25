@@ -130,6 +130,7 @@
             },
             "itemDetails": {
                 "hero": "poster",
+                "name": "text",
                 "facts": "inline",
                 "controls": "form",
                 "people": "cards",

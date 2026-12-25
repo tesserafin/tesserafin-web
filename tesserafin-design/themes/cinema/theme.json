@@ -135,6 +135,7 @@
             },
             "itemDetails": {
                 "hero": "immersive",
+                "name": "text",
                 "facts": "inline",
                 "controls": "pill",
                 "people": "cards",

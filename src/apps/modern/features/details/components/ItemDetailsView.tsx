@@ -227,6 +227,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
         itemHasBackdropImage:
             ((item.BackdropImageTags ?? []) as string[]).length > 0
     });
+    const artwork = { ...hero, logo: hero.logo && recipe.name === 'logo' };
     // The immersive band is a lead image, which the header may overlap.
     useDeclareHeaderLead(hero.treatment === 'immersive');
 
@@ -516,7 +517,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
         >
             <DetailImage
                 item={item}
-                hero={hero}
+                hero={artwork}
                 ambient={recipe.backdrop === 'ambient'}
             />
 

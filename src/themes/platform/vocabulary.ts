@@ -756,6 +756,14 @@ export const VOCABULARY = group('Presentation', {
                     },
                     'A title without a large picture, and a viewer who turned it off, get the poster.'
                 ),
+                name: choice(
+                    'The name',
+                    {
+                        logo: 'The logo of the title',
+                        text: 'Written, in the typeface of the titles'
+                    },
+                    'Without a logo, and on a light page, it is written.'
+                ),
                 backdrop: BACKDROP,
                 facts: choice('Facts', {
                     table: 'Table',

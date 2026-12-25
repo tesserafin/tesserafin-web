@@ -142,6 +142,7 @@
             },
             "itemDetails": {
                 "hero": "poster",
+                "name": "text",
                 "facts": "inline",
                 "controls": "pill",
                 "people": "portraits",

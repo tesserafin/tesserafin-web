@@ -107,6 +107,7 @@
             },
             "itemDetails": {
                 "hero": "backdrop",
+                "name": "logo",
                 "facts": "table",
                 "controls": "form",
                 "people": "cards",
