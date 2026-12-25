@@ -1,0 +1,45 @@
+/* The gallery of the themes: each a picture of the home page. */
+.rf-theme-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+    gap: var(--rf-spacing-lg, 24px);
+    justify-self: stretch;
+
+    @media (width < 600px) {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--rf-spacing-md, 16px);
+    }
+}
+
+.rf-theme-card {
+    display: grid;
+    gap: var(--rf-spacing-sm, 8px);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rf-color-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    > .rf-theme-frame {
+        border-radius: var(--rf-radius-md, 12px);
+        outline: 1px solid var(--rf-color-border);
+        transition: outline-color var(--rf-motion-duration-fast, 120ms);
+    }
+
+    &[aria-pressed='true'] > .rf-theme-frame {
+        outline: 4px solid var(--rf-color-primary);
+    }
+}
+
+.rf-theme-card__name {
+    [aria-pressed='true'] > & {
+        color: var(--rf-color-primary);
+        font-weight: 700;
+
+        &::before {
+            content: '✓ ' / '';
+        }
+    }
+}

@@ -19,6 +19,13 @@ import { ThemeStudio } from './ThemeStudio';
  */
 
 /* The real module's import chain needs the app host; the English dictionary stands in. */
+// A picture of the home page is for the browser.
+vi.mock('apps/modern/features/appearance/components/ThemeFrame', () => ({
+    ThemeFrame: () => null
+}));
+vi.mock('apps/modern/features/home/components/HomeComposition', () => ({
+    default: () => null
+}));
 vi.mock('lib/globalize', async () => {
     const dictionary = (await import('../../../../../strings/en-us.json'))
         .default as Record<string, string>;

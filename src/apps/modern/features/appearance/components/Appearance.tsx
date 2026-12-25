@@ -23,7 +23,7 @@ import { SelectField } from 'ui/components/Field/SelectField';
 
 import { useAppearance } from '../hooks/useAppearance';
 import { useOwnTheme } from '../hooks/useOwnTheme';
-import { ThemeFrame } from './ThemeFrame';
+import { ThemeCard } from './ThemeCard';
 
 import './Appearance.scss';
 
@@ -32,37 +32,6 @@ const MODES = [
     ['light', 'ThemeModeLight'],
     ['dark', 'ThemeModeDark']
 ] as const;
-
-/** A theme is shown on the kind of screen it would be used on. */
-const PHONE = { width: 412, height: 620 };
-const DESKTOP = { width: 1280, height: 800 };
-
-interface ThemeCardProps {
-    name: string;
-    theme: ShownTheme;
-    chosen: boolean;
-    onChoose: () => void;
-}
-
-/** The person's own home page, as a theme draws it. */
-const ThemeCard: FC<ThemeCardProps> = ({ name, theme, chosen, onChoose }) => (
-    <button
-        type='button'
-        className='rf-theme-card'
-        aria-pressed={chosen}
-        onClick={onChoose}
-    >
-        <ThemeFrame
-            theme={theme}
-            {...(window.matchMedia('(width < 600px)').matches
-                ? PHONE
-                : DESKTOP)}
-        >
-            <HomeComposition />
-        </ThemeFrame>
-        <span className='rf-theme-card__name'>{name}</span>
-    </button>
-);
 
 /** The theme of a person: a gallery of what there is, each applied as soon as it is chosen. */
 export const Appearance: FC<{ settings: UserSettings }> = ({ settings }) => {
@@ -89,7 +58,7 @@ export const Appearance: FC<{ settings: UserSettings }> = ({ settings }) => {
                 {globalize.translate('Appearance')}
             </Title>
 
-            <div className='rf-appearance__themes'>
+            <div className='rf-theme-cards'>
                 {OFFICIAL_THEMES.map(({ id, name }) => (
                     <ThemeCard
                         key={id}
