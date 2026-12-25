@@ -132,8 +132,31 @@ function anyRole(page: Page, name: RegExp) {
 export const navHome = (page: Page) => anyRole(page, HOME_NAME);
 /** The Search control, whichever shell is live. */
 export const navSearch = (page: Page) => anyRole(page, SEARCH_NAME);
-/** The seeded Movies library entry, whichever shell is live. */
-export const navLibrary = (page: Page) => anyRole(page, LIBRARY_NAME);
+/** Opens the seeded Movies library, which a narrow header or dock may have put under « More ». */
+export async function openLibrary(page: Page) {
+    const place = page
+        .locator('[data-rf-slot="nav"] a')
+        .filter({ hasText: LIBRARY_NAME })
+        .first();
+    await expect(place, 'the navigation must have the library').toBeAttached({
+        timeout: 15_000
+    });
+    if (await place.evaluate((link) => link.matches('[inert]'))) {
+        await page
+            .locator('[data-rf-slot="nav"]')
+            .first()
+            .getByRole('button', { name: /^(more|plus)$/i })
+            .click();
+        await page
+            .locator('[role="menuitem"], [data-rf-nav="menu"] a')
+            .filter({ hasText: LIBRARY_NAME })
+            .first()
+            .click();
+    } else {
+        await place.click();
+    }
+    await page.waitForURL(/#\/library/, { timeout: 25_000 });
+}
 
 /**
  * The first real search result: the card's focusable link to `#/details`, in every shell (DEBT-WEB-1
@@ -417,6 +440,8 @@ export async function measureLayout(page: Page): Promise<LayoutReport> {
             const outsideX = box.right <= 0 || box.left >= viewportWidth;
             const outsideY = box.bottom <= 0 || box.top >= viewportHeight;
             if (!outsideX && !outsideY) continue;
+            // What does not fit in a header or a dock is behind its « More ».
+            if (el.closest('[inert]')) continue;
             let scrollableAncestor = false;
             let node: Element | null = el.parentElement;
             while (node && node !== document.body) {
@@ -546,7 +571,7 @@ const FOCUS_PROPERTIES = [
  */
 export async function describeFocus(page: Page): Promise<FocusReport> {
     return page.evaluate(
-        (properties) => {
+        async (properties) => {
             const el = document.activeElement as HTMLElement | null;
             if (!el || el === document.body) {
                 return {
@@ -590,6 +615,10 @@ export async function describeFocus(page: Page): Promise<FocusReport> {
             // Remove focus, re-read, then put it straight back. `preventScroll` keeps the page from
             // jumping, which would change the very layout other assertions are about to measure.
             el.blur();
+            // Material says the focus with a class, which React takes away a moment later.
+            await new Promise((done) =>
+                requestAnimationFrame(() => requestAnimationFrame(done))
+            );
             const unfocused = snapshot();
             el.focus({ preventScroll: true });
 

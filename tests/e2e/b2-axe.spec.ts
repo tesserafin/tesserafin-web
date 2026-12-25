@@ -4,7 +4,7 @@ import {
     MOVIE_TITLE,
     type ThemeName,
     adminUserId,
-    navLibrary,
+    openLibrary,
     navSearch,
     openPlayer,
     searchResultCard,
@@ -114,15 +114,7 @@ test.describe('accessibility scans of the pages of a signed-in user', () => {
             await scanAndRecord(page, testInfo, 'home', theme);
 
             // 2. LIBRARY — named explicitly in the gate.
-            const libraryLink = navLibrary(page);
-            await expect(
-                libraryLink,
-                'the shell must offer the seeded Movies library'
-            ).toBeVisible({ timeout: 25_000 });
-            await libraryLink.click();
-            await page.waitForURL(/#\/(movies|list|library)/, {
-                timeout: 25_000
-            });
+            await openLibrary(page);
             // Wait for real content, not a spinner: scanning a loading state would scan nothing.
             await expect(
                 page.locator('.card, [class*="card"]').first()
