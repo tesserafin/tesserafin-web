@@ -1,4 +1,4 @@
-import React, { type FC } from 'react';
+import React, { type FC, useState } from 'react';
 
 import { Ambient } from 'ui';
 
@@ -23,6 +23,10 @@ const DetailImage: FC<{
     const backdrop = hasBackdrop(item) ? backdropUrl(item) : null;
     const logo = logoUrl(item);
     const poster = posterUrl(item);
+    // The logo of a series says nothing of the episode: its name stays written.
+    const isOwnLogo = Boolean((item.ImageTags as { Logo?: string })?.Logo);
+    const [missing, setMissing] = useState<string | null>(null);
+    const isMissing = missing === logo;
 
     return (
         <>
@@ -67,9 +71,12 @@ const DetailImage: FC<{
             </div>
 
             {logo && hero.logo ? (
+                // biome-ignore lint/a11y/noNoninteractiveElementInteractions: a picture that does not load is no gesture.
                 <img
                     className='rf-item-details__logo'
                     data-detail-image='logo'
+                    data-rf-names={isOwnLogo && !isMissing ? '' : undefined}
+                    onError={() => setMissing(logo)}
                     src={logo}
                     alt=''
                 />

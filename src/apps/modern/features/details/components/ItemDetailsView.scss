@@ -75,9 +75,19 @@
 .rf-item-details__logo {
     z-index: 1;
     grid-column: 2;
-    max-width: min(100%, 18rem);
-    max-height: 5rem;
+    width: min(100%, 24rem);
+    height: 6rem;
     object-fit: contain;
+    object-position: left bottom;
+
+    /* Most logos are white. */
+    :where([data-rf-mode='light']) & {
+        display: none;
+    }
+
+    &:dir(rtl) {
+        object-position: right bottom;
+    }
 }
 
 /*
@@ -508,4 +518,13 @@
             calc(var(--rf-header-footprint, 0px) + var(--rf-spacing-xl, 32px)),
             calc(var(--rf-item-details-backdrop-height) - 17rem)
         );
+}
+
+/* The logo is the name: written under it, one would read it twice. */
+:root:not([data-rf-mode='light']) .rf-item-details:has(> [data-rf-names]) [data-detail-section='nameContainer'] h1 {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
 }

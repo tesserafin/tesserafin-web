@@ -151,6 +151,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         itemDetails: {
             hero: 'backdrop',
             backdrop: 'none',
+            name: 'logo',
             facts: 'table',
             controls: 'form',
             people: 'cards',

@@ -150,6 +150,7 @@
             },
             "itemDetails": {
                 "hero": "immersive",
+                "name": "logo",
                 "backdrop": "ambient",
                 "facts": "inline",
                 "controls": "pill",

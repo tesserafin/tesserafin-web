@@ -128,6 +128,7 @@ const THEMES: readonly ThemeSummary[] = [
                 },
                 "itemDetails": {
                     "hero": "backdrop",
+                    "name": "logo",
                     "facts": "table",
                     "controls": "form",
                     "people": "cards",
@@ -294,6 +295,7 @@ const THEMES: readonly ThemeSummary[] = [
                 },
                 "itemDetails": {
                     "hero": "poster",
+                    "name": "text",
                     "facts": "inline",
                     "controls": "form",
                     "people": "cards",
@@ -486,6 +488,7 @@ const THEMES: readonly ThemeSummary[] = [
                 },
                 "itemDetails": {
                     "hero": "immersive",
+                    "name": "text",
                     "facts": "inline",
                     "controls": "pill",
                     "people": "cards",
@@ -687,6 +690,7 @@ const THEMES: readonly ThemeSummary[] = [
                 },
                 "itemDetails": {
                     "hero": "poster",
+                    "name": "text",
                     "facts": "inline",
                     "controls": "pill",
                     "people": "portraits",
@@ -868,6 +872,7 @@ const THEMES: readonly ThemeSummary[] = [
                 },
                 "itemDetails": {
                     "hero": "immersive",
+                    "name": "logo",
                     "backdrop": "ambient",
                     "facts": "inline",
                     "controls": "pill",
