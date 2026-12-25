@@ -27,8 +27,15 @@
     @include conditional-max(padding-bottom, 1.75em, env(safe-area-inset-bottom));
 }
 
+/* Over the film, whatever else the shell lays out. */
+#videoOsdPage {
+    position: fixed;
+    inset: 0;
+}
+
 .videoOsdTop {
-    position: relative;
+    position: fixed;
+    inset: 0 0 auto;
     z-index: 1;
     display: flex;
     flex-direction: column;
