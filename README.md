@@ -25,3 +25,4 @@ Screenshots for visual review of open pull requests: one folder per PR, each wit
 - [#457 Icons, settings menu, Studio start, text size](pr-457/README.md)
 - [#458 The Studio in French](pr-458/README.md)
 - [#mobile-artwork Android and Android TV, drawn by the themes](pr-mobile-artwork/README.md)
+- [#459 Dashboard lists](pr-459/README.md)
