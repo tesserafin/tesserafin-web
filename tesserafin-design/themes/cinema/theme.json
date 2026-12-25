@@ -44,6 +44,7 @@
         },
         "avatar": { "shape": "pill" },
         "progress": { "ends": "square", "fill": "segments", "head": "none" },
+        "motion": { "page": "dip" },
         "loading": { "style": "leader" },
         "slider": {
             "track": "medium",

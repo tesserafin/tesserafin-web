@@ -339,6 +339,10 @@ How far something is, is `progress`: `--rf-progress-at` says it, from 0 to 1, fo
 `presentation.mediaCard.progress` says where it stands on an artwork. When nobody knows how long it
 takes, it is `loading`, from `presentation.loading`. With less motion, it fades instead of moving.
 
+How the window changes is `presentation.motion`: `page` from one page to the next. The header, the navigation and the player keep still while a page
+changes, and the page that arrives is live from its first frame. A theme may draw its own movement
+with `--rf-page-in`, `--rf-page-out` and their durations. Nobody who asked for less motion sees any.
+
 A number or a word about what it stands on is a `badge`, from `presentation.badge`; with
 `data-rf-tone` it says how serious it is. Whatever its colour, one cannot see through it: it may stand
 on a picture. Somebody's picture is an `avatar`, and `avatar-button`, which opens one's own menu, has
