@@ -1,10 +1,10 @@
 /** From what a person chose to what the page shows. */
 
 import type { ShownTheme } from './platform/contract';
-import { officialTheme } from './registry';
+import { lightDevice, officialTheme } from './registry';
 import { showThemes } from './shownTheme';
 
-/** What stands, instead of the id of an official theme, for the draft applied on this device. */
+/** What stands, instead of an official theme, for the draft applied on this device. */
 export const APPLIED_DRAFT = 'draft';
 
 export interface ChosenThemes {
@@ -35,10 +35,12 @@ async function ownTheme({
 }
 
 let latest = 0;
+let shown: ChosenThemes | undefined;
 
 /** Shows what a person chose. Of several calls, only the last one counts. */
 export async function showChosenThemes(chosen: ChosenThemes): Promise<void> {
     const call = ++latest;
+    shown = chosen;
     const { account, dashboard } = chosen;
     const local = chosen.local === APPLIED_DRAFT ? '' : chosen.local;
     const app = (await ownTheme(chosen)) ?? officialTheme(local || account);
@@ -48,3 +50,8 @@ export async function showChosenThemes(chosen: ChosenThemes): Promise<void> {
         dashboard: dashboard ? officialTheme(dashboard) : undefined
     });
 }
+
+// The device went from light to dark: a theme that follows it does too.
+lightDevice()?.addEventListener('change', () => {
+    if (shown) void showChosenThemes(shown);
+});

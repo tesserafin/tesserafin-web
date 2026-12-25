@@ -108,13 +108,18 @@ ${themes.map(({ manifest }) => `import './${manifest.id}.css';`).join('\n')}
 import type { ThemeSummary } from '../platform/contract';
 
 const THEMES: readonly ThemeSummary[] = ${JSON.stringify(
-    themes.map(({ manifest: { id, name, modes, presentation, text } }) => ({
-        id,
-        name,
-        modes,
-        presentation,
-        text
-    })),
+    themes.map(
+        ({ manifest: { id, name, modes, presentation, text }, tokens }) => ({
+            id,
+            name,
+            modes,
+            backgrounds: Object.fromEntries(
+                modes.map((mode) => [mode, tokens.color[mode].background])
+            ),
+            presentation,
+            text
+        })
+    ),
     null,
     4
 )};

@@ -81,3 +81,24 @@ it('leaves the dashboard to the theme of the application, unless it has a choice
     await showChosenThemes({ dashboard: cinema.id });
     expect(lastShown()?.dashboard).toBe(cinema);
 });
+
+it('goes light or dark with the device, for a theme that follows it', async () => {
+    let turn: () => void = vi.fn();
+    const device = {
+        matches: false,
+        addEventListener: (_: string, listener: () => void) => {
+            turn = listener;
+        }
+    };
+    vi.stubGlobal('matchMedia', () => device);
+    vi.resetModules();
+    const { showChosenThemes: showChosen } = await import('./chosenTheme');
+    const { showThemes: showOnPage } = await import('./shownTheme');
+    const mode = () => vi.mocked(showOnPage).mock.lastCall?.[0].app.mode;
+    await showChosen({ account: 'official.glass:auto' });
+    expect(mode()).toBe('dark');
+    device.matches = true;
+    turn();
+    await vi.waitFor(() => expect(mode()).toBe('light'));
+    vi.unstubAllGlobals();
+});

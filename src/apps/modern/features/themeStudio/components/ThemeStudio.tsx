@@ -10,7 +10,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useCallback, useRef, useState } from 'react';
 
-import { getThemeEntry } from 'themes/registry';
+import { themeChoice } from 'themes/registry';
 import { packageStudio } from '../accountStudio';
 import { ComponentPicker, StudioLayout } from './ComponentPicker';
 import { ContrastReport } from './ContrastReport';
@@ -120,11 +120,8 @@ export const ThemeStudio: FC<{
         if (!state.draft || state.issues.length) return;
         setPublication('saving');
         try {
-            const base = state.draft.basedOn.id;
             await onPublish(
-                mode === 'light' && getThemeEntry(`${base}.light`)
-                    ? `${base}.light`
-                    : base,
+                themeChoice(state.draft.basedOn.id, mode),
                 packageStudio(state.draft, mode)
             );
             setPublication('done');

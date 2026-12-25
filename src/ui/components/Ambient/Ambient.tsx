@@ -1,5 +1,8 @@
 import React, {
+    createContext,
     type FC,
+    type PropsWithChildren,
+    useContext,
     useLayoutEffect,
     useState,
     useSyncExternalStore
@@ -7,20 +10,43 @@ import React, {
 
 import './Ambient.scss';
 
-/** The artwork asked for by the page on screen. */
-let artwork: string | undefined;
-const listeners = new Set<() => void>();
+interface AmbientStore {
+    /** The artwork asked for by the page on screen. */
+    read: () => string | undefined;
+    show: (src: string | undefined) => void;
+    subscribe: (listener: () => void) => () => void;
+}
 
-const show = (src: string | undefined) => {
-    artwork = src;
-    for (const listener of listeners) listener();
-};
-
-const subscribe = (listener: () => void) => {
-    listeners.add(listener);
-    return () => {
-        listeners.delete(listener);
+function createStore(): AmbientStore {
+    let artwork: string | undefined;
+    const listeners = new Set<() => void>();
+    return {
+        read: () => artwork,
+        show: (src) => {
+            artwork = src;
+            for (const listener of listeners) listener();
+        },
+        subscribe: (listener) => {
+            listeners.add(listener);
+            return () => {
+                listeners.delete(listener);
+            };
+        }
     };
+}
+
+/** The window of the application, unless a picture of it stands inside a page. */
+const AmbientContext = createContext(createStore());
+
+/** Keeps the atmosphere of what it holds apart from the window's. */
+export const AmbientScope: FC<PropsWithChildren> = ({ children }) => {
+    const [store] = useState(createStore);
+    return (
+        <AmbientContext.Provider value={store}>
+            <AmbientLayer />
+            {children}
+        </AmbientContext.Provider>
+    );
 };
 
 export interface AmbientProps {
@@ -34,10 +60,11 @@ export interface AmbientProps {
  * that it outlives the page and fades into the artwork of the next one.
  */
 export const Ambient: FC<AmbientProps> = ({ src }) => {
+    const { show } = useContext(AmbientContext);
     useLayoutEffect(() => {
         show(src);
         return () => show(undefined);
-    }, [src]);
+    }, [show, src]);
 
     return null;
 };
@@ -50,7 +77,8 @@ interface Picture {
 
 /** Part of the shell, behind every page. Decorative, so it has no accessible name. */
 export const AmbientLayer: FC = () => {
-    const src = useSyncExternalStore(subscribe, () => artwork);
+    const { read, subscribe } = useContext(AmbientContext);
+    const src = useSyncExternalStore(subscribe, read);
     // The picture on top, and those it is fading in over: the last artwork, and maybe a `none`.
     const [pictures, setPictures] = useState<readonly Picture[]>([]);
     const top = pictures.at(-1);

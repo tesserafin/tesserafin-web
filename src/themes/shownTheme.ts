@@ -9,7 +9,7 @@ import { useSyncExternalStore } from 'react';
 import { presentationAttributes } from './platform/attributes';
 import type { ShownTheme } from './platform/contract';
 import { resolvePresentation } from './platform/resolvePresentation';
-import { findOfficialTheme, officialTheme } from './registry';
+import { officialTheme, readChoice, themeChoice } from './registry';
 import { changeTheme } from './themeTransition';
 
 export interface ShownThemes {
@@ -24,13 +24,13 @@ export interface ShownThemes {
 const MEMORY = 'tesserafin.theme';
 
 function remember(theme: ShownTheme): void {
-    const { id, mode, background, css, presentation, text } = theme;
+    const { id, mode, background, auto, css, presentation, text } = theme;
     // The application holds the rest of an official theme.
     const own = css === undefined ? undefined : { css, presentation, text };
     try {
         localStorage.setItem(
             MEMORY,
-            JSON.stringify({ id, mode, background, ...own })
+            JSON.stringify({ id, mode, background, auto, ...own })
         );
     } catch {
         // The next start opens in the theme before this one.
@@ -40,9 +40,11 @@ function remember(theme: ShownTheme): void {
 function remembered(): ShownTheme {
     try {
         const theme = JSON.parse(localStorage.getItem(MEMORY) ?? '{}');
-        return (
-            findOfficialTheme(theme) ?? (theme.css ? theme : officialTheme())
+        const choice = themeChoice(
+            String(theme.id),
+            theme.auto ? 'auto' : theme.mode
         );
+        return theme.css && !readChoice(choice) ? theme : officialTheme(choice);
     } catch {
         return officialTheme();
     }
@@ -80,8 +82,8 @@ export const useShownTheme = (place: keyof ShownThemes): ShownTheme =>
  * Writes a theme on the document. Its colours, type and choices are attributes that the stylesheets
  * answer to, so changing them repaints the page without rendering it again.
  */
-export function drawTheme(theme: ShownTheme): void {
-    const root = document.documentElement;
+export function drawTheme(theme: ShownTheme, page: Document = document): void {
+    const root = page.documentElement;
     const attributes = {
         'data-rf-theme': theme.id,
         'data-rf-mode': theme.mode,
@@ -91,13 +93,14 @@ export function drawTheme(theme: ShownTheme): void {
         root.setAttribute(name, value);
 
     // Before the stylesheets of the application, where those of the official themes are.
-    const style = document.getElementById('rf-theme');
+    const style = page.getElementById('rf-theme');
     if (style)
         style.textContent = [theme.packageCss, theme.css]
             .filter(Boolean)
             .join('\n');
 
-    document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', theme.background);
+    page.querySelector('meta[name="theme-color"]')?.setAttribute(
+        'content',
+        theme.background
+    );
 }

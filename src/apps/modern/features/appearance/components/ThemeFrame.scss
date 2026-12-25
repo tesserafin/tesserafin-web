@@ -1,0 +1,20 @@
+.rf-theme-frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--rf-color-surface-variant);
+
+    > iframe {
+        position: absolute;
+        inset: 0 auto auto 0;
+        border: 0;
+        opacity: 0;
+        transform: scale(var(--rf-frame-scale, 0.3));
+        transform-origin: 0 0;
+        transition: opacity var(--rf-motion-duration-slow, 400ms) ease-out;
+        pointer-events: none;
+    }
+
+    &[data-rf-ready] > iframe {
+        opacity: 1;
+    }
+}

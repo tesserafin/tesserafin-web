@@ -40,8 +40,8 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
         page: 'user/display',
         type: AppType.Modern
     },
-    // Linked from the Display preferences page rather than from the drawer: it is an authoring
-    // tool reached from Appearance, not a top-level destination.
+    { path: 'appearance', page: 'user/appearance', type: AppType.Modern },
+    // Linked from the page above rather than from the navigation: it is a tool for authors.
     {
         path: 'themestudio',
         page: 'user/themeStudio',

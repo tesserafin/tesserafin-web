@@ -58,6 +58,7 @@
         "worker-loader": "3.0.8"
     },
     "dependencies": {
+        "@emotion/cache": "11.14.0",
         "@emotion/react": "11.14.0",
         "@emotion/styled": "11.14.1",
         "@fontsource/noto-sans": "5.2.10",

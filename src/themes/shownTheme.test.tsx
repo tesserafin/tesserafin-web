@@ -99,7 +99,7 @@ it('draws a theme as the attributes and the style of the document', () => {
     );
 
     // Nothing stays of the theme before.
-    drawTheme(officialTheme('official.edition.light'));
+    drawTheme(officialTheme('official.edition:light'));
     expect(root.dataset.rfTheme).toBe('official.edition');
     expect(root.dataset.rfMode).toBe('light');
     expect(root.dataset.rfSurfaceVariant).toBe('opaque');
@@ -155,7 +155,7 @@ describe('the theme of the next start', () => {
     });
 
     it('is the last official one, as this build has it', async () => {
-        show({ app: officialTheme('official.glass.light') });
+        show({ app: officialTheme('official.glass:light') });
         const next = await start();
         expect(next.page).toEqual({ id: 'official.glass', mode: 'light' });
         expect(next.bar).toBe('#eef2f8');
@@ -166,6 +166,27 @@ describe('the theme of the next start', () => {
         expect(localStorage.getItem('tesserafin.theme')).not.toContain(
             'surface'
         );
+    });
+
+    it('follows the device, when the last one did', async () => {
+        const device = (light: boolean) =>
+            vi.stubGlobal('matchMedia', (query: string) => ({
+                matches: light && query.includes('light'),
+                addEventListener: vi.fn()
+            }));
+        device(false);
+        show({ app: officialTheme('official.edition:auto') });
+        // Night fell, or day came, while the application was closed.
+        device(true);
+        const next = await start();
+        vi.unstubAllGlobals();
+        expect(next.page).toEqual({ id: 'official.edition', mode: 'light' });
+        expect(next.bar).toBe('#f4efe4');
+        expect(next.controls).toBe('light');
+        expect(next.theme).toMatchObject({
+            mode: 'light',
+            background: next.bar
+        });
     });
 
     it("is someone's own, less the images and fonts of its package", async () => {

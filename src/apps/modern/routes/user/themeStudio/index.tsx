@@ -12,9 +12,7 @@ const publish = (base: string, snapshot: string) =>
  * `/themestudio` — the Theme Studio's own route (RFC-0007).
  *
  * A route rather than a section of the Display preferences page: the Studio is a two-pane editor
- * with a sticky preview, and it needs the width. `DisplayPreferences.tsx` links here, which is the
- * reachability the brief asks for — "through the Display/Appearance area" — without cramming an
- * editor into a settings form.
+ * with a sticky preview, and it needs the width. The « Appearance » page links here.
  *
  * Lazily loaded like every other async route, so the token editor, the preview and the schema JSON
  * the validator imports all land in this route's chunk rather than in the main bundle.
