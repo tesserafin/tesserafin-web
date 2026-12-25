@@ -1100,8 +1100,6 @@
     "LabelRepositoryUrl": "URL del repositorio",
     "HeaderNewRepository": "Nuevo repositorio",
     "MessageNoRepositories": "Sin repositorios.",
-    "EnableFasterAnimationsHelp": "Usar animaciones y transiciones más rápidas.",
-    "EnableFasterAnimations": "Animaciones más rápidas",
     "EnableDecodingColorDepth10Vp9": "Habilitar la decodificación de hardware de 10-bit para VP9",
     "EnableDecodingColorDepth10Hevc": "Habilitar la decodificación de hardware de 10-bit para HEVC",
     "ClearQueue": "Limpiar cola",

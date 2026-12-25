@@ -907,8 +907,6 @@
     "LabelSkipBackLength": "スキップ(戻り)時間",
     "LabelSimultaneousConnectionLimit": "同時ストリーム制限",
     "LabelSeriesRecordingPath": "シリーズ録画パス",
-    "EnableFasterAnimationsHelp": "高速アニメーションとページ遷移を使う。",
-    "EnableFasterAnimations": "高速アニメーション",
     "LabelScheduledTaskLastRan": "最終実行は{0}、実行時間は{1}。",
     "LabelRequireHttpsHelp": "チェック時、全てのHTTPリクエストをHTTPSに自動リダイレクトします。サーバーがHTTPS対応していない時は何もしません。",
     "LabelRequireHttps": "HTTPS必須",

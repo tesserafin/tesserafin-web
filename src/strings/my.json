@@ -204,8 +204,6 @@
     "EnableNextVideoInfoOverlayHelp": "ဗီဒီယိုတစ်ခု၏အဆုံးတွင်၊ လက်ရှိပြသစာရင်းတွင် တက်လာမည့် နောက်ဗီဒီယိုအကြောင်း အချက်အလက်ကို ပြသပါ။",
     "EnableNextVideoInfoOverlay": "ပြန်ဖွင့်နေစဉ်တွင် နောက်ဗီဒီယိုအချက်အလက်ကို ပြပါ",
     "EnableHardwareEncoding": "ဟာ့ဒ်ဝဲကုဒ်ကို ဖွင့်ပါ",
-    "EnableFasterAnimationsHelp": "ပိုမြန်သော ကာတွန်းများနှင့် အသွင်ကူးပြောင်းမှုများကို အသုံးပြုပါ။",
-    "EnableFasterAnimations": "ပိုမြန်သော ကာတွန်းများ",
     "EnableExternalVideoPlayersHelp": "ဗီဒီယိုပြန်ဖွင့်သောအခါတွင် ပြင်ပပလေယာမီနူးကို ပြပါမည်။",
     "EnableExternalVideoPlayers": "ပြင်ပဗီဒီယိုဖွင့်စက်များ",
     "EnableDisplayMirroring": "အလင်းပြန်ခြင်း",

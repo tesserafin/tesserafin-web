@@ -613,8 +613,6 @@
     "LabelSelectFolderGroups": "Automatically group content from the following folders into views such as 'Movies', 'Music' and 'TV'",
     "LabelSeasonNumber": "Series number",
     "LabelScreensaver": "Screensaver",
-    "EnableFasterAnimations": "Faster animations",
-    "EnableFasterAnimationsHelp": "Use faster animations and transitions.",
     "LabelScheduledTaskLastRan": "Last ran {0}, taking {1}.",
     "LabelSaveLocalMetadataHelp": "Saving artwork into media folders will put them in a place where they can be easily edited.",
     "LabelRuntimeMinutes": "Runtime",

@@ -1094,8 +1094,6 @@
     "ShowLess": "Zobraziť menej",
     "ButtonCast": "Prenášať do zariadenia",
     "MessageNoGenresAvailable": "Povoliť vybraným metadáta poskytovateľom stiahnuť žánre z internetu.",
-    "EnableFasterAnimationsHelp": "Použiť rýchlejšiu animáciu a prechody.",
-    "EnableFasterAnimations": "Rýchlejšia animácia",
     "EnableDecodingColorDepth10Vp9": "Povoliť 10-bitové hardvérové dekódovanie pre VP9",
     "EnableDecodingColorDepth10Hevc": "Povoliť 10-bitové hardvérové dekódovanie pre HEVC",
     "LabelRepositoryUrl": "URL adresa repozitára",

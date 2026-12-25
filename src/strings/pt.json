@@ -1078,8 +1078,6 @@
     "EveryXHours": "A cada {0} horas",
     "EveryHour": "Toda hora",
     "EnableTonemapping": "Ativar mapeamento de tons",
-    "EnableFasterAnimationsHelp": "Use animações e transições mais rápidas.",
-    "EnableFasterAnimations": "Animações mais rápidas",
     "EnableBlurHashHelp": "As imagens que ainda estão sendo carregadas serão exibidas com um marcador único.",
     "EnableBlurHash": "Ativar marcadores de posição desfocados para imagens",
     "DisablePlugin": "Desativar",

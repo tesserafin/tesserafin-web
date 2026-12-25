@@ -1,4 +1,9 @@
 {
+    "LabelMotion": "Animations",
+    "MotionSystem": "Selon le système",
+    "MotionLess": "Réduites",
+    "MotionFull": "Toutes",
+    "MotionHelp": "Comment les pages, les menus et les images bougent sur cet appareil.",
     "Watchlist": "À voir",
     "WatchlistEmpty": "Votre liste À voir est vide.",
     "WatchlistLoadMore": "Afficher plus de titres",
@@ -1181,8 +1186,6 @@
     "LabelRepositoryUrl": "URL du dépôt",
     "HeaderNewRepository": "Nouveau dépôt",
     "MessageNoRepositories": "Pas de dépôts.",
-    "EnableFasterAnimationsHelp": "Utiliser des animations et transitions plus rapides.",
-    "EnableFasterAnimations": "Animations plus rapides",
     "EnableDecodingColorDepth10Vp9": "Activer le décodage matériel 10-bit pour VP9",
     "EnableDecodingColorDepth10Hevc": "Activer le décodage matériel 10-bit pour HEVC",
     "ClearQueue": "Vider la file d'attente",

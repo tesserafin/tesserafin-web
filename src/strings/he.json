@@ -737,8 +737,6 @@
     "EveryXMinutes": "כל {0} דקות",
     "EveryHour": "כל שעה",
     "EnableTonemapping": "הפעל מיפוי-טונים",
-    "EnableFasterAnimationsHelp": "השתמש באנימציות מהירות ומעברים.",
-    "EnableFasterAnimations": "אנימציות מהירות",
     "EnableBlurHash": "הפעל מצייני מיקום מטושטשים לתמונות",
     "EnableBlurHashHelp": "תמונות שעדיין נטענות יוצגו עם מציין מיקום ייחודי.",
     "Bwdif": "Bob Weaver DeInterlacing Filter (BWDIF)",

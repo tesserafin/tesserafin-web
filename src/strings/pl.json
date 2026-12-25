@@ -1093,8 +1093,6 @@
     "LabelRepositoryUrl": "Adres URL repozytorium",
     "HeaderNewRepository": "Nowe repozytorium",
     "MessageNoRepositories": "Brak repozytoriów.",
-    "EnableFasterAnimationsHelp": "Używaj szybszych animacji i przejść.",
-    "EnableFasterAnimations": "Szybsze animacje",
     "LabelRequireHttpsHelp": "Jeśli zaznaczone, serwer automatycznie przekieruje wszystkie połączenia HTTP do HTTPS. Ta opcja nie zadziała jeśli serwer nie nasłuchuje na HTTPS.",
     "LabelRequireHttps": "Wymagaj HTTPS",
     "LabelStable": "Stabilny",

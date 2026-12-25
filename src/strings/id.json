@@ -695,8 +695,6 @@
     "LabelSelectFolderGroupsHelp": "Folder yang tidak dicentang akan ditampilkan dengan sendirinya dalam tampilannya sendiri.",
     "LabelSelectFolderGroups": "Secara otomatis mengelompokkan konten dari folder berikut ke dalam tampilan seperti 'Film', 'Musik', dan 'TV'",
     "LabelSeasonNumber": "Nomor musim",
-    "EnableFasterAnimationsHelp": "Gunakan animasi dan transisi yang lebih cepat.",
-    "EnableFasterAnimations": "Animasi lebih cepat",
     "LabelScreensaver": "Screen saver",
     "LabelUserLoginAttemptsBeforeLockout": "Gagal login mencoba sebelum pengguna terkunci",
     "LabelUserAgent": "Agen pengguna",

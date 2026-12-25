@@ -10,12 +10,7 @@
 
 .lazy-image-fadein {
     opacity: 1;
-    animation: fadein 0.5s;
-}
-
-.lazy-image-fadein-fast {
-    opacity: 1;
-    animation: fadein 0.1s;
+    animation: fadein var(--rf-motion-duration-fast);
 }
 
 .lazy-hidden,

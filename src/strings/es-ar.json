@@ -563,8 +563,6 @@
     "LabelSelectFolderGroupsHelp": "Las carpetas que no están marcadas se van a mostrar por sí mismas en su propia vista.",
     "LabelSelectFolderGroups": "Agrupar automáticamente el contenido de las siguientes carpetas en vistas como 'Películas', 'Música' y 'TV'",
     "LabelSeasonNumber": "Número de temporada",
-    "EnableFasterAnimationsHelp": "Usar animaciones y transiciones más rápidas.",
-    "EnableFasterAnimations": "Animaciones más rápidas",
     "LabelScreensaver": "Protector de pantalla",
     "LabelScheduledTaskLastRan": "Última ejecución {0}, tomando {1}.",
     "LabelSaveLocalMetadataHelp": "Guardar las ilustraciones en las carpetas de medios las va a colocar en un lugar donde puedan editarse fácilmente.",

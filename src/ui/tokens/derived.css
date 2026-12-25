@@ -30,13 +30,12 @@
     --rf-color-on-info: oklch(from var(--rf-color-info) clamp(0, (0.57 / l - 1) * infinity, 1) 0 0);
 }
 
-/* What a person asked of their system is above every theme: a theme cannot write `!important`. */
-@media (prefers-reduced-motion: reduce) {
-    [data-rf-theme] {
-        --rf-motion-duration-fast: 0ms !important;
-        --rf-motion-duration-normal: 0ms !important;
-        --rf-motion-duration-slow: 0ms !important;
-    }
+/* What a person asked for is above every theme: a theme cannot write `!important`. */
+:where([data-rf-reduced-motion]) [data-rf-theme],
+[data-rf-theme][data-rf-reduced-motion] {
+    --rf-motion-duration-fast: 0ms !important;
+    --rf-motion-duration-normal: 0ms !important;
+    --rf-motion-duration-slow: 0ms !important;
 }
 
 @media (prefers-reduced-transparency: reduce) {

@@ -1095,8 +1095,6 @@
     "EnableNextVideoInfoOverlayHelp": "Bideo bat amaitzean, egungo erreprodukzio zerrendako hurrengoari buruzko informazioa erakutsi.",
     "EnableNextVideoInfoOverlay": "Erreprodukzioan zehar bideo honi buruzko informazioa erakusten du",
     "EnableHardwareEncoding": "Hardware bidezko kodifikazioa aktibatu",
-    "EnableFasterAnimationsHelp": "Animazioek eta trantsizioek denbora gutxiago iraungo dute.",
-    "EnableFasterAnimations": "Animazio azkarragoak",
     "EnableExternalVideoPlayersHelp": "Bideoa erreproduzitzen hasten denean, kanpoko erreproduzitzailerako menu bat agertuko da.",
     "EnableExternalVideoPlayers": "Kanpoko erreproduzitzaileak",
     "EnableDisplayMirroring": "Pantailaren mirroringa",

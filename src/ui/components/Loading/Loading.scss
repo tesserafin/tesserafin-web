@@ -88,7 +88,7 @@
     animation: rf-loading-turn calc(var(--_time) * 2.4) linear infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
+:where([data-rf-reduced-motion]) {
     [data-rf-slot='loading']::before {
         animation: rf-loading-wait 2s ease-in-out infinite;
     }

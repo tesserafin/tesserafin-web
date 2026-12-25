@@ -279,9 +279,8 @@ $styles: (
     font-size: inherit;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    [data-rf-slot='button'] {
-        translate: none !important;
-        scale: none !important;
-    }
+/* stylelint-disable-next-line no-descending-specificity -- `!important` has the last word */
+[data-rf-reduced-motion] [data-rf-slot='button'] {
+    translate: none !important;
+    scale: none !important;
 }

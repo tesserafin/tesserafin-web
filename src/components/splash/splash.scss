@@ -53,8 +53,6 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .rf-splash__logo {
-        animation: none;
-    }
+[data-rf-reduced-motion] .rf-splash .rf-splash__logo {
+    animation: none;
 }

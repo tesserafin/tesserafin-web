@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 
 import { changeTheme } from './themeTransition';
 
 const root = document.documentElement;
-let lessMotion = false;
 let end: () => void;
 const start = vi.fn((update: () => Promise<void>) => ({
     ready: Promise.resolve(update()),
@@ -14,17 +13,14 @@ const start = vi.fn((update: () => Promise<void>) => ({
 }));
 
 beforeEach(() => {
-    lessMotion = false;
+    delete root.dataset.rfReducedMotion;
     start.mockClear();
     document.body.innerHTML = '';
     Object.assign(document, {
         startViewTransition: start,
         fonts: { ready: Promise.resolve() }
     });
-    vi.stubGlobal('matchMedia', () => ({ matches: lessMotion }));
 });
-
-afterEach(() => vi.unstubAllGlobals());
 
 it('draws the next theme behind a picture of the last one', async () => {
     const draw = vi.fn();
@@ -43,7 +39,7 @@ it.each([
     [
         'for a person who asked for less motion',
         () => {
-            lessMotion = true;
+            root.dataset.rfReducedMotion = '';
         }
     ],
     [

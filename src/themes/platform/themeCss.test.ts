@@ -67,7 +67,7 @@ describe('tokenCss', () => {
             'pointer: fine',
             'update: slow',
             'prefers-reduced-transparency',
-            'prefers-reduced-motion'
+            'data-rf-reduced-motion'
         ].map((media) => text.indexOf(media));
         expect(order).toEqual([...order].sort((a, b) => a - b));
         expect(order).not.toContain(-1);

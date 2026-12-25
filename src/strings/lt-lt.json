@@ -759,8 +759,6 @@
     "EveryXMinutes": "Kas {0} minučių",
     "EveryXHours": "Kas {0} valandų",
     "EveryHour": "Kas valandą",
-    "EnableFasterAnimationsHelp": "Naudoti greitesnes animacijas ir perėjimus.",
-    "EnableFasterAnimations": "Greitesnės animacijos",
     "DisablePlugin": "Išjungti",
     "DisableCustomCss": "Išjungti serverio pateiktą pasirinktinį CSS kodą",
     "EnablePlugin": "Įjungti",

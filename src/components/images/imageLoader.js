@@ -132,11 +132,7 @@ function fillImageElement(elem, url) {
             }
             elem.removeAttribute('data-src');
 
-            if (userSettings.enableFastFadein()) {
-                elem.classList.add('lazy-image-fadein-fast');
-            } else {
-                elem.classList.add('lazy-image-fadein');
-            }
+            elem.classList.add('lazy-image-fadein');
             elem.classList.remove('lazy-hidden');
         });
     });
@@ -165,7 +161,7 @@ function emptyImageElement(elem) {
     }
     elem.setAttribute('data-src', url);
 
-    elem.classList.remove('lazy-image-fadein-fast', 'lazy-image-fadein');
+    elem.classList.remove('lazy-image-fadein');
     elem.classList.add('lazy-hidden');
 }
 

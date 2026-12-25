@@ -1089,8 +1089,6 @@
     "ShowMore": "Meer weergeven",
     "ShowLess": "Minder weergeven",
     "MessageNoGenresAvailable": "Laat sommige metadata-aanbieders genres van het internet ophalen.",
-    "EnableFasterAnimationsHelp": "Gebruik snellere animaties en overgangen.",
-    "EnableFasterAnimations": "Snellere animaties",
     "EnableDecodingColorDepth10Vp9": "Schakel 10-bits hardwarecodering in voor VP9",
     "EnableDecodingColorDepth10Hevc": "Schakel 10-bits hardwarecodering in voor HEVC",
     "ClearQueue": "Wachtrij legen",

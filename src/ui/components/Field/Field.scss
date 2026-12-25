@@ -224,10 +224,6 @@ select[data-rf-slot='field'] {
                 margin-block: 0.35rem;
                 font-size: var(--rf-typography-font-size-md);
                 animation: var(--rf-overlay-enter, rf-overlay-grow) var(--rf-motion-duration-fast) var(--rf-motion-easing-decelerate) both;
-
-                @media (prefers-reduced-motion: reduce) {
-                    animation: none;
-                }
             }
 
             option {

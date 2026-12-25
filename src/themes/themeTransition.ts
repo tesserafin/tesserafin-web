@@ -1,5 +1,7 @@
 import { flushSync } from 'react-dom';
 
+import { isMotionReduced } from './motionChoice';
+
 import './themeTransition.scss';
 
 const CHANGING = 'data-rf-changing-theme';
@@ -11,7 +13,7 @@ const isStill = () =>
     !document.startViewTransition ||
     document.visibilityState !== 'visible' ||
     document.querySelector('[data-rf-slot="splash"]') !== null ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    isMotionReduced();
 
 /** Draws another theme with `draw`, from a picture of the last one to the live page. */
 export function changeTheme(draw: () => void): void {

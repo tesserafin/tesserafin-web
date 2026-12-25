@@ -292,8 +292,6 @@
     "EnableDtsHelp": "Omogućite samo ako vaš uređaj podržava DTS ili je povezan s kompatibilnim audio prijemnikom, inače može doći do kvara reprodukcije.",
     "EnableExternalVideoPlayers": "Vanjski video plejeri",
     "EnableExternalVideoPlayersHelp": "Spoljašnji meni za reprodukciju videa će se prikazati pri pokretanju reprodukcije.",
-    "EnableFasterAnimations": "Brže animacije",
-    "EnableFasterAnimationsHelp": "Koristite brže animacije i prijelaze.",
     "EnableHardwareEncoding": "Omogući hardversko kodiranje",
     "EnableHi10p": "Omogući H.264 High 10 profil",
     "EnableHi10pHelp": "Omogućava izbjegavanje transkodiranja H.264 10-bitnih videozapisa. Onemogućite ovu opciju ako video prikazuje prazne sličice.",

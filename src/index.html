@@ -29,6 +29,16 @@
             document.querySelector('meta[name="color-scheme"]').content = mode;
             document.getElementById('rf-theme').textContent = css;
         } catch {}
+        // The same for how much may move: src/themes/motionChoice.ts.
+        try {
+            const motion = localStorage.getItem('tesserafin.motion');
+            if (
+                motion === 'less' ||
+                (motion !== 'full' &&
+                    matchMedia('(prefers-reduced-motion: reduce)').matches)
+            )
+                document.documentElement.dataset.rfReducedMotion = '';
+        } catch {}
     </script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="./favicons/touchicon.png">

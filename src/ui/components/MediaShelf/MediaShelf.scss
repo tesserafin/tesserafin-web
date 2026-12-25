@@ -109,7 +109,7 @@
     gap: var(--rf-spacing-xl, 32px);
 }
 
-@media (prefers-reduced-motion: reduce) {
+:where([data-rf-reduced-motion]) {
     .rf-media-shelf__scroller {
         scroll-behavior: auto;
     }

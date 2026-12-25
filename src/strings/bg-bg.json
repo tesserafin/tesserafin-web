@@ -1100,8 +1100,6 @@
     "LabelRepositoryUrl": "Адрес на хранилището",
     "HeaderNewRepository": "Ново хранилище",
     "MessageNoRepositories": "Няма хранилища.",
-    "EnableFasterAnimationsHelp": "Използвайте по-бързи анимации и преходи.",
-    "EnableFasterAnimations": "Бързи анимации",
     "EnableDecodingColorDepth10Vp9": "Включи 10 битово хардуерно декодиране за VP9",
     "EnableDecodingColorDepth10Hevc": "Включи 10 битово хардуерно декодиране за HEVC",
     "ButtonCast": "Излъчване към устройство",

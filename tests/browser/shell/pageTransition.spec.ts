@@ -186,3 +186,24 @@ test('nothing moves for a viewer who asked for less motion', async ({
     for (const { animations } of await changesOf(page))
         expect(animations).toEqual([]);
 });
+
+test('the choice made on this device is above that of the system', async ({
+    page,
+    serve
+}) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() =>
+        localStorage.setItem('tesserafin.motion', 'full')
+    );
+    await openHome(page, serve);
+    await expect(page.locator('html')).not.toHaveAttribute(
+        'data-rf-reduced-motion'
+    );
+    await page.evaluate(() =>
+        localStorage.setItem('tesserafin.motion', 'less')
+    );
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(page.locator('html')).toHaveAttribute(
+        'data-rf-reduced-motion'
+    );
+});

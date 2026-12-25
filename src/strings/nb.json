@@ -1095,8 +1095,6 @@
     "LabelRepositoryUrl": "URL for kilde",
     "HeaderNewRepository": "Ny kilde",
     "MessageNoRepositories": "Ingen kilder.",
-    "EnableFasterAnimationsHelp": "Bruk raskere animasjoner og overganger.",
-    "EnableFasterAnimations": "Raskere animasjoner",
     "EnableDecodingColorDepth10Vp9": "Aktiver 10-biters maskinvaredekoding for VP9",
     "EnableDecodingColorDepth10Hevc": "Aktiver 10-biters maskinvaredekoding for HEVC",
     "ButtonCast": "Strøm til enhet",

@@ -1093,8 +1093,6 @@
     "ShowMore": "Mostra di più",
     "ShowLess": "Mostra meno",
     "ButtonCast": "Trasmetti al dispositivo",
-    "EnableFasterAnimationsHelp": "Utilizza animazioni e transizioni veloci.",
-    "EnableFasterAnimations": "Animazioni veloci",
     "EnableDecodingColorDepth10Vp9": "Abilita la decodifica hardware 10-bit per VP9",
     "EnableDecodingColorDepth10Hevc": "Abilita la decodifica hardware 10-bit per HEVC",
     "TabRepositories": "Repository",

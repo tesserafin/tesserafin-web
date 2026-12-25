@@ -307,19 +307,6 @@ export class UserSettings {
     }
 
     /**
-     * Get or set 'Fast Fade-in' state.
-     * @param {boolean|undefined} [val] - Flag to enable 'Fast Fade-in' or undefined.
-     * @return {boolean} 'Fast Fade-in' state.
-     */
-    enableFastFadein(val) {
-        if (val !== undefined) {
-            return this.set('fastFadein', val.toString(), false);
-        }
-
-        return toBoolean(this.get('fastFadein', false), true);
-    }
-
-    /**
      * Get or set 'Blurhash' state.
      * @param {boolean|undefined} [val] - Flag to enable 'Blurhash' or undefined.
      * @return {boolean} 'Blurhash' state.
@@ -859,8 +846,6 @@ export const enableThemeSongs =
     currentSettings.enableThemeSongs.bind(currentSettings);
 export const enableThemeVideos =
     currentSettings.enableThemeVideos.bind(currentSettings);
-export const enableFastFadein =
-    currentSettings.enableFastFadein.bind(currentSettings);
 export const enableBlurhash =
     currentSettings.enableBlurhash.bind(currentSettings);
 export const enableBackdrops =

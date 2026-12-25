@@ -35,7 +35,8 @@ const PROFILES: Readonly<
     remote: { root: ':where(.layout-tv)' },
     lowPower: { media: '(update: slow)' },
     reducedTransparency: { media: '(prefers-reduced-transparency: reduce)' },
-    reducedMotion: { media: '(prefers-reduced-motion: reduce)' }
+    // Their system says it, or they did: `themes/motionChoice.ts`.
+    reducedMotion: { root: ':where([data-rf-reduced-motion])' }
 };
 
 export const cssBlock = (

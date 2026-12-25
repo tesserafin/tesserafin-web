@@ -337,8 +337,6 @@
     "EnableNextVideoInfoOverlayHelp": "Video lõpus kuva teave järgmise video kohta praeguses esitusloendis.",
     "EnableNextVideoInfoOverlay": "Kuva taasesituse ajal järgmise video teave",
     "EnableHardwareEncoding": "Luba riistvaraline enkoodimine",
-    "EnableFasterAnimationsHelp": "Kasuta kiiremaid animatsioone ja üleminekuid.",
-    "EnableFasterAnimations": "Kiiremad animatsioonid",
     "EnableExternalVideoPlayersHelp": "Video taasesituse alustamisel kuvatakse välise pleieri menüü.",
     "EnableExternalVideoPlayers": "Välised videopleierid",
     "EnableDisplayMirroring": "Ekraani peegeldamine",

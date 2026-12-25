@@ -165,10 +165,6 @@ $height: max(44px, 2.5rem);
 
             inset: anchor(--rf-current top) anchor(--rf-current right) anchor(--rf-current bottom) anchor(--rf-current left);
             transition: inset var(--rf-motion-duration-normal) var(--rf-motion-easing-standard);
-
-            @media (prefers-reduced-motion: reduce) {
-                transition: none;
-            }
         }
 
         :where([data-rf-#{$group}-mark='dot']) [data-rf-slot='#{$box}']:has([data-rf-current])::before {
@@ -603,10 +599,6 @@ $places: ":is([data-rf-nav='header'], [data-rf-nav='side'], [data-rf-nav='dock']
 
     &:not(:hover, :focus-within) [data-rf-slot='nav-name'] {
         opacity: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
     }
 }
 

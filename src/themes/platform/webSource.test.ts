@@ -94,7 +94,7 @@ describe('compileWebSource: what a theme can do', () => {
 });
 
 describe('compileWebSource: motion always yields to reduced motion', () => {
-    it('moves animation and transition under prefers-reduced-motion and outside the app profile', () => {
+    it('keeps animation and transition from a page with less motion', () => {
         const css = compiled(
             '[data-rf-slot="media-card"] { color: red; transition: transform 500ms ease; animation: rise 1s both; }\n@keyframes rise { from { opacity: 0; animation-timing-function: ease-out; } to { opacity: 1; } }'
         );
@@ -102,7 +102,7 @@ describe('compileWebSource: motion always yields to reduced motion', () => {
             `${SCOPE} [data-rf-slot="media-card"] {\n    color: red;\n}`
         );
         expect(css).toContain(
-            `@media (prefers-reduced-motion: no-preference) {\n${SCOPE}:not([data-rf-reduced-motion]) [data-rf-slot="media-card"] {\n    transition: transform 500ms ease;\n    animation: rft-rise 1s both;\n}\n}`
+            `${SCOPE}:not([data-rf-reduced-motion]) [data-rf-slot="media-card"] {\n    transition: transform 500ms ease;\n    animation: rft-rise 1s both;\n}`
         );
         expect(css).toContain(
             '@keyframes rft-rise {\n    from {\n        opacity: 0;\n        animation-timing-function: ease-out;\n    }'

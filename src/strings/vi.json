@@ -681,8 +681,6 @@
     "LabelSelectFolderGroupsHelp": "Các thư mục không được chọn sẽ tự hiển thị trong chế độ xem của chính chúng.",
     "LabelSelectFolderGroups": "Tự động nhóm nội dung từ các thư mục sau vào các chế độ xem như 'Phim', 'Nhạc' và 'TV'",
     "LabelSeasonNumber": "Số phần",
-    "EnableFasterAnimationsHelp": "Sử dụng hoạt ảnh và chuyển tiếp nhanh hơn.",
-    "EnableFasterAnimations": "Hoạt ảnh nhanh hơn",
     "LabelScreensaver": "Màn hình chờ",
     "LabelRuntimeMinutes": "Thời lượng",
     "LabelRequireHttpsHelp": "Nếu chọn, máy chủ sẽ tự động chuyển hướng tất cả các yêu cầu qua HTTP sang HTTPS. Điều này không ảnh hưởng nếu máy chủ không nghe trên HTTPS.",

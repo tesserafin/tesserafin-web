@@ -161,8 +161,6 @@
     "EnableNextVideoInfoOverlayHelp": "একটি ভিডিওর শেষে, বর্তমান প্লেলিস্টে পরবর্তী ভিডিও সম্পর্কে তথ্য প্রদর্শন করুন৷",
     "EnableNextVideoInfoOverlay": "প্লেব্যাকের সময় পরবর্তী ভিডিওর তথ্য দেখান",
     "EnableHardwareEncoding": "হার্ডওয়্যার এনকোডিং চালু করুন",
-    "EnableFasterAnimationsHelp": "দ্রুত অ্যানিমেশন এবং ট্রানজিশন ব্যবহার করুন।",
-    "EnableFasterAnimations": "দ্রুত অ্যানিমেশন",
     "EnableExternalVideoPlayersHelp": "ভিডিও প্লেব্যাক শুরু করার সময় একটি বাহ্যিক প্লেয়ার মেনু দেখানো হবে।",
     "EnableExternalVideoPlayers": "বাহ্যিক ভিডিও প্লেয়ার",
     "EnableDisplayMirroring": "ডিস্প্লে মিররিং",

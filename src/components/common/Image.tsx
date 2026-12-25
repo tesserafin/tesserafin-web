@@ -32,9 +32,6 @@ const Image: FC<ImageProps> = ({ imgUrl, blurhash, containImage }) => {
         setIsLoadStarted(true);
     }, []);
 
-    const fadeinDuration = userSettings.enableFastFadein() ? '0.1s' : '0.5s';
-    const transitionDuration = isLoaded ? fadeinDuration : 'none';
-
     return (
         <div>
             {!isLoaded &&
@@ -60,7 +57,9 @@ const Image: FC<ImageProps> = ({ imgUrl, blurhash, containImage }) => {
                     ...imageStyle,
                     objectFit: containImage ? 'contain' : 'cover',
                     opacity: isLoaded ? 1 : 0,
-                    transition: transitionDuration
+                    transition: isLoaded
+                        ? 'opacity var(--rf-motion-duration-fast)'
+                        : 'none'
                 }}
                 onLoad={handleLoad}
                 beforeLoad={handleLoadStarted}

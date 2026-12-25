@@ -72,6 +72,9 @@ test('reduced motion stops every theme', async ({ page }) => {
     for (const [name, { durations }] of Object.entries(await looks(page)))
         expect(durations, name).not.toContain('0ms');
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('html')).toHaveAttribute(
+        'data-rf-reduced-motion'
+    );
     for (const [name, { durations }] of Object.entries(await looks(page)))
         expect(durations, name).toEqual(['0ms', '0ms', '0ms']);
 });
