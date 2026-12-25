@@ -713,6 +713,11 @@ export const VOCABULARY = group('Presentation', {
                 large: 'Large',
                 huge: 'Very large'
             }),
+            page: choice('That of a page is', {
+                near: 'A little larger than the others',
+                large: 'Much larger',
+                poster: 'As large as on a poster'
+            }),
             align: choice('Those of sections stand', {
                 start: 'At the start',
                 center: 'In the middle'

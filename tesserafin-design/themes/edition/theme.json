@@ -171,6 +171,7 @@
         },
         "title": {
             "size": "large",
+            "page": "poster",
             "mark": "over",
             "spacing": "loose"
         }
