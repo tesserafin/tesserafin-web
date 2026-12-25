@@ -57,5 +57,7 @@ export type {
 export { Surface } from './components/Surface/Surface';
 export type { TabItem, TabsProps } from './components/Tabs/Tabs';
 export { Tabs } from './components/Tabs/Tabs';
+export type { TabPanelProps } from './components/Tabs/TabPanel';
+export { TabPanel } from './components/Tabs/TabPanel';
 export type { TitleProps } from './components/Title/Title';
 export { Title } from './components/Title/Title';

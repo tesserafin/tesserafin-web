@@ -69,7 +69,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     avatar: { shape: 'pill' },
     progress: { ends: 'round', fill: 'solid', head: 'none' },
-    motion: { page: 'slide', artwork: 'carry', theme: 'fade' },
+    motion: { page: 'slide', part: 'slide', artwork: 'carry', theme: 'fade' },
     loading: { style: 'ring' },
     mediaCard: {
         shape: 'rectangle',

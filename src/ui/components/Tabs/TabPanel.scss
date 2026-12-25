@@ -1,0 +1,65 @@
+/*
+ * From one part of a page to the next. A theme chooses with `presentation.motion.part`, or sets:
+ *
+ *   --rf-part-in            where it comes from (`transform`)
+ *   --rf-part-in-opacity    through what
+ *   --rf-part-in-clip       what is seen of it at first (`clip-path`), and `-clip-to` at last
+ *   --rf-part-in-duration, -easing
+ *
+ * `--rf-part-way` is 1 when its tab is further along the line, -1 when it is before.
+ */
+[data-rf-slot='tab-panel'][data-rf-way] {
+    --rf-part-way: 1;
+
+    &[data-rf-way='-1'] {
+        --rf-part-way: -1;
+    }
+
+    &:dir(rtl) {
+        --rf-part-way: -1;
+
+        &[data-rf-way='-1'] {
+            --rf-part-way: 1;
+        }
+    }
+}
+
+:where([data-rf-motion-part='slide']) [data-rf-way] {
+    --rf-part-in: translateX(calc(var(--rf-part-way) * 2.5rem));
+}
+
+:where([data-rf-motion-part='rise']) [data-rf-way] {
+    --rf-part-in: translateY(1.75rem);
+}
+
+:where([data-rf-motion-part='pop']) [data-rf-way] {
+    --rf-part-in: scale(0.94) rotate(calc(var(--rf-part-way) * 0.8deg));
+    --rf-part-in-easing: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+/* Unrolled from the side its tab is on. */
+:where([data-rf-motion-part='wipe']) [data-rf-way] {
+    --rf-part-in-opacity: 1;
+    --rf-part-in-clip: inset(0 calc(min(1, 1 - var(--rf-part-way)) * 100%) 0 calc(min(1, 1 + var(--rf-part-way)) * 100%));
+    --rf-part-in-clip-to: inset(0);
+    --rf-part-in-duration: calc(var(--rf-motion-duration-normal) * 1.5);
+    --rf-part-in-easing: var(--rf-motion-easing-standard);
+}
+
+:root:not([data-rf-motion-part='none'], [data-rf-reduced-motion]) [data-rf-slot='tab-panel'][data-rf-way] {
+    // `backwards` only, as for a page: at rest, nothing of it is left.
+    animation: rf-part-arrive var(--rf-part-in-duration, var(--rf-motion-duration-normal)) var(--rf-part-in-easing, var(--rf-motion-easing-decelerate)) backwards;
+    transform-origin: 50% 40vh;
+}
+
+@keyframes rf-part-arrive {
+    from {
+        opacity: var(--rf-part-in-opacity, 0);
+        transform: var(--rf-part-in, none);
+        clip-path: var(--rf-part-in-clip, none);
+    }
+
+    to {
+        clip-path: var(--rf-part-in-clip-to, none);
+    }
+}

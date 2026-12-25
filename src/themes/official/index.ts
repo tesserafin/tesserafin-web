@@ -60,6 +60,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "motion": {
                 "page": "slide",
+                "part": "slide",
                 "theme": "fade"
             },
             "loading": {
@@ -223,6 +224,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "motion": {
                 "page": "turn",
+                "part": "wipe",
                 "artwork": "still",
                 "theme": "sweep"
             },
@@ -428,6 +430,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "motion": {
                 "page": "dip",
+                "part": "fade",
                 "theme": "curtain"
             },
             "loading": {
@@ -635,6 +638,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "motion": {
                 "page": "toss",
+                "part": "pop",
                 "theme": "shutter"
             },
             "loading": {
@@ -842,6 +846,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "motion": {
                 "page": "zoom",
+                "part": "rise",
                 "theme": "iris"
             },
             "loading": {
