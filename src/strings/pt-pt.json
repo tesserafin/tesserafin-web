@@ -1037,8 +1037,6 @@
     "LabelRepositoryUrl": "URL do Repositório",
     "HeaderNewRepository": "Novo repositório",
     "MessageNoRepositories": "Sem repositórios.",
-    "EnableFasterAnimationsHelp": "Utilizar animações e transições mais rápidas.",
-    "EnableFasterAnimations": "Animações rápidas",
     "LabelRequireHttpsHelp": "Se selecionado, o servidor irá automaticamente redirecionar todos os pedidos em HTTP para HTTPS. Isto não surte efeito caso o servidor não esteja configurado em HTTPS.",
     "LabelRequireHttps": "Exigir HTTPS",
     "LabelStable": "Estável",

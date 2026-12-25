@@ -93,10 +93,6 @@
 
     box-sizing: border-box;
     animation: var(--_enter, var(--rf-overlay-enter, rf-overlay-grow)) var(--rf-motion-duration-normal) var(--rf-motion-easing-decelerate) both;
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
 }
 
 /* It leaves faster than it came. */

@@ -190,9 +190,7 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    :root[data-rf-navigation] .rf-page,
-    ::view-transition-old(.rf-page) {
-        animation: none;
-    }
+:root[data-rf-reduced-motion][data-rf-navigation] .rf-page,
+:root[data-rf-reduced-motion]::view-transition-old(.rf-page) {
+    animation: none;
 }

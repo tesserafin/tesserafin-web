@@ -13,6 +13,7 @@ import type { DisplaySettingsValues } from '../types/displaySettingsValues';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import events from 'utils/events';
 import { ServerConnections } from 'lib/serverConnections';
+import { chooseMotion, motionChoice } from 'themes/motionChoice';
 
 interface UseDisplaySettingsParams {
     userId?: string | null;
@@ -108,7 +109,6 @@ async function loadDisplaySettings({
         displayMissingEpisodes:
             user?.Configuration?.DisplayMissingEpisodes ?? false,
         enableBlurHash: Boolean(settings.enableBlurhash()),
-        enableFasterAnimation: Boolean(settings.enableFastFadein()),
         enableItemDetailsBanner: Boolean(settings.detailsBanner()),
         enableLibraryBackdrops: Boolean(settings.enableBackdrops()),
         enableLibraryThemeSongs: Boolean(settings.enableThemeSongs()),
@@ -121,6 +121,7 @@ async function loadDisplaySettings({
         layout: layoutManager.getSavedLayout() || 'auto',
         libraryPageSize: settings.libraryPageSize(),
         maxDaysForNextUp: settings.maxDaysForNextUp(),
+        motion: motionChoice(),
         screensaver: settings.screensaver() || 'none',
         screensaverTime: settings.screensaverTime(),
         backdropScreensaverInterval: settings.backdropScreensaverInterval(),
@@ -164,7 +165,6 @@ async function saveDisplaySettings({
     );
     userSettings.disableCustomCss(newDisplaySettings.disableCustomCss);
     userSettings.enableBlurhash(newDisplaySettings.enableBlurHash);
-    userSettings.enableFastFadein(newDisplaySettings.enableFasterAnimation);
     userSettings.detailsBanner(newDisplaySettings.enableItemDetailsBanner);
     userSettings.enableBackdrops(newDisplaySettings.enableLibraryBackdrops);
     userSettings.enableThemeSongs(newDisplaySettings.enableLibraryThemeSongs);
@@ -191,6 +191,7 @@ async function saveDisplaySettings({
     );
 
     layoutManager.setLayout(normalizeValue(newDisplaySettings.layout));
+    chooseMotion(newDisplaySettings.motion);
 
     if (user.Id && user.Configuration) {
         user.Configuration.DisplayMissingEpisodes =

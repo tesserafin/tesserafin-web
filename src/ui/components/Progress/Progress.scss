@@ -136,7 +136,7 @@
     --rf-progress-shadow: 0 0 0.6em color-mix(in srgb, var(--_tone) 75%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
+:where([data-rf-reduced-motion]) {
     [data-rf-slot='progress'][data-rf-busy]::before {
         width: 100%;
         animation: rf-progress-wait 2s ease-in-out infinite;

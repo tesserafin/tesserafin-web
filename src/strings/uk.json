@@ -327,8 +327,6 @@
     "EnablePhotosHelp": "Зображення будуть виявлені та відображені разом з іншими медіафайлами.",
     "EnableNextVideoInfoOverlayHelp": "Наприкінці відео відображати інформацію про наступне відео в поточному плейлисті.",
     "EnableNextVideoInfoOverlay": "Відображати інформацію про наступне відео під час відтворення",
-    "EnableFasterAnimationsHelp": "Використовувати швидші анімації та переходи.",
-    "EnableFasterAnimations": "Прискорена анімація",
     "EnableExternalVideoPlayersHelp": "Меню зовнішнього плеєра буде показано під час запуску відтворення відео.",
     "LabelCollection": "Колекція",
     "LabelChannels": "Канали",

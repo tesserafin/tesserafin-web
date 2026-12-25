@@ -45,11 +45,6 @@
     filter: blur(var(--rf-blur-lg, 28px)) saturate(var(--rf-effect-ambient-saturation, 1));
     transform: scale(1.1);
     animation: rf-ambient-in calc(var(--rf-motion-duration-slow, 400ms) * 2) ease-in-out backwards;
-
-    @media (prefers-reduced-motion: reduce) {
-        // Not `none`: the end of the fade is what drops the previous picture.
-        animation-duration: 1ms;
-    }
 }
 
 /* The next page names its artwork once it knows it: the wait spares a fade to nothing in between. */

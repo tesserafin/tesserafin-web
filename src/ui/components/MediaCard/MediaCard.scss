@@ -41,17 +41,6 @@ button.rf-media-card:hover {
     transform: scale(1.02);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .rf-media-card {
-        transition: none;
-    }
-
-    a.rf-media-card:hover,
-    button.rf-media-card:hover {
-        transform: none;
-    }
-}
-
 .rf-media-card__image-wrap {
     position: relative;
     display: block;
@@ -271,7 +260,13 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+[data-rf-reduced-motion] {
+    .rf-media-card {
+        transition: none;
+    }
+
+    a.rf-media-card:hover,
+    button.rf-media-card:hover,
     .rf-media-card--composite:hover {
         transform: none;
     }

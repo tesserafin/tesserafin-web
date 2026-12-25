@@ -1,4 +1,5 @@
 import type { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
+import type { MotionChoice } from 'themes/motionChoice';
 
 export interface DisplaySettingsValues {
     contentPackBrowsingPreference: ContentPackBrowsingPreference;
@@ -8,7 +9,6 @@ export interface DisplaySettingsValues {
     disableCustomCss: boolean;
     displayMissingEpisodes: boolean;
     enableBlurHash: boolean;
-    enableFasterAnimation: boolean;
     enableItemDetailsBanner: boolean;
     enableLibraryBackdrops: boolean;
     enableLibraryThemeSongs: boolean;
@@ -19,6 +19,7 @@ export interface DisplaySettingsValues {
     layout: string;
     libraryPageSize: number;
     maxDaysForNextUp: number;
+    motion: MotionChoice;
     screensaver: string;
     screensaverTime: number;
     backdropScreensaverInterval: number;

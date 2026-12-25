@@ -1094,8 +1094,6 @@
     "ShowLess": "Arată mai puțin",
     "ButtonCast": "Proiectează pe dispozitiv",
     "MessageNoGenresAvailable": "Permiteți unor furnizori de metadate să tragă genul media de pe internet.",
-    "EnableFasterAnimationsHelp": "Utilizați animații și tranziții mai rapide.",
-    "EnableFasterAnimations": "Animații mai rapide",
     "EnableDecodingColorDepth10Vp9": "Activați decodarea hardware pe 10 biți pentru VP9",
     "EnableDecodingColorDepth10Hevc": "Activați decodarea hardware pe 10 biți pentru HEVC",
     "LabelRepositoryName": "Nume Repertoriu",

@@ -339,19 +339,28 @@ export function DisplayPreferences({
             </FormControl>
 
             <FormControl fullWidth>
-                <FormControlLabel
-                    aria-describedby='display-settings-faster-animations-description'
-                    control={
-                        <Checkbox
-                            checked={values.enableFasterAnimation}
-                            onChange={onChange}
-                        />
-                    }
-                    label={globalize.translate('EnableFasterAnimations')}
-                    name='enableFasterAnimation'
-                />
-                <FormHelperText id='display-settings-faster-animations-description'>
-                    {globalize.translate('EnableFasterAnimationsHelp')}
+                <InputLabel id='display-settings-motion-label'>
+                    {globalize.translate('LabelMotion')}
+                </InputLabel>
+                <Select
+                    aria-describedby='display-settings-motion-description'
+                    inputProps={{ name: 'motion' }}
+                    labelId='display-settings-motion-label'
+                    onChange={onChange}
+                    value={values.motion}
+                >
+                    <MenuItem value='system'>
+                        {globalize.translate('MotionSystem')}
+                    </MenuItem>
+                    <MenuItem value='less'>
+                        {globalize.translate('MotionLess')}
+                    </MenuItem>
+                    <MenuItem value='full'>
+                        {globalize.translate('MotionFull')}
+                    </MenuItem>
+                </Select>
+                <FormHelperText id='display-settings-motion-description'>
+                    {globalize.translate('MotionHelp')}
                 </FormHelperText>
             </FormControl>
 

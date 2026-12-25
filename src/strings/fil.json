@@ -1066,8 +1066,6 @@
     "EnablePhotos": "Ipakita ang mga larawan",
     "EnableNextVideoInfoOverlayHelp": "Sa dulo ng isang video, ipakita ang impormasyon tungkol sa susunod na video na lalabas sa kasalukuyang playlist.",
     "EnableNextVideoInfoOverlay": "Ipakita ang susunod na impormasyon ng video habang nagpe-playback",
-    "EnableFasterAnimationsHelp": "Gumamit ng mas mabilis na mga animation at transition.",
-    "EnableFasterAnimations": "Mas mabilis na mga animation",
     "EnableExternalVideoPlayersHelp": "Lalabas ang external player menu kapag sinisimulan ang pag-playback ng video.",
     "EnableExternalVideoPlayers": "Mga external na video player",
     "EnableDisplayMirroring": "Pagsasalamin ng Display",

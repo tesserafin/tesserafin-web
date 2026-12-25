@@ -3,6 +3,7 @@
  * goes back to its card. Both carry one `view-transition-name`, given just before the browser takes
  * its pictures, since an item may have several cards on a page. Drawn by `pageTransition.scss`.
  */
+import { isMotionReduced } from 'themes/motionChoice';
 import type { Location } from 'react-router-dom';
 
 const NAME = 'rf-artwork';
@@ -59,7 +60,7 @@ function artwork(id: string): HTMLElement | undefined {
 
 const isStill = () =>
     document.documentElement.dataset.rfMotionArtwork !== 'carry' ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    isMotionReduced();
 
 /** The page still shows `from`. */
 export function takeArtwork(from: Address, to: Address): void {

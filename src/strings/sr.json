@@ -374,8 +374,6 @@
     "EnableNextVideoInfoOverlayHelp": "На крају видео записа прикажите информације о следећем видео снимку који се појављује на тренутној листи за репродукцију.",
     "EnableNextVideoInfoOverlay": "Прикажи информације о следећем видео снимку током репродукције",
     "EnableHardwareEncoding": "Омогући хардверско кодирање",
-    "EnableFasterAnimationsHelp": "Користите брже анимације и прелазе.",
-    "EnableFasterAnimations": "Брже анимације",
     "EnableExternalVideoPlayersHelp": "При покретању видео репродукције биће приказан мени спољног уређаја.",
     "EnableExternalVideoPlayers": "Спољни видео плејери",
     "EnableDisplayMirroring": "Дељење екрана",

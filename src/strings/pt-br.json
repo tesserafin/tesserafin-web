@@ -1094,8 +1094,6 @@
     "ShowLess": "Mostrar menos",
     "ButtonCast": "Transmitir para o dispositivo",
     "MessageNoGenresAvailable": "Habilitar alguns provedores de metadados a baixar gêneros da internet.",
-    "EnableFasterAnimationsHelp": "Usar animações e transições mais rápidas.",
-    "EnableFasterAnimations": "Animações mais rápidas",
     "EnableDecodingColorDepth10Vp9": "Habilitar decodificação de hardware de 10-bits para VP9",
     "EnableDecodingColorDepth10Hevc": "Habilitar decodificação de hardware de 10-bits para HEVC",
     "TabRepositories": "Repositórios",

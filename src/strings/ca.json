@@ -650,8 +650,6 @@
     "ErrorAddingListingsToSchedulesDirect": "S'ha produït un error en afegir la programació al vostre compte de Schedules Direct. Schedules Direct només permet un nombre limitat de programacions per compte. És possible que hàgiu d’iniciar sessió al lloc web de Schedules Direct i eliminar altres llistats del vostre compte abans de continuar.",
     "EnableThemeVideosHelp": "Reprodueix vídeos temàtics en segon pla mentre es navega per la mediateca.",
     "EnableStreamLoopingHelp": "Activeu aquesta opció si les transmissions en directe només contenen uns segons de dades i cal sol·licitar-les contínuament. Habilitar-ho quan no sigui necessari pot causar problemes.",
-    "EnableFasterAnimationsHelp": "Utilitzeu animacions i transicions més ràpides.",
-    "EnableFasterAnimations": "Animacions més ràpides",
     "EnableDetailsBannerHelp": "Mostra una pancarta al cim de la pàgina de detalls de l'element.",
     "EnableDetailsBanner": "Pancarta de detalls",
     "EnableColorCodedBackgrounds": "Fons codificats per colors",

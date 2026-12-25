@@ -1064,8 +1064,6 @@
     "LabelRepositoryUrl": "저장소 URL",
     "HeaderNewRepository": "새 저장소",
     "MessageNoRepositories": "저장소가 없습니다.",
-    "EnableFasterAnimationsHelp": "더 빠른 애니메이션 및 전환 사용.",
-    "EnableFasterAnimations": "더 빠른 애니메이션",
     "LabelRequireHttpsHelp": "선택하면 서버가 HTTP를 통한 모든 요청을 HTTPS로 자동 리디렉션합니다. 서버가 HTTPS에서 수신하지 않는 경우에는 효과가 없습니다.",
     "LabelRequireHttps": "HTTPS가 필요합니다",
     "LabelQuickConnectCode": "퀵 커넥트 코드",

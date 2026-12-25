@@ -126,7 +126,7 @@ them, and they are right from the first paint. From the weakest to the strongest
 | `remote` | the television layout (`.layout-tv`) |
 | `lowPower` | `(update: slow)` |
 | `reducedTransparency` | `(prefers-reduced-transparency: reduce)` |
-| `reducedMotion` | `(prefers-reduced-motion: reduce)` |
+| `reducedMotion` | `[data-rf-reduced-motion]`: the system asks for it, or the person did in the settings (`themes/motionChoice.ts`) |
 
 A theme does not have to provide for the last two, and cannot get in their way. With reduced motion
 every duration is zero, with reduced transparency nothing is blurred: `src/ui/tokens/derived.css` says

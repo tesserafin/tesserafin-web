@@ -895,8 +895,6 @@
     "EveryXHours": "Ik pēc {0} stundām",
     "EveryHour": "Katru stundu",
     "EnableTonemapping": "Iespējot toņu kartēšanu",
-    "EnableFasterAnimationsHelp": "Lietot ātrākas animācijas un pārejas.",
-    "EnableFasterAnimations": "Ātrākas animācijas",
     "EnableBlurHashHelp": "Attēli, kuri joprojām tiek ielādēti, tiks parādīti ar unikālu vietturi.",
     "EnableBlurHash": "Iespējot aizmiglotus vietturus attēliem",
     "DeleteDevicesConfirmation": "Vai tiešām vēlaties izdzēst visas ierīces? Visas pārējās sesijas tiks atvienotas. Ierīces parādīsies atkārtoti nākamajā reizē, kad lietotājs pieteiksies.",

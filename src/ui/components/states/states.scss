@@ -30,7 +30,7 @@
         var(--rf-motion-easing-standard, ease) infinite alternate;
 }
 
-@media (prefers-reduced-motion: reduce) {
+:where([data-rf-reduced-motion]) {
     .rf-loading-state__skeleton {
         animation: none;
     }

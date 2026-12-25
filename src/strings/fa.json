@@ -1152,8 +1152,6 @@
     "Framerate": "نرخ فریم",
     "EnableTonemapping": "نگاشت آهنگ را فعال کنید",
     "EnableQuickConnect": "اتصال سریع را در این سرور فعال کنید",
-    "EnableFasterAnimationsHelp": "از انیمیشن ها و انتقال های سریعتر استفاده کنید.",
-    "EnableFasterAnimations": "انیمیشن های سریع تر",
     "EnableDecodingColorDepth10Vp9": "رمزگشایی سخت افزاری 10 بیتی را برای VP9 فعال کنید",
     "EnableDecodingColorDepth10Hevc": "رمزگشایی سخت افزاری 10 بیتی را برای HEVC فعال کنید",
     "EnableAutoCast": "تنظیم به عنوان پیش‌فرض",

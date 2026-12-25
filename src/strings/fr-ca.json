@@ -309,8 +309,6 @@
     "EnableNextVideoInfoOverlayHelp": "À la fin d'une vidéo, afficher les informations sur la vidéo suivante dans la liste de lecture.",
     "EnableNextVideoInfoOverlay": "Voir les informations de la vidéo suivante pendant la lecture",
     "EnableHardwareEncoding": "Activer l'encodage matériel",
-    "EnableFasterAnimationsHelp": "Utiliser des animations et des transitions plus rapides.",
-    "EnableFasterAnimations": "Animations plus rapides",
     "EnableExternalVideoPlayersHelp": "Une liste des lecteurs externes sera affichée au lancement de la lecture d'une vidéo.",
     "EnableDecodingColorDepth10Vp9": "Activer le décodage hardware 10-bit pour VP9",
     "EnableDecodingColorDepth10Hevc": "Activer le décodage hardware 10-bit pour HEVC",

@@ -855,8 +855,6 @@
     "EveryXHours": "كل {0} ساعات",
     "EveryHour": "كل ساعة",
     "EnableTonemapping": "تفعيل تحويل النطاق اللوني (Tone mapping)",
-    "EnableFasterAnimationsHelp": "استخدم حركات وانتقالات أسرع.",
-    "EnableFasterAnimations": "حركات أسرع",
     "EnableBlurHashHelp": "ستُعرض الصور التي لا تزال قيد التحميل باستخدام عنصر نائب مميز.",
     "EnableBlurHash": "تفعيل العناصر النائبة الضبابية للصور",
     "DeleteDevicesConfirmation": "هل أنت متأكد من حذف كل الأجهزة؟ سيتم تسجيل خروج كل الجلسات الأخرى. ستظهر الأجهزة مجددًا في المرة التالية التي يسجّل فيها المستخدم الدخول.",

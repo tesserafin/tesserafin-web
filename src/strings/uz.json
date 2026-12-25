@@ -411,8 +411,6 @@
     "EnableNextVideoInfoOverlayHelp": "Videoning oxirida joriy pleylistdagi keyingi video haqidagi ma'lumotlarni ko'rsating.",
     "EnableNextVideoInfoOverlay": "Ijro paytida keyingi video tafsilotlarini ko'rsatish",
     "EnableHardwareEncoding": "Uskunani kodlashni yoqish",
-    "EnableFasterAnimationsHelp": "Tezlashtirilgan animatsiya va o'tishlardan foydalanish.",
-    "EnableFasterAnimations": "Tezlashtirilgan animatsiya",
     "EnableExternalVideoPlayersHelp": "Videoni ijro etishni boshlaganingizda tashqi pleyer menyusi ko'rsatiladi.",
     "EnableExternalVideoPlayers": "Tashqi video pleerlar",
     "EnableDisplayMirroring": "Displeyni takrorlash",

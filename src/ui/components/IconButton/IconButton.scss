@@ -103,9 +103,7 @@
     scale: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    [data-rf-slot='icon-button'] {
-        translate: none !important;
-        scale: none !important;
-    }
+[data-rf-reduced-motion] [data-rf-slot='icon-button'] {
+    translate: none !important;
+    scale: none !important;
 }

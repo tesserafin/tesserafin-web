@@ -1124,8 +1124,6 @@
     "HeaderAddUser": "Tilføj bruger",
     "HeaderAddUpdateSubtitle": "Tilføj/opdatér undertekster",
     "EnableQuickConnect": "Aktivér Lyn-forbind på denne server",
-    "EnableFasterAnimationsHelp": "Brug hurtigere animationer og overgange.",
-    "EnableFasterAnimations": "Hurtigere animationer",
     "DisablePlugin": "Deaktivér",
     "EnablePlugin": "Aktivér",
     "DirectPlayHelp": "Kildefilen er kompatibel med denne klient og modtages uden brug af omkodning.",
