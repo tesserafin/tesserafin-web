@@ -552,7 +552,8 @@ export const VOCABULARY = group('Presentation', {
             imageAspect: choice('Artwork', ASPECT),
             titlePlacement: choice('Title', {
                 below: 'Below',
-                overlay: 'Over the artwork'
+                overlay: 'Over the artwork',
+                wide: 'Over a wide picture, below a poster, which names itself'
             }),
             titleLines: choice(
                 'Title length',

@@ -63,6 +63,28 @@ describe('MediaCard', () => {
         );
     });
 
+    it.each([
+        ['poster', 'below'],
+        ['backdrop', 'overlay']
+    ] as const)(
+        'writes the title of a %s %s when a theme says "wide"',
+        (imageAspect, placement) => {
+            act(() => {
+                root.render(
+                    <PresentationProvider
+                        theme={officialTheme('official.cinema')}
+                    >
+                        <MediaCard title='Dune' imageAspect={imageAspect} />
+                    </PresentationProvider>
+                );
+            });
+            expect(
+                container.querySelector<HTMLElement>('.rf-media-card')?.dataset
+                    .rfTitlePlacement
+            ).toBe(placement);
+        }
+    );
+
     it('renders the subtitle when provided', () => {
         act(() => {
             root.render(
