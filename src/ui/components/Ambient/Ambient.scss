@@ -52,6 +52,11 @@
     animation: rf-ambient-in calc(var(--rf-motion-duration-slow, 400ms) * 2) ease-in-out backwards;
 }
 
+/* Under a light page a dark picture is a stain: it keeps its colours, and loses its shadows. */
+[data-rf-mode='light'] .rf-ambient:not(.rf-ambient--none) {
+    filter: blur(var(--rf-blur-lg, 28px)) contrast(0.5) brightness(1.5) saturate(calc(var(--rf-effect-ambient-saturation, 1) * 1.8));
+}
+
 /* The next page names its artwork once it knows it: the wait spares a fade to nothing in between. */
 .rf-ambient--none {
     background: var(--rf-color-background, #050e22);
