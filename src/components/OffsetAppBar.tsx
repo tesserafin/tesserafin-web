@@ -143,6 +143,15 @@ const OffsetAppBar: FC<PropsWithChildren<OffsetAppBarProps>> = ({
         return () => shell.removeEventListener('scroll', onScroll, true);
     }, [pageKey, height, themed]);
 
+    // What is said at the top of the window is said under the bar.
+    useLayoutEffect(() => {
+        const root = document.documentElement;
+        root.style.setProperty('--rf-header-bottom', `${height}px`);
+        return () => {
+            root.style.removeProperty('--rf-header-bottom');
+        };
+    }, [height]);
+
     /*
      * The footprint is the measured bottom edge of the outermost fixed element: the main row, any
      * row the toolbar wrapped onto, the library toolbar and a floating bar's inset — kept current by

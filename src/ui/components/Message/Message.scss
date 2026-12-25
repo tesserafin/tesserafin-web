@@ -65,6 +65,6 @@
     }
 
     :where([data-rf-message-place='top']) & {
-        inset-block: max(1rem, env(safe-area-inset-top)) auto;
+        inset-block: calc(var(--rf-header-bottom, env(safe-area-inset-top)) + 1rem) auto;
     }
 }
