@@ -57,6 +57,21 @@ describe('tokenCss', () => {
         ]);
     });
 
+    it('draws any theme for a screen across the room, and lets it have the last word', () => {
+        const far = css({ remote: { spacing: { md: '20px' } } })
+            .split(`:where(.layout-tv)${THEME} {`)
+            .slice(1);
+        expect(far).toHaveLength(2);
+        expect(far[0]).toContain(
+            `--rf-typography-font-size-xs: max(${tokens.typography.fontSize.xs}, 0.85rem);`
+        );
+        expect(far[0]).toContain('--rf-size-grid-item-min-width: 8.889rem;');
+        expect(far[0]).toContain('--rf-spacing-md: 0.889rem;');
+        // Round is not a length.
+        expect(far[0]).not.toContain('--rf-shape-radius-full');
+        expect(far[1]).toContain('--rf-spacing-md: 20px;');
+    });
+
     it('puts what a person asked for after what suits their screen', () => {
         const text = css({
             reducedMotion: { density: 'spacious' },

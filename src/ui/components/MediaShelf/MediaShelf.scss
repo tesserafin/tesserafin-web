@@ -184,7 +184,7 @@
 }
 
 .rf-media-shelf[data-rf-shelf-layout='list'] > .rf-media-shelf__scroller {
-    grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
 
     > .rf-media-card {
         flex-direction: row;

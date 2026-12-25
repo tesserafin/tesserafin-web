@@ -18,11 +18,6 @@
                 "lg": "14px"
             },
             "density": "spacious",
-            "spacing": {
-                "md": "20px",
-                "lg": "32px",
-                "xl": "44px"
-            },
             "typography": {
                 "fontSize": {
                     "md": "1.125rem",
