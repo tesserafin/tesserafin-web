@@ -15,6 +15,7 @@ import {
     LoadingState,
     MediaCard,
     MediaShelf,
+    TabPanel,
     Tabs,
     usePresentation
 } from 'ui';
@@ -246,88 +247,99 @@ const SearchResults: FC<SearchResultsProps> = ({
                     onSelectAll={selection.selectAll}
                 />
             )}
-            <div
-                ref={element}
-                id={RESULTS}
-                className='rf-search__results'
-                {...(hasKinds && {
-                    role: 'tabpanel',
-                    'aria-labelledby': tabId(chosen?.title)
-                })}
-                aria-busy={isPlaceholderData}
-                onClickCapture={(event) => {
-                    // The click that ends a long press must not also open the card.
-                    const swallow = swallowClick.current;
-                    swallowClick.current = null;
-                    if (
-                        swallow &&
-                        Date.now() < swallow.until &&
-                        locateCard(event.target, data)?.item.Id === swallow.id
-                    ) {
-                        event.preventDefault();
-                        event.stopPropagation();
+            <div ref={element}>
+                <TabPanel
+                    tab={tabId(chosen?.title)}
+                    index={kinds.indexOf(chosen?.title)}
+                    id={RESULTS}
+                    className='rf-search__results'
+                    role={hasKinds ? 'tabpanel' : 'group'}
+                    aria-labelledby={
+                        hasKinds ? tabId(chosen?.title) : undefined
                     }
-                }}
-            >
-                {shown.map((section) => {
-                    const { items, title } = section;
-                    const options = {
-                        showTitle: true,
-                        ...section.cardOptions
-                    };
-                    const aspect = getRowImageAspect(items, options);
-                    return (
-                        <MediaShelf
-                            key={title}
-                            id={shelfId(section)}
-                            title={globalize.translate(title)}
-                            density={density}
-                            // Alone, there is room for all of it.
-                            layout={shown.length > 1 ? 'row' : 'grid'}
-                        >
-                            {items.map((item, index) => (
-                                <MediaCard
-                                    key={item.Id}
-                                    {...toSearchCardProps(
-                                        item,
-                                        options,
-                                        aspect,
-                                        imageUrl,
-                                        undefined,
-                                        layoutManager.tv
-                                    )}
-                                    titleLines={2}
-                                    actions={getActions(items, index, options)}
-                                    selection={
-                                        selected && item.Id
-                                            ? {
-                                                  selected: selected.includes(
-                                                      item.Id
-                                                  ),
-                                                  onToggle: () =>
-                                                      selection.toggle(item.Id!)
-                                              }
-                                            : undefined
-                                    }
-                                    onContextMenu={(event) => {
-                                        // Touch: a long press selects, as before (Safari never
-                                        // sends this, and has the pointer timer instead).
-                                        if (
-                                            browser.touch &&
-                                            canSelect &&
-                                            item.Id
-                                        ) {
-                                            event.preventDefault();
-                                            startSelection(item.Id);
-                                            return;
+                    aria-busy={isPlaceholderData}
+                    onClickCapture={(event) => {
+                        // The click that ends a long press must not also open the card.
+                        const swallow = swallowClick.current;
+                        swallowClick.current = null;
+                        if (
+                            swallow &&
+                            Date.now() < swallow.until &&
+                            locateCard(event.target, data)?.item.Id ===
+                                swallow.id
+                        ) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                    }}
+                >
+                    {shown.map((section) => {
+                        const { items, title } = section;
+                        const options = {
+                            showTitle: true,
+                            ...section.cardOptions
+                        };
+                        const aspect = getRowImageAspect(items, options);
+                        return (
+                            <MediaShelf
+                                key={title}
+                                id={shelfId(section)}
+                                title={globalize.translate(title)}
+                                density={density}
+                                // Alone, there is room for all of it.
+                                layout={shown.length > 1 ? 'row' : 'grid'}
+                            >
+                                {items.map((item, index) => (
+                                    <MediaCard
+                                        key={item.Id}
+                                        {...toSearchCardProps(
+                                            item,
+                                            options,
+                                            aspect,
+                                            imageUrl,
+                                            undefined,
+                                            layoutManager.tv
+                                        )}
+                                        titleLines={2}
+                                        actions={getActions(
+                                            items,
+                                            index,
+                                            options
+                                        )}
+                                        selection={
+                                            selected && item.Id
+                                                ? {
+                                                      selected:
+                                                          selected.includes(
+                                                              item.Id
+                                                          ),
+                                                      onToggle: () =>
+                                                          selection.toggle(
+                                                              item.Id!
+                                                          )
+                                                  }
+                                                : undefined
                                         }
-                                        onContextMenu(items, index, event);
-                                    }}
-                                />
-                            ))}
-                        </MediaShelf>
-                    );
-                })}
+                                        onContextMenu={(event) => {
+                                            // Touch: a long press selects, as before (Safari never
+                                            // sends this, and has the pointer timer instead).
+                                            if (
+                                                browser.touch &&
+                                                canSelect &&
+                                                item.Id
+                                            ) {
+                                                event.preventDefault();
+                                                startSelection(item.Id);
+                                                return;
+                                            }
+                                            onContextMenu(items, index, event);
+                                        }}
+                                    />
+                                ))}
+                            </MediaShelf>
+                        );
+                    })}
+                </TabPanel>
             </div>
         </>
     );

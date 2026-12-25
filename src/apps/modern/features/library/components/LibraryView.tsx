@@ -18,6 +18,7 @@ import {
     ErrorState,
     LoadingState,
     type TabItem,
+    TabPanel,
     Tabs,
     Title,
     usePresentation
@@ -165,6 +166,7 @@ const LibraryView: FC = () => {
         () =>
             LIBRARY_DESTINATIONS.map((value) => ({
                 id: `library-destination-${value}`,
+                panelId: 'library-part',
                 label: globalize.translate(DESTINATION_LABEL_KEY[value])
             })),
         []
@@ -328,48 +330,56 @@ const LibraryView: FC = () => {
                     </div>
                 </div>
 
-                {destination === 'browse' && (
-                    <BrowseDestination
-                        libraryId={libraryId}
-                        libraryName={libraryName}
-                        collectionType={collectionType}
-                        primaryItemType={primaryItemType}
-                        density={density}
-                        apiClient={client}
-                        recipe={recipe}
-                        viewControls={viewControls}
-                    />
-                )}
-                {/*
-                 * Genres takes no recipe on purpose. Its cards are AGGREGATES — a genre name, no
-                 * artwork — so `cardAspect` has nothing to shape, and `layout` composes an item
-                 * list this destination does not have.
-                 */}
-                {destination === 'genres' && (
-                    <GenresDestination
-                        libraryId={libraryId}
-                        primaryItemType={primaryItemType}
-                        density={density}
-                    />
-                )}
-                {destination === 'collections' && (
-                    <CollectionsDestination
-                        libraryId={libraryId}
-                        density={density}
-                        apiClient={client}
-                        recipe={recipe}
-                    />
-                )}
-                {/* Suggestions is editorial: already shelves, so only `cardAspect` applies. */}
-                {destination === 'suggestions' && (
-                    <SuggestionsDestination
-                        libraryId={libraryId}
-                        collectionType={collectionType}
-                        density={density}
-                        apiClient={client}
-                        cardAspect={cardAspect}
-                    />
-                )}
+                <TabPanel
+                    tab={destination}
+                    index={activeTabIndex}
+                    id='library-part'
+                    className='rf-library-view__part'
+                    aria-labelledby={`library-destination-${destination}`}
+                >
+                    {destination === 'browse' && (
+                        <BrowseDestination
+                            libraryId={libraryId}
+                            libraryName={libraryName}
+                            collectionType={collectionType}
+                            primaryItemType={primaryItemType}
+                            density={density}
+                            apiClient={client}
+                            recipe={recipe}
+                            viewControls={viewControls}
+                        />
+                    )}
+                    {/*
+                     * Genres takes no recipe on purpose. Its cards are AGGREGATES — a genre name, no
+                     * artwork — so `cardAspect` has nothing to shape, and `layout` composes an item
+                     * list this destination does not have.
+                     */}
+                    {destination === 'genres' && (
+                        <GenresDestination
+                            libraryId={libraryId}
+                            primaryItemType={primaryItemType}
+                            density={density}
+                        />
+                    )}
+                    {destination === 'collections' && (
+                        <CollectionsDestination
+                            libraryId={libraryId}
+                            density={density}
+                            apiClient={client}
+                            recipe={recipe}
+                        />
+                    )}
+                    {/* Suggestions is editorial: already shelves, so only `cardAspect` applies. */}
+                    {destination === 'suggestions' && (
+                        <SuggestionsDestination
+                            libraryId={libraryId}
+                            collectionType={collectionType}
+                            density={density}
+                            apiClient={client}
+                            cardAspect={cardAspect}
+                        />
+                    )}
+                </TabPanel>
             </div>
         </Page>
     );

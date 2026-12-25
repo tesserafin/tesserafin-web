@@ -4,10 +4,14 @@
  * `verticalSection`) or id selector, per RFC-0005 §6/§7.3.
  */
 
-.rf-library-view {
+.rf-library-view,
+.rf-library-view__part {
     display: flex;
     flex-direction: column;
     gap: var(--rf-spacing-md, 16px);
+}
+
+.rf-library-view {
     padding: var(--rf-spacing-md, 16px);
 }
 

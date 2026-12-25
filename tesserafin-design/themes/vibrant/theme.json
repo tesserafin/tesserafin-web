@@ -45,7 +45,7 @@
         },
         "avatar": { "shape": "soft" },
         "progress": { "ends": "round", "fill": "stripes", "head": "none" },
-        "motion": { "page": "toss", "theme": "shutter" },
+        "motion": { "page": "toss", "part": "pop", "theme": "shutter" },
         "loading": { "style": "parasol" },
         "slider": {
             "track": "thick",

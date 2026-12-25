@@ -444,6 +444,14 @@ export const VOCABULARY = group('Presentation', {
                 toss: 'Thrown like cards',
                 none: 'At once'
             }),
+            part: choice('From one part of a page to the next', {
+                fade: 'It fades in',
+                slide: 'It comes from the side of its tab',
+                rise: 'It comes from below',
+                pop: 'It pops up',
+                wipe: 'It is unrolled',
+                none: 'At once'
+            }),
             artwork: choice('The artwork one opens', {
                 carry: 'Goes along to the page of the item',
                 still: 'Stays on its page'

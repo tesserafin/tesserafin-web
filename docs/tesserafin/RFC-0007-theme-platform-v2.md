@@ -343,7 +343,8 @@ How the window changes is `presentation.motion`: `page` from one page to the nex
 theme takes the place of another. With `artwork: "carry"`, the picture of the card one opens becomes
 that of the item's page, and goes back to its card. The header, the navigation and the player keep still while a page
 changes, and the page that arrives is live from its first frame. A theme may draw its own movement
-with `--rf-page-in`, `--rf-page-out` and their durations. Nobody who asked for less motion sees any.
+with `--rf-page-in`, `--rf-page-out` and their durations. `part` is for what is under the tabs of a page
+(`tab-panel`, `--rf-part-in`): it knows on which side its tab is (`--rf-part-way`). Nobody who asked for less motion sees any.
 
 A number or a word about what it stands on is a `badge`, from `presentation.badge`; with
 `data-rf-tone` it says how serious it is. Whatever its colour, one cannot see through it: it may stand

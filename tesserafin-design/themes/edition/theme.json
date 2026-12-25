@@ -39,7 +39,12 @@
         },
         "avatar": { "shape": "square" },
         "progress": { "ends": "square", "fill": "solid", "head": "tick" },
-        "motion": { "page": "turn", "artwork": "still", "theme": "sweep" },
+        "motion": {
+            "page": "turn",
+            "part": "wipe",
+            "artwork": "still",
+            "theme": "sweep"
+        },
         "loading": { "style": "line" },
         "slider": {
             "track": "thin",
