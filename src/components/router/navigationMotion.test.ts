@@ -85,6 +85,31 @@ describe('withPageMotion', () => {
         expect(duringPopstate).not.toHaveBeenCalled();
     });
 
+    it('knows its way back from the entry of a native link, which has no number', async () => {
+        let index = 0;
+        vi.stubGlobal('navigation', {
+            get currentEntry() {
+                return { index };
+            }
+        });
+        router = createHashRouter([{ path: '/*', element: null }]);
+        const seen: string[] = [];
+        withPageMotion(router).subscribe(({ location }) =>
+            seen.push(`${location.pathname} ${latestMotion()}`)
+        );
+        const last = async (entry: string) =>
+            vi.waitFor(() => expect(seen.at(-1)).toBe(entry));
+
+        await router.navigate('/details?id=1');
+        index = 1;
+        window.location.hash = '#/person?id=2';
+        await last('/person forward');
+        index = 0;
+        window.history.back();
+        await last('/details back');
+        vi.unstubAllGlobals();
+    });
+
     it('keeps the direction while the page stays the same', async () => {
         router = createHashRouter([{ path: '/*', element: null }]);
         withPageMotion(router).subscribe(() => undefined);
