@@ -1,4 +1,9 @@
-import React, { type FC, type MouseEvent, type ReactNode } from 'react';
+import React, {
+    type FC,
+    type MouseEvent,
+    type ReactNode,
+    useState
+} from 'react';
 
 import { usePresentation } from '../../presentation/PresentationContext';
 import { Badge } from '../Badge/Badge';
@@ -67,7 +72,7 @@ export interface MediaCardProps {
     subtitleLinks?: MediaCardLink[];
     actions?: MediaCardAction[];
     onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
-    /** Shown in place of the image when `imageUrl` is absent; the title when omitted. */
+    /** Shown in place of the image when `imageUrl` is absent or does not load; the title when omitted. */
     placeholderIcon?: ReactNode;
     className?: string;
 }
@@ -104,6 +109,8 @@ export const MediaCard: FC<MediaCardProps> = ({
     // `presentation.mediaCard.imageAspect` is the DEFAULT a consuming route may read; it is not
     // applied here behind the caller's back.
     const presentation = usePresentation();
+    // By address: another picture in the same card gets its own chance.
+    const [failedUrl, setFailedUrl] = useState<string>();
     const titleLineCount = titleLines ?? presentation.mediaCard.titleLines;
     const classes = [
         'rf-media-card',
@@ -134,8 +141,14 @@ export const MediaCard: FC<MediaCardProps> = ({
 
     const imageContent = (
         <>
-            {imageUrl ? (
-                <img className='rf-media-card__image' src={imageUrl} alt='' />
+            {imageUrl && imageUrl !== failedUrl ? (
+                // biome-ignore lint/a11y/noNoninteractiveElementInteractions: a picture that does not load is no gesture.
+                <img
+                    className='rf-media-card__image'
+                    src={imageUrl}
+                    alt=''
+                    onError={() => setFailedUrl(imageUrl)}
+                />
             ) : (
                 // The title by default (THEME-PRESENTATION-1): a season or series with no artwork
                 // was a blank tile until its caption was read. Hidden: the caption names it.

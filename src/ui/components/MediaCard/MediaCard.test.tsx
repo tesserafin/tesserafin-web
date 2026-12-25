@@ -37,6 +37,32 @@ describe('MediaCard', () => {
         expect(card?.textContent).toContain('The Matrix');
     });
 
+    it('shows the title in place of a picture that does not load, and tries the next one', () => {
+        const show = (imageUrl: string) =>
+            act(() => {
+                root.render(
+                    <MediaCard
+                        title='Dune'
+                        imageAspect='poster'
+                        imageUrl={imageUrl}
+                    />
+                );
+            });
+        show('/gone.jpg');
+        act(() => {
+            container.querySelector('img')?.dispatchEvent(new Event('error'));
+        });
+        expect(container.querySelector('img')).toBeNull();
+        expect(
+            container.querySelector('.rf-media-card__placeholder')?.textContent
+        ).toBe('Dune');
+
+        show('/there.jpg');
+        expect(container.querySelector('img')?.getAttribute('src')).toBe(
+            '/there.jpg'
+        );
+    });
+
     it('renders the subtitle when provided', () => {
         act(() => {
             root.render(
