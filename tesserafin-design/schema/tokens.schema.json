@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "urn:tesserafin-design:schema:tokens",
     "title": "Tesserafin design tokens",
-    "description": "Universal design tokens (RFC-0007 §4.4): color (per mode), typography, shape, spacing, elevation, motion, density, blur, focus, size, effect. One tokens.json per theme directory under tesserafin-design/themes/<id>/, generated per platform — src/ui/tokens/<id>.css and .ts are the Web renderer's output. Theme Platform v2 did not change the token vocabulary — no group, key or leaf constraint moved — so Classic and Glass migrate without losing a single token. The only token VALUES that changed are the three `focus` colours, which failed WCAG 2.2 SC 1.4.11 as focus indicators; see RFC-0007 §6.4.",
+    "description": "Universal design tokens (RFC-0007 §4.4): color (per mode), typography, shape, spacing, elevation, motion, density, blur, focus, size, effect. One tokens.json per theme directory under tesserafin-design/themes/<id>/, generated per platform — `src/themes/official/` is the Web renderer's. Theme Platform v2 did not change the token vocabulary — no group, key or leaf constraint moved — so Classic and Glass migrate without losing a single token. The only token VALUES that changed are the three `focus` colours, which failed WCAG 2.2 SC 1.4.11 as focus indicators; see RFC-0007 §6.4.",
     "type": "object",
     "additionalProperties": false,
     "required": [
@@ -32,7 +32,13 @@
         "typography": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["fontFamily", "fontSize", "fontWeight", "lineHeight"],
+            "required": [
+                "fontFamily",
+                "fontSize",
+                "fontWeight",
+                "lineHeight",
+                "display"
+            ],
             "properties": {
                 "fontFamily": {
                     "type": "object",
@@ -66,6 +72,29 @@
                         "tight": { "$ref": "#/$defs/cssNumber" },
                         "normal": { "$ref": "#/$defs/cssNumber" },
                         "loose": { "$ref": "#/$defs/cssNumber" }
+                    }
+                },
+                "display": {
+                    "type": "object",
+                    "description": "The typeface of the titles, and how it is set. `scale` makes up for a face that is smaller, or narrower, than that of the text.",
+                    "additionalProperties": false,
+                    "required": [
+                        "fontFamily",
+                        "fontWeight",
+                        "scale",
+                        "lineHeight",
+                        "letterSpacing"
+                    ],
+                    "properties": {
+                        "fontFamily": { "type": "string", "minLength": 1 },
+                        "fontWeight": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 900
+                        },
+                        "scale": { "$ref": "#/$defs/cssNumber" },
+                        "lineHeight": { "$ref": "#/$defs/cssNumber" },
+                        "letterSpacing": { "$ref": "#/$defs/cssLength" }
                     }
                 }
             }

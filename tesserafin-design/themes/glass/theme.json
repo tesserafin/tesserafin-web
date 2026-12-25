@@ -97,9 +97,8 @@
                 "style": "floating"
             }
         },
-        "sectionTitle": {
-            "size": "large",
-            "weight": "bold"
+        "title": {
+            "size": "large"
         },
         "page": {
             "home": {

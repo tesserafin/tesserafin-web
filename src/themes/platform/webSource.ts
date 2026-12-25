@@ -63,7 +63,6 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'button-icon',
     'checkbox',
     'dialog',
-    'dialog-title',
     'field',
     'field-help',
     'field-label',
@@ -91,6 +90,7 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'switch',
     'tab',
     'tabs',
+    'title',
     'toast',
     'tooltip',
     'veil'

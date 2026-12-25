@@ -1,6 +1,8 @@
 import Dialog from '@mui/material/Dialog';
 import React, { type FC, type ReactNode, useId } from 'react';
 
+import { Title } from '../Title/Title';
+
 import './FilterDrawer.scss';
 
 export interface FilterDrawerProps {
@@ -54,9 +56,9 @@ export const FilterDrawer: FC<FilterDrawerProps> = ({
                 }}
             >
                 <div className='rf-filter-drawer__header'>
-                    <h2 id={titleId} data-rf-slot='dialog-title'>
+                    <Title kind='dialog' id={titleId}>
                         {title}
-                    </h2>
+                    </Title>
                     <button
                         type='button'
                         className='rf-filter-drawer__close'

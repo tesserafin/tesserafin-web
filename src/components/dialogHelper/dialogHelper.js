@@ -206,7 +206,8 @@ function nameAfterTitle(dlg, hash) {
         '.formDialogHeaderTitle, .actionSheetTitle'
     );
     if (!title) return;
-    title.dataset.rfSlot = 'dialog-title';
+    title.dataset.rfSlot = 'title';
+    title.dataset.rfTitle = 'dialog';
     title.id ||= `${hash}-title`;
     dlg.setAttribute('aria-labelledby', title.id);
 }

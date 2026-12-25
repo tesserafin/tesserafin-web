@@ -1,5 +1,6 @@
 import React, { type FC, type Ref } from 'react';
 import globalize from 'lib/globalize';
+import { Title } from 'ui/components/Title/Title';
 import type { ActiveLibraryFilter } from '../utils/activeFilters';
 import './ActiveLibraryFilters.scss';
 
@@ -47,9 +48,9 @@ export const ActiveLibraryFilters: FC<Props> = ({
             className='rf-active-library-filters'
             aria-label={globalize.translate('HeaderActiveFilters')}
         >
-            <h2 className='rf-active-library-filters__title'>
+            <Title kind='group' level={2}>
                 {globalize.translate('HeaderActiveFilters')}
-            </h2>
+            </Title>
             <ul className='rf-active-library-filters__list'>
                 {filters.map((filter) => (
                     <li key={filter.id}>

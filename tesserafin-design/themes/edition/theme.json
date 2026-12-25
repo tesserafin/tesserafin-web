@@ -20,8 +20,8 @@
             "shape": "square",
             "main": "solid",
             "second": "outline",
-            "family": "serif",
-            "press": "none"
+            "press": "none",
+            "family": "display"
         },
         "iconButton": { "shape": "square", "fill": "none" },
         "field": { "style": "underlined", "shape": "square", "label": "above" },
@@ -46,7 +46,8 @@
             "dialog": "side",
             "phone": "sheet",
             "enter": "unfold",
-            "items": "ruled"
+            "items": "ruled",
+            "family": "display"
         },
         "message": {
             "place": "bottom",
@@ -132,10 +133,9 @@
             "library": "large",
             "episodes": "large"
         },
-        "sectionTitle": {
-            "family": "serif",
+        "title": {
             "size": "large",
-            "weight": "medium",
+            "mark": "over",
             "spacing": "loose"
         }
     },

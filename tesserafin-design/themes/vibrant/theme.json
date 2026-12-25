@@ -52,7 +52,8 @@
             "dialog": "center",
             "phone": "sheet",
             "enter": "grow",
-            "items": "rounded"
+            "items": "rounded",
+            "letters": "bold"
         },
         "message": {
             "place": "top",
@@ -149,13 +150,9 @@
             "library": "medium",
             "episodes": "large"
         },
-        "sectionTitle": {
-            "family": "sans",
+        "title": {
             "size": "large",
-            "weight": "bold",
-            "spacing": "normal",
-            "align": "start",
-            "case": "none"
+            "mark": "block"
         }
     },
     "lineage": {

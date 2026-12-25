@@ -212,27 +212,12 @@
     margin-top: var(--rf-spacing-md, 16px);
 }
 
-.rf-item-details__section-title {
-    margin: 0;
-    color: var(--rf-color-text, #fff);
-    font-size: var(--rf-typography-font-size-lg, 1.25rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-}
-
-/* After the base rule it overrides, as `no-descending-specificity` asks. */
-.rf-item-details[data-rf-hero='minimal'] .rf-item-details__section-title {
-    font-size: var(--rf-section-title-size, var(--rf-typography-font-size-md, 1rem));
-}
-
 /* The name block. */
 .rf-item-details__section[data-detail-section='nameContainer'] {
     gap: var(--rf-spacing-xs, 4px);
 
     h1 {
-        margin: 0;
-        font-size: var(--rf-typography-font-size-xxl, 2rem);
-        font-weight: var(--rf-typography-font-weight-medium, 500);
-        line-height: 1.15;
+        --rf-title-size: var(--rf-typography-font-size-xxl);
     }
 
     p {
@@ -244,9 +229,7 @@
 
 /* `immersive` names the item at display size: the title is the caption of the picture above it. */
 .rf-item-details[data-rf-hero='immersive'] .rf-item-details__section[data-detail-section='nameContainer'] h1 {
-    font-size: calc(1.6 * var(--rf-typography-font-size-xxl, 2rem));
-    font-weight: var(--rf-typography-font-weight-bold, 700);
-    line-height: 1.05;
+    --rf-title-size: calc(1.6 * var(--rf-typography-font-size-xxl));
 }
 
 /*
@@ -416,7 +399,7 @@
 
         /* Beside a 6rem poster the full-size name ran to five lines. */
         .rf-item-details__section[data-detail-section='nameContainer'] h1 {
-            font-size: var(--rf-typography-font-size-xl, 1.5rem);
+            --rf-title-size: var(--rf-typography-font-size-xl);
         }
     }
 
@@ -462,12 +445,6 @@
 
 .rf-item-details[data-rf-hero='immersive'] .rf-item-details__section[data-detail-slot='full'] {
     margin-top: var(--rf-spacing-xl, 32px);
-}
-
-/* A `sectionTitle` recipe that names a size or weight wins over the hero's: see `SectionTitle.scss`. */
-.rf-item-details[data-rf-hero='immersive'] .rf-item-details__section-title {
-    font-size: var(--rf-section-title-size, var(--rf-typography-font-size-xl, 1.5rem));
-    font-weight: var(--rf-section-title-weight, var(--rf-typography-font-weight-bold, 700));
 }
 
 /*

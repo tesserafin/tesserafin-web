@@ -1,4 +1,5 @@
 import Button from 'ui/components/Button/Button';
+import { Title } from 'ui/components/Title/Title';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import React, {
@@ -119,9 +120,9 @@ export const QuickConnectPage = () => {
         >
             <div className='rf-login'>
                 <div className='rf-login__content rf-qc-approve'>
-                    <h1 className='rf-login__title'>
+                    <Title kind='page' className='rf-login__title'>
                         {globalize.translate('QuickConnect')}
-                    </h1>
+                    </Title>
 
                     {(step.kind === 'confirm' ||
                         step.kind === 'authorizing') && (

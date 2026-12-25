@@ -39,6 +39,11 @@
     --rf-typography-line-height-tight: 1.2;
     --rf-typography-line-height-normal: 1.5;
     --rf-typography-line-height-loose: 1.75;
+    --rf-typography-display-font-family: "Figtree", "Noto Sans", sans-serif;
+    --rf-typography-display-font-weight: 700;
+    --rf-typography-display-scale: 1;
+    --rf-typography-display-line-height: 1.15;
+    --rf-typography-display-letter-spacing: -0.015em;
     --rf-shape-radius-sm: 6px;
     --rf-shape-radius-md: 10px;
     --rf-shape-radius-lg: 14px;

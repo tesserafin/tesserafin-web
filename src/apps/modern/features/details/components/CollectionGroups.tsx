@@ -1,7 +1,7 @@
 import React, { type FC } from 'react';
 
 import globalize from 'lib/globalize';
-import { EmptyState, SectionTitle } from 'ui';
+import { EmptyState, Title } from 'ui';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 import ItemCollectionGrid from './ItemCollectionGrid';
@@ -47,9 +47,9 @@ const CollectionGroups: FC<{ items: DetailItem[] }> = ({ items }) => {
         <>
             {groups.map((group) => (
                 <div key={group.key}>
-                    <SectionTitle data-detail-heading='collectionItems'>
+                    <Title data-detail-heading='collectionItems'>
                         {globalize.translate(group.key)}
-                    </SectionTitle>
+                    </Title>
                     <ItemCollectionGrid
                         items={group.items}
                         aspect={group.key === 'Albums' ? 'square' : 'poster'}

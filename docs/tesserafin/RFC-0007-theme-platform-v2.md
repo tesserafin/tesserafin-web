@@ -316,8 +316,12 @@ chose (`src/ui/components/<Name>/<Name>.scss`). A theme goes as far as it needs:
 What a button says about itself is published with it: `data-rf-button` (`main`, `second`, `quiet`),
 `data-rf-tone` (`danger`, `warning`, `inherit`) and `data-rf-size` (`small`, `large`).
 
-What comes in front of the page is one family, whoever opens it: `dialog` with its `dialog-title`,
-`menu` with its `menu-item`s, and the `veil` between them and the page, from `presentation.overlay`.
+A title is `title`, and `data-rf-title` says of what: a `page`, a `section`, a `group`, a `dialog`,
+or the `hero`. All are written in one typeface, a token of the theme (`typography.display`), and
+`presentation.title` says the rest. Buttons and menus take that typeface with `family: "display"`.
+
+What comes in front of the page is one family, whoever opens it: `dialog`, `menu` with its
+`menu-item`s, and the `veil` between them and the page, from `presentation.overlay`.
 A theme says where a form stands; a question stays in the middle, and what one filters stays in sight.
 What is said in passing is `toast` and `tooltip`, from `presentation.message`.
 

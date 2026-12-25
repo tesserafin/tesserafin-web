@@ -231,7 +231,7 @@ function updateBubble(range, percent, value, bubble) {
             } else {
                 html = value.toLocaleString();
             }
-            html = '<h1 class="sliderBubbleText">' + html + '</h1>';
+            html = '<div class="sliderBubbleText">' + html + '</div>';
         }
 
         bubble.innerHTML = html;

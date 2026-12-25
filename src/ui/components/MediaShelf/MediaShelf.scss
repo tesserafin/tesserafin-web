@@ -17,14 +17,6 @@
     gap: var(--rf-spacing-sm, 8px);
 }
 
-.rf-media-shelf__title {
-    margin: 0;
-    color: var(--rf-color-text, #fff);
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: var(--rf-typography-font-size-lg, 1.17rem);
-    font-weight: var(--rf-typography-font-weight-medium, 500);
-}
-
 .rf-media-shelf__view-all {
     flex-shrink: 0;
     color: var(--rf-color-primary, #00a4dc);

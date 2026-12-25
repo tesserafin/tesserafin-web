@@ -12,6 +12,7 @@ import {
     MediaGrid,
     Pagination,
     Surface,
+    Title,
     usePresentation
 } from 'ui';
 
@@ -228,7 +229,9 @@ const ContentPackBrowse: FC = () => {
 
     return (
         <Surface className='rf-content-pack'>
-            <h1 data-content-packs='pack-name'>{pack?.Name}</h1>
+            <Title kind='page' data-content-packs='pack-name'>
+                {pack?.Name}
+            </Title>
             {pack?.Description ? (
                 <p data-content-packs='pack-description'>{pack.Description}</p>
             ) : null}

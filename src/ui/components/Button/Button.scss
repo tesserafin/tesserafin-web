@@ -13,6 +13,7 @@
  */
 @use 'sass:list';
 @use '../../styles/corners';
+@use '../../styles/voice';
 
 $styles: (
     solid: 100% 100% 0% none,
@@ -23,6 +24,7 @@ $styles: (
 );
 
 @include corners.choices(button);
+@include voice.choices(button);
 
 @each $role in (main, second) {
     @each $style, $value in $styles {
@@ -66,29 +68,6 @@ $styles: (
 :where([data-rf-button-depth='hard']) {
     --rf-button-shadow: 3px 3px 0 var(--rf-button-shade, var(--rf-color-text));
     --rf-button-depth: 3px;
-}
-
-:where([data-rf-button-letters='bold']) {
-    --rf-button-weight: var(--rf-typography-font-weight-bold);
-}
-
-:where([data-rf-button-letters='capitals']) {
-    --rf-button-case: uppercase;
-    --rf-button-spacing: 0.08em;
-}
-
-:where([data-rf-button-letters='smallCapitals']) {
-    --rf-button-caps: all-small-caps;
-    --rf-button-spacing: 0.06em;
-    --rf-button-scale: 1.15;
-}
-
-:where([data-rf-button-family='serif']) {
-    --rf-button-font: var(--rf-typography-font-family-serif);
-}
-
-:where([data-rf-button-family='mono']) {
-    --rf-button-font: var(--rf-typography-font-family-mono);
 }
 
 :where([data-rf-button-hover='none']) {
@@ -167,15 +146,9 @@ $styles: (
         );
     box-shadow: var(--rf-button-shadow, none);
     backdrop-filter: var(--rf-button-second-blur, none);
-    font-family: var(--rf-button-font, var(--rf-typography-font-family-base));
-    font-size: calc(var(--_font-size) * var(--rf-button-scale, 1));
-    font-weight: var(--rf-button-weight, var(--rf-typography-font-weight-medium));
-    font-variant-caps: var(--rf-button-caps, normal);
     line-height: 1.25;
-    letter-spacing: var(--rf-button-spacing, normal);
     text-align: center;
     text-decoration: none;
-    text-transform: var(--rf-button-case, none);
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -183,6 +156,7 @@ $styles: (
     transition-duration: var(--rf-motion-duration-fast);
     transition-timing-function: var(--rf-motion-easing-standard);
 
+    @include voice.voice(button, var(--_font-size), var(--rf-typography-font-family-base), var(--rf-typography-font-weight-medium));
     @include corners.corners(button);
 
     /* On a touch screen, never smaller than a finger. */

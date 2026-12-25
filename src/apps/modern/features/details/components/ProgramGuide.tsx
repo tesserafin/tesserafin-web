@@ -1,7 +1,7 @@
 import React, { type FC } from 'react';
 
 import datetime from 'scripts/datetime';
-import { SectionTitle } from 'ui';
+import { Title } from 'ui';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 
@@ -28,9 +28,12 @@ const ProgramGuide: FC<{ items: DetailItem[] }> = ({ items }) => {
         <>
             {groups.map((group) => (
                 <div key={group.label}>
-                    <SectionTitle data-detail-heading='programGuideSection'>
+                    <Title
+                        kind='group'
+                        data-detail-heading='programGuideSection'
+                    >
                         {group.label}
-                    </SectionTitle>
+                    </Title>
                     <ul>
                         {group.items.map((entry) => (
                             <li key={entry.Id} data-id={entry.Id}>

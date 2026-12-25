@@ -1,7 +1,7 @@
 import React, { type FC, type PropsWithChildren } from 'react';
 
 import globalize from 'lib/globalize';
-import { EmptyState, ErrorState, LoadingState, SectionTitle } from 'ui';
+import { EmptyState, ErrorState, LoadingState, Title } from 'ui';
 
 import './HomeSection.scss';
 
@@ -25,16 +25,6 @@ export interface HomeSectionProps {
     emptyActionLabel?: string;
     onEmptyAction?: () => void;
 }
-
-// The theme's section-title recipe in every one of the four states, loading and error included.
-const SectionHeading: FC<{ title: string; lang?: string }> = ({
-    title,
-    lang
-}) => (
-    <SectionTitle className='rf-home-section__title' lang={lang}>
-        {title}
-    </SectionTitle>
-);
 
 /**
  * Generic loading/error/empty/success wrapper for one home-page section (design doc §3.3: every
@@ -64,7 +54,7 @@ const HomeSection: FC<PropsWithChildren<HomeSectionProps>> = ({
     if (isLoading) {
         return (
             <div className='rf-home-section'>
-                <SectionHeading title={title} lang={titleLang} />
+                <Title lang={titleLang}>{title}</Title>
                 <LoadingState
                     variant='shelf'
                     label={globalize.translate('Loading')}
@@ -76,7 +66,7 @@ const HomeSection: FC<PropsWithChildren<HomeSectionProps>> = ({
     if (isError) {
         return (
             <div className='rf-home-section'>
-                <SectionHeading title={title} lang={titleLang} />
+                <Title lang={titleLang}>{title}</Title>
                 <ErrorState
                     title={globalize.translate('HeaderError')}
                     message={globalize.translate('ErrorDefault')}
@@ -92,7 +82,7 @@ const HomeSection: FC<PropsWithChildren<HomeSectionProps>> = ({
 
         return (
             <div className='rf-home-section'>
-                <SectionHeading title={title} lang={titleLang} />
+                <Title lang={titleLang}>{title}</Title>
                 <EmptyState
                     title={emptyLabel}
                     description={emptyDescription}

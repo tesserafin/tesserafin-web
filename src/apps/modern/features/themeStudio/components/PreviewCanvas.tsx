@@ -10,6 +10,7 @@ import { useSlotText } from 'hooks/useSlotText';
 
 import { HeaderPreview } from './HeaderPreview';
 
+import { presentationAttributes } from 'themes/platform/attributes';
 import type { Presentation } from 'themes/platform/contract';
 import { MediaCard } from 'ui/components/MediaCard/MediaCard';
 import { MediaGrid } from 'ui/components/MediaGrid/MediaGrid';
@@ -18,7 +19,7 @@ import {
     type MediaShelfProps
 } from 'ui/components/MediaShelf/MediaShelf';
 import { Surface } from 'ui/components/Surface/Surface';
-import { SectionTitle } from 'ui/components/SectionTitle/SectionTitle';
+import { Title } from 'ui/components/Title/Title';
 import { Tabs } from 'ui/components/Tabs/Tabs';
 import { PresentationProvider } from 'ui/presentation/PresentationContext';
 import {
@@ -190,6 +191,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
     return (
         <PresentationProvider theme={theme}>
             <div
+                {...presentationAttributes(presentation)}
                 className={`rf-studio-preview rf-studio-preview--${profile}`}
                 style={{ ...style, maxWidth: PROFILE_WIDTH[profile] }}
                 data-rf-theme={draft.basedOn.id}
@@ -382,9 +384,9 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                                 variant={presentation.surface.variant}
                                 className='rf-studio-preview__hero'
                             >
-                                <h2 className='rf-studio-preview__title'>
+                                <Title kind='page' level={2}>
                                     {PREVIEW_DETAIL.title}
-                                </h2>
+                                </Title>
                                 <p className='rf-studio-preview__tagline'>
                                     {PREVIEW_DETAIL.tagline}
                                 </p>
@@ -414,9 +416,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                                 </dl>
                             </Surface>
                             <section className='rf-studio-preview__detail-section'>
-                                <SectionTitle className='rf-studio-preview__section-title'>
-                                    Cast
-                                </SectionTitle>
+                                <Title>Cast</Title>
                                 <MediaGrid
                                     context='people'
                                     aria-label='Preview cast'

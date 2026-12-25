@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MediaCard } from 'ui/components/MediaCard/MediaCard';
 import { MediaGrid } from 'ui/components/MediaGrid/MediaGrid';
 import { MediaShelf } from 'ui/components/MediaShelf/MediaShelf';
-import { SectionTitle } from 'ui/components/SectionTitle/SectionTitle';
 import { Tabs } from 'ui/components/Tabs/Tabs';
+import { Title } from 'ui/components/Title/Title';
 import type { ThemePresentation } from 'themes/platform/contract';
 
 import { PresentationProvider } from './PresentationContext';
@@ -48,64 +48,62 @@ function renderWith(presentation: ThemePresentation, node: ReactNode) {
 
 const noop = () => undefined;
 
-describe('SectionTitle', () => {
-    it('is an h2 carrying the recipe, with no provider at all', () => {
+describe('Title', () => {
+    it('says what it is the title of, and keeps what the page gives it', () => {
         act(() => {
-            root.render(<SectionTitle id='x'>Continue watching</SectionTitle>);
+            root.render(
+                <Title id='x' className='page-title' data-detail-heading='cast'>
+                    Cast
+                </Title>
+            );
         });
-        const heading = container.querySelector('h2');
-        expect(heading?.id).toBe('x');
-        expect(heading?.className).toBe('rf-section-title');
-        expect(heading?.dataset.rfTitleSize).toBe('auto');
-        expect(heading?.dataset.rfTitleWeight).toBe('auto');
-    });
-
-    it('keeps its level and its text under every recipe value', () => {
-        renderWith(
-            {
-                sectionTitle: {
-                    size: 'small',
-                    weight: 'regular',
-                    align: 'center',
-                    case: 'uppercase',
-                    spacing: 'loose'
-                }
-            },
-            <SectionTitle className='page-title' data-detail-heading='cast'>
-                Cast
-            </SectionTitle>
-        );
         const heading = container.querySelector('h2');
         expect(heading?.textContent).toBe('Cast');
-        expect(heading?.className).toBe('rf-section-title page-title');
-        expect(heading?.dataset.detailHeading).toBe('cast');
-        expect({ ...heading?.dataset }).toMatchObject({
-            rfTitleSize: 'small',
-            rfTitleWeight: 'regular',
-            rfTitleAlign: 'center',
-            rfTitleCase: 'uppercase',
-            rfTitleSpacing: 'loose'
+        expect(heading?.id).toBe('x');
+        expect(heading?.className).toBe('page-title');
+        expect({ ...heading?.dataset }).toEqual({
+            detailHeading: 'cast',
+            rfSlot: 'title',
+            rfTitle: 'section'
         });
     });
 
-    it('renders the level a caller asks for', () => {
+    it.each([
+        ['page', 'H1'],
+        ['hero', 'H2'],
+        ['section', 'H2'],
+        ['dialog', 'H2'],
+        ['group', 'H3']
+    ] as const)('puts the title of a %s in an %s', (kind, tag) => {
         act(() => {
-            root.render(<SectionTitle level={3}>Albums</SectionTitle>);
+            root.render(<Title kind={kind}>Albums</Title>);
         });
-        expect(container.querySelector('h3')?.textContent).toBe('Albums');
+        const heading = container.querySelector('[data-rf-slot="title"]');
+        expect(heading?.tagName).toBe(tag);
+        expect(heading?.getAttribute('data-rf-title')).toBe(kind);
+    });
+
+    it('is of the level a page asks for, whatever its kind', () => {
+        act(() => {
+            root.render(
+                <Title kind='group' level={2}>
+                    Albums
+                </Title>
+            );
+        });
+        expect(container.querySelector('h2')?.dataset.rfTitle).toBe('group');
     });
 
     it('is what MediaShelf titles itself with', () => {
         renderWith(
-            { sectionTitle: { size: 'large' } },
+            {},
             <MediaShelf title='Next up' id='next'>
                 <span />
             </MediaShelf>
         );
         const heading = container.querySelector('h2');
         expect(heading?.id).toBe('next-heading');
-        expect(heading?.classList.contains('rf-media-shelf__title')).toBe(true);
-        expect(heading?.dataset.rfTitleSize).toBe('large');
+        expect(heading?.dataset.rfSlot).toBe('title');
     });
 });
 

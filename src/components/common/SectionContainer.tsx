@@ -1,7 +1,6 @@
 import React, { type FC, type PropsWithChildren } from 'react';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import Typography from '@mui/material/Typography';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import classNames from 'classnames';
 import ItemsContainer, {
@@ -11,6 +10,7 @@ import Scroller, { type ScrollerProps } from 'elements/emby-scroller/Scroller';
 import Cards from 'components/cardbuilder/Card/Cards';
 import Lists from 'components/listview/List/Lists';
 import type { CardOptions } from 'types/cardOptions';
+import { Title } from 'ui';
 import type { ListOptions } from 'types/listOptions';
 import type { ItemDto } from 'types/base/models/item-dto';
 
@@ -41,21 +41,15 @@ const SectionHeader: FC<SectionHeaderProps> = ({
                     underline='none'
                     href={url}
                 >
-                    <Typography
-                        className='sectionTitle sectionTitle-cards'
-                        variant='h2'
-                    >
+                    <Title className='sectionTitle sectionTitle-cards'>
                         {title}
-                    </Typography>
+                    </Title>
                     <ChevronRightIcon sx={{ pt: '5px' }} />
                 </Link>
             ) : (
-                <Typography
-                    className='sectionTitle sectionTitle-cards'
-                    variant='h2'
-                >
+                <Title className='sectionTitle sectionTitle-cards'>
                     {title}
-                </Typography>
+                </Title>
             )}
         </Box>
     );

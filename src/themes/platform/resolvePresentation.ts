@@ -41,7 +41,9 @@ export const DEFAULT_PRESENTATION: Presentation = {
         dialog: 'center',
         phone: 'sheet',
         enter: 'grow',
-        items: 'plain'
+        items: 'plain',
+        family: 'inherit',
+        letters: 'normal'
     },
     message: { place: 'corner', style: 'inverse', tooltip: 'inverse' },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
@@ -77,12 +79,11 @@ export const DEFAULT_PRESENTATION: Presentation = {
         actions: { labels: 'icons' },
         overlap: 'none'
     },
-    sectionTitle: {
-        family: 'inherit',
-        size: 'auto',
-        weight: 'auto',
+    title: {
+        letters: 'normal',
+        size: 'medium',
         align: 'start',
-        case: 'none',
+        mark: 'none',
         spacing: 'normal'
     },
     grid: {

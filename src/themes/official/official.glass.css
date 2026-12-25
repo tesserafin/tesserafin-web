@@ -39,6 +39,11 @@
     --rf-typography-line-height-tight: 1.2;
     --rf-typography-line-height-normal: 1.5;
     --rf-typography-line-height-loose: 1.75;
+    --rf-typography-display-font-family: "Noto Sans", sans-serif;
+    --rf-typography-display-font-weight: 700;
+    --rf-typography-display-scale: 1;
+    --rf-typography-display-line-height: 1.15;
+    --rf-typography-display-letter-spacing: -0.02em;
     --rf-shape-radius-sm: 0.15em;
     --rf-shape-radius-md: 0.2em;
     --rf-shape-radius-lg: 0.4em;

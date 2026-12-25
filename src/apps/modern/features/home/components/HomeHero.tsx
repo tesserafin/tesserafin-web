@@ -5,7 +5,7 @@ import { playbackManager } from 'components/playback/playbackmanager';
 import globalize from 'lib/globalize';
 import datetime from 'scripts/datetime';
 import type { BaseItemDto } from 'lib/tesserafin-sdk';
-import { Ambient } from 'ui';
+import { Ambient, Title } from 'ui';
 
 import { toMediaCardProps, type ImageApiClient } from '../utils/mediaCardProps';
 
@@ -63,9 +63,9 @@ export const HomeHero: FC<HomeHeroProps> = ({
                 <img className='rf-home-hero__image' src={imageUrl} alt='' />
             )}
             <div className='rf-home-hero__body'>
-                <h2 className='rf-home-hero__title' id='rf-home-hero-title'>
+                <Title kind='hero' id='rf-home-hero-title'>
                     <a href={href}>{title}</a>
-                </h2>
+                </Title>
                 {subtitle && (
                     <p className='rf-home-hero__subtitle'>{subtitle}</p>
                 )}

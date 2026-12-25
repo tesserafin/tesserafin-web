@@ -1,5 +1,6 @@
 import Alert from '@mui/material/Alert';
 import Button from 'ui/components/Button/Button';
+import { Title } from 'ui/components/Title/Title';
 import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -179,9 +180,9 @@ export function PasskeysSettings({
 
     return (
         <section className='rf-passkeys' aria-labelledby='rf-passkeys-title'>
-            <h2 id='rf-passkeys-title' className='rf-passkeys__title'>
+            <Title id='rf-passkeys-title'>
                 {globalize.translate('Passkeys')}
-            </h2>
+            </Title>
             <p className='rf-passkeys__help'>
                 {globalize.translate('PasskeysHelp')}
             </p>

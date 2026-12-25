@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import itemHelper from 'components/itemHelper';
 import { appRouter } from 'components/router/appRouter';
+import { Title } from 'ui/components/Title/Title';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 
@@ -107,13 +108,13 @@ const ItemName: FC<ItemNameProps> = ({ item }) => {
                     ))}
                 </p>
             ) : null}
-            <h1>
+            <Title kind='page'>
                 <bdi>
                     {itemHelper.getDisplayName(item, {
                         includeParentInfo: false
                     })}
                 </bdi>
-            </h1>
+            </Title>
             {item.OriginalTitle && item.OriginalTitle !== item.Name ? (
                 <p data-detail-original-title>{item.OriginalTitle as string}</p>
             ) : null}

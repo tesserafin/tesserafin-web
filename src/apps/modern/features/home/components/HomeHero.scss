@@ -56,16 +56,8 @@
         );
 }
 
-.rf-home-hero__title {
-    margin: 0;
-    color: #fff;
-    font-family: var(--rf-typography-font-family-base, sans-serif);
-    font-size: calc(1.5 * var(--rf-typography-font-size-xxl, 1.5rem));
-    font-weight: var(--rf-typography-font-weight-bold, 700);
-    line-height: 1.1;
-
-    // A long episode or film title wraps rather than running off the hero's clipped edge.
-    overflow-wrap: anywhere;
+.rf-home-hero h2 {
+    --rf-title-color: #fff;
 
     a {
         color: inherit;
@@ -107,9 +99,9 @@
         background-image: none;
     }
 
-    .rf-home-hero__title {
-        color: var(--rf-color-text, #fff);
-        font-size: var(--rf-typography-font-size-xl, 1.25rem);
+    .rf-home-hero h2 {
+        --rf-title-color: var(--rf-color-text);
+        --rf-title-size: var(--rf-typography-font-size-xl);
     }
 
     .rf-home-hero__subtitle {
@@ -123,8 +115,7 @@
         background-image: linear-gradient(to top, rgb(0 0 0 / 90%), rgb(0 0 0 / 60%) 60%, transparent);
     }
 
-    .rf-home-hero__title {
+    .rf-home-hero h2 {
         max-width: 24ch;
-        text-wrap: balance;
     }
 }

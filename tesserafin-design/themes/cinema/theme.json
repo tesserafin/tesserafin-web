@@ -25,7 +25,8 @@
             "second": "outline",
             "letters": "capitals",
             "hover": "glow",
-            "press": "sink"
+            "press": "sink",
+            "family": "display"
         },
         "iconButton": { "shape": "pill", "fill": "outline" },
         "field": { "style": "outlined", "shape": "square", "label": "above" },
@@ -50,7 +51,9 @@
             "dialog": "center",
             "phone": "sheet",
             "enter": "fade",
-            "items": "plain"
+            "items": "plain",
+            "family": "display",
+            "letters": "capitals"
         },
         "message": {
             "place": "bottom",
@@ -138,13 +141,11 @@
             "library": "medium",
             "episodes": "large"
         },
-        "sectionTitle": {
-            "family": "sans",
+        "title": {
+            "letters": "capitals",
             "size": "large",
-            "weight": "bold",
-            "spacing": "normal",
             "align": "center",
-            "case": "uppercase"
+            "mark": "sides"
         }
     },
     "lineage": {
