@@ -469,7 +469,7 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "display",
                 "letters": "capitals",
                 "imageAspect": "backdrop",
-                "titlePlacement": "overlay",
+                "titlePlacement": "wide",
                 "hoverEffect": "zoom",
                 "corners": "none"
             },
@@ -872,7 +872,7 @@ const THEMES: readonly ThemeSummary[] = [
             },
             "mediaCard": {
                 "imageAspect": "poster",
-                "titlePlacement": "overlay",
+                "titlePlacement": "wide",
                 "hoverEffect": "zoom",
                 "progress": "inset"
             },

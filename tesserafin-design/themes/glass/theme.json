@@ -106,7 +106,7 @@
         },
         "mediaCard": {
             "imageAspect": "poster",
-            "titlePlacement": "overlay",
+            "titlePlacement": "wide",
             "hoverEffect": "zoom",
             "progress": "inset"
         },

@@ -407,7 +407,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         expect(applied?.page?.itemDetails?.controls).toBe('pill');
         expect(applied?.page?.itemDetails?.people).toBe('portraits');
         expect(applied?.navigation?.place).toBe('header');
-        expect(applied?.mediaCard?.titlePlacement).toBe('overlay');
+        expect(applied?.mediaCard?.titlePlacement).toBe('wide');
     });
 
     it('does not touch the live record until Apply', () => {

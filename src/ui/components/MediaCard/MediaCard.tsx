@@ -111,6 +111,8 @@ export const MediaCard: FC<MediaCardProps> = ({
     const presentation = usePresentation();
     // By address: another picture in the same card gets its own chance.
     const [failedUrl, setFailedUrl] = useState<string>();
+    const { titlePlacement } = presentation.mediaCard;
+    const wideTitle = imageAspect === 'poster' ? 'below' : 'overlay';
     const titleLineCount = titleLines ?? presentation.mediaCard.titleLines;
     const classes = [
         'rf-media-card',
@@ -131,7 +133,8 @@ export const MediaCard: FC<MediaCardProps> = ({
         'data-rf-shape':
             shape === 'theme' ? presentation.mediaCard.shape : shape,
         'data-rf-hover': presentation.mediaCard.hoverEffect,
-        'data-rf-title-placement': presentation.mediaCard.titlePlacement,
+        'data-rf-title-placement':
+            titlePlacement === 'wide' ? wideTitle : titlePlacement,
         'data-rf-corners': presentation.mediaCard.corners,
         'data-rf-shadow': presentation.mediaCard.shadow,
         'data-rf-border': presentation.mediaCard.border,
