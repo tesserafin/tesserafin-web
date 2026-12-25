@@ -29,6 +29,12 @@
         },
         "iconButton": { "shape": "pill", "fill": "outline" },
         "field": { "style": "outlined", "shape": "square", "label": "above" },
+        "toggle": {
+            "settings": "boxes",
+            "shape": "cut",
+            "mark": "check",
+            "switch": "thin"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

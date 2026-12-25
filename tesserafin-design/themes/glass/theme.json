@@ -52,6 +52,12 @@
         },
         "iconButton": { "shape": "pill", "fill": "glass" },
         "field": { "style": "glass", "shape": "soft", "label": "inside" },
+        "toggle": {
+            "settings": "switches",
+            "shape": "soft",
+            "mark": "check",
+            "switch": "filled"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "overlay",

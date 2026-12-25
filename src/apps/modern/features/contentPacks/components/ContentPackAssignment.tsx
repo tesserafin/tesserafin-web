@@ -100,9 +100,10 @@ const ContentPackAssignment: FC<ContentPackAssignmentProps> = ({
                     const isMember = memberIds.has(packId);
                     return (
                         <li key={packId} data-content-packs='assign-item'>
-                            <label>
+                            <label className='rf-toggle-label'>
                                 <input
                                     type='checkbox'
+                                    data-rf-slot='checkbox'
                                     data-content-packs='assign-toggle'
                                     data-pack-id={packId}
                                     checked={isMember}

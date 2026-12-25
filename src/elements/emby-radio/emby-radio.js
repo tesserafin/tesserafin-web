@@ -29,37 +29,8 @@ EmbyRadioPrototype.attachedCallback = function () {
 
     this.setAttribute('data-radio', 'true');
 
-    this.classList.add('mdl-radio__button');
-
-    const labelElement = this.parentNode;
-    labelElement.classList.add('mdl-radio');
-    labelElement.classList.add('mdl-js-radio');
-    labelElement.classList.add('mdl-js-ripple-effect');
-
-    const labelTextElement = labelElement.querySelector('span');
-
-    labelTextElement.classList.add('radioButtonLabel');
-    labelTextElement.classList.add('mdl-radio__label');
-
-    let html = '';
-
-    html += '<div class="mdl-radio__circles">';
-
-    html += '<svg>';
-    html += '<defs>';
-    html += '<clipPath id="cutoff">';
-    html += '<circle cx="50%" cy="50%" r="50%" />';
-    html += '</clipPath>';
-    html += '</defs>';
-    html +=
-        '<circle class="mdl-radio__outer-circle" cx="50%" cy="50%" r="50%" fill="none" stroke="currentcolor" stroke-width="0.26em" clip-path="url(#cutoff)" />';
-    html +=
-        '<circle class="mdl-radio__inner-circle" cx="50%" cy="50%" r="25%" fill="currentcolor" />';
-    html += '</svg>';
-
-    html += '</div>';
-
-    this.insertAdjacentHTML('afterend', html);
+    this.dataset.rfSlot = 'radio';
+    this.parentNode.classList.add('rf-toggle-label');
 
     this.addEventListener('keydown', onKeyDown);
 };

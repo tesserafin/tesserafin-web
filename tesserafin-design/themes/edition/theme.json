@@ -25,6 +25,12 @@
         },
         "iconButton": { "shape": "square", "fill": "none" },
         "field": { "style": "underlined", "shape": "square", "label": "above" },
+        "toggle": {
+            "settings": "boxes",
+            "shape": "square",
+            "mark": "cross",
+            "switch": "square"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

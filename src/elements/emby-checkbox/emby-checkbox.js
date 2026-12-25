@@ -27,41 +27,8 @@ EmbyCheckboxPrototype.attachedCallback = function () {
 
     this.setAttribute('data-embycheckbox', 'true');
 
-    this.classList.add('emby-checkbox');
-
-    const labelElement = this.parentNode;
-    labelElement.classList.add('emby-checkbox-label');
-
-    const labelTextElement = labelElement.querySelector('span');
-
-    let outlineClass = 'checkboxOutline';
-
-    const customClass = this.getAttribute('data-outlineclass');
-    if (customClass) {
-        outlineClass += ' ' + customClass;
-    }
-
-    const checkedIcon = this.getAttribute('data-checkedicon') || 'check';
-    const uncheckedIcon = this.getAttribute('data-uncheckedicon') || '';
-    const checkHtml =
-        '<span class="material-icons checkboxIcon checkboxIcon-checked ' +
-        checkedIcon +
-        '" aria-hidden="true"></span>';
-    const uncheckedHtml =
-        '<span class="material-icons checkboxIcon checkboxIcon-unchecked ' +
-        uncheckedIcon +
-        '" aria-hidden="true"></span>';
-    labelElement.insertAdjacentHTML(
-        'beforeend',
-        '<span class="' +
-            outlineClass +
-            '">' +
-            checkHtml +
-            uncheckedHtml +
-            '</span>'
-    );
-
-    labelTextElement.classList.add('checkboxLabel');
+    this.dataset.rfSlot = 'checkbox';
+    this.parentNode.classList.add('rf-toggle-label');
 
     this.addEventListener('keydown', onKeyDown);
 };

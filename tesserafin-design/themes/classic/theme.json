@@ -24,6 +24,12 @@
             "press": "shrink"
         },
         "field": { "style": "framed", "shape": "rounded", "label": "above" },
+        "toggle": {
+            "settings": "boxes",
+            "shape": "rounded",
+            "mark": "check",
+            "switch": "round"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "below",

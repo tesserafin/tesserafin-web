@@ -31,6 +31,12 @@
         },
         "iconButton": { "shape": "soft", "fill": "tonal" },
         "field": { "style": "filled", "shape": "soft", "label": "above" },
+        "toggle": {
+            "settings": "boxes",
+            "shape": "soft",
+            "mark": "check",
+            "switch": "round"
+        },
         "mediaCard": {
             "shape": "ogee",
             "imageAspect": "poster",

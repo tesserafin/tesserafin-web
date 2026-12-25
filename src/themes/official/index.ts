@@ -34,6 +34,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "shape": "rounded",
                 "label": "above"
             },
+            "toggle": {
+                "settings": "boxes",
+                "shape": "rounded",
+                "mark": "check",
+                "switch": "round"
+            },
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -110,6 +116,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "style": "underlined",
                 "shape": "square",
                 "label": "above"
+            },
+            "toggle": {
+                "settings": "boxes",
+                "shape": "square",
+                "mark": "cross",
+                "switch": "square"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -229,6 +241,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "style": "outlined",
                 "shape": "square",
                 "label": "above"
+            },
+            "toggle": {
+                "settings": "boxes",
+                "shape": "cut",
+                "mark": "check",
+                "switch": "thin"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -354,6 +372,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "style": "filled",
                 "shape": "soft",
                 "label": "above"
+            },
+            "toggle": {
+                "settings": "boxes",
+                "shape": "soft",
+                "mark": "check",
+                "switch": "round"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -483,6 +507,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "style": "glass",
                 "shape": "soft",
                 "label": "inside"
+            },
+            "toggle": {
+                "settings": "switches",
+                "shape": "soft",
+                "mark": "check",
+                "switch": "filled"
             },
             "mediaCard": {
                 "imageAspect": "poster",

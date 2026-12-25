@@ -1,22 +1,10 @@
-@use '../../ui/styles/focus';
-
-.emby-checkbox-label {
-    position: relative;
-    z-index: 1;
-    vertical-align: middle;
-    display: inline-flex;
-    box-sizing: border-box;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    padding-left: 2.4em;
-    align-items: center;
-    height: 2.35em;
-    cursor: pointer;
-}
-
+/* Under the text of the box, not under the box. */
 .checkboxFieldDescription {
-    padding-left: 2.4em;
+    margin-inline-start: calc(var(--rf-toggle-size, 1.35rem) + 0.75em);
+
+    :where([data-rf-toggle-settings='switches']) & {
+        margin-inline-start: 0;
+    }
 }
 
 .checkboxContainer {
@@ -32,89 +20,19 @@
     flex-direction: column;
 }
 
-.emby-checkbox {
-    position: absolute;
-
-    /* This is for focusing purposes, so the focusManager doesn't skip over it */
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    padding: 0;
-    opacity: 0;
-    appearance: none;
-    border: none;
-}
-
-.checkboxOutline {
-    position: absolute;
-    top: 3px;
-    left: 0;
-    box-sizing: border-box;
-    width: 1.83em;
-    height: 1.83em;
-    margin: 0;
-    overflow: hidden;
-    border: 0.14em solid currentcolor;
-    border-radius: min(var(--rf-shape-radius-sm), 0.4em);
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.checkboxIcon {
-    font-size: 1.6em;
-    color: var(--rf-color-on-primary);
-}
-
-.checkboxIcon-checked,
-.emby-checkbox-label .checkboxIcon-checked {
-    display: none;
-}
-
-.emby-checkbox[disabled] + span + .checkboxOutline {
-    opacity: 0.5;
-}
-
-.emby-checkbox:checked + span + .checkboxOutline {
-    border-color: var(--rf-color-primary);
-    background-color: var(--rf-color-primary);
-}
-
-.emby-checkbox:focus-visible + span + .checkboxOutline {
-    @include focus.ring;
-}
-
-.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
-    display: flex !important;
-}
-
-.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-unchecked {
-    display: none !important;
-}
-
-.checkboxLabel {
-    position: relative;
-    margin: 0;
-}
-
-.checkboxList > .emby-checkbox-label {
-    display: flex;
-    margin: 0.5em 0;
-}
-
 .checkboxList-verticalwrap {
     display: flex;
     flex-wrap: wrap;
 }
 
-.checkboxList-verticalwrap > .emby-checkbox-label {
+.checkboxList-verticalwrap > .rf-toggle-label {
     display: inline-flex;
-    margin: 0.3em 0 0.3em 0;
+    margin: 0.3em 0;
     width: 12em;
 }
 
-.checkboxList > .sectioncheckbox > .emby-checkbox-label {
+.checkboxList > .rf-toggle-label,
+.checkboxList > .sectioncheckbox > .rf-toggle-label {
     display: flex;
     margin: 0.5em 0;
 }
@@ -126,14 +44,4 @@
 .checkboxListLabel {
     margin-bottom: 0.25em;
     color: var(--rf-color-text-muted);
-}
-
-@keyframes repaintChrome {
-    from {
-        margin: 0;
-    }
-
-    to {
-        margin: 0;
-    }
 }
