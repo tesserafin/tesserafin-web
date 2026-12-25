@@ -1,34 +1,14 @@
 .itemProgressBar {
-    background: var(--rf-color-progress-track);
-    position: relative;
-    height: var(--rf-size-progress-bar);
+    --rf-progress-rest: var(--rf-color-progress-track);
+    --rf-progress-radius: 0;
 }
 
 .itemLinearProgress {
-    width: 100%;
+    --rf-progress-rest: var(--rf-color-progress-track);
+    --rf-progress-radius: 0;
+
     position: absolute !important;
-    left: 0;
-    bottom: 0;
-    border-radius: 100px;
-}
-
-.itemProgressBarForeground {
-    background-color: var(--rf-color-progress-fill);
-    position: absolute;
-    top: 0;
-    bottom: 0;
-
-    [dir="ltr"] & {
-        left: 0;
-    }
-
-    [dir="rtl"] & {
-        right: 0;
-    }
-}
-
-.itemProgressBarForeground-recording {
-    background-color: var(--rf-color-error);
+    inset: auto 0 0;
 }
 
 .indicator {

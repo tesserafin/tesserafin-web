@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react';
 import { TaskProps } from '../types/taskProps';
 import Box from '@mui/material/Box';
-import LinearProgress from '@mui/material/LinearProgress';
+import { Progress } from 'ui/components/Progress/Progress';
 import Typography from '@mui/material/Typography';
 
 const TaskProgress: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
@@ -20,10 +20,7 @@ const TaskProgress: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
             {progress != null ? (
                 <>
                     <Box sx={{ width: '100%', mr: 1 }}>
-                        <LinearProgress
-                            variant='determinate'
-                            value={progress}
-                        />
+                        <Progress label={task.Name ?? ''} value={progress} />
                     </Box>
                     <Box>
                         <Typography variant='body1'>{`${Math.round(progress)}%`}</Typography>
@@ -31,7 +28,7 @@ const TaskProgress: FunctionComponent<TaskProps> = ({ task }: TaskProps) => {
                 </>
             ) : (
                 <Box sx={{ width: '100%' }}>
-                    <LinearProgress />
+                    <Progress label={task.Name ?? ''} />
                 </Box>
             )}
         </Box>

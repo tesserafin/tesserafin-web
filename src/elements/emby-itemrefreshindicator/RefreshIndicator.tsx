@@ -1,11 +1,8 @@
 import React, { type FC, useCallback, useEffect, useState } from 'react';
 import classNames from 'classnames';
 
-import CircularProgress, {
-    CircularProgressProps
-} from '@mui/material/CircularProgress';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+import 'elements/emby-progressring/emby-progressring.scss';
+import { Progress } from 'ui/components/Progress/Progress';
 import { toPercentString } from 'utils/number';
 import { getCurrentDateTimeLocale } from 'lib/globalize';
 import type { ItemDto } from 'types/base/models/item-dto';
@@ -15,41 +12,6 @@ import {
     ServerMessageType,
     subscribeServerMessages
 } from 'lib/tesserafin-sdk/serverMessages';
-
-function CircularProgressWithLabel(
-    props: CircularProgressProps & { value: number }
-) {
-    return (
-        <Box sx={{ position: 'relative', display: 'inline-flex' }}>
-            <CircularProgress variant='determinate' {...props} />
-            <Box
-                sx={{
-                    top: 0,
-                    left: 0,
-                    bottom: 0,
-                    right: 0,
-                    position: 'absolute',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                }}
-            >
-                <Typography
-                    variant='caption'
-                    component='div'
-                    sx={{
-                        color: 'text.secondary'
-                    }}
-                >
-                    {toPercentString(
-                        props.value / 100,
-                        getCurrentDateTimeLocale()
-                    )}
-                </Typography>
-            </Box>
-        </Box>
-    );
-}
 
 interface RefreshIndicatorProps {
     item: ItemDto;
@@ -89,12 +51,18 @@ const RefreshIndicator: FC<RefreshIndicatorProps> = ({ item, className }) => {
         );
     }, [api, onRefreshProgress]);
 
-    const progressringClass = classNames('progressring', className);
-
     return showProgressBar ? (
-        <div className={progressringClass}>
-            <CircularProgressWithLabel value={Math.floor(progress)} />
-        </div>
+        <Progress
+            kind='ring'
+            className={classNames('progressring', className)}
+            label={item.Name ?? ''}
+            value={progress}
+        >
+            {toPercentString(
+                Math.floor(progress) / 100,
+                getCurrentDateTimeLocale()
+            )}
+        </Progress>
     ) : null;
 };
 

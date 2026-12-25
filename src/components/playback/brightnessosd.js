@@ -19,7 +19,7 @@ function getOsdElementHtml() {
         '<span class="material-icons iconOsdIcon brightness_high" aria-hidden="true"></span>';
 
     html +=
-        '<div class="iconOsdProgressOuter"><div class="iconOsdProgressInner brightnessOsdProgressInner"></div></div>';
+        '<div class="iconOsdProgress" data-rf-slot="progress" data-rf-tone="warning"></div>';
 
     return html;
 }
@@ -37,7 +37,7 @@ function ensureOsdElement() {
         elem.innerHTML = getOsdElementHtml();
 
         iconElement = elem.querySelector('.material-icons');
-        progressElement = elem.querySelector('.iconOsdProgressInner');
+        progressElement = elem.querySelector('.iconOsdProgress');
 
         document.body.appendChild(elem);
         osdElement = elem;
@@ -124,7 +124,10 @@ function updateElementsFromPlayer(brightness) {
         }
     }
     if (progressElement) {
-        progressElement.style.width = (brightness || 0) + '%';
+        progressElement.style.setProperty(
+            '--rf-progress-at',
+            (brightness || 0) / 100
+        );
     }
 }
 

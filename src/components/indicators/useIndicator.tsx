@@ -1,9 +1,7 @@
+import { Progress } from 'ui/components/Progress/Progress';
 import { LocationType } from 'lib/tesserafin-sdk/generated/models/location-type';
 import React from 'react';
 import Box from '@mui/material/Box';
-import LinearProgress, {
-    linearProgressClasses
-} from '@mui/material/LinearProgress';
 import FiberSmartRecordIcon from '@mui/icons-material/FiberSmartRecord';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import CheckIcon from '@mui/icons-material/Check';
@@ -190,16 +188,10 @@ const useIndicator = (item: ItemDto) => {
         );
 
         return (
-            <LinearProgress
+            <Progress
                 className={progressBarClass}
-                variant='determinate'
+                label={item.Name ?? ''}
                 value={pct}
-                sx={{
-                    [`& .${linearProgressClasses.bar}`]: {
-                        borderRadius: 5,
-                        backgroundColor: 'var(--rf-color-progress-fill)'
-                    }
-                }}
             />
         );
     };
@@ -245,6 +237,7 @@ const useIndicator = (item: ItemDto) => {
                     Boolean(item.TimerId);
                 return (
                     <AutoTimeProgressBar
+                        label={item.Name ?? ''}
                         pct={pct}
                         progressOptions={progressOptions}
                         isRecording={isRecording}

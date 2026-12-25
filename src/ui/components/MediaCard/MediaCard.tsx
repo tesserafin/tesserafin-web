@@ -1,6 +1,7 @@
 import React, { type FC, type MouseEvent, type ReactNode } from 'react';
 
 import { usePresentation } from '../../presentation/PresentationContext';
+import { Progress } from '../Progress/Progress';
 
 import './MediaCard.scss';
 
@@ -126,7 +127,7 @@ export const MediaCard: FC<MediaCardProps> = ({
         'data-rf-corners': presentation.mediaCard.corners,
         'data-rf-shadow': presentation.mediaCard.shadow,
         'data-rf-border': presentation.mediaCard.border,
-        'data-rf-progress-position': presentation.mediaCard.progressPosition,
+        'data-rf-progress-place': presentation.mediaCard.progress,
         'data-rf-badges': presentation.mediaCard.badges
     };
 
@@ -146,28 +147,12 @@ export const MediaCard: FC<MediaCardProps> = ({
                 </span>
             )}
             {typeof progressPercent === 'number' &&
-                presentation.mediaCard.progressStyle === 'bar' && (
-                    <span
+                presentation.mediaCard.progress !== 'none' && (
+                    <Progress
                         className='rf-media-card__progress'
-                        role='progressbar'
-                        /*
-                         * A `role="progressbar"` with no accessible name is announced as a bare
-                         * percentage — "62%", of nothing. Naming it after the card's title is the
-                         * only information that makes the number mean anything, and it is WCAG
-                         * 4.1.2. `aria-label` rather than `aria-labelledby` pointing at the title
-                         * element: the title has no id, and minting one per card would put an id
-                         * collision one duplicate title away.
-                         */
-                        aria-label={title}
-                        aria-valuenow={progressPercent}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                    >
-                        <span
-                            className='rf-media-card__progress-bar'
-                            style={{ width: `${progressPercent}%` }}
-                        />
-                    </span>
+                        label={title}
+                        value={progressPercent}
+                    />
                 )}
             {!!unplayedCount && (
                 <span

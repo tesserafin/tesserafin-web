@@ -1545,11 +1545,11 @@ function updateUserData(card, userData) {
     });
 
     if (progressHtml) {
-        itemProgressBar = card.querySelector('.itemProgressBar');
+        itemProgressBar = card.querySelector('.cardProgress');
 
         if (!itemProgressBar) {
             itemProgressBar = document.createElement('div');
-            itemProgressBar.classList.add('itemProgressBar');
+            itemProgressBar.classList.add('cardProgress');
 
             let innerCardFooter = card.querySelector('.innerCardFooter');
             if (!innerCardFooter) {
@@ -1566,7 +1566,7 @@ function updateUserData(card, userData) {
         card.setAttribute('data-positionticks', userData.PlaybackPositionTicks);
         itemProgressBar.innerHTML = progressHtml;
     } else {
-        itemProgressBar = card.querySelector('.itemProgressBar');
+        itemProgressBar = card.querySelector('.cardProgress');
         if (itemProgressBar) {
             itemProgressBar.parentNode.removeChild(itemProgressBar);
         }

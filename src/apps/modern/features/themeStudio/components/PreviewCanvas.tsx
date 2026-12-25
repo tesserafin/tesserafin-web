@@ -276,11 +276,7 @@ export const PreviewCanvas: FC<PreviewCanvasProps> = ({
                                                             .imageAspect
                                                     }
                                                     progressPercent={
-                                                        presentation.mediaCard
-                                                            .progressStyle ===
-                                                        'bar'
-                                                            ? item.progressPercent
-                                                            : undefined
+                                                        item.progressPercent
                                                     }
                                                     placeholderIcon={
                                                         <span aria-hidden='true'>

@@ -6,15 +6,9 @@ function onAutoTimeProgress() {
 
     const now = new Date().getTime();
     const total = end - start;
-    let pct = 100 * ((now - start) / total);
+    const at = Math.min(1, Math.max(0, (now - start) / total));
 
-    pct = Math.min(100, pct);
-    pct = Math.max(0, pct);
-
-    const itemProgressBarForeground = this.querySelector(
-        '.itemProgressBarForeground'
-    );
-    itemProgressBarForeground.style.width = pct + '%';
+    this.style.setProperty('--rf-progress-at', at);
 }
 
 ProgressBarPrototype.attachedCallback = function () {

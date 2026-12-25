@@ -188,12 +188,12 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
         ).toEqual(['ogee', 'circle']);
     });
 
-    it('honours progressStyle: "none" by not rendering the progress bar at all', () => {
+    it('honours progress: "none" by not rendering the progress bar at all', () => {
         act(() => {
             root.render(
                 <PresentationProvider
                     theme={{
-                        presentation: { mediaCard: { progressStyle: 'none' } }
+                        presentation: { mediaCard: { progress: 'none' } }
                     }}
                 >
                     <MediaCard

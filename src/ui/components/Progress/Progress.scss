@@ -1,0 +1,160 @@
+/*
+ * How far something is (`progress`): what was watched of a film, a scan of the libraries. Whoever draws
+ * one says where it is, from 0 to 1, with `--rf-progress-at`, and what is ready beyond with
+ * `--rf-progress-to`; `data-rf-busy` when nobody knows. A theme chooses with `presentation.progress`,
+ * or sets:
+ *
+ *   --rf-progress-height, --rf-progress-radius   the bar and its ends
+ *   --rf-progress-tone                           its colour
+ *   --rf-progress-fill                           an image instead: a gradient, a pattern
+ *   --rf-progress-rest                           what is not done
+ *   --rf-progress-mask                           what is cut out of the whole bar
+ *   --rf-progress-shadow                         under what is done
+ *   --rf-progress-head                           the size of the mark at its end
+ */
+:where([data-rf-progress-ends='square']) {
+    --rf-progress-radius: 0;
+}
+
+:where([data-rf-progress-fill='segments']) {
+    --rf-progress-mask: repeating-linear-gradient(90deg, #000 0, #000 0.55rem, transparent 0.55rem, transparent 0.7rem);
+}
+
+:where([data-rf-progress-head='dot']) {
+    --rf-progress-head: 2.4;
+}
+
+:where([data-rf-progress-head='tick']) {
+    --rf-progress-head: 2.4;
+    --rf-progress-head-width: 3px;
+    --rf-progress-head-radius: 1px;
+}
+
+[data-rf-slot='progress'] {
+    --_tone: var(--rf-progress-tone, var(--rf-color-progress-fill));
+    --_rest: var(--rf-progress-rest, color-mix(in srgb, currentcolor 22%, transparent));
+    --_height: var(--rf-progress-height, var(--rf-size-progress-bar));
+    --_at: calc(100% * var(--rf-progress-at, 0));
+
+    position: relative;
+    display: block;
+    height: var(--_height);
+    background:
+        linear-gradient(90deg, color-mix(in srgb, currentcolor 30%, transparent) 0 0) 0 / calc(100% * var(--rf-progress-to, 0)) 100% no-repeat,
+        var(--_rest);
+    border-radius: var(--rf-progress-radius, 999px);
+    mask: var(--rf-progress-mask, none);
+
+    &::before,
+    &::after {
+        position: absolute;
+        inset-inline-start: 0;
+        content: '';
+    }
+
+    &::before {
+        inset-block: 0;
+        width: var(--_at);
+        background: var(--rf-progress-fill, var(--_tone));
+        border-radius: inherit;
+        box-shadow: var(--rf-progress-shadow, none);
+        transition: width var(--rf-motion-duration-normal) var(--rf-motion-easing-standard);
+    }
+
+    /* The mark at its end. */
+    &::after {
+        --_head: calc(var(--_height) * var(--rf-progress-head, 0));
+
+        inset-block-start: calc((var(--_height) - var(--_head)) / 2);
+        inset-inline-start: clamp(0px, var(--_at) - var(--rf-progress-head-width, var(--_head)) / 2, 100% - var(--rf-progress-head-width, var(--_head)));
+        width: var(--rf-progress-head-width, var(--_head));
+        height: var(--_head);
+        background: var(--_tone);
+        border-radius: var(--rf-progress-head-radius, 50%);
+    }
+
+    &[data-rf-tone='success'] {
+        --rf-progress-tone: var(--rf-color-success);
+    }
+
+    &[data-rf-tone='warning'] {
+        --rf-progress-tone: var(--rf-color-warning);
+    }
+
+    &[data-rf-tone='danger'] {
+        --rf-progress-tone: var(--rf-color-error);
+    }
+
+    &[data-rf-busy] {
+        overflow: clip;
+
+        &::before {
+            width: 35%;
+            animation: rf-progress-busy 1.4s var(--rf-motion-easing-standard) infinite;
+        }
+
+        &::after {
+            content: none;
+        }
+    }
+
+    &[data-rf-progress='ring'] {
+        display: inline-grid;
+        place-items: center;
+        width: var(--rf-progress-ring, 3rem);
+        height: var(--rf-progress-ring, 3rem);
+        font-size: var(--rf-typography-font-size-xs);
+        background: none;
+        mask: none;
+
+        &::before {
+            inset: 0;
+            width: auto;
+            background: conic-gradient(var(--_tone) var(--_at), var(--_rest) 0);
+            border-radius: 50%;
+            box-shadow: none;
+            mask: radial-gradient(closest-side, transparent calc(100% - 0.3rem), #000 calc(100% - 0.25rem));
+        }
+
+        &::after {
+            content: none;
+        }
+    }
+}
+
+/* These depend on the colour of each bar. */
+:where([data-rf-progress-fill='fade']) [data-rf-slot='progress'] {
+    --rf-progress-fill: linear-gradient(90deg, color-mix(in srgb, var(--_tone) 15%, transparent), var(--_tone));
+}
+
+:where([data-rf-progress-fill='stripes']) [data-rf-slot='progress'] {
+    --_dark: color-mix(in oklab, var(--_tone), #000 28%);
+    --rf-progress-fill: repeating-linear-gradient(-55deg, var(--_tone) 0, var(--_tone) 0.4rem, var(--_dark) 0.4rem, var(--_dark) 0.8rem);
+}
+
+:where([data-rf-progress-fill='glow']) [data-rf-slot='progress'] {
+    --rf-progress-shadow: 0 0 0.6em color-mix(in srgb, var(--_tone) 75%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-rf-slot='progress'][data-rf-busy]::before {
+        width: 100%;
+        animation: rf-progress-wait 2s ease-in-out infinite;
+    }
+}
+
+@keyframes rf-progress-wait {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes rf-progress-busy {
+    from {
+        translate: -100%;
+    }
+
+    to {
+        translate: 290%;
+    }
+}

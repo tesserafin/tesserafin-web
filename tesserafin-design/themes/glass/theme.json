@@ -58,6 +58,7 @@
             "mark": "check",
             "switch": "filled"
         },
+        "progress": { "ends": "round", "fill": "glow", "head": "none" },
         "slider": {
             "track": "tube",
             "ends": "round",
@@ -84,7 +85,7 @@
             "imageAspect": "poster",
             "titlePlacement": "overlay",
             "hoverEffect": "zoom",
-            "progressStyle": "bar"
+            "progress": "inset"
         },
         "navigation": {
             "place": "header",

@@ -6,14 +6,12 @@ import React, {
     useState
 } from 'react';
 import classNames from 'classnames';
-import LinearProgress, {
-    linearProgressClasses
-} from '@mui/material/LinearProgress';
-import type {} from '@mui/material/themeCssVarsAugmentation';
 
+import { Progress } from 'ui/components/Progress/Progress';
 import type { ProgressOptions } from 'types/progressOptions';
 
 interface AutoTimeProgressBarProps {
+    label: string;
     pct: number;
     starTtime: number;
     endTtime: number;
@@ -23,6 +21,7 @@ interface AutoTimeProgressBarProps {
 }
 
 const AutoTimeProgressBar: FC<AutoTimeProgressBarProps> = ({
+    label,
     pct,
     dataAutoMode,
     isRecording,
@@ -70,18 +69,11 @@ const AutoTimeProgressBar: FC<AutoTimeProgressBarProps> = ({
     );
 
     return (
-        <LinearProgress
+        <Progress
             className={progressBarClass}
-            variant='determinate'
+            label={label}
+            tone={isRecording ? 'danger' : 'main'}
             value={progress}
-            sx={(theme) => ({
-                [`& .${linearProgressClasses.bar}`]: {
-                    borderRadius: 5,
-                    backgroundColor: isRecording
-                        ? theme.vars.palette.error.main
-                        : theme.vars.palette.primary.main
-                }
-            })}
         />
     );
 };

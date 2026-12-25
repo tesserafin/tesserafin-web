@@ -1,6 +1,6 @@
 import type { FolderStorageDto } from 'lib/tesserafin-sdk';
 import Box from '@mui/material/Box';
-import LinearProgress from '@mui/material/LinearProgress';
+import { Progress } from 'ui/components/Progress/Progress';
 import ListItem from '@mui/material/ListItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -22,7 +22,7 @@ interface StorageListItemProps {
 }
 
 const getStatusColor = (percent: number) => {
-    if (percent >= 90) return 'error';
+    if (percent >= 90) return 'danger';
     if (percent >= 80) return 'warning';
     return 'success';
 };
@@ -46,7 +46,7 @@ const StorageListItem: FC<StorageListItemProps> = ({ label, folder }) => {
     const readableTotalSpace =
         totalSpace < 0 ? '?' : getReadableSize(totalSpace);
     const usedPercentage = calculateUsedPercentage(folder);
-    const statusColor = folder ? getStatusColor(usedPercentage) : 'primary';
+    const statusColor = folder ? getStatusColor(usedPercentage) : 'main';
 
     return (
         <ListItem>
@@ -70,10 +70,10 @@ const StorageListItem: FC<StorageListItemProps> = ({ label, folder }) => {
                         >
                             {folder ? folder.Path : <Skeleton />}
                         </Typography>
-                        <LinearProgress
-                            variant={folder ? 'determinate' : 'indeterminate'}
-                            color={statusColor}
-                            value={usedPercentage}
+                        <Progress
+                            label={label}
+                            tone={statusColor}
+                            value={folder ? usedPercentage : undefined}
                         />
                         <Box
                             sx={{

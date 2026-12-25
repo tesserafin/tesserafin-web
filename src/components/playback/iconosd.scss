@@ -21,19 +21,8 @@
     margin: 0.25em 0.7em;
 }
 
-.iconOsdProgressOuter {
+.iconOsdProgress {
+    --rf-progress-height: 0.35em;
+
     margin: 1.5em 0.25em 1em;
-    height: 0.35em;
-    background: color-mix(in srgb, currentcolor 25%, transparent);
-    border-radius: 0.25em;
-}
-
-.iconOsdProgressInner {
-    background: var(--rf-color-osd-accent);
-    height: 100%;
-    border-radius: 0.25em;
-}
-
-.brightnessOsdProgressInner {
-    background: var(--rf-color-warning);
 }
