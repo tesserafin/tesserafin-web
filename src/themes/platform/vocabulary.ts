@@ -753,6 +753,16 @@ export const VOCABULARY = group('Presentation', {
                 latestMedia: 'Latest from each library',
                 libraries: 'My media'
             }),
+            featured: group('Featured title', {
+                words: choice('The words stand', {
+                    over: 'On the picture',
+                    beside: 'Beside it, on the page'
+                }),
+                height: choice('Height', {
+                    low: 'Low, the shelves stay in view',
+                    tall: 'Tall'
+                })
+            }),
             shelfDensity: choice('Space between cards', DENSITY),
             backdrop: BACKDROP,
             shelves: group('Shelves', {

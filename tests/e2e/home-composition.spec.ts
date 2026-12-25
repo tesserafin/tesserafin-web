@@ -80,10 +80,17 @@ async function applyRecipeThroughStudio(
 
     // Drive the control itself — checkboxes and Move buttons — rather than writing storage, so the
     // test proves the CONTROL is wired, not just that the record is honoured.
-    for (const section of sections) {
-        const row = editor.locator('li', { hasText: section });
-        const checkbox = row.getByRole('checkbox');
-        if (!(await checkbox.isChecked())) await checkbox.check();
+    for (const section of [
+        'My media',
+        'Next up',
+        'Featured title',
+        'Continue watching',
+        'Latest from each library'
+    ]) {
+        await editor
+            .locator('li', { hasText: section })
+            .getByRole('checkbox')
+            .setChecked(sections.includes(section));
     }
 
     await editor
@@ -127,15 +134,15 @@ test.describe('Home page composition, against the live route', () => {
             official.length,
             'the seeded server must give Home something to compose'
         ).toBeGreaterThan(2);
-        expect(
-            await page.locator(HERO).count(),
-            'the official composition has no hero'
-        ).toBe(0);
+        await expect(
+            page.locator(HERO),
+            'the official composition begins with a hero'
+        ).toBeVisible();
 
         // --- Apply ---------------------------------------------------------------------------
         await applyRecipeThroughStudio(
             page,
-            ['Featured title', 'Continue watching', 'Next up'],
+            ['My media', 'Next up'],
             'spacious'
         );
 
@@ -154,8 +161,8 @@ test.describe('Home page composition, against the live route', () => {
         ).not.toEqual(official);
         await expect(
             page.locator(HERO),
-            'the applied recipe asked for a hero'
-        ).toBeVisible();
+            'the applied recipe asked for no hero'
+        ).toHaveCount(0);
         expect(
             await page.locator('.rf-media-shelf__scroller--spacious').count(),
             'the applied recipe asked for spacious shelves'
@@ -168,7 +175,7 @@ test.describe('Home page composition, against the live route', () => {
             await renderedOrder(page),
             'a full document reload must preserve the applied composition'
         ).toEqual(applied);
-        await expect(page.locator(HERO)).toBeVisible();
+        await expect(page.locator(HERO)).toHaveCount(0);
 
         // --- Reset ---------------------------------------------------------------------------
         await page.goto('/#/themestudio', { waitUntil: 'domcontentloaded' });
@@ -182,7 +189,7 @@ test.describe('Home page composition, against the live route', () => {
             await renderedOrder(page),
             'reset must restore the official composition exactly'
         ).toEqual(official);
-        expect(await page.locator(HERO).count()).toBe(0);
+        await expect(page.locator(HERO)).toBeVisible();
     }
 
     test('boots and falls back when the stored theme is damaged', async ({

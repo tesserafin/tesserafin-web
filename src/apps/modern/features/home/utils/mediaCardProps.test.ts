@@ -101,6 +101,29 @@ describe('toMediaCardProps()', () => {
         );
     });
 
+    it.each([
+        [{ BackdropImageTags: ['own'] }, 'ep-1/Images/Backdrop?tag=own'],
+        [
+            {
+                ParentBackdropItemId: 'series-1',
+                ParentBackdropImageTags: ['parent']
+            },
+            'series-1/Images/Backdrop?tag=parent'
+        ],
+        [{}, 'ep-1/Images/Thumb?tag=thumb-tag']
+    ])('prefers a background when preferBackdrop is set: %o', (tags, path) => {
+        const props = toMediaCardProps(
+            item({ Id: 'ep-1', ImageTags: { Thumb: 'thumb-tag' }, ...tags }),
+            fakeApiClient(),
+            {
+                imageAspect: 'backdrop',
+                preferBackdrop: true,
+                preferThumb: true
+            }
+        );
+        expect(props.imageUrl).toBe(`https://server/Items/${path}`);
+    });
+
     it('falls back to a series-inherited thumb image when the episode has none of its own', () => {
         const apiClient = fakeApiClient();
         const episode = item({

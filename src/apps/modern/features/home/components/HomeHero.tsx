@@ -5,6 +5,7 @@ import { playbackManager } from 'components/playback/playbackmanager';
 import globalize from 'lib/globalize';
 import datetime from 'scripts/datetime';
 import type { BaseItemDto } from 'lib/tesserafin-sdk';
+import type { Presentation } from 'themes/platform/contract';
 import { Ambient, Title } from 'ui';
 
 import { toMediaCardProps, type ImageApiClient } from '../utils/mediaCardProps';
@@ -20,6 +21,8 @@ export interface HomeHeroProps {
     apiClient: ImageApiClient | undefined;
     /** The recipe's `backdrop: 'ambient'`: the artwork also stands, blurred, behind the page. */
     ambient?: boolean;
+    /** `presentation.page.home.featured`. */
+    recipe?: Presentation['page']['home']['featured'];
 }
 
 /**
@@ -34,7 +37,8 @@ export const HomeHero: FC<HomeHeroProps> = ({
     nextUpItems,
     featuredMovie,
     apiClient,
-    ambient
+    ambient,
+    recipe
 }) => {
     const item = resumeItems?.[0] ?? nextUpItems?.[0] ?? featuredMovie;
     if (!item) return null;
@@ -44,13 +48,15 @@ export const HomeHero: FC<HomeHeroProps> = ({
     const { title, subtitle, imageUrl, href } = toMediaCardProps(
         item,
         apiClient,
-        { imageAspect: 'backdrop', preferThumb: true }
+        { imageAspect: 'backdrop', preferBackdrop: true, preferThumb: true }
     );
 
     return (
         <section
             className='rf-home-hero'
             data-rf-slot='home-hero'
+            data-rf-words={recipe?.words}
+            data-rf-height={recipe?.height}
             aria-labelledby='rf-home-hero-title'
         >
             {/* The same URL as the artwork below, so the browser fetches it once. */}

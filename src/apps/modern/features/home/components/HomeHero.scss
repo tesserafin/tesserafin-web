@@ -119,3 +119,38 @@
         max-width: 24ch;
     }
 }
+
+.rf-home-hero[data-rf-height='low'] {
+    --rf-size-hero-viewport-height: 36;
+    --rf-size-hero-max-height: 22rem;
+}
+
+/* The picture fades into the surface the words stand on, so they need no scrim. */
+@media (width > 40rem) {
+    .rf-home-hero[data-rf-words='beside'] {
+        align-items: center;
+
+        .rf-home-hero__image {
+            inset: 0 0 0 auto;
+            width: 68%;
+            mask-image: linear-gradient(to right, transparent, #000 45%);
+
+            &:dir(rtl) {
+                mask-image: linear-gradient(to left, transparent, #000 45%);
+            }
+        }
+
+        .rf-home-hero__body {
+            width: 50%;
+            background-image: none;
+        }
+
+        h2 {
+            --rf-title-color: var(--rf-color-text);
+        }
+
+        .rf-home-hero__subtitle {
+            color: var(--rf-color-text-muted);
+        }
+    }
+}

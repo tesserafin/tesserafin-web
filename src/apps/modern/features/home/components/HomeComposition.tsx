@@ -128,6 +128,7 @@ const HomeComposition: FC = () => {
     const latest = useLatestMedia(latestMediaViews);
     const {
         sections,
+        featured,
         shelfDensity: density,
         shelves,
         backdrop
@@ -173,6 +174,7 @@ const HomeComposition: FC = () => {
                         featuredMovie={featuredMovie}
                         apiClient={client}
                         ambient={backdrop === 'ambient'}
+                        recipe={featured}
                     />
                 );
 

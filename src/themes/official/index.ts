@@ -121,11 +121,16 @@ const THEMES: readonly ThemeSummary[] = [
             "page": {
                 "home": {
                     "sections": [
-                        "libraries",
+                        "hero",
                         "continueWatching",
                         "nextUp",
-                        "latestMedia"
+                        "latestMedia",
+                        "libraries"
                     ],
+                    "featured": {
+                        "words": "beside",
+                        "height": "low"
+                    },
                     "shelfDensity": "compact"
                 },
                 "library": {

@@ -25,6 +25,8 @@ export interface MediaCardPropsOptions {
     imageAspect: MediaCardImageAspect;
     /** Try an episode/series thumb image before the item's own primary image. */
     preferThumb?: boolean;
+    /** The background picture first: it carries no title of its own, as a thumb often does. */
+    preferBackdrop?: boolean;
 }
 
 interface ImageSelection {
@@ -32,6 +34,21 @@ interface ImageSelection {
     type: string;
     tag: string;
 }
+
+const selectBackdropImage = (item: BaseItemDto): ImageSelection | undefined => {
+    const own = item.BackdropImageTags?.[0];
+    if (own) {
+        return { itemId: item.Id ?? '', type: ImageType.Backdrop, tag: own };
+    }
+    const parent = item.ParentBackdropImageTags?.[0];
+    return parent && item.ParentBackdropItemId
+        ? {
+              itemId: item.ParentBackdropItemId,
+              type: ImageType.Backdrop,
+              tag: parent
+          }
+        : undefined;
+};
 
 /** The `preferThumb`-only candidates of `selectImage`, tried before any primary-image candidate. */
 const selectThumbImage = (item: BaseItemDto): ImageSelection | undefined => {
@@ -137,18 +154,20 @@ const selectPrimaryImage = (item: BaseItemDto): ImageSelection | undefined => {
  */
 const selectImage = (
     item: BaseItemDto,
-    preferThumb: boolean
+    { preferThumb, preferBackdrop }: MediaCardPropsOptions
 ): ImageSelection | undefined =>
-    (preferThumb && selectThumbImage(item)) || selectPrimaryImage(item);
+    (preferBackdrop && selectBackdropImage(item)) ||
+    (preferThumb && selectThumbImage(item)) ||
+    selectPrimaryImage(item);
 
 const getItemImageUrl = (
     item: BaseItemDto,
     apiClient: ImageApiClient | undefined,
-    preferThumb: boolean
+    options: MediaCardPropsOptions
 ): string | undefined => {
     if (!apiClient) return undefined;
 
-    const selection = selectImage(item, preferThumb);
+    const selection = selectImage(item, options);
     if (!selection?.itemId) return undefined;
 
     return apiClient.getImageUrl(selection.itemId, {
@@ -248,7 +267,7 @@ export const toMediaCardProps = (
         subtitle:
             item.SeriesName ??
             (item.ProductionYear ? String(item.ProductionYear) : undefined),
-        imageUrl: getItemImageUrl(item, apiClient, !!options.preferThumb),
+        imageUrl: getItemImageUrl(item, apiClient, options),
         imageAspect: options.imageAspect,
         progressPercent: watch.progressPercent,
         played: watch.played,

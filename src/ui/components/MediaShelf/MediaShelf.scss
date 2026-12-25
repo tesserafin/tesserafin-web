@@ -103,6 +103,11 @@
     > .rf-media-shelf__item {
         width: var(--rf-media-shelf-item-width, calc(var(--rf-size-shelf-item-width, 260px) * 0.646));
     }
+
+    /* A wide picture as narrow as a poster is a stamp. */
+    > .rf-media-card--backdrop {
+        width: var(--rf-media-shelf-item-width, var(--rf-size-shelf-item-width, 260px));
+    }
 }
 
 .rf-media-shelf__scroller--spacious {

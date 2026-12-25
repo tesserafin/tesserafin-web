@@ -136,6 +136,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
                 'nextUp',
                 'latestMedia'
             ],
+            featured: { words: 'over', height: 'tall' },
             shelfDensity: 'comfortable',
             backdrop: 'none',
             shelves: {

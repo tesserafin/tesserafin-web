@@ -169,18 +169,20 @@ describe('Theme Studio — the Home composition control is real', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
         expect(selectedOrder()).toEqual([
-            'My media',
+            'Featured title',
             'Continue watching',
             'Next up',
-            'Latest from each library'
+            'Latest from each library',
+            'My media'
         ]);
 
         clickInRow('Next up', 'Move Next up up');
         expect(selectedOrder()).toEqual([
-            'My media',
+            'Featured title',
             'Next up',
             'Continue watching',
-            'Latest from each library'
+            'Latest from each library',
+            'My media'
         ]);
     });
 
@@ -195,16 +197,17 @@ describe('Theme Studio — the Home composition control is real', () => {
         clickButtonLabelled('Apply to Tesserafin');
 
         const applied = appliedManifest()?.presentation;
-        expect(applied?.page?.home?.sections).toContain('hero');
+        expect(applied?.page?.home?.sections).not.toContain('hero');
         // And the live renderer resolves it — the same call `PresentationProvider` makes.
         const resolved = resolvePresentation({ presentation: applied ?? {} });
-        expect(resolved.page.home.sections).toContain('hero');
+        expect(resolved.page.home.sections).not.toContain('hero');
     });
 
     it('refuses to empty the recipe, because the schema requires at least one section', () => {
         render();
         clickButtonLabelled('Copy Tesserafin Classic');
 
+        toggleSection('Featured title');
         toggleSection('My media');
         toggleSection('Continue watching');
         toggleSection('Next up');
