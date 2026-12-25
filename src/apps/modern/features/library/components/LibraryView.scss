@@ -18,8 +18,14 @@
 .rf-library-view__controls {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     gap: var(--rf-spacing-md, 16px);
+}
+
+.rf-library-view__sort {
+    display: flex;
+    align-items: center;
+    gap: var(--rf-spacing-xs, 4px);
 }
 
 .rf-library-view__head {
@@ -160,13 +166,11 @@
 }
 
 /*
- * On a phone the filters wrapped to four rows and the alphabet to three: ~1100px of controls before
- * the first card. One row each, scrolled sideways. The 4px padding cancelled by an equal negative
+ * On a phone the alphabet wrapped to three rows. One row, scrolled sideways. The 4px padding cancelled by an equal negative
  * margin is the focus ring's reach, kept inside the scroller's clip (#177, `HomeComposition.scss`).
  * Last in the file: it overrides the base `flex-wrap` rules above at equal specificity.
  */
 @media (width <= 40rem) {
-    .rf-library-view__controls,
     .rf-library-view__alpha-picker {
         flex-wrap: nowrap;
         overflow-x: auto;

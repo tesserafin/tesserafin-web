@@ -66,13 +66,9 @@ test.describe('library', () => {
             .poll(async () => (await cardTexts())[1])
             .toContain(OTHER_MOVIE_TITLE);
 
-        const orderSelect = page.getByRole('combobox', {
-            name: /sort order|ordre de tri/i
-        });
-        // Select by option *value* (`SortOrder.Descending`'s wire value, not its localized
-        // label) - `selectOption({ label })` only matches an exact string, not a `RegExp`, so a
-        // label-regex match here would silently fail to select anything at runtime.
-        await orderSelect.selectOption('Descending');
+        await page
+            .getByRole('button', { name: /sort order|ordre de tri/i })
+            .click();
 
         await expect(page).toHaveURL(/order=Descending/);
         await expect

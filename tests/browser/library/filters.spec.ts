@@ -105,15 +105,21 @@ for (const theme of ['official.classic', 'official.glass']) {
                 .toMatch(/^DateCreated(,|$)/);
             for (const name of FILTERS)
                 expect(asked(name), name).toBeUndefined();
+            // On a phone, the filters are in the drawer whatever the theme says.
+            const inDrawer = theme === 'official.glass' || layout === 'mobile';
             const fallback = page
                 .locator(
-                    theme === 'official.glass'
+                    inDrawer
                         ? '.rf-filter-drawer__trigger'
-                        : '.rf-library-view__controls select'
+                        : '.rf-library-view__sort ~ * select'
                 )
                 .first();
             await expect(fallback).toBeFocused();
-            if (theme === 'official.glass') {
+            // The order is no filter: it is in sight in both.
+            await expect(page.getByLabel('Sort', { exact: true })).toHaveValue(
+                'DateCreated'
+            );
+            if (inDrawer) {
                 await fallback.click();
                 await expect(page.getByRole('dialog')).toBeVisible();
                 await page.keyboard.press('Escape');
