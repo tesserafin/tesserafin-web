@@ -307,11 +307,11 @@ export const MediaCard: FC<MediaCardProps> = ({
                             <button
                                 key={action.id}
                                 type='button'
-                                className={`rf-media-card__action${
-                                    action.primary
-                                        ? ' rf-media-card__action--primary'
-                                        : ''
-                                }`}
+                                className='rf-media-card__action'
+                                data-rf-slot='icon-button'
+                                data-rf-button={
+                                    action.primary ? 'main' : undefined
+                                }
                                 data-action={action.id}
                                 aria-label={action.label}
                                 title={action.label}

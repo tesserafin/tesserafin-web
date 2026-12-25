@@ -33,14 +33,12 @@ const UserMenuButton = () => {
                 title={globalize.translate('UserMenu')}
             >
                 <IconButton
-                    size='large'
+                    data-rf-slot='avatar-button'
                     aria-label={globalize.translate('UserMenu')}
                     aria-controls={ID}
                     aria-haspopup='true'
                     onClick={onUserButtonClick}
-                    color='inherit'
                     className='rf-user-menu-button'
-                    sx={{ padding: 0 }}
                 >
                     <UserAvatar user={user} />
                 </IconButton>

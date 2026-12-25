@@ -1,0 +1,34 @@
+/* The mark and the name of the server, in the bar. */
+[data-rf-slot='brand'] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 0 0.5em;
+    border-radius: var(--rf-shape-radius-sm);
+    color: inherit;
+    font-family: var(--rf-typography-font-family-base);
+    font-weight: var(--rf-typography-font-weight-bold);
+    line-height: 1.25;
+    text-decoration: none;
+
+    img {
+        width: var(--rf-brand-mark, 1.25em);
+        height: var(--rf-brand-mark, 1.25em);
+    }
+
+    &[data-rf-size='small'] {
+        --rf-brand-mark: 1em;
+    }
+
+    &[data-rf-size='large'] {
+        --rf-brand-mark: 1.6em;
+
+        font-size: 1.0625rem;
+    }
+
+    &:hover {
+        background: var(--rf-state-hover);
+    }
+}

@@ -23,6 +23,7 @@
             "family": "serif",
             "press": "none"
         },
+        "iconButton": { "shape": "square", "fill": "none" },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "below",

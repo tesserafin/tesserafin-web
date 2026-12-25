@@ -1,24 +1,17 @@
 import icon from 'assets/branding/mark.svg';
-// biome-ignore lint/style/noRestrictedImports: the name of the server, not a button to look at.
-import Button from '@mui/material/Button';
 import React, { FC } from 'react';
 import visuallyHidden from '@mui/utils/visuallyHidden';
 import { Link } from 'react-router-dom';
 
 import type { HeaderRecipe } from 'themes/platform/contract';
 
-export type Brand = HeaderRecipe['brand'];
+import './HeaderBrand.scss';
 
-const MARK_SIZE: Record<Brand['size'], string> = {
-    small: '1em',
-    medium: '1.25em',
-    large: '1.6em'
-};
+export type Brand = HeaderRecipe['brand'];
 
 /**
  * The brand link, drawn from data (THEME-B1): the header renders it with the server's name, the
- * Theme Studio preview with a sample one. `brand` absent is the bar as it always was — the mark at
- * 1.25 em and the name.
+ * Theme Studio preview with a sample one. `brand` absent is the mark and the name.
  */
 export const HeaderBrand: FC<{
     name: string;
@@ -27,33 +20,29 @@ export const HeaderBrand: FC<{
     routed?: boolean;
 }> = ({ name, brand, routed = true }) => {
     const show = brand?.show ?? 'markAndName';
-    const size = MARK_SIZE[brand?.size ?? 'medium'];
-    return (
-        <Button
-            data-rf-slot='brand'
-            variant='text'
-            size='large'
-            color='inherit'
-            startIcon={
-                show === 'name' ? undefined : (
-                    <img
-                        src={icon}
-                        alt=''
-                        aria-hidden
-                        style={{ height: size, width: size }}
-                    />
-                )
-            }
-            {...(routed ? { component: Link, to: '/' } : { href: '#' })}
-            data-rf-header-brand={brand && show}
-            sx={brand?.size === 'large' ? { fontSize: '1.0625rem' } : undefined}
-        >
+    const content = (
+        <>
+            {show !== 'name' && <img src={icon} alt='' aria-hidden />}
             {show === 'mark' ? (
                 <span style={visuallyHidden}>{name}</span>
             ) : (
                 name
             )}
-        </Button>
+        </>
+    );
+    const look = {
+        'data-rf-slot': 'brand',
+        'data-rf-size': brand?.size,
+        'data-rf-header-brand': brand && show
+    };
+    return routed ? (
+        <Link to='/' {...look}>
+            {content}
+        </Link>
+    ) : (
+        <a href='#' {...look}>
+            {content}
+        </a>
     );
 };
 

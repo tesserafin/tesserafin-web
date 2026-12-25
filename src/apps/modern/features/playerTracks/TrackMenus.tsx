@@ -633,6 +633,7 @@ const TrackMenus: FC = () => {
         return (
             <button
                 type='button'
+                data-rf-slot='icon-button'
                 className='paper-icon-button-light autoSize'
                 title={label}
                 aria-label={label}

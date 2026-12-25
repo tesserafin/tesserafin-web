@@ -134,11 +134,9 @@ const PreviewBar: FC<{
                         actions={actions}
                         account={
                             <IconButton
-                                size='large'
-                                color='inherit'
+                                data-rf-slot='avatar-button'
                                 aria-label='User menu'
                                 className='rf-user-menu-button'
-                                sx={{ padding: 0 }}
                             >
                                 <Avatar sx={{ width: 40, height: 40 }}>
                                     M

@@ -97,6 +97,10 @@ const THEMES: readonly ThemeSummary[] = [
                 "family": "serif",
                 "press": "none"
             },
+            "iconButton": {
+                "shape": "square",
+                "fill": "none"
+            },
             "mediaCard": {
                 "imageAspect": "backdrop",
                 "titlePlacement": "below",
@@ -206,6 +210,10 @@ const THEMES: readonly ThemeSummary[] = [
                 "letters": "capitals",
                 "hover": "glow",
                 "press": "sink"
+            },
+            "iconButton": {
+                "shape": "pill",
+                "fill": "outline"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -322,6 +330,10 @@ const THEMES: readonly ThemeSummary[] = [
                 "letters": "bold",
                 "hover": "lift",
                 "press": "sink"
+            },
+            "iconButton": {
+                "shape": "soft",
+                "fill": "tonal"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -442,6 +454,10 @@ const THEMES: readonly ThemeSummary[] = [
                 "second": "glass",
                 "hover": "glow",
                 "press": "shrink"
+            },
+            "iconButton": {
+                "shape": "pill",
+                "fill": "glass"
             },
             "mediaCard": {
                 "imageAspect": "poster",

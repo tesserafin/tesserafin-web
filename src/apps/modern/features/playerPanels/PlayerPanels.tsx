@@ -78,6 +78,7 @@ const CloseButton: FC<{
 }> = ({ onClick, controlProps }) => (
     <button
         type='button'
+        data-rf-slot='icon-button'
         className='paper-icon-button-light rf-player-panel__close'
         title={globalize.translate('ButtonClose')}
         aria-label={globalize.translate('ButtonClose')}

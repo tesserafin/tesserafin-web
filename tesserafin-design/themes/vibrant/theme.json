@@ -29,6 +29,7 @@
             "hover": "lift",
             "press": "sink"
         },
+        "iconButton": { "shape": "soft", "fill": "tonal" },
         "mediaCard": {
             "shape": "ogee",
             "imageAspect": "poster",
