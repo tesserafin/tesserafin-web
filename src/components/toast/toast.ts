@@ -1,53 +1,32 @@
-import './toast.scss';
+import { settled } from 'utils/settled';
 
-interface Toast {
-    text: string;
-}
+const DURATION = 3300;
 
-let toastContainer: HTMLDivElement;
+let container: HTMLElement | undefined;
 
-function getToastContainer() {
-    if (!toastContainer) {
-        toastContainer = document.createElement('div');
-        toastContainer.classList.add('toastContainer');
+function getContainer() {
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'toastContainer';
         // Announced, not only shown: a toast is how a playback recovery tells the viewer what it is doing.
-        toastContainer.setAttribute('role', 'status');
-        toastContainer.setAttribute('aria-live', 'polite');
-        document.body.appendChild(toastContainer);
+        container.setAttribute('role', 'status');
+        container.setAttribute('aria-live', 'polite');
+        document.body.append(container);
     }
-
-    return toastContainer;
+    return container;
 }
 
-function remove(elem: HTMLElement) {
-    setTimeout(function () {
-        elem.parentNode?.removeChild(elem);
-    }, 300);
-}
+/** Says something in passing. */
+export default function toast(message: string | { text: string }) {
+    const element = document.createElement('div');
+    element.className = 'toast';
+    element.setAttribute('data-rf-slot', 'toast');
+    element.textContent = typeof message === 'string' ? message : message.text;
+    getContainer().append(element);
 
-function animateRemove(elem: HTMLElement) {
-    setTimeout(function () {
-        elem.classList.add('toastHide');
-        remove(elem);
-    }, 3300);
-}
-
-export default function (options: string | Toast) {
-    if (typeof options === 'string') {
-        options = {
-            text: options
-        } as Toast;
-    }
-
-    const elem = document.createElement('div');
-    elem.classList.add('toast');
-    elem.textContent = options.text;
-
-    getToastContainer().appendChild(elem);
-
-    setTimeout(function () {
-        elem.classList.add('toastVisible');
-
-        animateRemove(elem);
-    }, 300);
+    setTimeout(async () => {
+        element.setAttribute('data-rf-leaving', '');
+        await settled(element);
+        element.remove();
+    }, DURATION);
 }

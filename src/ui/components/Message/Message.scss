@@ -1,0 +1,70 @@
+/*
+ * What is said in passing: a `toast`, and the `tooltip` of a control. A theme chooses with
+ * `presentation.message`, or sets:
+ *
+ *   --rf-toast-{tone,ink,radius,shadow}, --rf-tooltip-{tone,ink,radius}
+ */
+@use '../../styles/overlay';
+
+[data-rf-slot='toast'],
+[data-rf-slot='tooltip'] {
+    color: var(--rf-toast-ink, var(--rf-color-background));
+    background: var(--rf-toast-tone, var(--rf-color-text));
+    border-radius: var(--rf-toast-radius, var(--rf-shape-radius-sm));
+}
+
+[data-rf-slot='toast'] {
+    box-sizing: border-box;
+    min-width: min(20rem, 100%);
+    max-width: 40rem;
+    padding: 0.9em 1.4em;
+    font-size: var(--rf-typography-font-size-md);
+    box-shadow: var(--rf-toast-shadow, var(--rf-elevation-level2));
+    animation: rf-overlay-rise var(--rf-motion-duration-normal) var(--rf-motion-easing-decelerate) both;
+}
+
+[data-rf-slot='tooltip'] {
+    padding: 0.4em 0.8em;
+    font-size: var(--rf-typography-font-size-sm);
+}
+
+[data-rf-message-style='tone'] [data-rf-slot='toast'] {
+    color: var(--rf-toast-ink, var(--rf-color-on-primary));
+    background: var(--rf-toast-tone, var(--rf-color-primary));
+}
+
+[data-rf-message-style='overlay'] [data-rf-slot='toast'],
+[data-rf-message-tooltip='overlay'] [data-rf-slot='tooltip'] {
+    @include overlay.material;
+}
+
+/* Material shows one message at a time, the older pages one above the other. */
+.toastContainer,
+.MuiSnackbar-root[class] {
+    position: fixed;
+    inset: auto;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-start: max(1rem, env(safe-area-inset-left));
+    z-index: 9999999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: start;
+    max-width: calc(100vw - 2rem);
+    pointer-events: none;
+    transform: none;
+
+    > * {
+        pointer-events: auto;
+    }
+
+    :where([data-rf-message-place='bottom'], [data-rf-message-place='top']) & {
+        inset-inline: 0;
+        align-items: center;
+        max-width: none;
+    }
+
+    :where([data-rf-message-place='top']) & {
+        inset-block: max(1rem, env(safe-area-inset-top)) auto;
+    }
+}

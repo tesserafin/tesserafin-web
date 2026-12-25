@@ -98,7 +98,7 @@
 }
 
 /* It leaves faster than it came. */
-:is([data-rf-slot='dialog'], [data-rf-slot='menu'], [data-rf-slot='veil'], .dialog-fullscreen)[data-rf-leaving] {
+:is([data-rf-slot='dialog'], [data-rf-slot='menu'], [data-rf-slot='toast'], [data-rf-slot='veil'], .dialog-fullscreen)[data-rf-leaving] {
     animation: rf-overlay-leave var(--rf-motion-duration-fast) var(--rf-motion-easing-accelerate) both;
 }
 

@@ -57,6 +57,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "enter": "grow",
                 "items": "rounded"
             },
+            "message": {
+                "place": "corner",
+                "style": "inverse",
+                "tooltip": "inverse"
+            },
             "mediaCard": {
                 "imageAspect": "poster",
                 "titlePlacement": "below",
@@ -156,6 +161,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "phone": "sheet",
                 "enter": "unfold",
                 "items": "ruled"
+            },
+            "message": {
+                "place": "bottom",
+                "style": "overlay",
+                "tooltip": "inverse"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -298,6 +308,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "phone": "sheet",
                 "enter": "fade",
                 "items": "plain"
+            },
+            "message": {
+                "place": "bottom",
+                "style": "overlay",
+                "tooltip": "overlay"
             },
             "mediaCard": {
                 "imageAspect": "backdrop",
@@ -446,6 +461,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "phone": "sheet",
                 "enter": "grow",
                 "items": "rounded"
+            },
+            "message": {
+                "place": "top",
+                "style": "tone",
+                "tooltip": "inverse"
             },
             "mediaCard": {
                 "shape": "ogee",
@@ -598,6 +618,11 @@ const THEMES: readonly ThemeSummary[] = [
                 "phone": "sheet",
                 "enter": "rise",
                 "items": "rounded"
+            },
+            "message": {
+                "place": "top",
+                "style": "overlay",
+                "tooltip": "overlay"
             },
             "mediaCard": {
                 "imageAspect": "poster",

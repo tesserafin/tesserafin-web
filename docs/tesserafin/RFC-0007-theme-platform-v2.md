@@ -319,6 +319,7 @@ What a button says about itself is published with it: `data-rf-button` (`main`, 
 What comes in front of the page is one family, whoever opens it: `dialog` with its `dialog-title`,
 `menu` with its `menu-item`s, and the `veil` between them and the page, from `presentation.overlay`.
 A theme says where a form stands; a question stays in the middle, and what one filters stays in sight.
+What is said in passing is `toast` and `tooltip`, from `presentation.message`.
 
 ### 7.2 The compiler boundary
 

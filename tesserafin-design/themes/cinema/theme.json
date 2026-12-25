@@ -52,6 +52,11 @@
             "enter": "fade",
             "items": "plain"
         },
+        "message": {
+            "place": "bottom",
+            "style": "overlay",
+            "tooltip": "overlay"
+        },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

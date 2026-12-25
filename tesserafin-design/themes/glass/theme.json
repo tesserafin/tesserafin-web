@@ -75,6 +75,11 @@
             "enter": "rise",
             "items": "rounded"
         },
+        "message": {
+            "place": "top",
+            "style": "overlay",
+            "tooltip": "overlay"
+        },
         "mediaCard": {
             "imageAspect": "poster",
             "titlePlacement": "overlay",

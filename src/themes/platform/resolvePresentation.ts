@@ -43,6 +43,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         enter: 'grow',
         items: 'plain'
     },
+    message: { place: 'corner', style: 'inverse', tooltip: 'inverse' },
     slider: { track: 'thin', ends: 'round', thumb: 'round', fill: 'solid' },
     mediaCard: {
         shape: 'rectangle',
