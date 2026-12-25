@@ -63,7 +63,7 @@ describe('export / import keeps the THEME-IDENTITY-1 keys', () => {
         expect(presentation?.page?.itemDetails?.hero).toBe('immersive');
         expect(presentation?.page?.itemDetails?.facts).toBe('inline');
         expect(presentation?.navigation?.place).toBe('header');
-        expect(presentation?.page?.itemDetails?.controls).toBe('pill');
+        expect(presentation?.page?.itemDetails?.controls).toBe('icons');
         expect(presentation?.page?.itemDetails?.people).toBe('portraits');
     });
 
