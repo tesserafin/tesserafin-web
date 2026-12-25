@@ -30,7 +30,7 @@ async function openHome(page: Page, serve: Serve, options: ServerOptions) {
                 'GET /Shows/NextUp': () => list(films.slice(0, 12))
             },
             viewAnswers(MOVIES),
-            itemAnswers()
+            itemAnswers(films)
         ]
     });
     await page.goto('/#/home');

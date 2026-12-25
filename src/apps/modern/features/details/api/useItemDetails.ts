@@ -4,7 +4,11 @@
  * A read depends on the item only, never on whether its section will be shown. Every key carries
  * the server and the item, so that a late answer cannot land on the page of another item.
  */
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import {
+    queryOptions,
+    useQuery,
+    type UseQueryResult
+} from '@tanstack/react-query';
 
 import {
     fetchAdditionalParts,
@@ -47,10 +51,8 @@ export interface ItemDetailsPrimary {
  * The item and the user, read together: without the user, the page could not tell which actions to
  * offer.
  */
-export function useItemDetailsPrimary(
-    params: DetailsRouteParams
-): UseQueryResult<ItemDetailsPrimary> {
-    return useQuery({
+export const itemDetailsPrimary = (params: DetailsRouteParams) =>
+    queryOptions({
         queryKey: detailsQueryKey(params),
         // An address that names no item has nothing to read.
         enabled: params.kind !== null,
@@ -63,7 +65,10 @@ export function useItemDetailsPrimary(
             return { item, user };
         }
     });
-}
+
+export const useItemDetailsPrimary = (
+    params: DetailsRouteParams
+): UseQueryResult<ItemDetailsPrimary> => useQuery(itemDetailsPrimary(params));
 
 type SectionQuery<T> = UseQueryResult<T>;
 
