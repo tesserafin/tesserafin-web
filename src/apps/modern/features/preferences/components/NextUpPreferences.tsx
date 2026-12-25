@@ -2,14 +2,13 @@ import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
-import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 
 import globalize from 'lib/globalize';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
+import { PreferenceSection } from './PreferenceSection';
 
 interface NextUpPreferencesProps {
     onChange: (event: React.SyntheticEvent) => void;
@@ -21,11 +20,7 @@ export function NextUpPreferences({
     values
 }: Readonly<NextUpPreferencesProps>) {
     return (
-        <Stack spacing={3}>
-            <Typography variant='h2'>
-                {globalize.translate('NextUp')}
-            </Typography>
-
+        <PreferenceSection title={globalize.translate('NextUp')}>
             <FormControl fullWidth>
                 <TextField
                     aria-describedby='display-settings-max-days-next-up-description'
@@ -83,6 +78,6 @@ export function NextUpPreferences({
                     {globalize.translate('UseEpisodeImagesInNextUpHelp')}
                 </FormHelperText>
             </FormControl>
-        </Stack>
+        </PreferenceSection>
     );
 }
