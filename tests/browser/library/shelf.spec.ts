@@ -646,8 +646,9 @@ test('Back from a cold cache requests only the pages at that depth', async ({
     server.forget();
     await page.goBack();
     await expect(card).toBeFocused();
+    // What was kept is shown at once, and asked for again behind it.
+    await expect.poll(() => pagesAsked(server).length).toBeGreaterThan(0);
     const asked = pagesAsked(server);
-    expect(asked.length).toBeGreaterThan(0);
     expect(asked.length).toBeLessThan(5);
     expect(asked.every(({ start }) => start >= 5_000)).toBe(true);
 });
