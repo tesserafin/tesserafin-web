@@ -10,6 +10,7 @@ import { presentationAttributes } from './platform/attributes';
 import type { ShownTheme } from './platform/contract';
 import { resolvePresentation } from './platform/resolvePresentation';
 import { findOfficialTheme, officialTheme } from './registry';
+import { changeTheme } from './themeTransition';
 
 export interface ShownThemes {
     app: ShownTheme;
@@ -63,10 +64,13 @@ export function showThemes(next: ShownThemes): void {
     if (app === next.app && dashboard === next.dashboard) return;
     shown = next;
     if (app !== next.app) remember(next.app);
-    for (const listener of [...listeners]) listener();
-    for (const theme of new Set([app, dashboard])) {
-        if (theme !== next.app && theme !== next.dashboard) theme?.release?.();
-    }
+    changeTheme(() => {
+        for (const listener of [...listeners]) listener();
+        for (const theme of new Set([app, dashboard])) {
+            if (theme !== shown.app && theme !== shown.dashboard)
+                theme?.release?.();
+        }
+    });
 }
 
 export const useShownTheme = (place: keyof ShownThemes): ShownTheme =>

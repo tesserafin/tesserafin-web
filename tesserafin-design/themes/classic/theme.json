@@ -38,7 +38,7 @@
         },
         "avatar": { "shape": "pill" },
         "progress": { "ends": "round", "fill": "solid", "head": "none" },
-        "motion": { "page": "slide" },
+        "motion": { "page": "slide", "theme": "fade" },
         "loading": { "style": "ring" },
         "slider": {
             "track": "medium",
