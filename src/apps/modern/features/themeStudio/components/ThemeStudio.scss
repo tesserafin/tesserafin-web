@@ -4,6 +4,10 @@
  * itself unreadable.
  */
 
+.rf-theme-studio:not(:has(.rf-theme-studio__layout)) {
+    padding-block: var(--rf-spacing-lg);
+}
+
 .rf-theme-studio__layout {
     position: fixed;
     inset: 0;
@@ -137,7 +141,7 @@
     }
 }
 
-.rf-theme-studio__start {
+.rf-theme-studio__start > .MuiFormControl-root {
     max-width: 40rem;
 }
 
@@ -173,19 +177,6 @@
 
     > li > :first-child {
         flex: 1 1 14rem;
-    }
-}
-
-.rf-theme-studio__swatches {
-    display: inline-flex;
-    margin-inline-end: 0.6em;
-
-    > span {
-        width: 1em;
-        height: 1em;
-        border: 1px solid currentColor;
-        border-radius: 50%;
-        margin-inline-end: -0.15em;
     }
 }
 

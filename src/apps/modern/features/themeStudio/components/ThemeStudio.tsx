@@ -11,7 +11,8 @@ import React, { type FC, useCallback, useRef, useState } from 'react';
 
 import { Link } from 'react-router-dom';
 
-import { themeChoice } from 'themes/registry';
+import { ThemeCard } from 'apps/modern/features/appearance/components/ThemeCard';
+import { officialTheme, themeChoice } from 'themes/registry';
 import { packageStudio } from '../accountStudio';
 import { StudioLayout, StudioPart, StudioTabs } from './StudioLayout';
 import { ContrastReport } from './ContrastReport';
@@ -274,54 +275,31 @@ export const ThemeStudio: FC<{
                         value={newName}
                         onChange={(event) => setNewName(event.target.value)}
                     />
-                    <Stack
-                        direction='row'
-                        spacing={2}
-                        sx={{
-                            flexWrap: 'wrap'
-                        }}
-                    >
-                        {sources.map((source) => (
-                            <Button
-                                key={source.id}
-                                variant='contained'
-                                onClick={() =>
-                                    start(source.id, newName, 'Local author')
-                                }
-                            >
-                                <span
-                                    aria-hidden='true'
-                                    className='rf-theme-studio__swatches'
-                                >
-                                    {[
-                                        source.tokens.color.dark.background,
-                                        source.tokens.color.dark.primary,
-                                        source.tokens.color.dark.text
-                                    ].map((color, index) => (
-                                        <span
-                                            key={index}
-                                            style={{ backgroundColor: color }}
-                                        />
-                                    ))}
-                                </span>
-                                Copy {source.name}
-                            </Button>
-                        ))}
-                        <Button
-                            variant='outlined'
-                            onClick={() => fileInput.current?.click()}
-                        >
-                            Import a draft
-                        </Button>
-                    </Stack>
                     <Typography
                         variant='body2'
-                        sx={{
-                            color: 'text.secondary'
-                        }}
+                        sx={{ color: 'text.secondary' }}
                     >
                         The official theme is copied, never modified.
                     </Typography>
+                    <div className='rf-theme-cards'>
+                        {sources.map(({ id, name }) => (
+                            <ThemeCard
+                                key={id}
+                                name={`Copy ${name}`}
+                                theme={officialTheme(id)}
+                                onChoose={() =>
+                                    start(id, newName, 'Local author')
+                                }
+                            />
+                        ))}
+                    </div>
+                    <Button
+                        variant='outlined'
+                        sx={{ alignSelf: 'start' }}
+                        onClick={() => fileInput.current?.click()}
+                    >
+                        Import a draft
+                    </Button>
                 </Stack>
             ) : (
                 <StudioLayout>
