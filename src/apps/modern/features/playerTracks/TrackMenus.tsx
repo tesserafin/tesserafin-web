@@ -14,6 +14,7 @@ import type { RepeatMode } from 'lib/tesserafin-sdk/generated/models/repeat-mode
 
 import focusManager from 'components/focusManager';
 import layoutManager from 'components/layoutManager';
+import { moveInMenu } from 'components/menuKeys';
 import {
     type TrackStream,
     trackMenuItem
@@ -211,46 +212,12 @@ const TrackMenu: FC<MenuProps> = ({
 
     const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
         const key = getKeyName(e.nativeEvent);
-        const items = [
-            ...(panelRef.current?.querySelectorAll<HTMLElement>(
-                '[role^="menuitem"]'
-            ) ?? [])
-        ];
-        const at = items.indexOf(document.activeElement as HTMLElement);
-        let next: HTMLElement | undefined;
-
-        switch (key) {
-            case 'Escape':
-            case 'Back':
-                onBack();
-                break;
-            case 'ArrowDown':
-            case 'Down':
-                next = items[(at + 1) % items.length];
-                break;
-            case 'ArrowUp':
-            case 'Up':
-                next = items[(at - 1 + items.length) % items.length];
-                break;
-            case 'Home':
-                next = items[0];
-                break;
-            case 'End':
-                next = items[items.length - 1];
-                break;
-            case 'ArrowLeft':
-            case 'ArrowRight':
-            case 'Tab':
-                // Nothing beside the list to go to; the player behind must not see these either.
-                break;
-            default:
-                return;
-        }
+        if (key === 'Escape' || key === 'Back') onBack();
+        else if (!moveInMenu(key, e.currentTarget)) return;
 
         // Handled here: neither the player's shortcuts nor the app's key-to-command layer act on it.
         e.preventDefault();
         e.stopPropagation();
-        if (next) focusManager.focus(next);
     };
 
     return (

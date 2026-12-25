@@ -22,11 +22,10 @@ for (const theme of THEMES)
             ]) {
                 await more.press('Enter');
                 await expect(menu).toBeVisible();
-                // A menu does not take the focus on a desktop. With the focus in it, closing it would
-                // leave the focus on the body.
-                const row = menu.locator('.actionSheetMenuItem').first();
-                await row.focus();
-                await expect(row).toBeFocused();
+                const rows = menu.getByRole('menuitem');
+                await expect(rows.first()).toBeFocused();
+                await page.keyboard.press('ArrowDown');
+                await expect(rows.nth(1)).toBeFocused();
                 await close();
                 await expect(menu).toHaveCount(0);
                 await expect(more).toBeFocused();

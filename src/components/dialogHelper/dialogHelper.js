@@ -388,15 +388,8 @@ export function createDialog(options = {}) {
         dlg.setAttribute('data-history', 'true');
     }
 
-    // without this safari will scroll the background instead of the dialog contents
-    // but not needed here since this is already on top of an existing dialog
-    // but skip it in IE because it's causing the entire browser to hang
-    // Also have to disable for firefox because it's causing select elements to not be clickable
-    if (options.modal !== false) {
-        dlg.setAttribute('modal', 'modal');
-        dlg.setAttribute('aria-modal', 'true');
-    }
     dlg.setAttribute('role', 'dialog');
+    if (options.modal !== false) dlg.setAttribute('aria-modal', 'true');
 
     if (options.autoFocus !== false) {
         dlg.setAttribute('data-autofocus', 'true');
