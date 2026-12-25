@@ -1,9 +1,16 @@
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { DetailItem } from '../adapters/itemDetailsApi';
 import PeopleGrid from './PeopleGrid';
+
+vi.mock('../adapters/itemDetailsApi', () => ({
+    scaledImageUrl: (
+        { Id, ServerId }: { Id: string; ServerId: string },
+        { tag }: { tag: string }
+    ) => `${ServerId}/${Id}/${tag}`
+}));
 
 (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -48,6 +55,19 @@ const render = (layout: 'cards' | 'portraits') => {
 };
 
 describe('PeopleGrid', () => {
+    it('shows the picture of whoever has one', () => {
+        const pictured = [
+            { ...people[0], PrimaryImageTag: 'tag' },
+            people[1]
+        ] as unknown as DetailItem[];
+        act(() => root.render(<PeopleGrid people={pictured} serverId='srv' />));
+        expect(
+            [...container.querySelectorAll('img')].map((img) =>
+                img.getAttribute('src')
+            )
+        ).toEqual(['srv/p1/tag']);
+    });
+
     it('lists the same people, roles and links as cards and as portraits', () => {
         const cards = render('cards');
         const portraits = render('portraits');
