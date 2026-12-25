@@ -2,7 +2,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import Switch from '@mui/material/Switch';
-import React, { type FC, useId } from 'react';
+import React, { type FC, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import HomeComposition from 'apps/modern/features/home/components/HomeComposition';
@@ -19,6 +19,12 @@ import {
 } from 'themes/registry';
 import { Title } from 'ui';
 import Button from 'ui/components/Button/Button';
+import {
+    chooseTextSize,
+    TEXT_SIZES,
+    type TextSize,
+    textSize
+} from 'themes/textSize';
 import { SelectField } from 'ui/components/Field/SelectField';
 
 import { useAppearance } from '../hooks/useAppearance';
@@ -26,6 +32,13 @@ import { useOwnTheme } from '../hooks/useOwnTheme';
 import { ThemeCard } from './ThemeCard';
 
 import './Appearance.scss';
+
+const SIZES: Record<TextSize, string> = {
+    small: 'Small',
+    normal: 'Normal',
+    large: 'Large',
+    larger: 'ExtraLarge'
+};
 
 const MODES = [
     ['auto', 'ThemeModeDevice'],
@@ -37,6 +50,8 @@ const MODES = [
 export const Appearance: FC<{ settings: UserSettings }> = ({ settings }) => {
     const { user } = useApi();
     const modeLabel = useId();
+    const sizeLabel = useId();
+    const [size, setSize] = useState(textSize);
     const {
         here,
         choice,
@@ -102,6 +117,30 @@ export const Appearance: FC<{ settings: UserSettings }> = ({ settings }) => {
                     </RadioGroup>
                 </div>
             )}
+
+            <div className='rf-appearance__choice'>
+                <span id={sizeLabel}>
+                    {globalize.translate('LabelTextSize')}
+                </span>
+                <RadioGroup
+                    row
+                    aria-labelledby={sizeLabel}
+                    value={size}
+                    onChange={(_event, value) => {
+                        chooseTextSize(value as TextSize);
+                        setSize(value as TextSize);
+                    }}
+                >
+                    {TEXT_SIZES.map((value) => (
+                        <FormControlLabel
+                            key={value}
+                            value={value}
+                            control={<Radio />}
+                            label={globalize.translate(SIZES[value])}
+                        />
+                    ))}
+                </RadioGroup>
+            </div>
 
             <FormControlLabel
                 control={

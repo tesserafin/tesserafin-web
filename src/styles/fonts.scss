@@ -1,8 +1,21 @@
 html {
-    font-size: 93%;
+    font-size: calc(93% * var(--rf-text-scale, 1));
     text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+}
+
+/* What the person chose, for every theme: `themes/textSize.ts`. */
+[data-rf-text-size='small'] {
+    --rf-text-scale: 0.9;
+}
+
+[data-rf-text-size='large'] {
+    --rf-text-scale: 1.15;
+}
+
+[data-rf-text-size='larger'] {
+    --rf-text-scale: 1.3;
 }
 
 .textarea-mono {
@@ -26,9 +39,9 @@ html {
 .layout-tv {
     /* A television is read from the same distance whatever its resolution: text follows its height,
        27px of 1080. WebOS and Tizen ask for 20px at least. */
-    font-size: max(20px, 2.5vh);
+    font-size: calc(max(20px, 2.5vh) * var(--rf-text-scale, 1));
 }
 
 .layout-mobile {
-    font-size: 90%;
+    font-size: calc(90% * var(--rf-text-scale, 1));
 }

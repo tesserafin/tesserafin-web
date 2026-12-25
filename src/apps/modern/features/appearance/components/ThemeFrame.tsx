@@ -18,7 +18,13 @@ import { AmbientScope } from 'ui/components/Ambient/Ambient';
 import './ThemeFrame.scss';
 
 /** What the document says of the person and the device, which a theme has no part in. */
-const SHARED = ['lang', 'dir', 'class', 'data-rf-reduced-motion'];
+const SHARED = [
+    'lang',
+    'dir',
+    'class',
+    'data-rf-reduced-motion',
+    'data-rf-text-size'
+];
 
 /** Material's rules stay under ours, as `MaterialProvider` puts them on the page. */
 function materialCache(container: HTMLElement): EmotionCache {
