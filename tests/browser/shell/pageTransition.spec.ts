@@ -25,18 +25,23 @@ const watchChanges = () => {
     Document.prototype.startViewTransition = function (update) {
         const transition = start.call(this, update);
         void transition.ready.then(() => {
-            // The browser may list the one animation of a layer twice.
-            const byLayer = new Map<string, string>();
-            for (const animation of document.getAnimations()) {
-                const { animationName: name } = animation as CSSAnimation;
-                const { pseudoElement } = animation.effect as KeyframeEffect;
-                if (name?.startsWith('rf-page'))
-                    byLayer.set(`${pseudoElement} ${name}`, name);
-            }
+            const names = document
+                .getAnimations()
+                .map((animation) => ({
+                    name: (animation as CSSAnimation).animationName,
+                    layer: (animation.effect as KeyframeEffect).pseudoElement
+                }))
+                // The artwork leaves with its page when the next one has no poster yet.
+                .filter(
+                    ({ name, layer }) =>
+                        name?.startsWith('rf-page') &&
+                        !layer?.includes('rf-artwork')
+                )
+                .map(({ name }) => name);
             changes.push({
                 direction:
                     document.documentElement.getAttribute('data-rf-navigation'),
-                animations: [...byLayer.values()].sort(),
+                animations: names.sort(),
                 scrollY: window.scrollY,
                 overflow:
                     document.documentElement.scrollWidth -
@@ -69,21 +74,6 @@ async function openHome(page: Page, serve: Serve) {
     });
     await page.goto('/#/home');
     await page.locator('[data-rf-slot="media-card"]').nth(40).waitFor();
-    // At rest: a slow browser may still be showing how Home itself arrived.
-    await expect
-        .poll(() =>
-            page.evaluate(
-                () =>
-                    document
-                        .getAnimations()
-                        .filter(({ effect }) =>
-                            (
-                                effect as KeyframeEffect
-                            ).pseudoElement?.startsWith('::view-transition')
-                        ).length
-            )
-        )
-        .toBe(0);
 }
 
 test('a page change animates the two pages, each way', async ({

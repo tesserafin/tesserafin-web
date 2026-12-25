@@ -66,6 +66,16 @@ const version = (Id: string, Name: string) => ({
     ]
 });
 
+const PEOPLE = [
+    { Id: 'person-1', Name: 'Fixture Director', Type: 'Director' },
+    {
+        Id: 'person-2',
+        Name: 'Fixture Actor',
+        Type: 'Actor',
+        Role: 'Someone'
+    }
+];
+
 export const MOVIE = item('movie-1', 'Fixture Movie', 'Movie', {
     MediaType: 'Video',
     CanDelete: true,
@@ -77,15 +87,7 @@ export const MOVIE = item('movie-1', 'Fixture Movie', 'Movie', {
     Genres: ['Drama'],
     GenreItems: [{ Id: 'genre-1', Name: 'Drama' }],
     Studios: [{ Id: 'studio-1', Name: 'Fixture Studio' }],
-    People: [
-        { Id: 'person-1', Name: 'Fixture Director', Type: 'Director' },
-        {
-            Id: 'person-2',
-            Name: 'Fixture Actor',
-            Type: 'Actor',
-            Role: 'Someone'
-        }
-    ],
+    People: PEOPLE,
     MediaSources: [
         version('movie-1', 'Version A'),
         version('movie-1-alt', 'Version B')
@@ -162,7 +164,12 @@ const ITEMS = [
 
 /** The items above, and what their pages ask. An item with an image has a drawn one. */
 export const itemAnswers = (items: readonly Item[] = ITEMS): Answers => ({
-    'GET /Items/:id': ({ params }) => items.find(({ Id }) => Id === params.id),
+    // One of its people too: staying on a link asks for what it opens.
+    'GET /Items/:id': ({ params }) =>
+        items.find(({ Id }) => Id === params.id) ??
+        (PEOPLE.some(({ Id }) => Id === params.id)
+            ? { ...PERSON, Id: params.id }
+            : undefined),
     'GET /Items/:id/Ancestors': [],
     'GET /Items/:id/Collections': list([]),
     'GET /Items/:id/Similar': list([]),
