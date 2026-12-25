@@ -404,7 +404,7 @@ describe('Theme Studio — the Item Details composition control is real', () => 
         // not quietly turn Glass's immersive, inline-facts page back into Classic's.
         expect(applied?.page?.itemDetails?.hero).toBe('immersive');
         expect(applied?.page?.itemDetails?.facts).toBe('inline');
-        expect(applied?.page?.itemDetails?.controls).toBe('pill');
+        expect(applied?.page?.itemDetails?.controls).toBe('icons');
         expect(applied?.page?.itemDetails?.people).toBe('portraits');
         expect(applied?.navigation?.place).toBe('header');
         expect(applied?.mediaCard?.titlePlacement).toBe('wide');
