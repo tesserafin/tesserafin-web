@@ -133,6 +133,48 @@ for (const motion of ['fade', 'rise', 'zoom', 'dip', 'turn', 'toss']) {
     });
 }
 
+/** The layers of the artwork in the last page change; the browser names its own animations. */
+const artworkOf = (page: Page) =>
+    page.evaluate(() => {
+        const layers = document
+            .getAnimations()
+            .map(({ effect }) => (effect as KeyframeEffect).pseudoElement)
+            .filter((layer) => layer?.includes('(rf-artwork)'));
+        return [...new Set(layers)].sort();
+    });
+
+test('the artwork one opens goes along, and comes back to its card', async ({
+    page,
+    serve
+}) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await openHome(page, serve);
+    // Long enough to look at.
+    await page.addStyleTag({
+        content: ':root { --rf-motion-duration-normal: 1500ms !important; }'
+    });
+    const both = [
+        '::view-transition-group(rf-artwork)',
+        '::view-transition-new(rf-artwork)',
+        '::view-transition-old(rf-artwork)'
+    ];
+    const card = page.locator(`a[href*="id=${MOVIE.Id}&"]`).last();
+    await card.scrollIntoViewIfNeeded();
+    // What one stays on is asked for before it is opened.
+    const asked = page.waitForResponse((response) =>
+        response.url().includes(`/Items/${MOVIE.Id}`)
+    );
+    await card.hover();
+    await asked;
+    await page.waitForTimeout(500);
+    await card.click();
+    await expect.poll(() => artworkOf(page)).toEqual(both);
+    await expect.poll(() => artworkOf(page), { timeout: 8000 }).toEqual([]);
+
+    await page.goBack();
+    await expect.poll(() => artworkOf(page)).toEqual(both);
+});
+
 test('nothing moves for a viewer who asked for less motion', async ({
     page,
     serve

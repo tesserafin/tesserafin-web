@@ -340,7 +340,8 @@ How far something is, is `progress`: `--rf-progress-at` says it, from 0 to 1, fo
 takes, it is `loading`, from `presentation.loading`. With less motion, it fades instead of moving.
 
 How the window changes is `presentation.motion`: `page` from one page to the next, `theme` when this
-theme takes the place of another. The header, the navigation and the player keep still while a page
+theme takes the place of another. With `artwork: "carry"`, the picture of the card one opens becomes
+that of the item's page, and goes back to its card. The header, the navigation and the player keep still while a page
 changes, and the page that arrives is live from its first frame. A theme may draw its own movement
 with `--rf-page-in`, `--rf-page-out` and their durations. Nobody who asked for less motion sees any.
 

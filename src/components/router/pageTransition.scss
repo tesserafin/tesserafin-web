@@ -58,6 +58,33 @@
     z-index: 2;
 }
 
+/* The artwork that goes along (`artworkMotion.ts`): the browser's own movement, at the theme's pace. */
+::view-transition-group(rf-artwork) {
+    z-index: 1;
+    animation: revert;
+    animation-duration: calc(var(--rf-motion-duration-normal) * 1.6);
+    animation-timing-function: var(--rf-motion-easing-decelerate);
+}
+
+::view-transition-old(rf-artwork),
+::view-transition-new(rf-artwork) {
+    height: 100%;
+    overflow: clip;
+    object-fit: cover;
+    animation: revert;
+    animation-duration: inherit;
+}
+
+/* Its page is not ready, or shows it nowhere: it leaves with the rest. */
+::view-transition-old(rf-artwork):only-child {
+    opacity: 0;
+    animation: rf-page-leave var(--rf-page-out-duration, calc(var(--rf-motion-duration-fast) * 0.75)) var(--rf-page-out-easing, var(--rf-motion-easing-decelerate));
+}
+
+::view-transition-new(rf-artwork):only-child {
+    animation: none;
+}
+
 /* Going deeper, pages travel towards the start of the line; coming back, towards its end. */
 :root {
     --rf-page-way: 0;

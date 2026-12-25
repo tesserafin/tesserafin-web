@@ -1,11 +1,13 @@
 import React, {
     useEffect,
     useInsertionEffect,
+    useLayoutEffect,
     useReducer,
     ViewTransition
 } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
+import { placeArtwork } from './artworkMotion';
 import { latestMotion, pageKey } from './navigationMotion';
 
 import { watchLinks } from './prefetchItem';
@@ -35,6 +37,9 @@ const PageTransition = () => {
         }
     }, [key]);
 
+    // Before the browser looks at the page that arrives.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: one page change, one artwork
+    useLayoutEffect(placeArtwork, [key]);
     useEffect(watchLinks, []);
 
     return (
