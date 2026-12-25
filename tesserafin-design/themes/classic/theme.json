@@ -46,6 +46,12 @@
             "thumb": "round",
             "fill": "solid"
         },
+        "list": {
+            "rows": "plain",
+            "density": "comfortable",
+            "highlight": "tint",
+            "numbers": "plain"
+        },
         "nowPlaying": {
             "place": "island",
             "material": "surface",

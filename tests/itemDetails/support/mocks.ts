@@ -61,6 +61,11 @@ vi.mock('../../../src/hooks/useApi', () => ({
 vi.mock('../../../src/components/playback/playbackmanager', async () => ({
     playbackManager: (await import('./outside')).playbackManager
 }));
+// Nothing plays here.
+vi.mock('../../../src/apps/modern/features/nowPlaying/nowPlaying', () => ({
+    getNowPlaying: () => null,
+    subscribeNowPlaying: () => () => undefined
+}));
 vi.mock('../../../src/components/itemContextMenu', async () => ({
     default: (await import('./outside')).itemContextMenu
 }));

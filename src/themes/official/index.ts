@@ -67,6 +67,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "thumb": "round",
                 "fill": "solid"
             },
+            "list": {
+                "rows": "plain",
+                "density": "comfortable",
+                "highlight": "tint",
+                "numbers": "plain"
+            },
             "nowPlaying": {
                 "place": "island",
                 "material": "surface",
@@ -204,6 +210,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "thumb": "square",
                 "fill": "solid"
+            },
+            "list": {
+                "rows": "ruled",
+                "density": "spacious",
+                "highlight": "shift",
+                "numbers": "large"
             },
             "nowPlaying": {
                 "place": "bar",
@@ -390,6 +402,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "square",
                 "thumb": "bar",
                 "fill": "notches"
+            },
+            "list": {
+                "rows": "ruled",
+                "density": "comfortable",
+                "highlight": "edge",
+                "numbers": "badge"
             },
             "nowPlaying": {
                 "place": "bar",
@@ -580,6 +598,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "thumb": "round",
                 "fill": "stripes"
             },
+            "list": {
+                "rows": "striped",
+                "density": "comfortable",
+                "highlight": "fill",
+                "numbers": "badge"
+            },
             "nowPlaying": {
                 "place": "corner",
                 "material": "tone",
@@ -767,6 +791,12 @@ const THEMES: readonly ThemeSummary[] = [
                 "ends": "round",
                 "thumb": "round",
                 "fill": "solid"
+            },
+            "list": {
+                "rows": "cards",
+                "density": "comfortable",
+                "highlight": "tint",
+                "numbers": "plain"
             },
             "nowPlaying": {
                 "place": "island",

@@ -1,0 +1,368 @@
+/*
+ * What is read in order (`media-list`), one `media-row` after the other. A theme chooses with
+ * `presentation.list`, or sets:
+ *
+ *   --rf-list-gap                        between two rows
+ *   --rf-list-pad                        above and below what a row holds
+ *   --rf-list-radius                     the corners of a row
+ *   --rf-list-rule                       the line under a row
+ *   --rf-list-fill, --rf-list-stripe     behind a row, and behind every other one
+ *   --rf-list-hover, --rf-list-hover-ink behind the row under the pointer, and what is on it
+ *   --rf-list-number-{size,font,color}   the place of a row in the list
+ */
+@use '../../styles/focus';
+
+:where([data-rf-list-density='compact']) {
+    --rf-list-pad: 0.3rem;
+}
+
+:where([data-rf-list-density='spacious']) {
+    --rf-list-pad: 0.95rem;
+}
+
+:where([data-rf-list-rows='ruled']) {
+    --rf-list-radius: 0;
+    --rf-list-rule: 1px solid var(--rf-color-divider);
+}
+
+:where([data-rf-list-rows='striped']) {
+    --rf-list-stripe: color-mix(in srgb, currentcolor 7%, transparent);
+}
+
+:where([data-rf-list-rows='cards']) {
+    --rf-list-gap: 0.4rem;
+    --rf-list-fill: color-mix(in srgb, var(--rf-color-surface-raised) 70%, transparent);
+}
+
+:where([data-rf-list-highlight='fill']) {
+    --rf-list-hover: var(--rf-color-primary);
+    --rf-list-hover-ink: var(--rf-color-on-primary);
+}
+
+:where([data-rf-list-numbers='large']) {
+    --rf-list-number-size: 1.9em;
+    --rf-list-number-font: var(--rf-typography-display-font-family);
+}
+
+[data-rf-slot='media-list'] {
+    display: grid;
+    gap: var(--rf-list-gap, 0);
+    max-width: 75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    container-type: inline-size;
+}
+
+/* A remote moves the focus as a pointer moves. */
+@mixin reached {
+    color: var(--rf-list-hover-ink, inherit);
+    background: var(--rf-list-hover, var(--rf-state-hover));
+
+    :where([data-rf-list-highlight='edge']) & {
+        box-shadow: inset 4px 0 0 var(--rf-color-primary);
+
+        &:dir(rtl) {
+            box-shadow: inset -4px 0 0 var(--rf-color-primary);
+        }
+    }
+
+    :where([data-rf-list-highlight='shift']) & {
+        padding-inline: 1.5rem 0;
+    }
+}
+
+[data-rf-slot='media-row'] {
+    --_fill: var(--rf-list-fill, transparent);
+
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--rf-control-height, 2.6rem);
+    padding: var(--rf-list-pad, 0.55rem) 0.75rem;
+    background: var(--_fill);
+    border-block-end: var(--rf-list-rule, 0);
+    border-radius: var(--rf-list-radius, var(--rf-shape-radius-sm));
+    transition:
+        background-color var(--rf-motion-duration-fast) var(--rf-motion-easing-standard),
+        padding var(--rf-motion-duration-fast) var(--rf-motion-easing-standard);
+
+    &:nth-child(odd) {
+        --_fill: var(--rf-list-stripe, var(--rf-list-fill, transparent));
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            @include reached;
+        }
+    }
+
+    :where(.layout-tv) &:focus-within {
+        @include reached;
+    }
+
+    [data-rf-reduced-motion] & {
+        transition: none;
+    }
+
+    &:has(.rf-media-row__link:active) {
+        background: var(--rf-list-hover, var(--rf-state-focus));
+    }
+}
+
+.rf-media-row__lead {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 1.6em;
+    font-family: var(--rf-list-number-font, inherit);
+    font-size: var(--rf-list-number-size, 1em);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+
+    > * {
+        grid-area: 1 / 1;
+    }
+
+    :where([data-rf-list-numbers='badge']) & {
+        width: 2.1em;
+        height: 2.1em;
+        color: var(--rf-color-on-primary);
+        font-weight: var(--rf-typography-font-weight-bold);
+        background: var(--rf-color-primary);
+        border-radius: var(--rf-badge-radius, 999px);
+        corner-shape: var(--rf-badge-corner, round);
+    }
+}
+
+.rf-media-row__number {
+    color: var(--rf-list-number-color, inherit);
+    opacity: var(--rf-list-number-opacity, 0.72);
+
+    :where([data-rf-list-numbers='badge'], [data-rf-list-numbers='large']) & {
+        opacity: 1;
+    }
+
+    :where([data-rf-list-numbers='none']) & {
+        visibility: hidden;
+    }
+}
+
+/* The badge has the colour the row takes. */
+@media (hover: hover) {
+    :where([data-rf-list-highlight='fill'][data-rf-list-numbers='badge']) [data-rf-slot='media-row']:hover .rf-media-row__lead {
+        color: var(--rf-color-primary);
+        background: var(--rf-color-on-primary);
+    }
+}
+
+/* Under the pointer, the place of the row becomes what a press does. */
+.rf-media-row__play {
+    font-size: 1.4rem;
+    opacity: 0;
+}
+
+@mixin says-play {
+    .rf-media-row__lead:has(.rf-media-row__play) {
+        > * {
+            opacity: 0;
+        }
+
+        > .rf-media-row__play {
+            opacity: 1;
+        }
+    }
+}
+
+@media (hover: hover) {
+    [data-rf-slot='media-row']:hover {
+        @include says-play;
+    }
+}
+
+[data-rf-slot='media-row']:has(> * > .rf-media-row__link:focus-visible) {
+    @include says-play;
+}
+
+.rf-media-row__link {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    @include focus.inside;
+
+    /* The ring goes around what answers. */
+    &:focus-visible {
+        --rf-focus-ring: none;
+    }
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        border-radius: inherit;
+    }
+
+    &:focus-visible::after {
+        border-radius: var(--rf-list-radius, var(--rf-shape-radius-sm));
+
+        @include focus.ring;
+    }
+}
+
+.rf-media-row__words {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.rf-media-row__title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    [data-rf-current] & {
+        color: var(--rf-color-primary);
+        font-weight: var(--rf-typography-font-weight-bold);
+    }
+
+    @media (hover: hover) {
+        [data-rf-current]:hover & {
+            color: var(--rf-list-hover-ink, var(--rf-color-primary));
+        }
+    }
+
+    [data-rf-slot='media-row']:has(.rf-media-row__text) & {
+        font-weight: var(--rf-typography-font-weight-bold);
+    }
+}
+
+.rf-media-row__subtitle,
+.rf-media-row__text,
+.rf-media-row__meta {
+    font-size: var(--rf-typography-font-size-sm);
+    opacity: 0.78;
+}
+
+.rf-media-row__subtitle {
+    display: block;
+}
+
+.rf-media-row__text {
+    display: -webkit-box;
+    max-width: 65ch;
+    margin: 0.25rem 0 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.rf-media-row__meta {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.rf-media-row__image {
+    position: relative;
+    flex: none;
+    width: 3rem;
+    aspect-ratio: 1;
+    overflow: clip;
+    background: color-mix(in srgb, currentcolor 10%, transparent);
+    border-radius: var(--rf-shape-radius-sm);
+
+    &[data-rf-aspect='backdrop'] {
+        width: clamp(7rem, 22cqi, 14rem);
+        aspect-ratio: 16 / 9;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    [data-rf-slot='progress'] {
+        position: absolute;
+        inset: auto 0 0;
+    }
+}
+
+.rf-media-row__played {
+    flex: none;
+}
+
+.rf-media-row__actions {
+    z-index: 1;
+    display: flex;
+    flex: none;
+    gap: 0.25rem;
+}
+
+.rf-media-row__bars {
+    display: flex;
+    gap: 2px;
+    align-items: end;
+    height: 1rem;
+
+    i {
+        width: 3px;
+        height: 100%;
+        background: var(--rf-color-primary);
+        transform-origin: bottom;
+        scale: 1 0.35;
+        animation: rf-media-row-bars 0.9s ease-in-out infinite alternate;
+
+        &:nth-child(2) {
+            animation-delay: -0.5s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: -0.25s;
+        }
+
+        :where([data-rf-current='paused']) & {
+            animation: none;
+        }
+
+        :where([data-rf-list-numbers='badge']) & {
+            background: currentcolor;
+        }
+    }
+
+    [data-rf-reduced-motion] & i {
+        animation: none;
+    }
+}
+
+@keyframes rf-media-row-bars {
+    to {
+        scale: 1 1;
+    }
+}
+
+/* A phone: the words first. */
+@container (width <= 34rem) {
+    [data-rf-slot='media-row'] {
+        gap: 0.7rem;
+        padding-inline: 0.4rem;
+    }
+
+    .rf-media-row__text {
+        display: none;
+    }
+
+    [data-rf-slot='media-row']:has([data-rf-aspect='backdrop']) .rf-media-row__lead {
+        display: none;
+    }
+}

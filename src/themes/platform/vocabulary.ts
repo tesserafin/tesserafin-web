@@ -303,6 +303,32 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    list: group(
+        'Lists',
+        {
+            rows: choice('A row is', {
+                plain: 'On the page itself',
+                ruled: 'Above a line',
+                striped: 'Darker, every other one',
+                cards: 'A card of its own'
+            }),
+            density: choice('Height', DENSITY),
+            highlight: choice('Under the pointer', {
+                tint: 'It is tinted',
+                fill: 'It takes the main colour',
+                edge: 'It gets an edge',
+                shift: 'It moves aside'
+            }),
+            numbers: choice('Its place in the list', {
+                plain: 'As the text',
+                large: 'Large, in the typeface of the titles',
+                badge: 'On a badge',
+                none: 'Not shown'
+            })
+        },
+        'The tracks of an album, the episodes of a season, a playlist.'
+    ),
+
     nowPlaying: group(
         'What is playing',
         {

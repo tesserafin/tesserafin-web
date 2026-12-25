@@ -52,6 +52,12 @@
             "thumb": "bar",
             "fill": "notches"
         },
+        "list": {
+            "rows": "ruled",
+            "density": "comfortable",
+            "highlight": "edge",
+            "numbers": "badge"
+        },
         "nowPlaying": {
             "place": "bar",
             "material": "surface",

@@ -363,11 +363,6 @@ input.rf-now-playing__volume {
             display: block;
         }
     }
-
-    /* It covers a corner only: a page need not end above it. */
-    :root[data-rf-now-playing-place='corner']:has(.rf-now-playing:not([data-rf-away])) {
-        --rf-now-playing-room: initial;
-    }
 }
 
 /* The artwork, enlarged behind it all. */

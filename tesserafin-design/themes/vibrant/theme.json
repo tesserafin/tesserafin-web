@@ -53,6 +53,12 @@
             "thumb": "round",
             "fill": "stripes"
         },
+        "list": {
+            "rows": "striped",
+            "density": "comfortable",
+            "highlight": "fill",
+            "numbers": "badge"
+        },
         "nowPlaying": {
             "place": "corner",
             "material": "tone",
