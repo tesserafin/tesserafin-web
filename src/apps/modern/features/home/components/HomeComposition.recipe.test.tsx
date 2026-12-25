@@ -221,6 +221,13 @@ const PRE_BINDING_ORDER = [
     'LatestFromLibrary Shows'
 ];
 
+/** Classic: what one was watching first, and the libraries, which its side column names, last. */
+const CLASSIC_ORDER = [
+    'The Quiet Harbour',
+    ...PRE_BINDING_ORDER.slice(1),
+    'HeaderMyMedia'
+];
+
 describe('Home composition — the platform default', () => {
     it('reproduces the composition Home had before the binding', async () => {
         await render(<HomeComposition />);
@@ -245,16 +252,18 @@ describe('Home composition — the platform default', () => {
 });
 
 describe('Home composition — two shipped themes, two compositions', () => {
-    it('renders Classic in the default order, with no hero', async () => {
+    it('renders Classic with a low hero, the words beside its picture', async () => {
         await render(
             <PresentationProvider theme={officialTheme('official.classic')}>
                 <HomeComposition />
             </PresentationProvider>
         );
-        expect(headings()).toEqual(PRE_BINDING_ORDER);
-        expect(
-            container.querySelector('[data-rf-slot="home-hero"]')
-        ).toBeNull();
+        expect(headings()).toEqual(CLASSIC_ORDER);
+        const hero = container.querySelector<HTMLElement>(
+            '[data-rf-slot="home-hero"]'
+        );
+        expect(hero?.dataset.rfWords).toBe('beside');
+        expect(hero?.dataset.rfHeight).toBe('low');
     });
 
     it('renders Glass hero-first, with libraries last', async () => {
@@ -440,7 +449,7 @@ it('the page follows the theme while it is open', async () => {
         );
     const classic = officialTheme('official.classic');
     await show(classic);
-    expect(headings()).toEqual(PRE_BINDING_ORDER);
+    expect(headings()).toEqual(CLASSIC_ORDER);
 
     await show({
         presentation: {
@@ -458,5 +467,5 @@ it('the page follows the theme while it is open', async () => {
     ).not.toBeNull();
 
     await show(classic);
-    expect(headings()).toEqual(PRE_BINDING_ORDER);
+    expect(headings()).toEqual(CLASSIC_ORDER);
 });
