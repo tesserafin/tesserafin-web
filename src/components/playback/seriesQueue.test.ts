@@ -58,6 +58,7 @@ async function page(_seriesId: string, query: EpisodeQuery) {
 
 const getEpisodes = vi.fn(page);
 const reportPlaybackStopped = vi.fn(async () => undefined);
+const reportPlaybackProgress = vi.fn(async () => undefined);
 const alerts = vi.fn(async () => undefined);
 let activeUserId = USER_ID;
 
@@ -87,7 +88,7 @@ const apiClient = {
         `http://127.0.0.1:8096/${path}?${new URLSearchParams(options)}`,
     isMinServerVersion: () => true,
     reportPlaybackStart: async () => undefined,
-    reportPlaybackProgress: async () => undefined,
+    reportPlaybackProgress,
     reportPlaybackStopped,
     sendMessage: () => undefined,
     ajax: async () => ({})
@@ -364,5 +365,14 @@ describe('ordered series playback', { timeout: 30000 }, () => {
                 ([r]) => r.createPlaybackSessionRequest.ItemId
             )
         ).toEqual(['episode-1', 'episode-25']);
+    });
+
+    it('tells the server the time every ten seconds, not each time the player does', async () => {
+        await manager.play({ items: [series], startPositionTicks: 0 });
+        reportPlaybackProgress.mockClear();
+        for (let i = 0; i < 8; i++) Events.trigger(player, 'timeupdate');
+        expect(reportPlaybackProgress).not.toHaveBeenCalled();
+        Events.trigger(player, 'pause');
+        expect(reportPlaybackProgress).toHaveBeenCalledOnce();
     });
 });

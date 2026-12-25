@@ -4465,11 +4465,6 @@ export class PlaybackManager {
             }
         }
 
-        function onPlaybackTimeUpdate() {
-            const player = this;
-            sendProgressUpdate(player, 'timeupdate');
-        }
-
         function onPlaybackPause() {
             const player = this;
             sendProgressUpdate(player, 'pause');
@@ -4541,7 +4536,6 @@ export class PlaybackManager {
 
             if (enableLocalPlaylistManagement(player)) {
                 Events.on(player, 'error', onPlaybackError);
-                Events.on(player, 'timeupdate', onPlaybackTimeUpdate);
                 Events.on(player, 'pause', onPlaybackPause);
                 Events.on(player, 'unpause', onPlaybackUnpause);
                 Events.on(player, 'volumechange', onPlaybackVolumeChange);
@@ -4565,7 +4559,6 @@ export class PlaybackManager {
                     'itemstopped',
                     onPlaybackStoppedFromSelfManagingPlayer
                 );
-                Events.on(player, 'timeupdate', onPlaybackTimeUpdate);
                 Events.on(player, 'pause', onPlaybackPause);
                 Events.on(player, 'unpause', onPlaybackUnpause);
                 Events.on(player, 'volumechange', onPlaybackVolumeChange);
