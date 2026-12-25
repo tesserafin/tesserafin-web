@@ -1,0 +1,248 @@
+/*
+ * What is on or off, and one among several: `checkbox`, `switch` and `radio`. The inputs themselves
+ * are drawn, so that Material, an older element and plain markup show the same one. A theme chooses
+ * with `presentation.toggle`, or sets:
+ *
+ *   --rf-toggle-size                    the height of a box; the rest follows
+ *   --rf-toggle-radius, --rf-toggle-corner
+ *   --rf-toggle-tone, --rf-toggle-ink   what is on, and the mark on it
+ *   --rf-toggle-fill                    what is off, in percent of the text
+ *   --rf-toggle-edge{,-width,-color}    its border, in percent
+ *   --rf-toggle-edge-on                 the colour of the border of what is on
+ *   --rf-switch-radius, --rf-switch-inset   the ends of a track, and how much of it is cut away (0 to 0.5)
+ *   --rf-switch-{thumb,scale}{,-on}     the colour and the size of what slides
+ *   --rf-switch-track-on                the track of what is on
+ */
+@use '../../styles/corners';
+
+$marks: (
+    check: polygon(14% 44%, 0 58%, 38% 92%, 100% 24%, 86% 10%, 37% 65%),
+    cross: polygon(16% 0, 0 16%, 34% 50%, 0 84%, 16% 100%, 50% 66%, 84% 100%, 100% 84%, 66% 50%, 100% 16%, 84% 0, 50% 34%),
+    dot: circle(36%),
+    fill: circle(0)
+);
+
+@include corners.choices(toggle, 0.35em);
+
+@each $mark, $path in $marks {
+    :where([data-rf-toggle-mark='#{$mark}']) {
+        --rf-toggle-mark: #{$path};
+    }
+}
+
+@mixin mark($path) {
+    &::before {
+        width: calc(var(--_size) * 0.6);
+        height: calc(var(--_size) * 0.6);
+        background: currentcolor;
+        clip-path: $path;
+        content: '';
+    }
+}
+
+/* What slides from one end of its track to the other. */
+@mixin track {
+    width: calc(var(--_size) * 1.8);
+    padding-block: calc(var(--_size) * var(--rf-switch-inset, 0));
+    background-clip: var(--rf-switch-clip, border-box);
+    border-radius: var(--rf-switch-radius, 999px);
+    corner-shape: round;
+    clip-path: none;
+    justify-content: start;
+
+    &::before {
+        width: calc(var(--_size) - 2 * var(--_width));
+        height: calc(var(--_size) - 2 * var(--_width));
+        background: var(--rf-switch-thumb, currentcolor);
+        border-radius: inherit;
+        clip-path: none;
+        scale: var(--rf-switch-scale, 0.6);
+        transition-property: translate, scale, background-color;
+        transition-duration: var(--rf-motion-duration-normal);
+        transition-timing-function: var(--rf-motion-easing-standard);
+        content: '';
+    }
+
+    &:checked {
+        background-color: var(--rf-switch-track-on, var(--rf-toggle-tone, var(--rf-color-primary)));
+    }
+
+    &:checked::before {
+        background: var(--rf-switch-thumb-on, currentcolor);
+        scale: var(--rf-switch-scale-on, 0.84);
+        translate: calc(var(--_size) * 0.8);
+    }
+
+    &:checked:dir(rtl)::before {
+        translate: calc(var(--_size) * -0.8);
+    }
+
+    /* Neither on nor off: half way. */
+    &[data-indeterminate='true']::before {
+        background: currentcolor;
+        translate: calc(var(--_size) * 0.4);
+    }
+}
+
+:where([data-rf-toggle-switch='square']) {
+    --rf-switch-radius: 0;
+}
+
+/* White on half of the text's colour: enough contrast on a light page as on a dark one. */
+:where([data-rf-toggle-switch='filled']) {
+    --rf-switch-edge: 0%;
+    --rf-switch-fill: 50%;
+    --rf-switch-thumb: #fff;
+    --rf-switch-scale: 0.88;
+    --rf-switch-scale-on: 0.88;
+}
+
+/* A thin track under a thumb that is larger than it. */
+:where([data-rf-toggle-switch='thin']) {
+    --rf-switch-edge: 0%;
+    --rf-switch-fill: 42%;
+    --rf-switch-inset: 0.26;
+    --rf-switch-clip: content-box;
+    --rf-switch-scale: 1;
+    --rf-switch-scale-on: 1;
+    --rf-switch-thumb-on: var(--rf-toggle-tone, var(--rf-color-primary));
+    --rf-switch-track-on: color-mix(in srgb, var(--rf-toggle-tone, var(--rf-color-primary)) 45%, transparent);
+}
+
+[data-rf-slot='checkbox'],
+[data-rf-slot='radio'],
+[data-rf-slot='switch'] {
+    --_size: var(--rf-toggle-size, 1.35rem);
+    --_width: var(--rf-toggle-edge-width, 2px);
+    --_edge: var(--rf-toggle-edge, 62%);
+    --_fill: var(--rf-toggle-fill, 0%);
+
+    position: relative;
+    display: inline-grid;
+    flex-shrink: 0;
+    align-content: center;
+    justify-content: center;
+    justify-items: center;
+    box-sizing: border-box;
+    width: var(--_size);
+    height: var(--_size);
+    margin: 0;
+    color: inherit;
+    background-color: color-mix(in srgb, currentcolor var(--_fill), transparent);
+    border: var(--_width) solid color-mix(in srgb, var(--rf-toggle-edge-color, currentcolor) var(--_edge), transparent);
+    opacity: 1;
+    appearance: none;
+    cursor: pointer;
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: var(--rf-motion-duration-fast);
+
+    &:checked,
+    &[data-indeterminate='true'] {
+        color: var(--rf-toggle-ink, var(--rf-color-on-primary));
+        background-color: var(--rf-toggle-tone, var(--rf-color-primary));
+        border-color: var(--rf-toggle-edge-on, transparent);
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    /* The colours of the person, not ours: the browser draws it. */
+    @media (forced-colors: active) {
+        appearance: auto;
+    }
+}
+
+[data-rf-slot='checkbox'] {
+    @include corners.corners(toggle, 0.35em);
+
+    &:checked {
+        @include mark(var(--rf-toggle-mark, #{map-get($marks, check)}));
+    }
+
+    &[data-indeterminate='true'] {
+        @include mark(inset(40% 5%));
+    }
+}
+
+[data-rf-slot='radio'] {
+    border-radius: 50%;
+
+    &:checked {
+        @include mark(circle(38%));
+    }
+}
+
+[data-rf-slot='switch'] {
+    --_edge: var(--rf-switch-edge, var(--rf-toggle-edge, 62%));
+    --_fill: var(--rf-switch-fill, var(--rf-toggle-fill, 0%));
+
+    @include track;
+}
+
+/* Material and the older elements put the input in something that catches the pointer. */
+.MuiCheckbox-root,
+.MuiRadio-root,
+.MuiSwitch-root {
+    --rf-focus-ring: none;
+
+    width: auto;
+    height: auto;
+    padding: 9px;
+    overflow: visible;
+    background: none !important;
+
+    > svg,
+    .MuiSwitch-track,
+    .MuiSwitch-thumb {
+        display: none;
+    }
+}
+
+.MuiSwitch-switchBase {
+    --rf-focus-ring: none;
+
+    position: static;
+    padding: 0;
+    background: none;
+    transform: none !important;
+}
+
+.PrivateSwitchBase-input:is([data-rf-slot='checkbox'], [data-rf-slot='radio'], [data-rf-slot='switch']) {
+    inset: auto;
+    z-index: auto;
+}
+
+/* A box and its text, as the older pages write them. */
+.rf-toggle-label {
+    display: inline-flex;
+    gap: 0.75em;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 2.35em;
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+        min-height: 44px;
+    }
+}
+
+/* `settings: switches`: what one turns on is a switch at the end of its line. */
+:where([data-rf-toggle-settings='switches']) :is(.rf-toggle-label, .MuiFormControlLabel-root):has([data-rf-slot='checkbox']) {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    width: 100%;
+    margin-inline: 0;
+
+    [data-rf-slot='checkbox'] {
+        --_edge: var(--rf-switch-edge, var(--rf-toggle-edge, 62%));
+        --_fill: var(--rf-switch-fill, var(--rf-toggle-fill, 0%));
+
+        @include track;
+    }
+
+    .MuiCheckbox-root {
+        padding-inline-end: 0;
+    }
+}

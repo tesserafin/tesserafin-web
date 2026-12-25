@@ -61,6 +61,7 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'brand',
     'button',
     'button-icon',
+    'checkbox',
     'field',
     'field-help',
     'field-label',
@@ -75,6 +76,7 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'nav-item',
     'pagination',
     'player-stats',
+    'radio',
     'splash',
     'splash-logo',
     'state-empty',
@@ -82,6 +84,7 @@ export const PUBLISHED_SLOTS: ReadonlySet<string> = new Set([
     'state-loading',
     'subtitle-offset',
     'surface',
+    'switch',
     'tab',
     'tabs',
     'track-menu'

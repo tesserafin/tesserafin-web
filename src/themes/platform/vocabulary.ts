@@ -237,6 +237,27 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    toggle: group('Checkboxes and switches', {
+        settings: choice(
+            'A setting is',
+            { boxes: 'A box to tick', switches: 'A switch' },
+            'At the end of its line. In a table, it stays a box.'
+        ),
+        shape: choice('Shape of a box', CORNERS),
+        mark: choice('What is ticked shows', {
+            check: 'A tick',
+            cross: 'A cross',
+            dot: 'A dot',
+            fill: 'Its colour alone'
+        }),
+        switch: choice('Switch', {
+            round: 'Round, with a border',
+            filled: 'Round, filled',
+            square: 'Square',
+            thin: 'Thin, under a large thumb'
+        })
+    }),
+
     mediaCard: group(
         'Media cards',
         {

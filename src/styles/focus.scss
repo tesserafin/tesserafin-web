@@ -10,7 +10,7 @@
     inherits: false;
 }
 
-/* Material puts the class around a checkbox or a switch, whose input is invisible. */
+/* Material says it with a class on what holds the control. */
 :focus-visible,
 .Mui-focusVisible {
     @include focus.ring;

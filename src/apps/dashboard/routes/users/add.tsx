@@ -313,8 +313,12 @@ const UserNew = () => {
                             label={globalize.translate('LabelPassword')}
                         />
                     </div>
-                    <label className='temporaryPassword'>
-                        <input type='checkbox' id='mustUpdatePassword' />
+                    <label className='rf-toggle-label temporaryPassword'>
+                        <input
+                            type='checkbox'
+                            data-rf-slot='checkbox'
+                            id='mustUpdatePassword'
+                        />
                         {globalize.translate('RequirePasswordChange')}
                     </label>
                     <AccessContainer

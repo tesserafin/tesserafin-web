@@ -176,6 +176,11 @@ export const MATERIAL_THEME = createTheme({
         },
         // How a control answers a press is the theme's choice.
         MuiButtonBase: { defaultProps: { disableRipple: true } },
+        MuiCheckbox: {
+            defaultProps: {
+                slotProps: { input: { 'data-rf-slot': 'checkbox' } }
+            }
+        },
         MuiFormControl: { defaultProps: { variant: 'filled' } },
         MuiFormHelperText: { defaultProps: { 'data-rf-slot': 'field-help' } },
         MuiIconButton: { defaultProps: { 'data-rf-slot': 'icon-button' } },
@@ -201,6 +206,16 @@ export const MATERIAL_THEME = createTheme({
                     (ownerState.elevation ?? 1) < 2
                         ? { backgroundColor: color('surface') }
                         : {}
+            }
+        },
+        MuiRadio: {
+            defaultProps: {
+                slotProps: { input: { 'data-rf-slot': 'radio' } }
+            }
+        },
+        MuiSwitch: {
+            defaultProps: {
+                slotProps: { input: { 'data-rf-slot': 'switch' } }
             }
         },
         MuiTextField: { defaultProps: { variant: 'filled' } },

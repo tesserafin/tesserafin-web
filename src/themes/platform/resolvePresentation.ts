@@ -26,6 +26,12 @@ export const DEFAULT_PRESENTATION: Presentation = {
     },
     iconButton: { shape: 'pill', fill: 'none' },
     field: { style: 'framed', shape: 'rounded', label: 'above' },
+    toggle: {
+        settings: 'boxes',
+        shape: 'rounded',
+        mark: 'check',
+        switch: 'round'
+    },
     mediaCard: {
         shape: 'rectangle',
         imageAspect: 'poster',
