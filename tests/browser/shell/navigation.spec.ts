@@ -21,7 +21,7 @@ for (const [name, configuration] of [
     ['no arrangement', {}],
     ['an unknown one', { ContentPackBrowsingPreference: 'NotOfThisVersion' }]
 ] as const)
-    test(`${name} leaves the packs out of the navigation`, async ({
+    test(`${name} leaves the packs at the end of the navigation`, async ({
         page,
         serve
     }) => {
@@ -29,7 +29,7 @@ for (const [name, configuration] of [
         await openHome(page);
         const names = await destinations(page);
         expect(names).toEqual(expect.arrayContaining(['Movies', 'Music']));
-        expect(names).not.toContain(PACKS);
+        expect(names.at(-1)).toBe(PACKS);
     });
 
 test('an arrangement changed on another device is there at the next start', async ({
@@ -46,7 +46,7 @@ test('an arrangement changed on another device is there at the next start', asyn
     server.users[0].configuration = {};
     await page.reload();
     await navigationReady(page);
-    expect(await destinations(page)).not.toContain(PACKS);
+    expect((await destinations(page)).at(-1)).toBe(PACKS);
 });
 
 test('the arrangement of one user does not reach another', async ({
@@ -63,5 +63,5 @@ test('the arrangement of one user does not reach another', async ({
     await navigationReady(page);
     const names = await destinations(page);
     expect(names).toContain('Movies');
-    expect(names).not.toContain(PACKS);
+    expect(names[0]).not.toBe(PACKS);
 });

@@ -296,7 +296,6 @@ const LibraryView: FC = () => {
                 <Title kind='page'>{libraryName}</Title>
 
                 <Tabs
-                    className='rf-library-view__destinations'
                     items={tabs}
                     value={activeTabIndex}
                     onChange={onTabChange}

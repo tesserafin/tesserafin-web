@@ -100,7 +100,7 @@ body {
 .page {
     /* provides room for the music controls */
     padding-bottom: 5em !important;
-    padding-bottom: calc(env(safe-area-inset-bottom) + 5em) !important;
+    padding-bottom: calc(var(--rf-dock-height, env(safe-area-inset-bottom)) + 5em) !important;
 }
 
 /* A page is as high as what it holds, and never less than the room it is given. */

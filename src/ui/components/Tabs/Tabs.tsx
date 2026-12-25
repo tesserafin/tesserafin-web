@@ -2,6 +2,8 @@ import React, {
     type FC,
     type KeyboardEvent,
     type ReactNode,
+    useLayoutEffect,
+    useRef,
     useState
 } from 'react';
 
@@ -54,7 +56,20 @@ export const Tabs: FC<TabsProps> = ({
     'aria-label': ariaLabel
 }) => {
     const [focusedIndex, setFocusedIndex] = useState(value);
-    const tabRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
+    const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+    const listRef = useRef<HTMLDivElement>(null);
+
+    // The row scrolls when it has no room for all: the one shown is in the middle of it. Only the row
+    // may move, which `scrollIntoView` does not promise.
+    useLayoutEffect(() => {
+        const list = listRef.current;
+        const tab = tabRefs.current[value];
+        if (!list || !tab) return;
+        const from = list.getBoundingClientRect();
+        const to = tab.getBoundingClientRect();
+        list.scrollLeft +=
+            to.left + to.width / 2 - (from.left + from.width / 2);
+    }, [value]);
 
     const activeIndex = items[focusedIndex]?.disabled ? value : focusedIndex;
 
@@ -100,6 +115,7 @@ export const Tabs: FC<TabsProps> = ({
 
     return (
         <div
+            ref={listRef}
             className={className}
             data-rf-slot='tabs'
             role='tablist'

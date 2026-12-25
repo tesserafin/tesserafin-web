@@ -31,6 +31,7 @@
 }
 
 ::view-transition-old(rf-side-nav),
+::view-transition-old(rf-dock),
 ::view-transition-old(rf-header),
 ::view-transition-old(rf-now-playing) {
     display: none;
@@ -41,6 +42,7 @@
 }
 
 ::view-transition-group(rf-header),
+::view-transition-group(rf-dock),
 ::view-transition-group(rf-now-playing) {
     z-index: 2;
 }

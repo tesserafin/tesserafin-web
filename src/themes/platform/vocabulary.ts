@@ -430,8 +430,12 @@ export const VOCABULARY = group('Presentation', {
             place: choice(
                 'Place',
                 { header: 'In the header', side: 'In a column' },
-                'A narrow window always uses the menu.'
+                'A narrow window has its own, below.'
             ),
+            phone: choice('On a phone', {
+                dock: 'In a dock at the bottom',
+                menu: 'In a menu, behind a button'
+            }),
             side: choice('The column stands', {
                 start: 'Before the page',
                 end: 'After the page'

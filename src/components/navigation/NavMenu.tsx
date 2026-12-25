@@ -6,6 +6,8 @@ import globalize from 'lib/globalize';
 import browser from 'scripts/browser';
 
 export interface NavMenuProps {
+    /** Where its button is. */
+    anchor?: 'left' | 'right';
     open: boolean;
     onOpen: () => void;
     onClose: () => void;
@@ -13,13 +15,14 @@ export interface NavMenuProps {
 
 /** The whole navigation of a narrow window, in front of the page. */
 export const NavMenu: FC<PropsWithChildren<NavMenuProps>> = ({
+    anchor = 'left',
     open,
     onOpen,
     onClose,
     children
 }) => (
     <SwipeableDrawer
-        anchor='left'
+        anchor={anchor}
         open={open}
         onOpen={onOpen}
         onClose={onClose}
