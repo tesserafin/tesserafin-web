@@ -108,6 +108,22 @@
 }
 
 :where(.layout-tv)[data-rf-theme="official.glass"] {
+    --rf-typography-font-size-xs: max(0.75rem, 0.85rem);
+    --rf-typography-font-size-sm: max(0.875rem, 0.95rem);
+    --rf-typography-font-size-md: max(1rem, 1rem);
+    --rf-spacing-xs: 0.222rem;
+    --rf-spacing-sm: 0.444rem;
+    --rf-spacing-md: 0.889rem;
+    --rf-spacing-lg: 1.333rem;
+    --rf-spacing-xl: 1.778rem;
+    --rf-focus-width: 0.111rem;
+    --rf-focus-offset: 0.111rem;
+    --rf-size-shelf-item-width: 14.444rem;
+    --rf-size-grid-item-min-width: 8.889rem;
+    --rf-size-progress-bar: 0.222rem;
+}
+
+:where(.layout-tv)[data-rf-theme="official.glass"] {
     --rf-blur-sm: 6px;
     --rf-backdrop-filter-sm: blur(6px);
     --rf-blur-md: 10px;
@@ -115,9 +131,6 @@
     --rf-blur-lg: 14px;
     --rf-backdrop-filter-lg: blur(14px);
     --rf-density: spacious;
-    --rf-spacing-md: 20px;
-    --rf-spacing-lg: 32px;
-    --rf-spacing-xl: 44px;
     --rf-typography-font-size-md: 1.125rem;
     --rf-typography-font-size-lg: 1.375rem;
     --rf-typography-font-size-xl: 1.75rem;

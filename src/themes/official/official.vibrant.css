@@ -81,6 +81,20 @@
     --rf-effect-ambient-saturation: 1;
 }
 
+:where(.layout-tv)[data-rf-theme="official.vibrant"] {
+    --rf-typography-font-size-xs: max(0.8rem, 0.85rem);
+    --rf-typography-font-size-sm: max(0.92rem, 0.95rem);
+    --rf-typography-font-size-md: max(1rem, 1rem);
+    --rf-shape-radius-sm: 0.333rem;
+    --rf-shape-radius-md: 0.556rem;
+    --rf-shape-radius-lg: 1rem;
+    --rf-focus-width: 0.111rem;
+    --rf-focus-offset: 0.111rem;
+    --rf-size-shelf-item-width: 11.667rem;
+    --rf-size-grid-item-min-width: 8.889rem;
+    --rf-size-progress-bar: 0.389rem;
+}
+
 @font-face {
     font-family: "Yatra One";
     font-style: normal;

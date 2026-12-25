@@ -81,6 +81,20 @@
     --rf-effect-ambient-saturation: 1;
 }
 
+:where(.layout-tv)[data-rf-theme="official.cinema"] {
+    --rf-typography-font-size-xs: max(0.72rem, 0.85rem);
+    --rf-typography-font-size-sm: max(0.82rem, 0.95rem);
+    --rf-typography-font-size-md: max(1rem, 1rem);
+    --rf-shape-radius-sm: 0.167rem;
+    --rf-shape-radius-md: 0.222rem;
+    --rf-shape-radius-lg: 0.333rem;
+    --rf-focus-width: 0.111rem;
+    --rf-focus-offset: 0.111rem;
+    --rf-size-shelf-item-width: 14.444rem;
+    --rf-size-grid-item-min-width: 8.889rem;
+    --rf-size-progress-bar: 0.222rem;
+}
+
 @font-face {
     font-family: "Big Shoulders Display";
     font-style: normal;

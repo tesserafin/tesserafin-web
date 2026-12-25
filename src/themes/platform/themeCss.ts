@@ -109,6 +109,55 @@ export function opaqueSurfaces(
     );
 }
 
+/** The least a text may be on a television: 23px and 26px of 1080, where the smallest texts are 19px. */
+const FAR_TEXT = { xs: '0.85rem', sm: '0.95rem', md: '1rem' } as const;
+
+/**
+ * A length drawn for a desk, on a screen across the room. Text there follows the height of the screen
+ * (`styles/fonts.scss`), and pixels do not: in `rem` a card stays in proportion with its title, one and
+ * a half times its size on 1080 lines. `999px` is not a length, it is a way to say round.
+ */
+const fromAfar = (value: string) =>
+    value.replace(/^(\d*\.?\d+)px$/, (length, pixels) =>
+        Number(pixels) < 999 ? `${Number((pixels / 18).toFixed(3))}rem` : length
+    );
+
+const lengthsFromAfar = <T extends object>(group: T): Partial<T> =>
+    Object.fromEntries(
+        Object.entries(group).flatMap(([name, value]) =>
+            typeof value === 'string' && fromAfar(value) !== value
+                ? [[name, fromAfar(value)]]
+                : []
+        )
+    ) as Partial<T>;
+
+/** What a television changes in any theme, before the theme has its own say. */
+function seenFromAfar(tokens: TesserafinTokens): TokensOverride {
+    const { fontSize } = tokens.typography;
+    return {
+        typography: {
+            fontSize: Object.fromEntries(
+                Object.entries(FAR_TEXT).map(([step, least]) => [
+                    step,
+                    `max(${fontSize[step as keyof typeof FAR_TEXT]}, ${least})`
+                ])
+            )
+        },
+        shape: { radius: lengthsFromAfar(tokens.shape.radius) },
+        spacing: lengthsFromAfar(tokens.spacing),
+        focus: lengthsFromAfar(tokens.focus),
+        size: lengthsFromAfar(tokens.size)
+    };
+}
+
+/** What is worked out for a profile. What the theme says of it comes after. */
+const WORKED_OUT: Partial<
+    Record<ThemeProfileName, (tokens: TesserafinTokens) => TokensOverride>
+> = {
+    remote: seenFromAfar,
+    reducedTransparency: ({ color }) => ({ color: opaqueSurfaces(color) })
+};
+
 /** The tokens of a theme, and what its profiles change in them. */
 export function tokenCss(
     theme: Identity & Pick<ThemeManifest, 'profiles'>,
@@ -117,10 +166,7 @@ export function tokenCss(
     const profiles = Object.entries(PROFILES).flatMap(
         ([name, { media, root }]) =>
             [
-                // What the theme says comes after what is worked out for it.
-                name === 'reducedTransparency'
-                    ? { color: opaqueSurfaces(tokens.color) }
-                    : {},
+                WORKED_OUT[name as ThemeProfileName]?.(tokens) ?? {},
                 theme.profiles?.[name as ThemeProfileName] ?? {}
             ]
                 .flatMap((override) => modeBlocks(theme, override, root))
