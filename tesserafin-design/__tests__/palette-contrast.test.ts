@@ -152,6 +152,41 @@ describe('an artwork behind the page', () => {
     }
 });
 
+describe('a link marked as with a pen', () => {
+    const preset = /data-rf-link-line='marker'\]\) \{([^}]*)\}/.exec(
+        readFileSync(
+            join(__dirname, '../../src/ui/components/Link/Link.scss'),
+            'utf8'
+        )
+    )?.[1];
+    const token = /--rf-link-color: var\(--rf-color-(\w+)\)/.exec(
+        preset ?? ''
+    )?.[1];
+    const strength = Number(/primary\) (\d+)%/.exec(preset ?? '')?.[1]) / 100;
+
+    for (const slug of THEME_SLUGS) {
+        const { color } = readTokens(slug);
+        for (const mode of Object.keys(color)) {
+            it(`is readable in ${slug}/${mode}`, () => {
+                const { background, primary } = color[mode];
+                const [page, mark, ink] = [
+                    background,
+                    primary,
+                    color[mode][token ?? 'primary']
+                ].map((value) => parseColor(value) as number[]);
+                const marked = page.map((channel, index) =>
+                    index === 3
+                        ? 1
+                        : mark[index] * strength + channel * (1 - strength)
+                );
+                expect(
+                    contrastRatio(ink as never, marked as never)
+                ).toBeGreaterThanOrEqual(4.5);
+            });
+        }
+    }
+});
+
 describe('contrast maths', () => {
     it('composites alpha rather than measuring a translucent colour as opaque', () => {
         // rgba(255,255,255,0.7) over #101010 is ~#b6b6b6, not white. Measured as white it would

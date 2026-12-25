@@ -16,6 +16,8 @@
 }
 
 :where([data-rf-link-line='marker']) {
+    // Ink: the colour of links on a mark of the same colour cannot be read.
+    --rf-link-color: var(--rf-color-text);
     --rf-link-line: none;
     --rf-link-line-hover: none;
     --rf-link-mark: linear-gradient(transparent 62%, color-mix(in srgb, var(--rf-color-primary) 28%, transparent) 62%);
