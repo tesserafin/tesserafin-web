@@ -189,6 +189,12 @@
     --rf-button-shade: #2a0f3d;
     --rf-button-second-tone: var(--rf-color-surface);
     --rf-button-second-fill: 100%;
+    --rf-icon-button-tone: var(--rf-color-surface);
+    --rf-icon-button-ink: var(--rf-color-text);
+    --rf-icon-button-edge: 100%;
+    --rf-icon-button-edge-width: 2px;
+    --rf-icon-button-edge-color: #2a0f3d;
+    --rf-icon-button-shadow: 2px 2px 0 #2a0f3d;
 }
 :root[data-rf-theme="official.vibrant"]:not([data-rf-protected]) [data-rf-slot="home-composition"] {
     position: relative;

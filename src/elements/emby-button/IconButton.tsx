@@ -29,6 +29,7 @@ const IconButton: React.FC<IconButtonProps> = ({
 
     return (
         <button
+            data-rf-slot='icon-button'
             className={btnClass}
             title={title}
             disabled={disabled}

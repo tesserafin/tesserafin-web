@@ -350,52 +350,39 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
 }
 
 .rf-media-card__action {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    --rf-icon-button-fill: 0%;
+
     width: 2.25em;
     height: 2.25em;
     padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
-    // On its own dark disc, whatever the theme's text colour.
-    color: #fff;
-    cursor: pointer;
     pointer-events: auto;
 
     svg {
-        width: 1.3em;
-        height: 1.3em;
+        width: var(--_icon, 1.3em);
+        height: var(--_icon, 1.3em);
         fill: currentcolor;
     }
 
-    &:hover {
-        background: rgba(0, 0, 0, 0.8);
+    // On its own dark disc, whatever the theme's text colour.
+    &:not([data-rf-button='main'], :focus-visible) {
+        --_tone: rgb(0 0 0 / 60%);
+        --_wash: #000;
+
+        color: #fff;
+
+        &[aria-pressed='true'] {
+            color: var(--rf-color-primary, #00a4dc);
+        }
     }
 
-    &[aria-pressed='true'] {
-        color: var(--rf-color-primary, #00a4dc);
-    }
-}
+    &[data-rf-button='main'] {
+        position: absolute;
+        inset: 0;
+        width: 3em;
+        height: 3em;
+        margin: auto;
 
-.rf-media-card__action--primary {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 3em;
-    height: 3em;
-    transform: translate(-50%, -50%);
-    background: var(--rf-color-primary, #00a4dc);
-    color: var(--rf-color-on-primary, #fff);
-
-    &:hover {
-        background: var(--rf-color-primary, #00a4dc);
-    }
-
-    svg {
-        width: 1.8em;
-        height: 1.8em;
+        --_icon: 1.8em;
     }
 }
 

@@ -178,6 +178,7 @@ export const MATERIAL_THEME = createTheme({
         MuiButtonBase: { defaultProps: { disableRipple: true } },
         MuiFormControl: { defaultProps: { variant: 'filled' } },
         MuiFormHelperText: { styleOverrides: { root: { fontSize: '1rem' } } },
+        MuiIconButton: { defaultProps: { 'data-rf-slot': 'icon-button' } },
         MuiListItemIcon: {
             styleOverrides: { root: { minWidth: LIST_ICON_WIDTH } }
         },

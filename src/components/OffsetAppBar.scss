@@ -39,12 +39,15 @@
     }
 }
 
-/*
- * The account button in the MODERN header (the attribute is set by its recipe; the dashboard has
- * none): 40 px measured, 44 px is the target size (THEME-B1 §7). Documented, not hidden.
- */
-.MuiAppBar-root[data-rf-header-density] .rf-user-menu-button {
+/* The picture is 40 px across, and a target 44. */
+.rf-user-menu-button {
     padding: 2px;
+}
+
+/* What is drawn behind an icon stands clear of its neighbours and of the bar. */
+:where([data-rf-icon-button-fill]:not([data-rf-icon-button-fill='none'])) .MuiToolbar-root .MuiIconButton-sizeLarge[data-rf-slot='icon-button'] {
+    padding: 8px;
+    margin: 4px;
 }
 
 /*

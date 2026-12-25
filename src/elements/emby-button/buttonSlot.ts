@@ -9,7 +9,16 @@ const ROLES = [
 export function buttonSlot(classes: string): Record<string, string> {
     const names = classes.split(/\s+/);
     const role = ROLES.find(([name]) => names.includes(name))?.[1];
-    if (!role || names.includes('fab')) return {};
+    if (names.includes('paper-icon-button-light')) {
+        return { 'data-rf-slot': 'icon-button' };
+    }
+    if (names.includes('fab')) {
+        return {
+            'data-rf-slot': 'icon-button',
+            'data-rf-button': role ?? 'second'
+        };
+    }
+    if (!role) return {};
     return {
         'data-rf-slot': 'button',
         'data-rf-button': role,

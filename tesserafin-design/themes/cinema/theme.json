@@ -27,6 +27,7 @@
             "hover": "glow",
             "press": "sink"
         },
+        "iconButton": { "shape": "pill", "fill": "outline" },
         "mediaCard": {
             "imageAspect": "backdrop",
             "titlePlacement": "overlay",

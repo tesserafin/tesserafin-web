@@ -215,8 +215,8 @@
             aspect-ratio: auto;
         }
 
-        .rf-media-card__action--primary {
-            left: 19%;
+        .rf-media-card__action[data-rf-button='main'] {
+            inset-inline-end: 62%;
         }
     }
 }

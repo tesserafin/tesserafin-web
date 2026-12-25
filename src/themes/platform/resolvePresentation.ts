@@ -24,6 +24,7 @@ export const DEFAULT_PRESENTATION: Presentation = {
         hover: 'tint',
         press: 'shrink'
     },
+    iconButton: { shape: 'pill', fill: 'none' },
     mediaCard: {
         shape: 'rectangle',
         imageAspect: 'poster',

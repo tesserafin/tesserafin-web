@@ -1,0 +1,111 @@
+/*
+ * A button that is a picture alone: `data-rf-slot="icon-button"`, and `data-rf-button="main"` when it
+ * is the thing to do. It answers a pointer and a press as the other buttons do; its shape and what
+ * is behind the picture are its own (`presentation.iconButton`), in the colour of the picture:
+ *
+ *   --rf-icon-button-fill  how much of it is behind the picture
+ *   --rf-icon-button-edge  how much of it is around
+ *   --rf-icon-button-tone  another colour behind it, whole, and
+ *   --rf-icon-button-ink   the colour of the picture on it
+ */
+@use '../../styles/corners';
+
+@include corners.choices(icon-button);
+
+:where([data-rf-icon-button-fill='tonal']) {
+    --rf-icon-button-fill: 12%;
+}
+
+:where([data-rf-icon-button-fill='outline']) {
+    --rf-icon-button-edge: 40%;
+}
+
+:where([data-rf-icon-button-fill='glass']) {
+    --rf-icon-button-fill: 12%;
+    --rf-icon-button-edge: 22%;
+    --rf-icon-button-blur: var(--rf-backdrop-filter-md, none);
+}
+
+@layer base {
+    [data-rf-slot='icon-button'] {
+        color: inherit;
+    }
+}
+
+[data-rf-slot='icon-button'] {
+    --_tint: 0%;
+    --_tone: var(--rf-icon-button-tone, color-mix(in srgb, currentcolor var(--rf-icon-button-fill, 0%), transparent));
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    color: var(--rf-icon-button-ink, revert-layer);
+    background-color:
+        color-mix(
+            in srgb,
+            var(--_wash, currentcolor) var(--_tint),
+            var(--_tone)
+        );
+    border: 0;
+    box-shadow:
+        inset 0 0 0 var(--rf-icon-button-edge-width, 1px)
+        color-mix(in srgb, var(--rf-icon-button-edge-color, currentcolor) var(--rf-icon-button-edge, 0%), transparent),
+        var(--rf-icon-button-shadow, 0 0 transparent);
+    backdrop-filter: var(--rf-icon-button-blur, none);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: color, background-color, box-shadow, opacity, translate, scale;
+    transition-duration: var(--rf-motion-duration-fast);
+    transition-timing-function: var(--rf-motion-easing-standard);
+
+    @include corners.corners(icon-button);
+}
+
+[data-rf-slot='icon-button'][data-rf-button='second'] {
+    --rf-icon-button-fill: 14%;
+}
+
+[data-rf-slot='icon-button'][data-rf-button='main'],
+:where(.layout-tv) [data-rf-slot='icon-button']:focus-visible {
+    --_tone: var(--rf-button-main-tone, var(--rf-color-primary));
+
+    color: var(--rf-button-main-on-tone, var(--rf-color-on-primary));
+}
+
+@media (hover: hover) {
+    [data-rf-slot='icon-button']:hover {
+        --_tint: var(--rf-button-hover-tint, 12%);
+
+        translate: 0 var(--rf-button-hover-rise, 0);
+    }
+
+    :where([data-rf-button-hover='glow']) [data-rf-slot='icon-button']:hover {
+        box-shadow: 0 0 1.25em color-mix(in srgb, currentcolor 45%, transparent);
+    }
+}
+
+[data-rf-slot='icon-button']:active {
+    --_tint: 20%;
+
+    scale: var(--rf-button-press-scale, 1);
+    translate: 0 var(--rf-button-press-shift, 0);
+}
+
+[data-rf-slot='icon-button']:disabled {
+    --_tint: 0%;
+
+    cursor: default;
+    translate: none;
+    scale: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-rf-slot='icon-button'] {
+        translate: none !important;
+        scale: none !important;
+    }
+}

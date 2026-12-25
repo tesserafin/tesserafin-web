@@ -460,7 +460,7 @@
 
 /*
  * `page.itemDetails.controls: pill`: the same controls in the same order, arranged as a player's.
- * Play is large, the toggles are round, and each track selector is a chip with its label as a
+ * Play is large, and each track selector is a chip with its label as a
  * caption.
  */
 .rf-item-details[data-rf-controls='pill'] {
@@ -475,15 +475,9 @@
         font-size: var(--rf-typography-font-size-lg, 1.25rem);
     }
 
-    .rf-item-details__user-data {
-        justify-content: center;
+    .rf-item-details__user-data button {
         width: 2.75rem;
         height: 2.75rem;
-        border-radius: 50%;
-        outline: 1px solid var(--rf-color-divider, rgb(255 255 255 / 12%));
-        outline-offset: -1px;
-
-        @include glass.rf-glass-surface;
     }
 
     .rf-item-details__tracks {

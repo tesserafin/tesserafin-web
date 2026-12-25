@@ -204,6 +204,20 @@ export const VOCABULARY = group('Presentation', {
         })
     }),
 
+    iconButton: group(
+        'Icon buttons',
+        {
+            shape: choice('Shape', CORNERS),
+            fill: choice('Behind the icon', {
+                none: 'Nothing',
+                tonal: 'A tint',
+                outline: 'An outline',
+                glass: 'Frosted glass'
+            })
+        },
+        'They answer the pointer and a press as the other buttons do.'
+    ),
+
     mediaCard: group(
         'Media cards',
         {

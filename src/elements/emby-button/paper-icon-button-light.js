@@ -6,6 +6,7 @@ const EmbyButtonPrototype = Object.create(HTMLButtonElement.prototype);
 
 EmbyButtonPrototype.createdCallback = function () {
     this.classList.add('paper-icon-button-light');
+    this.dataset.rfSlot ??= 'icon-button';
 
     if (layoutManager.tv) {
         this.classList.add('show-focus');
