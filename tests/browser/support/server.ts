@@ -3,7 +3,8 @@
  * from, because the page's content security policy allows no other.
  *
  * It says what a test tells it to say and works nothing out: who may see what, how many items a pack
- * holds, what a filter keeps. A question nobody wrote an answer for gets a 501 and fails the test.
+ * holds, what a filter keeps. A question nobody wrote an answer for gets a 501 and fails the test; the
+ * item of a list it gave is no such question.
  */
 import { readdirSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
@@ -153,6 +154,9 @@ export class Server {
 
     private readonly questions: Question[] = [];
     private readonly tables: Answers[];
+
+    /** The items each user was shown in a list: staying on the link of one asks for it. */
+    private readonly listed = new Map<User | undefined, Map<string, object>>();
 
     private constructor(
         private readonly page: Page,
@@ -307,11 +311,28 @@ export class Server {
                           })
                         : answer;
                 if (result instanceof Reply) return result;
-                if (result !== undefined) return reply(200, result);
+                if (result !== undefined) {
+                    this.remember(question.user, result);
+                    return reply(200, result);
+                }
             }
         }
+        const item = matcher('GET /Items/:id')(question)?.groups?.id;
+        const shown = item && this.listed.get(question.user)?.get(item);
+        if (shown) return reply(200, shown);
+
         this.undeclared.push(`${method} ${path}`);
         return reply(501, { error: 'no answer written for this' });
+    }
+
+    private remember(user: User | undefined, result: unknown): void {
+        const items = Array.isArray(result)
+            ? result
+            : (result as { Items?: unknown }).Items;
+        if (!Array.isArray(items)) return;
+        const listed = this.listed.get(user) ?? new Map<string, object>();
+        for (const item of items) if (item?.Id) listed.set(item.Id, item);
+        this.listed.set(user, listed);
     }
 
     /** What the application asks whatever its page. */
