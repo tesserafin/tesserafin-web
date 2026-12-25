@@ -3,9 +3,6 @@
  * (`hero`) or across the page (`full`). A new section needs no rule here.
  */
 
-@use '../../../../../ui/styles/focus';
-@use '../../../../../ui/styles/glass-surface' as glass;
-
 .rf-item-details {
     position: relative;
     display: grid;
