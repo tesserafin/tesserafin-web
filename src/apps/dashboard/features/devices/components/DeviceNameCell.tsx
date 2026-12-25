@@ -1,22 +1,18 @@
 import React from 'react';
 
 import { DeviceInfoCell } from 'apps/dashboard/features/devices/types/deviceInfoCell';
-import { getDeviceIcon } from 'utils/image';
+
+import { DeviceIcon } from './DeviceIcon';
 
 const DeviceNameCell = ({ row, renderedCellValue }: DeviceInfoCell) => (
-    <>
-        <img
-            alt={row.original.AppName || undefined}
-            src={getDeviceIcon(row.original)}
-            style={{
-                display: 'inline-block',
-                maxWidth: '1.5em',
-                maxHeight: '1.5em',
-                marginRight: '1rem'
-            }}
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem' }}>
+        <DeviceIcon
+            device={row.original}
+            label={row.original.AppName}
+            size='1.5em'
         />
         {renderedCellValue}
-    </>
+    </span>
 );
 
 export default DeviceNameCell;
