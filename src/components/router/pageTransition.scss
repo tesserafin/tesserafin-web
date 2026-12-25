@@ -30,6 +30,11 @@
     animation: rf-page-leave var(--rf-page-out-duration, calc(var(--rf-motion-duration-fast) * 0.75)) var(--rf-page-out-easing, var(--rf-motion-easing-decelerate));
 }
 
+/* The screen is already dark: nothing of the page before comes back over the film, nor of the player after. */
+:root[data-rf-navigation='player']::view-transition-old(.rf-page) {
+    display: none;
+}
+
 /* What is under the pointer is the live page, never a picture. */
 ::view-transition,
 ::view-transition-group(*) {

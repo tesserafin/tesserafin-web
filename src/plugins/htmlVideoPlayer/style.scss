@@ -9,8 +9,10 @@
     background: #000 !important;
 }
 
+/* A film is starting: the lights go down over the whole window, its header included. */
 .videoPlayerContainer-onTop {
-    z-index: 1000;
+    z-index: 1200;
+    animation: htmlvideoplayer-enter var(--rf-motion-duration-normal) var(--rf-motion-easing-standard);
 }
 
 .videoPlayerContainer .libassjs-canvas-parent {
@@ -79,14 +81,8 @@ video[controls]::-webkit-media-controls {
     margin-bottom: 0.5em !important;
 }
 
-@keyframes htmlvideoplayer-zoomin {
+@keyframes htmlvideoplayer-enter {
     from {
-        transform: scale3d(0.2, 0.2, 0.2);
-        opacity: 0.6;
-    }
-
-    to {
-        transform: none;
-        opacity: initial;
+        opacity: 0;
     }
 }

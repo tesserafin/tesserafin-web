@@ -14,6 +14,15 @@ const at = (address: string) => {
     return { pathname, search: search && `?${search}` };
 };
 
+describe('navigationMotion', () => {
+    it.each([
+        ['/details?id=1', '/video', undefined],
+        ['/video', '/details?id=1', -1]
+    ])('%s to %s is about the player', (from, to, delta) => {
+        expect(navigationMotion(at(from), at(to), delta)).toBe('player');
+    });
+});
+
 describe('pageKey', () => {
     it.each([
         ['/library/films/browse', '/library/films/genres'],
