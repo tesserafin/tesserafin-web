@@ -11,7 +11,7 @@ import { Progress } from '../Progress/Progress';
 
 import './MediaCard.scss';
 
-import type { ShelfRecipe } from 'themes/platform/contract';
+import type { Presentation, ShelfRecipe } from 'themes/platform/contract';
 
 export type MediaCardImageAspect = 'poster' | 'backdrop' | 'square';
 
@@ -78,6 +78,31 @@ export interface MediaCardProps {
 }
 
 /**
+ * What the theme chose for a card, as attributes for its style sheet to read. The place of a card that
+ * is on its way (`LoadingState`) has them too, and so its size.
+ */
+export const cardLook = (
+    { mediaCard }: Presentation,
+    imageAspect: MediaCardImageAspect,
+    shape: ShelfRecipe['shape'] = 'theme'
+) => {
+    const wideTitle = imageAspect === 'poster' ? 'below' : 'overlay';
+    return {
+        'data-rf-shape': shape === 'theme' ? mediaCard.shape : shape,
+        'data-rf-hover': mediaCard.hoverEffect,
+        'data-rf-title-placement':
+            mediaCard.titlePlacement === 'wide'
+                ? wideTitle
+                : mediaCard.titlePlacement,
+        'data-rf-corners': mediaCard.corners,
+        'data-rf-shadow': mediaCard.shadow,
+        'data-rf-border': mediaCard.border,
+        'data-rf-progress-place': mediaCard.progress,
+        'data-rf-badges': mediaCard.badges
+    };
+};
+
+/**
  * Presentational media card (RFC-0005 §6 `MediaCard`), deliberately decoupled from Jellyfin's
  * `BaseItemDto`/legacy `ItemDto` — the DTO-to-props adaptation belongs to the consuming route
  * (RFC-0005 §11 W13.6, WP4), not to the design system. Public slot: `data-rf-slot="media-card"`.
@@ -111,8 +136,6 @@ export const MediaCard: FC<MediaCardProps> = ({
     const presentation = usePresentation();
     // By address: another picture in the same card gets its own chance.
     const [failedUrl, setFailedUrl] = useState<string>();
-    const { titlePlacement } = presentation.mediaCard;
-    const wideTitle = imageAspect === 'poster' ? 'below' : 'overlay';
     const titleLineCount = titleLines ?? presentation.mediaCard.titleLines;
     const classes = [
         'rf-media-card',
@@ -123,24 +146,7 @@ export const MediaCard: FC<MediaCardProps> = ({
         .filter(Boolean)
         .join(' ');
 
-    /**
-     * Semantic variants as data attributes rather than modifier classes: a theme picks a value from
-     * a published enum, and an attribute selector expresses "whatever the theme chose" without this
-     * component enumerating a class per value. It also leaves `className` — a public prop call
-     * sites append to — untouched.
-     */
-    const presentationAttrs = {
-        'data-rf-shape':
-            shape === 'theme' ? presentation.mediaCard.shape : shape,
-        'data-rf-hover': presentation.mediaCard.hoverEffect,
-        'data-rf-title-placement':
-            titlePlacement === 'wide' ? wideTitle : titlePlacement,
-        'data-rf-corners': presentation.mediaCard.corners,
-        'data-rf-shadow': presentation.mediaCard.shadow,
-        'data-rf-border': presentation.mediaCard.border,
-        'data-rf-progress-place': presentation.mediaCard.progress,
-        'data-rf-badges': presentation.mediaCard.badges
-    };
+    const presentationAttrs = cardLook(presentation, imageAspect, shape);
 
     const imageContent = (
         <>

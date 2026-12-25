@@ -47,6 +47,7 @@ const Favorites: FC = () => {
             <HomeSection
                 title={moviesTitle}
                 isLoading={moviesQuery.isPending}
+                coming={{ aspect: PORTRAIT_FAVORITE_OPTIONS.imageAspect }}
                 isError={moviesQuery.isError}
                 onRetry={() => void moviesQuery.refetch()}
                 isEmpty={isMoviesEmpty}
@@ -65,6 +66,7 @@ const Favorites: FC = () => {
             <HomeSection
                 title={showsTitle}
                 isLoading={seriesQuery.isPending}
+                coming={{ aspect: PORTRAIT_FAVORITE_OPTIONS.imageAspect }}
                 isError={seriesQuery.isError}
                 onRetry={() => void seriesQuery.refetch()}
                 isEmpty={isSeriesEmpty}
@@ -83,6 +85,7 @@ const Favorites: FC = () => {
             <HomeSection
                 title={episodesTitle}
                 isLoading={episodesQuery.isPending}
+                coming={{ aspect: EPISODE_OPTIONS.imageAspect }}
                 isError={episodesQuery.isError}
                 onRetry={() => void episodesQuery.refetch()}
                 isEmpty={isEpisodesEmpty}

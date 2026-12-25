@@ -76,6 +76,7 @@ const LatestMediaSection: FC<LatestMediaSectionProps> = ({
             title={title.text}
             titleLang={title.langAttribute}
             isLoading={query.isPending}
+            coming={{ aspect: cardOptions.imageAspect, density, ...recipe }}
             isError={query.isError}
             onRetry={() => void query.refetch()}
             isEmpty={!query.data?.length}
@@ -169,6 +170,15 @@ const HomeComposition: FC = () => {
                 return (
                     <HomeHero
                         key='hero'
+                        isLoading={
+                            resumeQuery.isPending ||
+                            (!resumeQuery.data?.Items?.length &&
+                                (nextUpQuery.isPending ||
+                                    (!nextUpQuery.data?.Items?.length &&
+                                        latest.some(
+                                            (result) => result.isPending
+                                        ))))
+                        }
                         resumeItems={resumeQuery.data?.Items}
                         nextUpItems={nextUpQuery.data?.Items}
                         featuredMovie={featuredMovie}
@@ -185,6 +195,11 @@ const HomeComposition: FC = () => {
                         title={myMediaTitle.text}
                         titleLang={myMediaTitle.langAttribute}
                         isLoading={userViewsQuery.isPending}
+                        coming={{
+                            aspect: MY_MEDIA_OPTIONS.imageAspect,
+                            density,
+                            ...shelves.libraries
+                        }}
                         isError={userViewsQuery.isError}
                         onRetry={() => void userViewsQuery.refetch()}
                         isEmpty={!userViews?.length}
@@ -242,6 +257,11 @@ const HomeComposition: FC = () => {
                         title={continueWatchingTitle.text}
                         titleLang={continueWatchingTitle.langAttribute}
                         isLoading={resumeQuery.isPending}
+                        coming={{
+                            aspect: CONTINUE_WATCHING_OPTIONS.imageAspect,
+                            density,
+                            ...shelves.continueWatching
+                        }}
                         isError={resumeQuery.isError}
                         onRetry={() => void resumeQuery.refetch()}
                         isEmpty={!resumeQuery.data?.Items?.length}
@@ -310,6 +330,11 @@ const HomeComposition: FC = () => {
                         title={nextUpTitle.text}
                         titleLang={nextUpTitle.langAttribute}
                         isLoading={nextUpQuery.isPending}
+                        coming={{
+                            aspect: NEXT_UP_OPTIONS.imageAspect,
+                            density,
+                            ...shelves.nextUp
+                        }}
                         isError={nextUpQuery.isError}
                         onRetry={() => void nextUpQuery.refetch()}
                         isEmpty={!nextUpQuery.data?.Items?.length}

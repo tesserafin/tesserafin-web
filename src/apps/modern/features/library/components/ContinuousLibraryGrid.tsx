@@ -23,6 +23,7 @@ import type { LibraryRecipe } from 'themes/platform/contract';
 import { useLibraryItemPages } from '../api/useLibraryItemPages';
 import type { LibraryItemsParams } from '../api/useLibraryItems';
 import type { LibraryViewMode } from '../constants/librarySections';
+import { comingCards, gridItemWidth } from '../utils/cardGrid';
 import type { LibraryDensity } from '../utils/density';
 import {
     forgetLibraryPosition,
@@ -877,7 +878,12 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
             <>
                 {observers}
                 <LoadingState
-                    variant='grid'
+                    {...comingCards({
+                        layout: isShelf ? 'shelf' : 'grid',
+                        cardAspect,
+                        density,
+                        viewMode
+                    })}
                     label={globalize.translate('Loading')}
                 />
             </>
@@ -948,11 +954,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         ? 'rf-library-continuous rf-library-continuous--shelf'
         : 'rf-library-continuous';
 
-    // As on the paged grid: same cards, same DOM, one column in list mode.
-    const minItemWidth =
-        (viewMode === 'list' && '100%') ||
-        (cardAspect === 'backdrop' && '16rem') ||
-        undefined;
+    const minItemWidth = gridItemWidth(cardAspect, viewMode);
     const gridClass =
         viewMode === 'list' ? 'rf-library-view__grid--list' : undefined;
     if (!geometry || !windowRows) {

@@ -14,6 +14,7 @@ export { EmptyState } from './components/states/EmptyState';
 export type { ErrorStateProps } from './components/states/ErrorState';
 export { ErrorState } from './components/states/ErrorState';
 export type {
+    ComingCards,
     LoadingStateProps,
     LoadingStateVariant
 } from './components/states/LoadingState';
