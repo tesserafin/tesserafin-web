@@ -1,7 +1,14 @@
-import React, { useInsertionEffect, useReducer, ViewTransition } from 'react';
+import React, {
+    useEffect,
+    useInsertionEffect,
+    useReducer,
+    ViewTransition
+} from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import { latestMotion, pageKey } from './navigationMotion';
+
+import { watchLinks } from './prefetchItem';
 
 import './pageTransition.scss';
 
@@ -27,6 +34,8 @@ const PageTransition = () => {
             document.documentElement.setAttribute('data-rf-navigation', motion);
         }
     }, [key]);
+
+    useEffect(watchLinks, []);
 
     return (
         <ViewTransition

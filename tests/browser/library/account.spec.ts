@@ -25,8 +25,12 @@ const bName = (index: number) => `B-sees ${String(index).padStart(5, '0')}`;
 const perAccount: Answers = {
     'GET /UserViews': ({ user }) =>
         list(user === A ? [MOVIES, SECRET] : [MOVIES]),
-    'GET /Items/:id': ({ user, params }) =>
-        params.id === SECRET.Id && user !== A ? reply(404) : undefined,
+    'GET /Items/:id': ({ user, params }) => {
+        if (params.id === SECRET.Id && user !== A) return reply(404);
+        const owner = /^(user-.)-\d+$/.exec(params.id)?.[1];
+        if (!owner) return undefined;
+        return owner === user?.id ? { ...MOVIE, Id: params.id } : reply(404);
+    },
     'GET /Items': ({ user, query }) => {
         if (user !== A && query('parentId') === SECRET.Id) return reply(403);
         const [total, name] = user === A ? [A_TOTAL, aName] : [B_TOTAL, bName];
