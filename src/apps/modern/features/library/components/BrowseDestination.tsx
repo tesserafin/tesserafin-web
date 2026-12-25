@@ -1,3 +1,7 @@
+import Favorite from '@mui/icons-material/Favorite';
+import FavoriteBorder from '@mui/icons-material/FavoriteBorder';
+import ViewList from '@mui/icons-material/ViewList';
+import ViewModule from '@mui/icons-material/ViewModule';
 import {
     BaseItemKind,
     CollectionType,
@@ -15,6 +19,7 @@ import React, {
     useRef,
     useLayoutEffect
 } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import { useLocalStorage } from 'usehooks-ts';
 
@@ -108,6 +113,8 @@ export interface BrowseDestinationProps {
      * values only — this component has no idea which theme produced them, and no way to find out.
      */
     recipe: LibraryRecipe;
+    /** Where the library shows how it is drawn: the page's own corner, not among the filters. */
+    viewControls?: HTMLElement | null;
 }
 
 interface PagedBrowseResultsProps
@@ -196,7 +203,8 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
     primaryItemType,
     density,
     apiClient,
-    recipe
+    recipe,
+    viewControls
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const { user } = useApi();
@@ -552,12 +560,14 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
             {/* Favorites: a pure predicate (`isFavorite: true`), so a toggle, not a tab. */}
             <button
                 type='button'
-                className='rf-library-view__density-toggle'
                 data-rf-slot='button'
                 data-rf-button='second'
                 aria-pressed={!!queryState.favorite}
                 onClick={onFavoriteToggle}
             >
+                <span data-rf-slot='button-icon'>
+                    {queryState.favorite ? <Favorite /> : <FavoriteBorder />}
+                </span>
                 {globalize.translate('Favorites')}
             </button>
         </>
@@ -565,6 +575,29 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
 
     return (
         <>
+            {/*
+             * The list/grid view mode is USER state, and `layout: 'shelf'` is a theme choice in
+             * which "one item per row" has no meaning: the control is absent there. The stored
+             * preference is not written, so a return to a grid restores the user's choice.
+             */}
+            {recipe.layout !== 'shelf' &&
+                viewControls &&
+                createPortal(
+                    <button
+                        type='button'
+                        data-rf-slot='icon-button'
+                        aria-pressed={viewMode === 'list'}
+                        aria-label={globalize.translate('List')}
+                        title={globalize.translate(
+                            viewMode === 'list' ? 'List' : 'Grid'
+                        )}
+                        onClick={onToggleViewMode}
+                    >
+                        {viewMode === 'list' ? <ViewList /> : <ViewModule />}
+                    </button>,
+                    viewControls
+                )}
+
             <div ref={controls} className='rf-library-view__controls'>
                 {recipe.filters === 'drawer' ? (
                     <FilterDrawer
@@ -578,29 +611,6 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                     </FilterDrawer>
                 ) : (
                     filterControls
-                )}
-
-                {/*
-                 * The list/grid view mode is USER state, and `layout: 'shelf'` is a theme choice in
-                 * which "one item per row" has no meaning. The control is therefore ABSENT under a
-                 * shelf rather than shown inert — this route's own precedent, the same way the
-                 * granularity control is absent on a movies library. The stored preference is not
-                 * written, so a return to `layout: 'grid'` restores the user's choice untouched.
-                 */}
-                {recipe.layout !== 'shelf' && (
-                    <button
-                        type='button'
-                        className='rf-library-view__density-toggle'
-                        data-rf-slot='button'
-                        data-rf-button='second'
-                        aria-pressed={viewMode === 'list'}
-                        aria-label={globalize.translate('LabelViewMode')}
-                        onClick={onToggleViewMode}
-                    >
-                        {viewMode === 'list'
-                            ? globalize.translate('List')
-                            : globalize.translate('Grid')}
-                    </button>
                 )}
             </div>
 

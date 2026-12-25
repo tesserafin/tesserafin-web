@@ -1000,7 +1000,6 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
                     )}
                     <button
                         type='button'
-                        className='rf-library-view__density-toggle'
                         data-rf-slot='button'
                         data-rf-button='second'
                         data-rf-slot-index={index}

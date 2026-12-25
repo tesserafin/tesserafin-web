@@ -1,5 +1,7 @@
+import Apps from '@mui/icons-material/Apps';
+import GridView from '@mui/icons-material/GridView';
 import { BaseItemKind, CollectionType } from 'lib/tesserafin-sdk';
-import React, { type FC, useCallback, useMemo } from 'react';
+import React, { type FC, useCallback, useMemo, useState } from 'react';
 import {
     Navigate,
     useNavigate,
@@ -143,6 +145,9 @@ const LibraryView: FC = () => {
 
     const isSupported = isSupportedLibraryCollectionType(collectionType);
 
+    const [viewControls, setViewControls] = useState<HTMLDivElement | null>(
+        null
+    );
     const onToggleDensity = useCallback(() => {
         const next = toggleLibraryDensity(density);
         setStoredDensity(next);
@@ -295,26 +300,33 @@ const LibraryView: FC = () => {
             >
                 <Title kind='page'>{libraryName}</Title>
 
-                <Tabs
-                    items={tabs}
-                    value={activeTabIndex}
-                    onChange={onTabChange}
-                    aria-label={globalize.translate('HeaderLibraries')}
-                />
-
-                <button
-                    type='button'
-                    className='rf-library-view__density-toggle'
-                    data-rf-slot='button'
-                    data-rf-button='second'
-                    aria-pressed={density === 'compact'}
-                    aria-label={globalize.translate('Density')}
-                    onClick={onToggleDensity}
-                >
-                    {density === 'compact'
-                        ? globalize.translate('Compact')
-                        : globalize.translate('Comfortable')}
-                </button>
+                <div className='rf-library-view__head'>
+                    <Tabs
+                        items={tabs}
+                        value={activeTabIndex}
+                        onChange={onTabChange}
+                        aria-label={globalize.translate('HeaderLibraries')}
+                    />
+                    <div
+                        className='rf-library-view__view'
+                        ref={setViewControls}
+                    >
+                        <button
+                            type='button'
+                            data-rf-slot='icon-button'
+                            aria-pressed={density === 'compact'}
+                            aria-label={globalize.translate('Compact')}
+                            title={globalize.translate(
+                                density === 'compact'
+                                    ? 'Compact'
+                                    : 'Comfortable'
+                            )}
+                            onClick={onToggleDensity}
+                        >
+                            {density === 'compact' ? <Apps /> : <GridView />}
+                        </button>
+                    </div>
+                </div>
 
                 {destination === 'browse' && (
                     <BrowseDestination
@@ -325,6 +337,7 @@ const LibraryView: FC = () => {
                         density={density}
                         apiClient={client}
                         recipe={recipe}
+                        viewControls={viewControls}
                     />
                 )}
                 {/*
