@@ -18,6 +18,7 @@ import { SelectField } from 'ui/components/Field/SelectField';
 
 import { SECTIONS } from '../sections';
 import { SettingsTitle } from './StudioLayout';
+import { t } from '../words';
 
 type Path = readonly string[];
 type Tree = Record<string, unknown>;
@@ -110,7 +111,7 @@ const GroupFields: FC<FieldProps<Group>> = ({ field, path, ...draft }) => (
                 default:
                     return (
                         <fieldset key={key} className='rf-theme-studio__group'>
-                            <legend>{child.label}</legend>
+                            <legend>{t(child.label)}</legend>
                             <Stack spacing={2}>
                                 <GroupFields
                                     field={child}
@@ -124,7 +125,7 @@ const GroupFields: FC<FieldProps<Group>> = ({ field, path, ...draft }) => (
         })}
         {field.help && (
             <Typography variant='body2' sx={{ color: 'text.secondary' }}>
-                {field.help}
+                {t(field.help)}
             </Typography>
         )}
     </>
@@ -145,12 +146,12 @@ export const ChoiceField: FC<FieldProps<Choice> & { prefix?: string }> = ({
         <div>
             <SelectField
                 name={name}
-                label={field.label}
+                label={t(field.label)}
                 aria-describedby={helpId}
                 value={String(read(path))}
                 options={values.map((value) => ({
                     value: String(value),
-                    label: field.options[value]
+                    label: t(field.options[value])
                 }))}
                 // A number stays a number in the draft.
                 onChange={(chosen) =>
@@ -162,7 +163,7 @@ export const ChoiceField: FC<FieldProps<Choice> & { prefix?: string }> = ({
             />
             {field.help && (
                 <span id={helpId} data-rf-slot='field-help'>
-                    {field.help}
+                    {t(field.help)}
                 </span>
             )}
         </div>
@@ -182,9 +183,9 @@ const OrderField: FC<FieldProps<Order>> = ({ field, path, read, write }) => {
     };
 
     return (
-        <ul className='rf-theme-studio__order' aria-label={field.label}>
+        <ul className='rf-theme-studio__order' aria-label={t(field.label)}>
             {[...shown, ...hidden].map((value) => {
-                const label = field.options[value] ?? value;
+                const label = t(field.options[value] ?? value);
                 const index = shown.indexOf(value);
                 return (
                     <li key={value}>
@@ -213,14 +214,14 @@ const OrderField: FC<FieldProps<Order>> = ({ field, path, read, write }) => {
                             disabled={index <= 0}
                             onClick={() => move(index, index - 1)}
                         >
-                            {`Move ${label} up`}
+                            {t('Move {name} up', { name: label })}
                         </Button>
                         <Button
                             size='small'
                             disabled={index < 0 || index === shown.length - 1}
                             onClick={() => move(index, index + 1)}
                         >
-                            {`Move ${label} down`}
+                            {t('Move {name} down', { name: label })}
                         </Button>
                     </li>
                 );

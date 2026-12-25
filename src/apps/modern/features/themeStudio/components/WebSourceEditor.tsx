@@ -10,6 +10,7 @@ import {
     WEB_SOURCE_MAX_LENGTH,
     validateWebCss
 } from 'themes/platform/webSource';
+import { t } from '../words';
 
 /** How long typing may pause before the CSS becomes a draft change (one undo step, not one per key). */
 const COMMIT_DELAY_MS = 400;
@@ -42,16 +43,12 @@ export const WebSourceEditor: FC<{
     return (
         <Stack spacing={1.5}>
             <Typography variant='h3' component='h3'>
-                Theme CSS
+                {t('Theme CSS')}
             </Typography>
             <Typography variant='body2' color='text.secondary'>
-                Style published slots with your own CSS. Every rule names a
-                slot, such as <code>[data-rf-slot=&quot;media-card&quot;]</code>
-                , or is <code>:root</code>. Images, fonts, classes, ids,{' '}
-                <code>!important</code> and focus outlines are not accepted, and
-                animations only play for people who have not asked for reduced
-                motion. Sign-in, passkeys, administration and this Studio never
-                receive theme CSS.
+                {t(
+                    'Style published slots with your own CSS. Every rule names a slot, such as [data-rf-slot="media-card"], or is :root. Images, fonts, classes, ids, !important and focus outlines are not accepted, and animations only play for people who have not asked for reduced motion. Sign-in, passkeys, administration and this Studio never receive theme CSS.'
+                )}
             </Typography>
             <TextField
                 label='CSS'
@@ -83,11 +80,11 @@ export const WebSourceEditor: FC<{
                 variant='caption'
                 color='text.secondary'
             >
-                Published slots: {SLOT_LIST}.
+                {t('Published slots: {slots}.', { slots: SLOT_LIST })}
             </Typography>
             {issues.length > 0 && (
                 <Alert severity='error' role='status'>
-                    <AlertTitle>This CSS is not accepted yet</AlertTitle>
+                    <AlertTitle>{t('This CSS is not accepted yet')}</AlertTitle>
                     <ul>
                         {issues.map((issue) => (
                             <li key={issue.message}>{issue.message}</li>

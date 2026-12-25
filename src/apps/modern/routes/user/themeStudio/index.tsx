@@ -1,8 +1,10 @@
-import React, { useCallback, useState } from 'react';
+import React, { use, useCallback, useState } from 'react';
 
 import { ThemeStudio } from 'apps/modern/features/themeStudio/components/ThemeStudio';
 import { useScreens } from 'apps/modern/features/themeStudio/useScreens';
+import { loadWords, t } from 'apps/modern/features/themeStudio/words';
 import Page from 'components/Page';
+import globalize from 'lib/globalize';
 import { currentSettings } from 'scripts/settings/userSettings';
 import { APPLIED_DRAFT } from 'themes/chosenTheme';
 
@@ -19,6 +21,7 @@ const publish = (base: string, snapshot: string) =>
  * the validator imports all land in this route's chunk rather than in the main bundle.
  */
 export default function ThemeStudioPage() {
+    use(loadWords(globalize.getCurrentLocale()));
     const screens = useScreens();
     const [applied, setApplied] = useState(
         currentSettings.themes?.local === APPLIED_DRAFT
@@ -32,7 +35,7 @@ export default function ThemeStudioPage() {
         <Page
             className='libraryPage userPreferencesPage noSecondaryNavPage'
             id='themeStudioPage'
-            title='Theme Studio'
+            title={t('Theme Studio')}
         >
             <div className='settingsContainer padded-left padded-right padded-bottom-page'>
                 <ThemeStudio

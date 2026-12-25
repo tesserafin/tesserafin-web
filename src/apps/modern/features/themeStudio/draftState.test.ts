@@ -50,6 +50,9 @@ describe('createDraft', () => {
     });
 
     it('never keeps the official id', () => {
+        expect(
+            createDraft(OFFICIAL_SOURCES[0], 'Mon thème', 'Me').manifest.id
+        ).toBe('local.mon-theme');
         expect(newDraft().manifest.id).toBe('local.my-theme');
     });
 
