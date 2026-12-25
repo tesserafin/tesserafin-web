@@ -29,7 +29,9 @@ import {
 import { videoTitle } from '../videoTitle';
 import { Caption } from './Caption';
 import { Extras } from './Extras';
+import { Level } from './Level';
 import { Line } from './Line';
+import { SkipSegment } from './SkipSegment';
 import { Stage } from './Stage';
 import { TopBar } from './TopBar';
 import { Transport } from './Transport';
@@ -92,6 +94,8 @@ const Player: FC<{ video: VideoPlayback }> = ({ video }) => {
         >
             <Stage shown={shown} />
             <TopBar title={isAtFoot ? null : title} isShown={isShown} />
+            <Level player={video.player} />
+            <SkipSegment video={video} isShown={isShown} main={main} />
             <UpNext key={video.item.Id} video={video} />
             {isCentred && (
                 <div

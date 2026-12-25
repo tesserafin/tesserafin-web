@@ -1034,16 +1034,10 @@ export class PlaybackManager {
             return [];
         };
 
-        let brightnessOsdLoaded;
         this.setBrightness = function (val, player) {
             player = player || self._currentPlayer;
 
             if (player) {
-                if (!brightnessOsdLoaded) {
-                    brightnessOsdLoaded = true;
-                    // TODO: Have this trigger an event instead to get the osd out of here
-                    import('./brightnessosd').then();
-                }
                 player.setBrightness(val);
             }
         };
