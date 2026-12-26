@@ -23,12 +23,6 @@ import type { ClientCapabilitiesDto } from './client-capabilities-dto';
  */
 export interface DeviceInfoDto {
     /**
-     * Gets or sets the access token.
-     * @type {string}
-     * @memberof DeviceInfoDto
-     */
-    'AccessToken'?: string | null;
-    /**
      * Gets or sets the name of the application.
      * @type {string}
      * @memberof DeviceInfoDto

@@ -25,6 +25,8 @@ import type { AuthenticateUserByName } from '../models';
 // @ts-ignore
 import type { AuthenticateWithPasskeyRequest } from '../models';
 // @ts-ignore
+import type { AuthenticationInfo } from '../models';
+// @ts-ignore
 import type { AuthenticationInfoQueryResult } from '../models';
 // @ts-ignore
 import type { AuthenticationResult } from '../models';
@@ -588,15 +590,15 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
         /**
          * 
          * @summary Remove an api key.
-         * @param {string} key The access token to delete.
+         * @param {number} id The id of the key.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        revokeKey: async (key: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'key' is not null or undefined
-            assertParamExists('revokeKey', 'key', key)
-            const localVarPath = `/Auth/Keys/{key}`
-                .replace(`{${"key"}}`, encodeURIComponent(String(key)));
+        revokeKey: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('revokeKey', 'id', id)
+            const localVarPath = `/Auth/Keys/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -692,7 +694,7 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createKey(app: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async createKey(app: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthenticationInfo>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createKey(app, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.createKey']?.[localVarOperationServerIndex]?.url;
@@ -825,12 +827,12 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Remove an api key.
-         * @param {string} key The access token to delete.
+         * @param {number} id The id of the key.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async revokeKey(key: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.revokeKey(key, options);
+        async revokeKey(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.revokeKey(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.revokeKey']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -892,7 +894,7 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createKey(requestParameters: AuthenticationApiCreateKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        createKey(requestParameters: AuthenticationApiCreateKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationInfo> {
             return localVarFp.createKey(requestParameters.app, options).then((request) => request(axios, basePath));
         },
         /**
@@ -997,7 +999,7 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         revokeKey(requestParameters: AuthenticationApiRevokeKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.revokeKey(requestParameters.key, options).then((request) => request(axios, basePath));
+            return localVarFp.revokeKey(requestParameters.id, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1056,7 +1058,7 @@ export interface AuthenticationApiInterface {
      * @throws {RequiredError}
      * @memberof AuthenticationApiInterface
      */
-    createKey(requestParameters: AuthenticationApiCreateKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+    createKey(requestParameters: AuthenticationApiCreateKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationInfo>;
 
     /**
      * 
@@ -1304,11 +1306,11 @@ export interface AuthenticationApiGetQuickConnectStateRequest {
  */
 export interface AuthenticationApiRevokeKeyRequest {
     /**
-     * The access token to delete.
-     * @type {string}
+     * The id of the key.
+     * @type {number}
      * @memberof AuthenticationApiRevokeKey
      */
-    readonly key: string
+    readonly id: number
 }
 
 /**
@@ -1501,7 +1503,7 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
      * @memberof AuthenticationApi
      */
     public revokeKey(requestParameters: AuthenticationApiRevokeKeyRequest, options?: RawAxiosRequestConfig) {
-        return AuthenticationApiFp(this.configuration).revokeKey(requestParameters.key, options).then((request) => request(this.axios, this.basePath));
+        return AuthenticationApiFp(this.configuration).revokeKey(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

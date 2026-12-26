@@ -100,21 +100,15 @@ function getBackdropImageUrl(item, options, apiClient) {
  * @param {object} item - Item used to generate the image URL.
  * @returns {string} URL of the item's image.
  */
-function getImgUrl(item, user) {
-    const api = ServerConnections.getTesserafinApi(item.ServerId);
+function getImgUrl(item) {
     const apiClient = ServerConnections.getApiClient(item);
     const imageOptions = {};
 
     if (item.BackdropImageTags?.length) {
         return getBackdropImageUrl(item, imageOptions, apiClient);
     } else {
-        if (
-            api &&
-            item.MediaType === 'Photo' &&
-            user?.Policy.EnableContentDownloading
-        ) {
-            return getItemDownloadUrl(api, { itemId: item.Id });
-        }
+        // A photo is its own image: at this quality the server sends it as it is.
+        if (item.MediaType === 'Photo') imageOptions.quality = 100;
         imageOptions.type = 'Primary';
         return getImageUrl(item, imageOptions, apiClient);
     }
@@ -505,9 +499,10 @@ export default function (options) {
      */
     function getSwiperSlideHtmlFromItem(item) {
         return getSwiperSlideHtmlFromSlide({
-            originalImage: getImgUrl(item, currentOptions.user),
+            originalImage: getImgUrl(item),
             Id: item.Id,
-            ServerId: item.ServerId
+            ServerId: item.ServerId,
+            isPhoto: item.MediaType === 'Photo'
         });
     }
 
@@ -525,6 +520,7 @@ export default function (options) {
             item.Id +
             '" data-serverid="' +
             item.ServerId +
+            (item.isPhoto ? '" data-photo="true' : '') +
             '">';
         html += '<div class="swiper-zoom-container">';
         if (useFakeZoomImage) {
@@ -567,7 +563,8 @@ export default function (options) {
                     url: slide.getAttribute('data-original'),
                     shareUrl: slide.getAttribute('data-original'),
                     itemId: slide.getAttribute('data-itemid'),
-                    serverId: slide.getAttribute('data-serverid')
+                    serverId: slide.getAttribute('data-serverid'),
+                    isPhoto: slide.hasAttribute('data-photo')
                 };
             }
             return null;
@@ -580,10 +577,16 @@ export default function (options) {
      * Starts a download for the currently displayed slide.
      */
     function download() {
-        const imageInfo = getCurrentImageInfo();
+        const { isPhoto, ...imageInfo } = getCurrentImageInfo();
+        const api = ServerConnections.getTesserafinApi(imageInfo.serverId);
 
-        import('../../scripts/fileDownloader').then((fileDownloader) => {
-            fileDownloader.download([imageInfo]);
+        Promise.all([
+            import('../../scripts/fileDownloader'),
+            isPhoto && api
+                ? getItemDownloadUrl(api, { itemId: imageInfo.itemId })
+                : imageInfo.url
+        ]).then(([fileDownloader, url]) => {
+            fileDownloader.download([{ ...imageInfo, url }]);
         });
     }
 

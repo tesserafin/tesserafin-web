@@ -12,8 +12,8 @@ export const useCreateKey = () => {
     const { api } = useApi();
 
     return useMutation({
-        mutationFn: (params: AuthenticationApiCreateKeyRequest) =>
-            getAuthenticationApi(api!).createKey(params),
+        mutationFn: async (params: AuthenticationApiCreateKeyRequest) =>
+            (await getAuthenticationApi(api!).createKey(params)).data,
         onSuccess: () => {
             void queryClient.invalidateQueries({
                 queryKey: [QUERY_KEY]

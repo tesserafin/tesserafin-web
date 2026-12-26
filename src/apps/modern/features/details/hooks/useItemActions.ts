@@ -229,8 +229,8 @@ export function useItemActions({
         );
     }, [item]);
 
-    const downloadItem = useCallback(() => {
-        const url = itemDownloadUrl(item);
+    const downloadItem = useCallback(async () => {
+        const url = await itemDownloadUrl(item);
         if (!url) return;
         download([
             {

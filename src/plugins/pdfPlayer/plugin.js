@@ -227,7 +227,7 @@ export class PdfPlayer {
         };
 
         return import('pdfjs-dist').then(
-            ({ GlobalWorkerOptions, getDocument }) => {
+            async ({ GlobalWorkerOptions, getDocument }) => {
                 const api = ServerConnections.getTesserafinApi(item.ServerId);
                 if (!api) {
                     console.error(
@@ -237,7 +237,7 @@ export class PdfPlayer {
                     return;
                 }
 
-                const downloadHref = getItemDownloadUrl(api, {
+                const downloadHref = await getItemDownloadUrl(api, {
                     itemId: item.Id
                 });
 

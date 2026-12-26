@@ -359,7 +359,7 @@ export class BookPlayer {
         };
 
         return new Promise((resolve, reject) => {
-            import('epubjs').then(({ default: epubjs }) => {
+            const open = async ({ default: epubjs }) => {
                 const api = ServerConnections.getTesserafinApi(item.ServerId);
                 if (!api) {
                     console.error(
@@ -368,7 +368,7 @@ export class BookPlayer {
                     );
                     return;
                 }
-                const downloadHref = getItemDownloadUrl(api, {
+                const downloadHref = await getItemDownloadUrl(api, {
                     itemId: item.Id
                 });
                 const book = epubjs(downloadHref, { openAs: 'epub' });
@@ -428,7 +428,9 @@ export class BookPlayer {
                         return reject();
                     }
                 );
-            });
+            };
+
+            import('epubjs').then(open).catch(reject);
         });
     }
 

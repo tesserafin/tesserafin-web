@@ -18,6 +18,7 @@ import { withTableTheme } from 'apps/dashboard/components/table/withTableTheme';
 import { useApiKeys } from 'apps/dashboard/features/keys/api/useApiKeys';
 import { useRevokeKey } from 'apps/dashboard/features/keys/api/useRevokeKey';
 import { useCreateKey } from 'apps/dashboard/features/keys/api/useCreateKey';
+import { NewKeyDialog } from 'apps/dashboard/features/keys/components/NewKeyDialog';
 import globalize from 'lib/globalize';
 import InputDialog from 'components/InputDialog';
 import ConfirmDialog from 'components/ConfirmDialog';
@@ -27,7 +28,8 @@ const ApiKeysPage = () => {
     const [isCreateApiKeyPromptOpen, setIsCreateApiKeyPromptOpen] =
         useState(false);
     const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
-    const [apiKeyToDelete, setApiKeyToDelete] = useState('');
+    const [apiKeyToDelete, setApiKeyToDelete] = useState<number>();
+    const [newKey, setNewKey] = useState<string>();
     const { data, isLoading, isError } = useApiKeys();
     const keys = useMemo(() => data?.Items || [], [data]);
     const revokeKey = useRevokeKey();
@@ -35,12 +37,6 @@ const ApiKeysPage = () => {
 
     const columns = useMemo<MRT_ColumnDef<AuthenticationInfo>[]>(
         () => [
-            {
-                id: 'ApiKey',
-                accessorKey: 'AccessToken',
-                header: globalize.translate('HeaderApiKey'),
-                size: 300
-            },
             {
                 id: 'AppName',
                 accessorKey: 'AppName',
@@ -91,8 +87,8 @@ const ApiKeysPage = () => {
                         <IconButton
                             color='error'
                             onClick={() =>
-                                row.original?.AccessToken &&
-                                onRevokeKey(row.original.AccessToken)
+                                row.original.Id != null &&
+                                onRevokeKey(row.original.Id)
                             }
                         >
                             <Icon name='delete' />
@@ -103,8 +99,8 @@ const ApiKeysPage = () => {
         }
     });
 
-    const onRevokeKey = useCallback((accessToken: string) => {
-        setApiKeyToDelete(accessToken);
+    const onRevokeKey = useCallback((id: number) => {
+        setApiKeyToDelete(id);
         setIsConfirmDeleteOpen(true);
     }, []);
 
@@ -117,13 +113,14 @@ const ApiKeysPage = () => {
     }, []);
 
     const onConfirmDelete = useCallback(() => {
+        if (apiKeyToDelete === undefined) return;
         revokeKey.mutate(
             {
-                key: apiKeyToDelete
+                id: apiKeyToDelete
             },
             {
                 onSettled: () => {
-                    setApiKeyToDelete('');
+                    setApiKeyToDelete(undefined);
                     setIsConfirmDeleteOpen(false);
                 }
             }
@@ -131,7 +128,7 @@ const ApiKeysPage = () => {
     }, [revokeKey, apiKeyToDelete]);
 
     const onConfirmDeleteCancel = useCallback(() => {
-        setApiKeyToDelete('');
+        setApiKeyToDelete(undefined);
         setIsConfirmDeleteOpen(false);
     }, []);
 
@@ -142,6 +139,9 @@ const ApiKeysPage = () => {
                     app: name
                 },
                 {
+                    onSuccess: ({ AccessToken }) => {
+                        setNewKey(AccessToken ?? undefined);
+                    },
                     onSettled: () => {
                         setIsCreateApiKeyPromptOpen(false);
                     }
@@ -150,6 +150,10 @@ const ApiKeysPage = () => {
         },
         [createKey]
     );
+
+    const onNewKeyClose = useCallback(() => {
+        setNewKey(undefined);
+    }, []);
 
     return (
         <>
@@ -171,6 +175,7 @@ const ApiKeysPage = () => {
                 onConfirm={onConfirmCreate}
                 onClose={onCreateApiKeyPromptClose}
             />
+            <NewKeyDialog accessToken={newKey} onClose={onNewKeyClose} />
             <TablePage
                 id='apiKeysPage'
                 title={globalize.translate('HeaderApiKeys')}

@@ -20,7 +20,7 @@
  */
 export interface AuthenticationInfo {
     /**
-     * Gets or sets the access token.
+     * Gets or sets the access token. Only the answer to the creation of a key holds it.
      * @type {string}
      * @memberof AuthenticationInfo
      */

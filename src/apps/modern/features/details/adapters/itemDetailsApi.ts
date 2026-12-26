@@ -373,8 +373,10 @@ export function fetchItemCollections(
         .then((response) => (response.data?.Items ?? []) as DetailItem[]);
 }
 
-/** The address an item downloads from. Makes no request. */
-export function itemDownloadUrl(item: DetailItem): string | null {
+/** The address an item downloads from. */
+export async function itemDownloadUrl(
+    item: DetailItem
+): Promise<string | null> {
     const api = ServerConnections.getTesserafinApi(item.ServerId);
     if (!api) return null;
     return getItemDownloadUrl(api, { itemId: item.Id as string });

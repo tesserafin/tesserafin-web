@@ -137,12 +137,6 @@ export interface ServerConfiguration {
      */
     'EnableGroupingShowsIntoCollections'?: boolean;
     /**
-     * Gets or sets a value indicating whether old authorization methods are allowed.
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'EnableLegacyAuthorization'?: boolean;
-    /**
      * Gets or sets a value indicating whether to enable prometheus metrics exporting.
      * @type {boolean}
      * @memberof ServerConfiguration

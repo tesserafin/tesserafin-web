@@ -273,6 +273,7 @@
     "MessageContentPacksMosaic": "Your content packs appear here as a mosaic.",
     "MessageInvalidUrl": "This link is not valid.",
     "MessageItemUnavailable": "This item does not exist or is not available to your account.",
+    "MessageNewApiKey": "Copy this key now: it will not be shown again.",
     "MessageNoContentPacks": "No content packs yet.",
     "OptionBrowseByContentPack": "By content pack",
     "OptionBrowseByContentPackHelp": "Your content packs lead. Movies, shows, music and photos stay available.",

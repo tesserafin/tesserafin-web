@@ -24,7 +24,8 @@ export const PlaybackCapabilityScope = {
     Subtitles: 'Subtitles',
     Attachments: 'Attachments',
     Trickplay: 'Trickplay',
-    Fonts: 'Fonts'
+    Fonts: 'Fonts',
+    Download: 'Download'
 } as const;
 
 export type PlaybackCapabilityScope = typeof PlaybackCapabilityScope[keyof typeof PlaybackCapabilityScope];

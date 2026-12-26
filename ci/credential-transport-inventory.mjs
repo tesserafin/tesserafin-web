@@ -128,15 +128,11 @@ function countIn(file, rx) {
 const KNOWN_WEBSOCKET_PRODUCERS = 1;
 
 /**
- * Where the shipped bundle may name the key, each expected exactly once. The first is the only url
- * that still carries the session token. The second is another credential in another place: the
- * Jellyfin import form posts the key of the server it imports from, in a JSON body.
+ * Where the shipped bundle may name the key, each expected exactly once. No url carries the session
+ * token. This is another credential in another place: the Jellyfin import form posts the key of the
+ * server it imports from, in a JSON body.
  */
 const KNOWN_KEY_SITES = [
-    {
-        name: 'authenticated item-download url',
-        pattern: /\/Download`[^;]{0,20}ApiKey\s*:/
-    },
     {
         name: 'Jellyfin import request body',
         pattern: /\{ServerUrl:[^{}]{1,30},ApiKey\s*:/

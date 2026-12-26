@@ -8,7 +8,6 @@ import type {
 import type { SessionOperations } from './sessionOperations';
 
 import { createTesserafinApi, type TesserafinApi } from './client';
-import { getItemDownloadUrl } from './downloadUrl';
 import { loadAuthenticationApi, loadSystemApi, loadUserApi } from './httpApis';
 import { ServerMessageType } from './serverMessages';
 import { requestOperations } from './sessionOperations';
@@ -413,9 +412,6 @@ export class ApiClient {
     /** The server sends the profile image as stored: it takes no size or quality. */
     getUserImageUrl(userId: string, tag: string) {
         return this.getUrl('/UserImage', { userId, tag });
-    }
-    getItemDownloadUrl(itemId: string) {
-        return getItemDownloadUrl(this.api, { itemId });
     }
 }
 

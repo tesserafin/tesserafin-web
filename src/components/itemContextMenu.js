@@ -482,8 +482,10 @@ function executeCommand(item, id, options) {
                 );
                 break;
             case 'download':
-                import('../scripts/fileDownloader').then((fileDownloader) => {
-                    const url = getItemDownloadUrl(api, { itemId });
+                Promise.all([
+                    import('../scripts/fileDownloader'),
+                    getItemDownloadUrl(api, { itemId })
+                ]).then(([fileDownloader, url]) => {
                     fileDownloader.download([
                         {
                             url,
@@ -499,27 +501,23 @@ function executeCommand(item, id, options) {
                 break;
             case 'downloadall': {
                 const downloadItems = (items) => {
-                    import('../scripts/fileDownloader').then(
-                        (fileDownloader) => {
-                            const downloads = items
-                                .filter((i) => i.CanDownload)
-                                .map((i) => {
-                                    const url = getItemDownloadUrl(api, {
-                                        itemId: i.Id
-                                    });
-                                    return {
-                                        url,
-                                        item: i,
-                                        itemId: i.Id,
-                                        serverId,
-                                        title: i.Name,
-                                        filename: i.Path.replace(/^.*[\\/]/, '')
-                                    };
-                                });
-
-                            fileDownloader.download(downloads);
-                        }
-                    );
+                    Promise.all([
+                        import('../scripts/fileDownloader'),
+                        ...items
+                            .filter((i) => i.CanDownload)
+                            .map(async (i) => ({
+                                url: await getItemDownloadUrl(api, {
+                                    itemId: i.Id
+                                }),
+                                item: i,
+                                itemId: i.Id,
+                                serverId,
+                                title: i.Name,
+                                filename: i.Path.replace(/^.*[\\/]/, '')
+                            }))
+                    ]).then(([fileDownloader, ...downloads]) => {
+                        fileDownloader.download(downloads);
+                    });
                 };
                 const downloadSeasons = (seasons) => {
                     Promise.all(
@@ -563,19 +561,18 @@ function executeCommand(item, id, options) {
                 break;
             }
             case 'copy-stream': {
-                const downloadHref = getItemDownloadUrl(api, {
-                    itemId
-                });
-                copy(downloadHref)
-                    .then(() => {
-                        toast(globalize.translate('CopyStreamURLSuccess'));
-                    })
-                    .catch(() => {
-                        prompt(
-                            globalize.translate('CopyStreamURL'),
-                            downloadHref
-                        );
-                    });
+                getItemDownloadUrl(api, { itemId }).then((downloadHref) =>
+                    copy(downloadHref)
+                        .then(() => {
+                            toast(globalize.translate('CopyStreamURLSuccess'));
+                        })
+                        .catch(() => {
+                            prompt(
+                                globalize.translate('CopyStreamURL'),
+                                downloadHref
+                            );
+                        })
+                );
                 getResolveFunction(resolve, id)();
                 break;
             }

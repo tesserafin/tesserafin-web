@@ -26,7 +26,7 @@
         },
         {
             "path": "api/authentication-api.ts",
-            "sha256": "6ff02b3739c99d9d0fc43f58294c851166e849377412cee5f56461db50969971"
+            "sha256": "0cc2aa6016ef6bfa77941d740905289c12408e408f9c7247ce7bf367130734ee"
         },
         {
             "path": "api/backup-api.ts",
@@ -70,7 +70,7 @@
         },
         {
             "path": "api/image-api.ts",
-            "sha256": "c4763f14236687662fe47d649e4e7b0914d74ac83772baf865efb78cdbb47593"
+            "sha256": "9c1d2e5a6b31153b9a4429d8043dff0e0108fc85ec7964bbbbe8a6745978ca82"
         },
         {
             "path": "api/instant-mix-api.ts",
@@ -182,7 +182,7 @@
         },
         {
             "path": "api/subtitle-api.ts",
-            "sha256": "d8f60474c45e78358f639161da7a54d0d7f95a932567f374050966447a3a47db"
+            "sha256": "256181b8956a331fb9ac73fa5775e26bb5c2b87147f21bf5c4c968644feca24a"
         },
         {
             "path": "api/suggestion-api.ts",
@@ -198,7 +198,7 @@
         },
         {
             "path": "api/trick-play-api.ts",
-            "sha256": "8a089a214c317bb713f3a42a78e7f46e8a151aae01f3408463ec6b2676d59b4c"
+            "sha256": "4954cbbdf8bdf486084d03051b314c601e2d5ad8b42915c9c5d2e2f94130d17e"
         },
         {
             "path": "api/user-api.ts",
@@ -402,7 +402,7 @@
         },
         {
             "path": "models/authentication-info.ts",
-            "sha256": "8850bdf46459dde81ad8f8433b70ac5715664cdd4e0c5a87b72252a916f8437c"
+            "sha256": "0c0a5dd3a55bfa297107e07a9b2b881a33bb201633f44448a4cafcdb15f71195"
         },
         {
             "path": "models/authentication-result.ts",
@@ -606,7 +606,7 @@
         },
         {
             "path": "models/device-info-dto.ts",
-            "sha256": "fd93c23499566f62507fc6721a6f3636d537338954df039a9237f68f7f5bef68"
+            "sha256": "2637806b1a1b7308119dd3a5838b80f38645d0c3f1cbac858a046d9f41ec0f63"
         },
         {
             "path": "models/device-options-dto.ts",
@@ -1114,7 +1114,7 @@
         },
         {
             "path": "models/playback-capability-scope.ts",
-            "sha256": "a78c5fe3528799d627aca10e45cd802b9f20dc9357c8c0d7980bf904dbcf4b2e"
+            "sha256": "34240fe2e8be171a4ae56425019f8c62d922275d762eaf5b8f578cf356aa7ba9"
         },
         {
             "path": "models/playback-decision-audio-codec-capability.ts",
@@ -1538,7 +1538,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "d55e65d7506f4ba2d74a256238db8beae734f4c30546a624d4e3d857a9cfc52c"
+            "sha256": "289b296052935e281e7b4680c95dbd8def48b13f19790a1dcab4c99a8964a5aa"
         },
         {
             "path": "models/server-discovery-info.ts",

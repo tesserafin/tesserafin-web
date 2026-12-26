@@ -84,3 +84,9 @@ export const loadUserDataApi = loadApi(() =>
         ({ UserDataApi }) => UserDataApi
     )
 );
+
+export const loadPlaybackCredentialsApi = loadApi(() =>
+    import('./generated/api/playback-credentials-api').then(
+        ({ PlaybackCredentialsApi }) => PlaybackCredentialsApi
+    )
+);

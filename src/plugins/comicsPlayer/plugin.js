@@ -361,10 +361,9 @@ export class ComicsPlayer {
             return;
         }
 
-        const downloadUrl = getItemDownloadUrl(api, {
-            itemId: item.Id
-        });
-        this.archiveSource = new ArchiveSource(downloadUrl);
+        this.archiveSource = new ArchiveSource(
+            getItemDownloadUrl(api, { itemId: item.Id })
+        );
 
         import('swiper/css/bundle');
 
@@ -445,6 +444,7 @@ export class ComicsPlayer {
 }
 
 class ArchiveSource {
+    /** @param {Promise<string>} url - The address of the archive. */
     constructor(url) {
         this.url = url;
         this.files = [];
@@ -452,7 +452,7 @@ class ArchiveSource {
     }
 
     async load() {
-        const res = await fetch(this.url);
+        const res = await fetch(await this.url);
         if (!res.ok) {
             return;
         }

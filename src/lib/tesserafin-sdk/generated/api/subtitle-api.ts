@@ -314,58 +314,6 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @summary Gets an HLS subtitle playlist.
-         * @param {string} itemId The item id.
-         * @param {number} index The subtitle stream index.
-         * @param {string} mediaSourceId The media source id.
-         * @param {number} segmentLength The subtitle segment length.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getSubtitlePlaylist: async (itemId: string, index: number, mediaSourceId: string, segmentLength: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'itemId' is not null or undefined
-            assertParamExists('getSubtitlePlaylist', 'itemId', itemId)
-            // verify required parameter 'index' is not null or undefined
-            assertParamExists('getSubtitlePlaylist', 'index', index)
-            // verify required parameter 'mediaSourceId' is not null or undefined
-            assertParamExists('getSubtitlePlaylist', 'mediaSourceId', mediaSourceId)
-            // verify required parameter 'segmentLength' is not null or undefined
-            assertParamExists('getSubtitlePlaylist', 'segmentLength', segmentLength)
-            const localVarPath = `/Videos/{itemId}/{mediaSourceId}/Subtitles/{index}/subtitles.m3u8`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)))
-                .replace(`{${"mediaSourceId"}}`, encodeURIComponent(String(mediaSourceId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-            if (segmentLength !== undefined) {
-                localVarQueryParameter['segmentLength'] = segmentLength;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary Gets subtitles in a specified format.
          * @param {string} routeItemId The (route) item id.
          * @param {string} routeMediaSourceId The (route) media source id.
@@ -648,22 +596,6 @@ export const SubtitleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Gets an HLS subtitle playlist.
-         * @param {string} itemId The item id.
-         * @param {number} index The subtitle stream index.
-         * @param {string} mediaSourceId The media source id.
-         * @param {number} segmentLength The subtitle segment length.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getSubtitlePlaylist(itemId: string, index: number, mediaSourceId: string, segmentLength: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitlePlaylist(itemId, index, mediaSourceId, segmentLength, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SubtitleApi.getSubtitlePlaylist']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Gets subtitles in a specified format.
          * @param {string} routeItemId The (route) item id.
          * @param {string} routeMediaSourceId The (route) media source id.
@@ -787,16 +719,6 @@ export const SubtitleApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
-         * @summary Gets an HLS subtitle playlist.
-         * @param {SubtitleApiGetSubtitlePlaylistRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getSubtitlePlaylist(requestParameters: SubtitleApiGetSubtitlePlaylistRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getSubtitlePlaylist(requestParameters.itemId, requestParameters.index, requestParameters.mediaSourceId, requestParameters.segmentLength, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary Gets subtitles in a specified format.
          * @param {SubtitleApiGetSubtitleWithTicksRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -892,16 +814,6 @@ export interface SubtitleApiInterface {
      * @memberof SubtitleApiInterface
      */
     getSubtitle(requestParameters: SubtitleApiGetSubtitleRequest, options?: RawAxiosRequestConfig): AxiosPromise<File>;
-
-    /**
-     * 
-     * @summary Gets an HLS subtitle playlist.
-     * @param {SubtitleApiGetSubtitlePlaylistRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SubtitleApiInterface
-     */
-    getSubtitlePlaylist(requestParameters: SubtitleApiGetSubtitlePlaylistRequest, options?: RawAxiosRequestConfig): AxiosPromise<File>;
 
     /**
      * 
@@ -1094,41 +1006,6 @@ export interface SubtitleApiGetSubtitleRequest {
      * @memberof SubtitleApiGetSubtitle
      */
     readonly startPositionTicks?: number
-}
-
-/**
- * Request parameters for getSubtitlePlaylist operation in SubtitleApi.
- * @export
- * @interface SubtitleApiGetSubtitlePlaylistRequest
- */
-export interface SubtitleApiGetSubtitlePlaylistRequest {
-    /**
-     * The item id.
-     * @type {string}
-     * @memberof SubtitleApiGetSubtitlePlaylist
-     */
-    readonly itemId: string
-
-    /**
-     * The subtitle stream index.
-     * @type {number}
-     * @memberof SubtitleApiGetSubtitlePlaylist
-     */
-    readonly index: number
-
-    /**
-     * The media source id.
-     * @type {string}
-     * @memberof SubtitleApiGetSubtitlePlaylist
-     */
-    readonly mediaSourceId: string
-
-    /**
-     * The subtitle segment length.
-     * @type {number}
-     * @memberof SubtitleApiGetSubtitlePlaylist
-     */
-    readonly segmentLength: number
 }
 
 /**
@@ -1354,18 +1231,6 @@ export class SubtitleApi extends BaseAPI implements SubtitleApiInterface {
      */
     public getSubtitle(requestParameters: SubtitleApiGetSubtitleRequest, options?: RawAxiosRequestConfig) {
         return SubtitleApiFp(this.configuration).getSubtitle(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.startPositionTicks, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Gets an HLS subtitle playlist.
-     * @param {SubtitleApiGetSubtitlePlaylistRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SubtitleApi
-     */
-    public getSubtitlePlaylist(requestParameters: SubtitleApiGetSubtitlePlaylistRequest, options?: RawAxiosRequestConfig) {
-        return SubtitleApiFp(this.configuration).getSubtitlePlaylist(requestParameters.itemId, requestParameters.index, requestParameters.mediaSourceId, requestParameters.segmentLength, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
