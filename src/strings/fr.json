@@ -1121,7 +1121,7 @@
     "LabelAudioCodec": "Codec audio",
     "LabelAudioChannels": "Canaux audio",
     "FetchingData": "Récupération de données supplémentaires",
-    "CopyStreamURLSuccess": "URL copiée avec succès.",
+    "CopyStreamURLSuccess": "URL copiée. Elle fonctionne pendant un jour, ou jusqu'à votre déconnexion.",
     "CopyStreamURL": "Copier l'URL du flux",
     "LabelBaseUrlHelp": "Ajouter un sous-dossier personalisé a l'addresse du serveur. Par exemple : https://example.com/<baseurl>",
     "OptionRandom": "Aléatoire",

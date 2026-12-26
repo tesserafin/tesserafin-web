@@ -321,7 +321,7 @@
     "Copy": "Copy",
     "CopyFailed": "Could not copy",
     "CopyStreamURL": "Copy Stream URL",
-    "CopyStreamURLSuccess": "URL copied successfully.",
+    "CopyStreamURLSuccess": "URL copied. It works for one day, or until you sign out.",
     "CopyLogSuccess": "Log contents copied successfully.",
     "CoverArtist": "Cover artist",
     "Create": "Create",
