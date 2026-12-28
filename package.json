@@ -22,7 +22,7 @@
         "@vitest/coverage-v8": "4.1.12",
         "autoprefixer": "10.6.1",
         "axe-core": "4.13.0",
-        "caniuse-lite": "1.0.30001810",
+        "caniuse-lite": "1.0.30001835",
         "copy-webpack-plugin": "14.0.0",
         "cross-env": "10.1.0",
         "css-loader": "7.1.5",
