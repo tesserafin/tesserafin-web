@@ -6,7 +6,7 @@
     "license": "GPL-2.0-or-later",
     "devDependencies": {
         "@biomejs/biome": "2.6.10",
-        "@openapitools/openapi-generator-cli": "2.44.1",
+        "@openapitools/openapi-generator-cli": "2.45.0",
         "@playwright/test": "1.64.1",
         "@resvg/resvg-js": "2.6.2",
         "@stylistic/stylelint-plugin": "5.3.1",
