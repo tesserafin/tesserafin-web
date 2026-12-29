@@ -158,11 +158,6 @@ async function loadPlugins() {
         list = list.filter((plugin) => !plugin.startsWith('sessionPlayer'));
     }
 
-    // add any native plugins
-    if (window.NativeShell) {
-        list = list.concat(window.NativeShell.getPlugins());
-    }
-
     try {
         await Promise.all(
             list.map((plugin) => pluginManager.loadPlugin(plugin))

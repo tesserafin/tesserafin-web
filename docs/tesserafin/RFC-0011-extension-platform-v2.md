@@ -226,7 +226,9 @@ as typed server configuration (official modules are not extensions, so they need
 
 Each slice lands on its own.
 
-0. **Remove v1.** Delete run-time loading (`PluginManager`, `PluginLoadContext`,
+0. **Remove v1.** *Done on 2026-12-29, except that the Web keeps
+   `src/components/pluginManager.js`: it now loads only the players that come with the app.*
+   Delete run-time loading (`PluginManager`, `PluginLoadContext`,
    `IPluginServiceRegistrator`), installation (`InstallationManager`, `PluginsController`,
    `RepositoryInfo`, the Jellyfin repository migrations) and `IHasWebPages` with its
    `DashboardController` route. Bundled providers become official modules registered directly;

@@ -35,21 +35,6 @@ import type { PlayMessage } from './play-message';
 import type { PlaystateMessage } from './playstate-message';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { PluginInstallationCancelledMessage } from './plugin-installation-cancelled-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallationCompletedMessage } from './plugin-installation-completed-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallationFailedMessage } from './plugin-installation-failed-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallingMessage } from './plugin-installing-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginUninstalledMessage } from './plugin-uninstalled-message';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { RefreshProgressMessage } from './refresh-progress-message';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -102,6 +87,6 @@ import type { UserUpdatedMessage } from './user-updated-message';
  * Represents the list of possible outbound websocket types
  * @export
  */
-export type OutboundWebSocketMessage = { MessageType: 'ActivityLogEntry' } & ActivityLogEntryMessage | { MessageType: 'ForceKeepAlive' } & ForceKeepAliveMessage | { MessageType: 'GeneralCommand' } & GeneralCommandMessage | { MessageType: 'KeepAlive' } & OutboundKeepAliveMessage | { MessageType: 'LibraryChanged' } & LibraryChangedMessage | { MessageType: 'PackageInstallationCancelled' } & PluginInstallationCancelledMessage | { MessageType: 'PackageInstallationCompleted' } & PluginInstallationCompletedMessage | { MessageType: 'PackageInstallationFailed' } & PluginInstallationFailedMessage | { MessageType: 'PackageInstalling' } & PluginInstallingMessage | { MessageType: 'PackageUninstalled' } & PluginUninstalledMessage | { MessageType: 'Play' } & PlayMessage | { MessageType: 'Playstate' } & PlaystateMessage | { MessageType: 'RefreshProgress' } & RefreshProgressMessage | { MessageType: 'RestartRequired' } & RestartRequiredMessage | { MessageType: 'ScheduledTaskEnded' } & ScheduledTaskEndedMessage | { MessageType: 'ScheduledTasksInfo' } & ScheduledTasksInfoMessage | { MessageType: 'SeriesTimerCancelled' } & SeriesTimerCancelledMessage | { MessageType: 'SeriesTimerCreated' } & SeriesTimerCreatedMessage | { MessageType: 'ServerRestarting' } & ServerRestartingMessage | { MessageType: 'ServerShuttingDown' } & ServerShuttingDownMessage | { MessageType: 'Sessions' } & SessionsMessage | { MessageType: 'TimerCancelled' } & TimerCancelledMessage | { MessageType: 'TimerCreated' } & TimerCreatedMessage | { MessageType: 'UserDataChanged' } & UserDataChangedMessage | { MessageType: 'UserDeleted' } & UserDeletedMessage | { MessageType: 'UserUpdated' } & UserUpdatedMessage;
+export type OutboundWebSocketMessage = { MessageType: 'ActivityLogEntry' } & ActivityLogEntryMessage | { MessageType: 'ForceKeepAlive' } & ForceKeepAliveMessage | { MessageType: 'GeneralCommand' } & GeneralCommandMessage | { MessageType: 'KeepAlive' } & OutboundKeepAliveMessage | { MessageType: 'LibraryChanged' } & LibraryChangedMessage | { MessageType: 'Play' } & PlayMessage | { MessageType: 'Playstate' } & PlaystateMessage | { MessageType: 'RefreshProgress' } & RefreshProgressMessage | { MessageType: 'RestartRequired' } & RestartRequiredMessage | { MessageType: 'ScheduledTaskEnded' } & ScheduledTaskEndedMessage | { MessageType: 'ScheduledTasksInfo' } & ScheduledTasksInfoMessage | { MessageType: 'SeriesTimerCancelled' } & SeriesTimerCancelledMessage | { MessageType: 'SeriesTimerCreated' } & SeriesTimerCreatedMessage | { MessageType: 'ServerRestarting' } & ServerRestartingMessage | { MessageType: 'ServerShuttingDown' } & ServerShuttingDownMessage | { MessageType: 'Sessions' } & SessionsMessage | { MessageType: 'TimerCancelled' } & TimerCancelledMessage | { MessageType: 'TimerCreated' } & TimerCreatedMessage | { MessageType: 'UserDataChanged' } & UserDataChangedMessage | { MessageType: 'UserDeleted' } & UserDeletedMessage | { MessageType: 'UserUpdated' } & UserUpdatedMessage;
 
 

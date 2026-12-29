@@ -2,16 +2,6 @@ import { debug } from 'utils/debug';
 
 import Events from '../utils/events.ts';
 import globalize from '../lib/globalize';
-import loading from './loading/loading';
-import appSettings from '../scripts/settings/appSettings';
-import { playbackManager } from './playback/playbackmanager';
-import { appHost } from '../components/apphost';
-import { appRouter } from './router/appRouter';
-import * as inputManager from '../scripts/inputManager';
-import toast from '../components/toast/toast';
-import confirm from '../components/confirm/confirm';
-import { ServerConnections } from 'lib/serverConnections';
-import * as dashboard from '../utils/dashboard';
 
 // TODO: replace with each plugin version
 const cacheParam = new Date().getTime();
@@ -69,45 +59,11 @@ class PluginManager {
         let plugin;
 
         if (typeof pluginSpec === 'string') {
-            if (pluginSpec in window) {
-                debug(`Loading plugin (via window): ${pluginSpec}`);
-
-                const pluginDefinition = await window[pluginSpec];
-                if (typeof pluginDefinition !== 'function') {
-                    throw new TypeError(
-                        'Plugin definitions in window have to be an (async) function returning the plugin class'
-                    );
-                }
-
-                const PluginClass = await pluginDefinition();
-                if (typeof PluginClass !== 'function') {
-                    throw new TypeError(
-                        `Plugin definition doesn't return a class for '${pluginSpec}'`
-                    );
-                }
-
-                // init plugin and pass basic dependencies
-                plugin = new PluginClass({
-                    events: Events,
-                    loading,
-                    appSettings,
-                    playbackManager,
-                    globalize,
-                    appHost,
-                    appRouter,
-                    inputManager,
-                    toast,
-                    confirm,
-                    dashboard,
-                    ServerConnections
-                });
-            } else {
-                debug(`Loading plugin (via dynamic import): ${pluginSpec}`);
-                const pluginResult = await import(
-                    /* webpackChunkName: "[request]" */ `../plugins/${pluginSpec}`
-                );
-                plugin = new pluginResult.default();
-            }
+            debug(`Loading plugin (via dynamic import): ${pluginSpec}`);
+            const pluginResult = await import(
+                /* webpackChunkName: "[request]" */ `../plugins/${pluginSpec}`
+            );
+            plugin = new pluginResult.default();
         } else if (pluginSpec.then) {
             debug('Loading plugin (via promise/async function)');
 

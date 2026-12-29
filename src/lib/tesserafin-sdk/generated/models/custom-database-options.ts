@@ -34,17 +34,5 @@ export interface CustomDatabaseOptions {
      * @memberof CustomDatabaseOptions
      */
     'Options'?: Array<CustomDatabaseOption>;
-    /**
-     * Gets or sets the plugin assembly to search for providers.
-     * @type {string}
-     * @memberof CustomDatabaseOptions
-     */
-    'PluginAssembly': string;
-    /**
-     * Gets or sets the Plugin name to search for database providers.
-     * @type {string}
-     * @memberof CustomDatabaseOptions
-     */
-    'PluginName': string;
 }
 

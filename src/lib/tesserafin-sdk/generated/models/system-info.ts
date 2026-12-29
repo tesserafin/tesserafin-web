@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { InstallationInfo } from './installation-info';
 
 /**
  * The state of the server.
@@ -43,12 +40,6 @@ export interface SystemInfo {
      * @deprecated
      */
     'CanSelfRestart'?: boolean;
-    /**
-     * Gets or sets the completed installations.
-     * @type {Array<InstallationInfo>}
-     * @memberof SystemInfo
-     */
-    'CompletedInstallations'?: Array<InstallationInfo> | null;
     /**
      * 
      * @type {string}

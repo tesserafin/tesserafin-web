@@ -35,7 +35,6 @@ api/play-on-api.ts
 api/playback-api.ts
 api/playback-credentials-api.ts
 api/playlist-api.ts
-api/plugin-api.ts
 api/remote-access-diagnostics-api.ts
 api/remote-image-api.ts
 api/scheduled-task-api.ts
@@ -131,7 +130,6 @@ models/codec-type.ts
 models/collection-creation-result.ts
 models/collection-type-options.ts
 models/collection-type.ts
-models/configuration-page-info.ts
 models/container-profile.ts
 models/content-pack-browsing-preference.ts
 models/content-pack-dto.ts
@@ -196,8 +194,6 @@ models/image-type.ts
 models/inbound-keep-alive-message.ts
 models/inbound-web-socket-message.ts
 models/index.ts
-models/installation-info.ts
-models/iplugin.ts
 models/iso-type.ts
 models/item-counts.ts
 models/item-fields.ts
@@ -260,7 +256,6 @@ models/network-configuration.ts
 models/omdb-settings.ts
 models/outbound-keep-alive-message.ts
 models/outbound-web-socket-message.ts
-models/package-info.ts
 models/parental-rating-score.ts
 models/parental-rating.ts
 models/passkey-ceremony.ts
@@ -316,13 +311,6 @@ models/playlist-user-permissions.ts
 models/playstate-command.ts
 models/playstate-message.ts
 models/playstate-request.ts
-models/plugin-info.ts
-models/plugin-installation-cancelled-message.ts
-models/plugin-installation-completed-message.ts
-models/plugin-installation-failed-message.ts
-models/plugin-installing-message.ts
-models/plugin-status.ts
-models/plugin-uninstalled-message.ts
 models/problem-details.ts
 models/process-priority-class.ts
 models/profile-condition-type.ts
@@ -370,7 +358,6 @@ models/rename-passkey-request.ts
 models/reorder-content-packs-request.ts
 models/repeat-mode.ts
 models/replace-playback-session-request.ts
-models/repository-info.ts
 models/restart-required-message.ts
 models/scheduled-task-ended-message.ts
 models/scheduled-tasks-info-message.ts
@@ -461,7 +448,6 @@ models/user-item-data-dto.ts
 models/user-policy.ts
 models/user-updated-message.ts
 models/validate-path-dto.ts
-models/version-info.ts
 models/video-range-type.ts
 models/video-range.ts
 models/video-type.ts

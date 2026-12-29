@@ -29,9 +29,6 @@ import type { NameValuePair } from './name-value-pair';
 import type { PathSubstitution } from './path-substitution';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { RepositoryInfo } from './repository-info';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { TrickplayOptions } from './trickplay-options';
 
 /**
@@ -292,12 +289,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'PathSubstitutions'?: Array<PathSubstitution>;
-    /**
-     * 
-     * @type {Array<RepositoryInfo>}
-     * @memberof ServerConfiguration
-     */
-    'PluginRepositories'?: Array<RepositoryInfo>;
     /**
      * Gets or sets the preferred metadata language.
      * @type {string}
