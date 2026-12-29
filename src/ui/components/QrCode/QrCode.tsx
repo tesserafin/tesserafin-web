@@ -2,7 +2,7 @@ import React, { type FC, useMemo } from 'react';
 import { encode } from 'uqr';
 
 export interface QrCodeProps {
-    /** The text to encode — here, the approval address of a Quick Connect code. */
+    /** The text to encode. */
     value: string;
     /** The accessible name of the image. */
     label: string;
@@ -12,8 +12,8 @@ export interface QrCodeProps {
 /**
  * A QR code drawn as one SVG path from the module matrix `uqr` computes. Always dark modules on a
  * light quiet zone, whatever the theme: phone scanners are tuned for that contrast, and an inverted
- * code is the commonest reason a scan fails. Loaded lazily by the Quick Connect panel, so the
- * encoder never reaches a bundle that does not draw a code.
+ * code is the commonest reason a scan fails. Load it lazily, so that the encoder never reaches a
+ * bundle that does not draw a code.
  */
 export const QrCode: FC<QrCodeProps> = ({ value, label, className }) => {
     const { size, path } = useMemo(() => {

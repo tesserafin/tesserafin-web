@@ -72,7 +72,7 @@ const waiting = {
 
 const render = async (serverAddress?: string) => {
     // Load the lazy QR component first: how long its import takes depends on the machine.
-    await import('./QrCode');
+    await import('ui/components/QrCode/QrCode');
     await act(async () => {
         root.render(
             <QuickConnectPanel

@@ -5,7 +5,7 @@ import globalize from 'lib/globalize';
 
 import type { QuickConnectState } from './useQuickConnectSignIn';
 
-const QrCode = lazy(() => import('./QrCode'));
+const QrCode = lazy(() => import('ui/components/QrCode/QrCode'));
 
 export interface QuickConnectPanelProps {
     state: QuickConnectState;

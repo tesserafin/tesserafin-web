@@ -2252,5 +2252,8 @@
     "JellyfinImportRefusalNewAccountUnexpected": "A password was given for an account that is not created.",
     "JellyfinImportRefusalPasswordWeak": "A password is too short or equals the account name.",
     "JellyfinImportRefusalPasswordShared": "Each new account needs its own password.",
-    "JellyfinImportRefusalLibraryUnknown": "A chosen library no longer exists."
+    "JellyfinImportRefusalLibraryUnknown": "A chosen library no longer exists.",
+    "OtherDevicesTitle": "On your other devices",
+    "OtherDevicesHelp": "Open this address in the browser of a phone, a tablet or another computer of your home, or scan the code.",
+    "OtherDevicesCode": "QR code of {0}"
 }

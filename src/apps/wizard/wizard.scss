@@ -99,6 +99,23 @@
     }
 }
 
+.wizardDevices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+
+    > :first-child {
+        flex: 1 1 14rem;
+        overflow-wrap: anywhere;
+    }
+
+    > svg {
+        inline-size: 8rem;
+        border-radius: var(--rf-shape-radius-sm);
+    }
+}
+
 .wizardDialog {
     display: flex;
     flex-direction: column;

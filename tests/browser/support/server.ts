@@ -351,6 +351,7 @@ export class Server {
         return {
             'GET /System/Info/Public': () => ({
                 ...info,
+                LocalAddress: 'http://192.168.1.20:8096',
                 StartupWizardCompleted: this.ready
             }),
             'GET /System/Info': info,

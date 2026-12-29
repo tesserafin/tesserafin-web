@@ -9,6 +9,7 @@ import { Icon } from 'ui/components/Icon/Icon';
 import { Loading } from 'ui/components/Loading/Loading';
 
 import { getStartupApi, useAnswer, wizardApi } from '../api';
+import { OtherDevices } from '../components/OtherDevices';
 import { WizardStep } from '../components/WizardStep';
 import { healthLines } from '../health';
 
@@ -80,6 +81,7 @@ const Finish = () => {
             >
                 {globalize.translate('HealthAgain')}
             </Button>
+            <OtherDevices />
             <p>{globalize.translate('WizardFinishNote')}</p>
         </WizardStep>
     );

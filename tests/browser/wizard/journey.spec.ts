@@ -133,6 +133,10 @@ test('a library is added, the key is tried on the spot, and the server says what
     await expect(health).toHaveCount(4);
     await expect(health.first()).toContainText('does not find this folder');
     await expect(health.nth(2)).toContainText('no graphics chip');
+    // This browser runs on the server's machine: the other devices need another address than its own.
+    await expect(
+        page.getByRole('img', { name: 'QR code of http://192.168.1.20:8096' })
+    ).toBeVisible();
     await expectAccessible(page);
     await health.first().getByRole('button').click();
     await expect(page.locator(LIBRARY_PAGE)).toBeVisible();
