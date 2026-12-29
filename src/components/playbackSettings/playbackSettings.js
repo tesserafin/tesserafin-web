@@ -339,8 +339,6 @@ function loadForm(context, user, userSettings, systemInfo, apiClient) {
         appSettings.preferredTranscodeVideoCodec();
     context.querySelector('#selectPreferredTranscodeVideoAudioCodec').value =
         appSettings.preferredTranscodeVideoAudioCodec();
-    context.querySelector('.chkDisableVbrAudioEncoding').checked =
-        appSettings.disableVbrAudio();
     context.querySelector('.chkAlwaysRemuxFlac').checked =
         appSettings.alwaysRemuxFlac();
     context.querySelector('.chkAlwaysRemuxMp3').checked =
@@ -405,9 +403,6 @@ function saveUser(context, user, userSettingsInstance, apiClient) {
     appSettings.enableTrueHd(context.querySelector('.chkEnableTrueHd').checked);
 
     appSettings.enableHi10p(context.querySelector('.chkEnableHi10p').checked);
-    appSettings.disableVbrAudio(
-        context.querySelector('.chkDisableVbrAudioEncoding').checked
-    );
     appSettings.alwaysRemuxFlac(
         context.querySelector('.chkAlwaysRemuxFlac').checked
     );

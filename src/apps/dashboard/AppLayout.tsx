@@ -20,6 +20,7 @@ import { enterProtectedSurface } from 'themes/platform/protectedSurface';
 
 import { useDashboardDestinations } from './components/navigation/useDashboardDestinations';
 import HelpButton from './components/toolbar/HelpButton';
+import ExpertSwitch from './features/settings/components/ExpertSwitch';
 import { DASHBOARD_APP_PATHS } from './routes/routes';
 
 import './AppOverrides.scss';
@@ -36,7 +37,12 @@ export const Component: FC = () => {
         `/${DASHBOARD_APP_PATHS.MetadataManager}`
     );
     const hasNavigation = Boolean(user) && !isMetadataManager;
-    const sections = <NavSections sections={useDashboardDestinations()} />;
+    const sections = (
+        <>
+            <NavSections sections={useDashboardDestinations()} />
+            <ExpertSwitch />
+        </>
+    );
 
     // Update body class
     useEffect(() => {

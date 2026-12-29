@@ -17,7 +17,6 @@
     "AllowedRemoteAddressesHelp": "Ստորակետով անջատված IP հասցեներ կամ IP/netmask-եր որոնք կարող են միանալ հեռակա։ Դարակ թողնելու դեպքում կամայական հասցե կարող է միանալ հեռակա։",
     "Channels": "Ալիքներ",
     "Folders": "Պանակներ",
-    "AllowSegmentDeletion": "Հեռացնել սեգմենտները",
     "Books": "Գրքեր",
     "HeaderContinueWatching": "Շարունակել դիտումը",
     "Yes": "Այո",

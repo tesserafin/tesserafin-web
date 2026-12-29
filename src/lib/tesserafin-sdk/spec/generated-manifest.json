@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 468,
+    "fileCount": 463,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "75af25d69ea65e5dc1a5e8845b60f2be78c333f52db8e914a3138dc2cb237c4f"
+            "sha256": "655208ede9ca25ee91e7a3144a0b9298a32c5ed0541d260d5e413d7039b8c971"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -605,10 +605,6 @@
             "sha256": "99f55a9f7fca13e4d87626adbb351d7d3d31ab37a26234ae5d8f941cb2654202"
         },
         {
-            "path": "models/deinterlace-method.ts",
-            "sha256": "399cadf926b9576fbecb2b2ba7d5a5eb1e63f151ea1d944445a726cfe6c08a59"
-        },
-        {
             "path": "models/device-info-dto-query-result.ts",
             "sha256": "c9bcabd0673e9f108b8682b83e239b2ee69ab56c7663244508c6d9ad1d1df294"
         },
@@ -637,10 +633,6 @@
             "sha256": "060b18e6a941575b182d6f3c8003bd6cb413d2f90b1f2cd7459dcf10ae2d7f07"
         },
         {
-            "path": "models/down-mix-stereo-algorithms.ts",
-            "sha256": "37ad89175273860ffe89e8316b286f47bcb091ecfd60f9abf60b1e0d010fd906"
-        },
-        {
             "path": "models/dynamic-day-of-week.ts",
             "sha256": "b5c5ec749a51a1388e534457adc4b1a1daa2dc9f8cf51ac331ed328a57676278"
         },
@@ -658,7 +650,7 @@
         },
         {
             "path": "models/encoding-options.ts",
-            "sha256": "0360a9d59958fc4a1c00218111ab31dc26e94364c37dbcd99070a38954b367e6"
+            "sha256": "505a9e293e1e901818382878d2aaed7ceadcea25bba0a7731ba8ca7a4b9256e0"
         },
         {
             "path": "models/end-point-info.ts",
@@ -790,7 +782,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "2580eac9d5dc39f8c38ea0072e54095af811e0d7c75345020cf15a27764edffc"
+            "sha256": "dc8aeda8d66fa8bb877f0a810f37b8475955e0cded399b4ca714d4938912c7d3"
         },
         {
             "path": "models/iso-type.ts",
@@ -1697,18 +1689,6 @@
             "sha256": "fb63b9b38e46b573357c8b4f8a911757c0987f657d144b0867a1d3b4d0de1981"
         },
         {
-            "path": "models/tonemapping-algorithm.ts",
-            "sha256": "2571f612bb74a716503f81d349de613663ab2048eb3679b96f59c34e566d15bf"
-        },
-        {
-            "path": "models/tonemapping-mode.ts",
-            "sha256": "5ef8ce22cf0a1491212f79e7fafe837d4251338040f98f5962c920bfd17ba1ff"
-        },
-        {
-            "path": "models/tonemapping-range.ts",
-            "sha256": "5abd187c56fdac2f0fdfb21697d1bc8a2aa6a9e1da88e63d1c41847dddad67e2"
-        },
-        {
             "path": "models/trailer-info-remote-search-query.ts",
             "sha256": "71eb5d6057cd47159212bf0df8c5e6b1e80cf4d2c798c753e08a499c1bfad4ad"
         },
@@ -1730,7 +1710,7 @@
         },
         {
             "path": "models/transcoding-profile.ts",
-            "sha256": "dbf42a9b164618d46290c3c332b5b8be13ccc0ed68356b096f19968325b1056b"
+            "sha256": "b2cfbd247a5e67da3a1e3dff197b0ff559cd7550d2b9d8c91a2423c671700ea6"
         },
         {
             "path": "models/transport-stream-timestamp.ts",

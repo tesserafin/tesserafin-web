@@ -150,7 +150,6 @@ models/database-locking-behavior-types.ts
 models/day-of-week.ts
 models/day-pattern.ts
 models/default-directory-browser-info-dto.ts
-models/deinterlace-method.ts
 models/device-info-dto-query-result.ts
 models/device-info-dto.ts
 models/device-options-dto.ts
@@ -158,7 +157,6 @@ models/device-profile.ts
 models/direct-play-profile.ts
 models/display-preferences-dto.ts
 models/dlna-profile-type.ts
-models/down-mix-stereo-algorithms.ts
 models/dynamic-day-of-week.ts
 models/embedded-subtitle-options.ts
 models/encoder-preset.ts
@@ -423,9 +421,6 @@ models/timer-event-info.ts
 models/timer-info-dto-query-result.ts
 models/timer-info-dto.ts
 models/tmdb-settings.ts
-models/tonemapping-algorithm.ts
-models/tonemapping-mode.ts
-models/tonemapping-range.ts
 models/trailer-info-remote-search-query.ts
 models/trailer-info.ts
 models/transcode-reason.ts

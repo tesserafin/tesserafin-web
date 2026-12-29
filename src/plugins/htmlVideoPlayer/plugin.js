@@ -1531,38 +1531,27 @@ export class HtmlVideoPlayer {
                 };
 
                 Promise.all([
-                    apiClient.getNamedConfiguration('encoding'),
+                    // Empty when the server has no folder of fonts. The subtitles show without them.
+                    apiClient.getJSON(fallbackFontList).catch(() => []),
                     // Worker in Tizen 5 doesn't resolve relative path with async request
                     resolveUrl(options.workerUrl),
                     resolveUrl(options.legacyWorkerUrl)
-                ]).then(([config, workerUrl, legacyWorkerUrl]) => {
+                ]).then(([fontFiles, workerUrl, legacyWorkerUrl]) => {
                     options.workerUrl = workerUrl;
                     options.legacyWorkerUrl = legacyWorkerUrl;
 
-                    if (config.EnableFallbackFont) {
-                        apiClient
-                            .getJSON(fallbackFontList)
-                            .then((fontFiles = []) => {
-                                fontFiles.forEach((font) => {
-                                    const fontUrl = apiClient.getUrl(
-                                        `/FallbackFont/Fonts/${encodeURIComponent(font.Name)}`,
-                                        {
-                                            // The SAME item-less Fonts capability as the list
-                                            // request: one mint, not one per font file.
-                                            playbackCapability: fontsCapability
-                                        }
-                                    );
-                                    availableFonts.push(fontUrl);
-                                });
-                                this.#currentAssRenderer = new SubtitlesOctopus(
-                                    options
-                                );
-                            });
-                    } else {
-                        this.#currentAssRenderer = new SubtitlesOctopus(
-                            options
+                    fontFiles.forEach((font) => {
+                        const fontUrl = apiClient.getUrl(
+                            `/FallbackFont/Fonts/${encodeURIComponent(font.Name)}`,
+                            {
+                                // The SAME item-less Fonts capability as the list
+                                // request: one mint, not one per font file.
+                                playbackCapability: fontsCapability
+                            }
                         );
-                    }
+                        availableFonts.push(fontUrl);
+                    });
+                    this.#currentAssRenderer = new SubtitlesOctopus(options);
                 });
             }
         );

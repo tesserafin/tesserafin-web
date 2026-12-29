@@ -72,12 +72,6 @@ export interface TranscodingProfile {
      */
     'CopyTimestamps'?: boolean;
     /**
-     * Gets or sets a value indicating whether variable bitrate encoding is supported.
-     * @type {boolean}
-     * @memberof TranscodingProfile
-     */
-    'EnableAudioVbrEncoding'?: boolean;
-    /**
      * Gets or sets a value indicating whether M2TS mode is enabled.
      * @type {boolean}
      * @memberof TranscodingProfile

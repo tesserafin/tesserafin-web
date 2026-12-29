@@ -210,19 +210,6 @@ class AppSettings {
     }
 
     /**
-     * Get or set 'Disable VBR audio encoding' state.
-     * @param {boolean|undefined} val - Flag to enable 'Disable VBR audio encoding' or undefined.
-     * @return {boolean} 'Disable VBR audio encoding' state.
-     */
-    disableVbrAudio(val) {
-        if (val !== undefined) {
-            return this.set('disableVbrAudio', val.toString());
-        }
-
-        return toBoolean(this.get('disableVbrAudio'), false);
-    }
-
-    /**
      * Get or set 'Always remux FLAC audio files' state.
      * @param {boolean|undefined} val - Flag to enable 'Always remux FLAC audio files' or undefined.
      * @return {boolean} 'Always remux FLAC audio files' state.

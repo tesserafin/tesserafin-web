@@ -917,8 +917,7 @@ export default function (options) {
             Protocol: 'hls',
             MaxAudioChannels: physicalAudioChannels.toString(),
             MinSegments: browser.iOS || browser.osx ? '2' : '1',
-            BreakOnNonKeyFrames: hlsBreakOnNonKeyFrames,
-            EnableAudioVbrEncoding: !appSettings.disableVbrAudio()
+            BreakOnNonKeyFrames: hlsBreakOnNonKeyFrames
         });
     }
 
