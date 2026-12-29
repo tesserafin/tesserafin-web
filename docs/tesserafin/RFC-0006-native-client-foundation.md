@@ -1,6 +1,6 @@
 # RFC-0006 — Native-client foundation: shared contract, semantic layer and design primitives
 
-- **Status**: Accepted (2026-08-09)
+- **Status**: Accepted (2026-08-09); platform order amended 2026-12-29 (§2.2)
 - **Date**: 2026-08-09
 - **Author**: Tesserafin Project
 - **Repository**: `tesserafin-web`
@@ -119,18 +119,23 @@ knowing what those clients build with.
 
 ### 2.2 Platform order
 
-| Wave | Platforms | Status here |
+*Amended 2026-12-29: the platforms come in the order of the screens they cover. The first version ordered
+them by the amount of architecture each one brings.*
+
+| Order | Platforms | What it is |
 | --- | --- | --- |
-| 1 | **Android and Android TV** | first implementation vertical; not implemented by this RFC |
-| 2 | **iOS and tvOS** | follows wave 1 |
-| 3 | **webOS and Tizen** | remain official targets, later |
+| 1 | **Android phones, Android TV and Google TV** | native application; written, to be tried on real televisions |
+| 2 | **iPhone and iPad through Safari** | Tesserafin Web on the home screen, with AirPlay; no store and no new application |
+| 3 | **LG webOS** | a small web application of its own, because the web is the native platform there. Tesserafin Web targets the last two versions of Chrome and does not run on these televisions |
+| 4 | **iOS and tvOS** | native application, to be decided with what the public beta shows |
+| — | **Samsung Tizen** | only with a partner or a proven demand |
+| — | **Roku, and Fire TV with Vega OS** | not supported |
 | — | **Windows, macOS, Linux** | **no native client is planned**; the official desktop experience is the self-hosted server plus Tesserafin Web |
 
-Android first is not a popularity argument. It is the wave that exercises the most of this
-foundation at once: a phone and a ten-foot remote-driven surface from one shared logic layer, which
-is precisely the case where a shared semantic layer either earns its existence or does not. If the
-Android/Android TV pair cannot be built on §3 and §5 without either client having to reach around
-them, that is a defect in this RFC and it will show up in wave 1 rather than in wave 3.
+Without this order, neither the iPhone nor most televisions would have anything tried on them at launch.
+
+Android still comes first, and still exercises the most of this foundation: a phone and a ten-foot
+remote-driven surface from one shared logic layer.
 
 The desktop row is a **standing decision**, not an omission. It is stated here so that "the SDK
 exists, therefore a desktop client is cheap" never becomes an implicit argument.
@@ -175,7 +180,7 @@ This is the core of the RFC. Everything else follows from getting this split rig
         ▼                          ▼                          ▼
 ┌────────────────┐      ┌────────────────────┐      ┌────────────────────┐
 │ Web renderer   │      │ Android / TV       │      │ Apple              │
-│ (implemented)  │      │ (wave 1)           │      │ (wave 2)           │
+│ (implemented)  │      │ (first)            │      │ (to be decided)    │
 └────────────────┘      └────────────────────┘      └────────────────────┘
    LAYER 3 · PER-PLATFORM PRESENTATION AND INTEGRATION
 ```
@@ -539,6 +544,9 @@ reason to have, and every Web refactor becomes a multi-platform risk. That is th
 RFC-0007 §4.7 refused when it declined to publish the Web renderer's private
 `data-detail-section` identifiers as theme vocabulary.
 
+The application for LG webOS (§2.2) is not such a wrapper: it is written for the television, on the only
+platform that webOS offers, and shares no interface with `tesserafin-web`.
+
 ### 8.2 Sharing UI components across every platform
 
 **Rejected.** A single cross-platform component library sounds like the maximal reuse of §5, and it
@@ -601,8 +609,8 @@ them alone.
 - Web is the desktop/browser reference client and is never an embedded native UI (§1.3).
 - No native Windows, macOS or Linux client is planned (§2.2).
 - No WebView-based official mobile or TV client (§8.1).
-- Official native clients live in `tesserafin-mobile`; Android and Android TV are wave 1, iOS and
-  tvOS wave 2, webOS and Tizen later official targets (§2.1, §2.2).
+- Official native clients live in `tesserafin-mobile`; the order of the platforms is in
+  §2.2.
 - Kotlin Multiplatform is permitted for protocol/session/domain logic where it genuinely reduces
   duplication; UI stays native per platform; there is no cross-platform shared UI-component
   requirement (§2.3, §8.2).
@@ -644,7 +652,7 @@ capability is core, an official module, a plugin, a theme package or a hosted se
 
 ### 9.4 What the first client implementation owes
 
-Wave 1 is not complete until it produces, as reviewable artefacts:
+The Android clients are not complete until they produce, as reviewable artefacts:
 
 1. the conformance fixtures and the behavioural conformance suite of §4.5, in a form the second
    client can reuse without rewriting;
@@ -658,8 +666,8 @@ Wave 1 is not complete until it produces, as reviewable artefacts:
 
 - **Layer 2 grows without discipline.** The mitigation is the rule in §3.2: a new member must name
   the cross-client disagreement it prevents.
-- **Wave 1 finds the split wrong.** This is a feature of doing Android and Android TV first (§2.2);
-  the cost of discovering it in wave 1 is one client, not four.
+- **Android finds the split wrong.** This is a feature of doing Android and Android TV first (§2.2);
+  the cost of discovering it there is one client, not four.
 - **The playback explanation contract firms up under a client's requirements rather than the
   server's.** The v2 engine is not yet the source of truth and its shadow mode is off by default;
   a client built against today's legacy-derived fields could bake in approximations. §3.2 requires

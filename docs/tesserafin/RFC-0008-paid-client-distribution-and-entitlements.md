@@ -286,21 +286,13 @@ nothing else.
 
 ### 4.1 Sequence
 
-Unchanged from `tesserafin#100` and `tesserafin#129`:
-
-1. **Android + Android TV**
-2. **iOS + tvOS**
-3. **webOS + Tizen**
+The order of the platforms is the one of RFC-0006 §2.2, amended 2026-12-29: the screens people have come
+first, not the amount of architecture. The two steps that go through the web, Safari on iPhone and iPad and
+LG webOS, come before the native applications for iOS and tvOS.
 
 **Windows, macOS and Linux have no planned native client.** The official desktop and browser
 experience is the self-hosted server plus Tesserafin Web, per RFC-0006 §1.3. That is a decision, not
-a gap awaiting a fourth wave.
-
-The sequence is ordered by the amount of new *architecture* each wave forces, not by market size:
-wave 1 establishes the account, the lease and the device model against a store with the richest
-server-side validation surface; wave 2 re-uses all of it against a store whose rules are the most
-restrictive; wave 3 faces two TV platforms whose channel models differ from each other and from both
-phone stores.
+a gap awaiting a later step.
 
 ### 4.2 The seven authorities
 
@@ -410,7 +402,7 @@ The RFC therefore **does not depend on a webOS IAP mechanism existing**.
 **No third-party in-TV billing provider is adopted for the initial webOS release** — not the one LG
 names, not any other. Introducing a payment provider for a single TV platform would multiply the
 audit surface, the personal data held, the fraud paths and the restoration behaviours, for the
-smallest platform in the sequence. Since webOS is wave 3, **delaying webOS monetisation is preferable
+smallest platform in the sequence. Since nothing is sold before the launch, **delaying webOS monetisation is preferable
 to degrading the architecture for it.** Whether to revisit this later is a separate, bounded decision,
 and §2.3 must be re-verified against LG's documentation at that time.
 
