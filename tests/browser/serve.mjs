@@ -7,6 +7,7 @@
  *   /__audio__/       the WAV files of oneamp/fixtures.mjs
  *   /__fixtures__/    readers/fixtures/
  *   /__harness__/     readers/harness/
+ *   /__journeys__/    journeys/fixtures/
  *   /__vendor__/      the reader libraries, as installed
  */
 import { createReadStream, statSync } from 'node:fs';
@@ -24,6 +25,7 @@ const MOUNTS = {
     '/__audio__/': AUDIO,
     '/__fixtures__/': join(HERE, 'readers/fixtures'),
     '/__harness__/': join(HERE, 'readers/harness'),
+    '/__journeys__/': join(HERE, 'journeys/fixtures'),
     '/__vendor__/pdfjs/': join(REPO, 'node_modules/pdfjs-dist/build'),
     '/__vendor__/epubjs/': join(REPO, 'node_modules/epubjs/dist'),
     // EPUB.js expects JSZip on the page.
@@ -44,6 +46,7 @@ const TYPES = {
     svg: 'image/svg+xml',
     wasm: 'application/wasm',
     wav: 'audio/wav',
+    webm: 'video/webm',
     woff2: 'font/woff2'
 };
 

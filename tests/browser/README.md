@@ -3,7 +3,7 @@
 The production build in a real browser, without a Tesserafin server. What needs one is in `tests/e2e`.
 
 ```sh
-npx playwright install chromium firefox
+npx playwright install --with-deps chromium firefox webkit
 npm run build:production
 npm run test:browser              # everything but oneamp
 npm run test:browser -- library   # one folder
@@ -17,6 +17,11 @@ npm run test:oneamp-browser       # by itself: it measures sound as it plays
   `support` or by hand, and changes, holds or refuses them as it goes. It answers what a server would
   say and never works it out: a user who may not see a pack gets a list without it. A question without an
   answer fails the test.
+- **Browsers.** Chromium runs everything. Firefox and WebKit run `journeys`: signing in, finding a film,
+  playing it, moving in it and taking it up again, with a real film. Where WebKit cannot be installed, the
+  image of Playwright has it: start `npx playwright run-server --port 4330` in it with the network of the
+  host, and set `PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:4330/`. It is not Safari on an iPhone, whose
+  video player, full screen and gestures only a device can check.
 - **Screens.** `mobile.spec.ts` and `*.mobile.spec.ts` run on a Pixel 7, `tv.spec.ts` and
   `*.tv.spec.ts` at 1920×1080 without touch, everything else at 1440×900.
 - **Components.** `dialogs`, `playerMenus` and `oneamp` also mount real modules on a page of their own

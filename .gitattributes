@@ -40,3 +40,4 @@ LICENSE         text
 # reproduce the file byte for byte.
 tests/browser/readers/fixtures/xml/container-crlf.xml -text
 *.wasm          binary
+*.webm          binary

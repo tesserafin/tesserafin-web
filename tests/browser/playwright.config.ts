@@ -41,8 +41,13 @@ export default defineConfig({
         },
         {
             name: 'firefox',
-            testMatch: 'playback/codecs.spec.ts',
+            testMatch: ['playback/codecs.spec.ts', 'journeys/**'],
             use: devices['Desktop Firefox']
+        },
+        {
+            name: 'webkit',
+            testMatch: 'journeys/**',
+            use: devices['Desktop Safari']
         },
         {
             name: 'mobile',
