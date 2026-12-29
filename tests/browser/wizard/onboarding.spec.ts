@@ -38,6 +38,7 @@ test('the first administrator is created, signed in, and can seed packs', async 
     await renamePack(page, 'Movies and series', 'Film night');
     await selectPack(page, 'Movies and series');
     await addCustomPack(page, 'Grandad’s tapes');
+    await page.locator('#radioContentPackFirst').check();
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
 
@@ -55,7 +56,7 @@ test('the first administrator is created, signed in, and can seed packs', async 
         server.asked('POST /Users/Configuration').at(-1)?.body
     ).toMatchObject({
         PlayDefaultAudioTrack: true,
-        ContentPackBrowsingPreference: 'MediaFamilyFirst'
+        ContentPackBrowsingPreference: 'ContentPackFirst'
     });
     // Nothing is scanned, and no item goes into a pack.
     for (const asked of server.requests)
@@ -87,7 +88,10 @@ test('the password is never stored, and the token stays out of the page', async 
     }
 });
 
-test('selecting nothing creates no pack', async ({ page, serve }) => {
+test('selecting nothing creates no pack and changes no setting', async ({
+    page,
+    serve
+}) => {
     const { server } = await serveFirstRun(serve);
     await createUser(page);
     await openPacksStep(page);
@@ -99,5 +103,5 @@ test('selecting nothing creates no pack', async ({ page, serve }) => {
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
     expect(server.asked('POST /ContentPacks')).toEqual([]);
-    expect(server.asked('POST /Users/Configuration')).toHaveLength(1);
+    expect(server.asked('POST /Users/Configuration')).toEqual([]);
 });

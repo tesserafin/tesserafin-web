@@ -47,6 +47,8 @@ export default defineConfig({
         {
             name: 'webkit',
             testMatch: 'journeys/**',
+            // It has no graphics chip on the machines of CI, and draws slowly there.
+            expect: { timeout: 30_000 },
             use: devices['Desktop Safari']
         },
         {

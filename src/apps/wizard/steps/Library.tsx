@@ -1,3 +1,4 @@
+import Alert from '@mui/material/Alert';
 import React, { useState } from 'react';
 
 import getCollectionTypeOptions from 'apps/dashboard/features/libraries/utils/collectionTypeOptions';
@@ -15,6 +16,7 @@ import { WizardStep } from '../components/WizardStep';
 const Library = () => {
     const [adding, setAdding] = useState(false);
     const [removing, setRemoving] = useState<string>();
+    const [failed, setFailed] = useState(false);
     const { data: libraries, refetch } = useAnswer(
         ['Libraries'],
         async (api) =>
@@ -54,6 +56,11 @@ const Library = () => {
                     </li>
                 ))}
             </ul>
+            {failed && (
+                <Alert severity='error'>
+                    {globalize.translate('ErrorDefault')}
+                </Alert>
+            )}
             <Button
                 id='addLibrary'
                 variant='outlined'
@@ -83,12 +90,13 @@ const Library = () => {
                 onCancel={() => setRemoving(undefined)}
                 onConfirm={async () => {
                     setRemoving(undefined);
+                    setFailed(false);
                     await getLibraryStructureApi(wizardApi())
                         .removeVirtualFolder({
                             name: removing,
                             refreshLibrary: false
                         })
-                        .catch(() => undefined);
+                        .catch(() => setFailed(true));
                     void refetch();
                 }}
             />

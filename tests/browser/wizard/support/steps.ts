@@ -43,7 +43,10 @@ export async function serveFirstRun(serve: Serve, options: ServerOptions = {}) {
                     return reply(204);
                 },
                 'GET /Library/VirtualFolders': [],
-                'GET /MetadataProviders/Settings': { Tmdb: {} }
+                'GET /MetadataProviders/Settings': { Tmdb: {} },
+                'GET /System/Configuration/network': {
+                    EnableRemoteAccess: true
+                }
             }
         ]
     });

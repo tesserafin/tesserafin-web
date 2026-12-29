@@ -2,6 +2,7 @@
 import { reply } from '../support/server';
 import { expect, test } from '../support/test';
 import {
+    LIBRARY_PAGE,
     NAME,
     PACKS_PAGE,
     USER_PAGE,
@@ -92,8 +93,97 @@ test('an arrangement that cannot be saved does not advance', async ({
     server.refuse('POST /Users/Configuration', 500);
     await createUser(page);
     await openPacksStep(page);
+    await page.locator('#radioContentPackFirst').check();
     await submitPacks(page);
 
     await expect(page.locator(PACKS_ERROR)).toBeVisible();
     expect(page.url()).toContain('/wizard/packs');
+});
+
+test('a sign-in that the server cannot answer keeps the password', async ({
+    page,
+    serve
+}) => {
+    const { server } = await serveFirstRun(serve);
+    const accept = server.refuse('POST /Users/AuthenticateByName', 503);
+    await openUserStep(page);
+    await submitUser(page);
+    await expect(page.locator(`${USER_PAGE} .wizardError`)).toBeFocused();
+
+    accept();
+    await page.click(`${USER_PAGE} button[type="submit"]`);
+    await page.waitForURL(/#\/wizard\/library/, { timeout: 30_000 });
+});
+
+test('a library that cannot be removed stays, and the step says so', async ({
+    page,
+    serve
+}) => {
+    const { server } = await serveFirstRun(serve);
+    server.answer({
+        'GET /Library/VirtualFolders': [{ Name: 'Films', Locations: ['/f'] }],
+        'DELETE /Library/VirtualFolders': () => reply(500)
+    });
+    await createUser(page);
+    const library = page.locator(LIBRARY_PAGE);
+    await library.getByRole('button', { name: /Films/ }).click();
+    await page.getByRole('dialog').getByRole('button').last().click();
+
+    await expect(library.getByRole('alert')).toBeVisible();
+    await expect(library.locator('.wizardLibraries')).toContainText('Films');
+});
+
+test('an answer given before is not undone by coming back to its step', async ({
+    page,
+    serve
+}) => {
+    const { server, administrator } = await serveFirstRun(serve);
+    let allowed = true;
+    server.answer({
+        'GET /System/SetupReport': reply(503),
+        'GET /System/Configuration/network': () => ({
+            EnableRemoteAccess: allowed
+        }),
+        'POST /Startup/RemoteAccess': ({ body }) => {
+            allowed = body.EnableRemoteAccess;
+            return reply(204);
+        }
+    });
+    await createUser(page);
+    await openPacksStep(page);
+    await page.locator('#radioContentPackFirst').check();
+    await submitPacks(page);
+
+    const box = page.locator('#chkRemoteAccess');
+    const next = page.locator('#wizardRemoteaccessPage [type="submit"]');
+    await box.uncheck();
+    await next.click();
+    await page.goBack();
+    await expect(box).not.toBeChecked();
+    await page.goBack();
+    await expect(page.locator('#radioContentPackFirst')).toBeChecked();
+    await submitPacks(page);
+    await next.click();
+    await page.waitForURL(/#\/wizard\/finish/);
+
+    expect(allowed).toBe(false);
+    expect(administrator.configuration).toMatchObject({
+        ContentPackBrowsingPreference: 'ContentPackFirst'
+    });
+});
+
+test('a pack added twice is there once', async ({ page, serve }) => {
+    const { names } = await serveFirstRun(serve);
+    await createUser(page);
+    await openPacksStep(page);
+    for (const name of ['Opera', 'opera', 'music']) {
+        await page.fill('#txtCustomPackName', name);
+        await page.click('.btnAddCustomPack');
+    }
+    await expect(
+        page.locator('.wizardPackRow[data-custom="true"]')
+    ).toHaveCount(1);
+    await submitPacks(page);
+    await page.waitForURL(/#\/wizard\/remoteaccess/);
+    expect(names().sort()).toEqual(['music', 'opera']);
 });

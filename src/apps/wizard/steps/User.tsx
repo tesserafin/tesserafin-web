@@ -40,15 +40,13 @@ const User = () => {
         } catch (error) {
             // The account is there: a second try renames it and does not make another one.
             setTyped(Name);
+            if (getHttpStatus(error) !== 401)
+                throw new StepError(
+                    globalize.translate('WizardUserSignInFailed')
+                );
             setPassword('');
             setAgain('');
-            throw new StepError(
-                globalize.translate(
-                    getHttpStatus(error) === 401
-                        ? 'WizardUserSignInInvalid'
-                        : 'WizardUserSignInFailed'
-                )
-            );
+            throw new StepError(globalize.translate('WizardUserSignInInvalid'));
         }
         ServerConnections.setLocalApiClient(client);
     };

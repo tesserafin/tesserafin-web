@@ -3,21 +3,35 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import React, { useState } from 'react';
 
 import globalize from 'lib/globalize';
+import { getSystemApi, type NetworkConfiguration } from 'lib/tesserafin-sdk';
 
-import { getStartupApi, wizardApi } from '../api';
+import { getStartupApi, useAnswer, wizardApi } from '../api';
 import { WizardStep } from '../components/WizardStep';
 
 /** Whether devices outside the home reach the server. */
 const RemoteAccess = () => {
-    const [allowed, setAllowed] = useState(true);
+    const { data: saved = true } = useAnswer(
+        ['RemoteAccess'],
+        async (api) =>
+            (
+                (
+                    await getSystemApi(api).getNamedConfiguration({
+                        key: 'network'
+                    })
+                ).data as NetworkConfiguration
+            ).EnableRemoteAccess
+    );
+    const [picked, setPicked] = useState<boolean>();
 
     return (
         <WizardStep
             step='remoteaccess'
             title={globalize.translate('HeaderConfigureRemoteAccess')}
             submit={async () => {
+                // What was answered before stays, unless another answer is given.
+                if (picked === undefined) return;
                 await getStartupApi(wizardApi()).setRemoteAccess({
-                    startupRemoteAccessDto: { EnableRemoteAccess: allowed }
+                    startupRemoteAccessDto: { EnableRemoteAccess: picked }
                 });
             }}
         >
@@ -26,9 +40,9 @@ const RemoteAccess = () => {
                     control={
                         <Checkbox
                             id='chkRemoteAccess'
-                            checked={allowed}
+                            checked={picked ?? saved}
                             onChange={(event) =>
-                                setAllowed(event.target.checked)
+                                setPicked(event.target.checked)
                             }
                         />
                     }

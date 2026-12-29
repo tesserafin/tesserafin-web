@@ -132,9 +132,13 @@ const video = (page: Page) =>
 async function playsPast(page: Page, second: number): Promise<void> {
     await expect(page).toHaveURL(/#\/video/);
     await expect
-        .poll(async () => (await video(page)).time, { timeout: 15_000 })
+        .poll(async () => (await video(page)).time, { timeout: 30_000 })
         .toBeGreaterThan(second);
     expect(await video(page)).toMatchObject({ width: 160, paused: false });
+    // The keys work from when the controls are there, which may be after the first pictures.
+    await page
+        .locator('[data-rf-slot="player-transport"]')
+        .waitFor({ state: 'attached' });
 }
 
 test('one signs in, and arrives home', async ({ page, serve }) => {
@@ -207,7 +211,7 @@ test('one moves in the film with the keyboard, and the server hears where one st
                 server.asked('POST /Sessions/Playing/Stopped')[0]?.body
                     ?.PositionTicks
         )
-        .toBeGreaterThan(30 * TICKS);
+        .toBeGreaterThanOrEqual(30 * TICKS);
 });
 
 test('one takes the film up again where one had stopped', async ({

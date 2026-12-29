@@ -17,7 +17,7 @@ import Button from 'ui/components/Button/Button';
 import { Icon } from 'ui/components/Icon/Icon';
 import { Title } from 'ui/components/Title/Title';
 
-import { wizardApi, wizardClient } from '../api';
+import { useAnswer, wizardApi, wizardClient } from '../api';
 import { StepError, WizardStep } from '../components/WizardStep';
 
 interface PackRow {
@@ -72,10 +72,15 @@ const Packs = () => {
     );
     const [added, setAdded] = useState('');
     const field = useRef<HTMLInputElement>(null);
-    const [arrangement, setArrangement] =
-        useState<ContentPackBrowsingPreference>(
-            ContentPackBrowsingPreference.MediaFamilyFirst
-        );
+    const { data: saved } = useAnswer(
+        ['Arrangement'],
+        async () =>
+            (await wizardClient().getCurrentUser(false)).Configuration
+                ?.ContentPackBrowsingPreference
+    );
+    const [picked, setPicked] = useState<ContentPackBrowsingPreference>();
+    const arrangement =
+        picked ?? saved ?? ContentPackBrowsingPreference.MediaFamilyFirst;
 
     const change = (index: number, changes: Partial<PackRow>) =>
         setRows((all) =>
@@ -87,10 +92,16 @@ const Packs = () => {
     const add = () => {
         const name = added.trim();
         if (!name) return;
-        setRows((all) => [
-            ...all,
-            { key: name, name, selected: true, custom: true }
-        ]);
+        // One that is in the list already is chosen there.
+        const place = rows.findIndex((row) =>
+            [row.key, row.name].some((known) => same(known) === same(name))
+        );
+        if (place >= 0) change(place, { name, selected: true });
+        else
+            setRows((all) => [
+                ...all,
+                { key: name, name, selected: true, custom: true }
+            ]);
         setAdded('');
         field.current?.focus();
     };
@@ -118,11 +129,13 @@ const Packs = () => {
                 globalize.translate('MessageContentPackCreateFailed')
             );
 
+        // What was answered before stays, unless another answer is given.
+        if (!picked) return;
         const client = wizardClient();
         await saveBrowsingPreference(
             client,
             client.getCurrentUserId(),
-            arrangement
+            picked
         ).catch(() => {
             throw new StepError(
                 globalize.translate('MessageBrowsingArrangementSaveFailed')
@@ -239,7 +252,7 @@ const Packs = () => {
                 aria-labelledby={arrangementTitle}
                 value={arrangement}
                 onChange={(_, value) =>
-                    setArrangement(value as ContentPackBrowsingPreference)
+                    setPicked(value as ContentPackBrowsingPreference)
                 }
             >
                 {ARRANGEMENTS.map(({ value, id, label }) => (

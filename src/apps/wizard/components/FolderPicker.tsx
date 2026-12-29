@@ -25,7 +25,8 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
     const {
         data: folders,
         isError,
-        isPending
+        isPending,
+        isSuccess
     } = useAnswer(['Folders', path], async (api) => {
         const environment = getEnvironmentApi(api);
         const { data } = path
@@ -56,7 +57,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
                 event.preventDefault();
                 event.stopPropagation();
                 if (typed.trim() !== path) open(typed.trim());
-                else if (path && !isError) onPick(path);
+                else if (path && isSuccess) onPick(path);
             }}
         >
             <DialogTitle>{globalize.translate('HeaderSelectPath')}</DialogTitle>
@@ -113,7 +114,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
                 <Button
                     type='submit'
                     disabled={
-                        !typed.trim() || (typed.trim() === path && isError)
+                        !typed.trim() || (typed.trim() === path && !isSuccess)
                     }
                 >
                     {globalize.translate(

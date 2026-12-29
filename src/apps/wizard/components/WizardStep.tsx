@@ -109,6 +109,7 @@ export const WizardStep: FC<PropsWithChildren<WizardStepProps>> = ({
                         <Button
                             variant='outlined'
                             size='large'
+                            disabled={busy}
                             startIcon={<Icon name='arrow_back' />}
                             onClick={() =>
                                 navigate(`/wizard/${WIZARD_STEPS[place - 1]}`)
