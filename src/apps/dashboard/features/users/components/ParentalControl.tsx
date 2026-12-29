@@ -132,7 +132,7 @@ const ParentalControl = ({ userId }: ParentalControlProps) => {
                 value: UnratedItem.Movie
             },
             {
-                name: globalize.translate('Music'),
+                name: globalize.translate('TabMusic'),
                 value: UnratedItem.Music
             },
             {

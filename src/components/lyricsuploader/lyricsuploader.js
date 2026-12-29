@@ -84,7 +84,7 @@ async function onSubmit(e) {
     const file = currentFile;
 
     if (!isValidLyricsFile(file)) {
-        toast(globalize.translate('MessageLyricsFileTypeAllowed'));
+        toast(globalize.translate('MessageFileTypeNotSupported'));
         return;
     }
 

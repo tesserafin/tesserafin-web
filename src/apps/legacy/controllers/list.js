@@ -794,7 +794,7 @@ class ItemsView {
             }
 
             if (params.type === 'favoritemovies') {
-                return globalize.translate('FavoriteMovies');
+                return globalize.translate('Favorites');
             }
 
             if (item) {
@@ -810,7 +810,7 @@ class ItemsView {
             }
 
             if (params.type === 'Season') {
-                return globalize.translate('Seasons');
+                return globalize.translate('HeaderSeasons');
             }
 
             if (params.type === 'Episode') {
@@ -830,7 +830,7 @@ class ItemsView {
             }
 
             if (params.type === 'Video') {
-                return globalize.translate('Videos');
+                return globalize.translate('HeaderVideos');
             }
 
             if (params.tag) {

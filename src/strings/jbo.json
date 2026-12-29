@@ -1,7 +1,6 @@
 {
     "Books": "lo cukta",
     "Box": "tanxe",
-    "ButtonActivate": "aktigau",
     "Add": "jmina",
     "AddToFavorites": "jmina fi lo se trajynei",
     "Alerts": "lo sajgau",
@@ -22,7 +21,6 @@
     "ButtonInfo": "datni",
     "ButtonPause": "zasysti",
     "ButtonSend": "benji",
-    "ButtonStart": "tolsti",
     "ButtonStop": "sisti",
     "Art": "lardai",
     "Audio": "sance",
@@ -60,7 +58,6 @@
     "Absolute": "fatci",
     "AllLanguages": "ro bangu",
     "AllLibraries": "lo gavni sorcu",
-    "AllowMediaConversion": "curmi fe lo se galfi be lo ganvi",
     "LabelBirthDate": "lo te jbena",
     "LabelPlaceOfBirth": "lo ve jbena",
     "Backdrops": "lo vinti'e",

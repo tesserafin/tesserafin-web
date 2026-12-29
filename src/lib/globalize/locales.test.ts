@@ -23,6 +23,43 @@ const shares = Object.fromEntries(
     })
 );
 
+/** The texts whose key is put together in the code, by the start of that key. */
+const BUILT =
+    /^(Health|JellyfinImport|LogLevel\.|MediaSegment(Action|Type)\.|PlaybackError|StorageType\.|TypeOptionPlural)/;
+
+const SOURCE = resolve(__dirname, '../..');
+const code = readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
+    .filter(
+        (file) =>
+            /\.(js|tsx?|html)$/.test(file) && !/\.test\.|^strings/.test(file)
+    )
+    .map((file) => ({ file, text: readFileSync(`${SOURCE}/${file}`, 'utf8') }));
+
+describe('the texts of the interface', () => {
+    it('are all used: each one costs a translation in every language', () => {
+        const words = new Set(
+            code.flatMap(({ text }) => text.match(/[\w.-]+/g) ?? [])
+        );
+        expect(
+            english.filter((key) => !words.has(key) && !BUILT.test(key))
+        ).toEqual([]);
+    });
+
+    it('all exist: a missing one shows its key', () => {
+        const asked = code.flatMap(({ file, text }) =>
+            [
+                ...text.matchAll(
+                    file.endsWith('.html')
+                        ? /\$\{([\w.]+)\}/g
+                        : /globalize\s*\.translate\(\s*'([\w.]+)'\s*[,)]/g
+                )
+            ].map(([, key]) => key)
+        );
+        expect(asked.length).toBeGreaterThan(1000);
+        expect(asked.filter((key) => !english.includes(key))).toEqual([]);
+    });
+});
+
 describe('the languages of the interface', () => {
     it.each(locales)('has 95 % of the texts in $name', ({ lang }) => {
         expect(shares[normalizeLocaleName(lang)]).toBeGreaterThanOrEqual(0.95);

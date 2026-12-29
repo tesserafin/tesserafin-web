@@ -86,7 +86,7 @@ async function onSubmit(e) {
     const file = currentFile;
 
     if (!isValidSubtitleFile(file)) {
-        toast(globalize.translate('MessageSubtitleFileTypeAllowed'));
+        toast(globalize.translate('MessageFileTypeNotSupported'));
         return;
     }
 
