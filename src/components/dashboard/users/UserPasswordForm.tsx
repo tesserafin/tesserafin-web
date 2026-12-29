@@ -4,6 +4,7 @@ import React, {
     useEffect,
     useRef
 } from 'react';
+import { MINIMUM_ADMINISTRATOR_PASSWORD_LENGTH } from 'constants/password';
 import type { UserDto } from 'lib/tesserafin-sdk';
 import Dashboard from '../../../utils/dashboard';
 import globalize from '../../../lib/globalize';
@@ -101,10 +102,10 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
                 toast(globalize.translate('PasswordMatchError'));
             } else if (
                 (page.querySelector('#txtNewPassword') as HTMLInputElement)
-                    .value == '' &&
+                    .value.length < MINIMUM_ADMINISTRATOR_PASSWORD_LENGTH &&
                 user?.Policy?.IsAdministrator
             ) {
-                toast(globalize.translate('PasswordMissingSaveError'));
+                toast(globalize.translate('PasswordRequiredForAdmin'));
             } else {
                 loading.show();
                 savePassword();

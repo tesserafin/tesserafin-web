@@ -13,6 +13,7 @@ import CheckBoxElement from 'elements/CheckBoxElement';
 import LinkButton from 'elements/emby-button/LinkButton';
 import Input from 'elements/emby-input/Input';
 import loading from 'components/loading/loading';
+import toast from 'components/toast/toast';
 import SelectElement from 'elements/SelectElement';
 import { useAuthProviders } from 'apps/dashboard/features/users/api/useAuthProviders';
 import { usePasswordResetProviders } from 'apps/dashboard/features/users/api/usePasswordResetProviders';
@@ -21,6 +22,7 @@ import { useChannels } from 'apps/dashboard/features/users/api/useChannels';
 import { useUpdateUser } from 'apps/dashboard/features/users/api/useUpdateUser';
 import { useUpdateUserPolicy } from 'apps/dashboard/features/users/api/useUpdateUserPolicy';
 import { useNetworkConfig } from 'apps/dashboard/features/users/api/useNetworkConfig';
+import { getHttpStatus } from 'utils/httpStatus';
 
 interface ProfileProps {
     userDto: UserDto;
@@ -347,12 +349,30 @@ const Profile = ({ userDto }: ProfileProps) => {
                 throw new Error('Unexpected null user id or policy');
             }
 
+            const isAdministrator = (
+                page.querySelector('.chkIsAdmin') as HTMLInputElement
+            ).checked;
+            const becomesAdministrator =
+                isAdministrator && !user.Policy.IsAdministrator;
+            const onError = () => {
+                loading.hide();
+                toast(globalize.translate('ErrorDefault'));
+            };
+            const onPolicyError = (error: unknown) => {
+                loading.hide();
+                toast(
+                    globalize.translate(
+                        becomesAdministrator && getHttpStatus(error) === 400
+                            ? 'AdministratorNeedsPassword'
+                            : 'ErrorDefault'
+                    )
+                );
+            };
+
             user.Name = (
                 page.querySelector('#txtUserName') as HTMLInputElement
             ).value.trim();
-            user.Policy.IsAdministrator = (
-                page.querySelector('.chkIsAdmin') as HTMLInputElement
-            ).checked;
+            user.Policy.IsAdministrator = isAdministrator;
             user.Policy.IsHidden = (
                 page.querySelector('.chkIsHidden') as HTMLInputElement
             ).checked;
@@ -479,11 +499,13 @@ const Profile = ({ userDto }: ProfileProps) => {
                                         navigate('/dashboard/users', {
                                             state: { openSavedToast: true }
                                         });
-                                    }
+                                    },
+                                    onError: onPolicyError
                                 }
                             );
                         }
-                    }
+                    },
+                    onError
                 }
             );
         };

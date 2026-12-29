@@ -227,8 +227,14 @@ export default class ConnectionManager {
                     result.AccessToken,
                     result.User.Id
                 );
-                await changeTemporaryPassword((current, next) =>
-                    restricted.updateUserPassword(result.User.Id, current, next)
+                await changeTemporaryPassword(
+                    (current, next) =>
+                        restricted.updateUserPassword(
+                            result.User.Id,
+                            current,
+                            next
+                        ),
+                    result.User.Policy.IsAdministrator
                 );
                 result.User.MustUpdatePassword = false;
             }

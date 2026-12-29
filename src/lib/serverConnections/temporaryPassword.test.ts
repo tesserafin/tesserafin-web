@@ -25,7 +25,7 @@ afterEach(() => {
 
 it('cancels without submitting credentials or leaving the dialog open', async () => {
     const change = vi.fn();
-    const pending = changeTemporaryPassword(change);
+    const pending = changeTemporaryPassword(change, false);
     document
         .querySelector<HTMLButtonElement>('dialog button[type="button"]')!
         .click();
@@ -39,7 +39,7 @@ it('keeps the restricted session pending until a different password is accepted'
         .fn()
         .mockRejectedValueOnce(new Error())
         .mockResolvedValueOnce(undefined);
-    const pending = changeTemporaryPassword(change);
+    const pending = changeTemporaryPassword(change, false);
     const form = document.querySelector('dialog form') as HTMLFormElement;
     const [current, next, confirm] = form.querySelectorAll('input');
     const submit = () =>
@@ -59,4 +59,22 @@ it('keeps the restricted session pending until a different password is accepted'
     await pending;
     expect(change).toHaveBeenLastCalledWith('temporary', 'personal');
     expect(document.querySelector('dialog')).toBeNull();
+});
+
+it('asks an administrator for eight characters', async () => {
+    const change = vi.fn().mockResolvedValue(undefined);
+    const pending = changeTemporaryPassword(change, true);
+    const form = document.querySelector('dialog form') as HTMLFormElement;
+    const [current, next, confirm] = form.querySelectorAll('input');
+    const submit = () =>
+        form.dispatchEvent(new Event('submit', { cancelable: true }));
+    current.value = 'temporary';
+    next.value = confirm.value = '1234567';
+    submit();
+    expect(form.textContent).toContain('PasswordRequiredForAdmin');
+    expect(change).not.toHaveBeenCalled();
+    next.value = confirm.value = '12345678';
+    submit();
+    await pending;
+    expect(change).toHaveBeenCalledWith('temporary', '12345678');
 });

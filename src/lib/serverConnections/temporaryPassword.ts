@@ -1,7 +1,9 @@
+import { MINIMUM_ADMINISTRATOR_PASSWORD_LENGTH } from 'constants/password';
 import globalize from '../globalize';
 
 export function changeTemporaryPassword(
-    change: (current: string, next: string) => Promise<void>
+    change: (current: string, next: string) => Promise<void>,
+    isAdministrator: boolean
 ): Promise<void> {
     const dialog = document.createElement('dialog');
     const form = document.createElement('form');
@@ -61,6 +63,15 @@ export function changeTemporaryPassword(
             if (!next.value.trim() || next.value === current.value) {
                 error.textContent = globalize.translate(
                     'DifferentPasswordRequired'
+                );
+                return;
+            }
+            if (
+                isAdministrator &&
+                next.value.length < MINIMUM_ADMINISTRATOR_PASSWORD_LENGTH
+            ) {
+                error.textContent = globalize.translate(
+                    'PasswordRequiredForAdmin'
                 );
                 return;
             }
