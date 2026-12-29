@@ -172,6 +172,26 @@ test('an answer given before is not undone by coming back to its step', async ({
     });
 });
 
+test('remote access that cannot be read is shown as unknown, and left alone', async ({
+    page,
+    serve
+}) => {
+    const { server } = await serveFirstRun(serve);
+    server.answer({
+        'GET /System/SetupReport': reply(503),
+        'GET /System/Configuration/network': reply(503)
+    });
+    await createUser(page);
+    await openPacksStep(page);
+    await submitPacks(page);
+    await expect(page.locator('#chkRemoteAccess')).toBeChecked({
+        indeterminate: true
+    });
+    await page.click('#wizardRemoteaccessPage [type="submit"]');
+    await page.waitForURL(/#\/wizard\/finish/);
+    expect(server.asked('POST /Startup/RemoteAccess')).toEqual([]);
+});
+
 test('a pack added twice is there once', async ({ page, serve }) => {
     const { names } = await serveFirstRun(serve);
     await createUser(page);

@@ -10,7 +10,7 @@ import { WizardStep } from '../components/WizardStep';
 
 /** Whether devices outside the home reach the server. */
 const RemoteAccess = () => {
-    const { data: saved = true } = useAnswer(
+    const { data: saved } = useAnswer(
         ['RemoteAccess'],
         async (api) =>
             (
@@ -40,7 +40,9 @@ const RemoteAccess = () => {
                     control={
                         <Checkbox
                             id='chkRemoteAccess'
-                            checked={picked ?? saved}
+                            checked={picked ?? saved ?? false}
+                            // Neither yes nor no, while the server has not said which.
+                            indeterminate={(picked ?? saved) === undefined}
                             onChange={(event) =>
                                 setPicked(event.target.checked)
                             }
