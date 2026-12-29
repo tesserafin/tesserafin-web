@@ -71,6 +71,6 @@ test('the user step is accessible, with its error message too', async ({
     await openUserStep(page);
     await expectAccessible(page);
     await submitUser(page);
-    await expect(page.locator(`${USER_PAGE} .wizardUserError`)).toBeVisible();
+    await expect(page.locator(`${USER_PAGE} .wizardError`)).toBeVisible();
     await expectAccessible(page);
 });

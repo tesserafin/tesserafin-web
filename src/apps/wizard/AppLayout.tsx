@@ -9,7 +9,7 @@ import { Outlet } from 'react-router-dom';
 import AppBody from 'components/AppBody';
 import CustomCss from 'components/CustomCss';
 
-import './wizardMaterial.scss';
+import './wizard.scss';
 
 export function Component() {
     return (

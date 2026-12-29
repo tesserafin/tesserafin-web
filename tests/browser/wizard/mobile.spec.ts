@@ -13,8 +13,8 @@ import {
     submitPacks
 } from './support/steps';
 
-const FIELDS = `${PACKS_PAGE} .txtPackName, ${PACKS_PAGE} #txtCustomPackName`;
-const LABELS = `${PACKS_PAGE} .wizardPackToggle, ${PACKS_PAGE} .checkboxContainer label`;
+const FIELDS = `${PACKS_PAGE} input[type="text"]`;
+const LABELS = `${PACKS_PAGE} .wizardPackToggle, ${PACKS_PAGE} .wizardArrangement`;
 const BUTTONS = `${PACKS_PAGE} button`;
 const SUBMIT = `${PACKS_PAGE} button[type="submit"]`;
 
@@ -47,7 +47,7 @@ async function expectUsable(page: Page, where: string, narrow = false) {
                 fields
             )) {
                 const row = field.closest(
-                    '.wizardPackRow, .wizardCustomPackContainer'
+                    '.wizardPackRow, .wizardCustomPack'
                 ) as HTMLElement;
                 if (field.clientWidth < row.offsetWidth / 2)
                     found.push(`${field.id} holds less than half of its row`);
@@ -90,7 +90,7 @@ test('the packs can be chosen and submitted by touch', async ({
     await expect(page.locator('#suggestedPack1Selected')).toBeChecked();
     await addCustomPack(page, 'Kids');
     await page.tap(
-        `${PACKS_PAGE} .checkboxContainer:has(#radioContentPackFirst) label`
+        `${PACKS_PAGE} .wizardArrangement:has(#radioContentPackFirst)`
     );
     await expect(page.locator('#radioContentPackFirst')).toBeChecked();
     await submitPacks(page);

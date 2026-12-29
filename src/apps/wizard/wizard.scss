@@ -1,0 +1,220 @@
+/*
+ * The first run: the card of a step, its fields one under the other, and the lists some of them have.
+ *
+ * The material of the card (#145) comes from the resolved `presentation.surface` that
+ * `PresentationProvider` puts on `<html>` and from the `--rf-*` tokens, never from the id of a theme.
+ * Its hairline is an inset `outline`, not a `border`, so that no box changes size with the theme.
+ *
+ * Loaded by `./AppLayout.tsx` only: it is no part of the first load.
+ */
+
+@use '../../ui/styles/glass-surface' as glass;
+
+.wizardPage {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1rem 3rem;
+}
+
+.wizardContent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: stretch;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 5vw, 2.5rem);
+    background: var(--rf-color-surface);
+
+    p {
+        margin: 0;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    // A long path or a long name takes a second line.
+    li,
+    label {
+        overflow-wrap: anywhere;
+    }
+
+    // One thing to do next to a text is as wide as its words.
+    > button {
+        align-self: flex-start;
+    }
+}
+
+.wizardPlace {
+    color: var(--rf-color-text-muted);
+    font-size: var(--rf-typography-font-size-sm);
+}
+
+.wizardNavigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-block-start: 0.75rem;
+}
+
+.wizardLibraries li,
+.wizardFolders li,
+.wizardHealth li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+
+    > :not(button, [data-rf-slot='icon']) {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.wizardHealth li {
+    flex-wrap: wrap;
+
+    [data-rf-slot='icon'] {
+        color: var(--rf-color-warning);
+    }
+
+    &[data-good='true'] [data-rf-slot='icon'] {
+        color: var(--rf-color-success);
+    }
+
+    // The sentence keeps a readable width: a button that has no room left goes under it.
+    > div {
+        flex-basis: 14rem;
+    }
+}
+
+.wizardDialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    // Material leaves no room above the first field, whose label would be cut.
+    form > &.MuiDialogContent-root {
+        padding-top: 0.5rem;
+    }
+
+    .btnAddFolder {
+        align-self: flex-start;
+    }
+}
+
+.wizardFolders {
+    // In a list, a button that rises under the pointer takes the place of the one above.
+    --rf-button-hover-rise: 0;
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+
+    &:empty {
+        display: none;
+    }
+}
+
+/*
+ * A name field beside its tick has no room on a phone (#139): the two are one under the other, until
+ * the page is wide enough for a line.
+ */
+.wizardPackRow,
+.wizardCustomPack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    > button {
+        align-self: flex-start;
+    }
+}
+
+@media all and (min-width: 50em) {
+    .wizardPackRow,
+    .wizardCustomPack {
+        flex-direction: row;
+        gap: 1rem;
+        align-items: center;
+
+        > button {
+            flex: none;
+            align-self: auto;
+        }
+    }
+
+    .wizardPackRow .wizardPackToggle {
+        flex: 0 0 15rem;
+    }
+
+    // The field has its label above it: the button goes beside the field.
+    .wizardCustomPack {
+        align-items: flex-end;
+    }
+}
+
+:root[data-rf-surface-variant] .wizardContent {
+    border-radius: var(--rf-shape-radius-lg, 0);
+}
+
+:root[data-rf-surface-variant='opaque'] .wizardContent {
+    background: var(--rf-color-surface, #202020);
+}
+
+:root[data-rf-surface-variant='glass'] .wizardContent {
+    @include glass.rf-glass-surface;
+}
+
+:root[data-rf-surface-border='hairline'] .wizardContent {
+    outline: 1px solid var(--rf-color-divider, rgba(255, 255, 255, 0.12));
+    outline-offset: -1px;
+}
+
+:root[data-rf-surface-elevation='level0'] .wizardContent {
+    box-shadow: var(--rf-elevation-level0, none);
+}
+
+:root[data-rf-surface-elevation='level1'] .wizardContent {
+    box-shadow: var(--rf-elevation-level1, none);
+}
+
+:root[data-rf-surface-elevation='level2'] .wizardContent {
+    box-shadow: var(--rf-elevation-level2, none);
+}
+
+:root[data-rf-surface-elevation='level3'] .wizardContent {
+    box-shadow: var(--rf-elevation-level3, none);
+}
+
+/*
+ * A blur over a flat page is invisible, so glass alone gets one faint primary wash behind the card
+ * for the frost to read against. Image only — the page colour stays the theme's — and gone under
+ * reduced transparency, where glass keeps its hairline, radius and elevation.
+ */
+:root[data-rf-surface-variant='glass'] .wizardPage {
+    background-image:
+        radial-gradient(
+            ellipse at 50% 0%,
+            color-mix(in srgb, var(--rf-color-primary, #4fd1ff) 8%, transparent),
+            transparent 70%
+        );
+
+    @media (prefers-reduced-transparency: reduce) {
+        background-image: none;
+    }
+}

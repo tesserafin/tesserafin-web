@@ -52,24 +52,6 @@
             "why": "`href` to the upstream translation-contribution page in the general settings screen."
         },
         {
-            "file": "src/apps/wizard/controllers/library.html",
-            "host": "jellyfin.org",
-            "class": "inert-link",
-            "why": "`href` on the setup wizard's library help button."
-        },
-        {
-            "file": "src/apps/wizard/controllers/library.js",
-            "host": "jellyfin.org",
-            "class": "inert-link",
-            "why": "Four per-collection-type documentation URLs handed to the wizard's help button as its `href`. Onboarding completes without any of them being resolved — proven by the onboarding browser gate and by tests/e2e/no-runtime-jellyfin.spec.ts."
-        },
-        {
-            "file": "src/apps/wizard/controllers/start/index.html",
-            "host": "jellyfin.org",
-            "class": "inert-link",
-            "why": "`href` on the first setup-wizard screen's help link."
-        },
-        {
             "file": "src/components/cardbuilder/utils/builder.test.ts",
             "host": "jellyfin.org",
             "class": "test-fixture",

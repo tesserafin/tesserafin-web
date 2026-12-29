@@ -7,6 +7,9 @@ import type { Serve } from '../../support/test';
 
 export const PACKS_PAGE = '#wizardPacksPage';
 export const USER_PAGE = '#wizardUserPage';
+export const LIBRARY_PAGE = '#wizardLibraryPage';
+export const POSTERS_PAGE = '#wizardPostersPage';
+export const FINISH_PAGE = '#wizardFinishPage';
 export const NAME = 'household-admin';
 export const PASSWORD = 'wizard-Pässwörd-✓';
 
@@ -39,7 +42,8 @@ export async function serveFirstRun(serve: Serve, options: ServerOptions = {}) {
                     administrator.name = body.Name;
                     return reply(204);
                 },
-                'GET /Library/VirtualFolders': []
+                'GET /Library/VirtualFolders': [],
+                'GET /MetadataProviders/Settings': { Tmdb: {} }
             }
         ]
     });
@@ -70,9 +74,10 @@ export async function createUser(page: Page): Promise<void> {
     await page.waitForURL(/#\/wizard\/library/, { timeout: 30_000 });
 }
 
-/** From the library step, by its button. */
+/** From the library step, by its button and that of the posters, without a library or a key. */
 export async function openPacksStep(page: Page): Promise<void> {
-    await page.locator('#wizardLibraryPage .button-submit').click();
+    await page.locator(`${LIBRARY_PAGE} button[type="submit"]`).click();
+    await page.locator(`${POSTERS_PAGE} button[type="submit"]`).click();
     await page.waitForSelector(`${PACKS_PAGE} .wizardPackRow`, {
         timeout: 45_000
     });
@@ -85,9 +90,8 @@ export async function openPacksStep(page: Page): Promise<void> {
 const packRow = (page: Page, name: string) =>
     page.locator(`${PACKS_PAGE} .wizardPackRow[data-pack="${name}"]`);
 
-/** `force`, because `emby-checkbox` hides the input and draws its own box. */
 export async function selectPack(page: Page, name: string): Promise<void> {
-    await packRow(page, name).locator('.chkPack').check({ force: true });
+    await packRow(page, name).getByRole('checkbox').check();
 }
 
 export async function renamePack(
@@ -95,14 +99,14 @@ export async function renamePack(
     from: string,
     to: string
 ): Promise<void> {
-    await packRow(page, from).locator('.txtPackName').fill(to);
+    await packRow(page, from).getByRole('textbox').fill(to);
 }
 
 export async function addCustomPack(page: Page, name: string): Promise<void> {
     await page.fill(`${PACKS_PAGE} #txtCustomPackName`, name);
     await page.click(`${PACKS_PAGE} .btnAddCustomPack`);
     await page.waitForSelector(
-        `${PACKS_PAGE} .wizardPackRow[data-custom="true"] .txtPackName`,
+        `${PACKS_PAGE} .wizardPackRow[data-custom="true"] input[type="text"]`,
         { timeout: 10_000 }
     );
 }

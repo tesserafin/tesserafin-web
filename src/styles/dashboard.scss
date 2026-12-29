@@ -7,14 +7,6 @@
     }
 }
 
-.wizardContent h2 img {
-    height: 2.5em;
-    vertical-align: middle;
-    margin-right: 0.5em;
-    position: relative;
-    top: -0.3em;
-}
-
 .content-primary,
 .dashboardDocument .dashboard-appBar {
     padding-right: 1em;
@@ -35,21 +27,6 @@
     .cardBox {
         height: 100%;
     }
-}
-
-.wizardContent {
-    max-width: 62em;
-    padding: 0.5em 2em 1em;
-    margin: 0 auto;
-    background: var(--rf-color-surface);
-}
-
-.wizardNavigation {
-    text-align: right;
-}
-
-.wizardContent form {
-    max-width: 100%;
 }
 
 .disabledUser {

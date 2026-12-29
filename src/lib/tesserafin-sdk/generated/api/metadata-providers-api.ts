@@ -22,12 +22,55 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
 import type { MetadataProviderSettings } from '../models';
+// @ts-ignore
+import type { ProviderKeyCheckDto } from '../models';
+// @ts-ignore
+import type { ProviderKeyCheckResultDto } from '../models';
 /**
  * MetadataProvidersApi - axios parameter creator
  * @export
  */
 export const MetadataProvidersApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @summary Asks TMDb whether it accepts an API key. The key is not stored.
+         * @param {ProviderKeyCheckDto} providerKeyCheckDto The key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        checkTmdbKey: async (providerKeyCheckDto: ProviderKeyCheckDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerKeyCheckDto' is not null or undefined
+            assertParamExists('checkTmdbKey', 'providerKeyCheckDto', providerKeyCheckDto)
+            const localVarPath = `/MetadataProviders/Tmdb/CheckKey`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerKeyCheckDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @summary Gets the settings of the metadata providers, their API keys included.
@@ -112,6 +155,19 @@ export const MetadataProvidersApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Asks TMDb whether it accepts an API key. The key is not stored.
+         * @param {ProviderKeyCheckDto} providerKeyCheckDto The key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async checkTmdbKey(providerKeyCheckDto: ProviderKeyCheckDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderKeyCheckResultDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.checkTmdbKey(providerKeyCheckDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MetadataProvidersApi.checkTmdbKey']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Gets the settings of the metadata providers, their API keys included.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -147,6 +203,16 @@ export const MetadataProvidersApiFactory = function (configuration?: Configurati
     return {
         /**
          * 
+         * @summary Asks TMDb whether it accepts an API key. The key is not stored.
+         * @param {MetadataProvidersApiCheckTmdbKeyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        checkTmdbKey(requestParameters: MetadataProvidersApiCheckTmdbKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderKeyCheckResultDto> {
+            return localVarFp.checkTmdbKey(requestParameters.providerKeyCheckDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Gets the settings of the metadata providers, their API keys included.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -175,6 +241,16 @@ export const MetadataProvidersApiFactory = function (configuration?: Configurati
 export interface MetadataProvidersApiInterface {
     /**
      * 
+     * @summary Asks TMDb whether it accepts an API key. The key is not stored.
+     * @param {MetadataProvidersApiCheckTmdbKeyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MetadataProvidersApiInterface
+     */
+    checkTmdbKey(requestParameters: MetadataProvidersApiCheckTmdbKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderKeyCheckResultDto>;
+
+    /**
+     * 
      * @summary Gets the settings of the metadata providers, their API keys included.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -192,6 +268,20 @@ export interface MetadataProvidersApiInterface {
      */
     updateMetadataProviderSettings(requestParameters: MetadataProvidersApiUpdateMetadataProviderSettingsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
+}
+
+/**
+ * Request parameters for checkTmdbKey operation in MetadataProvidersApi.
+ * @export
+ * @interface MetadataProvidersApiCheckTmdbKeyRequest
+ */
+export interface MetadataProvidersApiCheckTmdbKeyRequest {
+    /**
+     * The key.
+     * @type {ProviderKeyCheckDto}
+     * @memberof MetadataProvidersApiCheckTmdbKey
+     */
+    readonly providerKeyCheckDto: ProviderKeyCheckDto
 }
 
 /**
@@ -215,6 +305,18 @@ export interface MetadataProvidersApiUpdateMetadataProviderSettingsRequest {
  * @extends {BaseAPI}
  */
 export class MetadataProvidersApi extends BaseAPI implements MetadataProvidersApiInterface {
+    /**
+     * 
+     * @summary Asks TMDb whether it accepts an API key. The key is not stored.
+     * @param {MetadataProvidersApiCheckTmdbKeyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MetadataProvidersApi
+     */
+    public checkTmdbKey(requestParameters: MetadataProvidersApiCheckTmdbKeyRequest, options?: RawAxiosRequestConfig) {
+        return MetadataProvidersApiFp(this.configuration).checkTmdbKey(requestParameters.providerKeyCheckDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Gets the settings of the metadata providers, their API keys included.

@@ -43,6 +43,8 @@ import type { PublicSystemInfo } from '../models';
 // @ts-ignore
 import type { ServerConfiguration } from '../models';
 // @ts-ignore
+import type { SetupReport } from '../models';
+// @ts-ignore
 import type { SortOrder } from '../models';
 // @ts-ignore
 import type { SystemInfo } from '../models';
@@ -405,6 +407,39 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
          */
         getServerLogs: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/System/Logs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Checks the folders of the libraries, the posters, the video conversion and the backups.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSetupReport: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/System/SetupReport`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -886,6 +921,18 @@ export const SystemApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Checks the folders of the libraries, the posters, the video conversion and the backups.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSetupReport(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SetupReport>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSetupReport(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SystemApi.getSetupReport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Gets information about the server.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1093,6 +1140,15 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
+         * @summary Checks the folders of the libraries, the posters, the video conversion and the backups.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSetupReport(options?: RawAxiosRequestConfig): AxiosPromise<SetupReport> {
+            return localVarFp.getSetupReport(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Gets information about the server.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1268,6 +1324,15 @@ export interface SystemApiInterface {
      * @memberof SystemApiInterface
      */
     getServerLogs(options?: RawAxiosRequestConfig): AxiosPromise<Array<LogFile>>;
+
+    /**
+     * 
+     * @summary Checks the folders of the libraries, the posters, the video conversion and the backups.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SystemApiInterface
+     */
+    getSetupReport(options?: RawAxiosRequestConfig): AxiosPromise<SetupReport>;
 
     /**
      * 
@@ -1659,6 +1724,17 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      */
     public getServerLogs(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).getServerLogs(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Checks the folders of the libraries, the posters, the video conversion and the backups.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SystemApi
+     */
+    public getSetupReport(options?: RawAxiosRequestConfig) {
+        return SystemApiFp(this.configuration).getSetupReport(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

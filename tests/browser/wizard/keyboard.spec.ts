@@ -70,5 +70,5 @@ test('a failure takes the focus to its message', async ({ page, serve }) => {
     await openPacksStep(page);
     await selectPack(page, 'Music');
     await submitPacks(page);
-    await expect(page.locator(`${PACKS_PAGE} .wizardPacksError`)).toBeFocused();
+    await expect(page.locator(`${PACKS_PAGE} .wizardError`)).toBeFocused();
 });

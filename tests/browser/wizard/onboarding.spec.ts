@@ -91,7 +91,7 @@ test('selecting nothing creates no pack', async ({ page, serve }) => {
     const { server } = await serveFirstRun(serve);
     await createUser(page);
     await openPacksStep(page);
-    await expect(page.locator(`${ROWS} .chkPack:checked`)).toHaveCount(0);
+    await expect(page.locator(`${ROWS} :checked`)).toHaveCount(0);
     await expect(
         page.locator(`${PACKS_PAGE} .wizardPacksNoneSelected`)
     ).toBeVisible();

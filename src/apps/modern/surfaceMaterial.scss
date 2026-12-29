@@ -1,7 +1,7 @@
 /*
  * Classic vs Frosted beyond tokens, on the surfaces a signed-in household actually looks at: the
  * application toolbar (#173), then the home shelves and the library grid (#175). Same contract as the wizard's
- * `apps/wizard/wizardMaterial.scss` (#145/#169) — the material is read from the `data-rf-surface-*`
+ * `apps/wizard/wizard.scss` (#145/#169) — the material is read from the `data-rf-surface-*`
  * recipe that `PresentationProvider` projects onto `<html>` and from `--rf-*` tokens, never from a
  * theme id.
  *

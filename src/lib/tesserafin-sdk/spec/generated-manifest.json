@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 456,
+    "fileCount": 466,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "c8c3d5c17c84f4b4601f9f3531d0861b7194cf1866ba76347dd311140ee75dab"
+            "sha256": "9ea365fb42d20acf7adbe4d1c2bfd7c32b267120958e929faa65a73348bfdfe6"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -114,7 +114,7 @@
         },
         {
             "path": "api/metadata-providers-api.ts",
-            "sha256": "c3f8a7f4f83578ac31e5a7d777fc1e9e93f1b12531dd314b905271cfa6fed474"
+            "sha256": "d35d00b5af9c75b00e0e957cb8f15e55d7354ed73882c808028aa2385df6773a"
         },
         {
             "path": "api/movie-api.ts",
@@ -190,7 +190,7 @@
         },
         {
             "path": "api/system-api.ts",
-            "sha256": "47464d5efb61e3bfc9122fb42842b78676dcf08119edea5abea2d2cc9d7dbe2e"
+            "sha256": "e63a01976c84ca642744e071befbf4b40ca8dcda7e0d004ab72e1064981ef49e"
         },
         {
             "path": "api/trailer-api.ts",
@@ -413,12 +413,20 @@
             "sha256": "0a874993f4e9750008bcdd02546661b5631ccaf5302c39980148bd6b69313bb7"
         },
         {
+            "path": "models/backup-folder-state.ts",
+            "sha256": "996788b7702895a587edae0a11cb85e9e049f608a4c1b564480d2fdd795357a0"
+        },
+        {
             "path": "models/backup-manifest-dto.ts",
             "sha256": "cad714887a2e2b556e72df5887639173f2da13b02295b846e859803980f5421b"
         },
         {
             "path": "models/backup-options-dto.ts",
             "sha256": "db3d4a3a16a588e1b65371ab9bcb5e6940cd036b0bf9fe321827f1f116ba926a"
+        },
+        {
+            "path": "models/backup-report.ts",
+            "sha256": "e67a2764f54401fdb84fb2c584155140c7a1f55a8d8076d6c710af7189ffaf2a"
         },
         {
             "path": "models/backup-restore-request-dto.ts",
@@ -733,6 +741,10 @@
             "sha256": "bea689266ef828af16a042a4a4433b76f2305c67e8fe08356a58a7828d2d2698"
         },
         {
+            "path": "models/hardware-selection-reason.ts",
+            "sha256": "0ccf844e9a11036266805de9dcc20f7e894fbb36f9019149a137c98f7bed2a59"
+        },
+        {
             "path": "models/hls-audio-seek-strategy.ts",
             "sha256": "b0d8acb24d2faebe003021715f6c6e58527122a85123ee43722c41b1679a3732"
         },
@@ -778,7 +790,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "e815662f52a3cc0185983d9889d2192d27400759289f6771135a62d0c2a1714a"
+            "sha256": "4716b903db3a43883ab527b1aed76451af0389c78d616a87ad343a13393254ea"
         },
         {
             "path": "models/iso-type.ts",
@@ -807,6 +819,14 @@
         {
             "path": "models/library-changed-message.ts",
             "sha256": "a2166dbc2d7a494efee5c7d3970925d1196796489185145e51e4b3a434c10d1e"
+        },
+        {
+            "path": "models/library-folder-report.ts",
+            "sha256": "e29e04e9fef35ce18e396332cca6502002d2251bf37b81bb42b90eceba9a4cd8"
+        },
+        {
+            "path": "models/library-folder-state.ts",
+            "sha256": "f4dc0b4eac1be5374b466c967b280cc56408751a5d382daec238bb499b7f1b61"
         },
         {
             "path": "models/library-option-info-dto.ts",
@@ -1273,6 +1293,18 @@
             "sha256": "5f82e0d0bdf9639c791e668e35d688672cfab4c113009c47cbf9cdff2bb4db29"
         },
         {
+            "path": "models/provider-key-check-dto.ts",
+            "sha256": "328a414c39ded89c85bf009e5cdb8f95f942c1bdcc327e7c6035762c93dbc08b"
+        },
+        {
+            "path": "models/provider-key-check-result-dto.ts",
+            "sha256": "9dfa93643e916fe58f28a88bf3971528f38f2d599c23d9b1f6225256126fd990"
+        },
+        {
+            "path": "models/provider-key-state.ts",
+            "sha256": "60f84bf4d7b9be00fb33e0899045987bd13b5cae9bce5b0696782c445929e19e"
+        },
+        {
             "path": "models/public-system-info.ts",
             "sha256": "1ccb2809bf35b2d7f9f70a546ec16d545418cf2aa93e68ddd5b9313b9e18f7fb"
         },
@@ -1553,6 +1585,10 @@
             "sha256": "356b07ed0b7b8ba0e287fbc9a7956f73381b397ccde24517a8757a58e770a509"
         },
         {
+            "path": "models/setup-report.ts",
+            "sha256": "d73c4462f3f5edaf13df2a63be38d0b83ecf8c56baf4653197eaec873fa6dde4"
+        },
+        {
             "path": "models/similarity-algorithm.ts",
             "sha256": "25966166ec10578dbbe63696f0e4b50a50daddf78d427f53ef894da06093afcc"
         },
@@ -1795,6 +1831,10 @@
         {
             "path": "models/validate-path-dto.ts",
             "sha256": "117fbf7ac36a1092980d59110ccac552633ffb82f66f045a6e0b6241e3d58ab0"
+        },
+        {
+            "path": "models/video-conversion-report.ts",
+            "sha256": "bcbfccc41b8dfb97581af53a048303a86acbaf844097cb18a6e9ae571147eb07"
         },
         {
             "path": "models/video-range-type.ts",

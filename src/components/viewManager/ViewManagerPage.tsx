@@ -47,15 +47,6 @@ const importController = (
                     /* webpackChunkName: "[request]" */ `../../apps/dashboard/controllers/${view}`
                 ).then((html) => globalize.translateHtml(html))
             ]);
-        case AppType.Wizard:
-            return Promise.all([
-                import(
-                    /* webpackChunkName: "[request]" */ `../../apps/wizard/controllers/${controller}`
-                ),
-                import(
-                    /* webpackChunkName: "[request]" */ `../../apps/wizard/controllers/${view}`
-                ).then((html) => globalize.translateHtml(html))
-            ]);
         default:
             return Promise.all([
                 import(

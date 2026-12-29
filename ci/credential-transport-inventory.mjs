@@ -128,14 +128,26 @@ function countIn(file, rx) {
 const KNOWN_WEBSOCKET_PRODUCERS = 1;
 
 /**
- * Where the shipped bundle may name the key, each expected exactly once. No url carries the session
- * token. This is another credential in another place: the Jellyfin import form posts the key of the
- * server it imports from, in a JSON body.
+ * Where the shipped bundle may name a key, each in as many chunks as it says. No url carries the
+ * session token. These are other credentials in another place, a JSON body: the key of the server the
+ * Jellyfin import reads, and those of the metadata providers, which the dashboard and the first run
+ * store and the first run tries.
  */
 const KNOWN_KEY_SITES = [
     {
         name: 'Jellyfin import request body',
-        pattern: /\{ServerUrl:[^{}]{1,30},ApiKey\s*:/
+        pattern: /\{ServerUrl:[^{}]{1,30},ApiKey\s*:/,
+        chunks: 1
+    },
+    {
+        name: 'metadata provider settings',
+        pattern: /\{setting:\w+,ApiKey\s*:/,
+        chunks: 2
+    },
+    {
+        name: 'metadata provider key check',
+        pattern: /\{providerKeyCheckDto:\{ApiKey\s*:/,
+        chunks: 1
     }
 ];
 
@@ -738,12 +750,12 @@ absence({
                     )
             )
             .map((site) => `${site.file} @ ${site.offset}`);
-        for (const { name, pattern } of KNOWN_KEY_SITES) {
+        for (const { name, pattern, chunks } of KNOWN_KEY_SITES) {
             const count = found.filter((site) =>
                 pattern.test(site.context)
             ).length;
-            if (count !== 1) {
-                problems.push(`expected one ${name}, found ${count}`);
+            if (count !== chunks) {
+                problems.push(`expected ${chunks} ${name}, found ${count}`);
             }
         }
 

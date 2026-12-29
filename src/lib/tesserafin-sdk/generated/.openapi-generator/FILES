@@ -102,8 +102,10 @@ models/authenticate-with-passkey-request.ts
 models/authentication-info-query-result.ts
 models/authentication-info.ts
 models/authentication-result.ts
+models/backup-folder-state.ts
 models/backup-manifest-dto.ts
 models/backup-options-dto.ts
+models/backup-report.ts
 models/backup-restore-request-dto.ts
 models/base-item-dto-image-blur-hashes.ts
 models/base-item-dto-query-result.ts
@@ -182,6 +184,7 @@ models/general-command.ts
 models/get-programs-dto.ts
 models/guide-info.ts
 models/hardware-acceleration-type.ts
+models/hardware-selection-reason.ts
 models/hls-audio-seek-strategy.ts
 models/image-format.ts
 models/image-info.ts
@@ -201,6 +204,8 @@ models/item-filter.ts
 models/item-sort-by.ts
 models/keep-until.ts
 models/library-changed-message.ts
+models/library-folder-report.ts
+models/library-folder-state.ts
 models/library-option-info-dto.ts
 models/library-options-result-dto.ts
 models/library-options.ts
@@ -317,6 +322,9 @@ models/profile-condition-type.ts
 models/profile-condition-value.ts
 models/profile-condition.ts
 models/program-audio.ts
+models/provider-key-check-dto.ts
+models/provider-key-check-result-dto.ts
+models/provider-key-state.ts
 models/public-system-info.ts
 models/query-filters-legacy.ts
 models/query-filters.ts
@@ -387,6 +395,7 @@ models/sessions-message.ts
 models/sessions-start-message.ts
 models/sessions-stop-message.ts
 models/set-channel-mapping-dto.ts
+models/setup-report.ts
 models/similarity-algorithm.ts
 models/song-info.ts
 models/sort-order.ts
@@ -448,6 +457,7 @@ models/user-item-data-dto.ts
 models/user-policy.ts
 models/user-updated-message.ts
 models/validate-path-dto.ts
+models/video-conversion-report.ts
 models/video-range-type.ts
 models/video-range.ts
 models/video-type.ts

@@ -14,7 +14,7 @@ import {
     submitUser
 } from './support/steps';
 
-const PACKS_ERROR = `${PACKS_PAGE} .wizardPacksError`;
+const PACKS_ERROR = `${PACKS_PAGE} .wizardError`;
 
 test('a failed account creation is never followed by a login attempt', async ({
     page,
@@ -25,7 +25,7 @@ test('a failed account creation is never followed by a login attempt', async ({
     await openUserStep(page);
     await submitUser(page);
 
-    const error = page.locator(`${USER_PAGE} .wizardUserError`);
+    const error = page.locator(`${USER_PAGE} .wizardError`);
     await expect(error).toBeVisible();
     await expect(error).not.toBeEmpty();
     expect(server.asked('POST /Startup/User')).toHaveLength(1);
@@ -42,7 +42,7 @@ test('a failed sign-in keeps the operator on the step, and a second try goes on'
     await openUserStep(page);
     await submitUser(page);
 
-    await expect(page.locator(`${USER_PAGE} .wizardUserError`)).toBeFocused();
+    await expect(page.locator(`${USER_PAGE} .wizardError`)).toBeFocused();
     await expect(page.locator(`${USER_PAGE} #txtUsername`)).toHaveValue(NAME);
     for (const password of ['#txtManualPassword', '#txtPasswordConfirm'])
         await expect(page.locator(`${USER_PAGE} ${password}`)).toHaveValue('');
