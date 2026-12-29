@@ -154,8 +154,10 @@ test('Back from a cold cache requests only the pages at that depth', async ({
     server.forget();
     await page.goBack();
     await expect(card).toBeFocused();
+    // Firefox shows the card before it asks again.
+    await expect.poll(() => pagesAsked(server).length).toBeGreaterThan(0);
+    await quiet(page);
     const asked = pagesAsked(server);
-    expect(asked.length).toBeGreaterThan(0);
     expect(asked.length).toBeLessThan(5);
     expect(asked.every(({ start }) => start >= 4_000)).toBe(true);
 });
