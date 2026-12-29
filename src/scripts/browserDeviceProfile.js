@@ -400,6 +400,8 @@ function getSpeakerCount() {
         const audioCtx = new AudioContext();
 
         maxChannelCount = audioCtx.destination.maxChannelCount;
+        // Left open, it would keep an audio thread for as long as the page lives.
+        void audioCtx.close();
     }
 
     return maxChannelCount;

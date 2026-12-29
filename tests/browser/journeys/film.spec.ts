@@ -103,6 +103,15 @@ async function serveFilm(
             viewAnswers(MOVIES)
         ]
     });
+    // To count the speakers, WebKit on Linux lists the sound devices of the machine and holds the page
+    // meanwhile. Three times in CI the page stopped for good at that point, so the count is given here.
+    await page.addInitScript(() =>
+        Object.defineProperty(
+            AudioDestinationNode.prototype,
+            'maxChannelCount',
+            { get: () => 2 }
+        )
+    );
     await page.route('**/Playback/Sessions/*/File?*', (route) =>
         route.continue({
             url: new URL('/__journeys__/film.webm', route.request().url()).href
