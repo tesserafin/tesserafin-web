@@ -66,12 +66,16 @@ export function usePlaybackSettings(userId?: string) {
         user: UserDto;
         values: PlaybackSettingsValues;
     }>();
+    const [hasFailed, setHasFailed] = useState(false);
 
     useEffect(() => {
+        // Nothing of the user before may be seen or saved for this one.
+        setLoaded(undefined);
+        setHasFailed(false);
         if (!userId || !selfId || !client) return;
 
         let isCurrent = true;
-        void (async () => {
+        const load = async () => {
             const settings =
                 userId === selfId ? currentSettings : new UserSettings();
             const user = await client.getUser(userId);
@@ -79,7 +83,11 @@ export function usePlaybackSettings(userId?: string) {
             if (isCurrent) {
                 setLoaded({ settings, user, values: read(settings, user) });
             }
-        })();
+        };
+        load().catch((error) => {
+            console.error('[usePlaybackSettings] not loaded', error);
+            if (isCurrent) setHasFailed(true);
+        });
 
         return () => {
             isCurrent = false;
@@ -123,5 +131,11 @@ export function usePlaybackSettings(userId?: string) {
         [client, isSelf, loaded, userId]
     );
 
-    return { isSelf, policy: loaded?.user.Policy, save, saved: loaded?.values };
+    return {
+        hasFailed,
+        isSelf,
+        policy: loaded?.user.Policy,
+        save,
+        saved: loaded?.values
+    };
 }

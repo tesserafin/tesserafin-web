@@ -67,11 +67,13 @@ export const ToggleField: FC<ToggleFieldProps> = ({
     return (
         <FormControl fullWidth>
             <FormControlLabel
-                aria-describedby={help && helpId}
                 control={
                     <Checkbox
                         checked={value}
                         onChange={(_, checked) => onChange(checked)}
+                        slotProps={{
+                            input: { 'aria-describedby': help && helpId }
+                        }}
                     />
                 }
                 label={label}

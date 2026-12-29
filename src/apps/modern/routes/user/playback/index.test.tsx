@@ -1,10 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MemoryRouter } from 'react-router-dom';
+import { Link, MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ExpertSwitch from 'components/ExpertSwitch';
+import toast from 'components/toast/toast';
 import appSettings from 'scripts/settings/appSettings';
 
 import UserPlaybackPreferences from '.';
@@ -91,6 +92,7 @@ const open = async (userId = 'me') => {
             <QueryClientProvider client={new QueryClient()}>
                 <MemoryRouter initialEntries={[`/?userId=${userId}`]}>
                     <ExpertSwitch />
+                    <Link to='/?userId=child'>child</Link>
                     <UserPlaybackPreferences />
                 </MemoryRouter>
             </QueryClientProvider>
@@ -204,5 +206,53 @@ describe('the playback settings of a user', () => {
             expect.anything()
         );
         expect(signIns()).toHaveLength(0);
+    });
+
+    it('shows nothing of the user before while the next one loads', async () => {
+        await open();
+        let answer: (user: unknown) => void = () => undefined;
+        mocks.client.getUser.mockReturnValueOnce(
+            new Promise((resolve) => {
+                answer = resolve;
+            })
+        );
+
+        await click(document.querySelector('a'));
+        expect(document.querySelector('form')).toBeNull();
+
+        await act(async () => answer(person('child')));
+        expect(lists()).toHaveLength(1);
+    });
+
+    it('says that the settings could not be loaded', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        mocks.client.getUser.mockRejectedValueOnce(new Error('403'));
+        await open('child');
+
+        expect(document.querySelector('[role="alert"]')).not.toBeNull();
+    });
+
+    it('says that the settings could not be saved', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        await open();
+        mocks.client.updateUserConfiguration.mockRejectedValueOnce(
+            new Error('500')
+        );
+        await save();
+
+        expect(toast).toHaveBeenCalledExactlyOnceWith('ErrorDefault');
+    });
+
+    it('reads the help of a choice with its box', async () => {
+        await open();
+        await click(document.querySelector('[role="switch"]'));
+
+        const helps = [
+            ...document.querySelectorAll('form [type=checkbox]')
+        ].flatMap((box) => box.getAttribute('aria-describedby') ?? []);
+        expect(helps.length).toBeGreaterThan(0);
+        for (const id of helps) {
+            expect(document.getElementById(id)?.textContent).toBeTruthy();
+        }
     });
 });

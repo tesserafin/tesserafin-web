@@ -1074,13 +1074,19 @@ export class HtmlVideoPlayer {
         if (dlg) {
             // The film goes under its controls once they are there: nothing else may be seen in between.
             const goUnder = () => {
-                if (!document.getElementById('videoOsdPage')) return false;
+                // The page shown first may be another one.
+                if (
+                    this.#videoDialog === dlg &&
+                    !document.getElementById('videoOsdPage')
+                )
+                    return;
+                document.removeEventListener('viewshow', goUnder);
+                if (this.#videoDialog !== dlg) return;
                 setBackdropTransparency(TRANSPARENCY_LEVEL.Full);
                 dlg.classList.remove('videoPlayerContainer-onTop');
-                return true;
             };
-            if (!goUnder())
-                document.addEventListener('viewshow', goUnder, { once: true });
+            document.addEventListener('viewshow', goUnder);
+            goUnder();
 
             this.onStartedAndNavigatedToOsd();
         }

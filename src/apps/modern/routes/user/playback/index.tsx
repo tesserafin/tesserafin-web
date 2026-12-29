@@ -29,7 +29,7 @@ import {
     StillWatchingConfiguration,
     StillWatchingOptions
 } from 'plugins/stillWatching/constants';
-import { Title } from 'ui';
+import { ErrorState, Title } from 'ui';
 import Button from 'ui/components/Button/Button';
 
 type Change = (changes: Partial<PlaybackSettingsValues>) => void;
@@ -243,7 +243,7 @@ const ExpertFields: FC<FieldsProps> = ({
 const UserPlaybackPreferences: FC = () => {
     const [searchParams] = useSearchParams();
     const { user: self } = useApi();
-    const { isSelf, policy, save, saved } = usePlaybackSettings(
+    const { hasFailed, isSelf, policy, save, saved } = usePlaybackSettings(
         searchParams.get('userId') ?? self?.Id
     );
     const { data: cultures, isPending } = useCultures();
@@ -254,13 +254,26 @@ const UserPlaybackPreferences: FC = () => {
         if (saved) setValues(saved);
     }, [saved]);
 
-    if (!values || isPending) return <LoadingComponent />;
+    if (hasFailed) {
+        return (
+            <ErrorState
+                title={globalize.translate('HeaderError')}
+                message={globalize.translate('ErrorDefault')}
+            />
+        );
+    }
+    if (!saved || !values || isPending) return <LoadingComponent />;
 
     const change: Change = (changes) => setValues({ ...values, ...changes });
     const submit = async (event: SubmitEvent) => {
         event.preventDefault();
-        await save(values);
-        toast(globalize.translate('SettingsSaved'));
+        try {
+            await save(values);
+            toast(globalize.translate('SettingsSaved'));
+        } catch (error) {
+            console.error('[UserPlaybackPreferences] not saved', error);
+            toast(globalize.translate('ErrorDefault'));
+        }
     };
     const hasVideoQuality =
         isSelf && Boolean(policy?.EnableVideoPlaybackTranscoding);
