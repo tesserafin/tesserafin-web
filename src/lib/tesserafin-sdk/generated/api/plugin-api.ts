@@ -41,6 +41,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Cancels a package installation.
          * @param {string} packageId Installation Id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         cancelPackageInstallation: async (packageId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -79,6 +80,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         disablePlugin: async (pluginId: string, version: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -120,6 +122,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         enablePlugin: async (pluginId: string, version: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -160,6 +163,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Gets the configuration pages.
          * @param {boolean} [enableInMainMenu] Whether to enable in the main menu.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getConfigurationPages: async (enableInMainMenu?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -198,6 +202,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Gets a dashboard configuration page.
          * @param {string} [name] The name of the page.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getDashboardConfigurationPage: async (name?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -234,6 +239,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} name The name of the package.
          * @param {string} [assemblyGuid] The GUID of the associated assembly.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPackageInfo: async (name: string, assemblyGuid?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -274,6 +280,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * 
          * @summary Gets available packages.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPackages: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -308,6 +315,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Gets plugin configuration.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPluginConfiguration: async (pluginId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -346,6 +354,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPluginImage: async (pluginId: string, version: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -386,6 +395,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Gets a plugin\'s manifest.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPluginManifest: async (pluginId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -422,6 +432,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * 
          * @summary Gets a list of currently installed plugins.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPlugins: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -455,6 +466,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * 
          * @summary Gets all package repositories.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getRepositories: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -492,6 +504,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} [version] Optional version. Defaults to latest version.
          * @param {string} [repositoryUrl] Optional. Specify the repository to install from.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         installPackage: async (name: string, assemblyGuid?: string, version?: string, repositoryUrl?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -541,6 +554,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Sets the enabled and existing package repositories.
          * @param {Array<RepositoryInfo>} repositoryInfo The list of package repositories.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         setRepositories: async (repositoryInfo: Array<RepositoryInfo>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -580,6 +594,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Uninstalls a plugin.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         uninstallPlugin: async (pluginId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -618,6 +633,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         uninstallPluginByVersion: async (pluginId: string, version: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -658,6 +674,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Updates plugin configuration.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         updatePluginConfiguration: async (pluginId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -705,6 +722,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Cancels a package installation.
          * @param {string} packageId Installation Id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async cancelPackageInstallation(packageId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -719,6 +737,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async disablePlugin(pluginId: string, version: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -733,6 +752,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async enablePlugin(pluginId: string, version: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -746,6 +766,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Gets the configuration pages.
          * @param {boolean} [enableInMainMenu] Whether to enable in the main menu.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getConfigurationPages(enableInMainMenu?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ConfigurationPageInfo>>> {
@@ -759,6 +780,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Gets a dashboard configuration page.
          * @param {string} [name] The name of the page.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getDashboardConfigurationPage(name?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
@@ -773,6 +795,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @param {string} name The name of the package.
          * @param {string} [assemblyGuid] The GUID of the associated assembly.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getPackageInfo(name: string, assemblyGuid?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PackageInfo>> {
@@ -785,6 +808,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets available packages.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getPackages(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PackageInfo>>> {
@@ -798,6 +822,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Gets plugin configuration.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getPluginConfiguration(pluginId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
@@ -812,6 +837,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getPluginImage(pluginId: string, version: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
@@ -825,6 +851,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Gets a plugin\'s manifest.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getPluginManifest(pluginId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -837,6 +864,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets a list of currently installed plugins.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getPlugins(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PluginInfo>>> {
@@ -849,6 +877,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets all package repositories.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getRepositories(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RepositoryInfo>>> {
@@ -865,6 +894,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @param {string} [version] Optional version. Defaults to latest version.
          * @param {string} [repositoryUrl] Optional. Specify the repository to install from.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async installPackage(name: string, assemblyGuid?: string, version?: string, repositoryUrl?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -878,6 +908,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Sets the enabled and existing package repositories.
          * @param {Array<RepositoryInfo>} repositoryInfo The list of package repositories.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async setRepositories(repositoryInfo: Array<RepositoryInfo>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -891,6 +922,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Uninstalls a plugin.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async uninstallPlugin(pluginId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -905,6 +937,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @param {string} pluginId Plugin id.
          * @param {string} version Plugin version.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async uninstallPluginByVersion(pluginId: string, version: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -918,6 +951,7 @@ export const PluginApiFp = function(configuration?: Configuration) {
          * @summary Updates plugin configuration.
          * @param {string} pluginId Plugin id.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async updatePluginConfiguration(pluginId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -941,6 +975,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Cancels a package installation.
          * @param {PluginApiCancelPackageInstallationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         cancelPackageInstallation(requestParameters: PluginApiCancelPackageInstallationRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -951,6 +986,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Disable a plugin.
          * @param {PluginApiDisablePluginRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         disablePlugin(requestParameters: PluginApiDisablePluginRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -961,6 +997,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Enables a disabled plugin.
          * @param {PluginApiEnablePluginRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         enablePlugin(requestParameters: PluginApiEnablePluginRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -971,6 +1008,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Gets the configuration pages.
          * @param {PluginApiGetConfigurationPagesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getConfigurationPages(requestParameters: PluginApiGetConfigurationPagesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<ConfigurationPageInfo>> {
@@ -981,6 +1019,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Gets a dashboard configuration page.
          * @param {PluginApiGetDashboardConfigurationPageRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getDashboardConfigurationPage(requestParameters: PluginApiGetDashboardConfigurationPageRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<File> {
@@ -991,6 +1030,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Gets a package by name or assembly GUID.
          * @param {PluginApiGetPackageInfoRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPackageInfo(requestParameters: PluginApiGetPackageInfoRequest, options?: RawAxiosRequestConfig): AxiosPromise<PackageInfo> {
@@ -1000,6 +1040,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * 
          * @summary Gets available packages.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPackages(options?: RawAxiosRequestConfig): AxiosPromise<Array<PackageInfo>> {
@@ -1010,6 +1051,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Gets plugin configuration.
          * @param {PluginApiGetPluginConfigurationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPluginConfiguration(requestParameters: PluginApiGetPluginConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
@@ -1020,6 +1062,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Gets a plugin\'s image.
          * @param {PluginApiGetPluginImageRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPluginImage(requestParameters: PluginApiGetPluginImageRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
@@ -1030,6 +1073,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Gets a plugin\'s manifest.
          * @param {PluginApiGetPluginManifestRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPluginManifest(requestParameters: PluginApiGetPluginManifestRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1039,6 +1083,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * 
          * @summary Gets a list of currently installed plugins.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getPlugins(options?: RawAxiosRequestConfig): AxiosPromise<Array<PluginInfo>> {
@@ -1048,6 +1093,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * 
          * @summary Gets all package repositories.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getRepositories(options?: RawAxiosRequestConfig): AxiosPromise<Array<RepositoryInfo>> {
@@ -1058,6 +1104,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Installs a package.
          * @param {PluginApiInstallPackageRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         installPackage(requestParameters: PluginApiInstallPackageRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1068,6 +1115,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Sets the enabled and existing package repositories.
          * @param {PluginApiSetRepositoriesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         setRepositories(requestParameters: PluginApiSetRepositoriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1078,6 +1126,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Uninstalls a plugin.
          * @param {PluginApiUninstallPluginRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         uninstallPlugin(requestParameters: PluginApiUninstallPluginRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1088,6 +1137,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Uninstalls a plugin by version.
          * @param {PluginApiUninstallPluginByVersionRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         uninstallPluginByVersion(requestParameters: PluginApiUninstallPluginByVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1098,6 +1148,7 @@ export const PluginApiFactory = function (configuration?: Configuration, basePat
          * @summary Updates plugin configuration.
          * @param {PluginApiUpdatePluginConfigurationRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         updatePluginConfiguration(requestParameters: PluginApiUpdatePluginConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -1117,6 +1168,7 @@ export interface PluginApiInterface {
      * @summary Cancels a package installation.
      * @param {PluginApiCancelPackageInstallationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1127,6 +1179,7 @@ export interface PluginApiInterface {
      * @summary Disable a plugin.
      * @param {PluginApiDisablePluginRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1137,6 +1190,7 @@ export interface PluginApiInterface {
      * @summary Enables a disabled plugin.
      * @param {PluginApiEnablePluginRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1147,6 +1201,7 @@ export interface PluginApiInterface {
      * @summary Gets the configuration pages.
      * @param {PluginApiGetConfigurationPagesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1157,6 +1212,7 @@ export interface PluginApiInterface {
      * @summary Gets a dashboard configuration page.
      * @param {PluginApiGetDashboardConfigurationPageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1167,6 +1223,7 @@ export interface PluginApiInterface {
      * @summary Gets a package by name or assembly GUID.
      * @param {PluginApiGetPackageInfoRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1176,6 +1233,7 @@ export interface PluginApiInterface {
      * 
      * @summary Gets available packages.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1186,6 +1244,7 @@ export interface PluginApiInterface {
      * @summary Gets plugin configuration.
      * @param {PluginApiGetPluginConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1196,6 +1255,7 @@ export interface PluginApiInterface {
      * @summary Gets a plugin\'s image.
      * @param {PluginApiGetPluginImageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1206,6 +1266,7 @@ export interface PluginApiInterface {
      * @summary Gets a plugin\'s manifest.
      * @param {PluginApiGetPluginManifestRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1215,6 +1276,7 @@ export interface PluginApiInterface {
      * 
      * @summary Gets a list of currently installed plugins.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1224,6 +1286,7 @@ export interface PluginApiInterface {
      * 
      * @summary Gets all package repositories.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1234,6 +1297,7 @@ export interface PluginApiInterface {
      * @summary Installs a package.
      * @param {PluginApiInstallPackageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1244,6 +1308,7 @@ export interface PluginApiInterface {
      * @summary Sets the enabled and existing package repositories.
      * @param {PluginApiSetRepositoriesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1254,6 +1319,7 @@ export interface PluginApiInterface {
      * @summary Uninstalls a plugin.
      * @param {PluginApiUninstallPluginRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1264,6 +1330,7 @@ export interface PluginApiInterface {
      * @summary Uninstalls a plugin by version.
      * @param {PluginApiUninstallPluginByVersionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1274,6 +1341,7 @@ export interface PluginApiInterface {
      * @summary Updates plugin configuration.
      * @param {PluginApiUpdatePluginConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApiInterface
      */
@@ -1545,6 +1613,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Cancels a package installation.
      * @param {PluginApiCancelPackageInstallationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1557,6 +1626,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Disable a plugin.
      * @param {PluginApiDisablePluginRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1569,6 +1639,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Enables a disabled plugin.
      * @param {PluginApiEnablePluginRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1581,6 +1652,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Gets the configuration pages.
      * @param {PluginApiGetConfigurationPagesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1593,6 +1665,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Gets a dashboard configuration page.
      * @param {PluginApiGetDashboardConfigurationPageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1605,6 +1678,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Gets a package by name or assembly GUID.
      * @param {PluginApiGetPackageInfoRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1616,6 +1690,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * 
      * @summary Gets available packages.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1628,6 +1703,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Gets plugin configuration.
      * @param {PluginApiGetPluginConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1640,6 +1716,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Gets a plugin\'s image.
      * @param {PluginApiGetPluginImageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1652,6 +1729,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Gets a plugin\'s manifest.
      * @param {PluginApiGetPluginManifestRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1663,6 +1741,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * 
      * @summary Gets a list of currently installed plugins.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1674,6 +1753,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * 
      * @summary Gets all package repositories.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1686,6 +1766,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Installs a package.
      * @param {PluginApiInstallPackageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1698,6 +1779,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Sets the enabled and existing package repositories.
      * @param {PluginApiSetRepositoriesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1710,6 +1792,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Uninstalls a plugin.
      * @param {PluginApiUninstallPluginRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1722,6 +1805,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Uninstalls a plugin by version.
      * @param {PluginApiUninstallPluginByVersionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */
@@ -1734,6 +1818,7 @@ export class PluginApi extends BaseAPI implements PluginApiInterface {
      * @summary Updates plugin configuration.
      * @param {PluginApiUpdatePluginConfigurationRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      * @memberof PluginApi
      */

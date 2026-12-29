@@ -26,6 +26,7 @@ api/localization-api.ts
 api/lyric-api.ts
 api/media-info-api.ts
 api/media-segment-api.ts
+api/metadata-providers-api.ts
 api/movie-api.ts
 api/music-genre-api.ts
 api/passkeys-api.ts
@@ -95,6 +96,7 @@ models/album-info.ts
 models/all-theme-media-result.ts
 models/artist-info-remote-search-query.ts
 models/artist-info.ts
+models/audio-db-settings.ts
 models/audio-spatial-format.ts
 models/authenticate-user-by-name.ts
 models/authenticate-with-passkey-request.ts
@@ -209,6 +211,7 @@ models/library-options.ts
 models/library-storage-dto.ts
 models/library-type-options-dto.ts
 models/library-update-info.ts
+models/listen-brainz-settings.ts
 models/listings-provider-info.ts
 models/live-tv-info.ts
 models/live-tv-options.ts
@@ -243,15 +246,18 @@ models/metadata-configuration.ts
 models/metadata-editor-info.ts
 models/metadata-field.ts
 models/metadata-options.ts
+models/metadata-provider-settings.ts
 models/metadata-refresh-mode.ts
 models/movie-info-remote-search-query.ts
 models/movie-info.ts
+models/music-brainz-settings.ts
 models/music-video-info-remote-search-query.ts
 models/music-video-info.ts
 models/name-guid-pair.ts
 models/name-id-pair.ts
 models/name-value-pair.ts
 models/network-configuration.ts
+models/omdb-settings.ts
 models/outbound-keep-alive-message.ts
 models/outbound-web-socket-message.ts
 models/package-info.ts
@@ -394,6 +400,7 @@ models/sessions-message.ts
 models/sessions-start-message.ts
 models/sessions-stop-message.ts
 models/set-channel-mapping-dto.ts
+models/similarity-algorithm.ts
 models/song-info.ts
 models/sort-order.ts
 models/special-view-option-dto.ts
@@ -401,6 +408,7 @@ models/start-jellyfin-adoption-request.ts
 models/startup-configuration-dto.ts
 models/startup-remote-access-dto.ts
 models/startup-user-dto.ts
+models/studio-images-settings.ts
 models/subtitle-delivery-method.ts
 models/subtitle-playback-mode.ts
 models/subtitle-profile.ts
@@ -418,6 +426,7 @@ models/timer-created-message.ts
 models/timer-event-info.ts
 models/timer-info-dto-query-result.ts
 models/timer-info-dto.ts
+models/tmdb-settings.ts
 models/tonemapping-algorithm.ts
 models/tonemapping-mode.ts
 models/tonemapping-range.ts

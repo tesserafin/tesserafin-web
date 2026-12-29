@@ -37,6 +37,7 @@ export * from './api/localization-api';
 export * from './api/lyric-api';
 export * from './api/media-info-api';
 export * from './api/media-segment-api';
+export * from './api/metadata-providers-api';
 export * from './api/movie-api';
 export * from './api/music-genre-api';
 export * from './api/passkeys-api';

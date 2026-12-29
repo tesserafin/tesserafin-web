@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 461,
+    "fileCount": 470,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "6246238811e35805686a4ccb27105a2d21cfe389abef2ccdf9516187f2c85548"
+            "sha256": "77d51efad9c9db49f551a35bc89147957ec42fdc2a19912168cfdadc5da3dd2e"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,7 @@
         },
         {
             "path": "api.ts",
-            "sha256": "f783c7eda725ebf926a49a1eb2e3de0986684c81440289357be0a61a945ae2da"
+            "sha256": "9dcf8c3ac2ba8f3feb0d8230e251533a7fdfa38ed86e7a3e4ee2373c8a277479"
         },
         {
             "path": "api/adoption-api.ts",
@@ -113,6 +113,10 @@
             "sha256": "135fcdae9b594cc190a0b2819d4283118c47e154cd7734d53f66669e21d59d79"
         },
         {
+            "path": "api/metadata-providers-api.ts",
+            "sha256": "c3f8a7f4f83578ac31e5a7d777fc1e9e93f1b12531dd314b905271cfa6fed474"
+        },
+        {
             "path": "api/movie-api.ts",
             "sha256": "b9c5606fe77ea4db5206e7e7c5543a29af5678cbde24fc72c94bc4908db9447f"
         },
@@ -146,7 +150,7 @@
         },
         {
             "path": "api/plugin-api.ts",
-            "sha256": "a07f2c7caf4d7dcaa2cffe660f20b87a4c74171ee7ec45eaf1686a39b96f2935"
+            "sha256": "268e4dbd38c00faefff4e592aa74c21a5e0e5ca6244c08f8d5e28beef54f81e3"
         },
         {
             "path": "api/remote-access-diagnostics-api.ts",
@@ -383,6 +387,10 @@
         {
             "path": "models/artist-info.ts",
             "sha256": "06dc506495d51895c28d002c4ca105d4758a79cd07baa87e7dc52d79f9c0b024"
+        },
+        {
+            "path": "models/audio-db-settings.ts",
+            "sha256": "c27e93b7a4081cf8d1a9f8b12493d82020c99f5dd7412fa42e7b8a820eac1a83"
         },
         {
             "path": "models/audio-spatial-format.ts",
@@ -778,7 +786,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "f2e3bf5e1bb9235ecca82a83cc90f415966253c8f07d58bb0b69fe3c9efe0a3c"
+            "sha256": "fdab5aa4dd58a5581c694156740db5bb83c25c3587a277b12a2b8a1926aa2b3c"
         },
         {
             "path": "models/installation-info.ts",
@@ -839,6 +847,10 @@
         {
             "path": "models/library-update-info.ts",
             "sha256": "20bf18569ef3097a65b2597bc918db6e40f4c72e9b31b3aa4433f218b2e7de40"
+        },
+        {
+            "path": "models/listen-brainz-settings.ts",
+            "sha256": "1e709902549ce1540f0a7b6563b5e69da944e78cb18688b1727d2cd5722b5c30"
         },
         {
             "path": "models/listings-provider-info.ts",
@@ -977,6 +989,10 @@
             "sha256": "65506236cd653c9dd59e9b18ccb6c8597b337ad0a9c3a694b43e1e1536b5c2c0"
         },
         {
+            "path": "models/metadata-provider-settings.ts",
+            "sha256": "0aea92e6e694f430dffdbd96bb2dccb08dcebd349ab80bdcc038c7b264b4e4db"
+        },
+        {
             "path": "models/metadata-refresh-mode.ts",
             "sha256": "0aef4c772f64020f2ef5ad2b0b64967f82e98a00cd669c8d8e54d2af312739af"
         },
@@ -987,6 +1003,10 @@
         {
             "path": "models/movie-info.ts",
             "sha256": "ba0c001b83759e8fbf27b1defbf3cc9c131ff3bf07924e7994724ef24ff3657c"
+        },
+        {
+            "path": "models/music-brainz-settings.ts",
+            "sha256": "bdf061f73f1ec22f7d937a94deded197d9fc39b457130e5215e8f36d80db0391"
         },
         {
             "path": "models/music-video-info-remote-search-query.ts",
@@ -1011,6 +1031,10 @@
         {
             "path": "models/network-configuration.ts",
             "sha256": "2dfa6b6fe92dd6d87c089dd8a650a7278abd9aa21772578afe0e24f1cef41a9b"
+        },
+        {
+            "path": "models/omdb-settings.ts",
+            "sha256": "ba95c9d66fbc2f6607e98aa23b031382594f23ba72dc574962e9f17fb3920217"
         },
         {
             "path": "models/outbound-keep-alive-message.ts",
@@ -1581,6 +1605,10 @@
             "sha256": "356b07ed0b7b8ba0e287fbc9a7956f73381b397ccde24517a8757a58e770a509"
         },
         {
+            "path": "models/similarity-algorithm.ts",
+            "sha256": "25966166ec10578dbbe63696f0e4b50a50daddf78d427f53ef894da06093afcc"
+        },
+        {
             "path": "models/song-info.ts",
             "sha256": "cc14b8af53f8be2cdb3980d2a42e0e6a061ed3c05b39b07c05f3dc95ec7b7ead"
         },
@@ -1607,6 +1635,10 @@
         {
             "path": "models/startup-user-dto.ts",
             "sha256": "f15dc55db46b06b06cab83ad048b04702253a68ef5c1532dd9de21601a9be273"
+        },
+        {
+            "path": "models/studio-images-settings.ts",
+            "sha256": "3ebc45c312e50dc3cd9975fdf4cc14d7a4ba945cab5e2a69a596de0936b94304"
         },
         {
             "path": "models/subtitle-delivery-method.ts",
@@ -1675,6 +1707,10 @@
         {
             "path": "models/timer-info-dto.ts",
             "sha256": "73d7721dba775561b194f8b00de5c274aa8bcafc1684c040189b449d90758975"
+        },
+        {
+            "path": "models/tmdb-settings.ts",
+            "sha256": "fb63b9b38e46b573357c8b4f8a911757c0987f657d144b0867a1d3b4d0de1981"
         },
         {
             "path": "models/tonemapping-algorithm.ts",

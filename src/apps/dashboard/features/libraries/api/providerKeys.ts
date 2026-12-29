@@ -1,7 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import type { AxiosRequestConfig } from 'axios';
 import { useApi } from 'hooks/useApi';
-import { getPluginApi, type TesserafinApi } from 'lib/tesserafin-sdk';
+import {
+    getMetadataProvidersApi,
+    type TesserafinApi
+} from 'lib/tesserafin-sdk';
 
 export const PROVIDER_KEYS_QUERY_KEY = 'ProviderKeys';
 
@@ -9,65 +12,54 @@ export const PROVIDER_KEYS_QUERY_KEY = 'ProviderKeys';
 export const KEYED_PROVIDERS = [
     {
         name: 'TheMovieDb',
-        pluginId: 'b8715ed1-6c47-4528-9ad3-f72deb539cd4',
-        setting: 'TmdbApiKey',
+        setting: 'Tmdb',
         site: 'https://www.themoviedb.org/settings/api'
     },
     {
         name: 'OMDb',
-        pluginId: 'a628c0da-fac5-4c7e-9d1a-7134223f14c8',
-        setting: 'OmdbApiKey',
+        setting: 'Omdb',
         site: 'https://www.omdbapi.com/apikey.aspx'
     },
     {
         name: 'TheAudioDB',
-        pluginId: 'a629c0da-fac5-4c7e-931a-7174223f14c8',
-        setting: 'AudioDbApiKey',
+        setting: 'AudioDb',
         site: 'https://www.theaudiodb.com/'
     }
 ] as const;
 
 type KeyedProvider = (typeof KEYED_PROVIDERS)[number];
 
-const fetchSettings = async (
-    api: TesserafinApi,
-    { pluginId }: KeyedProvider,
-    options?: AxiosRequestConfig
-) => {
-    const { data } = await getPluginApi(api).getPluginConfiguration(
-        { pluginId },
-        options
-    );
-    return data as Record<string, unknown>;
-};
-
 /** Which providers have a key. The query cache is stored on disk, so the keys stay out of it. */
 export const fetchProviderKeyStates = async (
     api: TesserafinApi,
     options?: AxiosRequestConfig
-) =>
-    Object.fromEntries(
-        await Promise.all(
-            KEYED_PROVIDERS.map(async (provider) => {
-                const settings = await fetchSettings(api, provider, options);
-                return [provider.setting, !!settings[provider.setting]];
-            })
-        )
+) => {
+    const { data } =
+        await getMetadataProvidersApi(api).getMetadataProviderSettings(options);
+
+    return Object.fromEntries(
+        KEYED_PROVIDERS.map(({ setting }) => [setting, !!data[setting]?.ApiKey])
     ) as Record<KeyedProvider['setting'], boolean>;
+};
 
 /** Stores the keys that were typed and removes those ticked for removal; the others stay. */
 export const saveProviderKeys = async (api: TesserafinApi, form: FormData) => {
-    for (const provider of KEYED_PROVIDERS) {
-        const { pluginId, setting } = provider;
+    const changes = KEYED_PROVIDERS.flatMap(({ setting }) => {
         const typed = form.get(setting)?.toString().trim();
-        if (!typed && !form.has(`Remove${setting}`)) continue;
+        return typed || form.has(`Remove${setting}`)
+            ? [{ setting, ApiKey: typed ?? '' }]
+            : [];
+    });
+    if (!changes.length) return;
 
-        const settings = await fetchSettings(api, provider);
-        await getPluginApi(api).updatePluginConfiguration(
-            { pluginId },
-            { data: { ...settings, [setting]: typed ?? '' } }
-        );
+    const providers = getMetadataProvidersApi(api);
+    const { data: settings } = await providers.getMetadataProviderSettings();
+    for (const { setting, ApiKey } of changes) {
+        settings[setting] = { ...settings[setting], ApiKey };
     }
+    await providers.updateMetadataProviderSettings({
+        metadataProviderSettings: settings
+    });
 };
 
 export const useProviderKeyStates = () => {

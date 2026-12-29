@@ -24,7 +24,7 @@ import { LibraryApi } from './generated/api/library-api';
 import { LibraryStructureApi } from './generated/api/library-structure-api';
 import { LiveTvApi } from './generated/api/live-tv-api';
 import { LocalizationApi } from './generated/api/localization-api';
-import { PluginApi } from './generated/api/plugin-api';
+import { MetadataProvidersApi } from './generated/api/metadata-providers-api';
 import { MovieApi } from './generated/api/movie-api';
 import { SessionApi } from './generated/api/session-api';
 import { ScheduledTaskApi } from './generated/api/scheduled-task-api';
@@ -108,13 +108,16 @@ export const getSessionApi = (api: TesserafinApi): SessionApi =>
 export const getScheduledTaskApi = (api: TesserafinApi): ScheduledTaskApi =>
     new ScheduledTaskApi(api.configuration, undefined, api.axiosInstance);
 
+/** The settings of the metadata providers, in the dashboard. */
+export const getMetadataProvidersApi = (
+    api: TesserafinApi
+): MetadataProvidersApi =>
+    new MetadataProvidersApi(api.configuration, undefined, api.axiosInstance);
+
 /**
  * Added for the dashboard users feature (`apps/dashboard/features/users/`, consolidation step 3).
  * Reached only through the dashboard's async route chunks.
  */
-export const getPluginApi = (api: TesserafinApi): PluginApi =>
-    new PluginApi(api.configuration, undefined, api.axiosInstance);
-
 export const getUserApi = (api: TesserafinApi): UserApi =>
     new UserApi(api.configuration, undefined, api.axiosInstance);
 
