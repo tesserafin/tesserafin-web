@@ -315,7 +315,6 @@ models/playstate-command.ts
 models/playstate-message.ts
 models/playstate-request.ts
 models/problem-details.ts
-models/process-priority-class.ts
 models/profile-condition-type.ts
 models/profile-condition-value.ts
 models/profile-condition.ts
@@ -429,8 +428,6 @@ models/transcoding-info.ts
 models/transcoding-profile.ts
 models/transport-stream-timestamp.ts
 models/trickplay-info-dto.ts
-models/trickplay-options.ts
-models/trickplay-scan-behavior.ts
 models/tuner-channel-mapping.ts
 models/tuner-host-info.ts
 models/type-options.ts

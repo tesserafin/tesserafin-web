@@ -108,4 +108,16 @@ describe('the page of video conversion', () => {
         expect(names()).not.toContain('HardwareAccelerationType');
         expect(names()).not.toContain('VaapiDevice');
     });
+
+    // The server answers an empty quality with an error.
+    it('does not send a quality left empty', async () => {
+        await click('[role="switch"], [type="checkbox"]');
+        await click('button[type="submit"]');
+
+        const empty = container.querySelector<HTMLInputElement>(
+            '[name="H265Crf"]'
+        );
+        expect(empty?.validity.valueMissing).toBe(true);
+        expect(save).not.toHaveBeenCalled();
+    });
 });

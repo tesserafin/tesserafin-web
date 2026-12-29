@@ -27,9 +27,6 @@ import type { NameValuePair } from './name-value-pair';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { PathSubstitution } from './path-substitution';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TrickplayOptions } from './trickplay-options';
 
 /**
  * Represents the server configuration.
@@ -218,18 +215,6 @@ export interface ServerConfiguration {
      */
     'LogFileRetentionDays'?: number;
     /**
-     * Gets or sets the remaining minutes of a book that can be played while still saving playstate. If this percentage is crossed playstate will be reset to the beginning and the item will be marked watched.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'MaxAudiobookResume'?: number;
-    /**
-     * Gets or sets the maximum percentage of an item that can be played while still saving playstate. If this percentage is crossed playstate will be reset to the beginning and the item will be marked watched.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'MaxResumePct'?: number;
-    /**
      * Gets or sets the metadata country code.
      * @type {string}
      * @memberof ServerConfiguration
@@ -247,24 +232,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'MetadataPath'?: string;
-    /**
-     * Gets or sets the minimum minutes of a book that must be played in order for playstate to be updated.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'MinAudiobookResume'?: number;
-    /**
-     * Gets or sets the minimum duration that an item must have in order to be eligible for playstate updates..
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'MinResumeDurationSeconds'?: number;
-    /**
-     * Gets or sets the minimum percentage of an item that must be played in order for playstate to be updated.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'MinResumePct'?: number;
     /**
      * Gets or sets the limit for parallel image encoding.
      * @type {number}
@@ -367,12 +334,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'SortReplaceCharacters'?: Array<string>;
-    /**
-     * Gets or sets the trickplay options.
-     * @type {TrickplayOptions}
-     * @memberof ServerConfiguration
-     */
-    'TrickplayOptions'?: TrickplayOptions;
     /**
      * 
      * @type {string}

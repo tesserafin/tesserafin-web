@@ -40,9 +40,7 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
                 <Icon name='play_circle' key='' />,
                 [
                     ['/playback/transcoding', 'Transcoding'],
-                    ['/playback/resume', 'ButtonResume'],
-                    ['/playback/streaming', 'TabStreaming'],
-                    ['/playback/trickplay', 'Trickplay']
+                    ['/playback/streaming', 'TabStreaming']
                 ]
             ]
         ]

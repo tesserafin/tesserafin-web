@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 463,
+    "fileCount": 460,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "655208ede9ca25ee91e7a3144a0b9298a32c5ed0541d260d5e413d7039b8c971"
+            "sha256": "9f8b9e52fe454c181a607a64cae56b7c3367ea88b95367b2426151265fbf46ef"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -782,7 +782,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "dc8aeda8d66fa8bb877f0a810f37b8475955e0cded399b4ca714d4938912c7d3"
+            "sha256": "c9beabb9fb90e6b202946ad29982ff0f0a34dfffcb53588bd31b20f1f45e054f"
         },
         {
             "path": "models/iso-type.ts",
@@ -1265,10 +1265,6 @@
             "sha256": "bfa57830948ccb862f26c4d2742e1f1c5a8d519373971f63ebffd2ec81d02b84"
         },
         {
-            "path": "models/process-priority-class.ts",
-            "sha256": "59fbfd625b364c4e4cbbef70dd917d33d5a6bf0c5f8f950bc4562ada5a6024a8"
-        },
-        {
             "path": "models/profile-condition-type.ts",
             "sha256": "4ae1996733e003f9cd5ba36ce833c77f93f1f6f01de9ada5ebec45cc354d7f2c"
         },
@@ -1534,7 +1530,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "b1ecffef5cc896ac7b2a7997f77b70ce7413f45d8f67f5036cb412d3a6bcb031"
+            "sha256": "9efe8015df742acb009ac683b584844a2a1232160c47d829b6dbcf272cd184be"
         },
         {
             "path": "models/server-discovery-info.ts",
@@ -1719,14 +1715,6 @@
         {
             "path": "models/trickplay-info-dto.ts",
             "sha256": "2d2e946aa791745d31c33c9299c487db390da71d14eebc2e2ca00ad064148e54"
-        },
-        {
-            "path": "models/trickplay-options.ts",
-            "sha256": "dbb0fa6fff98dc21198406aaaac8012f96dc222531730e12b7ee08e42b6e7612"
-        },
-        {
-            "path": "models/trickplay-scan-behavior.ts",
-            "sha256": "23969818380e0942dc1c916b038dacd263c8667fd6ceb1a15421904fbf28737e"
         },
         {
             "path": "models/tuner-channel-mapping.ts",

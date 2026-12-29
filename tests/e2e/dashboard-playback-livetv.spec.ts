@@ -14,18 +14,8 @@ import { withApi } from './support/server';
 
 const SETTINGS_PAGES = [
     {
-        route: 'playback/resume',
-        page: '#playbackConfigurationPage',
-        saves: /\/System\/Configuration$/i
-    },
-    {
         route: 'playback/streaming',
         page: '#streamingSettingsPage',
-        saves: /\/System\/Configuration$/i
-    },
-    {
-        route: 'playback/trickplay',
-        page: '#trickplayConfigurationPage',
         saves: /\/System\/Configuration$/i
     },
     {

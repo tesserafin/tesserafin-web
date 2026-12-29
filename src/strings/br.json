@@ -493,9 +493,5 @@
     "Scene": "Senenn",
     "Sample": "Standilhon",
     "Select": "Diuzañ",
-    "Unknown": "Dizanv",
-    "PriorityHigh": "Uhel",
-    "PriorityNormal": "Boaz",
-    "PriorityIdle": "Dioberiant",
-    "LabelJpegQuality": "Perzhded JPEG"
+    "Unknown": "Dizanv"
 }

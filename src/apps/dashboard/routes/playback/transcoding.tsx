@@ -106,10 +106,11 @@ const ExpertFields = ({
 }: ExpertFieldsProps) => {
     const backend =
         config.HardwareAccelerationType || HardwareAccelerationType.None;
+    const usesCard = config.EnableHardwareEncoding ?? true;
 
     return (
         <>
-            {config.EnableHardwareEncoding && (
+            {usesCard && (
                 <TextField
                     name='HardwareAccelerationType'
                     select
@@ -133,7 +134,7 @@ const ExpertFields = ({
                 </TextField>
             )}
 
-            {config.EnableHardwareEncoding && backend === 'vaapi' && (
+            {usesCard && backend === 'vaapi' && (
                 <TextField
                     name='VaapiDevice'
                     label={globalize.translate('LabelVaapiDevice')}
@@ -143,7 +144,7 @@ const ExpertFields = ({
                 />
             )}
 
-            {config.EnableHardwareEncoding && backend === 'qsv' && (
+            {usesCard && backend === 'qsv' && (
                 <TextField
                     name='QsvDevice'
                     label={globalize.translate('LabelQsvDevice')}
@@ -210,6 +211,7 @@ const ExpertFields = ({
 
             <TextField
                 name='H265Crf'
+                required
                 value={config.H265Crf ?? ''}
                 onChange={onConfigChange}
                 label={globalize.translate('LabelH265Crf')}
@@ -219,6 +221,7 @@ const ExpertFields = ({
 
             <TextField
                 name='H264Crf'
+                required
                 value={config.H264Crf ?? ''}
                 onChange={onConfigChange}
                 label={globalize.translate('LabelH264Crf')}

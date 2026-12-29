@@ -453,10 +453,6 @@
     "LabelMoviePrefixHelp": "Si un prefijo es aplicado al título de las películas, introdúcelo aquí para que el servidor pueda manejarlo correctamente.",
     "LabelMoviePrefix": "Prefijo de la película",
     "LabelMovieCategories": "Categorías de películas",
-    "LabelMinResumePercentageHelp": "Los medios se asumen como no reproducidos si se detienen antes de este tiempo.",
-    "LabelMinResumePercentage": "Porcentaje mínimo para reanudar",
-    "LabelMinResumeDurationHelp": "La duración de video más corta en segundos que guardará la ubicación de reproducción y te permitirá reanudarla.",
-    "LabelMinResumeDuration": "Duración mínima para la reanudación",
     "LabelMinBackdropDownloadWidth": "Anchura mínima de descarga de imágenes de fondo",
     "LabelMetadataSaversHelp": "Selecciona los formatos de archivo a usar cuando se guarden tus metadatos.",
     "LabelMetadataSavers": "Grabadores de metadatos",
@@ -712,8 +708,6 @@
     "LabelMetadata": "Metadatos",
     "LabelMessageTitle": "Título del mensaje",
     "LabelMessageText": "Texto del mensaje",
-    "LabelMaxResumePercentageHelp": "Los medios se consideran totalmente reproducidos si se detienen después de este tiempo.",
-    "LabelMaxResumePercentage": "Porcentaje máximo para la reanudación",
     "LabelMaxParentalRating": "Máxima clasificación parental permitida",
     "LabelMaxBackdropsPerItem": "Número máximo de imágenes de fondo por elemento",
     "LabelLogs": "Registros",
@@ -1048,10 +1042,6 @@
     "OptionAllowContentDownload": "Permitir descargas de medios",
     "LabelPublishedServerUriHelp": "Anula la URI utilizada por Jellyfin, basada en la interfaz, o la direccion IP del cliente. Por ejemplo: internal=http://jellyfin.example.com, external=https://jellyfin.example.com, o all=https://jellyfin.example.com",
     "LabelPublishedServerUri": "URIs del servidor publicado",
-    "LabelMinAudiobookResumeHelp": "Se asumira que los títulos no se han reproducido si se detienen antes de este tiempo.",
-    "LabelMinAudiobookResume": "Renaudacion mínima del audiolibro en minutos",
-    "LabelMaxAudiobookResumeHelp": "Se asumirá que los títulos están completamente reproducidos si se detienen cuando el tiempo restante es menor a este valor.",
-    "LabelMaxAudiobookResume": "Reanudación de audiolibros en minutos",
     "LabelIsForced": "Forzar",
     "LabelH265Crf": "H.265 codificacion CRF",
     "LabelEnableIP6Help": "Habilita la funcionalidad IPv6.",
@@ -1379,6 +1369,5 @@
     "AudioProfileNotSupported": "El perfil del códec de audio no es compatible",
     "AudioSampleRateNotSupported": "La frecuencia de muestreo del audio no es compatible",
     "AnamorphicVideoNotSupported": "El video anamórfico no es compatible",
-    "Trickplay": "Trickplay",
-    "LabelTrickplayAccel": "Habilitar decodificación por hardware"
+    "Trickplay": "Trickplay"
 }
