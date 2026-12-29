@@ -102,10 +102,11 @@ appearance:
 }
 ```
 
-- A language key is a locale from `src/lib/globalize/locales.ts`, normalised the way globalize
-  normalises it: lower case, `_` read as `-`. The keys are exactly the supported ones: `fr`,
-  `fr-ca`, `nl`, `en-us`, `en-gb`, `pt-br`, `es-419`… There is no bare `en`, because the
-  application has none. An unknown locale is a validation error.
+- A language key is a locale in lower case, `_` read as `-`: `fr`, `fr-ca`, `nl`, `en-us`, `en-gb`,
+  `pt-br`, `es-419`… The schema lists them. It holds more than the interface offers
+  (`src/lib/globalize/locales.ts`), so a theme can bring the words of a language before the interface
+  does; the Studio edits the offered ones. There is no bare `en`, because the application has none.
+  An unknown locale is a validation error.
 - A slot with no entry for a language says nothing for that language. There is no "default language"
   inside a theme (§5).
 

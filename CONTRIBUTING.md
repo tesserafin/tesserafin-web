@@ -31,8 +31,9 @@ If you have any questions, please open an issue or discussion on the [Tesserafin
 
 ### Localization
 
-* Translation changes or additions **MUST** be made via the [Jellyfin Weblate instance](https://translate.jellyfin.org/) except for the source language (`en-us`).
-* Existing translation keys **SHOULD NOT** be renamed without a significant reason. Weblate cannot track key name changes so a key name change requires retranslation in ALL languages.
+* The English texts are in `src/strings/en-us.json`, and each translation is in a file beside it.
+* The interface offers a language once it has 95 % of the English texts, and not before: a test fails otherwise. To offer one, complete its file, then add it to `src/lib/globalize/locales.ts`.
+* A change of an English text in a pull request **MUST** come with its translation in every offered language.
 
 ### Git Blame
 
@@ -138,7 +139,7 @@ The official list of supported browser versions can be found in the `browserlist
     │   └── scroller            # Content scrolling library
     ├── plugins                 # Client plugins (features dynamically loaded at runtime)
     ├── scripts                 # Random assortment of visual components and utilities 🐉 ❌
-    ├── strings                 # Translation files (only commit changes to en-us.json)
+    ├── strings                 # Translation files (en-us.json is the source)
     ├── styles                  # Common app Sass stylesheets
     ├── themes                  # Sass and MUI themes
     ├── types                   # Common TypeScript interfaces/types

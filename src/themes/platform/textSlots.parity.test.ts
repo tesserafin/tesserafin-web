@@ -58,13 +58,14 @@ describe('text slots: registry, schema and call sites agree (THEME-A2)', () => {
         }
     });
 
-    it('accepts exactly the locales the application ships, normalised', () => {
-        const shipped = locales.map((entry) =>
-            entry.lang.replace('_', '-').toLowerCase()
+    it('accepts every language of the interface, normalised', () => {
+        const accepted = (defs.textLocale as { enum: string[] }).enum;
+        expect(accepted).toEqual(
+            expect.arrayContaining(
+                locales.map(({ lang }) => lang.toLowerCase())
+            )
         );
-        expect((defs.textLocale as { enum: string[] }).enum).toEqual(shipped);
-        expect(shipped).toContain('en-us');
-        expect(shipped).not.toContain('en');
+        expect(accepted).not.toContain('en');
     });
 
     it('defaults every slot to a key the English dictionary has', () => {

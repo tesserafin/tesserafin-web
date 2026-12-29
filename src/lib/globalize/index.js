@@ -4,13 +4,20 @@ import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import Events from 'utils/events';
 import { updateLocale } from 'utils/dateFnsLocale';
 
+import {
+    FALLBACK_CULTURE,
+    languageOf,
+    normalizeLocaleName,
+    resolveDateTimeLocale,
+    resolveLocale
+} from './resolveLocale';
+
 const Direction = {
     rtl: 'rtl',
     ltr: 'ltr'
 };
 
-export const FALLBACK_CULTURE = 'en-us';
-const RTL_LANGS = ['ar', 'fa', 'ur', 'he'];
+const RTL_LANGS = new Set(['ar', 'fa', 'ur', 'he']);
 
 const allTranslations = {};
 let currentCulture;
@@ -25,38 +32,12 @@ export function getCurrentDateTimeLocale() {
     return currentDateTimeCulture;
 }
 
-export function getDefaultLanguage() {
-    const culture = document.documentElement.getAttribute('data-culture');
-    if (culture) {
-        return culture;
-    }
-
-    if (navigator.language) {
-        return navigator.language;
-    }
-    if (navigator.userLanguage) {
-        return navigator.userLanguage;
-    }
-    if (navigator.languages?.length) {
-        return navigator.languages[0];
-    }
-
-    return FALLBACK_CULTURE;
-}
-
 export function getIsRTL() {
     return isRTL;
 }
 
 function checkAndProcessDir(culture) {
-    isRTL = false;
-    for (const lang of RTL_LANGS) {
-        if (culture.includes(lang)) {
-            isRTL = true;
-            break;
-        }
-    }
-
+    isRTL = RTL_LANGS.has(languageOf(culture));
     setDocumentDirection(isRTL ? Direction.rtl : Direction.ltr);
 }
 
@@ -87,10 +68,8 @@ export function updateCurrentCulture() {
     } catch {
         console.error('no language set in user settings');
     }
-    culture = culture || getDefaultLanguage();
-    checkAndProcessDir(culture);
-
-    currentCulture = normalizeLocaleName(culture);
+    currentCulture = resolveLocale(culture);
+    checkAndProcessDir(currentCulture);
 
     document.documentElement.setAttribute('lang', currentCulture);
 
@@ -101,11 +80,10 @@ export function updateCurrentCulture() {
         console.error('no date format set in user settings');
     }
 
-    if (dateTimeCulture) {
-        currentDateTimeCulture = normalizeLocaleName(dateTimeCulture);
-    } else {
-        currentDateTimeCulture = currentCulture;
-    }
+    currentDateTimeCulture = resolveDateTimeLocale(
+        dateTimeCulture,
+        currentCulture
+    );
     updateLocale(currentDateTimeCulture);
 
     ensureTranslations(currentCulture);
@@ -132,10 +110,6 @@ function ensureTranslation(translationInfo, culture) {
             translationInfo.dictionaries[culture] = dictionary;
         }
     );
-}
-
-export function normalizeLocaleName(culture) {
-    return culture.replace('_', '-').toLowerCase();
 }
 
 function getDictionary(module, locale) {
@@ -175,43 +149,14 @@ export function loadStrings(options) {
     return Promise.all(promises);
 }
 
-function loadTranslation(translations, lang) {
-    lang = normalizeLocaleName(lang);
-
-    let filtered = translations.filter(function (t) {
-        return normalizeLocaleName(t.lang) === lang;
-    });
-
-    if (!filtered.length) {
-        lang = lang.replace(/-.*/, '');
-
-        filtered = translations.filter(function (t) {
-            return normalizeLocaleName(t.lang) === lang;
-        });
-
-        if (!filtered.length) {
-            filtered = translations.filter(function (t) {
-                return normalizeLocaleName(t.lang) === FALLBACK_CULTURE;
-            });
-        }
+async function loadTranslation(translations, lang) {
+    try {
+        return await translations
+            .find((entry) => normalizeLocaleName(entry.lang) === lang)
+            ?.load();
+    } catch {
+        return {};
     }
-
-    return new Promise(function (resolve) {
-        if (!filtered.length) {
-            resolve();
-            return;
-        }
-
-        const url = filtered[0].path;
-
-        import(/* webpackChunkName: "[request]" */ `../../strings/${url}`)
-            .then((fileContent) => {
-                resolve(fileContent);
-            })
-            .catch(() => {
-                resolve({});
-            });
-    });
 }
 
 function translateKey(key) {

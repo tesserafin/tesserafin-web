@@ -9,7 +9,7 @@ import React, {
     useState
 } from 'react';
 
-import { FALLBACK_CULTURE } from 'lib/globalize';
+import { FALLBACK_CULTURE } from 'lib/globalize/resolveLocale';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import Events, { type Event } from 'utils/events';
 

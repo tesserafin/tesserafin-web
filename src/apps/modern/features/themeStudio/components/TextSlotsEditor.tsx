@@ -22,10 +22,10 @@ import { t } from '../words';
 
 const normalise = (locale: string) => locale.replace('_', '-').toLowerCase();
 
-/** Every supported locale, normalised the way the contract keys them. */
-const LOCALES = locales.map((entry) => ({
-    id: normalise(entry.lang),
-    path: entry.path
+/** The languages of the interface, normalised the way the contract keys them. */
+const LOCALES = locales.map(({ lang, load }) => ({
+    id: normalise(lang),
+    load
 }));
 
 const FALLBACK_LOCALE = 'en-us';
@@ -40,10 +40,7 @@ async function loadDictionary(locale: string): Promise<Dictionary> {
     const entry = LOCALES.find((candidate) => candidate.id === locale);
     if (!entry) return {};
     try {
-        const module = await import(
-            /* webpackChunkName: "[request]" */ `../../../../../strings/${entry.path}`
-        );
-        return (module.default ?? module) as Dictionary;
+        return (await entry.load()).default;
     } catch {
         return {};
     }

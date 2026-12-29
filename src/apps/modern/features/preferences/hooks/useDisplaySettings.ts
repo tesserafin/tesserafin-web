@@ -6,6 +6,7 @@ import { appHost } from 'components/apphost';
 import layoutManager from 'components/layoutManager';
 import { AppFeature } from 'constants/appFeature';
 import { useApi } from 'hooks/useApi';
+import locales from 'lib/globalize/locales';
 import { currentSettings, UserSettings } from 'scripts/settings/userSettings';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
@@ -115,7 +116,10 @@ async function loadDisplaySettings({
         episodeImagesInNextUp: Boolean(
             settings.useEpisodeImagesInNextUpAndResume()
         ),
-        language: settings.language() || 'auto',
+        // A language that is no longer offered reads as no choice.
+        language:
+            locales.find(({ lang }) => lang === settings.language())?.lang ??
+            'auto',
         layout: layoutManager.getSavedLayout() || 'auto',
         libraryPageSize: settings.libraryPageSize(),
         maxDaysForNextUp: settings.maxDaysForNextUp(),

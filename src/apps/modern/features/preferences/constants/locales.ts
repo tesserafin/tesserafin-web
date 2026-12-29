@@ -1,4 +1,5 @@
-export const LANGUAGE_OPTIONS = [
+/** The formats of dates. They do not depend on a translation, unlike the languages of the interface. */
+export const DATE_LOCALE_OPTIONS = [
     { value: 'af', label: 'Afrikaans' },
     { value: 'ar', label: 'العربية' },
     { value: 'be-BY', label: 'Беларуская' },
@@ -49,7 +50,6 @@ export const LANGUAGE_OPTIONS = [
     { value: 'nn', label: 'Norsk nynorsk' },
     { value: 'pa', label: 'ਪੰਜਾਬੀ' },
     { value: 'pl', label: 'Polski' },
-    { value: 'pr', label: 'Pirate' },
     { value: 'pt', label: 'Português' },
     { value: 'pt-BR', label: 'Português (Brasil)' },
     { value: 'pt-PT', label: 'Português (Portugal)' },
@@ -71,8 +71,3 @@ export const LANGUAGE_OPTIONS = [
     { value: 'zh-TW', label: '漢語 (繁体字)' },
     { value: 'zh-HK', label: '廣東話 (香港)' }
 ];
-
-// NOTE: Option `Euskara` (eu) does not exist in legacy date locale options.
-export const DATE_LOCALE_OPTIONS = LANGUAGE_OPTIONS.filter(
-    ({ value }) => value !== 'eu'
-);

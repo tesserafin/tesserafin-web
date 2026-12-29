@@ -7,13 +7,11 @@ import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import React from 'react';
 
-import {
-    DATE_LOCALE_OPTIONS,
-    LANGUAGE_OPTIONS
-} from 'apps/modern/features/preferences/constants/locales';
+import { DATE_LOCALE_OPTIONS } from 'apps/modern/features/preferences/constants/locales';
 import { appHost } from 'components/apphost';
 import { AppFeature } from 'constants/appFeature';
 import globalize from 'lib/globalize';
+import locales from 'lib/globalize/locales';
 import datetime from 'scripts/datetime';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
@@ -53,9 +51,9 @@ export function LocalizationPreferences({
                         <MenuItem value='auto'>
                             {globalize.translate('Auto')}
                         </MenuItem>
-                        {LANGUAGE_OPTIONS.map(({ value, label }) => (
-                            <MenuItem key={value} value={value}>
-                                {label}
+                        {locales.map(({ lang, name }) => (
+                            <MenuItem key={lang} value={lang}>
+                                {name}
                             </MenuItem>
                         ))}
                     </Select>
