@@ -11,17 +11,17 @@
     "schemaCount": 393,
     "source": "~/Repos/tesserafin-found-wt/openapi/openapi.json",
     "sourceRepository": "tesserafin/tesserafin",
-    "sourceCommit": "b981a82bff06f379b2f22a1d19f789f31fb0a151",
-    "sourceRef": "origin/feat/remove-plugins",
+    "sourceCommit": "8cdd0d1ed4b9881bb2a4836a530715ae54b438b1",
+    "sourceRef": "origin/master",
     "canonicalSpecSha256": "474c76db3c5747c7932d3495cfca423f9496ad86155f0f44b5364edee1dd788f",
     "specSha256": "75e0c0d75cbc6ab90be25bbc043c07d3b4a9fe32b2e6d39285ee873556fee78a",
     "transformVersion": 1,
     "generator": {
         "name": "typescript-axios",
-        "cliVersion": "2.44.1",
+        "cliVersion": "2.45.0",
         "generatorVersion": "7.11.0"
     },
     "generatedManifestSha256": "49182844aec326f82d45305b4a51a3eb643505440014244504f2bf6eac228741",
     "generatedFileCount": 456,
-    "generatedAt": "2026-12-29T15:09:20.086Z"
+    "generatedAt": "2026-12-29T15:37:15.364Z"
 }

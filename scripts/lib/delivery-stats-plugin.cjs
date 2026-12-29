@@ -10,17 +10,18 @@ const { dirname, join } = require('node:path');
 
 const unique = (values) => [...new Set(values)].sort();
 
-/** The scripts and style sheets of an HTML page, by the name of their file. */
+/** The scripts and style sheets of an HTML page, by the name of their file. Webpack drops the quotes it can. */
 function filesOfPage(html) {
     return [...html.matchAll(/<(script|link)\b[^>]*>/gi)]
         .filter(
             ([tag, name]) =>
                 name.toLowerCase() === 'script' ||
-                /\srel="stylesheet"/i.test(tag)
+                /\srel="?stylesheet\b/i.test(tag)
         )
-        .map(([tag]) => /\s(?:src|href)="([^"]+)"/i.exec(tag))
+        .map(([tag]) => /\s(?:src|href)=(?:"([^"]+)"|([^\s">]+))/i.exec(tag))
         .filter(Boolean)
-        .map(([, url]) =>
+        .map(([, quoted, bare]) => quoted ?? bare)
+        .map((url) =>
             decodeURIComponent(url.split('?')[0]).replace(/^\.?\//, '')
         );
 }
