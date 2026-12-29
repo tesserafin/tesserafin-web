@@ -383,6 +383,8 @@ export * from './update-library-options-dto';
 export * from './update-media-path-request-dto';
 export * from './update-playlist-dto';
 export * from './update-playlist-user-dto';
+export * from './update-report';
+export * from './update-state';
 export * from './update-user-item-data-dto';
 export * from './update-user-password';
 export * from './upload-subtitle-dto';

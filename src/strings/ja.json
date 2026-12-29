@@ -2077,5 +2077,11 @@
     "LabelProgressAndSpeed": "進行状況 / 速度",
     "LabelReasons": "理由",
     "LabelPlayerSizes": "プレーヤーのサイズ",
-    "LabelPlaybackQuality": "フレームの欠落 / 破損"
+    "LabelPlaybackQuality": "フレームの欠落 / 破損",
+    "ServerUpdateAvailable": "Tesserafin {0} が利用できます",
+    "ServerUpdateAvailableHelp": "サーバーを更新する前に、バックアップを作成してください。",
+    "ServerUpdateNotes": "変更点",
+    "HeaderServerUpdates": "更新",
+    "EnableUpdateCheck": "新しいバージョンが公開されたら知らせる",
+    "EnableUpdateCheckHelp": "サーバーは、管理者がダッシュボードを開いたときに、多くても 1 日 1 回だけ GitHub に問い合わせます。何もインストールしません。"
 }

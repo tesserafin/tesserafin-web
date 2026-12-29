@@ -2077,5 +2077,11 @@
     "SuggestedPackTheatre": "戏剧和演出",
     "SuggestedPackPodcasts": "播客",
     "SuggestedPackAudiobooks": "有声书",
-    "SuggestedPackAnime": "动漫"
+    "SuggestedPackAnime": "动漫",
+    "ServerUpdateAvailable": "Tesserafin {0} 已发布",
+    "ServerUpdateAvailableHelp": "更新服务器之前，请先创建备份。",
+    "ServerUpdateNotes": "更新内容",
+    "HeaderServerUpdates": "更新",
+    "EnableUpdateCheck": "有新版本发布时提醒",
+    "EnableUpdateCheckHelp": "管理员打开控制台时，服务器每天最多查询 GitHub 一次。它不会安装任何内容。"
 }

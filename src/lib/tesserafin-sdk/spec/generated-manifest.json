@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 466,
+    "fileCount": 468,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "9ea365fb42d20acf7adbe4d1c2bfd7c32b267120958e929faa65a73348bfdfe6"
+            "sha256": "75af25d69ea65e5dc1a5e8845b60f2be78c333f52db8e914a3138dc2cb237c4f"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -190,7 +190,7 @@
         },
         {
             "path": "api/system-api.ts",
-            "sha256": "e63a01976c84ca642744e071befbf4b40ca8dcda7e0d004ab72e1064981ef49e"
+            "sha256": "6f1c48c89c752c4fbf78a814fc037ffd9bf3c9128cb541d6d62012830cac851d"
         },
         {
             "path": "api/trailer-api.ts",
@@ -790,7 +790,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "4716b903db3a43883ab527b1aed76451af0389c78d616a87ad343a13393254ea"
+            "sha256": "2580eac9d5dc39f8c38ea0072e54095af811e0d7c75345020cf15a27764edffc"
         },
         {
             "path": "models/iso-type.ts",
@@ -1542,7 +1542,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "7c4da23870144c44b89accaa9beb7c5e44dccc66f671b44d75526779fdf89599"
+            "sha256": "b1ecffef5cc896ac7b2a7997f77b70ce7413f45d8f67f5036cb412d3a6bcb031"
         },
         {
             "path": "models/server-discovery-info.ts",
@@ -1638,7 +1638,7 @@
         },
         {
             "path": "models/system-info.ts",
-            "sha256": "b414148655ce855ad9817e32ecfe3da09de8a8fa0024c6c8fd34ab388ec183c0"
+            "sha256": "0cca505adec36321cef9c0d68085dbb2f9df38fb25c28fe451ed43074333465d"
         },
         {
             "path": "models/system-storage-dto.ts",
@@ -1783,6 +1783,14 @@
         {
             "path": "models/update-playlist-user-dto.ts",
             "sha256": "a3ee1efa6777aee0286d354d690fd36d27a18e0a291557865bbd7c58a0d56ec2"
+        },
+        {
+            "path": "models/update-report.ts",
+            "sha256": "04e9ee33cf5ed6a072998688fbeb6323037df4b60fef61d93ed2e35a122133ee"
+        },
+        {
+            "path": "models/update-state.ts",
+            "sha256": "089c398ad25a1eee15a6d26033bf7c66ce8f54d201922145bc180b549e74aede"
         },
         {
             "path": "models/update-user-item-data-dto.ts",

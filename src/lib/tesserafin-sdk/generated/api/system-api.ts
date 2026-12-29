@@ -50,6 +50,8 @@ import type { SortOrder } from '../models';
 import type { SystemInfo } from '../models';
 // @ts-ignore
 import type { SystemStorageDto } from '../models';
+// @ts-ignore
+import type { UpdateReport } from '../models';
 /**
  * SystemApi - axios parameter creator
  * @export
@@ -533,6 +535,39 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
         },
         /**
          * 
+         * @summary Tells whether a newer version of the server is published. The server asks GitHub once a day at most.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getUpdate: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/System/Update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Upload a document.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
@@ -957,6 +992,18 @@ export const SystemApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Tells whether a newer version of the server is published. The server asks GitHub once a day at most.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getUpdate(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateReport>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getUpdate(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SystemApi.getUpdate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Upload a document.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
@@ -1167,6 +1214,15 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
+         * @summary Tells whether a newer version of the server is published. The server asks GitHub once a day at most.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getUpdate(options?: RawAxiosRequestConfig): AxiosPromise<UpdateReport> {
+            return localVarFp.getUpdate(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Upload a document.
          * @param {SystemApiLogFileRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1351,6 +1407,15 @@ export interface SystemApiInterface {
      * @memberof SystemApiInterface
      */
     getSystemStorage(options?: RawAxiosRequestConfig): AxiosPromise<SystemStorageDto>;
+
+    /**
+     * 
+     * @summary Tells whether a newer version of the server is published. The server asks GitHub once a day at most.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SystemApiInterface
+     */
+    getUpdate(options?: RawAxiosRequestConfig): AxiosPromise<UpdateReport>;
 
     /**
      * 
@@ -1757,6 +1822,17 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      */
     public getSystemStorage(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).getSystemStorage(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Tells whether a newer version of the server is published. The server asks GitHub once a day at most.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SystemApi
+     */
+    public getUpdate(options?: RawAxiosRequestConfig) {
+        return SystemApiFp(this.configuration).getUpdate(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

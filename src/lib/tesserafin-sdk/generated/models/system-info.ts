@@ -54,13 +54,6 @@ export interface SystemInfo {
      */
     'HasPendingRestart'?: boolean;
     /**
-     * Gets or sets a value indicating whether this instance has update available.
-     * @type {boolean}
-     * @memberof SystemInfo
-     * @deprecated
-     */
-    'HasUpdateAvailable'?: boolean;
-    /**
      * Gets or sets the id.
      * @type {string}
      * @memberof SystemInfo

@@ -10,6 +10,7 @@ import AlertsLogWidget from '../components/widgets/AlertsLogWidget';
 import Stack from '@mui/material/Stack';
 import useShutdownServer from '../features/system/api/useShutdownServer';
 import useRestartServer from '../features/system/api/useRestartServer';
+import UpdateNotice from '../features/system/components/UpdateNotice';
 import ConfirmDialog from 'components/ConfirmDialog';
 import useLiveTasks from '../features/tasks/hooks/useLiveTasks';
 import RunningTasksWidget from '../components/widgets/RunningTasksWidget';
@@ -97,6 +98,7 @@ export const Component = () => {
                 confirmButtonColor='error'
             />
             <Box className='content-primary'>
+                <UpdateNotice />
                 <Grid container spacing={3}>
                     <Grid
                         size={{

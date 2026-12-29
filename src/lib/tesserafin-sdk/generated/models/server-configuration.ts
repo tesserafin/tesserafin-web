@@ -152,6 +152,12 @@ export interface ServerConfiguration {
      */
     'EnableSlowResponseWarning'?: boolean;
     /**
+     * Gets or sets a value indicating whether the server asks GitHub, once a day at most, whether a newer version is published.
+     * @type {boolean}
+     * @memberof ServerConfiguration
+     */
+    'EnableUpdateCheck'?: boolean;
+    /**
      * 
      * @type {number}
      * @memberof ServerConfiguration

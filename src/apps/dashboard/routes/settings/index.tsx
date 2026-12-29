@@ -6,6 +6,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useLocalizationOptions } from 'apps/dashboard/features/settings/api/useLocalizationOptions';
+import { QUERY_KEY as SERVER_UPDATE_QUERY_KEY } from 'apps/dashboard/features/system/api/useServerUpdate';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import {
@@ -25,6 +26,7 @@ import {
 import InputAdornment from '@mui/material/InputAdornment';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
 import Checkbox from '@mui/material/Checkbox';
 import Button from 'ui/components/Button/Button';
 import Link from '@mui/material/Link';
@@ -48,6 +50,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     config.UICulture = formData.get('UICulture')?.toString();
     config.CachePath = formData.get('CachePath')?.toString();
     config.MetadataPath = formData.get('MetadataPath')?.toString();
+    config.EnableUpdateCheck =
+        formData.get('EnableUpdateCheck')?.toString() === 'on';
     config.QuickConnectAvailable =
         formData.get('QuickConnectAvailable')?.toString() === 'on';
     config.PasskeysEnabled =
@@ -83,6 +87,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     });
     void queryClient.invalidateQueries({
         queryKey: [SYSTEM_INFO_QUERY_KEY]
+    });
+    void queryClient.invalidateQueries({
+        queryKey: [SERVER_UPDATE_QUERY_KEY]
     });
 
     return {
@@ -310,6 +317,31 @@ export const Component = () => {
                                     }
                                 }}
                             />
+
+                            <Typography variant='h2'>
+                                {globalize.translate('HeaderServerUpdates')}
+                            </Typography>
+
+                            <FormControl>
+                                <FormControlLabel
+                                    control={
+                                        <Checkbox
+                                            name='EnableUpdateCheck'
+                                            defaultChecked={
+                                                config.EnableUpdateCheck
+                                            }
+                                        />
+                                    }
+                                    label={globalize.translate(
+                                        'EnableUpdateCheck'
+                                    )}
+                                />
+                                <FormHelperText>
+                                    {globalize.translate(
+                                        'EnableUpdateCheckHelp'
+                                    )}
+                                </FormHelperText>
+                            </FormControl>
 
                             <Typography variant='h2'>
                                 {globalize.translate('QuickConnect')}

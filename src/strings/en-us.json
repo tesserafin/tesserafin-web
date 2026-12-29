@@ -2077,5 +2077,11 @@
     "SuggestedPackTheatre": "Theatre and performances",
     "SuggestedPackPodcasts": "Podcasts",
     "SuggestedPackAudiobooks": "Audiobooks",
-    "SuggestedPackAnime": "Anime"
+    "SuggestedPackAnime": "Anime",
+    "ServerUpdateAvailable": "Tesserafin {0} is available",
+    "ServerUpdateAvailableHelp": "Make a backup before you update the server.",
+    "ServerUpdateNotes": "What changes",
+    "HeaderServerUpdates": "Updates",
+    "EnableUpdateCheck": "Say when a newer version is published",
+    "EnableUpdateCheckHelp": "The server asks GitHub once a day at most, when an administrator opens the dashboard. It installs nothing."
 }

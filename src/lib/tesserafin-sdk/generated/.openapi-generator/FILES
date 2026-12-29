@@ -445,6 +445,8 @@ models/update-library-options-dto.ts
 models/update-media-path-request-dto.ts
 models/update-playlist-dto.ts
 models/update-playlist-user-dto.ts
+models/update-report.ts
+models/update-state.ts
 models/update-user-item-data-dto.ts
 models/update-user-password.ts
 models/upload-subtitle-dto.ts
