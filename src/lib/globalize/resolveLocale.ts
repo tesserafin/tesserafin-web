@@ -3,7 +3,7 @@ import locales from './locales';
 export const FALLBACK_CULTURE = 'en-us';
 
 export const normalizeLocaleName = (culture: string) =>
-    culture.replace('_', '-').toLowerCase();
+    culture.replaceAll('_', '-').toLowerCase();
 
 export const languageOf = (locale: string) => locale.split('-')[0];
 

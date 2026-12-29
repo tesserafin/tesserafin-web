@@ -28,7 +28,7 @@ describe('the language of the interface', () => {
         expect(resolveLocale(undefined)).toBe(locale);
     });
 
-    it.each(['he', 'xx', 'zh-TW', 'zh-Hant-HK'])(
+    it.each(['he', 'xx', 'zh-TW', 'zh_Hant_TW'])(
         'is English in a browser in %s, which is not offered',
         (language) => {
             browse(language);
