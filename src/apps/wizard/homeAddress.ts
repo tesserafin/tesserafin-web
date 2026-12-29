@@ -1,7 +1,11 @@
 /** What only the machine itself reaches: its own name for itself, and the networks that Docker makes. */
-const HIDDEN = /^(localhost|127\.|\[::1\]|172\.(1[6-9]|2\d|3[01])\.)/;
+const HIDDEN =
+    /^(localhost|127(\.\d+){3}|\[::1\]|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/;
 
-const isHidden = (address: string) => HIDDEN.test(new URL(address).hostname);
+const isReachable = (address: string) => {
+    const url = URL.parse(address);
+    return !!url?.host && !HIDDEN.test(url.hostname);
+};
 
 /**
  * The address that the other devices of the home can open.
@@ -12,4 +16,4 @@ const isHidden = (address: string) => HIDDEN.test(new URL(address).hostname);
  * @returns Nothing when it is not certain: a wrong address costs more than a missing one.
  */
 export const homeAddress = (opened: string, own?: string | null) =>
-    [opened, own].find((address) => address && !isHidden(address));
+    [opened, own].find((address) => address && isReachable(address));
