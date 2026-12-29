@@ -18,6 +18,7 @@ describe('homeAddress', () => {
 
     it.each([
         'http://localhost:8096',
+        'http://tesserafin.localhost:8096',
         'http://127.0.0.1:8096',
         'http://[::1]:8096'
     ])('is the one of the server when this browser uses %s', (opened) => {
