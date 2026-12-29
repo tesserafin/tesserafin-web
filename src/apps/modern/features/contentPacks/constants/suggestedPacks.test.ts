@@ -1,11 +1,22 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { SUGGESTED_CONTENT_PACK_NAMES } from './suggestedPacks';
+import english from '../../../../../strings/en-us.json';
 
-describe('SUGGESTED_CONTENT_PACK_NAMES', () => {
+import { suggestedContentPackNames } from './suggestedPacks';
+
+vi.mock('lib/globalize', () => ({
+    default: { translate: (key: keyof typeof english) => english[key] }
+}));
+
+describe('suggestedContentPackNames', () => {
+    let names: string[];
+    beforeAll(() => {
+        names = suggestedContentPackNames();
+    });
+
     it('is the contract §3.7 suggestion list', () => {
-        expect(SUGGESTED_CONTENT_PACK_NAMES).toEqual([
+        expect(names).toEqual([
             'Movies and series',
             'Music',
             'Photos and home video',
@@ -19,7 +30,7 @@ describe('SUGGESTED_CONTENT_PACK_NAMES', () => {
     });
 
     it('is data — plain strings, no identity a code path could key on', () => {
-        for (const name of SUGGESTED_CONTENT_PACK_NAMES) {
+        for (const name of names) {
             expect(typeof name).toBe('string');
         }
     });
@@ -43,7 +54,7 @@ describe('SUGGESTED_CONTENT_PACK_NAMES', () => {
         });
 
         const importers = files.filter((file) =>
-            /SUGGESTED_CONTENT_PACK_NAMES|constants\/suggestedPacks/.test(
+            /suggestedContentPackNames|constants\/suggestedPacks/.test(
                 readFileSync(file, 'utf8')
             )
         );

@@ -231,7 +231,7 @@ export const Component = () => {
                                             )}
                                         </span>
                                         <Link
-                                            href='https://jellyfin.org/docs/general/contributing/#translating'
+                                            href='https://github.com/tesserafin/tesserafin-web'
                                             target='_blank'
                                         >
                                             {globalize.translate(

@@ -10,16 +10,35 @@ afterEach(() => {
 });
 
 describe('the language of the interface', () => {
-    it.each(['en-US', 'en-GB', 'en', 'fr-FR', 'he', 'es-AR', 'xx'])(
-        'is English in a browser in %s, for as long as only English is complete',
+    it.each([
+        ['en-US', 'en-us'],
+        ['en-GB', 'en-us'],
+        ['en', 'en-us'],
+        ['fr', 'fr'],
+        ['fr-FR', 'fr'],
+        ['fr-CA', 'fr']
+    ])('in a browser in %s is %s', (language, locale) => {
+        browse(language);
+        expect(resolveLocale(undefined)).toBe(locale);
+    });
+
+    it.each(['he', 'xx'])(
+        'is English in a browser in %s, which is not offered',
         (language) => {
             browse(language);
             expect(resolveLocale(undefined)).toBe('en-us');
         }
     );
 
-    it.each(['fr', 'en-GB', 'es_419'])(
-        'is English after the choice of %s, which is no longer offered',
+    it('is the one the user chose, whatever the browser', () => {
+        browse('fr-FR');
+        expect(resolveLocale('en-US')).toBe('en-us');
+        browse('en-US');
+        expect(resolveLocale('fr')).toBe('fr');
+    });
+
+    it.each(['he', 'en-GB', 'xx'])(
+        'is English after the choice of %s, which is not offered',
         (choice) => {
             expect(resolveLocale(choice)).toBe('en-us');
         }

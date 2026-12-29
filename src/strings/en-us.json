@@ -2068,5 +2068,14 @@
     "OtherDevicesCode": "QR code of {0}",
     "MediaQueued": "Added to the queue.",
     "MessageFileTypeNotSupported": "This type of file is not supported.",
-    "MediaInfoFormat": "Format"
+    "MediaInfoFormat": "Format",
+    "SuggestedPackMoviesAndSeries": "Movies and series",
+    "SuggestedPackMusic": "Music",
+    "SuggestedPackPhotos": "Photos and home video",
+    "SuggestedPackSport": "Sport",
+    "SuggestedPackConcerts": "Concerts",
+    "SuggestedPackTheatre": "Theatre and performances",
+    "SuggestedPackPodcasts": "Podcasts",
+    "SuggestedPackAudiobooks": "Audiobooks",
+    "SuggestedPackAnime": "Anime"
 }

@@ -10,6 +10,12 @@ const locales = [
             import(
                 /* webpackChunkName: "en-us-json" */ '../../strings/en-us.json'
             )
+    },
+    {
+        lang: 'fr',
+        name: 'Français',
+        load: () =>
+            import(/* webpackChunkName: "fr-json" */ '../../strings/fr.json')
     }
 ];
 

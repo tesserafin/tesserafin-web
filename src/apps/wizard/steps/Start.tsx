@@ -2,9 +2,11 @@ import TextField from '@mui/material/TextField';
 import React, { useState } from 'react';
 
 import globalize from 'lib/globalize';
+import { normalizeLocaleName } from 'lib/globalize/resolveLocale';
 import { getLocalizationApi, getSystemApi } from 'lib/tesserafin-sdk';
 import type { CountryInfo } from 'lib/tesserafin-sdk/generated/models/country-info';
 import type { CultureDto } from 'lib/tesserafin-sdk/generated/models/culture-dto';
+import type { LocalizationOption } from 'lib/tesserafin-sdk/generated/models/localization-option';
 import type { StartupConfigurationDto } from 'lib/tesserafin-sdk/generated/models/startup-configuration-dto';
 
 import { getStartupApi, useAnswer, wizardApi } from '../api';
@@ -17,6 +19,13 @@ import {
 
 const codes = (all: (string | null | undefined)[]) =>
     all.filter((code): code is string => !!code);
+
+/** The language that the server writes its tasks and its activity in: the one of this page, if it has it. */
+const serverLanguage = (offered: LocalizationOption[]) =>
+    offered.find(
+        ({ Value }) =>
+            normalizeLocaleName(Value ?? '') === globalize.getCurrentLocale()
+    )?.Value;
 
 /**
  * The language and the country of the descriptions, which nobody is asked for. A country that cannot
@@ -58,15 +67,18 @@ const Start = () => {
         const api = wizardApi();
         const startup = getStartupApi(api);
         const localization = getLocalizationApi(api);
-        const [{ data: config }, cultures, countries] = await Promise.all([
-            startup.getStartupConfiguration(),
-            localization.getCultures(),
-            localization.getCountries()
-        ]);
+        const [{ data: config }, cultures, countries, offered] =
+            await Promise.all([
+                startup.getStartupConfiguration(),
+                localization.getCultures(),
+                localization.getCountries(),
+                localization.getLocalizationOptions()
+            ]);
         await startup.updateInitialConfiguration({
             startupConfigurationDto: {
                 ...config,
                 ...metadataLocale(config, cultures.data, countries.data),
+                UICulture: serverLanguage(offered.data) ?? config.UICulture,
                 ServerName: name
             }
         });

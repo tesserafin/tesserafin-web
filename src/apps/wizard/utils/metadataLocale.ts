@@ -2,8 +2,8 @@
  * Derives the metadata language a first run should start with, instead of asking for it
  * (#139 gate 7, #129 "wizard only for unavoidable initial decisions").
  *
- * Tesserafin launches English-only, so the *display* language is not a first-run decision at all and
- * no control offers it. Metadata language is a different question — it is about the catalogue, not
+ * The *display* language follows the browser (`resolveLocale`), so it is not a first-run decision at
+ * all and no control offers it. Metadata language is a different question — it is about the catalogue, not
  * the interface — but it is still not an unavoidable one: the browser already carries the
  * household's locale, ordinary Display preferences can change it afterwards, and a per-library
  * override exists for the cases that matter. So it is derived here and asked nowhere.

@@ -10,7 +10,7 @@ import {
     fetchContentPacks
 } from 'apps/modern/features/contentPacks/adapters/contentPacksApi';
 import { saveBrowsingPreference } from 'apps/modern/features/contentPacks/adapters/saveBrowsingPreference';
-import { SUGGESTED_CONTENT_PACK_NAMES } from 'apps/modern/features/contentPacks/constants/suggestedPacks';
+import { suggestedContentPackNames } from 'apps/modern/features/contentPacks/constants/suggestedPacks';
 import globalize from 'lib/globalize';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
 import Button from 'ui/components/Button/Button';
@@ -63,7 +63,7 @@ const ARRANGEMENTS = [
 const Packs = () => {
     const arrangementTitle = useId();
     const [rows, setRows] = useState<PackRow[]>(() =>
-        SUGGESTED_CONTENT_PACK_NAMES.map((name) => ({
+        suggestedContentPackNames().map((name) => ({
             key: name,
             name,
             selected: false,
