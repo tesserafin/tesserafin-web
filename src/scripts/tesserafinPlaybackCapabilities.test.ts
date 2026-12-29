@@ -13,7 +13,7 @@ import {
 } from './tesserafinPlaybackCapabilities';
 
 /** A `canPlayType` stand-in that reports "probably" for any MIME/codec string containing one of
- * `supported`, matching `browserDeviceProfile.js`'s own `.replace(/no/, '')` truthiness check
+ * `supported`, as the `.replace(/no/, '')` truthiness check has it
  * (`'probably'`/`'maybe'` are both truthy, `''` is falsy). */
 function probe(supported: string[]): MediaTypeProbe {
     return {
@@ -180,7 +180,7 @@ describe('buildDecodeCapabilities()', () => {
         expect(decode.VideoCodecs?.map((c) => c.Codec)).not.toContain('hevc');
     });
 
-    it('only declares EAC3 alongside AC3, matching browserDeviceProfile.js nesting', () => {
+    it('only declares EAC3 alongside AC3', () => {
         const decode = buildDecodeCapabilities({
             browser: {},
             // EAC3 probe hits, AC3 probe does not - legacy never checks EAC3 unless AC3 is true.
@@ -447,7 +447,7 @@ describe('buildDecodeCapabilities()', () => {
             ).not.toContain('pgssub');
         });
 
-        it('uses External delivery for every declared subtitle format (matches browserDeviceProfile.js)', () => {
+        it('uses External delivery for every declared subtitle format', () => {
             const decode = buildDecodeCapabilities({
                 ...chromeDesktop().inputs,
                 supportsCanvas2D: true,
@@ -491,9 +491,7 @@ describe('buildOutputProfiles()', () => {
         const { inputs } = chromeDesktop();
         const profiles = buildOutputProfiles(inputs);
 
-        // The Streaming-context HTTP audio transcode target list is exactly aac/mp3/opus/wav
-        // (browserDeviceProfile.js's TranscodingProfiles) - flac is never a transcode *target*
-        // even though it's a decode capability, so it must not appear here.
+        // Exactly aac/mp3/opus/wav: flac can be played, and is never what the server converts to.
         const httpAudioContainers = profiles
             .filter((p) => p.Type === 'Audio' && p.Protocol === 'Http')
             .map((p) => p.Container)

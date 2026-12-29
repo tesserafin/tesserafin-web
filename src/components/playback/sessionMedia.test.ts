@@ -780,6 +780,7 @@ describe('planSessionMedia', () => {
                 ...params(api),
                 startPositionTicks: 70_000_000,
                 maxBitrate: 1_500_000,
+                maxAudioChannels: 2,
                 preferredAudioStreamIndex: 2,
                 allowVideoStreamCopy: false
             },
@@ -812,6 +813,7 @@ describe('planSessionMedia', () => {
         // What the change asked for went to the server as constraints, not into the url.
         const post = calls.find((c) => c.method === 'POST');
         expect(post?.data?.Constraints).toMatchObject({
+            MaxAudioChannels: 2,
             MaxBitrate: 1_500_000,
             PreferredAudioStreamIndex: 2,
             AllowVideoStreamCopy: false

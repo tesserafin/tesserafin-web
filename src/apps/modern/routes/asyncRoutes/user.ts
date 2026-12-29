@@ -40,6 +40,11 @@ export const ASYNC_USER_ROUTES: AsyncRoute[] = [
         page: 'user/display',
         type: AppType.Modern
     },
+    {
+        path: 'mypreferencesplayback',
+        page: 'user/playback',
+        type: AppType.Modern
+    },
     { path: 'appearance', page: 'user/appearance', type: AppType.Modern },
     // Linked from the page above rather than from the navigation: it is a tool for authors.
     {

@@ -27,7 +27,6 @@ import { appHost } from '../apphost';
 import alert from '../alert';
 import confirm from '../confirm/confirm';
 import toast from '../toast/toast';
-import { includesAny } from '../../utils/container.ts';
 import { getItems } from '../../utils/serverApi/getItems.ts';
 import { getItemBackdropImageUrl } from '../../utils/serverApi/backdropImage';
 
@@ -310,42 +309,6 @@ function getIntros(firstItem, apiClient, options) {
             });
         }
     );
-}
-
-function getAudioMaxValues(deviceProfile) {
-    // TODO - this could vary per codec and should be done on the server using the entire profile
-    let maxAudioSampleRate = null;
-    let maxAudioBitDepth = null;
-    let maxAudioBitrate = null;
-
-    deviceProfile.CodecProfiles.forEach((codecProfile) => {
-        if (codecProfile.Type === 'Audio') {
-            (codecProfile.Conditions || []).forEach((condition) => {
-                if (
-                    condition.Condition === 'LessThanEqual' &&
-                    condition.Property === 'AudioBitDepth'
-                ) {
-                    maxAudioBitDepth = condition.Value;
-                } else if (
-                    condition.Condition === 'LessThanEqual' &&
-                    condition.Property === 'AudioSampleRate'
-                ) {
-                    maxAudioSampleRate = condition.Value;
-                } else if (
-                    condition.Condition === 'LessThanEqual' &&
-                    condition.Property === 'AudioBitrate'
-                ) {
-                    maxAudioBitrate = condition.Value;
-                }
-            });
-        }
-    });
-
-    return {
-        maxAudioSampleRate: maxAudioSampleRate,
-        maxAudioBitDepth: maxAudioBitDepth,
-        maxAudioBitrate: maxAudioBitrate
-    };
 }
 
 /**
@@ -1185,42 +1148,6 @@ export class PlaybackManager {
             return getPlayerData(player).audioStreamIndex;
         };
 
-        function isAudioStreamSupported(mediaSource, index, deviceProfile) {
-            let mediaStream;
-            const mediaStreams = mediaSource.MediaStreams;
-
-            for (let i = 0, length = mediaStreams.length; i < length; i++) {
-                if (
-                    mediaStreams[i].Type === 'Audio' &&
-                    mediaStreams[i].Index === index
-                ) {
-                    mediaStream = mediaStreams[i];
-                    break;
-                }
-            }
-
-            if (!mediaStream) {
-                return false;
-            }
-
-            const container = mediaSource.Container.toLowerCase();
-            const codec = (mediaStream.Codec || '').toLowerCase();
-
-            if (!codec) {
-                return false;
-            }
-
-            const profiles = deviceProfile.DirectPlayProfiles || [];
-
-            return profiles.some(function (p) {
-                return (
-                    p.Type === 'Video' &&
-                    includesAny((p.Container || '').toLowerCase(), container) &&
-                    includesAny((p.AudioCodec || '').toLowerCase(), codec)
-                );
-            });
-        }
-
         this.setAudioStreamIndex = function (index, player) {
             player = player || self._currentPlayer;
             if (player && !enableLocalPlaylistManagement(player)) {
@@ -1229,34 +1156,15 @@ export class PlaybackManager {
 
             if (
                 self.playMethod(player) === 'Transcode' ||
-                !player.canSetAudioStreamIndex()
+                !player.canSetAudioStreamIndex(index)
             ) {
                 changeStream(player, getCurrentTicks(player), {
                     AudioStreamIndex: index
                 });
-                getPlayerData(player).audioStreamIndex = index;
             } else {
-                // See if the player supports the track without transcoding
-                player
-                    .getDeviceProfile(self.currentItem(player))
-                    .then(function (profile) {
-                        if (
-                            isAudioStreamSupported(
-                                self.currentMediaSource(player),
-                                index,
-                                profile
-                            )
-                        ) {
-                            player.setAudioStreamIndex(index);
-                            getPlayerData(player).audioStreamIndex = index;
-                        } else {
-                            changeStream(player, getCurrentTicks(player), {
-                                AudioStreamIndex: index
-                            });
-                            getPlayerData(player).audioStreamIndex = index;
-                        }
-                    });
+                player.setAudioStreamIndex(index);
             }
+            getPlayerData(player).audioStreamIndex = index;
         };
 
         function getSavedMaxStreamingBitrate(apiClient, mediaType) {
@@ -2815,8 +2723,6 @@ export class PlaybackManager {
         function sendPlaybackListToPlayer(
             player,
             items,
-            deviceProfile,
-            apiClient,
             mediaSourceId,
             options
         ) {
@@ -2911,6 +2817,7 @@ export class PlaybackManager {
                         playbackAttemptId: playOptions.playbackAttemptId,
                         startPositionTicks: playOptions.startPositionTicks || 0,
                         maxBitrate,
+                        maxAudioChannels: userSettings.allowedAudioChannels(),
                         preferredAudioStreamIndex: options.audioStreamIndex,
                         preferredSubtitleStreamIndex:
                             options.subtitleStreamIndex,
@@ -3376,13 +3283,11 @@ export class PlaybackManager {
 
             return Promise.all([
                 promise,
-                player.getDeviceProfile(item),
                 apiClient.getCurrentUser(),
                 getMediaStreams
             ]).then(function (responses) {
-                const deviceProfile = responses[1];
-                const user = responses[2];
-                const mediaStreams = responses[3];
+                const user = responses[1];
+                const mediaStreams = responses[2];
 
                 const audioStreamIndex = playOptions.audioStreamIndex;
                 const subtitleStreamIndex = playOptions.subtitleStreamIndex;
@@ -3406,8 +3311,6 @@ export class PlaybackManager {
                     return sendPlaybackListToPlayer(
                         player,
                         playOptions.items,
-                        deviceProfile,
-                        apiClient,
                         mediaSourceId,
                         options
                     );

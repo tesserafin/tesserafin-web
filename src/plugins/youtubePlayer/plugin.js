@@ -259,9 +259,6 @@ class YoutubePlayer {
     canPlayUrl(url) {
         return url.toLowerCase().indexOf('youtube.com') !== -1;
     }
-    getDeviceProfile() {
-        return Promise.resolve({});
-    }
     currentSrc() {
         return this._currentSrc;
     }

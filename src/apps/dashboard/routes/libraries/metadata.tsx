@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useCountries } from 'apps/dashboard/features/libraries/api/useCountries';
-import { useCultures } from 'apps/dashboard/features/libraries/api/useCultures';
+import { useCultures } from 'hooks/useCultures';
 import { getImageResolutionOptions } from 'apps/dashboard/features/libraries/utils/metadataOptions';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';

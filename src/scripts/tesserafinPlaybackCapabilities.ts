@@ -1,84 +1,20 @@
 /**
- * Native builder for the server's v2 `ClientCapabilities`/`PlaybackConstraints` request shapes
- * (`Reefin.Playback.Decision`, PR91/PR92/PR112b — see `docs/pr116-client-migration-design.md`
- * PR116a in the `reefin` repo). Parallel to `./browserDeviceProfile.js`, which builds the legacy
- * DLNA `DeviceProfile` this module deliberately does NOT build from or reverse-map out of — every
- * capability below comes straight from the same underlying browser probes (`canPlayType`, user
- * agent sniffing, `MediaSource`, `<canvas>` 2D context) that `browserDeviceProfile.js` itself
- * queries, not from inspecting an already-built `DeviceProfile`.
+ * What this browser can play, for `POST /Playback/Sessions`: every capability comes from asking the
+ * browser (`canPlayType`, `MediaSource`, a canvas) and from the family it belongs to.
  *
- * NAME COLLISION TRAP (design doc §1.4): the generated SDK (`lib/tesserafin-sdk`) exports TWO
- * unrelated types that both informally mean "client capabilities":
- *   - `ClientCapabilitiesDto` (`client-capabilities-dto.ts`) — session capabilities (playable
- *     media types, supported remote-control commands, a raw `DeviceProfile`). NOT this module.
- *   - `PlaybackDecisionClientCapabilities` (`playback-decision-client-capabilities.ts`) — the PR91
- *     playback-decision domain type (`Decode`/`OutputProfiles`). This is the one this module
- *     builds. Every import below is aliased with a `PlaybackDecision`-prefixed generated name
- *     precisely so a reader (or a future edit) can't casually reach for the wrong one - importing
- *     `ClientCapabilitiesDto` here would compile (different shape, no structural overlap) but
- *     produce a silently invalid payload, exactly the failure mode the design doc warns about.
+ * Two types of the SDK sound the same. `PlaybackDecisionClientCapabilities` (`Decode` and
+ * `OutputProfiles`) is the one built here. `ClientCapabilitiesDto` is about a session: its remote
+ * control commands and its media types.
  *
- * Deliberate duplication, not extraction (design doc §3 PR116a explicitly allows either "the time
- * of coexistence"): `browserDeviceProfile.js` does not export its detection primitives
- * (`canPlayH264`/`canPlayHevc`/`canPlayAv1`/`canPlayHls`/`supportsAc3`/`supportsEac3`/
- * `canPlayDts`/`canPlayAudioFormat`/`testCanPlayMkv`/etc. are all module-private). Rather than
- * changing that file's exports as a side effect of an unrelated, additive, dormant PR, this module
- * re-implements the same probes against the same `canPlayType()` strings, parameterized so they're
- * unit-testable without a real DOM/browser. If PR116b+ needs closer coupling later, extracting a
- * shared primitives module becomes a deliberate refactor of its own, not a drive-by here.
- *
- * Scope of this first pass (design doc §3 PR116a: "sous-ensemble strict acceptable au premier jet,
- * sur-ensemble à justifier" - a strict subset of what `browserDeviceProfile.js` declares is fine,
- * declaring anything extra needs justification). What's intentionally NOT ported, so this module
- * never claims a capability the legacy builder wouldn't declare under default settings:
- *   - Settings-gated extras that default off (`enableTrueHd`, `alwaysRemuxFlac`, `alwaysRemuxMp3`,
- *     PGS subtitle rendering) are simply omitted rather than wired to `appSettings`/`userSettings`
- *     (a storage dependency this pure module intentionally has none of). `canPlayDts` IS included
- *     because, unlike TrueHD, the legacy code falls back to the real browser probe whenever neither
- *     the setting nor an explicit option is set - i.e. that's the default-path behavior already.
- *   - Per-codec HDR/Dolby Vision profile/level/bit-depth detail (`browserDeviceProfile.js`'s
- *     `CodecProfiles` `Conditions` machinery, ~600 lines) is not ported; codec entries below leave
- *     `MaxLevel`/`MaxBitDepth`/`MaxResolution`/`MaxBitrate` unset, which the generated model docs
- *     each define as "unbounded/unknown" - a safe omission, never a false claim.
- *
- * REQUIRED ON THE WIRE vs UNEXPRESSED RESTRICTION - two different claims, deliberately not blurred.
- * `Profiles` and `VideoRangeTypes` were previously listed alongside the nullable fields above as
- * safely "unset". That was wrong, and it is the reason every real `POST /Playback/Sessions` was
- * rejected `400` ("The Profiles field is required.", "The VideoRangeTypes field is required."):
- *   (a) STRUCTURAL REQUIREMENT - the server's `VideoCodecCapability` (`Reefin.Playback.Decision`) is
- *       a positional record whose `Profiles`/`VideoRangeTypes` are NON-NULLABLE
- *       `IReadOnlyList<string>`, unlike `MaxLevel`/`MaxBitDepth`/`MaxResolution`/`MaxBitrate` which
- *       are nullable and genuinely omittable. ASP.NET model binding therefore requires both members
- *       to be PRESENT on every serialized entry. This is a fact about the wire format alone; it says
- *       nothing about what the values mean. The generated TS model marks both `?`-optional, so
- *       omitting them type-checks cleanly - the compiler cannot catch this, only the server can.
- *   (b) VALUE SEMANTICS - being obliged to send a field is not the same as knowing a restriction.
- *       Since this module ports none of the `Conditions` machinery, it has detected no restriction
- *       to express, and each value below says exactly that and no more:
- *         - `Profiles` - SUPERSEDED by issue #29's `Profiles` half, see `./videoCodecProfiles.ts`.
- *           It is no longer a hardcoded `[]`: each entry now names the profiles the browser's own
- *           `canPlayType` answered `'probably'` to, for a closed table of exact `codecs=` strings
- *           whose spellings are the ones the legacy DLNA path already proved the server matches.
- *           The old reasoning still holds for everything the probes cannot settle - `'maybe'` and
- *           `''` yield nothing, an untabled codec yields nothing, and the resulting `[]` still
- *           means "no profile restriction is expressed", never "no profile supported".
- *         - `VideoRangeTypes: ['SDR']` - the conservative floor, and precisely the server's own
- *           legacy-adapter fallback when a client expresses nothing
- *           (`Reefin.Playback.Dlna/ClientCapabilitiesMapper.cs`: `videoRangeTypes = ["SDR"]`;
- *           `PlaybackEngine.cs` treats anything without `"HDR10"` as SDR). Claiming HDR10/HLG/Dolby
- *           Vision here without real detection would be a false capability, not a safe default.
- *       An empty collection is a value the server can read; an absent member is a request it
- *       rejects. Emitting `[]` is not "leaving it unknown" - it is stating the unexpressed
- *       restriction in the one form the contract accepts.
- *   - Container aliasing/remux quirks (`ts` for mp3, `webm`/`m4a`/`m4b` duplicate entries) and the
- *     `Static` (offline sync) transcoding context are not ported; only the `Streaming`-context
- *     equivalents relevant to live playback are represented.
- *   - Per-output bitrate/channel limits (`MaxVideoBitrate`/`MaxAudioBitrate`/`MaxAudioChannels` on
- *     `PlaybackOutputProfile`) are left unset - `browserDeviceProfile.js` doesn't set meaningful
- *     per-profile limits here either (its analogous numbers live in DLNA `Conditions`, which have no
- *     clean 1:1 mapping onto the flatter domain shape).
- *
- * No network call. No wiring into `playbackmanager.js`. Dormant until a later PR116 slice calls it.
+ * What cannot be known is not claimed:
+ *   - `MaxLevel`, `MaxBitDepth`, `MaxResolution` and `MaxBitrate` stay out of a codec: no limit is
+ *     known, which is how the server reads it.
+ *   - `Profiles` and `VideoRangeTypes` are required by the server, though the generated type says
+ *     optional: a request without them is answered 400. `Profiles` holds what the browser answered
+ *     `probably` to (`./videoCodecProfiles.ts`); an empty list means that no restriction is known.
+ *     `VideoRangeTypes` is `SDR`: HDR would need a real detection.
+ *   - An output profile has no bitrate and no number of channels: what a request limits goes in its
+ *     constraints.
  */
 
 import { detectBrowser } from './browser';
@@ -112,8 +48,7 @@ export interface BrowserSignals {
     safari?: boolean;
     firefox?: boolean;
     edgeChromium?: boolean;
-    /** Legacy (non-Chromium) Edge. Read only by `videoCodecProfiles.ts`'s High-10 veto, which
-     * ports `browserDeviceProfile.js:1158`'s `!browser.edge` guard verbatim. */
+    /** Edge before Chromium. Only `videoCodecProfiles.ts` reads it, to refuse High 10. */
     edge?: boolean;
     opera?: boolean;
     osx?: boolean;
@@ -184,7 +119,7 @@ function resolveInputs(inputs: PlaybackCapabilityInputs): ResolvedInputs {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Detection primitives - duplicated from `browserDeviceProfile.js`, see file-level doc comment.
+// What the browser answers.
 // ---------------------------------------------------------------------------------------------
 
 function playable(probe: MediaTypeProbe, type: string): boolean {
@@ -280,11 +215,8 @@ function canPlayDts(videoProbe: MediaTypeProbe): boolean {
     );
 }
 
-/** `format` is a normalized codec/container name (`'aac'`, `'opus'`, ...), tested the same way
- * `browserDeviceProfile.js#canPlayAudioFormat` does: `audio/<format>` via an `<audio>` element,
- * with the same two hand-carved exceptions (`alac` on Apple platforms, `webma` as `audio/webm`).
- * `mp2` is deliberately excluded - the legacy function hardcodes `return false` for it ("For now"),
- * so there is no real probe to duplicate. */
+/** `format` is a codec or a container (`'aac'`, `'opus'`, ...), asked for as `audio/<format>`, with
+ * two exceptions: `alac` on what Apple makes, and `webma` as `audio/webm`. No browser plays `mp2`. */
 function canPlayAudioFormat(
     audioProbe: MediaTypeProbe,
     format: string,
@@ -396,7 +328,7 @@ function detectCodecFlags(resolved: ResolvedInputs): CodecFlags {
         hasVp8: canPlayVp8(videoProbe),
         hasVp9: canPlayVp9(videoProbe),
         hasAc3,
-        // Mirrors browserDeviceProfile.js: EAC3 is only ever declared alongside AC3.
+        // EAC3 is only ever declared alongside AC3.
         hasEac3: hasAc3 && supportsEac3(videoProbe, browser),
         hasDts: canPlayDts(videoProbe),
         hasAac: canPlayAudioFormat(audioProbe, 'aac', browser),
@@ -470,9 +402,7 @@ function buildMp4VideoCodecs(
 }
 
 /** Video-container direct-play entries (webm/mp4,m4v/mkv/mov). `videoAudioCodecs` reuses the same
- * flat audio-codec capability set computed by `buildAudioCodecList` rather than
- * browserDeviceProfile.js's separate in-video-element audio probes (a deliberate simplification,
- * see file-level doc comment). */
+ * flat audio-codec capability set computed by `buildAudioCodecList`. */
 function buildVideoDirectPlayProfiles(
     flags: CodecFlags,
     resolved: ResolvedInputs,
@@ -513,9 +443,7 @@ function buildVideoDirectPlayProfiles(
         );
     }
 
-    // `mov`: the one entry in browserDeviceProfile.js's "formats we can't test for" list that
-    // actually has a real test (`getDirectPlayProfileForVideoContainer`) - gated on browser
-    // family, not a codec probe, and hardcodes `h264` regardless of `canPlayH264()`. Ported as-is.
+    // `mov` cannot be asked for: it goes by the family of the browser, with H.264.
     if (browser.safari || browser.chrome || browser.edgeChromium) {
         profiles.push(
             decodeProfile(MediaKind.Video, ['mov'], ['h264'], videoAudioCodecs)
@@ -545,8 +473,7 @@ function buildAudioDirectPlayProfiles(
     const profiles: DecodeProfile[] = [];
     for (const format of AUDIO_DIRECT_PLAY_FORMATS) {
         if (canPlayAudioFormat(audioProbe, format, browser)) {
-            // Empty AudioCodecs = wildcard (matches any codec in this container), same semantics
-            // as the legacy `{Container: audioFormat, Type: 'Audio'}` entry with no `AudioCodec`.
+            // Empty AudioCodecs = wildcard (matches any codec in this container).
             profiles.push(decodeProfile(MediaKind.Audio, [format], [], []));
         }
     }
@@ -561,8 +488,7 @@ function buildSubtitleDelivery(resolved: ResolvedInputs): SubtitleCapability[] {
             Method: SubtitleDeliveryMethod.External
         });
     }
-    // ass/ssa are rendered client-side independent of native <track> support, so - matching
-    // browserDeviceProfile.js's default options (no retry, SSA rendering not disabled) - these are
+    // ass/ssa are rendered client-side independent of native <track> support, so these are
     // unconditional here rather than gated on supportsTextTracks.
     subtitleDelivery.push({
         Format: 'ass',
@@ -581,9 +507,7 @@ function buildSubtitleDelivery(resolved: ResolvedInputs): SubtitleCapability[] {
     return subtitleDelivery;
 }
 
-/** Builds the native `DecodeCapabilities` (what this client can read as-is) directly from browser
- * probes - see file-level doc comment for exactly which `browserDeviceProfile.js` behaviors this
- * first pass does and doesn't reproduce. */
+/** What this browser reads as it is. */
 export function buildDecodeCapabilities(
     inputs: PlaybackCapabilityInputs = {}
 ): DecodeCapabilities {
@@ -608,7 +532,6 @@ export function buildDecodeCapabilities(
             resolved.videoProbe,
             resolved.supportsMediaSourceExtensions
         ),
-        // browserDeviceProfile.js never declares DASH support anywhere.
         SupportsDash: false
     };
 }
@@ -680,9 +603,8 @@ function buildHttpAudioOutputProfiles(
     return profiles;
 }
 
-/** Same browser-family restrictions browserDeviceProfile.js applies before adding AV1/HEVC to its
- * fmp4-HLS codec list (beyond raw `canPlayType()` decodability) - omitting these would let this
- * builder claim HLS-delivered AV1/HEVC on browser families legacy excludes. */
+/** AV1 and HEVC in fMP4 HLS go by the family of the browser as well: some answer that they play the
+ * codec, and fail with it in HLS. */
 function isAv1HlsEligible(browser: BrowserSignals): boolean {
     return (
         !!browser.safari ||
@@ -767,10 +689,7 @@ function buildHlsVideoOutputProfiles(
     ].filter((profile): profile is PlaybackOutputProfile => profile != null);
 }
 
-/** Builds the native `OutputProfiles` (what the server should produce when it must transcode, in
- * preference order) - the `Streaming`-context subset of `browserDeviceProfile.js`'s
- * `TranscodingProfiles`. See file-level doc comment for what's intentionally not ported (the
- * `Static`/offline-sync context, per-profile bitrate/channel caps). */
+/** What the server should produce when it converts, the preferred one first. */
 export function buildOutputProfiles(
     inputs: PlaybackCapabilityInputs = {}
 ): PlaybackOutputProfile[] {
@@ -781,9 +700,7 @@ export function buildOutputProfiles(
     );
     const enableFmp4Hls = prefersFmp4HlsContainer(resolved.browser);
 
-    // Matches browserDeviceProfile.js: the Streaming-context HTTP audio transcode targets
-    // (aac/mp3/opus/wav) are unconditional, independent of HLS support - only the HLS-delivered
-    // audio/video profiles below are gated on `canHls`.
+    // Audio over HTTP does not depend on HLS.
     return [
         ...(canHls ? [buildHlsAudioOutputProfile(enableFmp4Hls)] : []),
         ...buildHttpAudioOutputProfiles(resolved),
@@ -791,8 +708,7 @@ export function buildOutputProfiles(
     ];
 }
 
-/** Builds the full native `ClientCapabilities` (`Decode` + `OutputProfiles`) - the payload PR116b
- * will eventually send to `POST/PUT Playback/Sessions`. Still not called anywhere in this PR. */
+/** Both parts together, as `POST /Playback/Sessions` takes them. */
 export function buildClientCapabilities(
     inputs: PlaybackCapabilityInputs = {}
 ): PlaybackClientCapabilities {
@@ -806,13 +722,7 @@ export function buildClientCapabilities(
 // PlaybackConstraints - pure request-field mapping, no browser detection involved.
 // ---------------------------------------------------------------------------------------------
 
-/** Caller-supplied overrides/preferences for a playback request - the native equivalent of the
- * flat boolean/index fields `playbackmanager.js#getPlaybackInfo()` sends today
- * (`EnableDirectPlay`/`EnableDirectStream`/`AllowVideoStreamCopy`/`AllowAudioStreamCopy`/
- * `MaxStreamingBitrate`/`AudioStreamIndex`/`SubtitleStreamIndex`/
- * `AlwaysBurnInSubtitleWhenTranscoding`, design doc §1.1 point 2). `allowTranscoding` has no direct
- * legacy field - the legacy request always implicitly allows transcoding as the fallback, so this
- * defaults to `true` to preserve that behavior natively. */
+/** What one playback asks for: what it forbids, its limits, its tracks and where it starts. */
 export interface PlaybackConstraintsRequest {
     allowDirectPlay?: boolean;
     allowDirectStream?: boolean;

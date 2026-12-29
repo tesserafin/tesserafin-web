@@ -7,6 +7,7 @@ import React, { FC, StrictMode, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import AppBody from 'components/AppBody';
+import ExpertSwitch from 'components/ExpertSwitch';
 import OffsetAppBar from 'components/OffsetAppBar';
 import AppToolbar from 'components/toolbar/AppToolbar';
 import ServerButton from 'components/toolbar/ServerButton';
@@ -20,7 +21,6 @@ import { enterProtectedSurface } from 'themes/platform/protectedSurface';
 
 import { useDashboardDestinations } from './components/navigation/useDashboardDestinations';
 import HelpButton from './components/toolbar/HelpButton';
-import ExpertSwitch from './features/settings/components/ExpertSwitch';
 import { DASHBOARD_APP_PATHS } from './routes/routes';
 
 import './AppOverrides.scss';
@@ -40,7 +40,9 @@ export const Component: FC = () => {
     const sections = (
         <>
             <NavSections sections={useDashboardDestinations()} />
-            <ExpertSwitch />
+            <div data-rf-slot='nav-section'>
+                <ExpertSwitch />
+            </div>
         </>
     );
 

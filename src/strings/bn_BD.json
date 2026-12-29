@@ -148,8 +148,6 @@
     "EnableNextVideoInfoOverlayHelp": "একটি ভিডিওর শেষে, বর্তমান প্লেলিস্টে পরবর্তী ভিডিও সম্পর্কে তথ্য প্রদর্শন করুন৷",
     "EnableNextVideoInfoOverlay": "প্লেব্যাকের সময় পরবর্তী ভিডিওর তথ্য দেখান",
     "EnableHardwareEncoding": "হার্ডওয়্যার এনকোডিং চালু করুন",
-    "EnableExternalVideoPlayersHelp": "ভিডিও প্লেব্যাক শুরু করার সময় একটি বাহ্যিক প্লেয়ার মেনু দেখানো হবে।",
-    "EnableExternalVideoPlayers": "বাহ্যিক ভিডিও প্লেয়ার",
     "EnableDisplayMirroring": "ডিস্প্লে মিররিং",
     "EnableDetailsBannerHelp": "আইটেমের বিবরণ পৃষ্ঠার শীর্ষে একটি ব্যানার চিত্র প্রদর্শন করুন৷",
     "EnableDetailsBanner": "বিস্তারিত ব্যানার",
@@ -220,7 +218,6 @@
     "HeaderBranding": "ব্র্যান্ডিং",
     "HeaderBlockItemsWithNoRating": "শুন্য বা অস্বীকৃত রেটিং তথ্য ব্লক করুন",
     "HeaderAutoDiscovery": "নেটওয়ার্ক আবিষ্কার",
-    "HeaderAudioSettings": "অডিও সেটিংস",
     "HeaderAudioBooks": "অডিও বই",
     "HeaderApp": "অ্যাপ",
     "HeaderApiKey": "API কী",
@@ -291,7 +288,5 @@
     "AllowStreamSharingHelp": "জেলিফিনকে টিউনার থেকে mpegts স্ট্রীম ডুপ্লিকেট করার অনুমতি দিন এবং এই ডুপ্লিকেট স্ট্রীমটি ক্লায়েন্টদের সাথে শেয়ার করুন।যখন টিউনারে মোট স্ট্রিম গণনা সীমাবদ্ধ থাকে কিন্তু প্লেব্যাকের সমস্যাও হতে পারে তখন এটি উপযোগী।",
     "AlwaysBurnInSubtitleWhenTranscodingHelp": "ট্রান্সকোডিং ট্রিগার হলে সমস্ত সাবটাইটেল বার্ন করুন। এটি কম ট্রান্সকোডিং গতির খরচে ট্রান্সকোডিংয়ের পরে সাবটাইটেল সিঙ্ক্রোনাইজেশন নিশ্চিত করে।এটি কম ট্রান্সকোডিং গতির খরচে ট্রান্সকোডিংয়ের পরে সাবটাইটেল সিঙ্ক্রোনাইজেশন নিশ্চিত করে।",
     "AlternateDVD": "বিকল্প DVD",
-    "AlwaysBurnInSubtitleWhenTranscoding": "ট্রান্সকোড করার সময় সর্বদা সাবটাইটেল বার্ন করুন",
-    "AlwaysRemuxFlacAudioFilesHelp": "যদি আপনার ব্রাউজার কোনো ফাইল প্লে করতে না পারে বা সময় গণনায় ভুল করে, তাহলে সমস্যা সমাধানের জন্য এই সেটিংটি চালু করুন।",
-    "AlwaysRemuxMp3AudioFilesHelp": "ব্রাউজার যদি টাইমস্ট্যাম্প ভুলভাবে গণনা করে, তাহলে এটি চালু করুন।"
+    "AlwaysBurnInSubtitleWhenTranscoding": "ট্রান্সকোড করার সময় সর্বদা সাবটাইটেল বার্ন করুন"
 }

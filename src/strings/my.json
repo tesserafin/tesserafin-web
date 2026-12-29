@@ -184,8 +184,6 @@
     "EnableNextVideoInfoOverlayHelp": "ဗီဒီယိုတစ်ခု၏အဆုံးတွင်၊ လက်ရှိပြသစာရင်းတွင် တက်လာမည့် နောက်ဗီဒီယိုအကြောင်း အချက်အလက်ကို ပြသပါ။",
     "EnableNextVideoInfoOverlay": "ပြန်ဖွင့်နေစဉ်တွင် နောက်ဗီဒီယိုအချက်အလက်ကို ပြပါ",
     "EnableHardwareEncoding": "ဟာ့ဒ်ဝဲကုဒ်ကို ဖွင့်ပါ",
-    "EnableExternalVideoPlayersHelp": "ဗီဒီယိုပြန်ဖွင့်သောအခါတွင် ပြင်ပပလေယာမီနူးကို ပြပါမည်။",
-    "EnableExternalVideoPlayers": "ပြင်ပဗီဒီယိုဖွင့်စက်များ",
     "EnableDisplayMirroring": "အလင်းပြန်ခြင်း",
     "EnableDetailsBannerHelp": "ပစ္စည်းအသေးစိတ်စာမျက်နှာ၏ထိပ်တွင် နဖူးစည်းပုံတစ်ပုံကို ပြသပါ။",
     "EnableDetailsBanner": "အသေးစိတ်အချက်များ ဆိုင်းဘုတ်",

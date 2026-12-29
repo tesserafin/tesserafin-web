@@ -10,9 +10,8 @@ import locales from 'lib/globalize/locales';
 import { currentSettings, UserSettings } from 'scripts/settings/userSettings';
 
 import type { DisplaySettingsValues } from '../types/displaySettingsValues';
+import { saveUserConfiguration } from '../utils/saveUserConfiguration';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
-import events from 'utils/events';
-import { ServerConnections } from 'lib/serverConnections';
 import { chooseMotion, motionChoice } from 'themes/motionChoice';
 
 interface UseDisplaySettingsParams {
@@ -149,8 +148,6 @@ async function saveDisplaySettings({
     userSettings,
     userId
 }: SaveDisplaySettingsParams) {
-    const user = await api.getUser(userId);
-
     if (appHost.supports(AppFeature.DisplayLanguage)) {
         userSettings.language(normalizeValue(newDisplaySettings.language));
     }
@@ -182,27 +179,11 @@ async function saveDisplaySettings({
     layoutManager.setLayout(normalizeValue(newDisplaySettings.layout));
     chooseMotion(newDisplaySettings.motion);
 
-    if (user.Id && user.Configuration) {
-        user.Configuration.DisplayMissingEpisodes =
-            newDisplaySettings.displayMissingEpisodes;
-        user.Configuration.ContentPackBrowsingPreference =
-            newDisplaySettings.contentPackBrowsingPreference;
-        await api.updateUserConfiguration(user.Id, user.Configuration);
-    }
-
-    /*
-     * Re-read the user and publish it on the same event the sign-in path uses.
-     *
-     * `ApiProvider` holds the current user in React state and only replaces it on
-     * `localusersignedin`. Without this, a surface bound to `user.Configuration` — the primary
-     * navigation, which reads the browsing arrangement from exactly there — would keep rendering the
-     * configuration as it was when the session started, and the choice the household just made would
-     * not appear until the next reload.
-     */
-    if (user.Id) {
-        const refreshed = await api.getUser(user.Id);
-        events.trigger(ServerConnections, 'localusersignedin', [refreshed]);
-    }
+    await saveUserConfiguration(api, userId, {
+        ContentPackBrowsingPreference:
+            newDisplaySettings.contentPackBrowsingPreference,
+        DisplayMissingEpisodes: newDisplaySettings.displayMissingEpisodes
+    });
 }
 
 function normalizeValue(value: string) {

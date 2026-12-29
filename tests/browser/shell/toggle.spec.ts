@@ -47,8 +47,8 @@ for (const [theme, isSwitch] of [
             .poll(async () => (await look(material)).fill)
             .not.toBe(off.fill);
 
-        await page.goto(`/#/mypreferencesplayback?userId=${VIEWER.id}`);
-        const older = page.locator('.chkLimitSupportedVideoResolution');
+        await page.goto(`/#/mypreferencessubtitles?userId=${VIEWER.id}`);
+        const older = page.locator('#chkAlwaysBurnInSubtitleWhenTranscoding');
         await expect(older).toBeVisible();
         await expect.poll(() => look(older)).toEqual(off);
         await page.locator('label', { has: older }).click();

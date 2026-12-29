@@ -8,7 +8,6 @@ import browser from '../../scripts/browser';
 import { appHost } from '../../components/apphost';
 import { appRouter } from '../../components/router/appRouter';
 import * as htmlMediaHelper from '../../components/htmlMediaHelper';
-import profileBuilder from '../../scripts/browserDeviceProfile';
 import { getIncludeCorsCredentials } from '../../scripts/settings/webSettings';
 import Events from '../../utils/events.ts';
 import {
@@ -37,10 +36,6 @@ function loadSelectAudioNormalization() {
         return userSettings.selectAudioNormalization;
     });
     return selectAudioNormalizationLoad;
-}
-
-function getDefaultProfile() {
-    return profileBuilder({});
 }
 
 let fadeTimeout;
@@ -564,14 +559,6 @@ class HtmlAudioPlayer {
 
     canPlayMediaType(mediaType) {
         return (mediaType || '').toLowerCase() === 'audio';
-    }
-
-    getDeviceProfile(item) {
-        if (appHost.getDeviceProfile) {
-            return appHost.getDeviceProfile(item);
-        }
-
-        return getDefaultProfile();
     }
 
     toggleAirPlay() {

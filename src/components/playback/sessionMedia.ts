@@ -60,6 +60,7 @@ export interface SessionMediaParams {
     playbackAttemptId?: string;
     startPositionTicks?: number;
     maxBitrate?: number | null;
+    maxAudioChannels?: number | null;
     preferredAudioStreamIndex?: number | null;
     preferredSubtitleStreamIndex?: number | null;
     /** What a retry after an error forbids. Undefined: allowed. */
@@ -362,6 +363,7 @@ export async function planSessionMedia(
                     Constraints: buildPlaybackConstraints({
                         startTimeTicks: params.startPositionTicks ?? 0,
                         maxBitrate: params.maxBitrate ?? null,
+                        maxAudioChannels: params.maxAudioChannels ?? null,
                         preferredAudioStreamIndex:
                             params.preferredAudioStreamIndex ?? null,
                         preferredSubtitleStreamIndex:

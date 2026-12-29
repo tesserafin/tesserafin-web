@@ -30,13 +30,6 @@ export const LEGACY_USER_ROUTES: LegacyRoute[] = [
         }
     },
     {
-        path: 'mypreferencesplayback',
-        pageProps: {
-            controller: 'user/playback/index',
-            view: 'user/playback/index.html'
-        }
-    },
-    {
         path: 'mypreferencessubtitles',
         pageProps: {
             controller: 'user/subtitles/index',

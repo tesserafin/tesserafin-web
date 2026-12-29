@@ -118,7 +118,6 @@ module.exports = [
             'appRouter',
             'userSettings',
             'webSettings',
-            'browserDeviceProfile',
             'appSettings'
         ])
     })

@@ -42,7 +42,7 @@ for (const theme of THEMES) {
         await material.evaluate((element) => delete element.dataset.rfSize);
         const main = await look(material);
 
-        await page.goto(`/#/mypreferencesplayback?userId=${VIEWER.id}`);
+        await page.goto(`/#/mypreferencessubtitles?userId=${VIEWER.id}`);
         const older = page.locator('.emby-button.button-submit').first();
         await expect(older).toBeVisible();
         await expect.poll(() => look(older)).toEqual(main);

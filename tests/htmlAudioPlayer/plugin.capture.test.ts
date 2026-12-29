@@ -21,9 +21,6 @@ vi.mock('../../src/components/apphost', () => ({
 vi.mock('../../src/components/router/appRouter', () => ({
     appRouter: { baseUrl: () => '' }
 }));
-vi.mock('../../src/scripts/browserDeviceProfile', () => ({
-    default: () => ({})
-}));
 vi.mock('../../src/scripts/settings/webSettings', () => ({
     getIncludeCorsCredentials: () => Promise.resolve(false)
 }));

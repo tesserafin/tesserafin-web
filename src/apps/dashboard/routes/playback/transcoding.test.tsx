@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ExpertSwitch from 'apps/dashboard/features/settings/components/ExpertSwitch';
+import ExpertSwitch from 'components/ExpertSwitch';
 
 import { Component } from './transcoding';
 

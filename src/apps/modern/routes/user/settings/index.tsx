@@ -2,6 +2,7 @@ import React, { type FC } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { appHost } from 'components/apphost';
+import ExpertSwitch from 'components/ExpertSwitch';
 import layoutManager from 'components/layoutManager';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
@@ -119,6 +120,7 @@ const UserSettingsPage: FC = () => {
                         )}
                     </MediaList>
                 </div>
+                <ExpertSwitch />
             </div>
         </Page>
     );

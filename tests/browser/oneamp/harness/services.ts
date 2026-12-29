@@ -1,7 +1,7 @@
 /**
  * Stand-ins for the app services `htmlAudioPlayer` and `htmlMediaHelper` reach for, in the
  * OneAmp browser harness. Every module `webpack.config.js` replaces
- * (apphost, appRouter, userSettings, webSettings, browserDeviceProfile, appSettings)
+ * (apphost, appRouter, userSettings, webSettings, appSettings)
  * resolves here, so the exports are the union of what those importers use.
  */
 
@@ -18,14 +18,13 @@ export function getIncludeCorsCredentials(): Promise<boolean> {
 
 // apphost
 export const appHost = {
-    supports: () => false,
-    getDeviceProfile: () => ({})
+    supports: () => false
 };
 
 // appRouter
 export const appRouter = { baseUrl: () => '' };
 
-// browserDeviceProfile (default export) and appSettings (default export)
+// appSettings (default export)
 const store = new Map<string, unknown>();
 const services = {
     get: (key: string) => store.get(key),
@@ -33,4 +32,4 @@ const services = {
         store.set(key, value);
     }
 };
-export default Object.assign(() => ({}), services);
+export default services;

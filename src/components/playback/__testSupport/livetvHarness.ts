@@ -248,8 +248,6 @@ export function createFakePlayer(): FakePlayer {
         canPlayMediaType: (mediaType: string) =>
             mediaType === 'Video' || mediaType === 'Audio',
         canPlayItem: () => true,
-        getDeviceProfile: () =>
-            Promise.resolve({ Name: 'ltvp0', DirectPlayProfiles: [] }),
         supportsPlayMethod: () => true,
         getDirectPlayProtocols: () => ['File'],
         play(streamInfo: unknown) {

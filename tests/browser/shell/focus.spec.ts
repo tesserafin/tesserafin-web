@@ -25,7 +25,12 @@ const PAGES = [
     [
         'the Playback preferences',
         `/#/mypreferencesplayback?userId=${VIEWER.id}`,
-        '.chkEpisodeAutoPlay'
+        '#playbackPreferencesPage form'
+    ],
+    [
+        'the Subtitle preferences',
+        `/#/mypreferencessubtitles?userId=${VIEWER.id}`,
+        '#chkAlwaysBurnInSubtitleWhenTranscoding'
     ]
 ] as const;
 
@@ -34,6 +39,8 @@ const unmarked = (page: Page) =>
     page.evaluate(() => {
         const control = document.activeElement;
         if (!control || control === document.body) return null;
+        // A slider shows it on its thumb, which no script can read.
+        if (control.matches('input[type="range"]')) return null;
         const root = getComputedStyle(document.documentElement);
         const probe = document.body.appendChild(document.createElement('i'));
         probe.style.color = root.getPropertyValue('--rf-color-focus');

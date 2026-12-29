@@ -79,7 +79,7 @@ describe('deriveCodecProfiles() - the closed table itself', () => {
     });
 
     it('uses the exact profile spellings the legacy DLNA path already sends to the server', () => {
-        // browserDeviceProfile.js:1133/:1161 ('high|main|baseline|constrained baseline' + 'high 10'),
+        // ('high|main|baseline|constrained baseline' + 'high 10'),
         // :1165/:1189 ('main'/'main 10'), :1232 ('main' for av1). Reefin's
         // ClientCapabilitiesMapper.cs:209 parses those same tokens into the same Profiles field,
         // and PlaybackEngine.cs:190 compares them by raw (case-insensitive) equality.
@@ -360,7 +360,7 @@ describe('deriveCodecProfiles() - the one documented veto (H.264 High 10)', () =
         ['legacy edge', { edge: true }],
         ['mobile', { mobile: true }]
     ])(
-        'suppresses high 10 on %s despite a probably answer (browserDeviceProfile.js:1151-1162)',
+        'suppresses high 10 on %s despite a probably answer',
         (_label, browser) => {
             expect(deriveCodecProfiles('h264', high10Probe, browser)).toEqual([
                 'high'

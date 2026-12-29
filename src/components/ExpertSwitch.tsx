@@ -3,17 +3,16 @@ import FormHelperText from '@mui/material/FormHelperText';
 import Switch from '@mui/material/Switch';
 import React, { useId } from 'react';
 
+import { useExpertMode } from 'hooks/useExpertMode';
 import globalize from 'lib/globalize';
 
-import { useExpertMode } from '../hooks/useExpertMode';
-
-/** Shows or hides, on every page of the dashboard, the settings that few people need. */
+/** Shows or hides the settings that few people need, on every page that has some. */
 export const ExpertSwitch = () => {
     const [isExpert, setIsExpert] = useExpertMode();
     const helpId = useId();
 
     return (
-        <div data-rf-slot='nav-section'>
+        <div>
             <FormControlLabel
                 sx={{ mx: 1 }}
                 label={globalize.translate('ExpertMode')}

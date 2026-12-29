@@ -32,7 +32,7 @@ import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
 import { Icon } from 'ui/components/Icon/Icon';
 
-import { useExpertMode } from 'apps/dashboard/features/settings/hooks/useExpertMode';
+import { useExpertMode } from 'hooks/useExpertMode';
 
 const CONFIG_KEY = 'encoding';
 

@@ -41,9 +41,7 @@ import {
 } from '../../components/htmlMediaHelper';
 import itemHelper from '../../components/itemHelper';
 import globalize from '../../lib/globalize';
-import profileBuilder, {
-    canPlaySecondaryAudio
-} from '../../scripts/browserDeviceProfile';
+import { buildDecodeCapabilities } from '../../scripts/tesserafinPlaybackCapabilities.ts';
 import { getIncludeCorsCredentials } from '../../scripts/settings/webSettings';
 import {
     setBackdropTransparency,
@@ -189,8 +187,12 @@ async function getTextTrackUrl(
     return url;
 }
 
-function getDefaultProfile() {
-    return profileBuilder({});
+/**
+ * Whether the browser switches between the audio tracks of a video. Chrome needs "Experimental Web
+ * Platform features"; Firefox sees the first track only, even with "media.track.enabled".
+ */
+function canPlaySecondaryAudio(video) {
+    return !!video.audioTracks && !browser.firefox;
 }
 
 const PRIMARY_TEXT_TRACK_INDEX = 0;
@@ -329,11 +331,6 @@ export class HtmlVideoPlayer {
      * @type {any | undefined}
      */
     _currentPlayOptions;
-    /**
-     * @type {any | undefined}
-     */
-    #lastProfile;
-
     constructor() {
         this.name = 'Html Video Player';
     }
@@ -860,42 +857,24 @@ export class HtmlVideoPlayer {
     }
 
     /**
-     * @private
-     */
-    isAudioStreamSupported(stream, deviceProfile, container) {
-        const codec = (stream.Codec || '').toLowerCase();
-
-        if (!codec) {
-            return true;
-        }
-
-        if (!deviceProfile) {
-            // This should never happen
-            return true;
-        }
-
-        const profiles = deviceProfile.DirectPlayProfiles || [];
-
-        return profiles.some(function (p) {
-            return (
-                p.Type === 'Video' &&
-                includesAny((p.Container || '').toLowerCase(), container) &&
-                includesAny((p.AudioCodec || '').toLowerCase(), codec)
-            );
-        });
-    }
-
-    /**
+     * The audio tracks of the file that the browser plays: those it knows by position.
      * @private
      */
     getSupportedAudioStreams() {
-        const profile = this.#lastProfile;
-
         const mediaSource = this._currentPlayOptions.mediaSource;
         const container = mediaSource.Container.toLowerCase();
+        const profiles = buildDecodeCapabilities().DirectPlayProfiles;
 
-        return getMediaStreamAudioTracks(mediaSource).filter((stream) => {
-            return this.isAudioStreamSupported(stream, profile, container);
+        return getMediaStreamAudioTracks(mediaSource).filter(({ Codec }) => {
+            return (
+                !Codec ||
+                profiles.some(
+                    ({ Type, Containers, AudioCodecs }) =>
+                        Type === 'Video' &&
+                        includesAny(Containers, container) &&
+                        AudioCodecs.includes(Codec.toLowerCase())
+                )
+            );
         });
     }
 
@@ -1116,7 +1095,7 @@ export class HtmlVideoPlayer {
 
         if (
             this.#audioTrackIndexToSetOnPlaying != null &&
-            this.canSetAudioStreamIndex()
+            this.canSetAudioStreamIndex(this.#audioTrackIndexToSetOnPlaying)
         ) {
             this.setAudioStreamIndex(this.#audioTrackIndexToSetOnPlaying);
         }
@@ -2044,29 +2023,6 @@ export class HtmlVideoPlayer {
     /**
      * @private
      */
-    getDeviceProfile(item, options) {
-        return HtmlVideoPlayer.getDeviceProfileInternal(item, options).then(
-            (profile) => {
-                this.#lastProfile = profile;
-                return profile;
-            }
-        );
-    }
-
-    /**
-     * @private
-     */
-    static getDeviceProfileInternal(item, options) {
-        if (appHost.getDeviceProfile) {
-            return appHost.getDeviceProfile(item, options);
-        }
-
-        return getDefaultProfile();
-    }
-
-    /**
-     * @private
-     */
     static getSupportedFeatures() {
         const list = [];
 
@@ -2135,13 +2091,15 @@ export class HtmlVideoPlayer {
         return null;
     }
 
-    canSetAudioStreamIndex() {
-        const video = this.#mediaElement;
-        if (video) {
-            return canPlaySecondaryAudio(video);
-        }
-
-        return false;
+    /** Whether the browser itself switches to an audio track of the file. */
+    canSetAudioStreamIndex(index) {
+        return (
+            !!this.#mediaElement &&
+            canPlaySecondaryAudio(this.#mediaElement) &&
+            this.getSupportedAudioStreams().some(
+                (stream) => stream.Index === index
+            )
+        );
     }
 
     static onPictureInPictureError(err) {

@@ -183,54 +183,22 @@ export class UserSettings {
     }
 
     /**
-     * Get or set 'Allowed Audio Channels'.
-     * @param {string|undefined} val - 'Allowed Audio Channels'.
-     * @return {string} 'Allowed Audio Channels'.
+     * Get or set the most audio channels to receive.
+     * @param {number|null|undefined} [val] - A number of channels, null for no limit, or undefined.
+     * @return {number|null} The number of channels, or null without a limit.
      */
     allowedAudioChannels(val) {
         if (val !== undefined) {
-            return this.set('allowedAudioChannels', val, false);
+            return this.set('allowedAudioChannels', String(val ?? -1), false);
         }
 
-        return this.get('allowedAudioChannels', false) || '-1';
-    }
-
-    /**
-     * Get or set 'Prefer fMP4-HLS Container' state.
-     * @param {boolean|undefined} val - Flag to enable 'Prefer fMP4-HLS Container' or undefined.
-     * @return {boolean} 'Prefer fMP4-HLS Container' state.
-     */
-    preferFmp4HlsContainer(val) {
-        if (val !== undefined) {
-            return this.set('preferFmp4HlsContainer', val.toString(), false);
-        }
-
-        // Enable it by default only for the platforms that play fMP4 for sure.
-        return toBoolean(
-            this.get('preferFmp4HlsContainer', false),
-            browser.safari ||
-                browser.firefox ||
-                browser.chrome ||
-                browser.edgeChromium
-        );
-    }
-
-    /**
-     * Get or set 'Limit Segment Length' state.
-     * @param {boolean|undefined} val - Flag to enable 'Limit Segment Length' or undefined.
-     * @returns {boolean} 'Limit Segment Length' state.
-     */
-    limitSegmentLength(val) {
-        if (val !== undefined) {
-            return this.set('limitSegmentLength', val.toString(), false);
-        }
-
-        return toBoolean(this.get('limitSegmentLength', false), false);
+        const channels = Number(this.get('allowedAudioChannels', false));
+        return channels > 0 ? channels : null;
     }
 
     /**
      * Get or set 'Cinema Mode' state.
-     * @param {boolean|undefined} val - Flag to enable 'Cinema Mode' or undefined.
+     * @param {boolean|undefined} [val] - Flag to enable 'Cinema Mode' or undefined.
      * @return {boolean} 'Cinema Mode' state.
      */
     enableCinemaMode(val) {
@@ -243,7 +211,7 @@ export class UserSettings {
 
     /**
      * Get or set 'Enable Audio Normalization' state.
-     * @param {string|undefined} val - Flag to enable 'Enable Audio Normalization' or undefined.
+     * @param {string|undefined} [val] - Flag to enable 'Enable Audio Normalization' or undefined.
      * @return {string} 'Enable Audio Normalization' state.
      */
     selectAudioNormalization(val) {
@@ -419,7 +387,7 @@ export class UserSettings {
 
     /**
      * Get or set amount of rewind.
-     * @param {number|undefined} val - Amount of rewind.
+     * @param {number|undefined} [val] - Amount of rewind.
      * @return {number} Amount of rewind.
      */
     skipBackLength(val) {
@@ -432,7 +400,7 @@ export class UserSettings {
 
     /**
      * Get or set amount of fast forward.
-     * @param {number|undefined} val - Amount of fast forward.
+     * @param {number|undefined} [val] - Amount of fast forward.
      * @return {number} Amount of fast forward.
      */
     skipForwardLength(val) {
@@ -865,10 +833,6 @@ export const get = currentSettings.get.bind(currentSettings);
 export const serverConfig = currentSettings.serverConfig.bind(currentSettings);
 export const allowedAudioChannels =
     currentSettings.allowedAudioChannels.bind(currentSettings);
-export const preferFmp4HlsContainer =
-    currentSettings.preferFmp4HlsContainer.bind(currentSettings);
-export const limitSegmentLength =
-    currentSettings.limitSegmentLength.bind(currentSettings);
 export const enableCinemaMode =
     currentSettings.enableCinemaMode.bind(currentSettings);
 export const selectAudioNormalization =

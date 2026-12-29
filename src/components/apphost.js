@@ -1,9 +1,7 @@
 import appSettings from '../scripts/settings/appSettings';
 import browser from '../scripts/browser';
 import Events from '../utils/events.ts';
-import * as htmlMediaHelper from '../components/htmlMediaHelper';
 import * as webSettings from '../scripts/settings/webSettings';
-import profileBuilder from '../scripts/browserDeviceProfile';
 import { AppFeature } from 'constants/appFeature';
 import { LayoutMode } from 'constants/layoutMode';
 import { randomId } from 'utils/randomId';
@@ -22,121 +20,6 @@ const BrowserName = {
     opera: 'Opera',
     safari: 'Safari'
 };
-
-function getBaseProfileOptions(item) {
-    const disableHlsVideoAudioCodecs = [];
-
-    if (
-        item &&
-        htmlMediaHelper.enableHlsJsPlayer(item.RunTimeTicks, item.MediaType)
-    ) {
-        if (browser.edge) {
-            disableHlsVideoAudioCodecs.push('mp3');
-        }
-        if (!browser.edgeChromium) {
-            disableHlsVideoAudioCodecs.push('ac3');
-            disableHlsVideoAudioCodecs.push('eac3');
-        }
-        if (!(browser.chrome || browser.edgeChromium || browser.firefox)) {
-            disableHlsVideoAudioCodecs.push('opus');
-        }
-    }
-
-    return {
-        enableMkvProgressive: false,
-        disableHlsVideoAudioCodecs: disableHlsVideoAudioCodecs
-    };
-}
-
-function getDeviceProfile(item) {
-    return new Promise(function (resolve) {
-        let profile;
-
-        if (window.NativeShell) {
-            profile = window.NativeShell.AppHost.getDeviceProfile(
-                profileBuilder,
-                __PACKAGE_JSON_VERSION__
-            );
-        } else {
-            const builderOpts = getBaseProfileOptions(item);
-            profile = profileBuilder(builderOpts);
-        }
-
-        const maxVideoWidth = appSettings.maxVideoWidth();
-        const maxTranscodingVideoWidth =
-            maxVideoWidth < 0
-                ? appHost.screen()?.maxAllowedWidth
-                : maxVideoWidth;
-
-        if (maxTranscodingVideoWidth) {
-            const conditionWidth = {
-                Condition: 'LessThanEqual',
-                Property: 'Width',
-                Value: maxTranscodingVideoWidth.toString(),
-                IsRequired: false
-            };
-
-            if (appSettings.limitSupportedVideoResolution()) {
-                profile.CodecProfiles.push({
-                    Type: 'Video',
-                    Conditions: [conditionWidth]
-                });
-            }
-
-            profile.TranscodingProfiles.forEach((transcodingProfile) => {
-                if (transcodingProfile.Type === 'Video') {
-                    transcodingProfile.Conditions = (
-                        transcodingProfile.Conditions || []
-                    ).filter((condition) => {
-                        return condition.Property !== 'Width';
-                    });
-
-                    transcodingProfile.Conditions.push(conditionWidth);
-                }
-            });
-        }
-
-        const preferredTranscodeVideoCodec =
-            appSettings.preferredTranscodeVideoCodec();
-        if (preferredTranscodeVideoCodec) {
-            profile.TranscodingProfiles.forEach((transcodingProfile) => {
-                if (transcodingProfile.Type === 'Video') {
-                    const videoCodecs =
-                        transcodingProfile.VideoCodec.split(',');
-                    const index = videoCodecs.indexOf(
-                        preferredTranscodeVideoCodec
-                    );
-                    if (index !== -1) {
-                        videoCodecs.splice(index, 1);
-                        videoCodecs.unshift(preferredTranscodeVideoCodec);
-                        transcodingProfile.VideoCodec = videoCodecs.join(',');
-                    }
-                }
-            });
-        }
-
-        const preferredTranscodeVideoAudioCodec =
-            appSettings.preferredTranscodeVideoAudioCodec();
-        if (preferredTranscodeVideoAudioCodec) {
-            profile.TranscodingProfiles.forEach((transcodingProfile) => {
-                if (transcodingProfile.Type === 'Video') {
-                    const audioCodecs =
-                        transcodingProfile.AudioCodec.split(',');
-                    const index = audioCodecs.indexOf(
-                        preferredTranscodeVideoAudioCodec
-                    );
-                    if (index !== -1) {
-                        audioCodecs.splice(index, 1);
-                        audioCodecs.unshift(preferredTranscodeVideoAudioCodec);
-                        transcodingProfile.AudioCodec = audioCodecs.join(',');
-                    }
-                }
-            });
-        }
-
-        resolve(profile);
-    });
-}
 
 function getDeviceId() {
     if (!deviceId) {
@@ -342,7 +225,6 @@ export const appHost = {
 
         return getDefaultLayout();
     },
-    getDeviceProfile,
     init: function () {
         if (window.NativeShell) {
             return window.NativeShell.AppHost.init();
