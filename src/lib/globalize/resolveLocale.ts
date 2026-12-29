@@ -10,15 +10,20 @@ export const languageOf = (locale: string) => locale.split('-')[0];
 const browserLocale = () =>
     normalizeLocaleName(navigator.language || FALLBACK_CULTURE);
 
+/** Traditional Chinese is written with other characters: its readers get English, not simplified Chinese. */
+const TRADITIONAL_CHINESE = /^zh-(hant|tw|hk|mo)\b/;
+
 /**
- * The language of the interface for a choice of the user, or for the browser without one: English
- * when the interface does not have it.
+ * The language of the interface for a choice of the user, or for the browser without one: the same
+ * language of another country, such as the one of Brazil in Portugal, or else English.
  */
 export function resolveLocale(choice?: string | null): string {
     const wanted = choice ? normalizeLocaleName(choice) : browserLocale();
     const offered = locales.map(({ lang }) => normalizeLocaleName(lang));
+    if (offered.includes(wanted)) return wanted;
+    if (TRADITIONAL_CHINESE.test(wanted)) return FALLBACK_CULTURE;
     return (
-        [wanted, languageOf(wanted)].find((name) => offered.includes(name)) ??
+        offered.find((name) => languageOf(name) === languageOf(wanted)) ??
         FALLBACK_CULTURE
     );
 }

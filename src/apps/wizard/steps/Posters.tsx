@@ -42,7 +42,9 @@ const Posters = () => {
         await saveProviderKeys(api, form);
     };
 
-    const nothingToTest = stored?.[setting] ? 'Next' : 'WizardPostersSkip';
+    const nothingToTest = stored?.[setting]
+        ? 'ButtonContinue'
+        : 'WizardPostersSkip';
 
     return (
         <WizardStep

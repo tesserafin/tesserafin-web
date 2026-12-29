@@ -4,6 +4,12 @@
  */
 const locales = [
     {
+        lang: 'de',
+        name: 'Deutsch',
+        load: () =>
+            import(/* webpackChunkName: "de-json" */ '../../strings/de.json')
+    },
+    {
         lang: 'en-US',
         name: 'English',
         load: () =>
@@ -12,10 +18,56 @@ const locales = [
             )
     },
     {
+        lang: 'es',
+        name: 'Español',
+        load: () =>
+            import(/* webpackChunkName: "es-json" */ '../../strings/es.json')
+    },
+    {
         lang: 'fr',
         name: 'Français',
         load: () =>
             import(/* webpackChunkName: "fr-json" */ '../../strings/fr.json')
+    },
+    {
+        lang: 'it',
+        name: 'Italiano',
+        load: () =>
+            import(/* webpackChunkName: "it-json" */ '../../strings/it.json')
+    },
+    {
+        lang: 'pl',
+        name: 'Polski',
+        load: () =>
+            import(/* webpackChunkName: "pl-json" */ '../../strings/pl.json')
+    },
+    {
+        lang: 'pt-BR',
+        name: 'Português (Brasil)',
+        load: () =>
+            import(
+                /* webpackChunkName: "pt-br-json" */ '../../strings/pt-br.json'
+            )
+    },
+    {
+        lang: 'ja',
+        name: '日本語',
+        load: () =>
+            import(/* webpackChunkName: "ja-json" */ '../../strings/ja.json')
+    },
+    {
+        lang: 'ko',
+        name: '한국어',
+        load: () =>
+            import(/* webpackChunkName: "ko-json" */ '../../strings/ko.json')
+    },
+    {
+        lang: 'zh-CN',
+        name: '简体中文',
+        load: () =>
+            import(
+                /* webpackChunkName: "zh-cn-json" */ '../../strings/zh-cn.json'
+            )
     }
 ];
 

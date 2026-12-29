@@ -16,13 +16,19 @@ describe('the language of the interface', () => {
         ['en', 'en-us'],
         ['fr', 'fr'],
         ['fr-FR', 'fr'],
-        ['fr-CA', 'fr']
+        ['fr-CA', 'fr'],
+        ['es-419', 'es'],
+        ['pt-BR', 'pt-br'],
+        ['pt-PT', 'pt-br'],
+        ['zh-CN', 'zh-cn'],
+        ['zh-Hans-SG', 'zh-cn'],
+        ['ja', 'ja']
     ])('in a browser in %s is %s', (language, locale) => {
         browse(language);
         expect(resolveLocale(undefined)).toBe(locale);
     });
 
-    it.each(['he', 'xx'])(
+    it.each(['he', 'xx', 'zh-TW', 'zh-Hant-HK'])(
         'is English in a browser in %s, which is not offered',
         (language) => {
             browse(language);

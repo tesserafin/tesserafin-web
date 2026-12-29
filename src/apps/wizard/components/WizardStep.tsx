@@ -34,7 +34,7 @@ export const WizardStep: FC<PropsWithChildren<WizardStepProps>> = ({
     step,
     title,
     submit,
-    submitLabel = globalize.translate('Next'),
+    submitLabel = globalize.translate('ButtonContinue'),
     submitIcon = 'arrow_forward',
     children
 }) => {
@@ -115,7 +115,7 @@ export const WizardStep: FC<PropsWithChildren<WizardStepProps>> = ({
                                 navigate(`/wizard/${WIZARD_STEPS[place - 1]}`)
                             }
                         >
-                            {globalize.translate('Previous')}
+                            {globalize.translate('ButtonBack')}
                         </Button>
                     )}
                     <Button
