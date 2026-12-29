@@ -1,6 +1,6 @@
 /** What only the machine itself reaches: its own name for itself, and the networks that Docker makes. */
 const HIDDEN =
-    /^((.+\.)?localhost|127(\.\d+){3}|\[::1\]|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/;
+    /^((.+\.)?localhost|0\.0\.0\.0|127(\.\d+){3}|\[::1?\]|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/;
 
 const isReachable = (address: string) => {
     const url = URL.parse(address);
