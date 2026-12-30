@@ -19,7 +19,8 @@ import { useLibraryMediaFolders } from 'apps/dashboard/features/users/api/useLib
 import { useParentalRatings } from 'apps/dashboard/features/users/api/useParentalRatings';
 import {
     listAges,
-    toMegabits
+    toMegabits,
+    UNRATED
 } from 'apps/dashboard/features/users/utils/userForm';
 import Loading from 'components/loading/LoadingComponent';
 import { useExpertMode } from 'hooks/useExpertMode';
@@ -35,15 +36,6 @@ import Button from 'ui/components/Button/Button';
 
 import { AllOrSome, type Choice, Ticks } from './Choices';
 import { Schedules } from './Schedules';
-
-const UNRATED = [
-    ['Movie', 'Movies'],
-    ['Series', 'Shows'],
-    ['Music', 'TabMusic'],
-    ['Book', 'Books'],
-    ['Trailer', 'Trailers'],
-    ['LiveTvChannel', 'LiveTV']
-] as const;
 
 /** What the server answered: the name of the text that tells it. */
 export interface ProfileActionData {

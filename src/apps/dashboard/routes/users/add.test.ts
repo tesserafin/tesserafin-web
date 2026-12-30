@@ -1,3 +1,4 @@
+import { AxiosError } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { action } from './add';
@@ -72,13 +73,21 @@ describe('adding a user', () => {
 
     it('leaves no user who sees too much when the libraries are not saved', async () => {
         users.updateUserPolicy.mockRejectedValue(new Error('offline'));
-        expect(await add({ Name: 'Kid' })).toEqual({ isSaved: false });
+        expect(await add({ Name: 'Kid' })).toEqual({
+            message: 'ErrorDefault'
+        });
         expect(users.deleteUser).toHaveBeenCalledWith({ userId: 'kid' });
     });
 
     it('says that a name is refused', async () => {
-        users.createUserByName.mockRejectedValue(new Error('taken'));
-        expect(await add({ Name: 'Kid' })).toEqual({ isSaved: false });
+        users.createUserByName.mockRejectedValue(
+            Object.assign(new AxiosError('taken'), {
+                response: { status: 400 }
+            })
+        );
+        expect(await add({ Name: 'Kid' })).toEqual({
+            message: 'UserNameError'
+        });
         expect(users.deleteUser).not.toHaveBeenCalled();
     });
 });

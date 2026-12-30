@@ -8,6 +8,16 @@ import type {
 
 const BITS_PER_MEGABIT = 1_000_000;
 
+/** What can be hidden from a user while it has no rating, and the text that names it. */
+export const UNRATED = [
+    ['Movie', 'Movies'],
+    ['Series', 'Shows'],
+    ['Music', 'TabMusic'],
+    ['Book', 'Books'],
+    ['Trailer', 'Trailers'],
+    ['LiveTvChannel', 'LiveTV']
+] as const;
+
 export const toMegabits = (bits?: number) => (bits ?? 0) / BITS_PER_MEGABIT;
 
 /** The value of a rating in the list, which holds its score and what refines it. */
@@ -109,7 +119,12 @@ export const readPolicy = (form: FormData, policy: UserPolicy): UserPolicy => {
         ),
         AllowedTags: readLines(form, 'AllowedTags'),
         BlockedTags: readLines(form, 'BlockedTags'),
-        BlockUnratedItems: ids('BlockUnratedItems') as UnratedItem[],
+        BlockUnratedItems: [
+            ...(policy.BlockUnratedItems ?? []).filter(
+                (item) => !UNRATED.some(([offered]) => offered === item)
+            ),
+            ...(ids('BlockUnratedItems') as UnratedItem[])
+        ],
         AccessSchedules: readSchedules(form)
     };
 };

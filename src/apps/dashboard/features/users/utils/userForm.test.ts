@@ -97,7 +97,7 @@ describe('readPolicy', () => {
                 ['StartHour', '9'],
                 ['EndHour', '24']
             ]),
-            {}
+            { BlockUnratedItems: ['ChannelContent', 'Series'] }
         );
         expect(policy).toMatchObject({
             EnabledFolders: ['films', 'series'],
@@ -109,7 +109,8 @@ describe('readPolicy', () => {
             LoginAttemptsBeforeLockout: -1,
             AllowedTags: ['family', 'holidays, 2025'],
             BlockedTags: [],
-            BlockUnratedItems: ['Movie'],
+            // The page does not offer the content of channels
+            BlockUnratedItems: ['ChannelContent', 'Movie'],
             AccessSchedules: [
                 { DayOfWeek: 'Weekday', StartHour: 17.5, EndHour: 20 },
                 { DayOfWeek: 'Weekend', StartHour: 9, EndHour: 24 }

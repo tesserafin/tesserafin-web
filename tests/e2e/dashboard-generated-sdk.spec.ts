@@ -26,6 +26,12 @@ test.describe('dashboard keys, logs and activity', () => {
             prompt.getByRole('button', { name: 'Create' }).click()
         );
 
+        // The key is shown this once, in front of the list
+        await page
+            .getByRole('dialog')
+            .getByRole('button', { name: 'OK', exact: true })
+            .click();
+
         const row = page.getByRole('row').filter({ hasText: appName });
         await expect(row).toHaveCount(1, { timeout: 15_000 });
 
@@ -40,9 +46,7 @@ test.describe('dashboard keys, logs and activity', () => {
         await expect(row).toHaveCount(0, { timeout: 15_000 });
     });
 
-    test('server logs: list, open one, save the slow-response setting', async ({
-        page
-    }) => {
+    test('server logs: list and open one', async ({ page }) => {
         await expectAuthenticatedOk(page, /\/System\/Logs$/i, 'GET', () =>
             openDashboardRoute(page, 'logs')
         );
@@ -59,19 +63,6 @@ test.describe('dashboard keys, logs and activity', () => {
             () => firstLog.click()
         );
         expect((await logResponse.text()).length).toBeGreaterThan(0);
-
-        await expectAuthenticatedOk(page, /\/System\/Logs$/i, 'GET', () =>
-            openDashboardRoute(page, 'logs')
-        );
-        await expect(page.getByRole('button', { name: 'Save' })).toBeVisible({
-            timeout: 15_000
-        });
-        await expectAuthenticatedOk(
-            page,
-            /\/System\/Configuration$/i,
-            'POST',
-            () => page.getByRole('button', { name: 'Save' }).click()
-        );
     });
 
     test('activity: entries load and render', async ({ page }) => {

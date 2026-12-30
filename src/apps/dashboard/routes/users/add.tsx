@@ -22,8 +22,8 @@ import Page from 'components/Page';
 import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/serverConnections';
 import { getUserApi } from 'lib/tesserafin-sdk';
-import type { ActionData } from 'types/actionData';
 import Button from 'ui/components/Button/Button';
+import { getHttpStatus } from 'utils/httpStatus';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
@@ -56,8 +56,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
                 throw error;
             }
         }
-    } catch {
-        return { isSaved: false };
+    } catch (error) {
+        return {
+            message:
+                getHttpStatus(error) === 400 ? 'UserNameError' : 'ErrorDefault'
+        };
     }
 
     return redirect(`/dashboard/users/${userId}/${UserTab.Profile}`);
@@ -66,7 +69,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 export const Component = () => {
     const libraries = useLibraryMediaFolders();
     const navigation = useNavigation();
-    const actionData = useActionData() as ActionData | undefined;
+    const actionData = useActionData() as { message: string } | undefined;
     const title = globalize.translate('HeaderAddUser');
 
     if (libraries.isPending) return <Loading />;
@@ -85,7 +88,7 @@ export const Component = () => {
 
                             {navigation.state === 'idle' && actionData && (
                                 <Alert severity='error'>
-                                    {globalize.translate('UserNameError')}
+                                    {globalize.translate(actionData.message)}
                                 </Alert>
                             )}
 
