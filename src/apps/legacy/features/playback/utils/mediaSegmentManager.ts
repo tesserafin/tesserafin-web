@@ -1,5 +1,6 @@
 import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
+import { MediaSegmentOrigin } from 'lib/tesserafin-sdk/generated/models/media-segment-origin';
 import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
 import { MediaSegmentApi } from 'lib/tesserafin-sdk/generated/api/media-segment-api';
 
@@ -123,9 +124,13 @@ class MediaSegmentManager extends PlaybackSubscriber {
         }
 
         const action = this.mediaSegmentTypeActions[mediaSegment.Type];
-        if (action === MediaSegmentAction.Skip) {
+        // What the server found by itself can be wrong: a part of the story is never skipped without asking.
+        if (
+            action === MediaSegmentAction.Skip &&
+            mediaSegment.Origin === MediaSegmentOrigin.Chapter
+        ) {
             this.skipSegment(mediaSegment);
-        } else if (action === MediaSegmentAction.AskToSkip) {
+        } else {
             this.promptToSkip(mediaSegment);
         }
     }

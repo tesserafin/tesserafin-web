@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PlaybackManager } from 'components/playback/playbackmanager';
 import { TICKS_PER_SECOND } from 'constants/time';
 import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
+import { MediaSegmentOrigin } from 'lib/tesserafin-sdk/generated/models/media-segment-origin';
 import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
 import type { PlayerState } from 'types/playbackStopInfo';
 import type { Event } from 'utils/events';
@@ -10,7 +11,10 @@ import type { Event } from 'utils/events';
 import { bindMediaSegmentManager } from './mediaSegmentManager';
 import { MediaSegmentAction } from '../constants/mediaSegmentAction';
 
-const { getItemSegments } = vi.hoisted(() => ({ getItemSegments: vi.fn() }));
+const { getItemSegments, getMediaSegmentAction } = vi.hoisted(() => ({
+    getItemSegments: vi.fn(),
+    getMediaSegmentAction: vi.fn()
+}));
 
 vi.mock('lib/tesserafin-sdk/generated/api/media-segment-api', () => ({
     MediaSegmentApi: class {
@@ -24,9 +28,7 @@ vi.mock('lib/serverConnections', () => ({
     }
 }));
 vi.mock('scripts/settings/userSettings', () => ({ currentSettings: {} }));
-vi.mock('./mediaSegmentSettings', () => ({
-    getMediaSegmentAction: () => MediaSegmentAction.AskToSkip
-}));
+vi.mock('./mediaSegmentSettings', () => ({ getMediaSegmentAction }));
 
 function play(manager: ReturnType<typeof bindMediaSegmentManager>, id: string) {
     const state: PlayerState = {
@@ -76,7 +78,30 @@ function setup() {
 }
 
 describe('media segment playback lifecycle', () => {
-    beforeEach(() => getItemSegments.mockReset());
+    beforeEach(() => {
+        getItemSegments.mockReset();
+        getMediaSegmentAction.mockReturnValue(MediaSegmentAction.AskToSkip);
+    });
+
+    it.each([
+        { Origin: MediaSegmentOrigin.Chapter, skips: true },
+        { Origin: MediaSegmentOrigin.Detected, skips: false }
+    ])(
+        'skips by itself only what the file names: $Origin',
+        async ({ Origin, skips }) => {
+            getMediaSegmentAction.mockReturnValue(MediaSegmentAction.Skip);
+            const segment = { ...intro(30), Origin };
+            getItemSegments.mockResolvedValueOnce(reply(segment));
+            const { manager, promptToSkip, seek } = setup();
+
+            play(manager, 'episode-1');
+            await Promise.resolve();
+            manager.onPlayerTimeUpdate();
+
+            expect(seek).toHaveBeenCalledTimes(skips ? 1 : 0);
+            expect(promptToSkip).toHaveBeenCalledTimes(skips ? 0 : 1);
+        }
+    );
 
     it('clears the previous episode while its successor loads', async () => {
         const first = intro(5);

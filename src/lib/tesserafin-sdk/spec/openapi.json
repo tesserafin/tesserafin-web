@@ -5856,6 +5856,14 @@
             "format": "uuid",
             "type": "string"
           },
+          "Origin": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaSegmentOrigin"
+              }
+            ],
+            "description": "Gets or sets how the boundaries are known. Only `MediaSegmentOrigin.Chapter` may be skipped\nwithout asking."
+          },
           "StartTicks": {
             "description": "Gets or sets the start of the segment.",
             "format": "int64",
@@ -5896,6 +5904,14 @@
           }
         },
         "type": "object"
+      },
+      "MediaSegmentOrigin": {
+        "description": "Defines how the boundaries of a segment are known.",
+        "enum": [
+          "Chapter",
+          "Detected"
+        ],
+        "type": "string"
       },
       "MediaSegmentType": {
         "description": "Defines the types of content an individual `MediaSegment` represents.",

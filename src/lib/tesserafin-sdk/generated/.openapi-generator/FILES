@@ -222,6 +222,7 @@ models/media-path-info.ts
 models/media-protocol.ts
 models/media-segment-dto-query-result.ts
 models/media-segment-dto.ts
+models/media-segment-origin.ts
 models/media-segment-type.ts
 models/media-source-info.ts
 models/media-source-type.ts

@@ -160,6 +160,7 @@ export * from './media-path-info';
 export * from './media-protocol';
 export * from './media-segment-dto';
 export * from './media-segment-dto-query-result';
+export * from './media-segment-origin';
 export * from './media-segment-type';
 export * from './media-source-info';
 export * from './media-source-type';

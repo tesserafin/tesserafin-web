@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 432,
+    "fileCount": 433,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "be540fd9707dfeee614636127bcca0a496fd08f11f4cf84d115fb2a060e42fc9"
+            "sha256": "92bb09b9bf73db914950f33f3a7db10b4060d29eaba6ec58a893cbc456e65991"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -766,7 +766,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "fae00c94e6c4eb29f6902203f327ee54290e73c5f555584183f12e83cf40accb"
+            "sha256": "d0a9b1669520c98858c7ed31312d30a3278829c9febf7837603268c978ed15d5"
         },
         {
             "path": "models/iso-type.ts",
@@ -890,7 +890,11 @@
         },
         {
             "path": "models/media-segment-dto.ts",
-            "sha256": "ae1251ff38e84503b5c62911100af28d72be2ff79e1102af8b3fd9b505d734fd"
+            "sha256": "1ba223b22588cf17b95d3a579e0dbcc88527f0a02af5dc29336b91655175c1d0"
+        },
+        {
+            "path": "models/media-segment-origin.ts",
+            "sha256": "d6847f6bf40af59a678645d24acb86f4c00e19996aa16a3823a2f2c5b1d05778"
         },
         {
             "path": "models/media-segment-type.ts",

@@ -14,6 +14,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { MediaSegmentOrigin } from './media-segment-origin';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { MediaSegmentType } from './media-segment-type';
 
 /**
@@ -40,6 +43,12 @@ export interface MediaSegmentDto {
      * @memberof MediaSegmentDto
      */
     'ItemId'?: string;
+    /**
+     * Gets or sets how the boundaries are known. Only `MediaSegmentOrigin.Chapter` may be skipped without asking.
+     * @type {MediaSegmentOrigin}
+     * @memberof MediaSegmentDto
+     */
+    'Origin'?: MediaSegmentOrigin;
     /**
      * Gets or sets the start of the segment.
      * @type {number}

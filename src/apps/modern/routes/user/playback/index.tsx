@@ -25,6 +25,7 @@ import { useApi } from 'hooks/useApi';
 import { useCultures } from 'hooks/useCultures';
 import { useExpertMode } from 'hooks/useExpertMode';
 import globalize from 'lib/globalize';
+import { MediaSegmentType } from 'lib/tesserafin-sdk/generated/models/media-segment-type';
 import {
     StillWatchingConfiguration,
     StillWatchingOptions
@@ -174,6 +175,11 @@ const ExpertFields: FC<FieldsProps> = ({ values, change, hasQualities }) => (
                 <ChoiceField
                     key={type}
                     label={globalize.translate(`MediaSegmentType.${type}`)}
+                    help={
+                        type === MediaSegmentType.Intro
+                            ? globalize.translate('MediaSegmentIntroHelp')
+                            : undefined
+                    }
                     choices={Object.values(MediaSegmentAction).map(
                         (action) => ({
                             value: action,
