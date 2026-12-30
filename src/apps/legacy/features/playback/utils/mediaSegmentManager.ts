@@ -127,7 +127,7 @@ class MediaSegmentManager extends PlaybackSubscriber {
         // What the server found by itself can be wrong: a part of the story is never skipped without asking.
         if (
             action === MediaSegmentAction.Skip &&
-            mediaSegment.Origin === MediaSegmentOrigin.Chapter
+            mediaSegment.Origin !== MediaSegmentOrigin.Detected
         ) {
             this.skipSegment(mediaSegment);
         } else {

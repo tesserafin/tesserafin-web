@@ -85,9 +85,10 @@ describe('media segment playback lifecycle', () => {
 
     it.each([
         { Origin: MediaSegmentOrigin.Chapter, skips: true },
+        { Origin: MediaSegmentOrigin.Manual, skips: true },
         { Origin: MediaSegmentOrigin.Detected, skips: false }
     ])(
-        'skips by itself only what the file names: $Origin',
+        'skips by itself all but what the server found: $Origin',
         async ({ Origin, skips }) => {
             getMediaSegmentAction.mockReturnValue(MediaSegmentAction.Skip);
             const segment = { ...intro(30), Origin };
