@@ -19,6 +19,7 @@ import {
     episodePlaybackFields,
     seriesEpisodePageSize
 } from './episodecontinuation.ts';
+import { fetchSaga } from './saga.ts';
 import { nextTrackIndex } from './trackContinuation.ts';
 import * as userSettings from '../../scripts/settings/userSettings';
 import globalize from '../../lib/globalize';
@@ -289,7 +290,8 @@ function enableIntros(item) {
 function getIntros(firstItem, apiClient, options) {
     if (
         options.startPositionTicks ||
-        options.startIndex ||
+        // Of a saga, the film that was asked for is seldom the first.
+        (options.startIndex && !firstItem.isOfSaga) ||
         options.fullscreen === false ||
         !enableIntros(firstItem) ||
         !userSettings.enableCinemaMode()
@@ -1960,6 +1962,8 @@ export class PlaybackManager {
                         items,
                         onEpisodePage
                     );
+                case BaseItemKind.Movie:
+                    return getFilmPlaybackPromise(firstItem, options, items);
             }
 
             return getNonItemTypePromise(
@@ -2190,6 +2194,35 @@ export class PlaybackManager {
             } else {
                 return null;
             }
+        }
+
+        /** A film played alone brings the ones before and after it, when it belongs to a saga. */
+        async function getFilmPlaybackPromise(film, options, items) {
+            if (
+                items.length !== 1 ||
+                getPlayer(film, options).supportsProgress === false
+            )
+                return null;
+
+            const saga = await fetchSaga(
+                film,
+                episodePlaybackFields.Fields
+            ).catch((error) => {
+                // The film itself can still be played.
+                console.warn('The saga of the film is not known', error);
+                return null;
+            });
+            const index =
+                saga?.Films.findIndex((other) => other.Id === film.Id) ?? -1;
+            if (index < 0) return null;
+
+            options.startIndex = index;
+            return {
+                Items: saga.Films.map((other) => ({
+                    ...(other.Id === film.Id ? film : other),
+                    isOfSaga: true
+                }))
+            };
         }
 
         async function getEpisodes(firstItem, options, onEpisodePage) {
@@ -2550,7 +2583,11 @@ export class PlaybackManager {
                         introPlayOptions = firstItem.playOptions;
                     }
 
-                    items = introItems.concat(items);
+                    items = [
+                        ...items.slice(0, playStartIndex),
+                        ...introItems,
+                        ...items.slice(playStartIndex)
+                    ];
 
                     // Needed by players that manage their own playlist
                     introPlayOptions.items = items;
@@ -3256,10 +3293,13 @@ export class PlaybackManager {
 
             const apiClient = ServerConnections.getApiClient(item.ServerId);
             const isLiveTv = isLiveTvChannelItem(item);
-            // The server resolves episode preferences. Forwarding a fallback
-            // from the last episode would override a preferred track on its return.
+            // The server resolves the preferences of a series and of a saga. Forwarding a fallback
+            // from the one before would override a preferred track on its return.
             const carryTracks =
-                prevSource && item.Type !== 'Episode' && !isLiveTv;
+                prevSource &&
+                item.Type !== 'Episode' &&
+                !item.isOfSaga &&
+                !isLiveTv;
             const getMediaStreams = !carryTracks
                 ? Promise.resolve([])
                 : apiClient
@@ -4219,6 +4259,9 @@ export class PlaybackManager {
                     }
                 }
             }
+
+            // The next film of a saga is offered: it is hours long, and nobody asked for it.
+            if (nextItem?.item.isOfSaga) nextItem = null;
 
             const nextMediaType = nextItem?.item.MediaType ?? null;
             const playbackStopInfo = {

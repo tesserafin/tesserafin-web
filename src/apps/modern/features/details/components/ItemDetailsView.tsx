@@ -22,6 +22,7 @@ import {
     useChannelGuide,
     useDetailChildren,
     useItemCollections,
+    useSaga,
     useLyrics,
     useMoreFromArtist,
     useMoreFromSeason,
@@ -68,6 +69,7 @@ import PeopleGrid from './PeopleGrid';
 import ProgramGuide from './ProgramGuide';
 import RecordingFields from './RecordingFields';
 import SceneGrid from './SceneGrid';
+import SagaSection from './SagaSection';
 import ScheduleList from './ScheduleList';
 import TrackSelections from './TrackSelections';
 
@@ -116,6 +118,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
     const nextUp = useNextUp(item, user);
     const seriesSchedule = useSeriesSchedule(item);
     const similar = useSimilarItems(item);
+    const saga = useSaga(item).data;
     const collections = useItemCollections(item, user);
     const specials = useSpecialFeatures(item, user);
     const additionalParts = useAdditionalParts(item, user);
@@ -322,6 +325,8 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
 
         episodes: (
             <>
+                <SagaSection itemId={item.Id} saga={saga} />
+
                 {isBoxSet ? (
                     <DetailSection name='collectionItems'>
                         <CollectionGroups items={childItems} />
@@ -498,7 +503,10 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                 <ItemsSection
                     name='collectionsCollapsible'
                     heading={globalize.translate('Collections')}
-                    items={collections.data ?? []}
+                    // The saga is already there, film by film.
+                    items={(collections.data ?? []).filter(
+                        (collection) => collection.Name !== saga?.Name
+                    )}
                 />
                 <ItemsSection
                     name='similarCollapsible'

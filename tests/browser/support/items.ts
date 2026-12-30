@@ -94,6 +94,15 @@ export const MOVIE = item('movie-1', 'Fixture Movie', 'Movie', {
     ]
 });
 
+/** The film after `MOVIE` in its saga. */
+export const SEQUEL = item('movie-2', 'Fixture Sequel', 'Movie', {
+    MediaType: 'Video',
+    ProductionYear: 2028,
+    MediaSources: [version('movie-2', 'Only version')]
+});
+
+const SAGA = { Name: 'Fixture Saga', Films: [MOVIE, SEQUEL] };
+
 export const SERIES = item('series-1', 'Fixture Series', 'Series', {
     IsFolder: true,
     IsSeries: true,
@@ -154,6 +163,7 @@ const SERIES_TIMER = item(
 
 const ITEMS = [
     MOVIE,
+    SEQUEL,
     SERIES,
     SEASON,
     ...EPISODES,
@@ -177,6 +187,8 @@ export const itemAnswers = (items: readonly Item[] = ITEMS): Answers => ({
         const drawn = [...items, ...ITEMS].find(({ Id }) => Id === params.id);
         return drawn && reply(200, poster(drawn), 'image/svg+xml');
     },
+    'GET /Movies/:id/Saga': ({ params }) =>
+        SAGA.Films.some(({ Id }) => Id === params.id) ? SAGA : reply(204),
     'GET /Shows/:id/Seasons': list([SEASON]),
     'GET /Shows/:id/Episodes': list(EPISODES),
     'GET /LiveTv/Programs': list([]),

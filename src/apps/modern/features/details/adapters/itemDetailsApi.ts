@@ -2,6 +2,7 @@
  * The one place where the Item Details page reaches the server. The components read through the
  * hooks of `api/useItemDetails.ts`, never from here.
  */
+import { fetchSaga } from 'components/playback/saga';
 import { getItemDownloadUrl } from 'lib/tesserafin-sdk/downloadUrl';
 import { loadLibraryApi } from 'lib/tesserafin-sdk/httpApis';
 import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
@@ -352,6 +353,18 @@ export function fetchLyrics(
         type: 'GET',
         dataType: 'json'
     }) as Promise<{ Lyrics?: { Text?: string }[] }>;
+}
+
+/** The films a film belongs with, in order. */
+export interface Saga {
+    Name: string;
+    Films: DetailItem[];
+}
+
+export async function fetchFilmSaga(item: DetailItem): Promise<Saga | null> {
+    return (await fetchSaga(item, [
+        ItemFields.PrimaryImageAspectRatio
+    ])) as Saga | null;
 }
 
 /** The collections an item belongs to. */

@@ -561,3 +561,17 @@
     height: 1px;
     clip-path: inset(50%);
 }
+
+/* From a film to the one before and the one after. */
+.rf-item-details__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rf-spacing-sm, 8px) var(--rf-spacing-lg, 24px);
+    margin-block-end: var(--rf-spacing-md, 16px);
+}
+
+.rf-item-details__steps a {
+    padding-block: var(--rf-spacing-xs, 4px);
+    color: inherit;
+    text-decoration: underline;
+}

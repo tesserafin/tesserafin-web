@@ -1,7 +1,16 @@
 import { expect, test } from '../support/test';
-import type { Browser, Page } from '@playwright/test';
-import { navSearch, searchResultCard, signIn } from './support/b2';
-import { type ApiSession, signInToApi, withApi } from './support/server';
+import {
+    audioButton,
+    audioMenu,
+    chooseFrench,
+    expectFrench,
+    expectPlaying,
+    playButton,
+    seek,
+    Viewer,
+    watchTheEnd
+} from './support/journey';
+import { withApi } from './support/server';
 
 /**
  * A series on a real server: it goes on over the end of a season, on another device, in the language
@@ -10,186 +19,14 @@ import { type ApiSession, signInToApi, withApi } from './support/server';
  * of which the fourth is in English only. "Vanishing Series" has 5, which are deleted here.
  */
 
-const SERIES = 'Long Series';
-const VANISHING_SERIES = 'Vanishing Series';
-const PASSWORD = 'journey-password';
-const TICKS_PER_SECOND = 10_000_000;
-
-interface Episode {
-    Id: string;
-    ParentIndexNumber: number;
-    IndexNumber: number;
-    UserData: { Played: boolean; PlaybackPositionTicks: number };
-}
-
-const codeOf = ({ ParentIndexNumber, IndexNumber }: Episode) =>
-    `S${String(ParentIndexNumber).padStart(2, '0')}E${String(IndexNumber).padStart(2, '0')}`;
-
-/** A viewer who has watched nothing yet, and what the server knows of them. */
-class Viewer {
-    private constructor(
-        readonly name: string,
-        readonly session: ApiSession,
-        private readonly seriesId: string
-    ) {}
-
-    static async create(series = SERIES): Promise<Viewer> {
-        const name = `journey-${Date.now()}`;
-        await withApi(async ({ api }) => {
-            const made = await api.post('/Users/New', {
-                data: { Name: name, Password: PASSWORD }
-            });
-            expect(made.ok(), 'POST /Users/New').toBe(true);
-        });
-        const session = await signInToApi(name, PASSWORD);
-        const found = await session.api.get('/Items', {
-            params: {
-                userId: session.userId,
-                recursive: 'true',
-                includeItemTypes: 'Series',
-                searchTerm: series
-            }
-        });
-        const { Items } = (await found.json()) as { Items: { Id: string }[] };
-        expect(Items, `the server must have "${series}"`).toHaveLength(1);
-        return new Viewer(name, session, Items[0].Id);
-    }
-
-    async remove() {
-        await this.session.api.dispose();
-        await withApi(({ api }) => api.delete(`/Users/${this.session.userId}`));
-    }
-
-    /** Every episode this viewer may see, by its code. */
-    async episodes(): Promise<Map<string, Episode>> {
-        const answer = await this.session.api.get(
-            `/Shows/${this.seriesId}/Episodes`,
-            { params: { userId: this.session.userId, enableUserData: 'true' } }
-        );
-        expect(answer.status(), 'GET /Shows/{id}/Episodes').toBe(200);
-        const { Items } = (await answer.json()) as { Items: Episode[] };
-        return new Map(Items.map((episode) => [codeOf(episode), episode]));
-    }
-
-    async hasWatched(itemId: string) {
-        const answer = await this.session.api.post(
-            `/UserPlayedItems/${itemId}`,
-            { params: { userId: this.session.userId } }
-        );
-        expect(answer.ok(), 'POST /UserPlayedItems').toBe(true);
-    }
-
-    hasWatchedAll = () => this.hasWatched(this.seriesId);
-
-    async stoppedAt(itemId: string, seconds: number) {
-        const answer = await this.session.api.post(
-            `/UserItems/${itemId}/UserData`,
-            {
-                params: { userId: this.session.userId },
-                data: { PlaybackPositionTicks: seconds * TICKS_PER_SECOND }
-            }
-        );
-        expect(answer.ok(), 'POST /UserItems/{id}/UserData').toBe(true);
-    }
-
-    /** What the server says that this viewer watches now on one device. */
-    async isWatching(device: string): Promise<string | null> {
-        const answer = await this.session.api.get('/Sessions');
-        const sessions = (await answer.json()) as {
-            UserId: string;
-            DeviceId: string;
-            NowPlayingItem?: Episode;
-        }[];
-        const playing = sessions.find(
-            ({ UserId, DeviceId, NowPlayingItem }) =>
-                UserId === this.session.userId &&
-                DeviceId === device &&
-                NowPlayingItem
-        );
-        return playing ? codeOf(playing.NowPlayingItem!) : null;
-    }
-}
-
-/** Opens the page of the series on a device where nobody signed in yet. */
-async function openSeries(
-    browser: Browser,
-    name: string,
-    password: string,
-    series = SERIES
-) {
-    const context = await browser.newContext({ locale: 'en-US' });
-    const page = await context.newPage();
-    await signIn(page, name, password);
-    await navSearch(page).click();
-    await page.locator('.rf-search__field input:visible').first().fill(series);
-    const card = searchResultCard(page);
-    await expect(card).toBeVisible({ timeout: 25_000 });
-    await card.focus();
-    await card.press('Enter');
-    await page.waitForURL('**/#/details?id=**');
-    return page;
-}
-
-/** What Play does on the page of the series, which says it. */
-const playButton = (page: Page, name: string | RegExp) =>
-    page
-        .locator('[data-detail-section="mainDetailButtons"]')
-        .getByRole('button', { name });
-
-async function expectPlaying(viewer: Viewer, page: Page, code: string) {
-    const device = await page.evaluate(() =>
-        localStorage.getItem('_tesserafinDeviceId')
-    );
-    expect(device, 'the browser has a device id').toBeTruthy();
-    await expect
-        .poll(() => viewer.isWatching(device!), {
-            timeout: 30_000,
-            message: `${code} must play`
-        })
-        .toBe(code);
-    await page.waitForFunction(() => {
-        const video = document.querySelector('video');
-        return !!video && !video.paused && video.readyState >= 3;
-    });
-}
-
-const seek = (page: Page, seconds: number) =>
-    page.evaluate((to) => {
-        const video = document.querySelector('video')!;
-        video.currentTime = to < 0 ? video.duration + to : to;
-    }, seconds);
-
-/** Lets the episode end by itself. */
-const watchTheEnd = (page: Page) => seek(page, -1.5);
-
-const audioButton = (page: Page) => page.locator('[data-track-menu="audio"]');
-
-async function audioMenu(page: Page) {
-    await page.mouse.move(400, 300);
-    await audioButton(page).click();
-    return page.getByRole('menu');
-}
-
-async function expectFrench(page: Page) {
-    const menu = await audioMenu(page);
-    await expect(
-        menu.getByRole('menuitemradio', { name: /French/ })
-    ).toHaveAttribute('aria-checked', 'true');
-    await page.keyboard.press('Escape');
-    await expect(menu).toHaveCount(0);
-}
-
-async function chooseFrench(page: Page) {
-    const menu = await audioMenu(page);
-    await menu.getByRole('menuitemradio', { name: /French/ }).click();
-}
+const aViewer = () => Viewer.create('Series', 'Long Series');
 
 test.describe('a series on a real server', () => {
     test.setTimeout(180_000);
     let viewer: Viewer;
 
     test.beforeEach(async () => {
-        viewer = await Viewer.create();
+        viewer = await aViewer();
     });
 
     test.afterEach(() => viewer.remove());
@@ -202,7 +39,7 @@ test.describe('a series on a real server', () => {
         await viewer.hasWatched(before.get('S01E103')!.Id);
         await viewer.stoppedAt(before.get('S01E104')!.Id, 10);
 
-        const first = await openSeries(browser, viewer.name, PASSWORD);
+        const first = await viewer.open(browser);
         await playButton(first, 'Resume S01E104 · 0:10').click();
         await expectPlaying(viewer, first, 'S01E104');
         expect(
@@ -236,16 +73,16 @@ test.describe('a series on a real server', () => {
             expect(watched.get(code)!.UserData.Played, code).toBe(true);
         }
 
-        const second = await openSeries(browser, viewer.name, PASSWORD);
+        const second = await viewer.open(browser);
         await playButton(second, /^Resume S02E01 · 0:/).click();
         await expectPlaying(viewer, second, 'S02E01');
         await expectFrench(second);
         await second.context().close();
 
         // Nobody else is concerned
-        const other = await Viewer.create();
+        const other = await aViewer();
         try {
-            const theirs = await openSeries(browser, other.name, PASSWORD);
+            const theirs = await other.open(browser);
             await expect(playButton(theirs, 'Play S01E01')).toBeVisible({
                 timeout: 25_000
             });
@@ -264,7 +101,7 @@ test.describe('a series on a real server', () => {
         const expected = codes.slice(codes.indexOf('S01E80'));
         expect(expected).toHaveLength(31);
 
-        const page = await openSeries(browser, viewer.name, PASSWORD);
+        const page = await viewer.open(browser);
         const pages: number[] = [];
         let refusals = 1;
         await page.route(/\/Shows\/[^/]+\/Episodes/i, (route) => {
@@ -306,7 +143,7 @@ test.describe('a series on a real server', () => {
         const episodes = await viewer.episodes();
         await viewer.hasWatched(episodes.get('S02E02')!.Id);
 
-        const page = await openSeries(browser, viewer.name, PASSWORD);
+        const page = await viewer.open(browser);
         await playButton(page, 'Play S02E03').click();
         await expectPlaying(viewer, page, 'S02E03');
         // The file starts in French: the choice is made by going there and back.
@@ -331,15 +168,10 @@ test.describe('a series on a real server', () => {
     test('goes on after the episodes that are deleted while it plays', async ({
         browser
     }) => {
-        const guest = await Viewer.create(VANISHING_SERIES);
+        const guest = await Viewer.create('Series', 'Vanishing Series');
         try {
             const episodes = await guest.episodes();
-            const page = await openSeries(
-                browser,
-                guest.name,
-                PASSWORD,
-                VANISHING_SERIES
-            );
+            const page = await guest.open(browser);
             await playButton(page, 'Play S01E01').click();
             await expectPlaying(guest, page, 'S01E01');
 
@@ -364,7 +196,7 @@ test.describe('a series on a real server', () => {
         const episodes = await viewer.episodes();
         await viewer.stoppedAt(episodes.get('S01E03')!.Id, 10);
 
-        const page = await openSeries(browser, viewer.name, PASSWORD);
+        const page = await viewer.open(browser);
         await playButton(page, 'Resume S01E03 · 0:10').click();
         await expectPlaying(viewer, page, 'S01E03');
         await watchTheEnd(page);

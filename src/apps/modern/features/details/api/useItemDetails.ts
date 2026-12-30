@@ -15,6 +15,7 @@ import {
     fetchChannelGuide,
     fetchChildren,
     fetchCurrentUser,
+    fetchFilmSaga,
     fetchItemCollections,
     fetchItemsByName,
     fetchLyrics,
@@ -33,7 +34,8 @@ import {
     getDetailsApiClient,
     type DetailItem,
     type DetailUser,
-    type ItemList
+    type ItemList,
+    type Saga
 } from '../adapters/itemDetailsApi';
 import {
     ITEMS_BY_NAME_TYPES,
@@ -168,6 +170,17 @@ export function useSimilarItems(
         queryKey: sectionKey('similar', item),
         enabled: Boolean(item && SIMILAR_TYPES.includes(item.Type ?? '')),
         queryFn: () => fetchSimilarItems(item as DetailItem)
+    });
+}
+
+/** The saga of a film. */
+export function useSaga(
+    item: DetailItem | undefined
+): SectionQuery<Saga | null> {
+    return useQuery({
+        queryKey: sectionKey('saga', item),
+        enabled: item?.Type === 'Movie',
+        queryFn: () => fetchFilmSaga(item as DetailItem)
     });
 }
 

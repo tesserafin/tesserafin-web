@@ -406,11 +406,11 @@ function rowsFor(
     act: (action: 'suboffset' | 'stats') => void,
     resetPreference: () => void
 ): Row[] {
-    const reset: Row[] = tracks.canResetSeriesTracks
+    const reset: Row[] = tracks.canResetTracks
         ? [
               {
-                  key: 'reset-series',
-                  name: globalize.translate('ResetSeriesTrack'),
+                  key: 'reset',
+                  name: globalize.translate('ResetTracks'),
                   onSelect: resetPreference
               }
           ]

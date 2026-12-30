@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 434,
+    "fileCount": 435,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "af81a192f4eba0bb65b49758edf5043cf07d43a48028208b493a5dff32d89e25"
+            "sha256": "05471ff853adcf516c31f5c895493c1e5df44e2d1eea019da8854b664161738a"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -118,7 +118,7 @@
         },
         {
             "path": "api/movie-api.ts",
-            "sha256": "b9c5606fe77ea4db5206e7e7c5543a29af5678cbde24fc72c94bc4908db9447f"
+            "sha256": "f74dd52fe0a19bd57c3b9c282ee7652d7839229b8005b2cc98ea2ddb4f34c3aa"
         },
         {
             "path": "api/music-genre-api.ts",
@@ -138,7 +138,7 @@
         },
         {
             "path": "api/playback-api.ts",
-            "sha256": "8ff75f1636ce41ee52b467b937a0cf5a8b12684e2b0af2e9600148c2d09ef254"
+            "sha256": "d476fc76ced7f9d17568f780f239ae922e868c9246e125ea8a5acc2943526816"
         },
         {
             "path": "api/playback-credentials-api.ts",
@@ -766,7 +766,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "121072f38cc1d0b559be012eb39e0b2e8a97b881419580326b47918f6c8f69c3"
+            "sha256": "9abafda076bb374b95a88f5ab952d7ca896ad0ceeed8b96d128b4076a65efb53"
         },
         {
             "path": "models/iso-type.ts",
@@ -1363,6 +1363,10 @@
         {
             "path": "models/restart-required-message.ts",
             "sha256": "f25cf418bbcac9e7683a6ab2d38fa259907d58c3fa56532b0dbf71cd6cd3b5ce"
+        },
+        {
+            "path": "models/saga-dto.ts",
+            "sha256": "1cbfd882ea121b5bd92efa355e23c15e3c8096166e2ebc4873da99812598d54f"
         },
         {
             "path": "models/scheduled-task-ended-message.ts",

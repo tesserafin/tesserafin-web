@@ -22,6 +22,7 @@ export type DetailSectionName =
     | 'seriesTimerScheduleSection'
     | 'collectionItems'
     | 'nextUpSection'
+    | 'sagaSection'
     | 'programGuideSection'
     | 'listChildrenCollapsible'
     | 'childrenCollapsible'

@@ -33,7 +33,7 @@ export interface PlaybackRef {
 
 export interface PlayerTracks {
     ref: PlaybackRef;
-    canResetSeriesTracks: boolean;
+    canResetTracks: boolean;
     audio: TrackStream[];
     audioIndex: number | null;
     subtitles: TrackStream[];
@@ -79,7 +79,7 @@ export function readTracks(): PlayerTracks | null {
 
     return {
         ref,
-        canResetSeriesTracks: !!localEpisode(ref),
+        canResetTracks: !!seriesOrSagaItem(ref),
         audio: playbackManager.audioTracks(player),
         audioIndex: playbackManager.getAudioStreamIndex(player) ?? null,
         subtitles,
@@ -150,10 +150,12 @@ export function subscribeTracks(onChange: () => void): () => void {
     };
 }
 
-function localEpisode(ref: PlaybackRef) {
+/** What is played here, when a choice of tracks is kept for the ones that follow it. */
+function seriesOrSagaItem(ref: PlaybackRef) {
     if (!ref.player.isLocalPlayer || !ref.itemId) return;
     const item = playbackManager.currentItem(ref.player);
-    if (item?.Type === 'Episode' && item.ServerId) return item;
+    if ((item?.Type === 'Episode' || item?.isOfSaga) && item.ServerId)
+        return item;
 }
 
 // A slow save must finish before a subsequent change or reset. Keep audio
@@ -171,7 +173,7 @@ export function rememberTrack(
     index?: number
 ) {
     if (!isCurrent(ref) || !ref.itemId) return;
-    const item = localEpisode(ref);
+    const item = seriesOrSagaItem(ref);
     if (!item?.ServerId) return;
     const api = ServerConnections.getTesserafinApi(item.ServerId);
     if (!api) return;
@@ -187,7 +189,7 @@ export function rememberTrack(
         item.ServerId
     )?.getCurrentUserId();
     if (!viewer) return;
-    const episodeId = ref.itemId;
+    const { itemId } = ref;
     const save = async () => {
         if (previous) await previous;
         if (
@@ -198,12 +200,11 @@ export function rememberTrack(
         )
             return;
         try {
-            await playback.setSeriesTrackPreference({ episodeId, type, index });
+            await playback.setTrackPreference({ itemId, type, index });
             if (index == null && isCurrent(ref))
-                toast(globalize.translate('SeriesTrackReset'));
+                toast(globalize.translate('TracksReset'));
         } catch {
-            if (isCurrent(ref))
-                toast(globalize.translate('SeriesTrackSaveFailed'));
+            if (isCurrent(ref)) toast(globalize.translate('TracksNotKept'));
         }
     };
     const request = save().finally(() => {

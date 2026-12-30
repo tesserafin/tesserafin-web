@@ -133,6 +133,7 @@ test('the two themes show the same sections in another order', async ({
         'overview',
         'itemTags',
         'itemDetailsGroup',
+        'sagaSection',
         'castCollapsible'
     ]);
     expect(glass.sections).not.toEqual(classic.sections);

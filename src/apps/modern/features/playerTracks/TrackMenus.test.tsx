@@ -148,7 +148,7 @@ vi.mock('apps/modern/features/playerPanels/subtitleOffset', () => ({
 const saveTrack = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 vi.mock('lib/tesserafin-sdk/generated/api/playback-api', () => ({
     PlaybackApi: class {
-        setSeriesTrackPreference = saveTrack;
+        setTrackPreference = saveTrack;
     }
 }));
 
@@ -274,8 +274,8 @@ describe('the track adapter', () => {
         state.item = { Id: 'another' };
         setAudio(ref, 1);
         expect(saveTrack.mock.calls).toEqual([
-            [{ episodeId: 'episode', type: 'Audio', index: 2 }],
-            [{ episodeId: 'episode', type: 'Subtitle', index: -1 }]
+            [{ itemId: 'episode', type: 'Audio', index: 2 }],
+            [{ itemId: 'episode', type: 'Subtitle', index: -1 }]
         ]);
     });
 
@@ -561,7 +561,7 @@ describe('the track menus', () => {
         act(() => button('audio')!.click());
         act(() => row('Français').click());
         act(() => button('audio')!.click());
-        act(() => row('ResetSeriesTrack').click());
+        act(() => row('ResetTracks').click());
         api.viewer = 'other';
         await flush();
         api.viewer = 'viewer';
@@ -581,16 +581,16 @@ describe('the track menus', () => {
             act(() => button(kind)!.click());
             act(() => row(active).click());
             act(() => button(kind)!.click());
-            act(() => row('ResetSeriesTrack').click());
+            act(() => row('ResetTracks').click());
             expect(document.activeElement).toBe(button(kind));
         }
         expect(saveTrack).toHaveBeenCalledTimes(2);
         await flush();
         expect(saveTrack.mock.calls).toEqual([
-            [{ episodeId: 'episode', type: 'Audio', index: 1 }],
-            [{ episodeId: 'episode', type: 'Subtitle', index: -1 }],
-            [{ episodeId: 'episode', type: 'Audio' }],
-            [{ episodeId: 'episode', type: 'Subtitle' }]
+            [{ itemId: 'episode', type: 'Audio', index: 1 }],
+            [{ itemId: 'episode', type: 'Subtitle', index: -1 }],
+            [{ itemId: 'episode', type: 'Audio' }],
+            [{ itemId: 'episode', type: 'Subtitle' }]
         ]);
         expect(toast).toHaveBeenCalledTimes(2);
         expect(state.calls).toEqual([]);

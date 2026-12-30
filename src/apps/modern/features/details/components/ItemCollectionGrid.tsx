@@ -10,6 +10,8 @@ import { itemHref, primaryImageUrl } from '../utils/links';
 interface ItemCollectionGridProps {
     items: DetailItem[];
     aspect?: MediaCardImageAspect;
+    /** The item of the page, when it is one of them: its card says so. */
+    currentId?: string;
     /** Accessible name when the enclosing section's heading is suppressed. */
     label?: string;
 }
@@ -18,6 +20,7 @@ interface ItemCollectionGridProps {
 const ItemCollectionGrid: FC<ItemCollectionGridProps> = ({
     items,
     aspect = 'poster',
+    currentId,
     label
 }) => (
     <MediaGrid
@@ -30,9 +33,14 @@ const ItemCollectionGrid: FC<ItemCollectionGridProps> = ({
                 key={item.Id ?? item.Name}
                 title={item.Name ?? ''}
                 subtitle={
-                    item.ProductionYear
-                        ? String(item.ProductionYear)
-                        : undefined
+                    [
+                        item.ProductionYear,
+                        currentId &&
+                            item.Id === currentId &&
+                            globalize.translate('SagaThisFilm')
+                    ]
+                        .filter(Boolean)
+                        .join(' · ') || undefined
                 }
                 imageUrl={primaryImageUrl(item)}
                 imageAspect={aspect}

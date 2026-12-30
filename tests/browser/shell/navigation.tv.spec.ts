@@ -109,5 +109,8 @@ test('a page stays at its top while the focus is on its first screen', async ({
     await expect
         .poll(async () => (await focused()).scrolled)
         .toBeGreaterThan(0);
-    expect((await focused()).bottom).toBeLessThanOrEqual(height);
+    // Once it has caught up with it.
+    await expect
+        .poll(async () => (await focused()).bottom)
+        .toBeLessThanOrEqual(height);
 });

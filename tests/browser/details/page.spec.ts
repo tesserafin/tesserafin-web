@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 
 import type { Page } from '@playwright/test';
 
-import { MOVIE, SEASON, SERIES, itemAnswers } from '../support/items';
+import { MOVIE, SEASON, SEQUEL, SERIES, itemAnswers } from '../support/items';
 import { quiet } from '../support/quiet';
 import { list, reply } from '../support/server';
 import { type Serve, expect, test } from '../support/test';
@@ -128,6 +128,29 @@ test('the play button asks the server to play this item', async ({
     await expect
         .poll(() => server.asked('POST /Playback/Sessions')[0]?.body)
         .toMatchObject({ ItemId: MOVIE.Id });
+});
+
+test('a film shows its saga, and leads to the next film and back', async ({
+    page,
+    serve
+}) => {
+    await serveItems(serve);
+    await openItem(page, MOVIE.Id);
+    const saga = page.locator(`${PAGE} [data-detail-section="sagaSection"]`);
+    await expect(saga.locator('.rf-media-card__title')).toHaveText([
+        'Fixture Movie',
+        'Fixture Sequel'
+    ]);
+    await expect(saga.locator('[rel="prev"]')).toHaveCount(0);
+
+    await saga.locator('[rel="next"]').press('Enter');
+    await expect(
+        page.locator(`${PAGE} [data-detail-section="nameContainer"] h1`)
+    ).toHaveText(SEQUEL.Name);
+    await expect(saga.locator('[rel="next"]')).toHaveCount(0);
+    await expect(saga.locator('[rel="prev"]')).toHaveText(
+        'Previous: Fixture Movie'
+    );
 });
 
 test('a series shows its seasons, and a season its episodes', async ({

@@ -23,7 +23,11 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ItemFields } from '../models';
 // @ts-ignore
+import type { ProblemDetails } from '../models';
+// @ts-ignore
 import type { RecommendationDto } from '../models';
+// @ts-ignore
+import type { SagaDto } from '../models';
 /**
  * MovieApi - axios parameter creator
  * @export
@@ -88,6 +92,48 @@ export const MovieApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Gets the saga of a film: the films before and after it, in order.
+         * @param {string} itemId The film.
+         * @param {Array<ItemFields>} [fields] Optional. The fields to return.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSaga: async (itemId: string, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'itemId' is not null or undefined
+            assertParamExists('getSaga', 'itemId', itemId)
+            const localVarPath = `/Movies/{itemId}/Saga`
+                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (fields) {
+                localVarQueryParameter['fields'] = fields;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -115,6 +161,20 @@ export const MovieApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['MovieApi.getMovieRecommendations']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @summary Gets the saga of a film: the films before and after it, in order.
+         * @param {string} itemId The film.
+         * @param {Array<ItemFields>} [fields] Optional. The fields to return.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSaga(itemId: string, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SagaDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSaga(itemId, fields, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MovieApi.getSaga']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -135,6 +195,16 @@ export const MovieApiFactory = function (configuration?: Configuration, basePath
         getMovieRecommendations(requestParameters: MovieApiGetMovieRecommendationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<RecommendationDto>> {
             return localVarFp.getMovieRecommendations(requestParameters.userId, requestParameters.parentId, requestParameters.fields, requestParameters.categoryLimit, requestParameters.itemLimit, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @summary Gets the saga of a film: the films before and after it, in order.
+         * @param {MovieApiGetSagaRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSaga(requestParameters: MovieApiGetSagaRequest, options?: RawAxiosRequestConfig): AxiosPromise<SagaDto> {
+            return localVarFp.getSaga(requestParameters.itemId, requestParameters.fields, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -153,6 +223,16 @@ export interface MovieApiInterface {
      * @memberof MovieApiInterface
      */
     getMovieRecommendations(requestParameters?: MovieApiGetMovieRecommendationsRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<RecommendationDto>>;
+
+    /**
+     * 
+     * @summary Gets the saga of a film: the films before and after it, in order.
+     * @param {MovieApiGetSagaRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MovieApiInterface
+     */
+    getSaga(requestParameters: MovieApiGetSagaRequest, options?: RawAxiosRequestConfig): AxiosPromise<SagaDto>;
 
 }
 
@@ -199,6 +279,27 @@ export interface MovieApiGetMovieRecommendationsRequest {
 }
 
 /**
+ * Request parameters for getSaga operation in MovieApi.
+ * @export
+ * @interface MovieApiGetSagaRequest
+ */
+export interface MovieApiGetSagaRequest {
+    /**
+     * The film.
+     * @type {string}
+     * @memberof MovieApiGetSaga
+     */
+    readonly itemId: string
+
+    /**
+     * Optional. The fields to return.
+     * @type {Array<ItemFields>}
+     * @memberof MovieApiGetSaga
+     */
+    readonly fields?: Array<ItemFields>
+}
+
+/**
  * MovieApi - object-oriented interface
  * @export
  * @class MovieApi
@@ -215,6 +316,18 @@ export class MovieApi extends BaseAPI implements MovieApiInterface {
      */
     public getMovieRecommendations(requestParameters: MovieApiGetMovieRecommendationsRequest = {}, options?: RawAxiosRequestConfig) {
         return MovieApiFp(this.configuration).getMovieRecommendations(requestParameters.userId, requestParameters.parentId, requestParameters.fields, requestParameters.categoryLimit, requestParameters.itemLimit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Gets the saga of a film: the films before and after it, in order.
+     * @param {MovieApiGetSagaRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MovieApi
+     */
+    public getSaga(requestParameters: MovieApiGetSagaRequest, options?: RawAxiosRequestConfig) {
+        return MovieApiFp(this.configuration).getSaga(requestParameters.itemId, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

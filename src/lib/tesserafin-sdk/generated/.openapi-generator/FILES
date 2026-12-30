@@ -340,6 +340,7 @@ models/reorder-content-packs-request.ts
 models/repeat-mode.ts
 models/replace-playback-session-request.ts
 models/restart-required-message.ts
+models/saga-dto.ts
 models/scheduled-task-ended-message.ts
 models/scheduled-tasks-info-message.ts
 models/scheduled-tasks-info-start-message.ts
