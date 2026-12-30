@@ -38,7 +38,7 @@ export interface VirtualFolderInfo {
      */
     'ItemId'?: string | null;
     /**
-     * 
+     * What an administrator chooses for a library. Everything else is decided by the server.
      * @type {LibraryOptions}
      * @memberof VirtualFolderInfo
      */

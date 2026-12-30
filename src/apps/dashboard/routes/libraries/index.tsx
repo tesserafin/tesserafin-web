@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import Page from 'components/Page';
 import globalize from 'lib/globalize';
 import Box from '@mui/material/Box';
@@ -12,15 +12,15 @@ import { TaskState } from 'lib/tesserafin-sdk';
 import Grid from '@mui/material/Grid';
 import LibraryCard from 'apps/dashboard/features/libraries/components/LibraryCard';
 import Loading from 'components/loading/LoadingComponent';
-import MediaLibraryCreator from 'components/mediaLibraryCreator/mediaLibraryCreator';
-import getCollectionTypeOptions from 'apps/dashboard/features/libraries/utils/collectionTypeOptions';
+import { LibraryDialog } from 'apps/dashboard/features/libraries/components/LibraryDialog';
 import Alert from '@mui/material/Alert';
 import { useApi } from 'hooks/useApi';
 import { invalidateVirtualFolders } from 'apps/dashboard/features/libraries/api/invalidateVirtualFolders';
 import { Icon } from 'ui/components/Icon/Icon';
 
 export const Component = () => {
-    const { user } = useApi();
+    const { api, user } = useApi();
+    const [isAdding, setIsAdding] = useState(false);
     const {
         data: virtualFolders,
         isPending: isVirtualFoldersPending,
@@ -35,17 +35,6 @@ export const Component = () => {
         () => tasks?.find((value) => value.Key === 'RefreshLibrary'),
         [tasks]
     );
-
-    const showMediaLibraryCreator = useCallback(() => {
-        const mediaLibraryCreator = new MediaLibraryCreator({
-            collectionTypeOptions: getCollectionTypeOptions(),
-            refresh: true
-        }) as Promise<boolean>;
-
-        void mediaLibraryCreator.then((hasChanges: boolean) => {
-            if (hasChanges) invalidateVirtualFolders(user);
-        });
-    }, [user]);
 
     const onScanLibraries = useCallback(() => {
         if (librariesTask?.Id) {
@@ -84,7 +73,7 @@ export const Component = () => {
                         >
                             <Button
                                 startIcon={<Icon name='add' />}
-                                onClick={showMediaLibraryCreator}
+                                onClick={() => setIsAdding(true)}
                             >
                                 {globalize.translate('ButtonAddMediaLibrary')}
                             </Button>
@@ -128,6 +117,16 @@ export const Component = () => {
                     </Stack>
                 )}
             </Box>
+            {isAdding && api && (
+                <LibraryDialog
+                    api={api}
+                    onClose={() => setIsAdding(false)}
+                    onSaved={() => {
+                        setIsAdding(false);
+                        invalidateVirtualFolders(user);
+                    }}
+                />
+            )}
         </Page>
     );
 };

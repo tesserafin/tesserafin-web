@@ -3,22 +3,33 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
+import { useQuery } from '@tanstack/react-query';
 import React, { type FC, useState } from 'react';
 
 import globalize from 'lib/globalize';
+import type { TesserafinApi } from 'lib/tesserafin-sdk';
+import { EnvironmentApi } from 'lib/tesserafin-sdk/generated/api/environment-api';
 import Button from 'ui/components/Button/Button';
 import { Icon } from 'ui/components/Icon/Icon';
 import { Loading } from 'ui/components/Loading/Loading';
 
-import { getEnvironmentApi, useAnswer, wizardApi } from '../api';
-
 interface FolderPickerProps {
+    api: TesserafinApi;
     onPick: (path: string) => void;
     onCancel: () => void;
 }
 
 /** The content of a dialog that finds a folder on the server: one walks to it, or types its path. */
-export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
+export const FolderPicker: FC<FolderPickerProps> = ({
+    api,
+    onPick,
+    onCancel
+}) => {
+    const environment = new EnvironmentApi(
+        api.configuration,
+        undefined,
+        api.axiosInstance
+    );
     /** Empty at the top, where the disks are. */
     const [path, setPath] = useState('');
     const [typed, setTyped] = useState('');
@@ -27,15 +38,20 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
         isError,
         isPending,
         isSuccess
-    } = useAnswer(['Folders', path], async (api) => {
-        const environment = getEnvironmentApi(api);
-        const { data } = path
-            ? await environment.getDirectoryContents({
-                  path,
-                  includeDirectories: true
-              })
-            : await environment.getDrives();
-        return data;
+    } = useQuery({
+        queryKey: ['Folders', path],
+        queryFn: async () => {
+            const { data } = path
+                ? await environment.getDirectoryContents({
+                      path,
+                      includeDirectories: true
+                  })
+                : await environment.getDrives();
+            return data;
+        },
+        gcTime: 0,
+        // The dialog says what failed, and a second try is one press away.
+        retry: false
     });
 
     const open = (folder: string) => {
@@ -44,7 +60,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
     };
 
     const openParent = async () => {
-        const { data } = await getEnvironmentApi(wizardApi())
+        const { data } = await environment
             .getParentPath({ path })
             .catch(() => ({ data: '' }));
         open(data || '');
@@ -53,7 +69,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
     return (
         <form
             onSubmit={(event) => {
-                // The form of the step is around this one in React, not in the page.
+                // Another form may be around this one in React, not in the page.
                 event.preventDefault();
                 event.stopPropagation();
                 if (typed.trim() !== path) open(typed.trim());
@@ -61,7 +77,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
             }}
         >
             <DialogTitle>{globalize.translate('HeaderSelectPath')}</DialogTitle>
-            <DialogContent className='wizardDialog'>
+            <DialogContent className='libraryDialog'>
                 <TextField
                     id='txtFolderPath'
                     label={globalize.translate('LabelPath')}
@@ -82,7 +98,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({ onPick, onCancel }) => {
                     </Alert>
                 )}
                 {isPending && <Loading />}
-                <ul className='wizardFolders'>
+                <ul className='libraryFolders'>
                     {path && (
                         <li>
                             <Button

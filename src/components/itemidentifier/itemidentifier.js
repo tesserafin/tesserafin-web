@@ -274,7 +274,7 @@ function addExternalIds(container, idList) {
     }
 }
 
-function initializeDialog(dialog, item, lookup, library) {
+function initializeDialog(dialog, item, lookup) {
     const series = item.Type === 'Series';
     const form = dialog.querySelector('.popupIdentifyForm');
     const title = dialog.querySelector('#txtLookupName');
@@ -306,7 +306,6 @@ function initializeDialog(dialog, item, lookup, library) {
     let application;
     let changed = false;
     let closed = false;
-    let providerSelect;
 
     function cancelPreview() {
         previewRequest?.abort();
@@ -363,38 +362,6 @@ function initializeDialog(dialog, item, lookup, library) {
         summary.textContent = globalize.translate('IdentifyMoreOptions');
         options.before(more);
         more.append(summary, options);
-        more.addEventListener('toggle', async () => {
-            if (!more.open || providerSelect) return;
-            try {
-                const { data } = await library.getLibraryOptionsInfo({
-                    libraryContentType: 'tvshows'
-                });
-                const fetchers = data.TypeOptions?.find(
-                    (entry) => entry.Type === 'Series'
-                )?.MetadataFetchers;
-                if (
-                    closed ||
-                    providerSelect ||
-                    !fetchers?.some((fetcher) => fetcher.Name)
-                )
-                    return;
-
-                const label = document.createElement('label');
-                label.className = 'selectContainer';
-                label.textContent = globalize.translate('IdentifyProvider');
-                providerSelect = document.createElement('select');
-                providerSelect.append(
-                    new Option(globalize.translate('IdentifyAllProviders'), '')
-                );
-                for (const { Name } of fetchers) {
-                    if (Name) providerSelect.append(new Option(Name, Name));
-                }
-                label.append(providerSelect);
-                options.prepend(label);
-            } catch {
-                // Title and explicit ID searches still work.
-            }
-        });
     }
     lookup
         .getExternalIdInfos({ itemId: item.Id })
@@ -469,8 +436,6 @@ function initializeDialog(dialog, item, lookup, library) {
             if (input) query.SearchInfo.Name = input;
             if (year.value) query.SearchInfo.Year = Number(year.value);
         }
-        if (providerSelect?.value)
-            query.SearchProviderName = providerSelect.value;
 
         const request = new AbortController();
         searchRequest = request;
@@ -654,16 +619,14 @@ export async function show(itemId, serverId) {
     let dialog;
     let item;
     let lookup;
-    let library;
     try {
         const api = ServerConnections.getTesserafinApi(serverId);
-        library = getLibraryApi(api);
         lookup = new ItemLookupApi(
             api.configuration,
             undefined,
             api.axiosInstance
         );
-        ({ data: item } = await library.getItem({ itemId }));
+        ({ data: item } = await getLibraryApi(api).getItem({ itemId }));
         dialog = dialogHelper.createDialog({
             size: 'tall',
             removeOnClose: true,
@@ -684,7 +647,7 @@ export async function show(itemId, serverId) {
         loading.hide();
     }
 
-    return initializeDialog(dialog, item, lookup, library);
+    return initializeDialog(dialog, item, lookup);
 }
 
 export default { show };

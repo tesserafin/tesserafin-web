@@ -31,23 +31,10 @@ import type {
     UserConfiguration,
     UserDto,
     UserItemDataDto,
-    UserPolicy,
-    VirtualFolderInfo
+    UserPolicy
 } from './generated/models';
 
 export interface SessionOperations {
-    addMediaPath(
-        virtualFolderName: string,
-        mediaPath: string,
-        networkSharePath: string,
-        refreshLibrary?: boolean
-    ): Promise<void>;
-    addVirtualFolder(
-        name: string,
-        type?: string,
-        refreshLibrary?: boolean,
-        libraryOptions?: any
-    ): Promise<void>;
     cancelLiveTvSeriesTimer(id: string): Promise<void>;
     cancelLiveTvTimer(id: string): Promise<void>;
     createLiveTvSeriesTimer(item: string): Promise<void>;
@@ -155,7 +142,6 @@ export interface SessionOperations {
         options?: any,
         userId?: string
     ): Promise<BaseItemDtoQueryResult>;
-    getVirtualFolders(): Promise<VirtualFolderInfo[]>;
     markPlayed(
         userId: string,
         itemId: string,
@@ -167,17 +153,6 @@ export interface SessionOperations {
         date: Date
     ): Promise<UserItemDataDto>;
     refreshItem(itemId: string, options?: any): Promise<void>;
-    removeMediaPath(
-        virtualFolderName: string,
-        mediaPath: string,
-        refreshLibrary?: boolean
-    ): Promise<void>;
-    removeVirtualFolder(name: string, refreshLibrary?: boolean): Promise<void>;
-    renameVirtualFolder(
-        name: string,
-        newName: string,
-        refreshLibrary?: boolean
-    ): Promise<void>;
     reportCapabilities(capabilities: ClientCapabilitiesDto): Promise<void>;
     reportPlaybackProgress(options: PlaybackProgressInfo): Promise<void>;
     reportPlaybackStart(options: PlaybackStartInfo): Promise<void>;
@@ -219,7 +194,6 @@ export interface SessionOperations {
     updateItem(item: BaseItemDto): Promise<void>;
     updateLiveTvSeriesTimer(item: SeriesTimerInfoDto): Promise<void>;
     updateLiveTvTimer(item: TimerInfoDto): Promise<void>;
-    updateMediaPath(virtualFolderName: string, pathInfo: any): Promise<void>;
     updateNamedConfiguration(name: string, configuration: any): Promise<void>;
     updateUserConfiguration(
         userId: string,
@@ -233,7 +207,6 @@ export interface SessionOperations {
     ): Promise<void>;
     updateUserPolicy(userId: string, policy: UserPolicy): Promise<void>;
     updateUser(user: UserDto): Promise<void>;
-    updateVirtualFolderOptions(id: string, libraryOptions?: any): Promise<void>;
     uploadItemImage(
         itemId: string,
         imageType: ImageType,
@@ -268,7 +241,6 @@ const itemPath = (id: string) => `/Items/${segment(id)}`;
 const userPath = (id: string) => `/Users/${segment(id)}`;
 const tvPath = (name: string, id?: string | null) =>
     `/LiveTv/${name}${id == null ? '' : `/${segment(id)}`}`;
-const libraryFolders = '/Library/VirtualFolders';
 
 // Screen-level operations use the current server contract and the connection's request transport.
 const reads = {
@@ -290,8 +262,7 @@ const reads = {
     getSessions: '/Sessions',
     getSystemInfo: '/System/Info',
     getUpcomingEpisodes: '/Shows/Upcoming',
-    getUsers: '/Users',
-    getVirtualFolders: libraryFolders
+    getUsers: '/Users'
 };
 
 const userCollections = {
@@ -661,61 +632,6 @@ export const requestOperations: Operations = {
     },
     downloadRemoteImage(options) {
         return remoteImageRequest(this, 'POST', '/Download', options);
-    },
-    addVirtualFolder(name, collectionType, refreshLibrary, libraryOptions) {
-        return this.request(
-            'POST',
-            libraryFolders,
-            { name, collectionType, refreshLibrary: !!refreshLibrary },
-            { LibraryOptions: libraryOptions }
-        );
-    },
-    removeVirtualFolder(name, refreshLibrary) {
-        return this.request('DELETE', libraryFolders, {
-            name,
-            refreshLibrary: !!refreshLibrary
-        });
-    },
-    renameVirtualFolder(name, newName, refreshLibrary) {
-        return this.request('POST', `${libraryFolders}/Name`, {
-            name,
-            newName,
-            refreshLibrary: !!refreshLibrary
-        });
-    },
-    addMediaPath(name, path, networkPath, refreshLibrary) {
-        return this.request(
-            'POST',
-            `${libraryFolders}/Paths`,
-            { refreshLibrary: !!refreshLibrary },
-            {
-                Name: name,
-                PathInfo: { Path: path, NetworkPath: networkPath || undefined }
-            }
-        );
-    },
-    removeMediaPath(name, path, refreshLibrary) {
-        return this.request('DELETE', `${libraryFolders}/Paths`, {
-            name,
-            path,
-            refreshLibrary: !!refreshLibrary
-        });
-    },
-    updateMediaPath(name, pathInfo) {
-        return this.request(
-            'POST',
-            `${libraryFolders}/Paths/Update`,
-            undefined,
-            { Name: name, PathInfo: pathInfo }
-        );
-    },
-    updateVirtualFolderOptions(id, libraryOptions) {
-        return this.request(
-            'POST',
-            `${libraryFolders}/LibraryOptions`,
-            undefined,
-            { Id: id, LibraryOptions: libraryOptions }
-        );
     },
     restartServer() {
         return this.request('POST', '/System/Restart');

@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 460,
+    "fileCount": 451,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "9f8b9e52fe454c181a607a64cae56b7c3367ea88b95367b2426151265fbf46ef"
+            "sha256": "0bdb827a520fc5e18d47ca33bd0cca2c02c7863e7761d018e812a8f6398ae50b"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -86,11 +86,11 @@
         },
         {
             "path": "api/library-api.ts",
-            "sha256": "6d21c1ad3f59fcb70a582f7710a7caa0c42107a81a38fb414c235900277ad7e7"
+            "sha256": "3289a646596cf8cc846d03a2094e4326a0b13c2817c01320c9571602071ac31b"
         },
         {
             "path": "api/library-structure-api.ts",
-            "sha256": "e43c7d79052fb6d794eb2d7d3a5fdd128dadd10691bf189ff255e80b6a7da09d"
+            "sha256": "f296f4c66ab70857a4384d7365b3ec222f95ae5a54dac5154c04fe2bdbb7dc02"
         },
         {
             "path": "api/live-tv-api.ts",
@@ -190,7 +190,7 @@
         },
         {
             "path": "api/system-api.ts",
-            "sha256": "6f1c48c89c752c4fbf78a814fc037ffd9bf3c9128cb541d6d62012830cac851d"
+            "sha256": "acd048db78a9e944da61f1f1475823de670dc1a20fc2c15b8efadb59f28176d3"
         },
         {
             "path": "api/trailer-api.ts",
@@ -270,7 +270,7 @@
         },
         {
             "path": "models/add-virtual-folder-dto.ts",
-            "sha256": "610202d1a44605c629b41c90fa4afa5fbf100f7dacc25ec5445b4f54d9b4d5ef"
+            "sha256": "6e0e37489da0f7375af6a58ee68030002ca38a6352268566c8c92af89837c8da"
         },
         {
             "path": "models/adoption-apply-dto.ts",
@@ -637,10 +637,6 @@
             "sha256": "b5c5ec749a51a1388e534457adc4b1a1daa2dc9f8cf51ac331ed328a57676278"
         },
         {
-            "path": "models/embedded-subtitle-options.ts",
-            "sha256": "104caa3599e5a38f96a1d020be02d696fce86b40cafce020f6c7880772661ec5"
-        },
-        {
             "path": "models/encoder-preset.ts",
             "sha256": "53ea58748e8d4a81e6cb961255dba606975bb7adba6564f101534b49856eda5a"
         },
@@ -749,10 +745,6 @@
             "sha256": "281a4005ac7526950deea0c257e5f7ffa955779c091f8a6fa83fc744deda819e"
         },
         {
-            "path": "models/image-option.ts",
-            "sha256": "58fadacfbde80a9a81cdaffce3b1934da673cec8c35596fc1d403245026158ec"
-        },
-        {
             "path": "models/image-orientation.ts",
             "sha256": "522f457f2e44c47b72b26532f2261638fe0951d731b407fd0fa1ad0e4d564023"
         },
@@ -782,7 +774,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "c9beabb9fb90e6b202946ad29982ff0f0a34dfffcb53588bd31b20f1f45e054f"
+            "sha256": "14ae13742ec2d70517da5b3f75265d63a7d87460ef4b781509a25dc73e693f0b"
         },
         {
             "path": "models/iso-type.ts",
@@ -821,24 +813,12 @@
             "sha256": "f4dc0b4eac1be5374b466c967b280cc56408751a5d382daec238bb499b7f1b61"
         },
         {
-            "path": "models/library-option-info-dto.ts",
-            "sha256": "ea72d26b4822cfa1c0ca241d95b35224232a134d0c08b9adf0964586990ec24d"
-        },
-        {
-            "path": "models/library-options-result-dto.ts",
-            "sha256": "03de12bb9a0648650c4f32db14328773b23e8341ac70fe7dac1b65365be09010"
-        },
-        {
             "path": "models/library-options.ts",
-            "sha256": "f010a9e31e1d2dc759aa630461310d8a05daab1060135ff051a58069ed69cddc"
+            "sha256": "efbe82942a1b432501ce717f7b0ad4ba25b068e9f809f5ca44e36189dc6923f8"
         },
         {
             "path": "models/library-storage-dto.ts",
             "sha256": "135e4ee8842ab3384750d6812b13680594fcf9731d5d29063c3c5c9428f93df1"
-        },
-        {
-            "path": "models/library-type-options-dto.ts",
-            "sha256": "ba972342a722f12e6d33747eb8acd545010e7ea9957842169924a818223dcb4c"
         },
         {
             "path": "models/library-update-info.ts",
@@ -903,10 +883,6 @@
         {
             "path": "models/media-attachment.ts",
             "sha256": "9597577263968e2683c3c8a23214ab0161d1589f2af7075226a32ddbb76a897e"
-        },
-        {
-            "path": "models/media-path-dto.ts",
-            "sha256": "74dd7d093381fe9107a9d8511abaef85350b0d0949a33b4826f287f85a5a376f"
         },
         {
             "path": "models/media-path-info.ts",
@@ -979,10 +955,6 @@
         {
             "path": "models/metadata-field.ts",
             "sha256": "41943ba119f72159925a32cf7c601d82f2e24cc7b6910a5382c0ea215f4bc420"
-        },
-        {
-            "path": "models/metadata-options.ts",
-            "sha256": "65506236cd653c9dd59e9b18ccb6c8597b337ad0a9c3a694b43e1e1536b5c2c0"
         },
         {
             "path": "models/metadata-provider-settings.ts",
@@ -1530,7 +1502,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "9efe8015df742acb009ac683b584844a2a1232160c47d829b6dbcf272cd184be"
+            "sha256": "730748a89cf893a7dd5d08a3e04c01157c8e10fc199fa5bf65ba1eb6f321e64b"
         },
         {
             "path": "models/server-discovery-info.ts",
@@ -1725,10 +1697,6 @@
             "sha256": "33955b7b52fce9f88069f85c8606fc7bb514155674e069f9fef86c9d7c3be3d5"
         },
         {
-            "path": "models/type-options.ts",
-            "sha256": "71be88c9e0ad8cbe2a8e082a315b0ac7f30bbb0aefb9458f84e96f48b52a69fe"
-        },
-        {
             "path": "models/unrated-item.ts",
             "sha256": "b73e1d34e20bb32d772f86aa5a8356c79b09cda9f5491a7d3824342c05e9f309"
         },
@@ -1738,11 +1706,7 @@
         },
         {
             "path": "models/update-library-options-dto.ts",
-            "sha256": "d64ad715cc8cc47d55b2b34e0120893f176c161077e1fbd0081300e7bb944baf"
-        },
-        {
-            "path": "models/update-media-path-request-dto.ts",
-            "sha256": "cca7103290d1a5e4cfaa666369e5554cd9c1a8218b9fc8597a39260ec689852f"
+            "sha256": "5cb1e9048179954de07bd4f7bea58bd304ca23b9239e7a931517577b9ea99cda"
         },
         {
             "path": "models/update-playlist-dto.ts",
@@ -1830,7 +1794,7 @@
         },
         {
             "path": "models/virtual-folder-info.ts",
-            "sha256": "119b458ac9f1150f1a67ebba9d02952798562444126450f0c4a56c346ed78e69"
+            "sha256": "25678ae874c2676b02e69755ef93abb9553cda47fa3e38c1787d8621f68b9d84"
         },
         {
             "path": "models/web-socket-message.ts",

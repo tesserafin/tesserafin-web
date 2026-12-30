@@ -1,6 +1,7 @@
 import Alert from '@mui/material/Alert';
 import React, { useState } from 'react';
 
+import { LibraryDialog } from 'apps/dashboard/features/libraries/components/LibraryDialog';
 import getCollectionTypeOptions from 'apps/dashboard/features/libraries/utils/collectionTypeOptions';
 import ConfirmDialog from 'components/ConfirmDialog';
 import globalize from 'lib/globalize';
@@ -9,7 +10,6 @@ import Button from 'ui/components/Button/Button';
 import { Icon } from 'ui/components/Icon/Icon';
 
 import { useAnswer, wizardApi } from '../api';
-import { AddLibraryDialog } from '../components/AddLibraryDialog';
 import { WizardStep } from '../components/WizardStep';
 
 /** Which folders hold the media. */
@@ -71,9 +71,11 @@ const Library = () => {
             </Button>
 
             {adding && (
-                <AddLibraryDialog
+                <LibraryDialog
+                    api={wizardApi()}
+                    firstRun
                     onClose={() => setAdding(false)}
-                    onAdded={() => {
+                    onSaved={() => {
                         setAdding(false);
                         void refetch();
                     }}

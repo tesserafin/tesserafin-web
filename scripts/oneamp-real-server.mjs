@@ -96,7 +96,7 @@ async function seedMusic() {
         refreshLibrary: 'true'
     });
     await api('POST', `/Library/VirtualFolders?${q}`, {
-        LibraryOptions: { EnableRealtimeMonitor: false }
+        LibraryOptions: {}
     });
     const deadline = Date.now() + 120_000;
     while (Date.now() < deadline) {

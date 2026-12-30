@@ -158,7 +158,6 @@ models/direct-play-profile.ts
 models/display-preferences-dto.ts
 models/dlna-profile-type.ts
 models/dynamic-day-of-week.ts
-models/embedded-subtitle-options.ts
 models/encoder-preset.ts
 models/encoding-context.ts
 models/encoding-options.ts
@@ -186,7 +185,6 @@ models/hardware-selection-reason.ts
 models/hls-audio-seek-strategy.ts
 models/image-format.ts
 models/image-info.ts
-models/image-option.ts
 models/image-orientation.ts
 models/image-provider-info.ts
 models/image-resolution.ts
@@ -204,11 +202,8 @@ models/keep-until.ts
 models/library-changed-message.ts
 models/library-folder-report.ts
 models/library-folder-state.ts
-models/library-option-info-dto.ts
-models/library-options-result-dto.ts
 models/library-options.ts
 models/library-storage-dto.ts
-models/library-type-options-dto.ts
 models/library-update-info.ts
 models/listen-brainz-settings.ts
 models/listings-provider-info.ts
@@ -225,7 +220,6 @@ models/lyric-line-cue.ts
 models/lyric-line.ts
 models/lyric-metadata.ts
 models/media-attachment.ts
-models/media-path-dto.ts
 models/media-path-info.ts
 models/media-protocol.ts
 models/media-segment-dto-query-result.ts
@@ -244,7 +238,6 @@ models/message-command.ts
 models/metadata-configuration.ts
 models/metadata-editor-info.ts
 models/metadata-field.ts
-models/metadata-options.ts
 models/metadata-provider-settings.ts
 models/metadata-refresh-mode.ts
 models/movie-info-remote-search-query.ts
@@ -430,11 +423,9 @@ models/transport-stream-timestamp.ts
 models/trickplay-info-dto.ts
 models/tuner-channel-mapping.ts
 models/tuner-host-info.ts
-models/type-options.ts
 models/unrated-item.ts
 models/update-content-pack-request.ts
 models/update-library-options-dto.ts
-models/update-media-path-request-dto.ts
 models/update-playlist-dto.ts
 models/update-playlist-user-dto.ts
 models/update-report.ts

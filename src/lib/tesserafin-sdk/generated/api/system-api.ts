@@ -35,8 +35,6 @@ import type { LogFile } from '../models';
 // @ts-ignore
 import type { LogLevel } from '../models';
 // @ts-ignore
-import type { MetadataOptions } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { PublicSystemInfo } from '../models';
@@ -66,39 +64,6 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
          */
         getConfiguration: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/System/Configuration`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Gets a default MetadataOptions object.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getDefaultMetadataOptions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/System/Configuration/MetadataOptions/Default`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -844,18 +809,6 @@ export const SystemApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Gets a default MetadataOptions object.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getDefaultMetadataOptions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MetadataOptions>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getDefaultMetadataOptions(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SystemApi.getDefaultMetadataOptions']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Gets information about the request endpoint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1112,15 +1065,6 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
-         * @summary Gets a default MetadataOptions object.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getDefaultMetadataOptions(options?: RawAxiosRequestConfig): AxiosPromise<MetadataOptions> {
-            return localVarFp.getDefaultMetadataOptions(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary Gets information about the request endpoint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1305,15 +1249,6 @@ export interface SystemApiInterface {
      * @memberof SystemApiInterface
      */
     getConfiguration(options?: RawAxiosRequestConfig): AxiosPromise<ServerConfiguration>;
-
-    /**
-     * 
-     * @summary Gets a default MetadataOptions object.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SystemApiInterface
-     */
-    getDefaultMetadataOptions(options?: RawAxiosRequestConfig): AxiosPromise<MetadataOptions>;
 
     /**
      * 
@@ -1698,17 +1633,6 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      */
     public getConfiguration(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).getConfiguration(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Gets a default MetadataOptions object.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SystemApi
-     */
-    public getDefaultMetadataOptions(options?: RawAxiosRequestConfig) {
-        return SystemApiFp(this.configuration).getDefaultMetadataOptions(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

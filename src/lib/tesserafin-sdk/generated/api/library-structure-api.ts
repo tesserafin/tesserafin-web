@@ -25,13 +25,9 @@ import type { AddVirtualFolderDto } from '../models';
 // @ts-ignore
 import type { CollectionTypeOptions } from '../models';
 // @ts-ignore
-import type { MediaPathDto } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { UpdateLibraryOptionsDto } from '../models';
-// @ts-ignore
-import type { UpdateMediaPathRequestDto } from '../models';
 // @ts-ignore
 import type { VirtualFolderInfo } from '../models';
 /**
@@ -40,50 +36,6 @@ import type { VirtualFolderInfo } from '../models';
  */
 export const LibraryStructureApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
-        /**
-         * 
-         * @summary Add a media path to a library.
-         * @param {MediaPathDto} mediaPathDto The media path dto.
-         * @param {boolean} [refreshLibrary] Whether to refresh the library.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        addMediaPath: async (mediaPathDto: MediaPathDto, refreshLibrary?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'mediaPathDto' is not null or undefined
-            assertParamExists('addMediaPath', 'mediaPathDto', mediaPathDto)
-            const localVarPath = `/Library/VirtualFolders/Paths`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-            if (refreshLibrary !== undefined) {
-                localVarQueryParameter['refreshLibrary'] = refreshLibrary;
-            }
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(mediaPathDto, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
         /**
          * 
          * @summary Adds a virtual folder.
@@ -162,54 +114,6 @@ export const LibraryStructureApiAxiosParamCreator = function (configuration?: Co
 
             // authentication CustomAuthentication required
             await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Remove a media path.
-         * @param {string} [name] The name of the library.
-         * @param {string} [path] The path to remove.
-         * @param {boolean} [refreshLibrary] Whether to refresh the library.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        removeMediaPath: async (name?: string, path?: string, refreshLibrary?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/Library/VirtualFolders/Paths`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-            if (name !== undefined) {
-                localVarQueryParameter['name'] = name;
-            }
-
-            if (path !== undefined) {
-                localVarQueryParameter['path'] = path;
-            }
-
-            if (refreshLibrary !== undefined) {
-                localVarQueryParameter['refreshLibrary'] = refreshLibrary;
-            }
 
 
     
@@ -315,7 +219,7 @@ export const LibraryStructureApiAxiosParamCreator = function (configuration?: Co
         },
         /**
          * 
-         * @summary Update library options.
+         * @summary Update the options of a library and its folders. The folders that are left out of the options leave the library.
          * @param {UpdateLibraryOptionsDto} [updateLibraryOptionsDto] The library name and options.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -350,45 +254,6 @@ export const LibraryStructureApiAxiosParamCreator = function (configuration?: Co
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * 
-         * @summary Updates a media path.
-         * @param {UpdateMediaPathRequestDto} updateMediaPathRequestDto The name of the library and path infos.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updateMediaPath: async (updateMediaPathRequestDto: UpdateMediaPathRequestDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'updateMediaPathRequestDto' is not null or undefined
-            assertParamExists('updateMediaPath', 'updateMediaPathRequestDto', updateMediaPathRequestDto)
-            const localVarPath = `/Library/VirtualFolders/Paths/Update`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(updateMediaPathRequestDto, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -399,20 +264,6 @@ export const LibraryStructureApiAxiosParamCreator = function (configuration?: Co
 export const LibraryStructureApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = LibraryStructureApiAxiosParamCreator(configuration)
     return {
-        /**
-         * 
-         * @summary Add a media path to a library.
-         * @param {MediaPathDto} mediaPathDto The media path dto.
-         * @param {boolean} [refreshLibrary] Whether to refresh the library.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async addMediaPath(mediaPathDto: MediaPathDto, refreshLibrary?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.addMediaPath(mediaPathDto, refreshLibrary, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['LibraryStructureApi.addMediaPath']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
         /**
          * 
          * @summary Adds a virtual folder.
@@ -440,21 +291,6 @@ export const LibraryStructureApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getVirtualFolders(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryStructureApi.getVirtualFolders']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Remove a media path.
-         * @param {string} [name] The name of the library.
-         * @param {string} [path] The path to remove.
-         * @param {boolean} [refreshLibrary] Whether to refresh the library.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async removeMediaPath(name?: string, path?: string, refreshLibrary?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.removeMediaPath(name, path, refreshLibrary, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['LibraryStructureApi.removeMediaPath']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -488,7 +324,7 @@ export const LibraryStructureApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Update library options.
+         * @summary Update the options of a library and its folders. The folders that are left out of the options leave the library.
          * @param {UpdateLibraryOptionsDto} [updateLibraryOptionsDto] The library name and options.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -497,19 +333,6 @@ export const LibraryStructureApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateLibraryOptions(updateLibraryOptionsDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryStructureApi.updateLibraryOptions']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Updates a media path.
-         * @param {UpdateMediaPathRequestDto} updateMediaPathRequestDto The name of the library and path infos.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async updateMediaPath(updateMediaPathRequestDto: UpdateMediaPathRequestDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMediaPath(updateMediaPathRequestDto, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['LibraryStructureApi.updateMediaPath']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -522,16 +345,6 @@ export const LibraryStructureApiFp = function(configuration?: Configuration) {
 export const LibraryStructureApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = LibraryStructureApiFp(configuration)
     return {
-        /**
-         * 
-         * @summary Add a media path to a library.
-         * @param {LibraryStructureApiAddMediaPathRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        addMediaPath(requestParameters: LibraryStructureApiAddMediaPathRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.addMediaPath(requestParameters.mediaPathDto, requestParameters.refreshLibrary, options).then((request) => request(axios, basePath));
-        },
         /**
          * 
          * @summary Adds a virtual folder.
@@ -550,16 +363,6 @@ export const LibraryStructureApiFactory = function (configuration?: Configuratio
          */
         getVirtualFolders(options?: RawAxiosRequestConfig): AxiosPromise<Array<VirtualFolderInfo>> {
             return localVarFp.getVirtualFolders(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Remove a media path.
-         * @param {LibraryStructureApiRemoveMediaPathRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        removeMediaPath(requestParameters: LibraryStructureApiRemoveMediaPathRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.removeMediaPath(requestParameters.name, requestParameters.path, requestParameters.refreshLibrary, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -583,23 +386,13 @@ export const LibraryStructureApiFactory = function (configuration?: Configuratio
         },
         /**
          * 
-         * @summary Update library options.
+         * @summary Update the options of a library and its folders. The folders that are left out of the options leave the library.
          * @param {LibraryStructureApiUpdateLibraryOptionsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         updateLibraryOptions(requestParameters: LibraryStructureApiUpdateLibraryOptionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.updateLibraryOptions(requestParameters.updateLibraryOptionsDto, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Updates a media path.
-         * @param {LibraryStructureApiUpdateMediaPathRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updateMediaPath(requestParameters: LibraryStructureApiUpdateMediaPathRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.updateMediaPath(requestParameters.updateMediaPathRequestDto, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -610,16 +403,6 @@ export const LibraryStructureApiFactory = function (configuration?: Configuratio
  * @interface LibraryStructureApi
  */
 export interface LibraryStructureApiInterface {
-    /**
-     * 
-     * @summary Add a media path to a library.
-     * @param {LibraryStructureApiAddMediaPathRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryStructureApiInterface
-     */
-    addMediaPath(requestParameters: LibraryStructureApiAddMediaPathRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
-
     /**
      * 
      * @summary Adds a virtual folder.
@@ -638,16 +421,6 @@ export interface LibraryStructureApiInterface {
      * @memberof LibraryStructureApiInterface
      */
     getVirtualFolders(options?: RawAxiosRequestConfig): AxiosPromise<Array<VirtualFolderInfo>>;
-
-    /**
-     * 
-     * @summary Remove a media path.
-     * @param {LibraryStructureApiRemoveMediaPathRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryStructureApiInterface
-     */
-    removeMediaPath(requestParameters?: LibraryStructureApiRemoveMediaPathRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
     /**
      * 
@@ -671,7 +444,7 @@ export interface LibraryStructureApiInterface {
 
     /**
      * 
-     * @summary Update library options.
+     * @summary Update the options of a library and its folders. The folders that are left out of the options leave the library.
      * @param {LibraryStructureApiUpdateLibraryOptionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -679,37 +452,6 @@ export interface LibraryStructureApiInterface {
      */
     updateLibraryOptions(requestParameters?: LibraryStructureApiUpdateLibraryOptionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
-    /**
-     * 
-     * @summary Updates a media path.
-     * @param {LibraryStructureApiUpdateMediaPathRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryStructureApiInterface
-     */
-    updateMediaPath(requestParameters: LibraryStructureApiUpdateMediaPathRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
-
-}
-
-/**
- * Request parameters for addMediaPath operation in LibraryStructureApi.
- * @export
- * @interface LibraryStructureApiAddMediaPathRequest
- */
-export interface LibraryStructureApiAddMediaPathRequest {
-    /**
-     * The media path dto.
-     * @type {MediaPathDto}
-     * @memberof LibraryStructureApiAddMediaPath
-     */
-    readonly mediaPathDto: MediaPathDto
-
-    /**
-     * Whether to refresh the library.
-     * @type {boolean}
-     * @memberof LibraryStructureApiAddMediaPath
-     */
-    readonly refreshLibrary?: boolean
 }
 
 /**
@@ -752,34 +494,6 @@ export interface LibraryStructureApiAddVirtualFolderRequest {
      * @memberof LibraryStructureApiAddVirtualFolder
      */
     readonly addVirtualFolderDto?: AddVirtualFolderDto
-}
-
-/**
- * Request parameters for removeMediaPath operation in LibraryStructureApi.
- * @export
- * @interface LibraryStructureApiRemoveMediaPathRequest
- */
-export interface LibraryStructureApiRemoveMediaPathRequest {
-    /**
-     * The name of the library.
-     * @type {string}
-     * @memberof LibraryStructureApiRemoveMediaPath
-     */
-    readonly name?: string
-
-    /**
-     * The path to remove.
-     * @type {string}
-     * @memberof LibraryStructureApiRemoveMediaPath
-     */
-    readonly path?: string
-
-    /**
-     * Whether to refresh the library.
-     * @type {boolean}
-     * @memberof LibraryStructureApiRemoveMediaPath
-     */
-    readonly refreshLibrary?: boolean
 }
 
 /**
@@ -846,38 +560,12 @@ export interface LibraryStructureApiUpdateLibraryOptionsRequest {
 }
 
 /**
- * Request parameters for updateMediaPath operation in LibraryStructureApi.
- * @export
- * @interface LibraryStructureApiUpdateMediaPathRequest
- */
-export interface LibraryStructureApiUpdateMediaPathRequest {
-    /**
-     * The name of the library and path infos.
-     * @type {UpdateMediaPathRequestDto}
-     * @memberof LibraryStructureApiUpdateMediaPath
-     */
-    readonly updateMediaPathRequestDto: UpdateMediaPathRequestDto
-}
-
-/**
  * LibraryStructureApi - object-oriented interface
  * @export
  * @class LibraryStructureApi
  * @extends {BaseAPI}
  */
 export class LibraryStructureApi extends BaseAPI implements LibraryStructureApiInterface {
-    /**
-     * 
-     * @summary Add a media path to a library.
-     * @param {LibraryStructureApiAddMediaPathRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryStructureApi
-     */
-    public addMediaPath(requestParameters: LibraryStructureApiAddMediaPathRequest, options?: RawAxiosRequestConfig) {
-        return LibraryStructureApiFp(this.configuration).addMediaPath(requestParameters.mediaPathDto, requestParameters.refreshLibrary, options).then((request) => request(this.axios, this.basePath));
-    }
-
     /**
      * 
      * @summary Adds a virtual folder.
@@ -899,18 +587,6 @@ export class LibraryStructureApi extends BaseAPI implements LibraryStructureApiI
      */
     public getVirtualFolders(options?: RawAxiosRequestConfig) {
         return LibraryStructureApiFp(this.configuration).getVirtualFolders(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Remove a media path.
-     * @param {LibraryStructureApiRemoveMediaPathRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryStructureApi
-     */
-    public removeMediaPath(requestParameters: LibraryStructureApiRemoveMediaPathRequest = {}, options?: RawAxiosRequestConfig) {
-        return LibraryStructureApiFp(this.configuration).removeMediaPath(requestParameters.name, requestParameters.path, requestParameters.refreshLibrary, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -939,7 +615,7 @@ export class LibraryStructureApi extends BaseAPI implements LibraryStructureApiI
 
     /**
      * 
-     * @summary Update library options.
+     * @summary Update the options of a library and its folders. The folders that are left out of the options leave the library.
      * @param {LibraryStructureApiUpdateLibraryOptionsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -947,18 +623,6 @@ export class LibraryStructureApi extends BaseAPI implements LibraryStructureApiI
      */
     public updateLibraryOptions(requestParameters: LibraryStructureApiUpdateLibraryOptionsRequest = {}, options?: RawAxiosRequestConfig) {
         return LibraryStructureApiFp(this.configuration).updateLibraryOptions(requestParameters.updateLibraryOptionsDto, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Updates a media path.
-     * @param {LibraryStructureApiUpdateMediaPathRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryStructureApi
-     */
-    public updateMediaPath(requestParameters: LibraryStructureApiUpdateMediaPathRequest, options?: RawAxiosRequestConfig) {
-        return LibraryStructureApiFp(this.configuration).updateMediaPath(requestParameters.updateMediaPathRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

@@ -1,0 +1,41 @@
+.libraryDialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    // Material leaves no room above the first field, whose label would be cut.
+    form > &.MuiDialogContent-root {
+        padding-top: 0.5rem;
+    }
+
+    .btnAddFolder {
+        align-self: flex-start;
+    }
+}
+
+.libraryFolders {
+    // In a list, a button that rises under the pointer takes the place of the one above.
+    --rf-button-hover-rise: 0;
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.libraryFolders li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+
+    > :not(button, [data-rf-slot='icon']) {
+        flex: 1;
+        min-width: 0;
+    }
+}

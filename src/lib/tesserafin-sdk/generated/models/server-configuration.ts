@@ -20,9 +20,6 @@ import type { ImageResolution } from './image-resolution';
 import type { ImageSavingConvention } from './image-saving-convention';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { MetadataOptions } from './metadata-options';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { NameValuePair } from './name-value-pair';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -220,12 +217,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'MetadataCountryCode'?: string;
-    /**
-     * 
-     * @type {Array<MetadataOptions>}
-     * @memberof ServerConfiguration
-     */
-    'MetadataOptions'?: Array<MetadataOptions>;
     /**
      * Gets or sets the metadata path.
      * @type {string}

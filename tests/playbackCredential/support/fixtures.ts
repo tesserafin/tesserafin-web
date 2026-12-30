@@ -90,11 +90,7 @@ async function addLibrary(
             refreshLibrary: 'true'
         },
         data: {
-            LibraryOptions: {
-                EnableRealtimeMonitor: false,
-                EnableChapterImageExtraction: false,
-                ExtractChapterImagesDuringLibraryScan: false
-            }
+            LibraryOptions: { CreatePreviews: false }
         }
     });
     expect(res.ok(), `library "${name}" must be created`).toBe(true);
@@ -378,12 +374,7 @@ export async function seedTrickplayLibrary(
             refreshLibrary: 'true'
         },
         data: {
-            LibraryOptions: {
-                EnableRealtimeMonitor: false,
-                EnableTrickplayImageExtraction: true,
-                ExtractTrickplayImagesDuringLibraryScan: true,
-                SaveTrickplayWithMedia: false
-            }
+            LibraryOptions: { CreatePreviews: true }
         }
     });
     expect(res.ok(), `trickplay library "${label}" must be created`).toBe(true);

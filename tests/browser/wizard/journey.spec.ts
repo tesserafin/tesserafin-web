@@ -39,18 +39,6 @@ test('a library is added, the key is tried on the spot, and the server says what
             (DISKS[query('path') ?? ''] ?? []).map((name) =>
                 folder(`${query('path')}/${name}`.replace('//', '/'))
             ),
-        'GET /Libraries/AvailableOptions': {
-            MetadataSavers: [{ Name: 'Nfo', DefaultEnabled: false }],
-            TypeOptions: [
-                {
-                    Type: 'Movie',
-                    MetadataFetchers: [
-                        { Name: 'TheMovieDb', DefaultEnabled: true },
-                        { Name: 'OMDb', DefaultEnabled: false }
-                    ]
-                }
-            ]
-        },
         'POST /Library/VirtualFolders': ({ query, body }) => {
             libraries.push({
                 Name: query('name') ?? '',
@@ -103,16 +91,10 @@ test('a library is added, the key is tried on the spot, and the server says what
     const [created] = server.asked('POST /Library/VirtualFolders');
     expect(created.query('collectionType')).toBe('movies');
     expect(created.query('refreshLibrary')).toBe('false');
-    expect(created.body.LibraryOptions).toMatchObject({
-        PathInfos: [{ Path: '/media/films' }],
-        MetadataSavers: [],
-        TypeOptions: [
-            {
-                Type: 'Movie',
-                MetadataFetchers: ['TheMovieDb'],
-                MetadataFetcherOrder: ['TheMovieDb', 'OMDb']
-            }
-        ]
+    expect(created.body.LibraryOptions).toEqual({
+        CreatePreviews: true,
+        UseOnlineSources: true,
+        PathInfos: [{ Path: '/media/films' }]
     });
     await page.click(next(LIBRARY_PAGE));
 

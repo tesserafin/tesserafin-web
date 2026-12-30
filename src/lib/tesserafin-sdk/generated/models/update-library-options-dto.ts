@@ -29,7 +29,7 @@ export interface UpdateLibraryOptionsDto {
      */
     'Id'?: string;
     /**
-     * Gets or sets library options.
+     * What an administrator chooses for a library. Everything else is decided by the server.
      * @type {LibraryOptions}
      * @memberof UpdateLibraryOptionsDto
      */

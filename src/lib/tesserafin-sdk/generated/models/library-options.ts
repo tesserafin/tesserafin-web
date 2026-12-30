@@ -14,274 +14,55 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { EmbeddedSubtitleOptions } from './embedded-subtitle-options';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { MediaPathInfo } from './media-path-info';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TypeOptions } from './type-options';
 
 /**
- * 
+ * What an administrator chooses for a library. Everything else is decided by the server.
  * @export
  * @interface LibraryOptions
  */
 export interface LibraryOptions {
     /**
-     * An enum representing the options to disable embedded subs.
-     * @type {EmbeddedSubtitleOptions}
-     * @memberof LibraryOptions
-     */
-    'AllowEmbeddedSubtitles'?: EmbeddedSubtitleOptions;
-    /**
-     * 
-     * @type {number}
-     * @memberof LibraryOptions
-     */
-    'AutomaticRefreshIntervalDays'?: number;
-    /**
-     * 
+     * Gets or sets a value indicating whether the server makes the images shown on the timeline and for the chapters.
      * @type {boolean}
      * @memberof LibraryOptions
      */
-    'AutomaticallyAddToCollection'?: boolean;
+    'CreatePreviews'?: boolean;
     /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'CustomTagDelimiters'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'DelimiterWhitelist'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'DisabledLocalMetadataReaders'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'DisabledLyricFetchers'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'DisabledMediaSegmentProviders'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'DisabledSubtitleFetchers'?: Array<string>;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableAutomaticSeriesGrouping'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableChapterImageExtraction'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableEmbeddedEpisodeInfos'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableEmbeddedExtrasTitles'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableEmbeddedTitles'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     * @deprecated
-     */
-    'EnableInternetProviders'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableLUFSScan'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnablePhotos'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableRealtimeMonitor'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'EnableTrickplayImageExtraction'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'Enabled'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'ExtractChapterImagesDuringLibraryScan'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'ExtractTrickplayImagesDuringLibraryScan'?: boolean;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'LocalMetadataReaderOrder'?: Array<string> | null;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'LyricFetcherOrder'?: Array<string>;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'MediaSegmentProviderOrder'?: Array<string>;
-    /**
-     * Gets or sets the metadata country code.
-     * @type {string}
-     * @memberof LibraryOptions
-     */
-    'MetadataCountryCode'?: string | null;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'MetadataSavers'?: Array<string> | null;
-    /**
-     * 
+     * Gets or sets the folders of the library.
      * @type {Array<MediaPathInfo>}
      * @memberof LibraryOptions
      */
     'PathInfos'?: Array<MediaPathInfo>;
     /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'PreferNonstandardArtistsTag'?: boolean;
-    /**
-     * Gets or sets the preferred metadata language.
+     * Gets or sets the language of the titles and the descriptions, or `null` for the language of the server.
      * @type {string}
      * @memberof LibraryOptions
      */
     'PreferredMetadataLanguage'?: string | null;
     /**
-     * 
+     * Gets or sets a value indicating whether the descriptions are written in NFO files next to the media.
      * @type {boolean}
      * @memberof LibraryOptions
      */
-    'RequirePerfectSubtitleMatch'?: boolean;
+    'SaveNfo'?: boolean;
     /**
-     * 
+     * Gets or sets a value indicating whether images, subtitles, lyrics and previews are saved next to the media.
      * @type {boolean}
      * @memberof LibraryOptions
      */
-    'SaveLocalMetadata'?: boolean;
+    'SaveWithMedia'?: boolean;
     /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'SaveLyricsWithMedia'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'SaveSubtitlesWithMedia'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'SaveTrickplayWithMedia'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof LibraryOptions
-     */
-    'SeasonZeroDisplayName'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'SkipSubtitlesIfAudioTrackMatches'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof LibraryOptions
-     */
-    'SkipSubtitlesIfEmbeddedSubtitlesPresent'?: boolean;
-    /**
-     * 
+     * Gets or sets the languages of the subtitles to download, or `null` to download none.
      * @type {Array<string>}
      * @memberof LibraryOptions
      */
     'SubtitleDownloadLanguages'?: Array<string> | null;
     /**
-     * 
-     * @type {Array<string>}
-     * @memberof LibraryOptions
-     */
-    'SubtitleFetcherOrder'?: Array<string>;
-    /**
-     * 
-     * @type {Array<TypeOptions>}
-     * @memberof LibraryOptions
-     */
-    'TypeOptions'?: Array<TypeOptions>;
-    /**
-     * 
+     * Gets or sets a value indicating whether titles, images, subtitles and lyrics are looked up in the online sources.
      * @type {boolean}
      * @memberof LibraryOptions
      */
-    'UseCustomTagDelimiters'?: boolean;
+    'UseOnlineSources'?: boolean;
 }
-
-
 

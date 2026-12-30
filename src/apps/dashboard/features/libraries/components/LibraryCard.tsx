@@ -8,7 +8,6 @@ import BaseCard from 'apps/dashboard/components/BaseCard';
 import getCollectionTypeOptions from '../utils/collectionTypeOptions';
 import globalize from 'lib/globalize';
 import { getLibraryIcon } from 'utils/image';
-import MediaLibraryEditor from 'components/mediaLibraryEditor/mediaLibraryEditor';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -24,6 +23,7 @@ import { useApi } from 'hooks/useApi';
 import dom from 'utils/dom';
 import { invalidateVirtualFolders } from '../api/invalidateVirtualFolders';
 import { Icon } from 'ui/components/Icon/Icon';
+import { LibraryDialog } from './LibraryDialog';
 
 type LibraryCardProps = {
     virtualFolder: VirtualFolderInfo;
@@ -34,6 +34,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
     const actionRef = useRef<HTMLButtonElement | null>(null);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
     const [isRenameLibraryDialogOpen, setIsRenameLibraryDialogOpen] =
         useState(false);
     const [isConfirmDeleteDialogOpen, setIsConfirmDeleteDialogOpen] =
@@ -111,19 +112,11 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
         }).show();
     }, [virtualFolder]);
 
-    const showMediaLibraryEditor = useCallback(() => {
+    const showLibraryDialog = useCallback(() => {
         setAnchorEl(null);
         setIsMenuOpen(false);
-
-        const mediaLibraryEditor = new MediaLibraryEditor({
-            library: virtualFolder,
-            refresh: true
-        }) as Promise<boolean>;
-
-        void mediaLibraryEditor.then((hasChanges: boolean) => {
-            if (hasChanges) invalidateVirtualFolders(user, virtualFolder);
-        });
-    }, [user, virtualFolder]);
+        setIsEditing(true);
+    }, []);
 
     const showImageEditor = useCallback(() => {
         setAnchorEl(null);
@@ -170,6 +163,17 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
 
     return (
         <>
+            {isEditing && api && (
+                <LibraryDialog
+                    api={api}
+                    library={virtualFolder}
+                    onClose={() => setIsEditing(false)}
+                    onSaved={() => {
+                        setIsEditing(false);
+                        invalidateVirtualFolders(user, virtualFolder);
+                    }}
+                />
+            )}
             <InputDialog
                 title={globalize.translate('ButtonRename')}
                 open={isRenameLibraryDialogOpen}
@@ -214,7 +218,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                 action={true}
                 actionRef={actionRef}
                 onActionClick={onActionClick}
-                onClick={showMediaLibraryEditor}
+                onClick={showLibraryDialog}
                 height={260}
             />
             <Menu anchorEl={anchorEl} open={isMenuOpen} onClose={onMenuClose}>
@@ -226,7 +230,7 @@ const LibraryCard = ({ virtualFolder }: LibraryCardProps) => {
                         {globalize.translate('EditImages')}
                     </ListItemText>
                 </MenuItem>
-                <MenuItem onClick={showMediaLibraryEditor}>
+                <MenuItem onClick={showLibraryDialog}>
                     <ListItemIcon>
                         <Icon name='folder' />
                     </ListItemIcon>

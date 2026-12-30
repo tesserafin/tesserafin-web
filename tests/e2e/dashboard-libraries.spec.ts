@@ -73,6 +73,70 @@ test.describe('dashboard libraries', () => {
         await expect(renamedCard).toHaveCount(0, { timeout: 15_000 });
     });
 
+    test('libraries: one save writes the folders and the options of a library', async ({
+        page
+    }) => {
+        const name = `step3-dialog-${Date.now()}`;
+        await openDashboardRoute(page, 'libraries');
+        await page.getByRole('button', { name: 'Add Media Library' }).click();
+        const dialog = page.getByRole('dialog');
+        await dialog.getByLabel('Name').fill(name);
+        const addFolder = async (path: string) => {
+            await dialog.locator('.btnAddFolder').click();
+            await dialog.locator('#txtFolderPath').fill(path);
+            await dialog.getByRole('button', { name: 'Open' }).click();
+            await dialog
+                .getByRole('button', { name: 'Choose this folder' })
+                .click();
+        };
+        // Two folders that every Linux has, and that hold no media.
+        await addFolder('/srv');
+        const created = waitAuthenticatedOk(
+            page,
+            /\/Library\/VirtualFolders$/i,
+            'POST'
+        );
+        await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+        await created;
+
+        const card = libraryCard(page, name);
+        await card.getByRole('button').last().click();
+        await page.getByRole('menuitem', { name: 'Manage library' }).click();
+        await expect(dialog.locator('.libraryFolders')).toHaveText(/\/srv/);
+        await addFolder('/opt');
+        await dialog.getByRole('button', { name: /Remove.*\/srv/ }).click();
+        await dialog
+            .getByLabel('Language of titles and descriptions')
+            .selectOption('fr');
+        await dialog.getByLabel('Preview images on the timeline').uncheck();
+        const saved = waitAuthenticatedOk(
+            page,
+            /\/Library\/VirtualFolders\/LibraryOptions$/i,
+            'POST'
+        );
+        await dialog.getByRole('button', { name: 'Save' }).click();
+        await saved;
+        await expect(dialog).toHaveCount(0);
+
+        await withApi(async ({ api }) => {
+            const libraries = (await (
+                await api.get('/Library/VirtualFolders')
+            ).json()) as {
+                Name: string;
+                Locations: string[];
+                LibraryOptions: Record<string, unknown>;
+            }[];
+            const library = libraries.find((entry) => entry.Name === name);
+            expect(library?.Locations).toEqual(['/opt']);
+            expect(library?.LibraryOptions).toMatchObject({
+                CreatePreviews: false,
+                PreferredMetadataLanguage: 'fr',
+                UseOnlineSources: true
+            });
+            await api.delete('/Library/VirtualFolders', { params: { name } });
+        });
+    });
+
     test('metadata settings: countries and cultures load, Save writes the configuration', async ({
         page
     }) => {

@@ -29,8 +29,6 @@ import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
 import type { BaseItemKind } from '../models';
 // @ts-ignore
-import type { CollectionType } from '../models';
-// @ts-ignore
 import type { ImageType } from '../models';
 // @ts-ignore
 import type { ItemCounts } from '../models';
@@ -40,8 +38,6 @@ import type { ItemFields } from '../models';
 import type { ItemFilter } from '../models';
 // @ts-ignore
 import type { ItemSortBy } from '../models';
-// @ts-ignore
-import type { LibraryOptionsResultDto } from '../models';
 // @ts-ignore
 import type { LocationType } from '../models';
 // @ts-ignore
@@ -997,49 +993,6 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
 
             if (groupItems !== undefined) {
                 localVarQueryParameter['groupItems'] = groupItems;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Gets the library options info.
-         * @param {CollectionType} [libraryContentType] Library content type.
-         * @param {boolean} [isNewLibrary] Whether this is a new library.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getLibraryOptionsInfo: async (libraryContentType?: CollectionType, isNewLibrary?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/Libraries/AvailableOptions`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-            if (libraryContentType !== undefined) {
-                localVarQueryParameter['libraryContentType'] = libraryContentType;
-            }
-
-            if (isNewLibrary !== undefined) {
-                localVarQueryParameter['isNewLibrary'] = isNewLibrary;
             }
 
 
@@ -2423,20 +2376,6 @@ export const LibraryApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Gets the library options info.
-         * @param {CollectionType} [libraryContentType] Library content type.
-         * @param {boolean} [isNewLibrary] Whether this is a new library.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getLibraryOptionsInfo(libraryContentType?: CollectionType, isNewLibrary?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LibraryOptionsResultDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getLibraryOptionsInfo(libraryContentType, isNewLibrary, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['LibraryApi.getLibraryOptionsInfo']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Gets local trailers for an item.
          * @param {string} itemId Item id.
          * @param {string} [userId] User id.
@@ -2900,16 +2839,6 @@ export const LibraryApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary Gets the library options info.
-         * @param {LibraryApiGetLibraryOptionsInfoRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getLibraryOptionsInfo(requestParameters: LibraryApiGetLibraryOptionsInfoRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<LibraryOptionsResultDto> {
-            return localVarFp.getLibraryOptionsInfo(requestParameters.libraryContentType, requestParameters.isNewLibrary, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary Gets local trailers for an item.
          * @param {LibraryApiGetLocalTrailersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3244,16 +3173,6 @@ export interface LibraryApiInterface {
      * @memberof LibraryApiInterface
      */
     getLatestMedia(requestParameters?: LibraryApiGetLatestMediaRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<BaseItemDto>>;
-
-    /**
-     * 
-     * @summary Gets the library options info.
-     * @param {LibraryApiGetLibraryOptionsInfoRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryApiInterface
-     */
-    getLibraryOptionsInfo(requestParameters?: LibraryApiGetLibraryOptionsInfoRequest, options?: RawAxiosRequestConfig): AxiosPromise<LibraryOptionsResultDto>;
 
     /**
      * 
@@ -4365,27 +4284,6 @@ export interface LibraryApiGetLatestMediaRequest {
 }
 
 /**
- * Request parameters for getLibraryOptionsInfo operation in LibraryApi.
- * @export
- * @interface LibraryApiGetLibraryOptionsInfoRequest
- */
-export interface LibraryApiGetLibraryOptionsInfoRequest {
-    /**
-     * Library content type.
-     * @type {CollectionType}
-     * @memberof LibraryApiGetLibraryOptionsInfo
-     */
-    readonly libraryContentType?: CollectionType
-
-    /**
-     * Whether this is a new library.
-     * @type {boolean}
-     * @memberof LibraryApiGetLibraryOptionsInfo
-     */
-    readonly isNewLibrary?: boolean
-}
-
-/**
  * Request parameters for getLocalTrailers operation in LibraryApi.
  * @export
  * @interface LibraryApiGetLocalTrailersRequest
@@ -5215,18 +5113,6 @@ export class LibraryApi extends BaseAPI implements LibraryApiInterface {
      */
     public getLatestMedia(requestParameters: LibraryApiGetLatestMediaRequest = {}, options?: RawAxiosRequestConfig) {
         return LibraryApiFp(this.configuration).getLatestMedia(requestParameters.userId, requestParameters.parentId, requestParameters.fields, requestParameters.includeItemTypes, requestParameters.isPlayed, requestParameters.enableImages, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.enableUserData, requestParameters.limit, requestParameters.groupItems, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Gets the library options info.
-     * @param {LibraryApiGetLibraryOptionsInfoRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof LibraryApi
-     */
-    public getLibraryOptionsInfo(requestParameters: LibraryApiGetLibraryOptionsInfoRequest = {}, options?: RawAxiosRequestConfig) {
-        return LibraryApiFp(this.configuration).getLibraryOptionsInfo(requestParameters.libraryContentType, requestParameters.isNewLibrary, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
