@@ -114,9 +114,8 @@ describe('the page of video conversion', () => {
         await click('[role="switch"], [type="checkbox"]');
         await click('button[type="submit"]');
 
-        const empty = container.querySelector<HTMLInputElement>(
-            '[name="H265Crf"]'
-        );
+        const empty =
+            container.querySelector<HTMLInputElement>('[name="H265Crf"]');
         expect(empty?.validity.valueMissing).toBe(true);
         expect(save).not.toHaveBeenCalled();
     });

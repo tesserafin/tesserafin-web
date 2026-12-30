@@ -156,8 +156,11 @@ test('an answer given before is not undone by coming back to its step', async ({
 
     const box = page.locator('#chkRemoteAccess');
     const next = page.locator('#wizardRemoteaccessPage [type="submit"]');
+    // Unknown is not checked either: there is nothing to undo before the server has answered.
+    await expect(box).toBeChecked();
     await box.uncheck();
     await next.click();
+    await page.waitForURL(/#\/wizard\/finish/);
     await page.goBack();
     await expect(box).not.toBeChecked();
     await page.goBack();
