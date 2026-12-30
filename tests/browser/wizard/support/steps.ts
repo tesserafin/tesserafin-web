@@ -75,6 +75,8 @@ export async function createUser(page: Page): Promise<void> {
     await openUserStep(page);
     await submitUser(page);
     await page.waitForURL(/#\/wizard\/library/, { timeout: 30_000 });
+    // The address changes before the page does.
+    await page.waitForSelector(LIBRARY_PAGE);
 }
 
 /** From the library step, by its button and that of the posters, without a library or a key. */
