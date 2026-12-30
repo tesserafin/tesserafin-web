@@ -226,6 +226,13 @@ class PlayQueueManager {
         };
     }
 
+    /** An item that is not there any more. What follows it still loads. */
+    forget(item) {
+        const isOther = (other) => other !== item;
+        this._sortedPlaylist = this._sortedPlaylist.filter(isOther);
+        this._playlist = this._playlist.filter(isOther);
+    }
+
     movePlaylistItem(playlistItemId, newIndex) {
         const playlist = this.getPlaylist();
 

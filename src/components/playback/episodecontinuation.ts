@@ -50,6 +50,10 @@ export function createEpisodeContinuation({
         const exhausted = { items: [], hasMore: false };
         if (!isCurrentAccount()) return exhausted;
 
+        // The last episode has left the queue when it was gone: go on from the one before it.
+        if (!queuedItems.some((item) => item.Id === anchor)) {
+            anchor = queuedItems.at(-1)?.Id ?? anchor;
+        }
         const page = await apiClient.getEpisodes(seriesId, {
             ...episodePlaybackFields,
             UserId: userId,

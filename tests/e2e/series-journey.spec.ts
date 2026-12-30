@@ -6,10 +6,12 @@ import { type ApiSession, signInToApi, withApi } from './support/server';
 /**
  * A series on a real server: it goes on over the end of a season, on another device, in the language
  * that was chosen, and past the first page of its queue. The rules are in docs/playback-progress.md of
- * the server; the series is the "Long Series" of its ci/serve-e2e.sh, 105 episodes and then 5.
+ * the server; the series are those of its ci/serve-e2e.sh. "Long Series" has 105 episodes and then 5,
+ * of which the fourth is in English only. "Vanishing Series" has 5, which are deleted here.
  */
 
 const SERIES = 'Long Series';
+const VANISHING_SERIES = 'Vanishing Series';
 const PASSWORD = 'journey-password';
 const TICKS_PER_SECOND = 10_000_000;
 
@@ -31,7 +33,7 @@ class Viewer {
         private readonly seriesId: string
     ) {}
 
-    static async create(): Promise<Viewer> {
+    static async create(series = SERIES): Promise<Viewer> {
         const name = `journey-${Date.now()}`;
         await withApi(async ({ api }) => {
             const made = await api.post('/Users/New', {
@@ -45,11 +47,11 @@ class Viewer {
                 userId: session.userId,
                 recursive: 'true',
                 includeItemTypes: 'Series',
-                searchTerm: SERIES
+                searchTerm: series
             }
         });
         const { Items } = (await found.json()) as { Items: { Id: string }[] };
-        expect(Items, `the server must have "${SERIES}"`).toHaveLength(1);
+        expect(Items, `the server must have "${series}"`).toHaveLength(1);
         return new Viewer(name, session, Items[0].Id);
     }
 
@@ -109,12 +111,17 @@ class Viewer {
 }
 
 /** Opens the page of the series on a device where nobody signed in yet. */
-async function openSeries(browser: Browser, name: string, password: string) {
+async function openSeries(
+    browser: Browser,
+    name: string,
+    password: string,
+    series = SERIES
+) {
     const context = await browser.newContext({ locale: 'en-US' });
     const page = await context.newPage();
     await signIn(page, name, password);
     await navSearch(page).click();
-    await page.locator('.rf-search__field input:visible').first().fill(SERIES);
+    await page.locator('.rf-search__field input:visible').first().fill(series);
     const card = searchResultCard(page);
     await expect(card).toBeVisible({ timeout: 25_000 });
     await card.focus();
@@ -155,9 +162,11 @@ const seek = (page: Page, seconds: number) =>
 /** Lets the episode end by itself. */
 const watchTheEnd = (page: Page) => seek(page, -1.5);
 
+const audioButton = (page: Page) => page.locator('[data-track-menu="audio"]');
+
 async function audioMenu(page: Page) {
     await page.mouse.move(400, 300);
-    await page.locator('[data-track-menu="audio"]').click();
+    await audioButton(page).click();
     return page.getByRole('menu');
 }
 
@@ -168,6 +177,11 @@ async function expectFrench(page: Page) {
     ).toHaveAttribute('aria-checked', 'true');
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
+}
+
+async function chooseFrench(page: Page) {
+    const menu = await audioMenu(page);
+    await menu.getByRole('menuitemradio', { name: /French/ }).click();
 }
 
 test.describe('a series on a real server', () => {
@@ -197,9 +211,7 @@ test.describe('a series on a real server', () => {
             )
         ).toBeGreaterThanOrEqual(9.9);
 
-        await (await audioMenu(first))
-            .getByRole('menuitemradio', { name: /French/ })
-            .click();
+        await chooseFrench(first);
         await expectPlaying(viewer, first, 'S01E104');
         await expectFrench(first);
 
@@ -286,6 +298,65 @@ test.describe('a series on a real server', () => {
         await again.click();
         await expectPlaying(viewer, page, 'S01E01');
         await page.context().close();
+    });
+
+    test('comes back to the chosen language after an episode without it', async ({
+        browser
+    }) => {
+        const episodes = await viewer.episodes();
+        await viewer.hasWatched(episodes.get('S02E02')!.Id);
+
+        const page = await openSeries(browser, viewer.name, PASSWORD);
+        await playButton(page, 'Play S02E03').click();
+        await expectPlaying(viewer, page, 'S02E03');
+        // The file starts in French: the choice is made by going there and back.
+        const menu = await audioMenu(page);
+        await menu.getByRole('menuitemradio', { name: /English/ }).click();
+        await expectPlaying(viewer, page, 'S02E03');
+        await chooseFrench(page);
+        await expectPlaying(viewer, page, 'S02E03');
+        await expectFrench(page);
+
+        await watchTheEnd(page);
+        await expectPlaying(viewer, page, 'S02E04');
+        // With one language there is nothing to choose.
+        await expect(audioButton(page)).toHaveCount(0);
+
+        await watchTheEnd(page);
+        await expectPlaying(viewer, page, 'S02E05');
+        await expectFrench(page);
+        await page.context().close();
+    });
+
+    test('goes on after the episodes that are deleted while it plays', async ({
+        browser
+    }) => {
+        const guest = await Viewer.create(VANISHING_SERIES);
+        try {
+            const episodes = await guest.episodes();
+            const page = await openSeries(
+                browser,
+                guest.name,
+                PASSWORD,
+                VANISHING_SERIES
+            );
+            await playButton(page, 'Play S01E01').click();
+            await expectPlaying(guest, page, 'S01E01');
+
+            await withApi(async ({ api }) => {
+                for (const code of ['S01E02', 'S01E03']) {
+                    const answer = await api.delete(
+                        `/Items/${episodes.get(code)!.Id}`
+                    );
+                    expect(answer.ok(), `DELETE ${code}`).toBe(true);
+                }
+            });
+            await watchTheEnd(page);
+            await expectPlaying(guest, page, 'S01E04');
+            await page.context().close();
+        } finally {
+            await guest.remove();
+        }
     });
 
     test('goes on in the second viewing of an episode', async ({ browser }) => {

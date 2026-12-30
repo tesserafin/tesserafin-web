@@ -41,7 +41,9 @@ type EpisodeQuery = {
 
 async function page(_seriesId: string, query: EpisodeQuery) {
     const visible = catalogue.filter(
-        (item) => !query.SeasonId || item.SeasonId === query.SeasonId
+        (item) =>
+            unplayable.get(item.Id) !== 404 &&
+            (!query.SeasonId || item.SeasonId === query.SeasonId)
     );
     const index = query.startItemId
         ? visible.findIndex((item) => item.Id === query.startItemId)
@@ -108,6 +110,8 @@ vi.mock('lib/serverConnections/ServerConnections', () => ({
 }));
 vi.mock('components/alert', () => ({ default: alerts }));
 
+/** The items the server does not play, and the status it answers. */
+const unplayable = new Map<string, number>();
 const createSession = vi.fn(
     async ({
         createPlaybackSessionRequest: request
@@ -116,7 +120,15 @@ const createSession = vi.fn(
             ItemId: string;
             Constraints?: { StartTimeTicks?: number };
         };
-    }) => ({ data: { Id: request.ItemId, Method: 'DirectPlay' } })
+    }) => {
+        const status = unplayable.get(request.ItemId);
+        if (status) {
+            throw Object.assign(new Error(`${status}`), {
+                response: { status }
+            });
+        }
+        return { data: { Id: request.ItemId, Method: 'DirectPlay' } };
+    }
 );
 
 vi.mock('lib/tesserafin-sdk/generated/api/playback-api', () => ({
@@ -201,6 +213,7 @@ describe('ordered series playback', { timeout: 30000 }, () => {
         getEpisodes.mockImplementation(page);
         reportPlaybackStopped.mockClear();
         createSession.mockClear();
+        unplayable.clear();
         alerts.mockClear();
         activeUserId = USER_ID;
         vi.stubGlobal('fetch', async () => ({ ok: true, status: 204 }));
@@ -366,6 +379,63 @@ describe('ordered series playback', { timeout: 30000 }, () => {
             )
         ).toEqual(['episode-1', 'episode-25']);
     });
+
+    it.each([
+        ['in the middle', 1, [2, 3], 4],
+        ['at the end of what is loaded', 23, [24, 25], 26]
+    ])(
+        'goes on after episodes that are gone %s',
+        async (_case, current, gone, next) => {
+            await manager.play({ items: [episode(1)] });
+            for (const number of gone) unplayable.set(`episode-${number}`, 404);
+            const loaded = (await manager.getPlaylist(player)) as {
+                Id: string;
+                PlaylistItemId: string;
+            }[];
+            expect(loaded).toHaveLength(25);
+            if (current > 1) {
+                manager.setCurrentPlaylistItem(
+                    loaded[current - 1].PlaylistItemId,
+                    player
+                );
+                await vi.waitFor(() =>
+                    expect(manager.currentItem(player)?.Id).toBe(
+                        `episode-${current}`
+                    )
+                );
+            }
+            reportPlaybackStopped.mockClear();
+
+            Events.trigger(player, 'stopped');
+            await vi.waitFor(() =>
+                expect(manager.currentItem(player)?.Id).toBe(`episode-${next}`)
+            );
+            const queued = (await manager.getPlaylist(player)) as {
+                Id: string;
+            }[];
+            expect(queued.filter(({ Id }) => unplayable.has(Id))).toEqual([]);
+            expect(alerts).not.toHaveBeenCalled();
+            expect(reportPlaybackStopped).toHaveBeenCalledTimes(1);
+            await manager.stop(player);
+        }
+    );
+
+    it.each([
+        ['is gone, and it was the last', 130, 404],
+        ['cannot be played', 2, 500]
+    ])(
+        'says it and closes the player when the next episode %s',
+        async (_case, number, status) => {
+            await manager.play({ items: [episode(number - 1)] });
+            unplayable.set(`episode-${number}`, status);
+            Events.trigger(player, 'stopped');
+            await vi.waitFor(() =>
+                expect(manager.getCurrentPlayer()).toBeNull()
+            );
+            expect(alerts).toHaveBeenCalledTimes(1);
+            expect(createSession).toHaveBeenCalledTimes(2);
+        }
+    );
 
     it('tells the server the time every ten seconds, not each time the player does', async () => {
         await manager.play({ items: [series], startPositionTicks: 0 });

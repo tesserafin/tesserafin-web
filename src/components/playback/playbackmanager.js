@@ -408,6 +408,9 @@ function sessionMediaErrorMessage(err) {
         case 'unauthenticated':
         case 'forbidden':
             return 'PlaybackError.NotAllowed';
+        case 'notFound':
+            // Withdrawn and missing are one answer (tesserafin-web#195).
+            return 'PlaybackError.ItemUnavailable';
         case 'refused':
             return (
                 SESSION_REFUSAL_MESSAGES[err.reason] ??
@@ -425,11 +428,7 @@ function sessionMediaErrorMessage(err) {
  * @returns {string} The code, starting with the character that follows `PlaybackError`.
  */
 function changeFailureCode(outcome) {
-    // A 404: withdrawn and missing are one answer (tesserafin-web#195).
-    if (outcome?.failure === 'notFound') {
-        return '.ItemUnavailable';
-    }
-    if (outcome?.failure === 'refused') {
+    if (outcome?.failure === 'notFound' || outcome?.failure === 'refused') {
         return sessionMediaErrorMessage(outcome).slice('PlaybackError'.length);
     }
     return `.${MediaError.SERVER_ERROR}`;
@@ -2795,8 +2794,7 @@ export class PlaybackManager {
             mediaSourceId,
             options,
             playOptions,
-            maxBitrate,
-            quiet
+            maxBitrate
         }) {
             self._sessionMediaAbort?.abort();
             const controller = new AbortController();
@@ -2858,24 +2856,17 @@ export class PlaybackManager {
                 );
             } catch (err) {
                 loading.hide();
-                if (quiet) {
-                    return {
-                        kind: 'ended',
-                        failure: err?.failure,
-                        reason: err?.reason
-                    };
-                }
                 if (err?.failure !== 'cancelled') {
                     // The error carries status and stage only: no URL, no credential.
                     console.error(
                         `[session-media] playback of ${item.Id} ended: ${err?.failure ?? 'failed'} (${err?.message ?? ''})`
                     );
-                    showPlaybackInfoErrorMessage(
-                        self,
-                        sessionMediaErrorMessage(err)
-                    );
                 }
-                return { kind: 'ended' };
+                return {
+                    kind: 'ended',
+                    failure: err?.failure,
+                    reason: err?.reason
+                };
             } finally {
                 if (self._sessionMediaAbort === controller) {
                     self._sessionMediaAbort = null;
@@ -3046,8 +3037,7 @@ export class PlaybackManager {
                             },
                             maxBitrate:
                                 params.MaxStreamingBitrate ||
-                                self.getMaxStreamingBitrate(player),
-                            quiet: true
+                                self.getMaxStreamingBitrate(player)
                         });
                     },
                     function (err) {
@@ -3277,9 +3267,14 @@ export class PlaybackManager {
                           apiClient.getCurrentUserId(),
                           mediaSourceId || item.Id
                       )
-                      .then((fullItem) => {
-                          return fullItem.MediaStreams;
-                      });
+                      .then(
+                          (fullItem) => fullItem.MediaStreams,
+                          (err) => {
+                              // The session says it too, and what follows is decided there.
+                              if (isItemUnavailable(err)) return [];
+                              throw err;
+                          }
+                      );
 
             return Promise.all([
                 promise,
@@ -3373,13 +3368,52 @@ export class PlaybackManager {
                     playOptions,
                     maxBitrate,
                     onPlaybackStartedFn
-                }).then((outcome) => {
-                    if (outcome.kind === 'started') {
-                        return outcome.started;
-                    }
-                    return undefined;
-                });
+                }).then((outcome) =>
+                    outcome.kind === 'started'
+                        ? outcome.started
+                        : onStartFailed(outcome, item, prevSource)
+                );
             });
+        }
+
+        /**
+         * An item did not start. If it was next in the queue and is not there any more for this
+         * viewer, it leaves the queue and the one after it plays. Any other failure is said, and
+         * ends the playback that this start had already stopped.
+         */
+        async function onStartFailed(outcome, item, prevSource) {
+            if (outcome.failure === 'cancelled') return;
+
+            const queue = self._playQueueManager;
+            const current = queue.getCurrentItem();
+            if (
+                outcome.failure === 'notFound' &&
+                current &&
+                current !== item &&
+                queue.getNextItemInfo()?.item === item
+            ) {
+                queue.forget(item);
+                if (!queue.getNextItemInfo()) {
+                    try {
+                        await queue.loadUpcoming();
+                    } catch {
+                        // Nothing follows: the message below says it.
+                    }
+                    // The viewer stopped, or chose something else.
+                    if (queue.getCurrentItem() !== current) return;
+                }
+                const next = queue.getNextItemInfo();
+                if (next) {
+                    await playFromQueue(next, prevSource);
+                    return;
+                }
+            }
+
+            showPlaybackInfoErrorMessage(
+                self,
+                sessionMediaErrorMessage(outcome)
+            );
+            if (self._currentPlayer) self.stop();
         }
 
         /**
@@ -3555,22 +3589,18 @@ export class PlaybackManager {
             if (newItemInfo) {
                 debug('playing next track');
 
-                const newItemPlayOptions =
-                    newItemInfo.item.playOptions || getDefaultPlayOptions();
-
-                playInternal(
-                    newItemInfo.item,
-                    newItemPlayOptions,
-                    function () {
-                        setPlaylistState(
-                            newItemInfo.item.PlaylistItemId,
-                            newItemInfo.index
-                        );
-                    },
-                    getPreviousSource(player)
-                );
+                playFromQueue(newItemInfo, getPreviousSource(player));
             }
         };
+
+        function playFromQueue({ item, index }, prevSource) {
+            return playInternal(
+                item,
+                item.playOptions || getDefaultPlayOptions(),
+                () => setPlaylistState(item.PlaylistItemId, index),
+                prevSource
+            );
+        }
 
         this.previousTrack = function (player) {
             player = player || self._currentPlayer;
@@ -4297,13 +4327,15 @@ export class PlaybackManager {
         function onPlaybackChanging(activePlayer, newPlayer, newItem) {
             const state = self.getPlayerState(activePlayer);
 
-            const serverId = self.currentItem(activePlayer).ServerId;
+            // Nothing, when the item before this one could not start.
+            const serverId = self.currentItem(activePlayer)?.ServerId;
 
             // The old playback ends here, whatever it had in flight. If that was a stream
             // change, the position reported for the old item is where the viewer was, not the
             // zero of an element that has no stream.
             const replaced = getPlayerData(activePlayer);
-            const alreadyReportedStop = replaced.streamInfo?.ended;
+            const alreadyReportedStop =
+                !replaced.streamInfo || replaced.streamInfo.ended;
             replaced.seriesStopPending = null;
             if (state.PlayState && !state.PlayState.PositionTicks) {
                 state.PlayState.PositionTicks =
