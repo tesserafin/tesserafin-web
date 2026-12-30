@@ -256,7 +256,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         }
     });
     const { total } = newest;
-    if (total !== knownTotal) setKnown(newest);
+    if (newest.at !== known.at) setKnown(newest);
 
     // An old link or a shrunken library can point past the end; the last page is the nearest one.
     if (

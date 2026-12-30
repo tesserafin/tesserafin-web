@@ -52,7 +52,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
                     userPolicy: { ...user.Policy, ...libraries }
                 });
             } catch (error) {
-                await users.deleteUser({ userId }).catch(() => undefined);
+                try {
+                    await users.deleteUser({ userId });
+                } catch {
+                    return { message: 'ErrorNewUserSeesEverything' };
+                }
                 throw error;
             }
         }

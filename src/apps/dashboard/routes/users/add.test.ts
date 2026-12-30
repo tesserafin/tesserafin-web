@@ -84,9 +84,16 @@ describe('adding a user', () => {
 
     it('does not blame the name when it is the libraries that are refused', async () => {
         users.updateUserPolicy.mockRejectedValue(refusal());
-        users.deleteUser.mockRejectedValue(new Error('offline'));
         expect(await add({ Name: 'Kid' })).toEqual({
             message: 'ErrorDefault'
+        });
+    });
+
+    it('says that a user who cannot be removed again sees every library', async () => {
+        users.updateUserPolicy.mockRejectedValue(new Error('offline'));
+        users.deleteUser.mockRejectedValue(new Error('offline'));
+        expect(await add({ Name: 'Kid' })).toEqual({
+            message: 'ErrorNewUserSeesEverything'
         });
     });
 
