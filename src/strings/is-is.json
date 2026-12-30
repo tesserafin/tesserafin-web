@@ -64,7 +64,6 @@
     "BirthDateValue": "Fæðingardagur: {0}",
     "BirthLocation": "Fæðingarstaður",
     "BirthPlaceValue": "Fæðingarstaður: {0}",
-    "Blacklist": "Bannlisti",
     "Box": "Kassi",
     "BoxRear": "Box (að aftan)",
     "ButtonAddMediaLibrary": "Bæta við myndasafni",
@@ -170,7 +169,6 @@
     "AskAdminToCreateLibrary": "Biðjið stjórnanda að gera nýtt gagnasafn.",
     "MoreFromValue": "Meira frá {0}",
     "AlwaysPlaySubtitlesHelp": "Allir textar sem samsvara við túngumáli valið verða alltaf hlaðnir óháð hljóðmáls túngumáli.",
-    "AllowedRemoteAddressesHelp": "Kommuaðskilinn listi yfir IP-staðföng eða IP-/netmátsfærslur fyrir net sem mega tengjast fjarrænt. Ef þetta er autt verða öll fjarræn staðföng leyfð.",
     "AllowHWTranscodingHelp": "Leyfa viðtæki að umbreyta straumi í rauntíma. Þetta getur fækkað umbreytingum sem þjónninn þarf að framkvæma.",
     "ValueSpecialEpisodeName": "Sérstaktur - {0}",
     "Shows": "Þættir",
@@ -185,7 +183,6 @@
     "Repeat": "Endurtaka",
     "RemoveFromPlaylist": "Fjarlægja úr spilunarlista",
     "RemoveFromCollection": "Fjarlægja úr safni",
-    "HeaderHttpsSettings": "HTTPS Stillingar",
     "HeaderEditImages": "Breyta ljósmyndum",
     "ChannelNumber": "Númer rásar",
     "ChannelNameOnly": "Aðeins rás {0}",
@@ -216,7 +213,6 @@
     "Episode": "Þáttur",
     "EnableHardwareEncoding": "Virkja vélbúnaðarkóðun",
     "LabelScreensaver": "Skjáhvíla",
-    "LabelRequireHttps": "Krefjast HTTPS",
     "LabelReleaseDate": "Útgáfudagur",
     "LabelReasonForTranscoding": "Ástæða fyrir umkóðun",
     "LabelPlaylist": "Spilunarlisti",
@@ -438,6 +434,5 @@
     "HeaderBackupsHelp": "Hér geturðu búið til og endurheimt skyndimyndir af þjóninum. Það getur innifalið gagnagrunna, lýsigögn, texta og „trickplay“-gögn.",
     "HeaderRecordingMetadataSaving": "Upptöku lýsigögn",
     "ChannelAccessHelp": "Veldu þær rásir sem á að deila með þessum notanda. Kerfisstjórar munu geta breytt öllum rásum í gegnum lýsigagna-stjórann.",
-    "ConfigureDateAdded": "Stilltu hvernig „Dagsetning bætt við“ er reiknuð undir Stjórnborð > Söfn > Sýna",
-    "LabelUserRemoteClientBitrateLimitHelp": "Breytir sjálfgefna gildinu sem stillt er á þjóninum. Sjá nánar undir Stjórnborð > Spilun > Streymi."
+    "ConfigureDateAdded": "Stilltu hvernig „Dagsetning bætt við“ er reiknuð undir Stjórnborð > Söfn > Sýna"
 }

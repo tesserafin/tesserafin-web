@@ -1,6 +1,7 @@
 import {
     type BaseItemDto,
     type NameIdPair,
+    type NetworkConfiguration,
     type UserDto
 } from 'lib/tesserafin-sdk';
 import escapeHTML from 'escape-html';
@@ -21,7 +22,7 @@ import { useLibraryMediaFolders } from 'apps/dashboard/features/users/api/useLib
 import { useChannels } from 'apps/dashboard/features/users/api/useChannels';
 import { useUpdateUser } from 'apps/dashboard/features/users/api/useUpdateUser';
 import { useUpdateUserPolicy } from 'apps/dashboard/features/users/api/useUpdateUserPolicy';
-import { useNetworkConfig } from 'apps/dashboard/features/users/api/useNetworkConfig';
+import { useNamedConfiguration } from 'hooks/useNamedConfiguration';
 import { getHttpStatus } from 'utils/httpStatus';
 
 interface ProfileProps {
@@ -59,7 +60,7 @@ const Profile = ({ userDto }: ProfileProps) => {
         supportsMediaDeletion: true
     });
     const { data: netConfig, isSuccess: isNetConfigSuccess } =
-        useNetworkConfig();
+        useNamedConfiguration<NetworkConfiguration>('network');
 
     const updateUser = useUpdateUser();
     const updateUserPolicy = useUpdateUserPolicy();

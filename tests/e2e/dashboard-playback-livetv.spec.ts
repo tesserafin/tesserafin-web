@@ -14,11 +14,6 @@ import { withApi } from './support/server';
 
 const SETTINGS_PAGES = [
     {
-        route: 'playback/streaming',
-        page: '#streamingSettingsPage',
-        saves: /\/System\/Configuration$/i
-    },
-    {
         route: 'playback/transcoding',
         page: '#encodingSettingsPage',
         saves: /\/System\/Configuration\/encoding$/i

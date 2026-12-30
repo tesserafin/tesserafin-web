@@ -32,13 +32,9 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
                 ]
             ],
             [
-                '',
-                'TitlePlayback',
-                <Icon name='play_circle' key='' />,
-                [
-                    ['/playback/transcoding', 'Transcoding'],
-                    ['/playback/streaming', 'TabStreaming']
-                ]
+                '/playback/transcoding',
+                'Transcoding',
+                <Icon name='play_circle' key='' />
             ]
         ]
     },

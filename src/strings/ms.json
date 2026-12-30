@@ -42,7 +42,6 @@
     "BirthDateValue": "Lahir: {0}",
     "BirthLocation": "Tempat lahir",
     "BirthPlaceValue": "Tempat lahir: {0}",
-    "Blacklist": "Senarai hitam",
     "Books": "Buku",
     "Box": "Kotak",
     "Browse": "Semak imbas",
@@ -67,7 +66,6 @@
     "BoxRear": "Kotak (belakang)",
     "Banner": "Sepanduk",
     "AuthProviderHelp": "Pilih Pembekal Pengesahan yang akan digunakan untuk mengesahkan kata laluan pengguna ini.",
-    "AllowedRemoteAddressesHelp": "Senarai pemisah koma atau entri IP/netmask untuk rangkaian yang dibenarkan bagi menyambung secarajauh. Jika dibiarkan kosong, semua alamat jauh akan dibenarkan.",
     "ValueSpecialEpisodeName": "Khas - {0}",
     "HeaderContinueWatching": "Teruskan Menonton",
     "Genres": "Genre-genre",
@@ -246,7 +244,6 @@
     "AllowFmp4TranscodingContainerHelp": "Benarkan penukaran kontena fMP4 untuk penala ini bagi mengaktifkan kandungan HEVC dan HDR. Tidak semua penala serasi dengan kontena ini. Nyahdayakan ini jika anda mengalami masalah main balik.",
     "AllowStreamSharingHelp": "Benarkan Tesserafin menggandakan aliran mpegts daripada penala dan berkongsi aliran yang digandakan ini kepada kliennya. Ini berguna apabila penala mempunyai had jumlah aliran tetapi juga boleh menyebabkan masalah main balik.",
     "LabelSlideshowIntervalHelp": "Masa dalam saat, setiap gambar dipaparkan dalam persembahan slaid.",
-    "LabelBindToLocalNetworkAddress": "Pautkan ke alamat rangkaian tempatan",
     "LabelBirthYear": "Tahun kelahiran",
     "ActivitiesLoadError": "Gagal untuk memuatkan aktiviti"
 }

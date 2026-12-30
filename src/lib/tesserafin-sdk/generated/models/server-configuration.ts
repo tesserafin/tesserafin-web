@@ -137,12 +137,6 @@ export interface ServerConfiguration {
      */
     'InactiveSessionThreshold'?: number;
     /**
-     * Gets or sets a value indicating whether this instance is port authorized.
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'IsPortAuthorized'?: boolean;
-    /**
      * Gets or sets a value indicating whether this instance is first run.
      * @type {boolean}
      * @memberof ServerConfiguration

@@ -49,21 +49,48 @@ test.describe('dashboard configuration pages', () => {
         await saved;
     });
 
-    test('networking: Save writes the network configuration', async ({
+    test('networking: the access from outside is saved, a wrong certificate is refused', async ({
         page
     }) => {
         await openDashboardRoute(page, 'networking');
-        const save = page
-            .locator('#networkingPage')
-            .getByRole('button', { name: 'Save' });
-        await expect(save).toBeVisible({ timeout: 15_000 });
-        const saved = waitAuthenticatedOk(
-            page,
-            /\/System\/Configuration\/network$/i,
-            'POST'
+        const networking = page.locator('#networkingPage');
+        const access = networking.getByRole('switch', {
+            name: 'Allow access from outside your home'
+        });
+        await expect(access).not.toBeChecked({ timeout: 15_000 });
+
+        for (const isOn of [true, false]) {
+            await access.setChecked(isOn);
+            const saved = waitAuthenticatedOk(
+                page,
+                /\/System\/Configuration\/network$/i,
+                'POST'
+            );
+            await networking.getByRole('button', { name: 'Save' }).click();
+            await saved;
+            await expect(networking.getByRole('alert')).toHaveText(
+                'Settings saved.'
+            );
+            await page.reload();
+            await expect(access).toBeChecked({
+                checked: isOn,
+                timeout: 15_000
+            });
+        }
+
+        await page.evaluate(() => localStorage.setItem('expertMode', 'true'));
+        await page.reload();
+        await networking
+            .getByLabel('Your own certificate')
+            .fill('/nowhere/own.pfx');
+        await networking.getByRole('button', { name: 'Save' }).click();
+        await expect(
+            networking.getByText('The settings were not saved.')
+        ).toBeVisible();
+        await page.reload();
+        await expect(networking.getByLabel('Your own certificate')).toHaveValue(
+            ''
         );
-        await save.click();
-        await saved;
     });
 
     test('branding: splash screen upload, delete and Save', async ({

@@ -20,12 +20,6 @@
  */
 export interface NetworkConfiguration {
     /**
-     * Gets or sets a value indicating whether Autodiscovery is enabled.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'AutoDiscovery'?: boolean;
-    /**
      * Gets or sets a value used to specify the URL prefix that your Tesserafin instance can be accessed at.
      * @type {string}
      * @memberof NetworkConfiguration
@@ -38,54 +32,17 @@ export interface NetworkConfiguration {
      */
     'CertificatePassword'?: string;
     /**
-     * Gets or sets the filesystem path of an X.509 certificate to use for SSL.
+     * Gets or sets the path of the administrator\'s own certificate, with its private key. The server listens to HTTPS once it has one.
      * @type {string}
      * @memberof NetworkConfiguration
      */
     'CertificatePath'?: string;
     /**
-     * Gets or sets a value indicating whether to use HTTPS.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'EnableHttps'?: boolean;
-    /**
-     * Gets or sets a value indicating whether IPv6 is enabled.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'EnableIPv4'?: boolean;
-    /**
-     * Gets or sets a value indicating whether IPv6 is enabled.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'EnableIPv6'?: boolean;
-    /**
-     * Gets or sets a value indicating whether the published server uri is based on information in HTTP requests.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'EnablePublishedServerUriByRequest'?: boolean;
-    /**
-     * Gets or sets a value indicating whether access from outside of the LAN is permitted.
+     * Gets or sets a value indicating whether devices outside the home reach the server.
      * @type {boolean}
      * @memberof NetworkConfiguration
      */
     'EnableRemoteAccess'?: boolean;
-    /**
-     * Gets or sets a value indicating whether to enable automatic port forwarding.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     * @deprecated
-     */
-    'EnableUPnP'?: boolean;
-    /**
-     * Gets or sets a value indicating whether address names that match `NetworkConfiguration.VirtualInterfaceNames` should be ignored for the purposes of binding.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'IgnoreVirtualInterfaces'?: boolean;
     /**
      * Gets or sets the internal HTTP server port.
      * @type {number}
@@ -99,64 +56,16 @@ export interface NetworkConfiguration {
      */
     'InternalHttpsPort'?: number;
     /**
-     * Gets or sets a value indicating whether `NetworkConfiguration.RemoteIPFilter` contains a blacklist or a whitelist. Default is a whitelist.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'IsRemoteIPFilterBlacklist'?: boolean;
-    /**
      * Gets or sets the known proxies.
      * @type {Array<string>}
      * @memberof NetworkConfiguration
      */
     'KnownProxies'?: Array<string>;
     /**
-     * Gets or sets the interface addresses which Tesserafin will bind to. If empty, all interfaces will be used.
-     * @type {Array<string>}
-     * @memberof NetworkConfiguration
-     */
-    'LocalNetworkAddresses'?: Array<string>;
-    /**
-     * Gets or sets the subnets that are deemed to make up the LAN.
+     * Gets or sets the subnets that make up the home network. When empty, the server finds them.
      * @type {Array<string>}
      * @memberof NetworkConfiguration
      */
     'LocalNetworkSubnets'?: Array<string>;
-    /**
-     * Gets or sets the public HTTP port.
-     * @type {number}
-     * @memberof NetworkConfiguration
-     */
-    'PublicHttpPort'?: number;
-    /**
-     * Gets or sets the public HTTPS port.
-     * @type {number}
-     * @memberof NetworkConfiguration
-     */
-    'PublicHttpsPort'?: number;
-    /**
-     * Gets or sets the PublishedServerUriBySubnet Gets or sets PublishedServerUri to advertise for specific subnets.
-     * @type {Array<string>}
-     * @memberof NetworkConfiguration
-     */
-    'PublishedServerUriBySubnet'?: Array<string>;
-    /**
-     * Gets or sets the filter for remote IP connectivity. Used in conjunction with `NetworkConfiguration.IsRemoteIPFilterBlacklist`.
-     * @type {Array<string>}
-     * @memberof NetworkConfiguration
-     */
-    'RemoteIPFilter'?: Array<string>;
-    /**
-     * Gets or sets a value indicating whether the server should force connections over HTTPS.
-     * @type {boolean}
-     * @memberof NetworkConfiguration
-     */
-    'RequireHttps'?: boolean;
-    /**
-     * Gets or sets the name prefixes of the interfaces `NetworkConfiguration.IgnoreVirtualInterfaces` ignores. Values are case-insensitive.
-     * @type {Array<string>}
-     * @memberof NetworkConfiguration
-     */
-    'VirtualInterfaceNames'?: Array<string>;
 }
 

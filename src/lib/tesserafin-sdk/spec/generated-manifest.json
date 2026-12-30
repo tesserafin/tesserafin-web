@@ -990,7 +990,7 @@
         },
         {
             "path": "models/network-configuration.ts",
-            "sha256": "2dfa6b6fe92dd6d87c089dd8a650a7278abd9aa21772578afe0e24f1cef41a9b"
+            "sha256": "4d59abbc9ae192cc011aab3636b51d0111afca10ffbe5b66df47085cf54ea67c"
         },
         {
             "path": "models/omdb-settings.ts",
@@ -1310,7 +1310,7 @@
         },
         {
             "path": "models/remote-access-backend-bind-posture.ts",
-            "sha256": "cc55c8aeb081f790248b100e767fd0aeed883095e11c2ffbca29365f74d5a0a9"
+            "sha256": "cc4bf9c934d7ea042841e5b27f6a6f8d032849fb75e68bd6d3e46d4cbab667dc"
         },
         {
             "path": "models/remote-access-backend-observation-dto.ts",
@@ -1334,7 +1334,7 @@
         },
         {
             "path": "models/remote-access-finding-code.ts",
-            "sha256": "a6023fb0b43bede3475019ac5daf3e2332b8eb0853ecb3bf38b4368ed26398f7"
+            "sha256": "1a8ce764ea89405f2e1068a2bf84c3aa001e8a2a6d19c6551f99e63462d12fdb"
         },
         {
             "path": "models/remote-access-finding-confidence.ts",
@@ -1494,7 +1494,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "c6f2cc93c6b802ae94bfc6e328fbc0c7f2e54e71fb75fb99564cb3d323859719"
+            "sha256": "91e0fc08ecf1b9af09933e86b04442fea8b98380df4df1456eca99b8e37203d4"
         },
         {
             "path": "models/server-discovery-info.ts",

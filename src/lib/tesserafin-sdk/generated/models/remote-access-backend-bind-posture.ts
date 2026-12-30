@@ -22,10 +22,7 @@
 export const RemoteAccessBackendBindPosture = {
     None: 'None',
     LoopbackOnly: 'LoopbackOnly',
-    Wildcard: 'Wildcard',
-    ExplicitPrivateAddresses: 'ExplicitPrivateAddresses',
-    Unknown: 'Unknown',
-    ExplicitGloballyRoutableAddresses: 'ExplicitGloballyRoutableAddresses'
+    Wildcard: 'Wildcard'
 } as const;
 
 export type RemoteAccessBackendBindPosture = typeof RemoteAccessBackendBindPosture[keyof typeof RemoteAccessBackendBindPosture];

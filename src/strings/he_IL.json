@@ -40,7 +40,6 @@
     "Alerts": "התראות",
     "AllComplexFormats": "כל הפורמטים המורכבים (ASS, SSA, VobSub, PGS, SUB, IDX, ...)",
     "AllLibraries": "כל הספריות",
-    "AllowedRemoteAddressesHelp": "רשימה מופרדת בפסיקים של כתובות IP או ערכי IP/מסיכת רשת עבור רשתות שיותר להתחבר מרחוק. אם משאירים ריק, כל הכתובות המרוחקות יורשו להתחבר.",
     "AllowCollectionManagement": "אפשר למשתמש זה לנהל אוספים",
     "AllowContentWithTagsHelp": "הצג רק מדיה עם לפחות אחת מהתגים שצוינו.",
     "AllowSubtitleManagement": "אפשר למשתמש זה לערוך כתוביות",
