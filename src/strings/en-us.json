@@ -1795,7 +1795,7 @@
     "LabelKnownProxiesHelp": "The addresses or names of the proxies in front of the server, separated by commas. Without them, the server takes every visitor for a device of your home.",
     "LabelLanNetworksHelp": "The networks that count as your home, separated by commas, such as 192.168.1.0/24. Leave it empty: the server finds them.",
     "NetworkRestartHelp": "A new port, path or proxy is used after a restart of the server.",
-    "NetworkingSaveError": "The settings were not saved. Check the domain, the ports, and the path and the password of the certificate.",
+    "NetworkingSaveError": "Some settings were not saved. Check the domain, the ports, and the path and the password of the certificate.",
     "LabelDomain": "Your domain (optional)",
     "LabelDomainHelp": "A name that leads to your home. Without one, the address outside is made of numbers, and changes when your Internet provider changes it.",
     "RemoteAccessReady": "Outside your home, open this address:",

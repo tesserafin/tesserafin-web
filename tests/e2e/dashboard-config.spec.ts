@@ -99,7 +99,7 @@ test.describe('dashboard configuration pages', () => {
             .fill('/nowhere/own.pfx');
         await networking.getByRole('button', { name: 'Save' }).click();
         await expect(
-            networking.getByText('The settings were not saved.')
+            networking.getByText('Some settings were not saved.')
         ).toBeVisible();
         await page.reload();
         await expect(networking.getByLabel('Your own certificate')).toHaveValue(

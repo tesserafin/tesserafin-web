@@ -166,11 +166,24 @@ describe('the network page', () => {
         expect(system.updateConfiguration).not.toHaveBeenCalled();
     });
 
-    it('takes the domain out of an address', async () => {
+    it('saves nothing when it cannot read what it must keep', async () => {
+        system.getConfiguration.mockRejectedValue(new Error('500'));
+        await show();
+        await save();
+        await waitForAlert('NetworkingSaveError');
+        expect(system.updateNamedConfiguration).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['https://media.example.org:443/web/', 'media.example.org'],
+        ['media.example.org:8920', 'media.example.org'],
+        // The server refuses it, and says so.
+        ['https://[2001:db8::1]:8920/web', '[2001:db8::1]']
+    ])('takes the domain out of the address %s', async (address, domain) => {
         saved.network = {
             ...NETWORK,
             EnableRemoteAccess: true,
-            Domain: 'https://media.example.org:443/web/'
+            Domain: address
         };
         remoteAccess.info = { State: RemoteAccessState.Preparing };
         await show();
@@ -178,7 +191,7 @@ describe('the network page', () => {
         await waitForAlert('SettingsSaved');
         expect(
             system.updateNamedConfiguration.mock.calls[0][0].body.Domain
-        ).toBe('media.example.org');
+        ).toBe(domain);
     });
 
     describe('once it is open to the outside', () => {

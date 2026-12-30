@@ -41,7 +41,7 @@ const BITS_PER_MEGABIT = 1e6;
 
 /** The domain of what is often a whole address, copied from a browser. */
 const readDomain = (value: string) =>
-    value.replace(/^\w+:\/\//, '').replace(/[/:].*$/, '');
+    value.replace(/^\w+:\/\//, '').replace(/(:\d+)?(\/.*)?$/, '');
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
@@ -67,12 +67,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     try {
         const system = getSystemApi(api);
+        const { data: config } = await system.getConfiguration();
         // The server refuses a certificate that it cannot read, so it goes first.
         await system.updateNamedConfiguration({
             key: CONFIG_KEY,
             body: network
         });
-        const { data: config } = await system.getConfiguration();
         await system.updateConfiguration({
             serverConfiguration: {
                 ...config,
