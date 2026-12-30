@@ -125,4 +125,4 @@ const NOTHING = 5 * TICKS_PER_SECOND;
 export const isToTheEnd = (
     { EndTicks }: MediaSegmentDto,
     { duration }: Pick<Played, 'duration'>
-) => duration > 0 && (EndTicks ?? 0) >= duration - NOTHING;
+) => duration > 0 && EndTicks != null && EndTicks >= duration - NOTHING;

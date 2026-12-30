@@ -13,6 +13,7 @@ import {
     bestPreview,
     chapterAt,
     isNearEnd,
+    isToTheEnd,
     loadedOf,
     placeOf,
     positionAt,
@@ -115,4 +116,19 @@ it.each([
             played(duration - left * SECOND, duration)
         )
     ).toBe(expected);
+});
+
+describe('isToTheEnd', () => {
+    const to = (end: number | undefined, duration: number) =>
+        isToTheEnd({ EndTicks: end }, { duration });
+
+    it('leaves out a scene after the credits', () => {
+        expect(to(60 * MINUTE - 4 * SECOND, 60 * MINUTE)).toBe(true);
+        expect(to(60 * MINUTE - 30 * SECOND, 60 * MINUTE)).toBe(false);
+    });
+
+    it('does not guess an end that nobody gave', () => {
+        expect(to(undefined, 4 * SECOND)).toBe(false);
+        expect(to(4 * SECOND, 0)).toBe(false);
+    });
 });
