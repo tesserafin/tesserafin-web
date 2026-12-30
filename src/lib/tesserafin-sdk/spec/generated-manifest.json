@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 433,
+    "fileCount": 434,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "92bb09b9bf73db914950f33f3a7db10b4060d29eaba6ec58a893cbc456e65991"
+            "sha256": "af81a192f4eba0bb65b49758edf5043cf07d43a48028208b493a5dff32d89e25"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -110,7 +110,7 @@
         },
         {
             "path": "api/media-segment-api.ts",
-            "sha256": "135fcdae9b594cc190a0b2819d4283118c47e154cd7734d53f66669e21d59d79"
+            "sha256": "1bb0a0e441152dc57278c158156ae2697d8b5f84f0a22ddc215249948ffb972c"
         },
         {
             "path": "api/metadata-providers-api.ts",
@@ -766,7 +766,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "d0a9b1669520c98858c7ed31312d30a3278829c9febf7837603268c978ed15d5"
+            "sha256": "121072f38cc1d0b559be012eb39e0b2e8a97b881419580326b47918f6c8f69c3"
         },
         {
             "path": "models/iso-type.ts",
@@ -890,11 +890,11 @@
         },
         {
             "path": "models/media-segment-dto.ts",
-            "sha256": "1ba223b22588cf17b95d3a579e0dbcc88527f0a02af5dc29336b91655175c1d0"
+            "sha256": "bd8d87360a15a594f2bffa073dfcbc2fde8012d202b988dd2bb9e956265f1afd"
         },
         {
             "path": "models/media-segment-origin.ts",
-            "sha256": "d6847f6bf40af59a678645d24acb86f4c00e19996aa16a3823a2f2c5b1d05778"
+            "sha256": "f6f714294ab5f60fd9c7bf72eb1a3a10395accfba9073dac4c707f56cc5853cd"
         },
         {
             "path": "models/media-segment-type.ts",
@@ -1391,6 +1391,10 @@
         {
             "path": "models/search-hint.ts",
             "sha256": "1453e9104ad9250f4cc69210c304e87d0ebed76b22503ec6921f046307534d48"
+        },
+        {
+            "path": "models/segment-times-dto.ts",
+            "sha256": "0285607e443132783eecff303268be6035f292059c7ad95c3c90668077da6eef"
         },
         {
             "path": "models/series-identification-episode-status.ts",

@@ -285,6 +285,7 @@ export * from './scheduled-tasks-info-stop-message';
 export * from './scroll-direction';
 export * from './search-hint';
 export * from './search-hint-result';
+export * from './segment-times-dto';
 export * from './series-identification-episode';
 export * from './series-identification-episode-status';
 export * from './series-identification-preview';

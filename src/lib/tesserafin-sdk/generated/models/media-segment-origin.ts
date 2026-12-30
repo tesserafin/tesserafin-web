@@ -21,7 +21,8 @@
 
 export const MediaSegmentOrigin = {
     Chapter: 'Chapter',
-    Detected: 'Detected'
+    Detected: 'Detected',
+    Manual: 'Manual'
 } as const;
 
 export type MediaSegmentOrigin = typeof MediaSegmentOrigin[keyof typeof MediaSegmentOrigin];

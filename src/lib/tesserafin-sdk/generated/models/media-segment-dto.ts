@@ -44,7 +44,7 @@ export interface MediaSegmentDto {
      */
     'ItemId'?: string;
     /**
-     * Gets or sets how the boundaries are known. Only `MediaSegmentOrigin.Chapter` may be skipped without asking.
+     * Gets or sets how the boundaries are known. A segment that is `MediaSegmentOrigin.Detected` may not be skipped without asking.
      * @type {MediaSegmentOrigin}
      * @memberof MediaSegmentDto
      */

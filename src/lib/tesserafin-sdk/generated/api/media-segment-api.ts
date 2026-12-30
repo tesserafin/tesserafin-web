@@ -26,12 +26,55 @@ import type { MediaSegmentDtoQueryResult } from '../models';
 import type { MediaSegmentType } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
+// @ts-ignore
+import type { SegmentTimesDto } from '../models';
 /**
  * MediaSegmentApi - axios parameter creator
  * @export
  */
 export const MediaSegmentApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @summary Forgets what an administrator said about the intro or the credits of an episode: the file and the server decide again.
+         * @param {string} itemId The id of the episode.
+         * @param {MediaSegmentType} type The intro (Intro) or the credits (Outro).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        forgetSegmentTimes: async (itemId: string, type: MediaSegmentType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'itemId' is not null or undefined
+            assertParamExists('forgetSegmentTimes', 'itemId', itemId)
+            // verify required parameter 'type' is not null or undefined
+            assertParamExists('forgetSegmentTimes', 'type', type)
+            const localVarPath = `/MediaSegments/{itemId}/{type}`
+                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
+                .replace(`{${"type"}}`, encodeURIComponent(String(type)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @summary Gets all media segments based on an itemId.
@@ -74,6 +117,53 @@ export const MediaSegmentApiAxiosParamCreator = function (configuration?: Config
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Says where the intro or the credits of an episode are, in place of what the file or the server says. It holds until the file changes.
+         * @param {string} itemId The id of the episode.
+         * @param {MediaSegmentType} type The intro (Intro) or the credits (Outro).
+         * @param {SegmentTimesDto} segmentTimesDto The boundaries. An end that is also the start says that there is none.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setSegmentTimes: async (itemId: string, type: MediaSegmentType, segmentTimesDto: SegmentTimesDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'itemId' is not null or undefined
+            assertParamExists('setSegmentTimes', 'itemId', itemId)
+            // verify required parameter 'type' is not null or undefined
+            assertParamExists('setSegmentTimes', 'type', type)
+            // verify required parameter 'segmentTimesDto' is not null or undefined
+            assertParamExists('setSegmentTimes', 'segmentTimesDto', segmentTimesDto)
+            const localVarPath = `/MediaSegments/{itemId}/{type}`
+                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
+                .replace(`{${"type"}}`, encodeURIComponent(String(type)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(segmentTimesDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -84,6 +174,20 @@ export const MediaSegmentApiAxiosParamCreator = function (configuration?: Config
 export const MediaSegmentApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = MediaSegmentApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @summary Forgets what an administrator said about the intro or the credits of an episode: the file and the server decide again.
+         * @param {string} itemId The id of the episode.
+         * @param {MediaSegmentType} type The intro (Intro) or the credits (Outro).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async forgetSegmentTimes(itemId: string, type: MediaSegmentType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.forgetSegmentTimes(itemId, type, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MediaSegmentApi.forgetSegmentTimes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @summary Gets all media segments based on an itemId.
@@ -98,6 +202,21 @@ export const MediaSegmentApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['MediaSegmentApi.getItemSegments']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @summary Says where the intro or the credits of an episode are, in place of what the file or the server says. It holds until the file changes.
+         * @param {string} itemId The id of the episode.
+         * @param {MediaSegmentType} type The intro (Intro) or the credits (Outro).
+         * @param {SegmentTimesDto} segmentTimesDto The boundaries. An end that is also the start says that there is none.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async setSegmentTimes(itemId: string, type: MediaSegmentType, segmentTimesDto: SegmentTimesDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.setSegmentTimes(itemId, type, segmentTimesDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MediaSegmentApi.setSegmentTimes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -110,6 +229,16 @@ export const MediaSegmentApiFactory = function (configuration?: Configuration, b
     return {
         /**
          * 
+         * @summary Forgets what an administrator said about the intro or the credits of an episode: the file and the server decide again.
+         * @param {MediaSegmentApiForgetSegmentTimesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        forgetSegmentTimes(requestParameters: MediaSegmentApiForgetSegmentTimesRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.forgetSegmentTimes(requestParameters.itemId, requestParameters.type, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Gets all media segments based on an itemId.
          * @param {MediaSegmentApiGetItemSegmentsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -117,6 +246,16 @@ export const MediaSegmentApiFactory = function (configuration?: Configuration, b
          */
         getItemSegments(requestParameters: MediaSegmentApiGetItemSegmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<MediaSegmentDtoQueryResult> {
             return localVarFp.getItemSegments(requestParameters.itemId, requestParameters.includeSegmentTypes, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Says where the intro or the credits of an episode are, in place of what the file or the server says. It holds until the file changes.
+         * @param {MediaSegmentApiSetSegmentTimesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setSegmentTimes(requestParameters: MediaSegmentApiSetSegmentTimesRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.setSegmentTimes(requestParameters.itemId, requestParameters.type, requestParameters.segmentTimesDto, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -129,6 +268,16 @@ export const MediaSegmentApiFactory = function (configuration?: Configuration, b
 export interface MediaSegmentApiInterface {
     /**
      * 
+     * @summary Forgets what an administrator said about the intro or the credits of an episode: the file and the server decide again.
+     * @param {MediaSegmentApiForgetSegmentTimesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MediaSegmentApiInterface
+     */
+    forgetSegmentTimes(requestParameters: MediaSegmentApiForgetSegmentTimesRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+
+    /**
+     * 
      * @summary Gets all media segments based on an itemId.
      * @param {MediaSegmentApiGetItemSegmentsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -137,6 +286,37 @@ export interface MediaSegmentApiInterface {
      */
     getItemSegments(requestParameters: MediaSegmentApiGetItemSegmentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<MediaSegmentDtoQueryResult>;
 
+    /**
+     * 
+     * @summary Says where the intro or the credits of an episode are, in place of what the file or the server says. It holds until the file changes.
+     * @param {MediaSegmentApiSetSegmentTimesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MediaSegmentApiInterface
+     */
+    setSegmentTimes(requestParameters: MediaSegmentApiSetSegmentTimesRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+
+}
+
+/**
+ * Request parameters for forgetSegmentTimes operation in MediaSegmentApi.
+ * @export
+ * @interface MediaSegmentApiForgetSegmentTimesRequest
+ */
+export interface MediaSegmentApiForgetSegmentTimesRequest {
+    /**
+     * The id of the episode.
+     * @type {string}
+     * @memberof MediaSegmentApiForgetSegmentTimes
+     */
+    readonly itemId: string
+
+    /**
+     * The intro (Intro) or the credits (Outro).
+     * @type {MediaSegmentType}
+     * @memberof MediaSegmentApiForgetSegmentTimes
+     */
+    readonly type: MediaSegmentType
 }
 
 /**
@@ -161,12 +341,52 @@ export interface MediaSegmentApiGetItemSegmentsRequest {
 }
 
 /**
+ * Request parameters for setSegmentTimes operation in MediaSegmentApi.
+ * @export
+ * @interface MediaSegmentApiSetSegmentTimesRequest
+ */
+export interface MediaSegmentApiSetSegmentTimesRequest {
+    /**
+     * The id of the episode.
+     * @type {string}
+     * @memberof MediaSegmentApiSetSegmentTimes
+     */
+    readonly itemId: string
+
+    /**
+     * The intro (Intro) or the credits (Outro).
+     * @type {MediaSegmentType}
+     * @memberof MediaSegmentApiSetSegmentTimes
+     */
+    readonly type: MediaSegmentType
+
+    /**
+     * The boundaries. An end that is also the start says that there is none.
+     * @type {SegmentTimesDto}
+     * @memberof MediaSegmentApiSetSegmentTimes
+     */
+    readonly segmentTimesDto: SegmentTimesDto
+}
+
+/**
  * MediaSegmentApi - object-oriented interface
  * @export
  * @class MediaSegmentApi
  * @extends {BaseAPI}
  */
 export class MediaSegmentApi extends BaseAPI implements MediaSegmentApiInterface {
+    /**
+     * 
+     * @summary Forgets what an administrator said about the intro or the credits of an episode: the file and the server decide again.
+     * @param {MediaSegmentApiForgetSegmentTimesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MediaSegmentApi
+     */
+    public forgetSegmentTimes(requestParameters: MediaSegmentApiForgetSegmentTimesRequest, options?: RawAxiosRequestConfig) {
+        return MediaSegmentApiFp(this.configuration).forgetSegmentTimes(requestParameters.itemId, requestParameters.type, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Gets all media segments based on an itemId.
@@ -177,6 +397,18 @@ export class MediaSegmentApi extends BaseAPI implements MediaSegmentApiInterface
      */
     public getItemSegments(requestParameters: MediaSegmentApiGetItemSegmentsRequest, options?: RawAxiosRequestConfig) {
         return MediaSegmentApiFp(this.configuration).getItemSegments(requestParameters.itemId, requestParameters.includeSegmentTypes, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Says where the intro or the credits of an episode are, in place of what the file or the server says. It holds until the file changes.
+     * @param {MediaSegmentApiSetSegmentTimesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MediaSegmentApi
+     */
+    public setSegmentTimes(requestParameters: MediaSegmentApiSetSegmentTimesRequest, options?: RawAxiosRequestConfig) {
+        return MediaSegmentApiFp(this.configuration).setSegmentTimes(requestParameters.itemId, requestParameters.type, requestParameters.segmentTimesDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

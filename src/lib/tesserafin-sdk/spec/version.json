@@ -7,21 +7,21 @@
     "webAppVersion": "0.3.0",
     "versionSkewNote": null,
     "openapi": "3.0.4",
-    "pathCount": 270,
-    "schemaCount": 370,
+    "pathCount": 271,
+    "schemaCount": 371,
     "source": "~/Repos/tesserafin-sound-wt/openapi/openapi.json",
     "sourceRepository": "tesserafin/tesserafin",
-    "sourceCommit": "116b4b3d3667c3b3338437919883a97d9ed17312",
-    "sourceRef": "116b4b3d3667c3b3338437919883a97d9ed17312",
-    "canonicalSpecSha256": "a1407f6c1bd0d2645b22e8446d4d526656893361bd60b5d6734b85478f310580",
-    "specSha256": "8aae2d6c05b6e83caf7a9c7fd3b4ccad280f16a728f48d0cc8a737b33f667c74",
+    "sourceCommit": "ecd72f72e98209b632a6812157f32288bacd7bb3",
+    "sourceRef": "ecd72f72e98209b632a6812157f32288bacd7bb3",
+    "canonicalSpecSha256": "2212da14b782d6cc40e2b2f71ae638740b03c07434d25732e92f2b07998aaf0c",
+    "specSha256": "7884e99e846b1e26303e0a5459dbfcef1fb8ac371fd71643882e2fe04baae3ba",
     "transformVersion": 1,
     "generator": {
         "name": "typescript-axios",
         "cliVersion": "2.45.0",
         "generatorVersion": "7.11.0"
     },
-    "generatedManifestSha256": "4db433cbc68e5e2eab94dad8e9650643db1d6e2ae79865c38bd066ccdcf33418",
-    "generatedFileCount": 433,
-    "generatedAt": "2026-12-30T19:25:50.868Z"
+    "generatedManifestSha256": "23ecfdb1f90999bfe68b7cd090913111af017df582545e47e0a06d6156a683ec",
+    "generatedFileCount": 434,
+    "generatedAt": "2026-12-30T20:02:31.822Z"
 }

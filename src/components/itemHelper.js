@@ -157,6 +157,15 @@ export function canEdit(user, item) {
     return user.Policy.IsAdministrator;
 }
 
+/** A file that a person can watch, and that can have an intro. */
+export function canEditSegments(user, item) {
+    return (
+        item.Type === BaseItemKind.Episode &&
+        item.LocationType !== LocationType.Virtual &&
+        canEdit(user, item)
+    );
+}
+
 export function isLocalItem(item) {
     return (
         item?.Id &&
@@ -393,6 +402,7 @@ export default {
     canIdentify: canIdentify,
     canEdit: canEdit,
     canEditImages: canEditImages,
+    canEditSegments,
     canEditSubtitles,
     canEditLyrics,
     canShare: canShare,

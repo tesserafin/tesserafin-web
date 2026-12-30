@@ -283,6 +283,14 @@ export async function getCommands(options) {
         });
     }
 
+    if (itemHelper.canEditSegments(user, item) && options.edit !== false) {
+        commands.push({
+            name: globalize.translate('EditSegments'),
+            id: 'editsegments',
+            icon: 'skip_next'
+        });
+    }
+
     if (itemHelper.canEditImages(user, item) && options.editImages !== false) {
         commands.push({
             name: globalize.translate('EditImages'),
@@ -616,6 +624,16 @@ function executeCommand(item, id, options) {
                                 getResolveFunction(resolve, id)
                             );
                     }
+                );
+                break;
+            case 'editsegments':
+                import(
+                    'apps/modern/features/segmentEditor/showSegmentDialog'
+                ).then(({ showSegmentDialog }) =>
+                    showSegmentDialog(itemId, serverId).then(
+                        (changed) => getResolveFunction(resolve, id, changed)(),
+                        getResolveFunction(resolve, id)
+                    )
                 );
                 break;
             case 'editimages':
