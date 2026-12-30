@@ -46,7 +46,7 @@ export * from './api/play-on-api';
 export * from './api/playback-api';
 export * from './api/playback-credentials-api';
 export * from './api/playlist-api';
-export * from './api/remote-access-diagnostics-api';
+export * from './api/remote-access-api';
 export * from './api/remote-image-api';
 export * from './api/scheduled-task-api';
 export * from './api/search-api';

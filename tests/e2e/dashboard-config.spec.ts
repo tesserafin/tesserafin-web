@@ -49,7 +49,7 @@ test.describe('dashboard configuration pages', () => {
         await saved;
     });
 
-    test('networking: the access from outside is saved, a wrong certificate is refused', async ({
+    test('networking: the access from outside is saved and followed, a wrong certificate is refused', async ({
         page
     }) => {
         await openDashboardRoute(page, 'networking');
@@ -59,8 +59,14 @@ test.describe('dashboard configuration pages', () => {
         });
         await expect(access).not.toBeChecked({ timeout: 15_000 });
 
+        const failure = networking.getByText("Let's Encrypt does not answer.");
         for (const isOn of [true, false]) {
             await access.setChecked(isOn);
+            // With a domain, the server asks nobody for its address on the Internet.
+            if (isOn)
+                await networking
+                    .getByLabel('Your domain')
+                    .fill('https://media.example.org/');
             const saved = waitAuthenticatedOk(
                 page,
                 /\/System\/Configuration\/network$/i,
@@ -68,15 +74,23 @@ test.describe('dashboard configuration pages', () => {
             );
             await networking.getByRole('button', { name: 'Save' }).click();
             await saved;
-            await expect(networking.getByRole('alert')).toHaveText(
-                'Settings saved.'
-            );
+            await expect(networking.getByText('Settings saved.')).toBeVisible();
+            // The server of the tests has no certificate authority.
+            await expect(failure).toBeVisible({
+                visible: isOn,
+                timeout: 30_000
+            });
             await page.reload();
             await expect(access).toBeChecked({
                 checked: isOn,
                 timeout: 15_000
             });
         }
+        await access.setChecked(true);
+        await expect(networking.getByLabel('Your domain')).toHaveValue(
+            'media.example.org'
+        );
+        await access.setChecked(false);
 
         await page.evaluate(() => localStorage.setItem('expertMode', 'true'));
         await page.reload();

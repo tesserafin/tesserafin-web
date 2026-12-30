@@ -26,6 +26,7 @@ import { LiveTvApi } from './generated/api/live-tv-api';
 import { LocalizationApi } from './generated/api/localization-api';
 import { MetadataProvidersApi } from './generated/api/metadata-providers-api';
 import { MovieApi } from './generated/api/movie-api';
+import { RemoteAccessApi } from './generated/api/remote-access-api';
 import { SessionApi } from './generated/api/session-api';
 import { ScheduledTaskApi } from './generated/api/scheduled-task-api';
 import { PersonApi } from './generated/api/person-api';
@@ -113,6 +114,10 @@ export const getMetadataProvidersApi = (
     api: TesserafinApi
 ): MetadataProvidersApi =>
     new MetadataProvidersApi(api.configuration, undefined, api.axiosInstance);
+
+/** The access from outside the home, in the dashboard. */
+export const getRemoteAccessApi = (api: TesserafinApi): RemoteAccessApi =>
+    new RemoteAccessApi(api.configuration, undefined, api.axiosInstance);
 
 /**
  * Added for the dashboard users feature (`apps/dashboard/features/users/`, consolidation step 3).

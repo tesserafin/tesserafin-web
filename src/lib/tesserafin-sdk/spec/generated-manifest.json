@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 448,
+    "fileCount": 435,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "e575a5202e35cda572610d63d474553f8d85e408482757093c9a04cff911e296"
+            "sha256": "fb4cf064a961ce3d22730a13204c868dd958f9b6f8ae5f751cba6d48ab86f8bc"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,7 @@
         },
         {
             "path": "api.ts",
-            "sha256": "efd35ddb9eb54fca9d9596ff795bc5e83c1e4e6a22fe3b26d07707fe6be7e65d"
+            "sha256": "cfae8a327961af054c57eaa7a352277b5b0b439c71fccc83f59094b7e63d73b2"
         },
         {
             "path": "api/adoption-api.ts",
@@ -149,8 +149,8 @@
             "sha256": "40bb3198b2782889e636980ed3d0387c6d853afdaf940f0b65830f09a6a4a576"
         },
         {
-            "path": "api/remote-access-diagnostics-api.ts",
-            "sha256": "dfe707ea9952c7ca12b0a7386404f66ed9317b84febc551b167266c793c05193"
+            "path": "api/remote-access-api.ts",
+            "sha256": "8b8a15ad880f3fedaab58a158ed7916aec6cb98a2a0ae4e50887628296e252fa"
         },
         {
             "path": "api/remote-image-api.ts",
@@ -770,7 +770,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "8276f12e39d7a670ddc4230a3e2c898d199396048bbdffd3bc3c1eecea0dbb79"
+            "sha256": "70f43b85aa3150cb47e86294d4d1d6c3fb18a64a750898e58822bdeae672ef1d"
         },
         {
             "path": "models/iso-type.ts",
@@ -990,7 +990,7 @@
         },
         {
             "path": "models/network-configuration.ts",
-            "sha256": "4d59abbc9ae192cc011aab3636b51d0111afca10ffbe5b66df47085cf54ea67c"
+            "sha256": "ea629ddeaa35a1ba2e3f945707553b71fc0b6a95425976aa97cec26f0cdf1d2a"
         },
         {
             "path": "models/omdb-settings.ts",
@@ -1309,68 +1309,16 @@
             "sha256": "ae0b9605802e1c77a72d4fb78ff0f3971e804072f323cd2ca1dff10b4a0a30aa"
         },
         {
-            "path": "models/remote-access-backend-bind-posture.ts",
-            "sha256": "cc4bf9c934d7ea042841e5b27f6a6f8d032849fb75e68bd6d3e46d4cbab667dc"
+            "path": "models/remote-access-info.ts",
+            "sha256": "e41791e441224821adc63ecf1c29ea5bc485317e11d69f9384af32c26707d238"
         },
         {
-            "path": "models/remote-access-backend-observation-dto.ts",
-            "sha256": "87b235bf4318ea93b15e776d4dfc609b973e97602c3380f902ae0f71921af22e"
+            "path": "models/remote-access-problem.ts",
+            "sha256": "d6d4dc7387f460230168e027f2bafac70ddb5df0f37a12103ab9c1d795ec52e0"
         },
         {
-            "path": "models/remote-access-diagnostics-report-dto.ts",
-            "sha256": "1068281adfd13d81c248e197e30853e8bcc5a8ed15e2401139104756a33121ee"
-        },
-        {
-            "path": "models/remote-access-diagnostics-request-dto.ts",
-            "sha256": "0544d485439261f773f1770d0a831cda83bc80f35dd0d9eda7f12df6bcd0a7de"
-        },
-        {
-            "path": "models/remote-access-dns-observation-dto.ts",
-            "sha256": "22c4f4b14d632451980731bfe2a9376c92ee88ba733e4c4f50dac212e7245e74"
-        },
-        {
-            "path": "models/remote-access-dns-outcome.ts",
-            "sha256": "e8ce2c8f774d8beadd0553eae8a6a16403e29bd5e36553c4d999b676ed56321b"
-        },
-        {
-            "path": "models/remote-access-finding-code.ts",
-            "sha256": "1a8ce764ea89405f2e1068a2bf84c3aa001e8a2a6d19c6551f99e63462d12fdb"
-        },
-        {
-            "path": "models/remote-access-finding-confidence.ts",
-            "sha256": "827c53afcdc4db27f78012c0eec4a2b79bea5894fbdf3a4687bcd1dde6fde2ac"
-        },
-        {
-            "path": "models/remote-access-finding-dto.ts",
-            "sha256": "6ac0c41ae12415284c2958366cf861715ab8eb979bd932cc596b3cd7a4bafcd2"
-        },
-        {
-            "path": "models/remote-access-finding-severity.ts",
-            "sha256": "9764f36da2c9e237ff56044d7fcf4293accb29d1e054bae2dbcad9807e10568e"
-        },
-        {
-            "path": "models/remote-access-listener-observation-dto.ts",
-            "sha256": "01031e155222f9b866b38da90573bfb6a06067f2144af671e2bd3c711f5c1286"
-        },
-        {
-            "path": "models/remote-access-listener-outcome.ts",
-            "sha256": "08e203ed2278cee7411f165e553bdc61b7c55dd4c6eb0cee13562c5dd98cea0c"
-        },
-        {
-            "path": "models/remote-access-local-address-census-dto.ts",
-            "sha256": "59fe8eb0e53d3065debc30e3ff9f1c652162f276abec8ce147ccf79367ff5f71"
-        },
-        {
-            "path": "models/remote-access-policy-input-dto.ts",
-            "sha256": "34d29261e12f1a2c76d6753ded9b51e423173711ecf1e4aacc456299da26a239"
-        },
-        {
-            "path": "models/remote-access-proxy-trust-observation-dto.ts",
-            "sha256": "ff276a9828abdbcf4f3447eb8844def48687936c0765851d8b5e9b71401789fe"
-        },
-        {
-            "path": "models/remote-access-publication-policy.ts",
-            "sha256": "6cc8449c6949bebc12db91abc6adba4753c885278293ebaa265b417caf95fab3"
+            "path": "models/remote-access-state.ts",
+            "sha256": "0af3e81ae1ed4ba99206a533f09dda4f8cf40ee02dcf828cf4d94e54a7379ffc"
         },
         {
             "path": "models/remote-image-info.ts",

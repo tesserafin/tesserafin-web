@@ -14,19 +14,21 @@
 
 
 /**
- * How much attention a finding deserves. Mirrors the internal `DiagnosticSeverity`.
+ * How far the access from outside the home is.
  * @export
  * @enum {string}
  */
 
-export const RemoteAccessFindingSeverity = {
-    None: 'None',
-    Informational: 'Informational',
-    Advisory: 'Advisory',
-    High: 'High'
+export const RemoteAccessState = {
+    Off: 'Off',
+    Preparing: 'Preparing',
+    Ready: 'Ready',
+    Failed: 'Failed',
+    OwnCertificate: 'OwnCertificate',
+    ReverseProxy: 'ReverseProxy'
 } as const;
 
-export type RemoteAccessFindingSeverity = typeof RemoteAccessFindingSeverity[keyof typeof RemoteAccessFindingSeverity];
+export type RemoteAccessState = typeof RemoteAccessState[keyof typeof RemoteAccessState];
 
 
 

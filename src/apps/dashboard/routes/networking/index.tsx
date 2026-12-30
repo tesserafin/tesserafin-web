@@ -3,11 +3,12 @@ import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import TextField, { type TextFieldProps } from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import React, { type FC } from 'react';
+import React, { type FC, useState } from 'react';
 import {
     type ActionFunctionArgs,
     Form,
@@ -15,6 +16,8 @@ import {
     useNavigation
 } from 'react-router-dom';
 
+import { QUERY_KEY as REMOTE_ACCESS_QUERY_KEY } from 'apps/dashboard/features/networking/api/useRemoteAccess';
+import RemoteAccessStatus from 'apps/dashboard/features/networking/components/RemoteAccessStatus';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import {
@@ -36,6 +39,10 @@ import { queryClient } from 'utils/query/queryClient';
 const CONFIG_KEY = 'network';
 const BITS_PER_MEGABIT = 1e6;
 
+/** The domain of what is often a whole address, copied from a browser. */
+const readDomain = (value: string) =>
+    value.replace(/^\w+:\/\//, '').replace(/[/:].*$/, '');
+
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
     if (!api) throw new Error('No Api instance available');
@@ -48,6 +55,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
             .filter(Boolean);
     const network: NetworkConfiguration = {
         EnableRemoteAccess: form.has('EnableRemoteAccess'),
+        Domain: readDomain(text('Domain')),
         InternalHttpPort: Number(text('InternalHttpPort')),
         InternalHttpsPort: Number(text('InternalHttpsPort')),
         BaseUrl: text('BaseUrl'),
@@ -77,9 +85,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         return { isSaved: false };
     } finally {
         await Promise.all(
-            [CONFIG_QUERY_KEY, NAMED_CONFIG_QUERY_KEY].map((key) =>
-                queryClient.invalidateQueries({ queryKey: [key] })
-            )
+            [
+                CONFIG_QUERY_KEY,
+                NAMED_CONFIG_QUERY_KEY,
+                REMOTE_ACCESS_QUERY_KEY
+            ].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))
         );
     }
 
@@ -105,6 +115,7 @@ export const Component = () => {
     const network = useNamedConfiguration<NetworkConfiguration>(CONFIG_KEY);
     const config = useConfiguration();
     const [isExpert] = useExpertMode();
+    const [picked, setPicked] = useState<boolean>();
     const navigation = useNavigation();
     const actionData = useActionData() as ActionData | undefined;
     const isSubmitting = navigation.state === 'submitting';
@@ -114,6 +125,7 @@ export const Component = () => {
     }
 
     const title = globalize.translate('TabNetworking');
+    const isOpen = picked ?? network.data?.EnableRemoteAccess ?? false;
 
     return (
         <Page id='networkingPage' title={title} className='type-interior'>
@@ -149,8 +161,9 @@ export const Component = () => {
                                     control={
                                         <Switch
                                             name='EnableRemoteAccess'
-                                            defaultChecked={
-                                                network.data.EnableRemoteAccess
+                                            checked={isOpen}
+                                            onChange={(event) =>
+                                                setPicked(event.target.checked)
                                             }
                                         />
                                     }
@@ -161,6 +174,33 @@ export const Component = () => {
                                     )}
                                 </FormHelperText>
                             </FormControl>
+
+                            <Stack
+                                spacing={3}
+                                sx={isOpen ? undefined : { display: 'none' }}
+                            >
+                                <Typography>
+                                    {globalize.translate('RemoteAccessTerms')}{' '}
+                                    <Link
+                                        href='https://letsencrypt.org/repository/'
+                                        target='_blank'
+                                        rel='noreferrer'
+                                    >
+                                        letsencrypt.org
+                                    </Link>
+                                </Typography>
+                                <Setting
+                                    label='LabelDomain'
+                                    help='LabelDomainHelp'
+                                    name='Domain'
+                                    placeholder='media.example.org'
+                                    defaultValue={network.data.Domain}
+                                />
+                            </Stack>
+
+                            {network.data.EnableRemoteAccess && (
+                                <RemoteAccessStatus />
+                            )}
 
                             {/* Hidden, these fields still give their value back to the server. */}
                             <Stack

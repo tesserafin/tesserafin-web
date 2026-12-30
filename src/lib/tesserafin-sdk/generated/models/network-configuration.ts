@@ -38,6 +38,12 @@ export interface NetworkConfiguration {
      */
     'CertificatePath'?: string;
     /**
+     * Gets or sets the domain that leads to the home, such as `media.example.org`. When empty, the server uses its address on the Internet.
+     * @type {string}
+     * @memberof NetworkConfiguration
+     */
+    'Domain'?: string;
+    /**
      * Gets or sets a value indicating whether devices outside the home reach the server.
      * @type {boolean}
      * @memberof NetworkConfiguration
