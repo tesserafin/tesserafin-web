@@ -187,7 +187,6 @@ models/image-format.ts
 models/image-info.ts
 models/image-orientation.ts
 models/image-provider-info.ts
-models/image-saving-convention.ts
 models/image-type.ts
 models/inbound-keep-alive-message.ts
 models/inbound-web-socket-message.ts
@@ -254,7 +253,6 @@ models/parental-rating-score.ts
 models/parental-rating.ts
 models/passkey-ceremony.ts
 models/passkey-dto.ts
-models/path-substitution.ts
 models/person-kind.ts
 models/person-lookup-info-remote-search-query.ts
 models/person-lookup-info.ts

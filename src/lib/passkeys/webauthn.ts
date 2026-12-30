@@ -13,11 +13,11 @@ export interface PasskeyServerInfo {
 }
 
 export type PasskeySupport =
-    /** The server has passkeys off: show nothing. */
+    /** The server has no domain, so no passkeys: show nothing. */
     | { kind: 'off' }
     /** This browser or page cannot use passkeys at all (no WebAuthn, or not a secure page). */
     | { kind: 'unsupported'; expectedOrigin: string }
-    /** The page is on another host than the passkey domain, so the browser would refuse. */
+    /** The page is not on the domain of the server, the only one whose passkeys it accepts. */
     | { kind: 'wrong-host'; expectedOrigin: string; currentOrigin: string }
     | { kind: 'ready' };
 
@@ -51,7 +51,7 @@ export function passkeySupport(
     }
 
     const host = env.hostname.toLowerCase();
-    if (host !== rpId && !host.endsWith(`.${rpId}`)) {
+    if (host !== rpId) {
         return {
             kind: 'wrong-host',
             expectedOrigin,

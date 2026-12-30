@@ -36,10 +36,10 @@ test.describe('dashboard configuration pages', () => {
         );
         await openDashboardRoute(page, 'settings');
         await options;
-        const save = page
-            .locator('#dashboardGeneralPage')
-            .getByRole('button', { name: 'Save' });
+        const general = page.locator('#dashboardGeneralPage');
+        const save = general.getByRole('button', { name: 'Save' });
         await expect(save).toBeVisible({ timeout: 15_000 });
+        await expect(general.locator('[name="CachePath"]')).toBeHidden();
         const saved = waitAuthenticatedOk(
             page,
             /\/System\/Configuration$/i,
@@ -47,6 +47,7 @@ test.describe('dashboard configuration pages', () => {
         );
         await save.click();
         await saved;
+        await expect(general.getByText('Settings saved.')).toBeVisible();
     });
 
     test('networking: the access from outside is saved and followed, a wrong certificate is refused', async ({

@@ -48,11 +48,14 @@ describe('passkeySupport', () => {
         ).toEqual({ kind: 'off' });
     });
 
-    it('is ready on the passkey domain and its subdomains', () => {
+    it('is ready on the domain of the server only', () => {
         expect(passkeySupport(ON, env())).toEqual({ kind: 'ready' });
         expect(
-            passkeySupport(ON, env({ hostname: 'TV.Media.Example.org' }))
+            passkeySupport(ON, env({ hostname: 'Media.Example.org' }))
         ).toEqual({ kind: 'ready' });
+        expect(
+            passkeySupport(ON, env({ hostname: 'tv.media.example.org' })).kind
+        ).toBe('wrong-host');
         expect(
             passkeySupport(
                 { PasskeysEnabled: true, PasskeyRelyingPartyId: 'localhost' },

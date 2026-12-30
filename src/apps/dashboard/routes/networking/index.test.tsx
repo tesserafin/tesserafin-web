@@ -177,6 +177,7 @@ describe('the network page', () => {
     it.each([
         ['https://media.example.org:443/web/', 'media.example.org'],
         ['media.example.org:8920', 'media.example.org'],
+        ['media.example.org?from=mail#top', 'media.example.org'],
         // The server refuses it, and says so.
         ['https://[2001:db8::1]:8920/web', '[2001:db8::1]']
     ])('takes the domain out of the address %s', async (address, domain) => {

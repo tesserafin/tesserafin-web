@@ -45,7 +45,7 @@ WebAuthn has two hard rules, enforced by every browser:
 Consequences:
 
 - Passkeys work for a server reached **by a domain name over HTTPS**: behind a reverse proxy with a
-  certificate, with Tesserafin's own HTTPS (`EnableHttps`, `CertificatePath`), or later through #241.
+  certificate, or with the certificate that the server gets by itself or that the administrator gives it.
 - A household that uses the LAN IP keeps the password and Quick Connect. Quick Connect by QR (slice 2)
   is the "no typing" path that works everywhere, including the TV.
 - The server needs **one configured RP ID**. It cannot guess it from the request: a LAN request and a
@@ -84,16 +84,11 @@ rules are exactly what a maintained library is for.
 
 ### 4.2 Configuration
 
-A new section in the server configuration (`ServerConfiguration`):
-
-| Setting | Default | Meaning |
-| --- | --- | --- |
-| `PasskeysEnabled` | `false` | Master switch. Off: every passkey endpoint answers 404 and clients show nothing. |
-| `PasskeyRelyingPartyId` | empty | The domain passkeys are bound to, e.g. `media.example.org`. Required to enable passkeys. An IP address is refused at save time. |
-| `PasskeyAllowedOrigins` | derived | `https://<RP ID>` (any port, configurable) plus explicit extra origins under the same domain. `http://localhost:<port>` is accepted for development and tests only. |
-
-The dashboard explains the §2 constraint next to the setting and checks it: it shows which origin the
-admin is using right now and whether a passkey made there would work.
+Passkeys have no setting (amended 2026-12-30). They work as soon as the server has a domain, `Domain` in
+Dashboard → Networking, which is also the one of its certificate. The RP ID is this domain. The server accepts the
+answers of the pages of this domain over HTTPS, on any port, and `http://localhost:<port>` when the domain is
+`localhost`, for development and tests only. Without a domain, every passkey endpoint answers 404 and clients show
+nothing. An IP address is refused at save time.
 
 ### 4.3 Storage
 
@@ -177,8 +172,8 @@ Sign-in rules:
 ### 4.6 What a passkey does not change
 
 Changing or resetting the password leaves passkeys alone. "Sign out everywhere" ends sessions, not
-passkeys. Deleting the user deletes their passkeys (cascade). Disabling `PasskeysEnabled` keeps the rows,
-so turning it back on restores them, and the dashboard can still delete them.
+passkeys. Deleting the user deletes their passkeys (cascade). Taking the domain away keeps the rows,
+so giving it back restores them, and the dashboard can still delete them.
 
 ## 5. Web design
 
@@ -189,7 +184,7 @@ Every passkey control is shown only if **all** of these hold, checked on each pa
 1. the server reports `PasskeysEnabled` (public system info gains `PasskeysEnabled` and
    `PasskeyRelyingPartyId`);
 2. `window.isSecureContext` and `window.PublicKeyCredential` exist;
-3. the page's hostname is the RP ID or one of its subdomains.
+3. the page's hostname is the RP ID.
 
 If 1 holds and 2 or 3 does not, settings show one sentence instead of the controls. Examples: "Passkeys
 work on https://media.example.org. You are on http://192.168.1.20:8096." The sign-in page shows nothing.
@@ -226,7 +221,7 @@ is client-neutral, so nothing in it changes then.
 ## 7. Security notes
 
 - **Phishing**: the browser binds the assertion to the origin; the server checks it against
-  `PasskeyAllowedOrigins`. A look-alike domain gets nothing.
+  the domain of the server. A look-alike domain gets nothing, nor does a subdomain.
 - **Replay**: challenges are random, single use and expire after 5 minutes.
 - **Account enumeration**: discoverable sign-in takes no username; unknown and wrong credentials get the
   same answer.
@@ -280,4 +275,4 @@ The maintainer accepted D1–D8 as proposed below. GO for P1, then P2–P5 in or
 | P2 | Passkey sign-in through the shared `SessionManager` path, lockout, rate limit (D8) | server | §8 server tests (assertion side) |
 | P3 | Settings → Passkeys, §5.1 gating | web (+ SDK pin) | Virtual-authenticator registration journey |
 | P4 | Sign-in button and autofill | web | Virtual-authenticator sign-in journey, refusals |
-| P5 | Dashboard: RP ID setting with its live check; per-user list and revoke | server + web | Admin revoke journey; manual phone and laptop run |
+| P5 | Dashboard: per-user list and revoke (the RP ID setting and its live check are gone, §4.2) | server + web | Admin revoke journey; manual phone and laptop run |

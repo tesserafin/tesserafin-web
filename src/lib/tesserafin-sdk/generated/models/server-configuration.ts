@@ -14,13 +14,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ImageSavingConvention } from './image-saving-convention';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { NameValuePair } from './name-value-pair';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PathSubstitution } from './path-substitution';
 
 /**
  * Represents the server configuration.
@@ -29,59 +23,17 @@ import type { PathSubstitution } from './path-substitution';
  */
 export interface ServerConfiguration {
     /**
-     * Gets or sets the number of days we should retain activity logs.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'ActivityLogRetentionDays'?: number | null;
-    /**
-     * Gets or sets a value indicating whether clients should be allowed to upload logs.
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'AllowClientLogUpload'?: boolean;
-    /**
      * Gets or sets the cache path.
      * @type {string}
      * @memberof ServerConfiguration
      */
     'CachePath'?: string | null;
     /**
-     * Gets or sets the maximum amount of items to cache.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'CacheSize'?: number;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof ServerConfiguration
-     */
-    'CodecsUsed'?: Array<string>;
-    /**
      * 
      * @type {Array<NameValuePair>}
      * @memberof ServerConfiguration
      */
     'ContentTypes'?: Array<NameValuePair>;
-    /**
-     * Gets or sets the cors hosts.
-     * @type {Array<string>}
-     * @memberof ServerConfiguration
-     */
-    'CorsHosts'?: Array<string>;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'DisableLiveTvChannelUserDataName'?: boolean;
-    /**
-     * Gets or sets a value indicating whether [enable case-sensitive item ids].
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'EnableCaseSensitiveItemIds'?: boolean;
     /**
      * 
      * @type {boolean}
@@ -101,41 +53,11 @@ export interface ServerConfiguration {
      */
     'EnableMetrics'?: boolean;
     /**
-     * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'EnableNormalizedItemByNameIds'?: boolean;
-    /**
-     * Gets or sets a value indicating whether slow server responses should be logged as a warning.
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'EnableSlowResponseWarning'?: boolean;
-    /**
      * Gets or sets a value indicating whether the server asks GitHub, once a day at most, whether a newer version is published.
      * @type {boolean}
      * @memberof ServerConfiguration
      */
     'EnableUpdateCheck'?: boolean;
-    /**
-     * 
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'ImageExtractionTimeoutMs'?: number;
-    /**
-     * Gets or sets the image saving convention.
-     * @type {ImageSavingConvention}
-     * @memberof ServerConfiguration
-     */
-    'ImageSavingConvention'?: ImageSavingConvention;
-    /**
-     * Gets or sets the threshold in minutes after a inactive session gets closed automatically. If set to 0 the check for inactive sessions gets disabled.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'InactiveSessionThreshold'?: number;
     /**
      * Gets or sets a value indicating whether this instance is first run.
      * @type {boolean}
@@ -143,29 +65,11 @@ export interface ServerConfiguration {
      */
     'IsStartupWizardCompleted'?: boolean;
     /**
-     * Gets or sets the how many metadata refreshes can run concurrently.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'LibraryMetadataRefreshConcurrency'?: number;
-    /**
      * Gets or sets the delay in seconds that we will wait after a file system change to try and discover what has been added/removed Some delay is necessary with some items because their creation is not atomic.  It involves the creation of several different directories and files.
      * @type {number}
      * @memberof ServerConfiguration
      */
     'LibraryMonitorDelay'?: number;
-    /**
-     * Gets or sets the how the library scan fans out.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'LibraryScanFanoutConcurrency'?: number;
-    /**
-     * Gets or sets the duration in seconds that we will wait after a library updated event before executing the library changed notification.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'LibraryUpdateDuration'?: number;
     /**
      * Gets or sets the number of days we should retain log files.
      * @type {number}
@@ -184,36 +88,6 @@ export interface ServerConfiguration {
      * @memberof ServerConfiguration
      */
     'MetadataPath'?: string;
-    /**
-     * Gets or sets the limit for parallel image encoding.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'ParallelImageEncodingLimit'?: number;
-    /**
-     * Gets or sets the origins allowed to use passkeys, each on the passkey domain or a subdomain. Empty means `https://` on the passkey domain, default port.
-     * @type {Array<string>}
-     * @memberof ServerConfiguration
-     */
-    'PasskeyAllowedOrigins'?: Array<string>;
-    /**
-     * Gets or sets the domain name passkeys are bound to, for example `media.example.org`. Never an IP address.
-     * @type {string}
-     * @memberof ServerConfiguration
-     */
-    'PasskeyRelyingPartyId'?: string | null;
-    /**
-     * Gets or sets a value indicating whether people may register and use passkeys. Requires `ServerConfiguration.PasskeyRelyingPartyId`.
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'PasskeysEnabled'?: boolean;
-    /**
-     * 
-     * @type {Array<PathSubstitution>}
-     * @memberof ServerConfiguration
-     */
-    'PathSubstitutions'?: Array<PathSubstitution>;
     /**
      * Gets or sets the preferred metadata language.
      * @type {string}
@@ -246,46 +120,10 @@ export interface ServerConfiguration {
     'RemoteClientBitrateLimit'?: number;
     /**
      * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'SaveMetadataHidden'?: boolean;
-    /**
-     * 
      * @type {string}
      * @memberof ServerConfiguration
      */
     'ServerName'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'SkipDeserializationForBasicTypes'?: boolean;
-    /**
-     * Gets or sets the threshold for the slow response time warning in ms.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'SlowResponseThresholdMs'?: number;
-    /**
-     * Gets or sets characters to be removed from strings to create a sort name.
-     * @type {Array<string>}
-     * @memberof ServerConfiguration
-     */
-    'SortRemoveCharacters'?: Array<string>;
-    /**
-     * Gets or sets words to be removed from strings to create a sort name.
-     * @type {Array<string>}
-     * @memberof ServerConfiguration
-     */
-    'SortRemoveWords'?: Array<string>;
-    /**
-     * Gets or sets characters to be replaced with a \' \' in strings to create a sort name.
-     * @type {Array<string>}
-     * @memberof ServerConfiguration
-     */
-    'SortReplaceCharacters'?: Array<string>;
     /**
      * 
      * @type {string}
@@ -293,6 +131,4 @@ export interface ServerConfiguration {
      */
     'UICulture'?: string;
 }
-
-
 

@@ -41,7 +41,7 @@ const BITS_PER_MEGABIT = 1e6;
 
 /** The domain of what is often a whole address, copied from a browser. */
 const readDomain = (value: string) =>
-    value.replace(/^\w+:\/\//, '').replace(/(:\d+)?(\/.*)?$/, '');
+    value.replace(/^\w+:\/\//, '').replace(/(:\d+)?([/?#].*)?$/, '');
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();

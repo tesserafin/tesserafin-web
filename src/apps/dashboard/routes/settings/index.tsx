@@ -1,217 +1,190 @@
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
 import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
+import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { useLocalizationOptions } from 'apps/dashboard/features/settings/api/useLocalizationOptions';
-import { QUERY_KEY as SERVER_UPDATE_QUERY_KEY } from 'apps/dashboard/features/system/api/useServerUpdate';
-import Loading from 'components/loading/LoadingComponent';
-import Page from 'components/Page';
-import {
-    QUERY_KEY as CONFIGURATION_QUERY_KEY,
-    useConfiguration
-} from 'hooks/useConfiguration';
-import { QUERY_KEY as SYSTEM_INFO_QUERY_KEY } from 'hooks/useSystemInfo';
-import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/serverConnections';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { type FC, useState } from 'react';
 import {
     type ActionFunctionArgs,
     Form,
     useActionData,
     useNavigation
 } from 'react-router-dom';
-import InputAdornment from '@mui/material/InputAdornment';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormHelperText from '@mui/material/FormHelperText';
-import Checkbox from '@mui/material/Checkbox';
-import Button from 'ui/components/Button/Button';
-import Link from '@mui/material/Link';
+
+import { useLocalizationOptions } from 'apps/dashboard/features/settings/api/useLocalizationOptions';
+import { QUERY_KEY as SERVER_UPDATE_QUERY_KEY } from 'apps/dashboard/features/system/api/useServerUpdate';
 import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
+import Loading from 'components/loading/LoadingComponent';
+import Page from 'components/Page';
+import {
+    QUERY_KEY as CONFIGURATION_QUERY_KEY,
+    useConfiguration
+} from 'hooks/useConfiguration';
+import { useExpertMode } from 'hooks/useExpertMode';
+import { QUERY_KEY as SYSTEM_INFO_QUERY_KEY } from 'hooks/useSystemInfo';
+import globalize from 'lib/globalize';
+import { ServerConnections } from 'lib/serverConnections';
 import { getSystemApi } from 'lib/tesserafin-sdk';
-import { queryClient } from 'utils/query/queryClient';
-import { ActionData } from 'types/actionData';
-import { PasskeySettings } from 'apps/dashboard/features/settings/components/PasskeySettings';
-import { parseOriginList } from 'lib/passkeys/relyingParty';
-import { getHttpStatus } from 'utils/httpStatus';
+import type { ActionData } from 'types/actionData';
+import Button from 'ui/components/Button/Button';
 import { Icon } from 'ui/components/Icon/Icon';
+import { queryClient } from 'utils/query/queryClient';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const api = ServerConnections.getTesserafinApi();
     if (!api) throw new Error('No Api instance available');
 
-    const { data: config } = await getSystemApi(api).getConfiguration();
-    const formData = await request.formData();
-
-    config.ServerName = formData.get('ServerName')?.toString();
-    config.UICulture = formData.get('UICulture')?.toString();
-    config.CachePath = formData.get('CachePath')?.toString();
-    config.MetadataPath = formData.get('MetadataPath')?.toString();
-    config.EnableUpdateCheck =
-        formData.get('EnableUpdateCheck')?.toString() === 'on';
-    config.QuickConnectAvailable =
-        formData.get('QuickConnectAvailable')?.toString() === 'on';
-    config.PasskeysEnabled =
-        formData.get('PasskeysEnabled')?.toString() === 'on';
-    config.PasskeyRelyingPartyId =
-        formData.get('PasskeyRelyingPartyId')?.toString().trim() || null;
-    config.PasskeyAllowedOrigins = parseOriginList(
-        formData.get('PasskeyAllowedOrigins')?.toString() ?? ''
-    );
-    config.LibraryScanFanoutConcurrency = parseInt(
-        formData.get('LibraryScanFanoutConcurrency')?.toString() || '0',
-        10
-    );
-    config.ParallelImageEncodingLimit = parseInt(
-        formData.get('ParallelImageEncodingLimit')?.toString() || '0',
-        10
-    );
+    const form = await request.formData();
+    const text = (name: string) => form.get(name)?.toString().trim() ?? '';
 
     try {
-        await getSystemApi(api).updateConfiguration({
-            serverConfiguration: config
+        const system = getSystemApi(api);
+        const { data: config } = await system.getConfiguration();
+        await system.updateConfiguration({
+            serverConfiguration: {
+                ...config,
+                ServerName: text('ServerName'),
+                UICulture: text('UICulture'),
+                CachePath: text('CachePath'),
+                MetadataPath: text('MetadataPath'),
+                EnableUpdateCheck: form.has('EnableUpdateCheck'),
+                QuickConnectAvailable: form.has('QuickConnectAvailable')
+            }
         });
-    } catch (error) {
-        // The page checks the passkey settings first; the server's own check is the backstop.
-        if (getHttpStatus(error) === 400) {
-            return { isSaved: false, error: 'PasskeysSettingsRefused' };
-        }
-        throw error;
+    } catch {
+        return { isSaved: false };
     }
 
-    void queryClient.invalidateQueries({
-        queryKey: [CONFIGURATION_QUERY_KEY]
-    });
-    void queryClient.invalidateQueries({
-        queryKey: [SYSTEM_INFO_QUERY_KEY]
-    });
-    void queryClient.invalidateQueries({
-        queryKey: [SERVER_UPDATE_QUERY_KEY]
-    });
+    await Promise.all(
+        [
+            CONFIGURATION_QUERY_KEY,
+            SYSTEM_INFO_QUERY_KEY,
+            SERVER_UPDATE_QUERY_KEY
+        ].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))
+    );
 
-    return {
-        isSaved: true
-    };
+    return { isSaved: true };
 };
 
+/** The labels of a folder of the server are names of texts, as those of the other settings below. */
+interface FolderFieldProps {
+    name: string;
+    label: string;
+    help: string;
+    header: string;
+    instruction: string;
+    folder?: string | null;
+}
+
+const FolderField: FC<FolderFieldProps> = ({
+    name,
+    label,
+    help,
+    header,
+    instruction,
+    folder
+}) => {
+    const [path, setPath] = useState(folder ?? '');
+
+    const pick = () => {
+        const picker = new DirectoryBrowser();
+        picker.show({
+            path,
+            validateWriteable: true,
+            header: globalize.translate(header),
+            instruction: globalize.translate(instruction),
+            callback: (picked: string) => {
+                if (picked) setPath(picked);
+                picker.close();
+            }
+        });
+    };
+
+    return (
+        <TextField
+            name={name}
+            label={globalize.translate(label)}
+            helperText={globalize.translate(help)}
+            value={path}
+            onChange={(event) => setPath(event.target.value)}
+            slotProps={{
+                input: {
+                    endAdornment: (
+                        <InputAdornment position='end'>
+                            <IconButton
+                                edge='end'
+                                aria-label={globalize.translate(header)}
+                                onClick={pick}
+                            >
+                                <Icon name='search' />
+                            </IconButton>
+                        </InputAdornment>
+                    )
+                }
+            }}
+        />
+    );
+};
+
+const SwitchField: FC<{
+    name: string;
+    label: string;
+    help: string;
+    isOn?: boolean;
+}> = ({ name, label, help, isOn }) => (
+    <FormControl>
+        <FormControlLabel
+            label={globalize.translate(label)}
+            control={<Switch name={name} defaultChecked={isOn} />}
+        />
+        <FormHelperText>{globalize.translate(help)}</FormHelperText>
+    </FormControl>
+);
+
 export const Component = () => {
-    const {
-        data: config,
-        isPending: isConfigPending,
-        isError: isConfigError
-    } = useConfiguration();
-    const {
-        data: languageOptions,
-        isPending: isLocalizationOptionsPending,
-        isError: isLocalizationOptionsError
-    } = useLocalizationOptions();
-
+    const config = useConfiguration();
+    const languages = useLocalizationOptions();
+    const [isExpert] = useExpertMode();
     const navigation = useNavigation();
-    const actionData = useActionData() as
-        | (ActionData & { error?: string })
-        | undefined;
-    const [passkeysValid, setPasskeysValid] = useState(true);
+    const actionData = useActionData() as ActionData | undefined;
     const isSubmitting = navigation.state === 'submitting';
-    const [cachePath, setCachePath] = useState<string | null | undefined>('');
-    const [metadataPath, setMetadataPath] = useState<string | null | undefined>(
-        ''
-    );
 
-    const onCachePathChange = useCallback(
-        (event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-            setCachePath(event.target.value);
-        },
-        []
-    );
-
-    const onMetadataPathChange = useCallback(
-        (event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-            setMetadataPath(event.target.value);
-        },
-        []
-    );
-
-    const showCachePathPicker = useCallback(() => {
-        const picker = new DirectoryBrowser();
-
-        picker.show({
-            callback: function (path: string) {
-                if (path) {
-                    setCachePath(path);
-                }
-
-                picker.close();
-            },
-            validateWriteable: true,
-            header: globalize.translate('HeaderSelectServerCachePath'),
-            instruction: globalize.translate('HeaderSelectServerCachePathHelp')
-        });
-    }, []);
-
-    const showMetadataPathPicker = useCallback(() => {
-        const picker = new DirectoryBrowser();
-
-        picker.show({
-            path: metadataPath,
-            callback: function (path: string) {
-                if (path) {
-                    setMetadataPath(path);
-                }
-
-                picker.close();
-            },
-            validateWriteable: true,
-            header: globalize.translate('HeaderSelectMetadataPath'),
-            instruction: globalize.translate('HeaderSelectMetadataPathHelp')
-        });
-    }, [metadataPath]);
-
-    useEffect(() => {
-        if (!isConfigPending && !isConfigError) {
-            setCachePath(config.CachePath);
-            setMetadataPath(config.MetadataPath);
-        }
-    }, [config, isConfigPending, isConfigError]);
-
-    if (isConfigPending || isLocalizationOptionsPending) {
+    if (config.isPending || languages.isPending) {
         return <Loading />;
     }
 
+    const title = globalize.translate('General');
+
     return (
-        <Page
-            id='dashboardGeneralPage'
-            title={globalize.translate('General')}
-            className='type-interior'
-        >
+        <Page id='dashboardGeneralPage' title={title} className='type-interior'>
             <Box className='content-primary'>
-                {isConfigError || isLocalizationOptionsError ? (
+                {config.isError || languages.isError ? (
                     <Alert severity='error'>
                         {globalize.translate('SettingsPageLoadError')}
                     </Alert>
                 ) : (
-                    <Form
-                        method='POST'
-                        onSubmit={(event) => {
-                            if (!passkeysValid) event.preventDefault();
-                        }}
-                    >
+                    <Form method='POST'>
                         <Stack spacing={3}>
-                            <Typography variant='h1'>
-                                {globalize.translate('Settings')}
-                            </Typography>
+                            <Typography variant='h1'>{title}</Typography>
 
-                            {!isSubmitting && actionData?.error && (
-                                <Alert severity='error'>
-                                    {globalize.translate(actionData.error)}
-                                </Alert>
-                            )}
-
-                            {!isSubmitting && actionData?.isSaved && (
-                                <Alert severity='success'>
-                                    {globalize.translate('SettingsSaved')}
+                            {!isSubmitting && actionData && (
+                                <Alert
+                                    severity={
+                                        actionData.isSaved ? 'success' : 'error'
+                                    }
+                                >
+                                    {globalize.translate(
+                                        actionData.isSaved
+                                            ? 'SettingsSaved'
+                                            : 'GeneralSaveError'
+                                    )}
                                 </Alert>
                             )}
 
@@ -221,38 +194,21 @@ export const Component = () => {
                                 helperText={globalize.translate(
                                     'LabelServerNameHelp'
                                 )}
-                                defaultValue={config.ServerName}
+                                defaultValue={config.data.ServerName}
                             />
 
                             <TextField
                                 select
                                 name='UICulture'
                                 label={globalize.translate(
-                                    'LabelPreferredDisplayLanguage'
+                                    'LabelServerLanguage'
                                 )}
-                                helperText={
-                                    <>
-                                        <span>
-                                            {globalize.translate(
-                                                'LabelDisplayLanguageHelp'
-                                            )}
-                                        </span>
-                                        <Link
-                                            href='https://github.com/tesserafin/tesserafin-web'
-                                            target='_blank'
-                                        >
-                                            {globalize.translate(
-                                                'LearnHowYouCanContribute'
-                                            )}
-                                        </Link>
-                                    </>
-                                }
-                                defaultValue={config.UICulture}
-                                slotProps={{
-                                    formHelperText: { component: Stack }
-                                }}
+                                helperText={globalize.translate(
+                                    'LabelServerLanguageHelp'
+                                )}
+                                defaultValue={config.data.UICulture}
                             >
-                                {languageOptions.map((language) => (
+                                {languages.data.map((language) => (
                                     <MenuItem
                                         key={language.Name}
                                         value={language.Value || ''}
@@ -262,163 +218,42 @@ export const Component = () => {
                                 ))}
                             </TextField>
 
-                            <Typography variant='h2'>
-                                {globalize.translate('HeaderPaths')}
-                            </Typography>
-
-                            <TextField
-                                name='CachePath'
-                                label={globalize.translate('LabelCachePath')}
-                                helperText={globalize.translate(
-                                    'LabelCachePathHelp'
-                                )}
-                                value={cachePath}
-                                onChange={onCachePathChange}
-                                slotProps={{
-                                    input: {
-                                        endAdornment: (
-                                            <InputAdornment position='end'>
-                                                <IconButton
-                                                    edge='end'
-                                                    onClick={
-                                                        showCachePathPicker
-                                                    }
-                                                >
-                                                    <Icon name='search' />
-                                                </IconButton>
-                                            </InputAdornment>
-                                        )
-                                    }
-                                }}
-                            />
-
-                            <TextField
-                                name={'MetadataPath'}
-                                label={globalize.translate('LabelMetadataPath')}
-                                helperText={globalize.translate(
-                                    'LabelMetadataPathHelp'
-                                )}
-                                value={metadataPath}
-                                onChange={onMetadataPathChange}
-                                slotProps={{
-                                    input: {
-                                        endAdornment: (
-                                            <InputAdornment position='end'>
-                                                <IconButton
-                                                    edge='end'
-                                                    onClick={
-                                                        showMetadataPathPicker
-                                                    }
-                                                >
-                                                    <Icon name='search' />
-                                                </IconButton>
-                                            </InputAdornment>
-                                        )
-                                    }
-                                }}
-                            />
-
-                            <Typography variant='h2'>
-                                {globalize.translate('HeaderServerUpdates')}
-                            </Typography>
-
-                            <FormControl>
-                                <FormControlLabel
-                                    control={
-                                        <Checkbox
-                                            name='EnableUpdateCheck'
-                                            defaultChecked={
-                                                config.EnableUpdateCheck
-                                            }
-                                        />
-                                    }
-                                    label={globalize.translate(
-                                        'EnableUpdateCheck'
-                                    )}
-                                />
-                                <FormHelperText>
-                                    {globalize.translate(
-                                        'EnableUpdateCheckHelp'
-                                    )}
-                                </FormHelperText>
-                            </FormControl>
-
-                            <Typography variant='h2'>
-                                {globalize.translate('QuickConnect')}
-                            </Typography>
-
-                            <FormControl>
-                                <FormControlLabel
-                                    control={
-                                        <Checkbox
-                                            name='QuickConnectAvailable'
-                                            defaultChecked={
-                                                config.QuickConnectAvailable
-                                            }
-                                        />
-                                    }
-                                    label={globalize.translate(
-                                        'EnableQuickConnect'
-                                    )}
-                                />
-                            </FormControl>
-
-                            <PasskeySettings
-                                enabled={config.PasskeysEnabled === true}
-                                rpId={config.PasskeyRelyingPartyId ?? ''}
-                                origins={config.PasskeyAllowedOrigins ?? []}
-                                onValidityChange={setPasskeysValid}
-                            />
-
-                            <Typography variant='h2'>
-                                {globalize.translate('HeaderPerformance')}
-                            </Typography>
-
-                            <TextField
-                                name='LibraryScanFanoutConcurrency'
-                                type='number'
-                                label={globalize.translate(
-                                    'LibraryScanFanoutConcurrency'
-                                )}
-                                helperText={globalize.translate(
-                                    'LibraryScanFanoutConcurrencyHelp'
-                                )}
-                                defaultValue={
-                                    config.LibraryScanFanoutConcurrency || ''
-                                }
-                                slotProps={{
-                                    htmlInput: {
-                                        min: 0,
-                                        step: 1
-                                    }
-                                }}
-                            />
-
-                            <TextField
-                                name='ParallelImageEncodingLimit'
-                                type='number'
-                                label={globalize.translate(
-                                    'LabelParallelImageEncodingLimit'
-                                )}
-                                helperText={globalize.translate(
-                                    'LabelParallelImageEncodingLimitHelp'
-                                )}
-                                defaultValue={
-                                    config.ParallelImageEncodingLimit || ''
-                                }
-                                slotProps={{
-                                    htmlInput: {
-                                        min: 0,
-                                        step: 1
-                                    }
-                                }}
-                            />
-
-                            <Button
-                                type='submit'
-                                size='large'
-                                disabled={!passkeysValid}
+                            {/* Hidden, these fields still give their value back to the server. */}
+                            <Stack
+                                spacing={3}
+                                sx={isExpert ? undefined : { display: 'none' }}
                             >
+                                <FolderField
+                                    name='CachePath'
+                                    label='LabelCachePath'
+                                    help='LabelCachePathHelp'
+                                    header='HeaderSelectServerCachePath'
+                                    instruction='HeaderSelectServerCachePathHelp'
+                                    folder={config.data.CachePath}
+                                />
+                                <FolderField
+                                    name='MetadataPath'
+                                    label='LabelMetadataPath'
+                                    help='LabelMetadataPathHelp'
+                                    header='HeaderSelectMetadataPath'
+                                    instruction='HeaderSelectMetadataPathHelp'
+                                    folder={config.data.MetadataPath}
+                                />
+                                <SwitchField
+                                    name='EnableUpdateCheck'
+                                    label='EnableUpdateCheck'
+                                    help='EnableUpdateCheckHelp'
+                                    isOn={config.data.EnableUpdateCheck}
+                                />
+                                <SwitchField
+                                    name='QuickConnectAvailable'
+                                    label='EnableQuickConnect'
+                                    help='EnableQuickConnectHelp'
+                                    isOn={config.data.QuickConnectAvailable}
+                                />
+                            </Stack>
+
+                            <Button type='submit' size='large'>
                                 {globalize.translate('Save')}
                             </Button>
                         </Stack>

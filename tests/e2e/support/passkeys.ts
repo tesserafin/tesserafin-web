@@ -15,19 +15,15 @@ export function localhostBaseUrl(): string {
     return url.origin;
 }
 
-/** Turns passkeys on for `localhost`, allowing exactly the e2e server's origin, or off. */
+/** Gives the server the domain `localhost`, which its passkeys need, or takes it away. */
 export const enablePasskeys = (enabled = true) =>
     withApi(async ({ api }) => {
-        const config = await (await api.get('/System/Configuration')).json();
-        const saved = await api.post('/System/Configuration', {
-            data: {
-                ...config,
-                PasskeysEnabled: enabled,
-                PasskeyRelyingPartyId: enabled ? 'localhost' : null,
-                PasskeyAllowedOrigins: enabled ? [localhostBaseUrl()] : []
-            }
+        const route = '/System/Configuration/network';
+        const network = await (await api.get(route)).json();
+        const saved = await api.post(route, {
+            data: { ...network, Domain: enabled ? 'localhost' : '' }
         });
-        expect(saved.status(), 'POST /System/Configuration').toBe(204);
+        expect(saved.status(), `POST ${route}`).toBe(204);
     });
 
 /** Adds a platform authenticator that holds discoverable credentials and verifies the person. */
