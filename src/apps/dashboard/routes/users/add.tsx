@@ -1,382 +1,137 @@
-import { type BaseItemDto, type CreateUserByName } from 'lib/tesserafin-sdk';
-import React, { useCallback, useEffect, useState, useRef } from 'react';
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import React from 'react';
+import {
+    type ActionFunctionArgs,
+    Form,
+    redirect,
+    useActionData,
+    useNavigation
+} from 'react-router-dom';
 
-import globalize from '../../../../lib/globalize';
-import loading from '../../../../components/loading/loading';
-import SectionTitleContainer from '../../../../elements/SectionTitleContainer';
-import Input from '../../../../elements/emby-input/Input';
-import Button from '../../../../elements/emby-button/Button';
-import AccessContainer from '../../../../components/dashboard/users/AccessContainer';
-import CheckBoxElement from '../../../../elements/CheckBoxElement';
-import Page from '../../../../components/Page';
-import Toast from 'apps/dashboard/components/Toast';
-
+import { SwitchField } from 'apps/dashboard/components/SwitchField';
 import { useLibraryMediaFolders } from 'apps/dashboard/features/users/api/useLibraryMediaFolders';
-import { useChannels } from 'apps/dashboard/features/users/api/useChannels';
-import { useUpdateUserPolicy } from 'apps/dashboard/features/users/api/useUpdateUserPolicy';
-import { useCreateUser } from 'apps/dashboard/features/users/api/useCreateUser';
-import { useNavigate } from 'react-router-dom';
+import { AllOrSome } from 'apps/dashboard/features/users/components/Choices';
+import { UserTab } from 'apps/dashboard/features/users/constants/userTab';
+import { readLibraries } from 'apps/dashboard/features/users/utils/userForm';
+import Loading from 'components/loading/LoadingComponent';
+import Page from 'components/Page';
+import globalize from 'lib/globalize';
+import { ServerConnections } from 'lib/serverConnections';
+import { getUserApi } from 'lib/tesserafin-sdk';
+import type { ActionData } from 'types/actionData';
+import Button from 'ui/components/Button/Button';
 
-type ItemsArr = {
-    Name?: string | null;
-    Id?: string;
+export const action = async ({ request }: ActionFunctionArgs) => {
+    const api = ServerConnections.getTesserafinApi();
+    if (!api) throw new Error('No Api instance available');
+
+    const form = await request.formData();
+    const users = getUserApi(api);
+    let userId: string;
+
+    try {
+        const { data: user } = await users.createUserByName({
+            createUserByName: {
+                Name: form.get('Name')?.toString().trim() ?? '',
+                Password: form.get('Password')?.toString(),
+                MustUpdatePassword: form.has('MustUpdatePassword')
+            }
+        });
+        userId = user.Id!;
+
+        // A new user sees every library.
+        const libraries = readLibraries(form);
+        if (!libraries.EnableAllFolders) {
+            try {
+                await users.updateUserPolicy({
+                    userId,
+                    userPolicy: { ...user.Policy, ...libraries }
+                });
+            } catch (error) {
+                await users.deleteUser({ userId });
+                throw error;
+            }
+        }
+    } catch {
+        return { isSaved: false };
+    }
+
+    return redirect(`/dashboard/users/${userId}/${UserTab.Profile}`);
 };
 
-const UserNew = () => {
-    const navigate = useNavigate();
-    const [channelsItems, setChannelsItems] = useState<ItemsArr[]>([]);
-    const [mediaFoldersItems, setMediaFoldersItems] = useState<ItemsArr[]>([]);
-    const [isErrorToastOpen, setIsErrorToastOpen] = useState(false);
-    const element = useRef<HTMLDivElement>(null);
+export const Component = () => {
+    const libraries = useLibraryMediaFolders();
+    const navigation = useNavigation();
+    const actionData = useActionData() as ActionData | undefined;
+    const title = globalize.translate('HeaderAddUser');
 
-    const handleToastClose = useCallback(() => {
-        setIsErrorToastOpen(false);
-    }, []);
-    const { data: mediaFolders, isSuccess: isMediaFoldersSuccess } =
-        useLibraryMediaFolders();
-    const { data: channels, isSuccess: isChannelsSuccess } = useChannels();
-
-    const createUser = useCreateUser();
-    const updateUserPolicy = useUpdateUserPolicy();
-
-    const getItemsResult = (items: BaseItemDto[]) => {
-        return items.map((item) => ({
-            Id: item.Id,
-            Name: item.Name
-        }));
-    };
-
-    const loadMediaFolders = useCallback((result: BaseItemDto[]) => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('Unexpected null reference');
-            return;
-        }
-
-        setMediaFoldersItems(getItemsResult(result));
-
-        const folderAccess = page.querySelector(
-            '.folderAccess'
-        ) as HTMLDivElement;
-        folderAccess.dispatchEvent(new CustomEvent('create'));
-
-        (
-            page.querySelector('.chkEnableAllFolders') as HTMLInputElement
-        ).checked = false;
-    }, []);
-
-    const loadChannels = useCallback((result: BaseItemDto[]) => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('Unexpected null reference');
-            return;
-        }
-
-        const channelItems = getItemsResult(result);
-
-        setChannelsItems(channelItems);
-
-        const channelAccess = page.querySelector(
-            '.channelAccess'
-        ) as HTMLDivElement;
-        channelAccess.dispatchEvent(new CustomEvent('create'));
-
-        const channelAccessContainer = page.querySelector(
-            '.channelAccessContainer'
-        ) as HTMLDivElement;
-        channelItems.length
-            ? channelAccessContainer.classList.remove('hide')
-            : channelAccessContainer.classList.add('hide');
-
-        (
-            page.querySelector('.chkEnableAllChannels') as HTMLInputElement
-        ).checked = false;
-    }, []);
-
-    const loadUser = useCallback(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('Unexpected null reference');
-            return;
-        }
-        if (!mediaFolders?.Items) {
-            console.error('[add] mediaFolders not available');
-            return;
-        }
-        if (!channels?.Items) {
-            console.error('[add] channels not available');
-            return;
-        }
-
-        loadMediaFolders(mediaFolders?.Items);
-        loadChannels(channels?.Items);
-        loading.hide();
-    }, [loadChannels, loadMediaFolders, mediaFolders, channels]);
-
-    useEffect(() => {
-        loading.show();
-        if (isMediaFoldersSuccess && isChannelsSuccess) {
-            loadUser();
-        }
-    }, [loadUser, isMediaFoldersSuccess, isChannelsSuccess]);
-
-    useEffect(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('Unexpected null reference');
-            return;
-        }
-
-        const saveUser = () => {
-            const userInput: CreateUserByName = {
-                Name: (page.querySelector('#txtUsername') as HTMLInputElement)
-                    .value,
-                MustUpdatePassword: (
-                    page.querySelector(
-                        '#mustUpdatePassword'
-                    ) as HTMLInputElement
-                ).checked,
-                Password: (
-                    page.querySelector('#txtPassword') as HTMLInputElement
-                ).value
-            };
-            createUser.mutate(
-                { createUserByName: userInput },
-                {
-                    onSuccess: (response) => {
-                        const user = response.data;
-
-                        if (!user.Id || !user.Policy) {
-                            throw new Error(
-                                'Unexpected null user id or policy'
-                            );
-                        }
-
-                        user.Policy.EnableAllFolders = (
-                            page.querySelector(
-                                '.chkEnableAllFolders'
-                            ) as HTMLInputElement
-                        ).checked;
-                        user.Policy.EnabledFolders = [];
-
-                        if (!user.Policy.EnableAllFolders) {
-                            user.Policy.EnabledFolders = Array.prototype.filter
-                                .call(
-                                    page.querySelectorAll('.chkFolder'),
-                                    function (i) {
-                                        return i.checked;
-                                    }
-                                )
-                                .map(function (i) {
-                                    return i.getAttribute('data-id');
-                                });
-                        }
-
-                        user.Policy.EnableAllChannels = (
-                            page.querySelector(
-                                '.chkEnableAllChannels'
-                            ) as HTMLInputElement
-                        ).checked;
-                        user.Policy.EnabledChannels = [];
-
-                        if (!user.Policy.EnableAllChannels) {
-                            user.Policy.EnabledChannels = Array.prototype.filter
-                                .call(
-                                    page.querySelectorAll('.chkChannel'),
-                                    function (i) {
-                                        return i.checked;
-                                    }
-                                )
-                                .map(function (i) {
-                                    return i.getAttribute('data-id');
-                                });
-                        }
-
-                        updateUserPolicy.mutate(
-                            {
-                                userId: user.Id,
-                                userPolicy: user.Policy
-                            },
-                            {
-                                onSuccess: () => {
-                                    navigate(
-                                        `/dashboard/users/${user.Id}/profile`
-                                    );
-                                },
-                                onError: () => {
-                                    console.error(
-                                        '[usernew] failed to update user policy'
-                                    );
-                                    setIsErrorToastOpen(true);
-                                }
-                            }
-                        );
-                    }
-                }
-            );
-        };
-
-        const onSubmit = (e: Event) => {
-            loading.show();
-            saveUser();
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        };
-
-        const enableAllChannelsChange = function (this: HTMLInputElement) {
-            const channelAccessListContainer = page.querySelector(
-                '.channelAccessListContainer'
-            ) as HTMLDivElement;
-            this.checked
-                ? channelAccessListContainer.classList.add('hide')
-                : channelAccessListContainer.classList.remove('hide');
-        };
-
-        const enableAllFoldersChange = function (this: HTMLInputElement) {
-            const folderAccessListContainer = page.querySelector(
-                '.folderAccessListContainer'
-            ) as HTMLDivElement;
-            this.checked
-                ? folderAccessListContainer.classList.add('hide')
-                : folderAccessListContainer.classList.remove('hide');
-        };
-
-        const onCancelClick = () => {
-            window.history.back();
-        };
-
-        (
-            page.querySelector('.chkEnableAllChannels') as HTMLInputElement
-        ).addEventListener('change', enableAllChannelsChange);
-        (
-            page.querySelector('.chkEnableAllFolders') as HTMLInputElement
-        ).addEventListener('change', enableAllFoldersChange);
-        (
-            page.querySelector('.newUserProfileForm') as HTMLFormElement
-        ).addEventListener('submit', onSubmit);
-        (
-            page.querySelector('#btnCancel') as HTMLButtonElement
-        ).addEventListener('click', onCancelClick);
-
-        return () => {
-            (
-                page.querySelector('.chkEnableAllChannels') as HTMLInputElement
-            ).removeEventListener('change', enableAllChannelsChange);
-            (
-                page.querySelector('.chkEnableAllFolders') as HTMLInputElement
-            ).removeEventListener('change', enableAllFoldersChange);
-            (
-                page.querySelector('.newUserProfileForm') as HTMLFormElement
-            ).removeEventListener('submit', onSubmit);
-            (
-                page.querySelector('#btnCancel') as HTMLButtonElement
-            ).removeEventListener('click', onCancelClick);
-        };
-    }, [loadUser, createUser, updateUserPolicy, navigate]);
+    if (libraries.isPending) return <Loading />;
 
     return (
-        <Page
-            id='newUserPage'
-            title={globalize.translate('HeaderAddUser')}
-            className='type-interior'
-        >
-            <Toast
-                open={isErrorToastOpen}
-                onClose={handleToastClose}
-                message={globalize.translate('ErrorDefault')}
-            />
-            <div ref={element} className='content-primary'>
-                <div className='verticalSection'>
-                    <SectionTitleContainer
-                        title={globalize.translate('HeaderAddUser')}
-                    />
-                </div>
+        <Page id='newUserPage' title={title} className='type-interior'>
+            <Box className='content-primary'>
+                {libraries.isError ? (
+                    <Alert severity='error'>
+                        {globalize.translate('ErrorDefault')}
+                    </Alert>
+                ) : (
+                    <Form method='POST'>
+                        <Stack spacing={3}>
+                            <Typography variant='h1'>{title}</Typography>
 
-                <form className='newUserProfileForm'>
-                    <div className='inputContainer'>
-                        <Input
-                            type='text'
-                            id='txtUsername'
-                            label={globalize.translate('LabelName')}
-                            required
-                        />
-                    </div>
-                    <div className='inputContainer'>
-                        <Input
-                            type='password'
-                            id='txtPassword'
-                            label={globalize.translate('LabelPassword')}
-                        />
-                    </div>
-                    <label className='rf-toggle-label temporaryPassword'>
-                        <input
-                            type='checkbox'
-                            data-rf-slot='checkbox'
-                            id='mustUpdatePassword'
-                        />
-                        {globalize.translate('RequirePasswordChange')}
-                    </label>
-                    <AccessContainer
-                        containerClassName='folderAccessContainer'
-                        headerTitle='HeaderLibraryAccess'
-                        checkBoxClassName='chkEnableAllFolders'
-                        checkBoxTitle='OptionEnableAccessToAllLibraries'
-                        listContainerClassName='folderAccessListContainer'
-                        accessClassName='folderAccess'
-                        listTitle='HeaderLibraries'
-                        description='LibraryAccessHelp'
-                    >
-                        {mediaFoldersItems.map((Item) => (
-                            <CheckBoxElement
-                                key={Item.Id}
-                                className='chkFolder'
-                                itemId={Item.Id}
-                                itemName={Item.Name}
-                            />
-                        ))}
-                    </AccessContainer>
+                            {navigation.state === 'idle' && actionData && (
+                                <Alert severity='error'>
+                                    {globalize.translate('UserNameError')}
+                                </Alert>
+                            )}
 
-                    <AccessContainer
-                        containerClassName='channelAccessContainer verticalSection-extrabottompadding hide'
-                        headerTitle='HeaderChannelAccess'
-                        checkBoxClassName='chkEnableAllChannels'
-                        checkBoxTitle='OptionEnableAccessToAllChannels'
-                        listContainerClassName='channelAccessListContainer'
-                        accessClassName='channelAccess'
-                        listTitle='Channels'
-                        description='ChannelAccessHelp'
-                    >
-                        {channelsItems.map((Item) => (
-                            <CheckBoxElement
-                                key={Item.Id}
-                                className='chkChannel'
-                                itemId={Item.Id}
-                                itemName={Item.Name}
+                            <TextField
+                                required
+                                name='Name'
+                                label={globalize.translate('LabelName')}
+                                slotProps={{
+                                    htmlInput: { autoComplete: 'off' }
+                                }}
                             />
-                        ))}
-                    </AccessContainer>
-                    <div>
-                        <Button
-                            type='submit'
-                            className='raised button-submit block'
-                            title={globalize.translate('Save')}
-                        />
-                        <Button
-                            type='button'
-                            id='btnCancel'
-                            className='raised button-cancel block'
-                            title={globalize.translate('ButtonCancel')}
-                        />
-                    </div>
-                </form>
-            </div>
+                            <TextField
+                                name='Password'
+                                type='password'
+                                label={globalize.translate('LabelPassword')}
+                                slotProps={{
+                                    htmlInput: { autoComplete: 'new-password' }
+                                }}
+                            />
+                            <SwitchField
+                                name='MustUpdatePassword'
+                                label='RequirePasswordChange'
+                            />
+                            <AllOrSome
+                                allName='EnableAllFolders'
+                                someName='EnabledFolders'
+                                label='AllLibraries'
+                                help='UserLibrariesHelp'
+                                choices={(libraries.data.Items ?? []).map(
+                                    ({ Id, Name }) => ({
+                                        id: Id ?? '',
+                                        name: Name ?? ''
+                                    })
+                                )}
+                                hasAll
+                            />
+
+                            <Button type='submit' size='large'>
+                                {globalize.translate('ButtonAddUser')}
+                            </Button>
+                        </Stack>
+                    </Form>
+                )}
+            </Box>
         </Page>
     );
 };
 
-export default UserNew;
+Component.displayName = 'NewUserPage';

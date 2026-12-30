@@ -43,7 +43,6 @@ export const ItemFields = {
     ParentId: 'ParentId',
     Path: 'Path',
     People: 'People',
-    PlayAccess: 'PlayAccess',
     ProductionLocations: 'ProductionLocations',
     ProviderIds: 'ProviderIds',
     PrimaryImageAspectRatio: 'PrimaryImageAspectRatio',

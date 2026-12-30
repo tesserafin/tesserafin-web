@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 433,
+    "fileCount": 432,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "8b3e29a8e8a18d134c34a4fc838700539c09c54f1a3e45af47e7e23a738b50e2"
+            "sha256": "be540fd9707dfeee614636127bcca0a496fd08f11f4cf84d115fb2a060e42fc9"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -26,7 +26,7 @@
         },
         {
             "path": "api/authentication-api.ts",
-            "sha256": "0cc2aa6016ef6bfa77941d740905289c12408e408f9c7247ce7bf367130734ee"
+            "sha256": "60cf3e5f0bd7ecd832bc2bf0a86ec91392c23d03e03c67d774ee44f38589e156"
         },
         {
             "path": "api/backup-api.ts",
@@ -442,7 +442,7 @@
         },
         {
             "path": "models/base-item-dto.ts",
-            "sha256": "d4dd7a6152abfa393e7eadce515d5a2a5538b345361003196a7801398739b3c8"
+            "sha256": "65c8c5d17f1c5844761b05fef397f7eb72054850084d5707540e3f819a25756d"
         },
         {
             "path": "models/base-item-kind.ts",
@@ -766,7 +766,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "3a89422e5cbf501a7e72eaee8c1ef3b299ea3ee959da96867ba1d79ff23563ad"
+            "sha256": "fae00c94e6c4eb29f6902203f327ee54290e73c5f555584183f12e83cf40accb"
         },
         {
             "path": "models/iso-type.ts",
@@ -778,7 +778,7 @@
         },
         {
             "path": "models/item-fields.ts",
-            "sha256": "17f11387fd490b415a33aabe6aaeef34eeb0238669077bf8b9208f79d7f7d3b3"
+            "sha256": "00f011d3d78787d46f1503b238f77b3b4850e466957643cdf043d1f5e3516828"
         },
         {
             "path": "models/item-filter.ts",
@@ -1031,10 +1031,6 @@
         {
             "path": "models/pin-redeem-result.ts",
             "sha256": "33a5fd50be2d2146f44babfcb4398dba4ee4179570f48606f8a33e32400bff82"
-        },
-        {
-            "path": "models/play-access.ts",
-            "sha256": "3091dc175391cdb0550d8bfb05d701a5a587804ec1fa02eb0534422c7ec7f016"
         },
         {
             "path": "models/play-command.ts",
@@ -1694,7 +1690,7 @@
         },
         {
             "path": "models/user-policy.ts",
-            "sha256": "373cf42e341abcbc53a08788a332f6ff38b34571b7289af3872c25b7e2bdd486"
+            "sha256": "8947802119350d15ef9fb8246ad71a03b2d690088c403dac07b48ad837abbe37"
         },
         {
             "path": "models/user-updated-message.ts",

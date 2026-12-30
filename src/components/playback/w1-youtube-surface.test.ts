@@ -89,7 +89,6 @@ describe('W1 — inherited YouTube player surface', () => {
     it('is the only thing removed — every other player still loads', () => {
         // Guards against a broad edit masquerading as the W1 disable.
         expect(config.plugins).toEqual([
-            'playAccessValidation/plugin',
             'htmlAudioPlayer/plugin',
             'htmlVideoPlayer/plugin',
             'photoPlayer/plugin',

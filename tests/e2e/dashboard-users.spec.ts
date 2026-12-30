@@ -3,28 +3,37 @@ import { signIn } from './support/b2';
 import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 
 /**
- * A user's whole life in the dashboard (add, profile, access, parental control, delete), against a real
- * server: every call reaches it authenticated and succeeds.
+ * A user's whole life in the dashboard (add, profile, delete), against a real server: every call reaches it
+ * authenticated and succeeds, and the page shows again what was saved.
  */
 
-test('users: add, edit profile, access and parental control, then delete', async ({
+const userPolicy = (userId: string) =>
+    new RegExp(`/Users/${userId}/Policy$`, 'i');
+
+test('users: add with one library, edit the profile, then delete', async ({
     page
 }) => {
     test.setTimeout(120_000);
     await signIn(page);
     const name = `step3-user-${Date.now()}`;
 
-    // Add: the library folders and channels feed the access checklists.
+    // Add: the user sees only the libraries that are ticked.
     const folders = waitAuthenticatedOk(
         page,
         /\/Library\/MediaFolders$/i,
         'GET'
     );
-    const channels = waitAuthenticatedOk(page, /\/Channels$/i, 'GET');
     await openDashboardRoute(page, 'users/add');
-    await Promise.all([folders, channels]);
-
-    await page.locator('#txtUsername').fill(name);
+    await folders;
+    await page.locator('[name="Name"]').fill(name);
+    await page.locator('[name="EnableAllFolders"]').uncheck();
+    const libraries = page.locator('[name="EnabledFolders"]');
+    await expect(libraries.first()).toBeVisible();
+    const count = await libraries.count();
+    for (let index = 1; index < count; index++) {
+        await libraries.nth(index).uncheck();
+    }
+    const library = await libraries.first().inputValue();
     const created = waitAuthenticatedOk(page, /\/Users\/New$/i, 'POST');
     const policy = waitAuthenticatedOk(
         page,
@@ -33,55 +42,52 @@ test('users: add, edit profile, access and parental control, then delete', async
     );
     await page.locator('#newUserPage button[type="submit"]').click();
     const userId = ((await (await created).json()) as { Id: string }).Id;
-    await policy;
+    expect((await policy).request().postDataJSON()).toMatchObject({
+        EnableAllFolders: false,
+        EnabledFolders: [library]
+    });
     await page.waitForURL(`**/dashboard/users/${userId}/profile`, {
         timeout: 15_000
     });
 
-    // Profile: providers and the network configuration load; Save updates user then policy.
-    const profileForm = page.locator('form').filter({
-        has: page.locator('button[type="submit"]')
+    // Profile: the page shows what was chosen, and saves the name and the rights together.
+    const profile = page.locator('#usersEditPage');
+    await expect(profile.locator('[name="EnableAllFolders"]')).not.toBeChecked({
+        timeout: 15_000
     });
-    await expect(profileForm.first()).toBeVisible({ timeout: 15_000 });
+    await expect(
+        profile.locator(`[name="EnabledFolders"][value="${library}"]`)
+    ).toBeChecked();
+    await profile.locator('[name="Name"]').fill(`${name}-2`);
+    await profile.locator('[name="EnableContentDownloading"]').uncheck();
+    await profile.getByRole('combobox').first().click();
+    await page.getByRole('option').nth(1).click();
+    const profilePolicy = waitAuthenticatedOk(page, userPolicy(userId), 'POST');
     // updateUser is `POST /Users?userId=…`.
-    const updated = waitAuthenticatedOk(page, /\/Users$/i, 'POST');
-    const profilePolicy = waitAuthenticatedOk(
-        page,
-        new RegExp(`/Users/${userId}/Policy$`, 'i'),
-        'POST'
-    );
-    await profileForm.first().locator('button[type="submit"]').click();
-    await Promise.all([updated, profilePolicy]);
+    const renamed = waitAuthenticatedOk(page, /\/Users$/i, 'POST');
+    await profile.locator('button[type="submit"]').click();
+    const saved = (await profilePolicy).request().postDataJSON();
+    expect(saved).toMatchObject({
+        EnableAllFolders: false,
+        EnabledFolders: [library],
+        EnableContentDownloading: false
+    });
+    expect(saved.MaxParentalRating).not.toBeNull();
+    await renamed;
+    await expect(profile.getByRole('alert')).toBeVisible();
+    await expect(
+        profile.getByRole('heading', { name: `${name}-2` })
+    ).toBeVisible();
 
-    // Access: library folders and channels load again; Save updates the policy.
-    const accessFolders = waitAuthenticatedOk(
-        page,
-        /\/Library\/MediaFolders$/i,
-        'GET'
+    await page.reload();
+    await expect(
+        profile.locator('[name="EnableContentDownloading"]')
+    ).not.toBeChecked({ timeout: 15_000 });
+    await expect(profile.locator('[name="MaxAge"]')).toHaveValue(
+        [saved.MaxParentalRating, saved.MaxParentalSubRating]
+            .filter((score) => score !== null)
+            .join('.')
     );
-    await openDashboardRoute(page, `users/${userId}/access`);
-    await accessFolders;
-    const accessPolicy = waitAuthenticatedOk(
-        page,
-        new RegExp(`/Users/${userId}/Policy$`, 'i'),
-        'POST'
-    );
-    await page.locator('button[type="submit"]:visible').first().click();
-    await accessPolicy;
-
-    // Parental control: Save updates the policy.
-    await openDashboardRoute(page, `users/${userId}/parentalcontrol`);
-    const parentalSubmit = page
-        .locator('button[type="submit"]:visible')
-        .first();
-    await expect(parentalSubmit).toBeVisible({ timeout: 15_000 });
-    const parentalPolicy = waitAuthenticatedOk(
-        page,
-        new RegExp(`/Users/${userId}/Policy$`, 'i'),
-        'POST'
-    );
-    await parentalSubmit.click();
-    await parentalPolicy;
 
     // Delete from the users list.
     await openDashboardRoute(page, 'users');

@@ -132,31 +132,6 @@ const engine = vi.hoisted(() => {
     return { state, pm };
 });
 
-/** The server's answer to "who is the user": the test settles it when it chooses. */
-const server = vi.hoisted(() => {
-    const s = {
-        transcoding: true,
-        pending: [] as (() => void)[],
-        /** When false, getCurrentUser answers at once. */
-        hold: false,
-        getCurrentUser: () =>
-            new Promise((resolve) => {
-                const answer = () =>
-                    resolve({
-                        Policy: {
-                            EnableVideoPlaybackTranscoding: s.transcoding
-                        }
-                    });
-                if (s.hold) s.pending.push(answer);
-                else answer();
-            }),
-        release() {
-            for (const answer of s.pending.splice(0)) answer();
-        }
-    };
-    return s;
-});
-
 const panels = vi.hoisted(() => ({
     toggleStats: vi.fn(),
     showSubtitleOffset: vi.fn((_ref: unknown) => true),
@@ -182,7 +157,6 @@ vi.mock('lib/serverConnections', () => ({
     ServerConnections: {
         getTesserafinApi: () => api,
         getApiClient: () => ({
-            getCurrentUser: server.getCurrentUser,
             getCurrentUserId: () => api.viewer
         })
     }
@@ -261,9 +235,6 @@ const flush = () =>
 
 beforeEach(() => {
     vi.clearAllMocks();
-    server.hold = false;
-    server.pending = [];
-    server.transcoding = true;
     state.subOffset = false;
     state.source.SupportsTranscoding = true;
     state.source.RunTimeTicks = 60_000_000_000;
@@ -374,25 +345,22 @@ describe('the track adapter', () => {
 });
 
 describe('the settings adapter', () => {
-    it('offers each setting only where the player, the item and the user allow it', async () => {
-        let s = await readSettings();
+    it('offers each setting only where the player and the item allow it', async () => {
+        let s = readSettings();
         expect(s?.aspectRatio?.find((c) => c.selected)?.id).toBe('auto');
         expect(s?.playbackRate?.find((c) => c.selected)?.id).toBe(1);
         expect(s?.quality?.summary).toBe('8 Mbps');
         expect(s?.repeatMode).toBe('RepeatNone');
         expect(s?.subtitleOffset).toBe(false);
 
-        server.transcoding = false; // the user may not transcode
-        expect((await readSettings())?.quality).toBeNull();
-        server.transcoding = true;
         state.source.SupportsTranscoding = false; // the source cannot be transcoded
-        expect((await readSettings())?.quality).toBeNull();
+        expect(readSettings()?.quality).toBeNull();
         state.source.SupportsTranscoding = true;
         state.source.RunTimeTicks = undefined; // a live stream has no end to repeat at
-        expect((await readSettings())?.repeatMode).toBeNull();
+        expect(readSettings()?.repeatMode).toBeNull();
         state.commands = ['PlaybackRate']; // a player that only changes speed
         state.subOffset = true;
-        s = await readSettings();
+        s = readSettings();
         expect(s?.aspectRatio).toBeNull();
         expect(s?.quality).toBeNull();
         expect(s?.repeatMode).toBeNull();
@@ -407,14 +375,14 @@ describe('the settings adapter', () => {
 
     it('says Auto and what Auto chose', async () => {
         state.autoBitrate = true;
-        const s = await readSettings();
+        const s = readSettings();
         expect(s?.quality?.choices.find((c) => c.selected)?.id).toBe(0);
         expect(s?.quality?.summary).toBe('Auto 8 Mbps');
         state.autoBitrate = false;
     });
 
     it('sends each command to the playback it was read for, and drops it once that is replaced', async () => {
-        const { ref } = (await readSettings())!;
+        const { ref } = readSettings()!;
         expect(setAspectRatio(ref, 'fill')).toBe(true);
         expect(setPlaybackRate(ref, 2)).toBe(true);
         expect(setMaxBitrate(ref, 0)).toBe(true);
@@ -433,15 +401,6 @@ describe('the settings adapter', () => {
         expect(setMaxBitrate(ref, 0)).toBe(false);
         expect(setRepeatMode(ref, RepeatMode.RepeatOne)).toBe(false);
         expect(state.calls).toEqual([]);
-    });
-
-    it('reads nothing when the playback is replaced while the server answers', async () => {
-        server.hold = true;
-        const reading = readSettings();
-        player.playback = { stopped: false };
-        state.item = { Id: 'film-b', ServerId: 'server' };
-        server.release();
-        expect(await reading).toBeNull();
     });
 });
 
@@ -832,37 +791,6 @@ describe('the track menus', () => {
             await openSettings();
             act(() => row('PlaybackData').click());
             expect(panels.toggleStats).toHaveBeenCalledTimes(1);
-            expect(menu()).toBeNull();
-        });
-
-        it('does not open for film A once film B replaced it while the server answered', async () => {
-            server.hold = true;
-            act(() => setTrackMenuHost(host));
-            act(() => button('settings')!.click());
-            replaceFilm();
-            server.release();
-            await flush();
-            expect(menu()).toBeNull();
-            expect(host.onMenuOpenChange).not.toHaveBeenCalledWith(true);
-        });
-
-        it('a late answer does not replace a menu opened since', async () => {
-            server.hold = true;
-            act(() => setTrackMenuHost(host));
-            act(() => button('settings')!.click());
-            act(() => button('audio')!.click());
-            server.release();
-            await flush();
-            expect(title()).toBe('Audio');
-        });
-
-        it('does not open once the player view has hidden', async () => {
-            server.hold = true;
-            act(() => setTrackMenuHost(host));
-            act(() => button('settings')!.click());
-            act(() => setTrackMenuHost(null));
-            server.release();
-            await flush();
             expect(menu()).toBeNull();
         });
 

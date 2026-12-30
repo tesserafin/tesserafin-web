@@ -41,7 +41,6 @@
     "AllComplexFormats": "כל הפורמטים המורכבים (ASS, SSA, VobSub, PGS, SUB, IDX, ...)",
     "AllLibraries": "כל הספריות",
     "AllowCollectionManagement": "אפשר למשתמש זה לנהל אוספים",
-    "AllowContentWithTagsHelp": "הצג רק מדיה עם לפחות אחת מהתגים שצוינו.",
     "AllowSubtitleManagement": "אפשר למשתמש זה לערוך כתוביות",
     "AllowFmp4TranscodingContainerHelp": "אפשר למכל קידוד fMP4 עבור טיונר זה כדי לאפשר תוכן HEVC ו-HDR. לא כל הטיונרים תואמים למכל זה. השבת אפשרות זו אם אתה נתקל בבעיות הפעלה.",
     "Alternate": "להחליף",
@@ -68,6 +67,5 @@
     "Authors": "מחברים",
     "Author": "מחבר",
     "Authorize": "לאשר",
-    "AuthProviderHelp": "בחר ספק אימות שישמש לאימות סיסמת המשתמש.",
     "Auto": "אוטומטי"
 }

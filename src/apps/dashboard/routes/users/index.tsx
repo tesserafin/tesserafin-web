@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import globalize from '../../../../lib/globalize';
 import confirm from '../../../../components/confirm/confirm';
 import UserCardBox from '../../../../components/dashboard/users/UserCardBox';
@@ -9,8 +9,7 @@ import '../../../../components/cardbuilder/card.scss';
 import '../../../../components/indicators/indicators.scss';
 import '../../../../styles/flexstyles.scss';
 import Page from '../../../../components/Page';
-import { useLocation, useNavigate } from 'react-router-dom';
-import Toast from 'apps/dashboard/components/Toast';
+import { useNavigate } from 'react-router-dom';
 import { useUsers } from 'hooks/useUsers';
 import Loading from 'components/loading/LoadingComponent';
 import { useDeleteUser } from 'apps/dashboard/features/users/api/useDeleteUser';
@@ -24,9 +23,6 @@ type MenuEntry = {
 };
 
 const UserProfiles = () => {
-    const location = useLocation();
-    const [isSettingsSavedToastOpen, setIsSettingsSavedToastOpen] =
-        useState(false);
     const element = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
     const { data: users, isPending } = useUsers(undefined, {
@@ -34,17 +30,8 @@ const UserProfiles = () => {
     });
     const deleteUser = useDeleteUser();
 
-    const handleToastClose = useCallback(() => {
-        setIsSettingsSavedToastOpen(false);
-    }, []);
-
     useEffect(() => {
         const page = element.current;
-
-        if (location.state?.openSavedToast) {
-            setIsSettingsSavedToastOpen(true);
-            window.history.replaceState({}, '');
-        }
 
         if (!page) {
             console.error('Unexpected null reference');
@@ -69,16 +56,6 @@ const UserProfiles = () => {
                 icon: 'mode_edit'
             });
             menuItems.push({
-                name: globalize.translate('ButtonLibraryAccess'),
-                id: 'access',
-                icon: 'lock'
-            });
-            menuItems.push({
-                name: globalize.translate('ButtonParentalControl'),
-                id: 'parentalcontrol',
-                icon: 'person'
-            });
-            menuItems.push({
                 name: globalize.translate('Delete'),
                 id: 'delete',
                 icon: 'delete'
@@ -95,18 +72,6 @@ const UserProfiles = () => {
                                     case 'open':
                                         navigate(
                                             `/dashboard/users/${userId}/${UserTab.Profile}`
-                                        );
-                                        break;
-
-                                    case 'access':
-                                        navigate(
-                                            `/dashboard/users/${userId}/${UserTab.Access}`
-                                        );
-                                        break;
-
-                                    case 'parentalcontrol':
-                                        navigate(
-                                            `/dashboard/users/${userId}/${UserTab.ParentalControl}`
                                         );
                                         break;
 
@@ -175,7 +140,7 @@ const UserProfiles = () => {
                 page.querySelector('#btnAddUser') as HTMLButtonElement
             ).removeEventListener('click', onAddUserClick);
         };
-    }, [navigate, deleteUser, location.state?.openSavedToast]);
+    }, [navigate, deleteUser]);
 
     if (isPending) {
         return <Loading />;
@@ -187,11 +152,6 @@ const UserProfiles = () => {
             className='type-interior userProfilesPage fullWidthContent'
             title={globalize.translate('HeaderUsers')}
         >
-            <Toast
-                open={isSettingsSavedToastOpen}
-                onClose={handleToastClose}
-                message={globalize.translate('SettingsSaved')}
-            />
             <div ref={element} className='content-primary'>
                 <div className='verticalSection'>
                     <SectionTitleContainer

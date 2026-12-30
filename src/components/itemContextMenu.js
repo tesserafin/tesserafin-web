@@ -386,11 +386,7 @@ export async function getCommands(options) {
         });
     }
 
-    if (
-        !browser.tv &&
-        options.share === true &&
-        itemHelper.canShare(item, user)
-    ) {
+    if (!browser.tv && options.share === true && itemHelper.canShare(item)) {
         commands.push({
             name: globalize.translate('Share'),
             id: 'share',

@@ -1,886 +1,369 @@
+import Alert from '@mui/material/Alert';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+import Link from '@mui/material/Link';
+import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
+import TextField, { type TextFieldProps } from '@mui/material/TextField';
+import React, { type FC, useState } from 'react';
 import {
-    type BaseItemDto,
-    type NameIdPair,
-    type NetworkConfiguration,
-    type UserDto
-} from 'lib/tesserafin-sdk';
-import escapeHTML from 'escape-html';
-import React, { useCallback, useEffect, useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+    Form,
+    Link as RouterLink,
+    useActionData,
+    useNavigation
+} from 'react-router-dom';
 
-import globalize from 'lib/globalize';
-import Button from 'elements/emby-button/Button';
-import CheckBoxElement from 'elements/CheckBoxElement';
-import LinkButton from 'elements/emby-button/LinkButton';
-import Input from 'elements/emby-input/Input';
-import loading from 'components/loading/loading';
-import toast from 'components/toast/toast';
-import SelectElement from 'elements/SelectElement';
-import { useAuthProviders } from 'apps/dashboard/features/users/api/useAuthProviders';
-import { usePasswordResetProviders } from 'apps/dashboard/features/users/api/usePasswordResetProviders';
+import { SwitchField } from 'apps/dashboard/components/SwitchField';
+import { useDevices } from 'apps/dashboard/features/devices/api/useDevices';
 import { useLibraryMediaFolders } from 'apps/dashboard/features/users/api/useLibraryMediaFolders';
-import { useChannels } from 'apps/dashboard/features/users/api/useChannels';
-import { useUpdateUser } from 'apps/dashboard/features/users/api/useUpdateUser';
-import { useUpdateUserPolicy } from 'apps/dashboard/features/users/api/useUpdateUserPolicy';
+import { useParentalRatings } from 'apps/dashboard/features/users/api/useParentalRatings';
+import {
+    listAges,
+    toMegabits
+} from 'apps/dashboard/features/users/utils/userForm';
+import Loading from 'components/loading/LoadingComponent';
+import { useExpertMode } from 'hooks/useExpertMode';
 import { useNamedConfiguration } from 'hooks/useNamedConfiguration';
-import { getHttpStatus } from 'utils/httpStatus';
+import globalize from 'lib/globalize';
+import type {
+    LiveTvOptions,
+    NetworkConfiguration,
+    UserDto,
+    UserPolicy
+} from 'lib/tesserafin-sdk';
+import Button from 'ui/components/Button/Button';
 
-interface ProfileProps {
-    userDto: UserDto;
+import { AllOrSome, type Choice, Ticks } from './Choices';
+import { Schedules } from './Schedules';
+
+const UNRATED = [
+    ['Movie', 'Movies'],
+    ['Series', 'Shows'],
+    ['Music', 'TabMusic'],
+    ['Book', 'Books'],
+    ['Trailer', 'Trailers'],
+    ['LiveTvChannel', 'LiveTV']
+] as const;
+
+/** What the server answered: the name of the text that tells it. */
+export interface ProfileActionData {
+    isSaved: boolean;
+    message: string;
 }
 
-type ResetProvider = BaseItemDto & {
-    checkedAttribute: string;
-};
+const TextSetting: FC<TextFieldProps & { label: string; help: string }> = ({
+    label,
+    help,
+    ...props
+}) => (
+    <TextField
+        {...props}
+        label={globalize.translate(label)}
+        helperText={globalize.translate(help)}
+    />
+);
 
-const getCheckedElementDataIds = (elements: NodeListOf<Element>) =>
-    Array.prototype.filter
-        .call(elements, (e) => e.checked)
-        .map((e) => e.getAttribute('data-id'));
+interface FieldsProps {
+    policy: UserPolicy;
+    isAdministrator: boolean;
+    libraries: Choice[];
+}
 
-const Profile = ({ userDto }: ProfileProps) => {
-    const navigate = useNavigate();
-    const [deleteFoldersAccess, setDeleteFoldersAccess] = useState<
-        ResetProvider[]
-    >([]);
-
-    const [authenticationProviderId, setAuthenticationProviderId] =
-        useState('');
-    const [passwordResetProviderId, setPasswordResetProviderId] = useState('');
-
-    const { data: authProviders, isSuccess: isAuthProvidersSuccess } =
-        useAuthProviders();
-    const {
-        data: passwordResetProviders,
-        isSuccess: isPasswordResetProvidersSuccess
-    } = usePasswordResetProviders();
-    const { data: mediaFolders, isSuccess: isMediaFoldersSuccess } =
-        useLibraryMediaFolders({ isHidden: false });
-    const { data: channels, isSuccess: isChannelsSuccess } = useChannels({
-        supportsMediaDeletion: true
-    });
-    const { data: netConfig, isSuccess: isNetConfigSuccess } =
-        useNamedConfiguration<NetworkConfiguration>('network');
-
-    const updateUser = useUpdateUser();
-    const updateUserPolicy = useUpdateUserPolicy();
-
-    const element = useRef<HTMLDivElement>(null);
-
-    const triggerChange = (select: HTMLInputElement) => {
-        const evt = new Event('change', { bubbles: false, cancelable: true });
-        select.dispatchEvent(evt);
-    };
-
-    const loadAuthProviders = useCallback(
-        (page: HTMLDivElement, user: UserDto, providers: NameIdPair[]) => {
-            const fldSelectLoginProvider = page.querySelector(
-                '.fldSelectLoginProvider'
-            ) as HTMLDivElement;
-            fldSelectLoginProvider.classList.toggle(
-                'hide',
-                providers.length <= 1
-            );
-
-            const currentProviderId =
-                user.Policy?.AuthenticationProviderId || '';
-            setAuthenticationProviderId(currentProviderId);
-        },
-        []
-    );
-
-    const loadPasswordResetProviders = useCallback(
-        (page: HTMLDivElement, user: UserDto, providers: NameIdPair[]) => {
-            const fldSelectPasswordResetProvider = page.querySelector(
-                '.fldSelectPasswordResetProvider'
-            ) as HTMLDivElement;
-            fldSelectPasswordResetProvider.classList.toggle(
-                'hide',
-                providers.length <= 1
-            );
-
-            const currentProviderId =
-                user.Policy?.PasswordResetProviderId || '';
-            setPasswordResetProviderId(currentProviderId);
-        },
-        []
-    );
-
-    const loadDeleteFolders = useCallback(
-        (page: HTMLDivElement, user: UserDto, folders: BaseItemDto[]) => {
-            let isChecked;
-            let checkedAttribute;
-            const itemsArr: ResetProvider[] = [];
-
-            for (const mediaFolder of folders) {
-                isChecked =
-                    user.Policy?.EnableContentDeletion ||
-                    user.Policy?.EnableContentDeletionFromFolders?.indexOf(
-                        mediaFolder.Id || ''
-                    ) != -1;
-                checkedAttribute = isChecked ? ' checked="checked"' : '';
-                itemsArr.push({
-                    ...mediaFolder,
-                    checkedAttribute: checkedAttribute
-                });
-            }
-
-            if (channels?.Items) {
-                for (const channel of channels.Items) {
-                    isChecked =
-                        user.Policy?.EnableContentDeletion ||
-                        user.Policy?.EnableContentDeletionFromFolders?.indexOf(
-                            channel.Id || ''
-                        ) != -1;
-                    checkedAttribute = isChecked ? ' checked="checked"' : '';
-                    itemsArr.push({
-                        ...channel,
-                        checkedAttribute: checkedAttribute
-                    });
+/** What few servers need: the page is complete without it. */
+const ExpertFields: FC<FieldsProps & { devices: Choice[] }> = ({
+    policy,
+    isAdministrator,
+    libraries,
+    devices
+}) => (
+    <>
+        {!policy.EnableContentDeletion && (
+            <FormControl>
+                <FormLabel>
+                    {globalize.translate('HeaderAllowMediaDeletionFrom')}
+                </FormLabel>
+                <Ticks
+                    name='EnableContentDeletionFromFolders'
+                    label={globalize.translate('HeaderAllowMediaDeletionFrom')}
+                    choices={libraries}
+                    isTicked={(id) =>
+                        !!policy.EnableContentDeletionFromFolders?.includes(id)
+                    }
+                />
+            </FormControl>
+        )}
+        <SwitchField
+            name='IsHidden'
+            label='OptionHideUser'
+            help='OptionHideUserFromLoginHelp'
+            isOn={policy.IsHidden}
+        />
+        <SwitchField
+            name='EnableRemoteControlOfOtherUsers'
+            label='OptionAllowRemoteControlOthers'
+            isOn={policy.EnableRemoteControlOfOtherUsers}
+        />
+        <SwitchField
+            name='EnableCollectionManagement'
+            label='AllowCollectionManagement'
+            isOn={policy.EnableCollectionManagement}
+        />
+        <SwitchField
+            name='EnableSubtitleManagement'
+            label='AllowSubtitleManagement'
+            isOn={policy.EnableSubtitleManagement}
+        />
+        <TextSetting
+            label='LabelRemoteClientBitrateLimit'
+            help='LabelUserRemoteClientBitrateLimitHelp'
+            name='BitrateLimit'
+            type='number'
+            slotProps={{ htmlInput: { min: 0, max: 2147.25, step: 'any' } }}
+            defaultValue={toMegabits(policy.RemoteClientBitrateLimit) || ''}
+        />
+        <TextSetting
+            label='LabelUserMaxActiveSessions'
+            help='OptionMaxActiveSessionsHelp'
+            name='MaxActiveSessions'
+            type='number'
+            slotProps={{ htmlInput: { min: 0 } }}
+            defaultValue={policy.MaxActiveSessions}
+        />
+        <TextSetting
+            label='LabelUserLoginAttemptsBeforeLockout'
+            help='OptionLoginAttemptsBeforeLockoutHelp'
+            name='LoginAttemptsBeforeLockout'
+            type='number'
+            slotProps={{ htmlInput: { min: -1 } }}
+            defaultValue={policy.LoginAttemptsBeforeLockout}
+        />
+        <TextSetting
+            label='LabelAllowContentWithTags'
+            help='AllowedTagsHelp'
+            name='AllowedTags'
+            multiline
+            minRows={2}
+            defaultValue={policy.AllowedTags?.join('\n')}
+        />
+        <TextSetting
+            label='LabelBlockContentWithTags'
+            help='BlockedTagsHelp'
+            name='BlockedTags'
+            multiline
+            minRows={2}
+            defaultValue={policy.BlockedTags?.join('\n')}
+        />
+        <FormControl>
+            <FormLabel>
+                {globalize.translate('HeaderBlockItemsWithNoRating')}
+            </FormLabel>
+            <Ticks
+                name='BlockUnratedItems'
+                label={globalize.translate('HeaderBlockItemsWithNoRating')}
+                choices={UNRATED.map(([id, name]) => ({
+                    id,
+                    name: globalize.translate(name)
+                }))}
+                isTicked={(id) =>
+                    !!policy.BlockUnratedItems?.some((item) => item === id)
                 }
-            }
+            />
+        </FormControl>
+        {/* An administrator uses any device, at any time. */}
+        <Stack
+            spacing={3}
+            sx={isAdministrator ? { display: 'none' } : undefined}
+        >
+            <AllOrSome
+                allName='EnableAllDevices'
+                someName='EnabledDevices'
+                label='OptionEnableAccessFromAllDevices'
+                help='DeviceAccessHelp'
+                choices={devices}
+                hasAll={policy.EnableAllDevices}
+                chosen={policy.EnabledDevices}
+            />
+            <Schedules saved={policy.AccessSchedules ?? []} />
+        </Stack>
+    </>
+);
 
-            setDeleteFoldersAccess(itemsArr);
-
-            const chkEnableDeleteAllFolders = page.querySelector(
-                '.chkEnableDeleteAllFolders'
-            ) as HTMLInputElement;
-            chkEnableDeleteAllFolders.checked =
-                user.Policy?.EnableContentDeletion || false;
-            triggerChange(chkEnableDeleteAllFolders);
-        },
-        [channels]
+/** What a user may see and do. */
+const Profile: FC<{ user: UserDto }> = ({ user }) => {
+    const policy = user.Policy ?? {};
+    const libraries = useLibraryMediaFolders();
+    const ratings = useParentalRatings();
+    const devices = useDevices({});
+    const network = useNamedConfiguration<NetworkConfiguration>('network');
+    const liveTv = useNamedConfiguration<LiveTvOptions>('livetv');
+    const [isExpert] = useExpertMode();
+    const [isAdministrator, setIsAdministrator] = useState(
+        !!policy.IsAdministrator
     );
+    const navigation = useNavigation();
+    const actionData = useActionData() as ProfileActionData | undefined;
 
-    useEffect(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('[useredit] Unexpected null page reference');
-            return;
-        }
-
-        if (userDto && isAuthProvidersSuccess && authProviders != null) {
-            loadAuthProviders(page, userDto, authProviders);
-        }
-    }, [authProviders, isAuthProvidersSuccess, userDto, loadAuthProviders]);
-
-    useEffect(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('[useredit] Unexpected null page reference');
-            return;
-        }
-
-        if (
-            userDto &&
-            isPasswordResetProvidersSuccess &&
-            passwordResetProviders != null
-        ) {
-            loadPasswordResetProviders(page, userDto, passwordResetProviders);
-        }
-    }, [
-        passwordResetProviders,
-        isPasswordResetProvidersSuccess,
-        userDto,
-        loadPasswordResetProviders
-    ]);
-
-    useEffect(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('[useredit] Unexpected null page reference');
-            return;
-        }
-
-        if (
-            userDto &&
-            isMediaFoldersSuccess &&
-            isChannelsSuccess &&
-            mediaFolders?.Items != null
-        ) {
-            loadDeleteFolders(page, userDto, mediaFolders.Items);
-        }
-    }, [
-        userDto,
-        mediaFolders,
-        isMediaFoldersSuccess,
-        isChannelsSuccess,
-        channels,
-        loadDeleteFolders
-    ]);
-
-    useEffect(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('[useredit] Unexpected null page reference');
-            return;
-        }
-
-        if (netConfig && isNetConfigSuccess) {
-            (
-                page.querySelector('.fldRemoteAccess') as HTMLDivElement
-            ).classList.toggle('hide', !netConfig.EnableRemoteAccess);
-        }
-    }, [netConfig, isNetConfigSuccess]);
-
-    const loadUser = useCallback(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('[useredit] Unexpected null page reference');
-            return;
-        }
-
-        const disabledUserBanner = page.querySelector(
-            '.disabledUserBanner'
-        ) as HTMLDivElement;
-        disabledUserBanner.classList.toggle(
-            'hide',
-            !userDto.Policy?.IsDisabled
+    const queries = [libraries, ratings, devices, network, liveTv];
+    if (queries.some(({ isPending }) => isPending)) return <Loading />;
+    // Without one of the lists, saving would forget what was chosen in it.
+    if (!libraries.data || !ratings.data || !devices.data) {
+        return (
+            <Alert severity='error'>
+                {globalize.translate('UsersEditPageError')}
+            </Alert>
         );
+    }
 
-        const txtUserName = page.querySelector(
-            '#txtUserName'
-        ) as HTMLInputElement;
-        txtUserName.disabled = false;
-        txtUserName.removeAttribute('disabled');
-
-        (page.querySelector('#txtUserName') as HTMLInputElement).value =
-            userDto.Name || '';
-        (page.querySelector('.chkIsAdmin') as HTMLInputElement).checked =
-            !!userDto.Policy?.IsAdministrator;
-        (page.querySelector('.chkDisabled') as HTMLInputElement).checked =
-            !!userDto.Policy?.IsDisabled;
-        (page.querySelector('.chkIsHidden') as HTMLInputElement).checked =
-            !!userDto.Policy?.IsHidden;
-        (
-            page.querySelector(
-                '.chkEnableCollectionManagement'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableCollectionManagement;
-        (
-            page.querySelector(
-                '.chkEnableSubtitleManagement'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableSubtitleManagement;
-        (
-            page.querySelector(
-                '.chkRemoteControlSharedDevices'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableSharedDeviceControl;
-        (
-            page.querySelector(
-                '.chkEnableRemoteControlOtherUsers'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableRemoteControlOfOtherUsers;
-        (
-            page.querySelector('.chkEnableDownloading') as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableContentDownloading;
-        (page.querySelector('.chkManageLiveTv') as HTMLInputElement).checked =
-            !!userDto.Policy?.EnableLiveTvManagement;
-        (
-            page.querySelector('.chkEnableLiveTvAccess') as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableLiveTvAccess;
-        (
-            page.querySelector('.chkEnableMediaPlayback') as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableMediaPlayback;
-        (
-            page.querySelector(
-                '.chkEnableAudioPlaybackTranscoding'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableAudioPlaybackTranscoding;
-        (
-            page.querySelector(
-                '.chkEnableVideoPlaybackTranscoding'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnableVideoPlaybackTranscoding;
-        (
-            page.querySelector(
-                '.chkEnableVideoPlaybackRemuxing'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.EnablePlaybackRemuxing;
-        (
-            page.querySelector(
-                '.chkForceRemoteSourceTranscoding'
-            ) as HTMLInputElement
-        ).checked = !!userDto.Policy?.ForceRemoteSourceTranscoding;
-        (page.querySelector('.chkRemoteAccess') as HTMLInputElement).checked =
-            userDto.Policy?.EnableRemoteAccess == null ||
-            userDto.Policy?.EnableRemoteAccess;
-        (
-            page.querySelector(
-                '#txtRemoteClientBitrateLimit'
-            ) as HTMLInputElement
-        ).value =
-            userDto.Policy?.RemoteClientBitrateLimit &&
-            userDto.Policy?.RemoteClientBitrateLimit > 0
-                ? (
-                      userDto.Policy?.RemoteClientBitrateLimit / 1e6
-                  ).toLocaleString(undefined, { maximumFractionDigits: 6 })
-                : '';
-        (
-            page.querySelector(
-                '#txtLoginAttemptsBeforeLockout'
-            ) as HTMLInputElement
-        ).value = String(userDto.Policy?.LoginAttemptsBeforeLockout) || '-1';
-        (
-            page.querySelector('#txtMaxActiveSessions') as HTMLInputElement
-        ).value = String(userDto.Policy?.MaxActiveSessions) || '0';
-        loading.hide();
-    }, [userDto]);
-
-    useEffect(() => {
-        loadUser();
-    }, [loadUser]);
-
-    useEffect(() => {
-        const page = element.current;
-
-        if (!page) {
-            console.error('[useredit] Unexpected null page reference');
-            return;
-        }
-
-        const saveUser = (user: UserDto) => {
-            if (!user.Id || !user.Policy) {
-                throw new Error('Unexpected null user id or policy');
-            }
-
-            const isAdministrator = (
-                page.querySelector('.chkIsAdmin') as HTMLInputElement
-            ).checked;
-            const becomesAdministrator =
-                isAdministrator && !user.Policy.IsAdministrator;
-            const onError = () => {
-                loading.hide();
-                toast(globalize.translate('ErrorDefault'));
-            };
-            const onPolicyError = (error: unknown) => {
-                loading.hide();
-                toast(
-                    globalize.translate(
-                        becomesAdministrator && getHttpStatus(error) === 400
-                            ? 'AdministratorNeedsPassword'
-                            : 'ErrorDefault'
-                    )
-                );
-            };
-
-            user.Name = (
-                page.querySelector('#txtUserName') as HTMLInputElement
-            ).value.trim();
-            user.Policy.IsAdministrator = isAdministrator;
-            user.Policy.IsHidden = (
-                page.querySelector('.chkIsHidden') as HTMLInputElement
-            ).checked;
-            user.Policy.IsDisabled = (
-                page.querySelector('.chkDisabled') as HTMLInputElement
-            ).checked;
-            user.Policy.EnableRemoteControlOfOtherUsers = (
-                page.querySelector(
-                    '.chkEnableRemoteControlOtherUsers'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableLiveTvManagement = (
-                page.querySelector('.chkManageLiveTv') as HTMLInputElement
-            ).checked;
-            user.Policy.EnableLiveTvAccess = (
-                page.querySelector('.chkEnableLiveTvAccess') as HTMLInputElement
-            ).checked;
-            user.Policy.EnableSharedDeviceControl = (
-                page.querySelector(
-                    '.chkRemoteControlSharedDevices'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableMediaPlayback = (
-                page.querySelector(
-                    '.chkEnableMediaPlayback'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableAudioPlaybackTranscoding = (
-                page.querySelector(
-                    '.chkEnableAudioPlaybackTranscoding'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableVideoPlaybackTranscoding = (
-                page.querySelector(
-                    '.chkEnableVideoPlaybackTranscoding'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnablePlaybackRemuxing = (
-                page.querySelector(
-                    '.chkEnableVideoPlaybackRemuxing'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableCollectionManagement = (
-                page.querySelector(
-                    '.chkEnableCollectionManagement'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableSubtitleManagement = (
-                page.querySelector(
-                    '.chkEnableSubtitleManagement'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.ForceRemoteSourceTranscoding = (
-                page.querySelector(
-                    '.chkForceRemoteSourceTranscoding'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableContentDownloading = (
-                page.querySelector('.chkEnableDownloading') as HTMLInputElement
-            ).checked;
-            user.Policy.EnableRemoteAccess = (
-                page.querySelector('.chkRemoteAccess') as HTMLInputElement
-            ).checked;
-            user.Policy.RemoteClientBitrateLimit = Math.floor(
-                1e6 *
-                    parseFloat(
-                        (
-                            page.querySelector(
-                                '#txtRemoteClientBitrateLimit'
-                            ) as HTMLInputElement
-                        ).value || '0'
-                    )
-            );
-            user.Policy.LoginAttemptsBeforeLockout = parseInt(
-                (
-                    page.querySelector(
-                        '#txtLoginAttemptsBeforeLockout'
-                    ) as HTMLInputElement
-                ).value || '0',
-                10
-            );
-            user.Policy.MaxActiveSessions = parseInt(
-                (
-                    page.querySelector(
-                        '#txtMaxActiveSessions'
-                    ) as HTMLInputElement
-                ).value || '0',
-                10
-            );
-            user.Policy.AuthenticationProviderId = (
-                page.querySelector('#selectLoginProvider') as HTMLSelectElement
-            ).value;
-            user.Policy.PasswordResetProviderId = (
-                page.querySelector(
-                    '#selectPasswordResetProvider'
-                ) as HTMLSelectElement
-            ).value;
-            user.Policy.EnableContentDeletion = (
-                page.querySelector(
-                    '.chkEnableDeleteAllFolders'
-                ) as HTMLInputElement
-            ).checked;
-            user.Policy.EnableContentDeletionFromFolders = user.Policy
-                .EnableContentDeletion
-                ? []
-                : getCheckedElementDataIds(page.querySelectorAll('.chkFolder'));
-
-            updateUser.mutate(
-                { userId: user.Id, userDto: user },
-                {
-                    onSuccess: () => {
-                        if (user.Id) {
-                            updateUserPolicy.mutate(
-                                {
-                                    userId: user.Id,
-                                    userPolicy: user.Policy || {
-                                        PasswordResetProviderId: '',
-                                        AuthenticationProviderId: ''
-                                    }
-                                },
-                                {
-                                    onSuccess: () => {
-                                        loading.hide();
-                                        navigate('/dashboard/users', {
-                                            state: { openSavedToast: true }
-                                        });
-                                    },
-                                    onError: onPolicyError
-                                }
-                            );
-                        }
-                    },
-                    onError
-                }
-            );
-        };
-
-        const onSubmit = (e: Event) => {
-            loading.show();
-            if (userDto) {
-                saveUser(userDto);
-            }
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        };
-
-        const onBtnCancelClick = () => {
-            window.history.back();
-        };
-
-        (
-            page.querySelector('.chkEnableDeleteAllFolders') as HTMLInputElement
-        ).addEventListener('change', function (this: HTMLInputElement) {
-            (
-                page.querySelector('.deleteAccess') as HTMLDivElement
-            ).classList.toggle('hide', this.checked);
-        });
-
-        (
-            page.querySelector('.editUserProfileForm') as HTMLFormElement
-        ).addEventListener('submit', onSubmit);
-        (
-            page.querySelector('#btnCancel') as HTMLButtonElement
-        ).addEventListener('click', onBtnCancelClick);
-
-        return () => {
-            (
-                page.querySelector('.editUserProfileForm') as HTMLFormElement
-            ).removeEventListener('submit', onSubmit);
-            (
-                page.querySelector('#btnCancel') as HTMLButtonElement
-            ).removeEventListener('click', onBtnCancelClick);
-        };
-    }, [updateUser, userDto, updateUserPolicy, navigate]);
-
-    const optionLoginProvider = authProviders?.map((provider) => {
-        const selected =
-            provider.Id === authenticationProviderId || authProviders.length < 2
-                ? ' selected'
-                : '';
-        return `<option value="${provider.Id}"${selected}>${escapeHTML(provider.Name)}</option>`;
-    });
-
-    const optionPasswordResetProvider = passwordResetProviders?.map(
-        (provider) => {
-            const selected =
-                provider.Id === passwordResetProviderId ||
-                passwordResetProviders.length < 2
-                    ? ' selected'
-                    : '';
-            return `<option value="${provider.Id}"${selected}>${escapeHTML(provider.Name)}</option>`;
-        }
-    );
+    const libraryChoices = (libraries.data.Items ?? []).map(({ Id, Name }) => ({
+        id: Id ?? '',
+        name: Name ?? ''
+    }));
+    const { ages, current } = listAges(ratings.data, policy);
 
     return (
-        <div ref={element}>
-            <div
-                className='lnkEditUserPreferencesContainer'
-                style={{ paddingBottom: '1em' }}
-            >
-                <LinkButton
-                    className='lnkEditUserPreferences button-link'
-                    href={
-                        userDto?.Id
-                            ? `mypreferencesmenu?userId=${userDto.Id}`
-                            : undefined
-                    }
+        <Form method='POST'>
+            <Stack spacing={3}>
+                {navigation.state !== 'submitting' && actionData && (
+                    <Alert severity={actionData.isSaved ? 'success' : 'error'}>
+                        {globalize.translate(actionData.message)}
+                    </Alert>
+                )}
+                {policy.IsDisabled && (
+                    <Alert severity='warning'>
+                        {globalize.translate(
+                            'HeaderThisUserIsCurrentlyDisabled'
+                        )}
+                    </Alert>
+                )}
+                <Link
+                    component={RouterLink}
+                    to={`/mypreferencesmenu?userId=${user.Id}`}
                 >
                     {globalize.translate('ButtonEditOtherUserPreferences')}
-                </LinkButton>
-            </div>
-            <form className='editUserProfileForm'>
-                <div className='disabledUserBanner hide'>
-                    <div className='btn btnDarkAccent btnStatic'>
-                        <div>
-                            {globalize.translate(
-                                'HeaderThisUserIsCurrentlyDisabled'
-                            )}
-                        </div>
-                        <div style={{ marginTop: 5 }}>
-                            {globalize.translate('MessageReenableUser')}
-                        </div>
-                    </div>
-                </div>
-                <div id='fldUserName' className='inputContainer'>
-                    <Input
-                        type='text'
-                        id='txtUserName'
-                        label={globalize.translate('LabelName')}
-                        required
-                    />
-                </div>
-                <div className='selectContainer fldSelectLoginProvider hide'>
-                    <SelectElement
-                        id='selectLoginProvider'
-                        label='LabelAuthProvider'
-                    >
-                        {optionLoginProvider}
-                    </SelectElement>
+                </Link>
 
-                    <div className='fieldDescription'>
-                        {globalize.translate('AuthProviderHelp')}
-                    </div>
-                </div>
-                <div className='selectContainer fldSelectPasswordResetProvider hide'>
-                    <SelectElement
-                        id='selectPasswordResetProvider'
-                        label='LabelPasswordResetProvider'
-                    >
-                        {optionPasswordResetProvider}
-                    </SelectElement>
-                    <div className='fieldDescription'>
-                        {globalize.translate('PasswordResetProviderHelp')}
-                    </div>
-                </div>
-                <div className='checkboxContainer checkboxContainer-withDescription fldRemoteAccess hide'>
-                    <CheckBoxElement
-                        className='chkRemoteAccess'
-                        title='AllowRemoteAccess'
-                    />
-                    <div className='fieldDescription checkboxFieldDescription'>
-                        {globalize.translate('AllowRemoteAccessHelp')}
-                    </div>
-                </div>
-                <CheckBoxElement
-                    labelClassName='checkboxContainer'
-                    className='chkIsAdmin'
-                    title='OptionAllowUserToManageServer'
+                <TextField
+                    required
+                    name='Name'
+                    label={globalize.translate('LabelName')}
+                    defaultValue={user.Name}
                 />
-                <CheckBoxElement
-                    labelClassName='checkboxContainer'
-                    className='chkEnableCollectionManagement'
-                    title='AllowCollectionManagement'
+                <SwitchField
+                    name='IsAdministrator'
+                    label='OptionAllowUserToManageServer'
+                    isOn={policy.IsAdministrator}
+                    onChange={setIsAdministrator}
                 />
-                <CheckBoxElement
-                    labelClassName='checkboxContainer'
-                    className='chkEnableSubtitleManagement'
-                    title='AllowSubtitleManagement'
+                <AllOrSome
+                    allName='EnableAllFolders'
+                    someName='EnabledFolders'
+                    label='AllLibraries'
+                    help='UserLibrariesHelp'
+                    choices={libraryChoices}
+                    hasAll={policy.EnableAllFolders}
+                    chosen={policy.EnabledFolders}
                 />
-                <div id='featureAccessFields' className='verticalSection'>
-                    <h2 className='paperListLabel'>
-                        {globalize.translate('HeaderFeatureAccess')}
-                    </h2>
-                    <div
-                        className='checkboxList paperList'
-                        style={{ padding: '.5em 1em' }}
-                    >
-                        <CheckBoxElement
-                            className='chkEnableLiveTvAccess'
-                            title='OptionAllowBrowsingLiveTv'
-                        />
-                        <CheckBoxElement
-                            className='chkManageLiveTv'
-                            title='OptionAllowManageLiveTv'
-                        />
-                    </div>
-                </div>
-                <div className='verticalSection'>
-                    <h2 className='paperListLabel'>
-                        {globalize.translate('HeaderPlayback')}
-                    </h2>
-                    <div
-                        className='checkboxList paperList'
-                        style={{ padding: '.5em 1em' }}
-                    >
-                        <CheckBoxElement
-                            className='chkEnableMediaPlayback'
-                            title='OptionAllowMediaPlayback'
-                        />
-                        <CheckBoxElement
-                            className='chkEnableAudioPlaybackTranscoding'
-                            title='OptionAllowAudioPlaybackTranscoding'
-                        />
-                        <CheckBoxElement
-                            className='chkEnableVideoPlaybackTranscoding'
-                            title='OptionAllowVideoPlaybackTranscoding'
-                        />
-                        <CheckBoxElement
-                            className='chkEnableVideoPlaybackRemuxing'
-                            title='OptionAllowVideoPlaybackRemuxing'
-                        />
-                        <CheckBoxElement
-                            className='chkForceRemoteSourceTranscoding'
-                            title='OptionForceRemoteSourceTranscoding'
-                        />
-                    </div>
-                    <div className='fieldDescription'>
-                        {globalize.translate(
-                            'OptionAllowMediaPlaybackTranscodingHelp'
-                        )}
-                    </div>
-                </div>
-                <br />
-                <div className='verticalSection'>
-                    <div className='inputContainer'>
-                        <Input
-                            type='number'
-                            id='txtRemoteClientBitrateLimit'
-                            label={globalize.translate(
-                                'LabelRemoteClientBitrateLimit'
-                            )}
-                            inputMode='decimal'
-                            pattern='[0-9]*(.[0-9]+)?'
-                            min='0'
-                            step='.25'
-                        />
-                        <div className='fieldDescription'>
-                            {globalize.translate(
-                                'LabelRemoteClientBitrateLimitHelp'
-                            )}
-                        </div>
-                        <div className='fieldDescription'>
-                            {globalize.translate(
-                                'LabelUserRemoteClientBitrateLimitHelp'
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <div className='verticalSection'>
-                    <h2
-                        className='checkboxListLabel'
-                        style={{ marginBottom: '1em' }}
-                    >
-                        {globalize.translate('HeaderAllowMediaDeletionFrom')}
-                    </h2>
-                    <div className='checkboxList paperList checkboxList-paperList'>
-                        <CheckBoxElement
-                            labelClassName='checkboxContainer'
-                            className='chkEnableDeleteAllFolders'
-                            title='AllLibraries'
-                        />
-                        <div className='deleteAccess'>
-                            {deleteFoldersAccess.map((Item) => (
-                                <CheckBoxElement
-                                    key={Item.Id}
-                                    className='chkFolder'
-                                    itemId={Item.Id}
-                                    itemName={Item.Name}
-                                    itemCheckedAttribute={Item.checkedAttribute}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                </div>
-                <div className='verticalSection'>
-                    <h2 className='checkboxListLabel'>
-                        {globalize.translate('HeaderRemoteControl')}
-                    </h2>
-                    <div
-                        className='checkboxList paperList'
-                        style={{ padding: '.5em 1em' }}
-                    >
-                        <CheckBoxElement
-                            className='chkEnableRemoteControlOtherUsers'
-                            title='OptionAllowRemoteControlOthers'
-                        />
-                        <CheckBoxElement
-                            className='chkRemoteControlSharedDevices'
-                            title='OptionAllowRemoteSharedDevices'
-                        />
-                    </div>
-                    <div className='fieldDescription'>
-                        {globalize.translate(
-                            'OptionAllowRemoteSharedDevicesHelp'
-                        )}
-                    </div>
-                </div>
-                <h2 className='checkboxListLabel'>
-                    {globalize.translate('Other')}
-                </h2>
-                <div className='checkboxContainer checkboxContainer-withDescription'>
-                    <CheckBoxElement
-                        className='chkEnableDownloading'
-                        title='OptionAllowContentDownload'
-                    />
-                    <div className='fieldDescription checkboxFieldDescription'>
-                        {globalize.translate('OptionAllowContentDownloadHelp')}
-                    </div>
-                </div>
-                <div
-                    className='checkboxContainer checkboxContainer-withDescription'
-                    id='fldIsEnabled'
+                <TextField
+                    select
+                    name='MaxAge'
+                    label={globalize.translate('LabelMaxParentalRating')}
+                    helperText={globalize.translate('MaxParentalRatingHelp')}
+                    defaultValue={current}
+                    slotProps={{
+                        select: { displayEmpty: true },
+                        inputLabel: { shrink: true }
+                    }}
                 >
-                    <CheckBoxElement
-                        className='chkDisabled'
-                        title='OptionDisableUser'
-                    />
-                    <div className='fieldDescription checkboxFieldDescription'>
-                        {globalize.translate('OptionDisableUserHelp')}
-                    </div>
-                </div>
-                <div
-                    className='checkboxContainer checkboxContainer-withDescription'
-                    id='fldIsHidden'
+                    <MenuItem value=''>
+                        {globalize.translate('NoLimit')}
+                    </MenuItem>
+                    {ages.map(({ value, label }) => (
+                        <MenuItem key={value} value={value}>
+                            {label}
+                        </MenuItem>
+                    ))}
+                </TextField>
+                <SwitchField
+                    name='EnableContentDeletion'
+                    label='UserMayDelete'
+                    help='UserMayDeleteHelp'
+                    isOn={policy.EnableContentDeletion}
+                />
+                <SwitchField
+                    name='EnableContentDownloading'
+                    label='OptionAllowContentDownload'
+                    help='OptionAllowContentDownloadHelp'
+                    isOn={policy.EnableContentDownloading}
+                />
+
+                {/* Hidden, all that follows still gives its value back to the server. */}
+                <Stack
+                    sx={
+                        network.data?.EnableRemoteAccess
+                            ? undefined
+                            : { display: 'none' }
+                    }
                 >
-                    <CheckBoxElement
-                        className='chkIsHidden'
-                        title='OptionHideUser'
+                    <SwitchField
+                        name='EnableRemoteAccess'
+                        label='AllowRemoteAccess'
+                        help='AllowRemoteAccessHelp'
+                        isOn={policy.EnableRemoteAccess}
                     />
-                    <div className='fieldDescription checkboxFieldDescription'>
-                        {globalize.translate('OptionHideUserFromLoginHelp')}
-                    </div>
-                </div>
-                <br />
-                <div className='verticalSection'>
-                    <div
-                        className='inputContainer'
-                        id='fldLoginAttemptsBeforeLockout'
-                    >
-                        <Input
-                            type='number'
-                            id='txtLoginAttemptsBeforeLockout'
-                            label={globalize.translate(
-                                'LabelUserLoginAttemptsBeforeLockout'
-                            )}
-                            min={-1}
-                            step={1}
-                        />
-                        <div className='fieldDescription'>
-                            {globalize.translate(
-                                'OptionLoginAttemptsBeforeLockout'
-                            )}
-                        </div>
-                        <div className='fieldDescription'>
-                            {globalize.translate(
-                                'OptionLoginAttemptsBeforeLockoutHelp'
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <br />
-                <div className='verticalSection'>
-                    <div className='inputContainer' id='fldMaxActiveSessions'>
-                        <Input
-                            type='number'
-                            id='txtMaxActiveSessions'
-                            label={globalize.translate(
-                                'LabelUserMaxActiveSessions'
-                            )}
-                            min={0}
-                            step={1}
-                        />
-                        <div className='fieldDescription'>
-                            {globalize.translate('OptionMaxActiveSessions')}
-                        </div>
-                        <div className='fieldDescription'>
-                            {globalize.translate('OptionMaxActiveSessionsHelp')}
-                        </div>
-                    </div>
-                </div>
-                <br />
-                <div>
-                    <Button
-                        type='submit'
-                        className='raised button-submit block'
-                        title={globalize.translate('Save')}
+                </Stack>
+                <Stack
+                    spacing={3}
+                    sx={
+                        liveTv.data?.TunerHosts?.length
+                            ? undefined
+                            : { display: 'none' }
+                    }
+                >
+                    <SwitchField
+                        name='EnableLiveTvAccess'
+                        label='OptionAllowBrowsingLiveTv'
+                        isOn={policy.EnableLiveTvAccess}
                     />
-                    <Button
-                        type='button'
-                        id='btnCancel'
-                        className='raised button-cancel block'
-                        title={globalize.translate('ButtonCancel')}
+                    <SwitchField
+                        name='EnableLiveTvManagement'
+                        label='OptionAllowManageLiveTv'
+                        isOn={policy.EnableLiveTvManagement}
                     />
-                </div>
-            </form>
-        </div>
+                </Stack>
+                <Stack
+                    spacing={3}
+                    sx={isExpert ? undefined : { display: 'none' }}
+                >
+                    <ExpertFields
+                        policy={policy}
+                        isAdministrator={isAdministrator}
+                        libraries={libraryChoices}
+                        devices={(devices.data.Items ?? []).map(
+                            ({ Id, Name, CustomName, AppName }) => ({
+                                id: Id ?? '',
+                                name: [CustomName || Name, AppName]
+                                    .filter(Boolean)
+                                    .join(' - ')
+                            })
+                        )}
+                    />
+                </Stack>
+
+                {/* The server refuses to disable an administrator. */}
+                {!isAdministrator && (
+                    <SwitchField
+                        name='IsDisabled'
+                        label='OptionDisableUser'
+                        help='OptionDisableUserHelp'
+                        isOn={policy.IsDisabled}
+                    />
+                )}
+
+                <Button type='submit' size='large'>
+                    {globalize.translate('Save')}
+                </Button>
+            </Stack>
+        </Form>
     );
 };
 

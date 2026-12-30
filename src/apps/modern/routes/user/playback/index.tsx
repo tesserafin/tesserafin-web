@@ -81,17 +81,12 @@ const stillWatchingChoices = (): Choice[] =>
 interface FieldsProps {
     values: PlaybackSettingsValues;
     change: Change;
-    hasVideoQuality: boolean;
-    hasMusicQuality: boolean;
+    /** The qualities are those of this browser, so of the person who is signed in. */
+    hasQualities: boolean;
 }
 
 /** What few people need: the page is complete without it. */
-const ExpertFields: FC<FieldsProps> = ({
-    values,
-    change,
-    hasVideoQuality,
-    hasMusicQuality
-}) => (
+const ExpertFields: FC<FieldsProps> = ({ values, change, hasQualities }) => (
     <>
         <PreferenceSection title={globalize.translate('AudioAndSubtitles')}>
             <ChoiceField
@@ -145,34 +140,30 @@ const ExpertFields: FC<FieldsProps> = ({
             />
         </PreferenceSection>
 
-        {(hasVideoQuality || hasMusicQuality) && (
+        {hasQualities && (
             <PreferenceSection title={globalize.translate('Quality')}>
-                {hasVideoQuality && (
-                    <ChoiceField
-                        label={globalize.translate('LabelHomeNetworkQuality')}
-                        choices={qualities(
-                            getVideoQualityOptions({}),
-                            values.videoQualityAtHome
-                        )}
-                        value={values.videoQualityAtHome}
-                        onChange={(videoQualityAtHome) =>
-                            change({ videoQualityAtHome })
-                        }
-                    />
-                )}
-                {hasMusicQuality && (
-                    <ChoiceField
-                        label={globalize.translate('MusicQualityAway')}
-                        choices={qualities(
-                            getAudioQualityOptions({}),
-                            values.musicQualityAway
-                        )}
-                        value={values.musicQualityAway}
-                        onChange={(musicQualityAway) =>
-                            change({ musicQualityAway })
-                        }
-                    />
-                )}
+                <ChoiceField
+                    label={globalize.translate('LabelHomeNetworkQuality')}
+                    choices={qualities(
+                        getVideoQualityOptions({}),
+                        values.videoQualityAtHome
+                    )}
+                    value={values.videoQualityAtHome}
+                    onChange={(videoQualityAtHome) =>
+                        change({ videoQualityAtHome })
+                    }
+                />
+                <ChoiceField
+                    label={globalize.translate('MusicQualityAway')}
+                    choices={qualities(
+                        getAudioQualityOptions({}),
+                        values.musicQualityAway
+                    )}
+                    value={values.musicQualityAway}
+                    onChange={(musicQualityAway) =>
+                        change({ musicQualityAway })
+                    }
+                />
             </PreferenceSection>
         )}
 
@@ -243,7 +234,7 @@ const ExpertFields: FC<FieldsProps> = ({
 const UserPlaybackPreferences: FC = () => {
     const [searchParams] = useSearchParams();
     const { user: self } = useApi();
-    const { hasFailed, isSelf, policy, save, saved } = usePlaybackSettings(
+    const { hasFailed, isSelf, save, saved } = usePlaybackSettings(
         searchParams.get('userId') ?? self?.Id
     );
     const { data: cultures, isPending } = useCultures();
@@ -275,8 +266,6 @@ const UserPlaybackPreferences: FC = () => {
             toast(globalize.translate('ErrorDefault'));
         }
     };
-    const hasVideoQuality =
-        isSelf && Boolean(policy?.EnableVideoPlaybackTranscoding);
 
     return (
         <Page
@@ -319,7 +308,7 @@ const UserPlaybackPreferences: FC = () => {
                                 change({ audioLanguage })
                             }
                         />
-                        {hasVideoQuality && (
+                        {isSelf && (
                             <ChoiceField
                                 label={globalize.translate('VideoQualityAway')}
                                 help={globalize.translate(
@@ -350,11 +339,7 @@ const UserPlaybackPreferences: FC = () => {
                         <ExpertFields
                             values={values}
                             change={change}
-                            hasVideoQuality={hasVideoQuality}
-                            hasMusicQuality={
-                                isSelf &&
-                                Boolean(policy?.EnableAudioPlaybackTranscoding)
-                            }
+                            hasQualities={isSelf}
                         />
                     )}
 

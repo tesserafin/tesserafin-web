@@ -264,7 +264,7 @@ export function canEditLyrics(user, item) {
     return user.Policy.IsAdministrator;
 }
 
-export function canShare(item, user) {
+export function canShare(item) {
     if (item.Type === 'Program') {
         return false;
     }
@@ -283,9 +283,7 @@ export function canShare(item, user) {
     if (isLocalItem(item)) {
         return false;
     }
-    return (
-        user.Policy.EnablePublicSharing && appHost.supports(AppFeature.Sharing)
-    );
+    return appHost.supports(AppFeature.Sharing);
 }
 
 export function enableDateAddedDisplay(item) {
@@ -332,48 +330,6 @@ export function canRate(item) {
         item.Type !== 'Channel' &&
         item.UserData
     );
-}
-
-export function canConvert(item, user) {
-    if (!user.Policy.EnableMediaConversion) {
-        return false;
-    }
-
-    if (isLocalItem(item)) {
-        return false;
-    }
-
-    const mediaType = item.MediaType;
-    if (
-        mediaType === 'Book' ||
-        mediaType === 'Photo' ||
-        mediaType === 'Audio'
-    ) {
-        return false;
-    }
-
-    const collectionType = item.CollectionType;
-    if (collectionType === CollectionType.Livetv) {
-        return false;
-    }
-
-    const type = item.Type;
-    if (
-        type === 'Channel' ||
-        type === 'Person' ||
-        type === 'Year' ||
-        type === 'Program' ||
-        type === 'Timer' ||
-        type === 'SeriesTimer'
-    ) {
-        return false;
-    }
-
-    if (item.LocationType === 'Virtual' && !item.IsFolder) {
-        return false;
-    }
-
-    return !item.IsPlaceHolder;
 }
 
 export function canRefreshMetadata(item, user) {
@@ -443,7 +399,6 @@ export default {
     enableDateAddedDisplay: enableDateAddedDisplay,
     canMarkPlayed: canMarkPlayed,
     canRate: canRate,
-    canConvert: canConvert,
     canRefreshMetadata: canRefreshMetadata,
     supportsMediaSourceSelection: supportsMediaSourceSelection,
     sortTracks: sortTracks

@@ -134,7 +134,6 @@ export function usePlaybackSettings(userId?: string) {
     return {
         hasFailed,
         isSelf,
-        policy: loaded?.user.Policy,
         save,
         saved: loaded?.values
     };

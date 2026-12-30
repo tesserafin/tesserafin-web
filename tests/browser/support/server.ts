@@ -49,8 +49,6 @@ const userDto = ({ id, name, policy, configuration }: User) => ({
     Policy: {
         IsAdministrator: false,
         EnableContentDownloading: true,
-        EnableMediaPlayback: true,
-        EnableVideoPlaybackTranscoding: true,
         ...policy
     },
     Configuration: configuration ?? {}

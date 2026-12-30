@@ -7,21 +7,21 @@
     "webAppVersion": "0.3.0",
     "versionSkewNote": null,
     "openapi": "3.0.4",
-    "pathCount": 272,
-    "schemaCount": 370,
+    "pathCount": 270,
+    "schemaCount": 369,
     "source": "~/Repos/tesserafin-themes-wt/openapi/openapi.json",
     "sourceRepository": "tesserafin/tesserafin",
-    "sourceCommit": "6158acd36d3077b33863f44de7d71db2c07adf3c",
-    "sourceRef": "6158acd36d3077b33863f44de7d71db2c07adf3c",
-    "canonicalSpecSha256": "04a4423427a3f9c6e98a5e8b864364f4511d10b2e6a3999ddf43c1536357cebb",
-    "specSha256": "ca5612b89c92485f79296f4f88fc5dbd0878260e3f62f49f8194cd8671f84ef0",
+    "sourceCommit": "bdd9f623ef4b08d579b0086797f3ff422078d130",
+    "sourceRef": "bdd9f623ef4b08d579b0086797f3ff422078d130",
+    "canonicalSpecSha256": "2cf6a2a2fb937c41f2de945699757c4c73763636cb56b4f397e750a68de89cd6",
+    "specSha256": "a6785e2e19c9482c0ff8b6d25170db1834ad7cac87c53980ec39b9874c19f6e3",
     "transformVersion": 1,
     "generator": {
         "name": "typescript-axios",
         "cliVersion": "2.45.0",
         "generatorVersion": "7.11.0"
     },
-    "generatedManifestSha256": "9958b032b0e270dc0144368a1184b38ba07ceb40ad8f0162d9572cb66da58ed9",
-    "generatedFileCount": 433,
-    "generatedAt": "2026-12-30T14:23:08.630Z"
+    "generatedManifestSha256": "d229262142f0ae5980491b67599cad9d0a42b4fc720f16da3fed47153c15923e",
+    "generatedFileCount": 432,
+    "generatedAt": "2026-12-30T14:55:40.866Z"
 }

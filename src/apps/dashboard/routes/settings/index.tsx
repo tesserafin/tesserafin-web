@@ -1,13 +1,9 @@
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormHelperText from '@mui/material/FormHelperText';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import React, { type FC, useState } from 'react';
@@ -18,6 +14,7 @@ import {
     useNavigation
 } from 'react-router-dom';
 
+import { SwitchField } from 'apps/dashboard/components/SwitchField';
 import { useLocalizationOptions } from 'apps/dashboard/features/settings/api/useLocalizationOptions';
 import { QUERY_KEY as SERVER_UPDATE_QUERY_KEY } from 'apps/dashboard/features/system/api/useServerUpdate';
 import DirectoryBrowser from 'components/directorybrowser/directorybrowser';
@@ -132,21 +129,6 @@ const FolderField: FC<FolderFieldProps> = ({
         />
     );
 };
-
-const SwitchField: FC<{
-    name: string;
-    label: string;
-    help: string;
-    isOn?: boolean;
-}> = ({ name, label, help, isOn }) => (
-    <FormControl>
-        <FormControlLabel
-            label={globalize.translate(label)}
-            control={<Switch name={name} defaultChecked={isOn} />}
-        />
-        <FormHelperText>{globalize.translate(help)}</FormHelperText>
-    </FormControl>
-);
 
 export const Component = () => {
     const config = useConfiguration();

@@ -43,10 +43,7 @@ function getSubtitleAppearanceObject(context) {
 
 function loadForm(context, user, userSettings, appearanceSettings, apiClient) {
     apiClient.getCultures().then(function (allCultures) {
-        if (
-            appHost.supports(AppFeature.SubtitleBurnIn) &&
-            user.Policy.EnableVideoPlaybackTranscoding
-        ) {
+        if (appHost.supports(AppFeature.SubtitleBurnIn)) {
             context.querySelector('.fldBurnIn').classList.remove('hide');
         }
 

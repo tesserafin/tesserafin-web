@@ -15,7 +15,6 @@
     "AllEpisodes": "બધા એપિસોડ",
     "AllLibraries": "બધા સંગ્રહો",
     "AllowCollectionManagement": "આ વપરાશકર્તા ને સંગ્રહો નો સંચાલન કરવા ની અનુમતિ આપો",
-    "AllowContentWithTagsHelp": "ફક્ત તે મીડિયા બતાવો કે જેમાં ઓછામાં ઓછો એક ઉલ્લેખિત ટૅગ્સ માં થી એક હોય.",
     "AllowSubtitleManagement": "આ વપરાશકર્તા ને ઉપશીર્ષકો નો સંપાદન કરવાની અનુમતિ આપો",
     "Alternate": "અન્ય",
     "AllLanguages": "બધી ભાષાઓ",
@@ -48,7 +47,6 @@
     "Artist": "કલાકાર",
     "Audio": "ઑડિયો",
     "Authorize": "અધિકૃત કરો",
-    "AuthProviderHelp": "આ વપરાશકર્તાના પાસવર્ડને પ્રમાણિત કરવા માટે ઉપયોગમાં લેવાતા પ્રમાણીકરણ પ્રદાતાને પસંદ કરો.",
     "BurnSubtitlesHelp": "સર્વર સબટાઈટલમાં બર્ન થવું જોઈએ કે નહીં તે નક્કી કરો. આને ટાળવાથી કામગીરીમાં ઘણો સુધારો થશે. છબી આધારિત ફોર્મેટ (VobSub, PGS, SUB, IDX, વગેરે) અને ચોક્કસ ASS અથવા SSA સબટાઈટલ બર્ન કરવા માટે ઓટો પસંદ કરો.",
     "AutoSubtitleStylingHelp": "આ મોડ આપમેળે તમારા ઉપકરણના પ્રકાર પર આધારિત મૂળ અને કસ્ટમ સબટાઈટલ સ્ટાઇલ મિકેનિઝમ્સ વચ્ચે સ્વિચ કરશે.",
     "ButtonFullscreen": "પૂર્ણસ્ક્રીન",
@@ -71,7 +69,6 @@
     "Anime": "એનીમે",
     "Arranger": "ગોઠવનાર",
     "BirthPlaceValue": "જન્મ સ્થળ: {0}",
-    "BlockContentWithTagsHelp": "ઓછામાં ઓછા એક ઉલ્લેખિત ટૅગ સાથે મીડિયા છુપાવો.",
     "Box": "બોક્સ",
     "BoxRear": "બોક્સ (પાછળનું)",
     "BoxSet": "બોક્સ સમૂહ",
@@ -88,7 +85,6 @@
     "ButtonForgotPassword": "પાસવર્ડ ભૂલી ગયા",
     "ButtonInfo": "માહિતી",
     "ButtonAddImage": "છબી ઉમેરો",
-    "ButtonLibraryAccess": "લાઇબ્રેરી એક્સેસ",
     "ButtonManualLogin": "મેન્યુઅલ લોગિન",
     "BackupsPageLoadError": "બેકઅપ પેજ લોડ કરવામાં નિષ્ફળ થયાં"
 }

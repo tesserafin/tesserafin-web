@@ -68,9 +68,6 @@ import type { MetadataField } from './metadata-field';
 import type { NameGuidPair } from './name-guid-pair';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { PlayAccess } from './play-access';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ProgramAudio } from './program-audio';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -757,12 +754,6 @@ export interface BaseItemDto {
      * @memberof BaseItemDto
      */
     'People'?: Array<BaseItemPerson> | null;
-    /**
-     * Gets or sets the play access.
-     * @type {PlayAccess}
-     * @memberof BaseItemDto
-     */
-    'PlayAccess'?: PlayAccess | null;
     /**
      * Gets or sets the playlist item identifier.
      * @type {string}

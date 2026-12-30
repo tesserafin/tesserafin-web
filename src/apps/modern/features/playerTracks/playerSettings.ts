@@ -3,15 +3,12 @@
  * speed, streaming quality, repeat mode, and the two overlays it opens.
  *
  * Same contract as the tracks in `playerTracks`: the menu reads a snapshot taken for one playback,
- * and every command names that playback and is dropped when it is no longer the player's. Reading
- * the snapshot waits on the server for the user's transcoding permission; the playback is checked
- * again once that answer is in, so a slow answer cannot open a menu for A over film B.
+ * and every command names that playback and is dropped when it is no longer the player's.
  */
 import { RepeatMode } from 'lib/tesserafin-sdk/generated/models/repeat-mode';
 
 import { playbackManager } from 'components/playback/playbackmanager';
 import { getVideoQualityOptions } from 'components/qualityOptions';
-import { ServerConnections } from 'lib/serverConnections';
 
 import { type PlaybackRef, currentRef, isCurrent } from './playerTracks';
 
@@ -87,20 +84,10 @@ function readQuality(player: PlaybackRef['player']): PlayerSettings['quality'] {
     };
 }
 
-/** The settings of what is playing now, or null when nothing is or it changed while reading. */
-export async function readSettings(): Promise<PlayerSettings | null> {
+/** The settings of what is playing now, or null when nothing is. */
+export function readSettings(): PlayerSettings | null {
     const ref = currentRef();
     if (!ref) return null;
-
-    const serverId: string | undefined = playbackManager.currentItem(
-        ref.player
-    )?.ServerId;
-    const user = serverId
-        ? await ServerConnections.getApiClient(serverId)
-              ?.getCurrentUser()
-              .catch(() => null)
-        : null;
-    if (!isCurrent(ref)) return null;
 
     const player = ref.player;
     const commands: string[] = playbackManager.getSupportedCommands(player);
@@ -122,8 +109,7 @@ export async function readSettings(): Promise<PlayerSettings | null> {
             : null,
         quality:
             state.MediaSource?.SupportsTranscoding &&
-            commands.includes('SetMaxStreamingBitrate') &&
-            user?.Policy?.EnableVideoPlaybackTranscoding
+            commands.includes('SetMaxStreamingBitrate')
                 ? readQuality(player)
                 : null,
         repeatMode:

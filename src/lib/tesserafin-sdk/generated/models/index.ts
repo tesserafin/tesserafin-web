@@ -195,7 +195,6 @@ export * from './person-kind';
 export * from './person-lookup-info';
 export * from './person-lookup-info-remote-search-query';
 export * from './pin-redeem-result';
-export * from './play-access';
 export * from './play-command';
 export * from './play-message';
 export * from './play-method';

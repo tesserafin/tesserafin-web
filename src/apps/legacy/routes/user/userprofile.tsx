@@ -64,11 +64,7 @@ const UserProfile: FunctionComponent = () => {
                             '#btnDeleteImage'
                         ) as HTMLButtonElement
                     ).classList.remove('hide');
-                } else if (
-                    appHost.supports('fileinput') &&
-                    (loggedInUser?.Policy?.IsAdministrator ||
-                        user.Policy.EnableUserPreferenceAccess)
-                ) {
+                } else if (appHost.supports('fileinput')) {
                     (
                         page.querySelector(
                             '#btnDeleteImage'

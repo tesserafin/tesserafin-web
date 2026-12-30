@@ -39,28 +39,10 @@ export interface UserPolicy {
     'AllowedTags'?: Array<string> | null;
     /**
      * 
-     * @type {string}
-     * @memberof UserPolicy
-     */
-    'AuthenticationProviderId': string;
-    /**
-     * 
      * @type {Array<UnratedItem>}
      * @memberof UserPolicy
      */
     'BlockUnratedItems'?: Array<UnratedItem> | null;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof UserPolicy
-     */
-    'BlockedChannels'?: Array<string> | null;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof UserPolicy
-     */
-    'BlockedMediaFolders'?: Array<string> | null;
     /**
      * 
      * @type {Array<string>}
@@ -85,12 +67,6 @@ export interface UserPolicy {
      * @memberof UserPolicy
      */
     'EnableAllFolders'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnableAudioPlaybackTranscoding'?: boolean;
     /**
      * Gets or sets a value indicating whether this instance can manage collections.
      * @type {boolean}
@@ -144,30 +120,6 @@ export interface UserPolicy {
      * @type {boolean}
      * @memberof UserPolicy
      */
-    'EnableMediaConversion'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnableMediaPlayback'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnablePlaybackRemuxing'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnablePublicSharing'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
     'EnableRemoteAccess'?: boolean;
     /**
      * 
@@ -188,24 +140,6 @@ export interface UserPolicy {
      */
     'EnableSubtitleManagement'?: boolean;
     /**
-     * Gets or sets a value indicating whether [enable synchronize].
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnableSyncTranscoding'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnableUserPreferenceAccess'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'EnableVideoPlaybackTranscoding'?: boolean;
-    /**
      * 
      * @type {Array<string>}
      * @memberof UserPolicy
@@ -223,12 +157,6 @@ export interface UserPolicy {
      * @memberof UserPolicy
      */
     'EnabledFolders'?: Array<string> | null;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof UserPolicy
-     */
-    'ForceRemoteSourceTranscoding'?: boolean;
     /**
      * 
      * @type {number}
@@ -277,12 +205,6 @@ export interface UserPolicy {
      * @memberof UserPolicy
      */
     'MaxParentalSubRating'?: number | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserPolicy
-     */
-    'PasswordResetProviderId': string;
     /**
      * 
      * @type {number}

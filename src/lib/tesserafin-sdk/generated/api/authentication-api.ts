@@ -37,8 +37,6 @@ import type { ForgotPasswordPinDto } from '../models';
 // @ts-ignore
 import type { ForgotPasswordResult } from '../models';
 // @ts-ignore
-import type { NameIdPair } from '../models';
-// @ts-ignore
 import type { PasskeyCeremony } from '../models';
 // @ts-ignore
 import type { PinRedeemResult } from '../models';
@@ -323,39 +321,6 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
         },
         /**
          * 
-         * @summary Get all auth providers.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAuthProviders: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/Auth/Providers`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary Get all keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -405,39 +370,6 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Get all password reset providers.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getPasswordResetProviders: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/Auth/PasswordResetProviders`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication CustomAuthentication required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
 
     
@@ -728,18 +660,6 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Get all auth providers.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getAuthProviders(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<NameIdPair>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAuthProviders(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getAuthProviders']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Get all keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -760,18 +680,6 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPasskeySignInOptions(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getPasskeySignInOptions']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Get all password reset providers.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getPasswordResetProviders(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<NameIdPair>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getPasswordResetProviders(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.getPasswordResetProviders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -919,15 +827,6 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
         },
         /**
          * 
-         * @summary Get all auth providers.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAuthProviders(options?: RawAxiosRequestConfig): AxiosPromise<Array<NameIdPair>> {
-            return localVarFp.getAuthProviders(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary Get all keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -943,15 +842,6 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
          */
         getPasskeySignInOptions(options?: RawAxiosRequestConfig): AxiosPromise<PasskeyCeremony> {
             return localVarFp.getPasskeySignInOptions(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Get all password reset providers.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getPasswordResetProviders(options?: RawAxiosRequestConfig): AxiosPromise<Array<NameIdPair>> {
-            return localVarFp.getPasswordResetProviders(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1082,15 +972,6 @@ export interface AuthenticationApiInterface {
 
     /**
      * 
-     * @summary Get all auth providers.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AuthenticationApiInterface
-     */
-    getAuthProviders(options?: RawAxiosRequestConfig): AxiosPromise<Array<NameIdPair>>;
-
-    /**
-     * 
      * @summary Get all keys.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1106,15 +987,6 @@ export interface AuthenticationApiInterface {
      * @memberof AuthenticationApiInterface
      */
     getPasskeySignInOptions(options?: RawAxiosRequestConfig): AxiosPromise<PasskeyCeremony>;
-
-    /**
-     * 
-     * @summary Get all password reset providers.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AuthenticationApiInterface
-     */
-    getPasswordResetProviders(options?: RawAxiosRequestConfig): AxiosPromise<Array<NameIdPair>>;
 
     /**
      * 
@@ -1406,17 +1278,6 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
 
     /**
      * 
-     * @summary Get all auth providers.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AuthenticationApi
-     */
-    public getAuthProviders(options?: RawAxiosRequestConfig) {
-        return AuthenticationApiFp(this.configuration).getAuthProviders(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
      * @summary Get all keys.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1435,17 +1296,6 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
      */
     public getPasskeySignInOptions(options?: RawAxiosRequestConfig) {
         return AuthenticationApiFp(this.configuration).getPasskeySignInOptions(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Get all password reset providers.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AuthenticationApi
-     */
-    public getPasswordResetProviders(options?: RawAxiosRequestConfig) {
-        return AuthenticationApiFp(this.configuration).getPasswordResetProviders(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

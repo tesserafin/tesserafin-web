@@ -4,7 +4,6 @@
   "menuLinks": [],
   "servers": [],
   "plugins": [
-    "playAccessValidation/plugin",
     "htmlAudioPlayer/plugin",
     "htmlVideoPlayer/plugin",
     "photoPlayer/plugin",

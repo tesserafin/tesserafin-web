@@ -70,10 +70,6 @@ vi.mock('scripts/settings/userSettings', () => {
 
 const person = (id: string) => ({
     Id: id,
-    Policy: {
-        EnableAudioPlaybackTranscoding: true,
-        EnableVideoPlaybackTranscoding: true
-    },
     Configuration: {
         AudioLanguagePreference: '',
         EnableNextEpisodeAutoPlay: true,

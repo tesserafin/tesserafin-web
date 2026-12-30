@@ -122,6 +122,7 @@ describe('the general page', () => {
     it('asks for the name and the language, and keeps what it does not show', async () => {
         await show();
         expect(isShown('ServerName')).toBe(true);
+        expect(isShown('UICulture')).toBe(true);
         expect(EXPERT_FIELDS.filter(isShown)).toEqual([]);
 
         await save();

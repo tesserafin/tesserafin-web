@@ -51,13 +51,6 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
             !loggedInUser?.Policy?.IsAdministrator ||
             loggedInUser.Id === user.Id;
 
-        const canChangePassword =
-            loggedInUser?.Policy?.IsAdministrator ||
-            user.Policy.EnableUserPreferenceAccess;
-        (
-            page.querySelector('.passwordSection') as HTMLDivElement
-        ).classList.toggle('hide', !canChangePassword);
-
         import('../../autoFocuser')
             .then(({ default: autoFocuser }) => {
                 autoFocuser.autoFocus(page);
@@ -223,7 +216,7 @@ const UserPasswordForm: FunctionComponent<IProps> = ({ user }: IProps) => {
     return (
         <div ref={element}>
             <form
-                className='updatePasswordForm passwordSection hide'
+                className='updatePasswordForm'
                 style={{ margin: '0 auto 2em' }}
             >
                 <div className='detailSection'>

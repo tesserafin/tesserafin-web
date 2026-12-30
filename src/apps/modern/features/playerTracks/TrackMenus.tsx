@@ -486,9 +486,6 @@ const TrackMenus: FC = () => {
     const [menu, setMenu] = useState<OpenMenu | null>(null);
     const menuRef = useRef(menu);
     menuRef.current = menu;
-    // Bumped by every open: a settings snapshot that arrives after another menu was opened, or
-    // after a second click, is not shown.
-    const openCount = useRef(0);
 
     useEffect(() => {
         setTracks(readTracks());
@@ -535,28 +532,20 @@ const TrackMenus: FC = () => {
     const open =
         (kind: 'audio' | 'subtitles') =>
         (e: React.MouseEvent<HTMLButtonElement>) => {
-            openCount.current += 1;
             const fresh = readTracks();
             if (!fresh) return;
             setTracks(fresh);
             setMenu({ kind, opener: e.currentTarget, ref: fresh.ref });
         };
 
-    // The snapshot waits on the server (the user's transcoding permission). readSettings drops it
-    // if the playback changed meanwhile; this drops it if another menu was opened since.
     const openSettings = (e: React.MouseEvent<HTMLButtonElement>) => {
-        const opener = e.currentTarget;
-        openCount.current += 1;
-        const request = openCount.current;
-        void readSettings().then((settings) => {
-            if (settings && request === openCount.current) {
-                setMenu({
-                    kind: 'settings',
-                    opener,
-                    ref: settings.ref,
-                    settings
-                });
-            }
+        const settings = readSettings();
+        if (!settings) return;
+        setMenu({
+            kind: 'settings',
+            opener: e.currentTarget,
+            ref: settings.ref,
+            settings
         });
     };
 
