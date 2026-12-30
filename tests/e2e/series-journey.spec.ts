@@ -90,16 +90,19 @@ class Viewer {
         expect(answer.ok(), 'POST /UserItems/{id}/UserData').toBe(true);
     }
 
-    /** What the server says that this viewer watches now. */
-    async isWatching(): Promise<string | null> {
+    /** What the server says that this viewer watches now on one device. */
+    async isWatching(device: string): Promise<string | null> {
         const answer = await this.session.api.get('/Sessions');
         const sessions = (await answer.json()) as {
             UserId: string;
+            DeviceId: string;
             NowPlayingItem?: Episode;
         }[];
         const playing = sessions.find(
-            ({ UserId, NowPlayingItem }) =>
-                UserId === this.session.userId && NowPlayingItem
+            ({ UserId, DeviceId, NowPlayingItem }) =>
+                UserId === this.session.userId &&
+                DeviceId === device &&
+                NowPlayingItem
         );
         return playing ? codeOf(playing.NowPlayingItem!) : null;
     }
@@ -127,8 +130,12 @@ const playButton = (page: Page, name: string | RegExp) =>
         .getByRole('button', { name });
 
 async function expectPlaying(viewer: Viewer, page: Page, code: string) {
+    const device = await page.evaluate(() =>
+        localStorage.getItem('_tesserafinDeviceId')
+    );
+    expect(device, 'the browser has a device id').toBeTruthy();
     await expect
-        .poll(() => viewer.isWatching(), {
+        .poll(() => viewer.isWatching(device!), {
             timeout: 30_000,
             message: `${code} must play`
         })
@@ -292,8 +299,12 @@ test.describe('a series on a real server', () => {
         await watchTheEnd(page);
         await expectPlaying(viewer, page, 'S01E04');
         await page.goBack();
+        // The second viewing ended: its position is gone. The first one of the others is kept.
         const after = await viewer.episodes();
-        expect(after.get('S01E03')!.UserData.Played).toBe(true);
+        expect(after.get('S01E03')!.UserData).toMatchObject({
+            Played: true,
+            PlaybackPositionTicks: 0
+        });
         expect(after.get('S02E05')!.UserData.Played).toBe(true);
         await page.context().close();
     });
