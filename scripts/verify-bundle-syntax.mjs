@@ -3,7 +3,7 @@
  * Checks that a browser can read every script of the last production build. A minifier that writes
  * invalid code breaks only the pages that load that file, and the build itself says nothing.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Script } from 'node:vm';
 
@@ -11,7 +11,14 @@ const DIST = resolve(import.meta.dirname, '../dist');
 // The others are copied as they are published, and some are modules
 const BUILT = /\.(bundle|chunk)\.js$/;
 
-const files = readdirSync(DIST).filter((name) => BUILT.test(name));
+if (!existsSync(DIST)) {
+    console.error('No build to check: run `npm run build:production` first.');
+    process.exit(1);
+}
+
+const files = readdirSync(DIST, { recursive: true }).filter((name) =>
+    BUILT.test(name)
+);
 const problems = files.flatMap((name) => {
     try {
         new Script(readFileSync(join(DIST, name), 'utf8'));
