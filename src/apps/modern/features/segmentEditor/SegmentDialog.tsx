@@ -77,7 +77,7 @@ const SegmentForm: FC<SegmentFormProps> = ({
         (error && 'ErrorDefault');
 
     return (
-        <form onSubmit={save}>
+        <form onSubmit={save} onChange={() => setIsWrong(false)}>
             <DialogContent sx={{ pt: 0 }}>
                 <DialogContentText>
                     {globalize.translate(

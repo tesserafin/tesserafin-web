@@ -102,6 +102,9 @@ describe('the intro and the credits of an episode', () => {
 
         expect(alertText()).toBe('SegmentTimesError');
         expect(api.setSegmentTimes).not.toHaveBeenCalled();
+
+        await type('SegmentEnd', '1:30');
+        expect(alertText()).toBeUndefined();
     });
 
     it('says that there is no intro', async () => {
