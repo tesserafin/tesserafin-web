@@ -1,4 +1,5 @@
 const path = require('path');
+const MinimizerPlugin = require('minimizer-webpack-plugin');
 const { merge } = require('webpack-merge');
 
 const common = require('./webpack.common');
@@ -9,6 +10,17 @@ const {
 
 module.exports = merge(common, {
     mode: 'production',
+    optimization: {
+        // Terser, because the minifier of webpack 5.114 writes invalid code (`a || b ?? c`)
+        minimizer: [
+            new MinimizerPlugin({
+                minify: {
+                    implementation: MinimizerPlugin.terserMinify,
+                    options: { compress: { passes: 2 } }
+                }
+            })
+        ]
+    },
     plugins: [
         // For `npm run verify:delivery-budget`. Not in dist: nobody downloads it.
         new DeliveryStatsPlugin({

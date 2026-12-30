@@ -44,6 +44,9 @@ jobs:
           JELLYFIN_VERSION: ${{ github.event.pull_request.head.sha }}
         run: npm run build:production
 
+      - name: Verify that browsers can read every script
+        run: npm run verify:bundle-syntax
+
       # The quality checks read the source for this; here it is the shipped code
       - name: Verify no retired url sink shipped
         run: npm run verify:console-url-hygiene:bundle
