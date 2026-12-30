@@ -6,7 +6,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 
 /**
- * Load `.html` as a default-exported string, the way webpack's `html-loader` does in
+ * Load `.html` as a default-exported string, the way webpack's `asset/source` does in
  * `webpack.common.js`.
  *
  * Legacy view templates and dialog templates are imported as modules by production code

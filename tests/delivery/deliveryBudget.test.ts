@@ -36,7 +36,7 @@ async function build(sources: Record<string, string>) {
                 entry: './index.js',
                 output: { path: join(folder, 'dist') },
                 plugins: [
-                    new HtmlWebpackPlugin(),
+                    new HtmlWebpackPlugin({ minify: false }),
                     new DeliveryStatsPlugin({
                         outputPath,
                         bootModules: ['./index.js']

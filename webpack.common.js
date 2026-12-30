@@ -63,7 +63,10 @@ const config = {
             filename: 'index.html',
             template: 'index.html',
             // Append file hashes to bundle urls for cache busting
-            hash: true
+            hash: true,
+            // package.json replaces the minifier of this plugin, which has advisories without a fix, by
+            // one that it cannot load. The page is small, and compressed when it is sent.
+            minify: false
         }),
         new CopyPlugin({
             patterns: [
@@ -72,6 +75,7 @@ const config = {
                     to: 'assets'
                 },
                 'config.json',
+                'manifest.json',
                 'robots.txt',
                 {
                     from: 'favicons',
@@ -103,9 +107,6 @@ const config = {
         filename: '[name].bundle.js',
         chunkFilename: '[name].[contenthash].chunk.js',
         assetModuleFilename: (pathData) => {
-            if (pathData.filename === 'manifest.json') {
-                return '[base]';
-            }
             if (
                 pathData.filename.startsWith('assets/') ||
                 pathData.filename.startsWith('favicons/')
@@ -174,10 +175,10 @@ const config = {
     module: {
         rules: [
             {
-                test: /\.(html)$/,
-                use: {
-                    loader: 'html-loader'
-                }
+                test: /\.html$/,
+                // The page itself is made by HtmlWebpackPlugin.
+                exclude: path.resolve(__dirname, 'src/index.html'),
+                type: 'asset/source'
             },
             {
                 test: /\.(js|jsx|mjs)$/,
