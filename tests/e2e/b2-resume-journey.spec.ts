@@ -64,6 +64,8 @@ test.describe('resuming by keyboard', () => {
                         'a stored position must surface a Resume control'
                     ).toBeVisible({ timeout: 25_000 });
 
+                    // The browser draws the focus of a script only after a key, as on a TV.
+                    await page.keyboard.press('Tab');
                     await resume.focus();
                     const focus = await describeFocus(page);
                     expect(
