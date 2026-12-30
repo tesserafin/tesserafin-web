@@ -31,7 +31,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     const form = await request.formData();
     const users = getUserApi(api);
-    let userId: string;
+    let userId: string | undefined;
 
     try {
         const { data: user } = await users.createUserByName({
@@ -52,22 +52,21 @@ export const action = async ({ request }: ActionFunctionArgs) => {
                     userPolicy: { ...user.Policy, ...libraries }
                 });
             } catch (error) {
-                await users.deleteUser({ userId });
+                await users.deleteUser({ userId }).catch(() => undefined);
                 throw error;
             }
         }
     } catch (error) {
-        return {
-            message:
-                getHttpStatus(error) === 400 ? 'UserNameError' : 'ErrorDefault'
-        };
+        // Only the name can be refused: the rest of the form holds choices of this page.
+        const isNameRefused = !userId && getHttpStatus(error) === 400;
+        return { message: isNameRefused ? 'UserNameError' : 'ErrorDefault' };
     }
 
     return redirect(`/dashboard/users/${userId}/${UserTab.Profile}`);
 };
 
 export const Component = () => {
-    const libraries = useLibraryMediaFolders();
+    const libraries = useLibraryMediaFolders({ isHidden: false });
     const navigation = useNavigation();
     const actionData = useActionData() as { message: string } | undefined;
     const title = globalize.translate('HeaderAddUser');

@@ -114,7 +114,7 @@ export const readPolicy = (form: FormData, policy: UserPolicy): UserPolicy => {
         EnabledDevices: EnableAllDevices ? [] : ids('EnabledDevices'),
         LoginAttemptsBeforeLockout: number('LoginAttemptsBeforeLockout'),
         MaxActiveSessions: number('MaxActiveSessions'),
-        RemoteClientBitrateLimit: Math.trunc(
+        RemoteClientBitrateLimit: Math.round(
             number('BitrateLimit') * BITS_PER_MEGABIT
         ),
         AllowedTags: readLines(form, 'AllowedTags'),

@@ -26,6 +26,9 @@ const add = (fields: Record<string, string>) => {
     } as unknown as Parameters<typeof action>[0]);
 };
 
+const refusal = () =>
+    Object.assign(new AxiosError('refused'), { response: { status: 400 } });
+
 beforeEach(() => {
     vi.clearAllMocks();
     users.createUserByName.mockResolvedValue({
@@ -79,12 +82,16 @@ describe('adding a user', () => {
         expect(users.deleteUser).toHaveBeenCalledWith({ userId: 'kid' });
     });
 
+    it('does not blame the name when it is the libraries that are refused', async () => {
+        users.updateUserPolicy.mockRejectedValue(refusal());
+        users.deleteUser.mockRejectedValue(new Error('offline'));
+        expect(await add({ Name: 'Kid' })).toEqual({
+            message: 'ErrorDefault'
+        });
+    });
+
     it('says that a name is refused', async () => {
-        users.createUserByName.mockRejectedValue(
-            Object.assign(new AxiosError('taken'), {
-                response: { status: 400 }
-            })
-        );
+        users.createUserByName.mockRejectedValue(refusal());
         expect(await add({ Name: 'Kid' })).toEqual({
             message: 'UserNameError'
         });

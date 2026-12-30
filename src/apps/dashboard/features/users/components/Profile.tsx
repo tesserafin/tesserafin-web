@@ -183,7 +183,7 @@ const ExpertFields: FC<FieldsProps & { devices: Choice[] }> = ({
 /** What a user may see and do. */
 const Profile: FC<{ user: UserDto }> = ({ user }) => {
     const policy = user.Policy ?? {};
-    const libraries = useLibraryMediaFolders();
+    const libraries = useLibraryMediaFolders({ isHidden: false });
     const ratings = useParentalRatings();
     const devices = useDevices({});
     const network = useNamedConfiguration<NetworkConfiguration>('network');
