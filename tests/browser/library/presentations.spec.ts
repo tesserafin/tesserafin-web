@@ -487,28 +487,42 @@ test('the library gone from the viewer while away: refusal shown, no loop, no ol
     expect(attempts().length).toBeLessThanOrEqual(2);
 });
 
-test('a target past a shrunken end settles on the last item, no loop', async ({
-    page,
-    serve
-}) => {
-    const { library, server } = await openLibrary(page, serve, FILMS);
-    await scrollToIndex(page, OPENED_AT, TOTAL);
-    const card = openedCard(page);
-    await expect(card).toHaveCount(1);
-    await card.click();
-    await expect(page.locator('#itemDetailPage')).toBeVisible();
-    await page.clock.install();
-    await page.clock.fastForward('10:00');
-    library.totals.Movie = 500;
-    server.forget();
-    await page.goBack();
-    await expect(page.locator(':focus')).toContainText(nameOf('Movie', 499));
-    await expect(page.getByRole('status')).toContainText('no longer here');
-    await quiet(page);
-    const asked = pagesAsked(server).length;
-    await page.waitForTimeout(500);
-    expect(pagesAsked(server)).toHaveLength(asked);
-});
+// Each page tells how many items there are. The one that still has the former number may be the only one
+// left in the window when the other has told the new number.
+for (const late of [undefined, 5_100, 5_200]) {
+    test(`a target past a shrunken end settles on the last item, no loop (late page: ${late ?? 'none'})`, async ({
+        page,
+        serve
+    }) => {
+        const { library, server } = await openLibrary(page, serve, FILMS);
+        await scrollToIndex(page, OPENED_AT, TOTAL);
+        const card = openedCard(page);
+        await expect(card).toHaveCount(1);
+        await card.click();
+        await expect(page.locator('#itemDetailPage')).toBeVisible();
+        await page.clock.install();
+        await page.clock.fastForward('10:00');
+        library.totals.Movie = 500;
+        server.answer({
+            'GET /Items': async ({ query }) => {
+                if (Number(query('startIndex')) === late) {
+                    await new Promise((done) => setTimeout(done, 300));
+                }
+                return undefined;
+            }
+        });
+        server.forget();
+        await page.goBack();
+        await expect(page.locator(':focus')).toContainText(
+            nameOf('Movie', 499)
+        );
+        await expect(page.getByRole('status')).toContainText('no longer here');
+        await quiet(page);
+        const asked = pagesAsked(server).length;
+        await page.waitForTimeout(500);
+        expect(pagesAsked(server)).toHaveLength(asked);
+    });
+}
 
 test('a long scroll leaves a bounded number of pages in the query cache', async ({
     page,

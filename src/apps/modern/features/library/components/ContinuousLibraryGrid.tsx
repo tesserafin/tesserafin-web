@@ -196,7 +196,9 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
     /** A shelf's geometry runs along its width; this keeps every slot as tall as its tallest card. */
     const [shelfCardHeight, setShelfCardHeight] = useState(0);
     const [pinnedIndex, setPinnedIndex] = useState<number>();
-    const [knownTotal, setKnownTotal] = useState(saved?.total);
+    /** How many items there are, and when the server said so. */
+    const [known, setKnown] = useState({ total: saved?.total, at: -1 });
+    const knownTotal = known.total;
     const [, rerunRestore] = useState(0);
     const [returnMissing, setReturnMissing] = useState(false);
 
@@ -244,19 +246,17 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
     );
     const pageAt = (start: number) => pages[starts.indexOf(start)];
 
-    // The newest answer wins: a library can change while it is being browsed.
-    let freshest = -1;
-    let responseTotal: number | undefined;
+    // The newest answer wins: a library can change while it is being browsed. It wins over the pages that left
+    // the window too: a new total moves the window, and the page that gave it may not be in the next one.
+    const newest = { ...known };
     pages.forEach((page) => {
-        if (page?.isSuccess && page.dataUpdatedAt > freshest) {
-            freshest = page.dataUpdatedAt;
-            responseTotal = page.data?.TotalRecordCount ?? 0;
+        if (page?.isSuccess && page.dataUpdatedAt > newest.at) {
+            newest.at = page.dataUpdatedAt;
+            newest.total = page.data?.TotalRecordCount ?? 0;
         }
     });
-    if (responseTotal !== undefined && responseTotal !== knownTotal) {
-        setKnownTotal(responseTotal);
-    }
-    const total = responseTotal ?? knownTotal;
+    const { total } = newest;
+    if (total !== knownTotal) setKnown(newest);
 
     // An old link or a shrunken library can point past the end; the last page is the nearest one.
     if (
@@ -284,6 +284,9 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
             );
             if (answered.length < expected) short += 1;
             answered.forEach((item, offset) => {
+                // A former answer, about items that are gone since.
+                if (total !== undefined && starts[position] + offset >= total)
+                    return;
                 const card = toMediaCardProps(item, apiClient, cardAspect);
                 // The server's order is total, so this needs a library that changed between two
                 // requests, or an older server. Each item keeps its server index: the slot stays
@@ -305,6 +308,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         apiClient,
         cardAspect,
         limit,
+        total,
         starts.join(),
         pages.map((page) => page?.dataUpdatedAt).join()
     ]);
@@ -725,8 +729,13 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         if (!href || !total || indexByHref.has(href)) return;
         if (pinnedIndex === undefined) return;
         const pinnedPage = pageAt(Math.floor(pinnedIndex / limit) * limit);
-        // Absent only because its page is still on its way proves nothing.
-        if (!pinnedPage?.isSuccess || pinnedPage.isFetching) return;
+        // Absent only because its page is still on its way proves nothing, unless the library ends before it.
+        if (
+            pinnedIndex < total &&
+            (!pinnedPage?.isSuccess || pinnedPage.isFetching)
+        ) {
+            return;
+        }
         focusedHref.current = undefined;
         if (
             document.activeElement &&
