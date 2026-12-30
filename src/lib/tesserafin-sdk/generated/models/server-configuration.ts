@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ImageResolution } from './image-resolution';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ImageSavingConvention } from './image-saving-convention';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -56,12 +53,6 @@ export interface ServerConfiguration {
      */
     'CacheSize'?: number;
     /**
-     * Gets or sets the chapter image resolution.
-     * @type {ImageResolution}
-     * @memberof ServerConfiguration
-     */
-    'ChapterImageResolution'?: ImageResolution;
-    /**
      * 
      * @type {Array<string>}
      * @memberof ServerConfiguration
@@ -86,18 +77,6 @@ export interface ServerConfiguration {
      */
     'DisableLiveTvChannelUserDataName'?: boolean;
     /**
-     * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'DisplaySpecialsWithinSeasons'?: boolean;
-    /**
-     * Gets or sets the dummy chapter duration in seconds, use 0 (zero) or less to disable generation altogether.
-     * @type {number}
-     * @memberof ServerConfiguration
-     */
-    'DummyChapterDuration'?: number;
-    /**
      * Gets or sets a value indicating whether [enable case-sensitive item ids].
      * @type {boolean}
      * @memberof ServerConfiguration
@@ -108,25 +87,13 @@ export interface ServerConfiguration {
      * @type {boolean}
      * @memberof ServerConfiguration
      */
-    'EnableExternalContentInSuggestions'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
     'EnableFolderView'?: boolean;
     /**
-     * 
+     * Gets or sets a value indicating whether the lists show a collection in place of the films and the series that it holds.
      * @type {boolean}
      * @memberof ServerConfiguration
      */
-    'EnableGroupingMoviesIntoCollections'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ServerConfiguration
-     */
-    'EnableGroupingShowsIntoCollections'?: boolean;
+    'EnableGroupingIntoCollections'?: boolean;
     /**
      * Gets or sets a value indicating whether to enable prometheus metrics exporting.
      * @type {boolean}

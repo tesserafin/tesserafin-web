@@ -10,6 +10,8 @@ import globalize from 'lib/globalize';
 import type { LibraryOptions } from 'lib/tesserafin-sdk';
 import { SelectField } from 'ui/components/Field/SelectField';
 
+import { hasTitles } from '../utils/hasTitles';
+
 interface TickProps {
     label: string;
     help?: string;
@@ -62,7 +64,7 @@ export const LibraryOptionFields: FC<LibraryOptionFieldsProps> = ({
     const { data: cultures } = useCultures();
     const [isExpert] = useExpertMode();
     const language = options.PreferredMetadataLanguage ?? '';
-    const languages = (cultures ?? []).map((culture) => ({
+    const languages = (cultures ?? []).filter(hasTitles).map((culture) => ({
         value: culture.TwoLetterISOLanguageName ?? '',
         label: culture.DisplayName ?? ''
     }));

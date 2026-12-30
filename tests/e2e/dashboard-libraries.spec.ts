@@ -6,7 +6,7 @@ import { openDashboardRoute, waitAuthenticatedOk } from './support/calls';
 import { withApi } from './support/server';
 
 /**
- * The library pages of the dashboard (cards, rename and removal, display, metadata and NFO settings),
+ * The library pages of the dashboard (cards, rename and removal, titles and images),
  * against a real server: every call reaches it authenticated and succeeds.
  */
 
@@ -137,38 +137,30 @@ test.describe('dashboard libraries', () => {
         });
     });
 
-    test('metadata settings: countries and cultures load, Save writes the configuration', async ({
-        page
-    }) => {
-        const countries = waitAuthenticatedOk(
-            page,
-            /\/Localization\/Countries$/i,
-            'GET'
-        );
-        const cultures = waitAuthenticatedOk(
-            page,
-            /\/Localization\/Cultures$/i,
-            'GET'
-        );
+    test('titles and images: Save keeps the choices', async ({ page }) => {
         await openDashboardRoute(page, 'libraries/metadata');
-        await Promise.all([countries, cultures]);
-        const saved = waitAuthenticatedOk(
-            page,
-            /\/System\/Configuration$/i,
-            'POST'
+        const form = page.locator('#metadataImagesConfigurationPage');
+        const group = form.getByLabel(
+            'Show a collection in place of its titles'
         );
-        await page
-            .locator('#metadataImagesConfigurationPage')
-            .getByRole('button', { name: 'Save' })
-            .click();
-        await saved;
+        await expect(group).not.toBeChecked({ timeout: 15_000 });
+
+        const choose = async (checked: boolean) => {
+            await group.setChecked(checked);
+            await form.getByRole('button', { name: 'Save' }).click();
+            await expect(form.getByText('Settings saved.')).toBeVisible();
+            await page.reload();
+            await expect(group).toBeChecked({ checked, timeout: 15_000 });
+        };
+        await choose(true);
+        await choose(false);
     });
 
-    test('metadata providers: a key is stored, never shown again, and removed', async ({
+    test('titles and images: a key is stored, never shown again, and removed', async ({
         page
     }) => {
-        await openDashboardRoute(page, 'libraries/providers');
-        const form = page.locator('#metadataProvidersPage');
+        await openDashboardRoute(page, 'libraries/metadata');
+        const form = page.locator('#metadataImagesConfigurationPage');
         const key = form.getByLabel('OMDb API key');
         await key.fill('0000beef');
         await form.getByRole('button', { name: 'Save' }).click();
@@ -180,44 +172,5 @@ test.describe('dashboard libraries', () => {
         await remove.check();
         await form.getByRole('button', { name: 'Save' }).click();
         await expect(remove).toHaveCount(0);
-    });
-
-    test('NFO settings: Save writes the xbmcmetadata configuration', async ({
-        page
-    }) => {
-        await openDashboardRoute(page, 'libraries/nfo');
-        const save = page
-            .locator('#metadataNfoPage')
-            .getByRole('button', { name: 'Save' });
-        await expect(save).toBeVisible({ timeout: 15_000 });
-        const saved = waitAuthenticatedOk(
-            page,
-            /\/System\/Configuration\/xbmcmetadata$/i,
-            'POST'
-        );
-        await save.click();
-        await saved;
-    });
-
-    test('display settings: Save writes the server and metadata configuration', async ({
-        page
-    }) => {
-        await openDashboardRoute(page, 'libraries/display');
-        const save = page
-            .locator('#libraryDisplayPage')
-            .getByRole('button', { name: 'Save' });
-        await expect(save).toBeVisible({ timeout: 15_000 });
-        const server = waitAuthenticatedOk(
-            page,
-            /\/System\/Configuration$/i,
-            'POST'
-        );
-        const metadata = waitAuthenticatedOk(
-            page,
-            /\/System\/Configuration\/metadata$/i,
-            'POST'
-        );
-        await save.click();
-        await Promise.all([server, metadata]);
     });
 });

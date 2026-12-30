@@ -37,7 +37,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({
         data: folders,
         isError,
         isPending,
-        isSuccess
+        refetch
     } = useQuery({
         queryKey: ['Folders', path],
         queryFn: async () => {
@@ -50,7 +50,7 @@ export const FolderPicker: FC<FolderPickerProps> = ({
             return data;
         },
         gcTime: 0,
-        // The dialog says what failed, and a second try is one press away.
+        // The dialog says what failed, and its button tries again.
         retry: false
     });
 
@@ -73,7 +73,8 @@ export const FolderPicker: FC<FolderPickerProps> = ({
                 event.preventDefault();
                 event.stopPropagation();
                 if (typed.trim() !== path) open(typed.trim());
-                else if (path && isSuccess) onPick(path);
+                else if (isError) void refetch();
+                else onPick(path);
             }}
         >
             <DialogTitle>{globalize.translate('HeaderSelectPath')}</DialogTitle>
@@ -130,11 +131,13 @@ export const FolderPicker: FC<FolderPickerProps> = ({
                 <Button
                     type='submit'
                     disabled={
-                        !typed.trim() || (typed.trim() === path && !isSuccess)
+                        typed.trim() === path &&
+                        !isError &&
+                        (!path || isPending)
                     }
                 >
                     {globalize.translate(
-                        typed.trim() === path
+                        typed.trim() === path && !isError
                             ? 'WizardFolderChoose'
                             : 'WizardFolderOpen'
                     )}

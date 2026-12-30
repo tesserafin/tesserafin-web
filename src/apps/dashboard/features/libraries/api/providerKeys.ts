@@ -27,7 +27,11 @@ export const KEYED_PROVIDERS = [
     }
 ] as const;
 
-type KeyedProvider = (typeof KEYED_PROVIDERS)[number];
+/** Whether each provider has a key. */
+export type ProviderKeyStates = Record<
+    (typeof KEYED_PROVIDERS)[number]['setting'],
+    boolean
+>;
 
 /** Which providers have a key. The query cache is stored on disk, so the keys stay out of it. */
 export const fetchProviderKeyStates = async (
@@ -39,7 +43,7 @@ export const fetchProviderKeyStates = async (
 
     return Object.fromEntries(
         KEYED_PROVIDERS.map(({ setting }) => [setting, !!data[setting]?.ApiKey])
-    ) as Record<KeyedProvider['setting'], boolean>;
+    ) as ProviderKeyStates;
 };
 
 /** Stores the keys that were typed and removes those ticked for removal; the others stay. */

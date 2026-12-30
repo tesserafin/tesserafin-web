@@ -23,7 +23,8 @@ vi.mock('hooks/useCultures', () => ({
     useCultures: () => ({
         data: [
             { TwoLetterISOLanguageName: 'en', DisplayName: 'English' },
-            { TwoLetterISOLanguageName: 'fr', DisplayName: 'French' }
+            { TwoLetterISOLanguageName: 'fr', DisplayName: 'French' },
+            { TwoLetterISOLanguageName: '', DisplayName: 'Ancient Greek' }
         ]
     })
 }));
@@ -148,6 +149,15 @@ describe('the dialog of a library', () => {
                 }
             }
         });
+    });
+
+    it('offers the languages that titles exist in', async () => {
+        await show({ library: FILMS });
+        expect(
+            [...document.querySelectorAll('#selectLibraryLanguage option')].map(
+                ({ textContent }) => textContent
+            )
+        ).toEqual(['LibraryLanguageOfServer', 'English', 'French']);
     });
 
     it('shows the files next to the media in expert mode', async () => {

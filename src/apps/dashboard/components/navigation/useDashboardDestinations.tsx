@@ -28,10 +28,7 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
                 <Icon name='library_add' key='' />,
                 [
                     ['/libraries', 'HeaderLibraries'],
-                    ['/libraries/display', 'Display'],
-                    ['/libraries/metadata', 'LabelMetadata'],
-                    ['/libraries/providers', 'HeaderMetadataProviders'],
-                    ['/libraries/nfo', 'TabNfoSettings']
+                    ['/libraries/metadata', 'HeaderTitlesAndImages']
                 ]
             ],
             [

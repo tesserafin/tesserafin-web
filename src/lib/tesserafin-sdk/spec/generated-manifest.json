@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 451,
+    "fileCount": 448,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "0bdb827a520fc5e18d47ca33bd0cca2c02c7863e7761d018e812a8f6398ae50b"
+            "sha256": "e575a5202e35cda572610d63d474553f8d85e408482757093c9a04cff911e296"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -753,10 +753,6 @@
             "sha256": "36d051b5170c4123cf7ba486903152e6060040d0bd24798d5ea8c416d50b59d1"
         },
         {
-            "path": "models/image-resolution.ts",
-            "sha256": "ab67094d97f713680e7b2065b0ac2a399dcb9e2fab6454b7e49c3ee144a71369"
-        },
-        {
             "path": "models/image-saving-convention.ts",
             "sha256": "6e7d1f0fddcc4a6b727597d49ef0fd172a5ab4d97653b66ee778b1a92effc379"
         },
@@ -774,7 +770,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "14ae13742ec2d70517da5b3f75265d63a7d87460ef4b781509a25dc73e693f0b"
+            "sha256": "8276f12e39d7a670ddc4230a3e2c898d199396048bbdffd3bc3c1eecea0dbb79"
         },
         {
             "path": "models/iso-type.ts",
@@ -943,10 +939,6 @@
         {
             "path": "models/message-command.ts",
             "sha256": "f33fe437a3d16518ffb45adf4a18734972d08f58d38f061c126c5948b1543ff4"
-        },
-        {
-            "path": "models/metadata-configuration.ts",
-            "sha256": "b321293b5f69eee9e4afea7d7a2b39d04bd1217138e6570ba79d11a55961339f"
         },
         {
             "path": "models/metadata-editor-info.ts",
@@ -1502,7 +1494,7 @@
         },
         {
             "path": "models/server-configuration.ts",
-            "sha256": "730748a89cf893a7dd5d08a3e04c01157c8e10fc199fa5bf65ba1eb6f321e64b"
+            "sha256": "c6f2cc93c6b802ae94bfc6e328fbc0c7f2e54e71fb75fb99564cb3d323859719"
         },
         {
             "path": "models/server-discovery-info.ts",
@@ -1803,10 +1795,6 @@
         {
             "path": "models/web-socket-ticket-dto.ts",
             "sha256": "186abc561c399c3a29d1245f4d017a9f8ec251b296e68c6e76524aa0e65028ba"
-        },
-        {
-            "path": "models/xbmc-metadata-options.ts",
-            "sha256": "2ec57422801e8660ba0e55a7a39716702e50b2ed6f2a4732ebfab49b00abc741"
         }
     ]
 }

@@ -187,7 +187,6 @@ models/image-format.ts
 models/image-info.ts
 models/image-orientation.ts
 models/image-provider-info.ts
-models/image-resolution.ts
 models/image-saving-convention.ts
 models/image-type.ts
 models/inbound-keep-alive-message.ts
@@ -235,7 +234,6 @@ models/media-update-info-dto.ts
 models/media-update-info-path-dto.ts
 models/media-url.ts
 models/message-command.ts
-models/metadata-configuration.ts
 models/metadata-editor-info.ts
 models/metadata-field.ts
 models/metadata-provider-settings.ts
@@ -450,4 +448,3 @@ models/video3-dformat.ts
 models/virtual-folder-info.ts
 models/web-socket-message.ts
 models/web-socket-ticket-dto.ts
-models/xbmc-metadata-options.ts

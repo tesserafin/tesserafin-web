@@ -243,7 +243,7 @@ function showSourceProblems(list, sources) {
     ) {
         const link = document.createElement('a');
         link.className = 'button-link';
-        link.href = '#/dashboard/libraries/providers';
+        link.href = '#/dashboard/libraries/metadata';
         // The search stays open here, to run again once the key is stored.
         link.target = '_blank';
         link.textContent = globalize.translate('IdentifyConfigureProviders');
