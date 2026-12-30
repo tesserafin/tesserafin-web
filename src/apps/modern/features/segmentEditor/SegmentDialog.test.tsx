@@ -61,12 +61,12 @@ const type = (label: string, value: string) =>
         input.dispatchEvent(new Event('input', { bubbles: true }));
     });
 
-const press = (name: string) =>
-    act(async () =>
-        [...document.querySelectorAll('button')]
-            .find((button) => button.textContent === name)
-            ?.click()
+const button = (name: string) =>
+    [...document.querySelectorAll('button')].find(
+        ({ textContent }) => textContent === name
     );
+
+const press = (name: string) => act(async () => button(name)?.click());
 
 const alertText = () => document.querySelector('[role="alert"]')?.textContent;
 
@@ -145,6 +145,26 @@ describe('the intro and the credits of an episode', () => {
                 EndTicks: seconds(2490)
             }
         });
+    });
+
+    it('keeps to the part that is being saved', async () => {
+        const { api } = await open(detected);
+        api.setSegmentTimes.mockReturnValue(new Promise(() => {}));
+        await press('Save');
+        await vi.waitFor(() => expect(button('Save')?.disabled).toBe(true));
+        await press('MediaSegmentType.Outro');
+
+        expect(field('SegmentEnd').value).toBe('1:10');
+    });
+
+    it('forgets a refusal with the part it was about', async () => {
+        const { api } = await open(detected);
+        api.setSegmentTimes.mockRejectedValue(new Error());
+        await press('Save');
+        await vi.waitFor(() => expect(alertText()).toBe('ErrorDefault'));
+        await press('MediaSegmentType.Outro');
+
+        expect(alertText()).toBeUndefined();
     });
 
     it.each([

@@ -34,30 +34,25 @@ export interface SegmentDialogProps {
     onClose: (changed: boolean) => void;
 }
 
-interface SegmentFormProps extends Omit<SegmentDialogProps, 'segments'> {
-    type: EditableType;
+interface SegmentFormProps {
     segment?: MediaSegmentDto;
+    /** Sends the times, or forgets them. */
+    send: (times: SegmentTimesDto | null) => void;
+    isPending: boolean;
+    error: Error | null;
 }
 
 const SegmentForm: FC<SegmentFormProps> = ({
-    api,
-    itemId,
-    type,
     segment,
-    onClose
+    send,
+    isPending,
+    error
 }) => {
     const [start, setStart] = useState(formatTime(segment?.StartTicks ?? 0));
     const [end, setEnd] = useState(
         segment ? formatTime(segment.EndTicks ?? 0) : ''
     );
     const [isWrong, setIsWrong] = useState(false);
-    const { mutate, isPending, error } = useMutation({
-        mutationFn: (segmentTimesDto: SegmentTimesDto | null) =>
-            segmentTimesDto
-                ? api.setSegmentTimes({ itemId, type, segmentTimesDto })
-                : api.forgetSegmentTimes({ itemId, type }),
-        onSuccess: () => onClose(true)
-    });
 
     const save = (event: SubmitEvent) => {
         event.preventDefault();
@@ -72,7 +67,7 @@ const SegmentForm: FC<SegmentFormProps> = ({
             return;
         }
         setIsWrong(false);
-        mutate({ StartTicks, EndTicks });
+        send({ StartTicks, EndTicks });
     };
 
     const isOutside = isAxiosError(error) && error.response?.status === 400;
@@ -121,7 +116,7 @@ const SegmentForm: FC<SegmentFormProps> = ({
                     type='button'
                     variant='text'
                     disabled={isPending}
-                    onClick={() => mutate(null)}
+                    onClick={() => send(null)}
                 >
                     {globalize.translate('SegmentAutomatic')}
                 </Button>
@@ -129,7 +124,7 @@ const SegmentForm: FC<SegmentFormProps> = ({
                     type='button'
                     variant='text'
                     disabled={isPending}
-                    onClick={() => mutate({ StartTicks: 0, EndTicks: 0 })}
+                    onClick={() => send({ StartTicks: 0, EndTicks: 0 })}
                 >
                     {globalize.translate('SegmentNone')}
                 </Button>
@@ -143,11 +138,19 @@ const SegmentForm: FC<SegmentFormProps> = ({
 
 /** Where the intro and the credits of an episode are, when the file or the server is wrong. */
 export const SegmentDialog: FC<SegmentDialogProps> = ({
+    api,
+    itemId,
     segments,
-    onClose,
-    ...props
+    onClose
 }) => {
     const [type, setType] = useState<EditableType>(MediaSegmentType.Intro);
+    const { mutate, reset, isPending, error } = useMutation({
+        mutationFn: (segmentTimesDto: SegmentTimesDto | null) =>
+            segmentTimesDto
+                ? api.setSegmentTimes({ itemId, type, segmentTimesDto })
+                : api.forgetSegmentTimes({ itemId, type }),
+        onSuccess: () => onClose(true)
+    });
 
     return (
         <Dialog open onClose={() => onClose(false)} maxWidth='xs' fullWidth>
@@ -159,10 +162,13 @@ export const SegmentDialog: FC<SegmentDialogProps> = ({
                     size='small'
                     color='primary'
                     value={type}
-                    // Pressing the chosen one again gives null.
-                    onChange={(_event, value: EditableType | null) =>
-                        setType(value ?? type)
-                    }
+                    disabled={isPending}
+                    onChange={(_event, value: EditableType | null) => {
+                        // Pressing the chosen one again gives null.
+                        if (!value) return;
+                        reset();
+                        setType(value);
+                    }}
                 >
                     {EDITABLE_TYPES.map((value) => (
                         <ToggleButton key={value} value={value}>
@@ -173,10 +179,10 @@ export const SegmentDialog: FC<SegmentDialogProps> = ({
             </DialogContent>
             <SegmentForm
                 key={type}
-                {...props}
-                type={type}
                 segment={segments.find((segment) => segment.Type === type)}
-                onClose={onClose}
+                send={mutate}
+                isPending={isPending}
+                error={error}
             />
         </Dialog>
     );
