@@ -301,10 +301,16 @@ it('offers to skip the introduction, and leaves the credits to what follows', as
     expect(skip()?.hasAttribute('inert')).toBe(true);
     act(() => root.unmount());
 
-    segment.offered = { Id: 'outro', Type: 'Outro', EndTicks: HOUR };
+    // Three black seconds are nothing, a scene of half a minute is something.
     manager.getNextItem.mockReturnValue({});
+    segment.offered = { Id: 'outro', Type: 'Outro', EndTicks: HOUR - 3e7 };
     await show();
     expect(skip()).toBeNull();
+    act(() => root.unmount());
+
+    segment.offered = { Id: 'outro', Type: 'Outro', EndTicks: HOUR - 3e8 };
+    await show();
+    expect(skip()).not.toBeNull();
     segment.offered = null;
 });
 

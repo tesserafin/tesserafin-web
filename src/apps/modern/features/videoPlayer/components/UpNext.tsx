@@ -20,7 +20,7 @@ import type { ItemDto } from 'types/base/models/item-dto';
 import Button from 'ui/components/Button/Button';
 import Events, { type Event } from 'utils/events';
 
-import { isNearEnd } from '../timeline';
+import { isNearEnd, isToTheEnd } from '../timeline';
 import { videoTitle } from '../videoTitle';
 import { controls, type VideoPlayback } from '../videoPlayback';
 
@@ -51,10 +51,9 @@ function useNext(video: VideoPlayback) {
 
     // The credits are a segment one may skip; nothing is left after them but what follows.
     const onSkip = useEffectEvent((segment?: MediaSegmentDto) => {
-        const end = segment?.EndTicks;
         if (
-            end != null &&
-            end >= video.duration &&
+            segment &&
+            isToTheEnd(segment, video) &&
             playbackManager.getNextItem()
         )
             offer();

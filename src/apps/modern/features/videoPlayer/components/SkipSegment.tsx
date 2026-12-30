@@ -19,6 +19,7 @@ import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-
 import { enableNextVideoInfoOverlay } from 'scripts/settings/userSettings';
 import Button from 'ui/components/Button/Button';
 
+import { isToTheEnd } from '../timeline';
 import { seek, type VideoPlayback } from '../videoPlayback';
 import { Icon } from 'ui/components/Icon/Icon';
 
@@ -26,8 +27,8 @@ import { Icon } from 'ui/components/Icon/Icon';
 const ALONE = 8000;
 
 /** Nothing is left after it, and something follows: `UpNext` says so. */
-const isTheEnd = ({ EndTicks }: MediaSegmentDto, { item }: VideoPlayback) =>
-    (EndTicks ?? 0) >= (item.RunTimeTicks ?? Number.POSITIVE_INFINITY) &&
+const isTheEnd = (segment: MediaSegmentDto, video: VideoPlayback) =>
+    isToTheEnd(segment, video) &&
     enableNextVideoInfoOverlay() &&
     Boolean(playbackManager.getNextItem());
 

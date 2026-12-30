@@ -1,6 +1,7 @@
 /** Where a film is, and what is there. Everything is in ticks but the places on the line, from 0 to 1. */
 import { TICKS_PER_MINUTE, TICKS_PER_SECOND } from 'constants/time';
 import type { ChapterInfo } from 'lib/tesserafin-sdk/generated/models/chapter-info';
+import type { MediaSegmentDto } from 'lib/tesserafin-sdk/generated/models/media-segment-dto';
 import type { TrickplayInfoDto } from 'lib/tesserafin-sdk/generated/models/trickplay-info-dto';
 import datetime from 'scripts/datetime';
 import type { ItemDto } from 'types/base/models/item-dto';
@@ -116,3 +117,12 @@ export function isNearEnd(item: ItemDto, { position, duration }: Played) {
         left >= 20 * TICKS_PER_SECOND
     );
 }
+
+/** Too short for a scene: the last seconds are black, or a name. */
+const NOTHING = 5 * TICKS_PER_SECOND;
+
+/** Nothing is left after this part, as after most credits. */
+export const isToTheEnd = (
+    { EndTicks }: MediaSegmentDto,
+    { duration }: Pick<Played, 'duration'>
+) => duration > 0 && (EndTicks ?? 0) >= duration - NOTHING;
