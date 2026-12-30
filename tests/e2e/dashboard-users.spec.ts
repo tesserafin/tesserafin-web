@@ -97,7 +97,10 @@ test('users: add, edit profile, access and parental control, then delete', async
         new RegExp(`/Users/${userId}$`, 'i'),
         'DELETE'
     );
-    await page.locator('.dialog button').filter({ hasText: 'Delete' }).click();
+    await page
+        .getByRole('alertdialog')
+        .getByRole('button', { name: 'Delete' })
+        .click();
     await deleted;
     await expect(card).toHaveCount(0, { timeout: 15_000 });
 });
