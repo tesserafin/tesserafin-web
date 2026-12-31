@@ -38,6 +38,12 @@ export interface UserItemDataDto {
      */
     'IsResumeDismissed'?: boolean;
     /**
+     * Gets or sets a value indicating whether the user is in the middle of a series, or of another folder: something in it was left in the middle, or only a part of it was played. Not set for what is not a folder.
+     * @type {boolean}
+     * @memberof UserItemDataDto
+     */
+    'IsStarted'?: boolean | null;
+    /**
      * Gets or sets the item identifier.
      * @type {string}
      * @memberof UserItemDataDto

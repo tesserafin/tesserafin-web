@@ -839,6 +839,12 @@ export interface BaseItemDto {
      */
     'ScreenshotImageTags'?: Array<string> | null;
     /**
+     * Gets or sets the number of seasons of a series, without the specials. It comes with the child count.
+     * @type {number}
+     * @memberof BaseItemDto
+     */
+    'SeasonCount'?: number | null;
+    /**
      * Gets or sets the season identifier.
      * @type {string}
      * @memberof BaseItemDto

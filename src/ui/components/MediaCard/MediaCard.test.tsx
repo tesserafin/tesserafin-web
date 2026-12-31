@@ -342,6 +342,32 @@ describe('MediaCard — theme presentation (RFC-0007 §4.6)', () => {
         expect(calls).toEqual(['played', 'menu']);
     });
 
+    it('lets its picture do one thing and its title another', () => {
+        const pressed: string[] = [];
+        act(() => {
+            root.render(
+                <MediaCard
+                    title='Lost'
+                    imageAspect='poster'
+                    href='#/details?id=lost'
+                    imageAction={{
+                        label: 'Resume Lost',
+                        onClick: () => pressed.push('resume')
+                    }}
+                />
+            );
+        });
+        const button = container.querySelector('button');
+        const links = [...container.querySelectorAll('a')];
+
+        expect(button?.getAttribute('aria-label')).toBe('Resume Lost');
+        expect(button?.closest('a')).toBeNull();
+        expect(links.map((link) => link.textContent)).toEqual(['Lost']);
+        expect(links[0].getAttribute('href')).toBe('#/details?id=lost');
+        act(() => button?.click());
+        expect(pressed).toEqual(['resume']);
+    });
+
     it('stays a single link when it has nothing else to offer', () => {
         act(() => {
             root.render(

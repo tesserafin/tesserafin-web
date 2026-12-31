@@ -3,6 +3,7 @@ import type { AxiosRequestConfig } from 'axios';
 
 import { useApi } from 'hooks/useApi';
 import {
+    BaseItemKind as ItemKind,
     getLibraryApi,
     ImageType,
     ItemFields,
@@ -121,7 +122,13 @@ export const fetchLibraryItems = async (
                 params.letter === NON_ALPHA_LETTER
                     ? NON_ALPHA_NAME_LESS_THAN
                     : undefined,
-            fields: [ItemFields.PrimaryImageAspectRatio],
+            fields: params.includeItemTypes.includes(ItemKind.Series)
+                ? [
+                      ItemFields.PrimaryImageAspectRatio,
+                      ItemFields.ChildCount,
+                      ItemFields.RecursiveItemCount
+                  ]
+                : [ItemFields.PrimaryImageAspectRatio],
             enableImageTypes: [ImageType.Primary],
             imageTypeLimit: 1
         },

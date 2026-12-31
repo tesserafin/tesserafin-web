@@ -442,7 +442,7 @@
         },
         {
             "path": "models/base-item-dto.ts",
-            "sha256": "65c8c5d17f1c5844761b05fef397f7eb72054850084d5707540e3f819a25756d"
+            "sha256": "a8d83caf66e9bf41a6f078aa82f4ba3a2049efda68bbddce2fa840adcea3a957"
         },
         {
             "path": "models/base-item-kind.ts",
@@ -1698,7 +1698,7 @@
         },
         {
             "path": "models/user-item-data-dto.ts",
-            "sha256": "c62f19e7e4dbb18ae66654e8a23e1c9e944b8b0ba047cd8ca4a288323a871dd8"
+            "sha256": "e66a339f380a03f2e13c8d233bdb5792c6fa3e7c4653f1c6f5e1d0d76cc550ba"
         },
         {
             "path": "models/user-policy.ts",

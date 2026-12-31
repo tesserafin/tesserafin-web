@@ -211,4 +211,44 @@ test.describe('a series on a real server', () => {
         expect(after.get('S02E05')!.UserData.Played).toBe(true);
         await page.context().close();
     });
+
+    test('goes on from its picture in the library, and opens its page from its name', async ({
+        browser
+    }) => {
+        const page = await viewer.open(browser);
+        const library = await viewer.library();
+        const card = page
+            .locator('[data-rf-slot="media-card"]')
+            .filter({ hasText: 'Long Series' });
+        const picture = card.getByRole('button', {
+            name: 'Resume Long Series'
+        });
+
+        // Nobody has begun it: the whole card is a link to its page.
+        await page.goto(`/#/library/${library}`);
+        await expect(card).toContainText('2 seasons · 110 episodes');
+        await expect(picture).toHaveCount(0);
+        await card.click();
+        await page.waitForURL(`**/#/details?id=${viewer.start.Id}**`);
+
+        const episodes = await viewer.episodes();
+        await viewer.stoppedAt(episodes.get('S01E01')!.Id, 10);
+        await page.goto(`/#/library/${library}`);
+        await page.reload();
+        await picture.click();
+        await expectPlaying(viewer, page, 'S01E01');
+        expect(
+            await page.evaluate(
+                () => document.querySelector('video')!.currentTime
+            )
+        ).toBeGreaterThanOrEqual(9.9);
+
+        await page.goBack();
+        await card.getByRole('link', { name: 'Long Series' }).click();
+        await page.waitForURL(`**/#/details?id=${viewer.start.Id}**`);
+        await expect(playButton(page, /^Resume S01E01/)).toBeVisible({
+            timeout: 25_000
+        });
+        await page.context().close();
+    });
 });

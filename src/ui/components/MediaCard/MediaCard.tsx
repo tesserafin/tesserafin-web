@@ -72,6 +72,8 @@ export interface MediaCardProps {
     /** Links to other destinations, on a line of their own under `subtitle`, joined by " / ". */
     subtitleLinks?: MediaCardLink[];
     actions?: MediaCardAction[];
+    /** What pressing the artwork does when it is not to open `href`: the title still does that. */
+    imageAction?: Pick<MediaCardAction, 'label' | 'onClick'>;
     onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
     /** Shown in place of the image when `imageUrl` is absent or does not load; the title when omitted. */
     placeholderIcon?: ReactNode;
@@ -125,6 +127,7 @@ export const MediaCard: FC<MediaCardProps> = ({
     selection,
     subtitleLinks,
     actions,
+    imageAction,
     onContextMenu,
     placeholderIcon,
     className
@@ -254,24 +257,44 @@ export const MediaCard: FC<MediaCardProps> = ({
      * may nest inside an `<a>`. The artwork and the title are then two links to `href` — the
      * artwork one out of the tab order and hidden from assistive technology, so the card is still
      * one stop and one name — and the actions and subtitle links sit beside them.
+     * With an `imageAction` the artwork is a button of its own.
      */
-    if (actions?.length || subtitleLinks?.length) {
+    if (actions?.length || subtitleLinks?.length || imageAction) {
         return (
             <div
                 className={`${classes} rf-media-card--composite`}
                 data-rf-slot='media-card'
                 {...presentationAttrs}
             >
-                <a
-                    className='rf-media-card__image-wrap'
-                    href={href}
-                    onClick={onClick}
-                    onContextMenu={onContextMenu}
-                    tabIndex={-1}
-                    aria-hidden='true'
-                >
-                    {imageContent}
-                </a>
+                {imageAction ? (
+                    <button
+                        type='button'
+                        className='rf-media-card__image-wrap rf-media-card__image-button'
+                        aria-label={imageAction.label}
+                        title={imageAction.label}
+                        onClick={imageAction.onClick}
+                        onContextMenu={onContextMenu}
+                    >
+                        {imageContent}
+                        <span
+                            className='rf-media-card__play'
+                            aria-hidden='true'
+                        >
+                            <Icon name='play_arrow' />
+                        </span>
+                    </button>
+                ) : (
+                    <a
+                        className='rf-media-card__image-wrap'
+                        href={href}
+                        onClick={onClick}
+                        onContextMenu={onContextMenu}
+                        tabIndex={-1}
+                        aria-hidden='true'
+                    >
+                        {imageContent}
+                    </a>
+                )}
                 <span className='rf-media-card__text'>
                     <a
                         className='rf-media-card__title rf-media-card__link'

@@ -1,6 +1,7 @@
+import { seriesCardProps } from 'apps/modern/utils/seriesCard';
 import globalize from 'lib/globalize';
 import type { BaseItemDto } from 'lib/tesserafin-sdk';
-import { CollectionType, ImageType } from 'lib/tesserafin-sdk';
+import { BaseItemKind, CollectionType, ImageType } from 'lib/tesserafin-sdk';
 import type { MediaCardImageAspect, MediaCardProps } from 'ui';
 import {
     getCanonicalLibraryUrl,
@@ -177,6 +178,16 @@ const getItemImageUrl = (
     });
 };
 
+/** Folders to the server, but with a page that says what they are (mirrors `appRouter.getRouteUrl`). */
+const HAS_DETAILS = new Set<BaseItemDto['Type']>([
+    BaseItemKind.Series,
+    BaseItemKind.Season,
+    BaseItemKind.BoxSet,
+    BaseItemKind.Playlist,
+    BaseItemKind.MusicAlbum,
+    BaseItemKind.MusicArtist
+]);
+
 /** Route segment for each `CollectionType` with a dedicated library page (`RootAppRouter`/legacy routes). */
 const LIBRARY_ROUTE_BY_COLLECTION_TYPE: Partial<
     Record<CollectionType, string>
@@ -242,7 +253,7 @@ const getItemHref = (item: BaseItemDto, fallbackServerId?: string): string => {
         return `#/mixed?topParentId=${id}&collectionType=mixed`;
     }
 
-    if (item.IsFolder) {
+    if (item.IsFolder && !HAS_DETAILS.has(item.Type)) {
         return `#/list?parentId=${id}&serverId=${serverId}`;
     }
 
@@ -272,7 +283,8 @@ export const toMediaCardProps = (
         progressPercent: watch.progressPercent,
         played: watch.played,
         playedLabel: globalize.translate('Watched'),
-        href: getItemHref(item, apiClient?.serverId?.())
+        href: getItemHref(item, apiClient?.serverId?.()),
+        ...seriesCardProps(item)
     };
 };
 

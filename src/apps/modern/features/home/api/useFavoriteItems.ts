@@ -4,6 +4,7 @@ import type { AxiosRequestConfig } from 'axios';
 import { useApi } from 'hooks/useApi';
 import {
     type BaseItemKind,
+    ItemFields,
     ItemFilter,
     ItemSortBy,
     type LibraryApiGetItemsRequest,
@@ -42,6 +43,7 @@ export const useFavoriteItems = (includeItemTypes?: BaseItemKind[]) => {
             filters: [ItemFilter.IsFavorite],
             recursive: true,
             includeItemTypes,
+            fields: [ItemFields.ChildCount, ItemFields.RecursiveItemCount],
             limit: FAVORITE_ITEMS_LIMIT,
             sortBy: [ItemSortBy.SortName]
         })

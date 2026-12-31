@@ -268,8 +268,8 @@ describe('one surface, four media families', () => {
 
         expect(hrefs[0]).toBe('#/details?id=movie-1&serverId=server-1');
         expect(hrefs[1]).toBe('#/details?id=episode-1&serverId=server-1');
-        // A folder-shaped member goes to the list route, not to the details route.
-        expect(hrefs[2]).toBe('#/list?parentId=album-1&serverId=server-1');
+        // A folder to the server, but an album has a page.
+        expect(hrefs[2]).toBe('#/details?id=album-1&serverId=server-1');
         expect(hrefs[3]).toBe('#/details?id=book-1&serverId=server-1');
     });
 

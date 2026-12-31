@@ -308,6 +308,16 @@ describe('toMediaCardProps()', () => {
         );
     });
 
+    it('opens the page of a series, which is a folder to the server', () => {
+        const props = toMediaCardProps(
+            item({ Id: 'series-1', Type: 'Series', IsFolder: true }),
+            fakeApiClient(),
+            { imageAspect: 'poster' }
+        );
+
+        expect(props.href).toBe('#/details?id=series-1&serverId=srv-1');
+    });
+
     it('routes a generic folder without a dedicated page to #/list', () => {
         const apiClient = fakeApiClient();
         const folder = item({

@@ -2,6 +2,17 @@
 export const CARD_LINK =
     ':is(a[data-rf-slot="media-card"], a.rf-media-card__link)[href]';
 
+/** The box a card is drawn in, whatever it holds. */
+export const CARD_BOX = '[data-rf-slot="media-card"]';
+
+/** The link of the card that an element is in, or that it is. */
+export const cardLinkOf = (element: Element | null | undefined) => {
+    const box = element?.closest(CARD_BOX);
+    return box?.matches(CARD_LINK)
+        ? (box as HTMLAnchorElement)
+        : box?.querySelector<HTMLAnchorElement>(CARD_LINK);
+};
+
 /**
  * The media card a plain left click is about to open, or nothing when the browser should handle the
  * click: modified and new-tab clicks stay native, as do links outside the hash router.

@@ -397,9 +397,11 @@ test.describe('library activation (mobile)', () => {
         page
     }) => {
         await page.goto(`/#/library/${libraryId}`);
+        // The dock shows the libraries that fit, and says "More" for the page of another one.
+        const link = `[data-rf-nav="dock"] a[href*="library/${libraryId}"]`;
         await expect(
-            page.locator(`[data-rf-nav="dock"] a[href*="library/${libraryId}"]`)
-        ).toHaveAttribute('data-rf-current', '', { timeout: 15_000 });
+            page.locator(`:is(${link}:not([inert]), ${MORE})[data-rf-current]`)
+        ).toBeVisible({ timeout: 15_000 });
     });
 
     /** Four destinations, one row, no horizontal page scroll at 360px. */

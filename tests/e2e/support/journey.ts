@@ -76,6 +76,20 @@ export class Viewer {
         return new Map(Items.map((episode) => [labelOf(episode), episode]));
     }
 
+    /** The library that what they watch is in. */
+    async library(): Promise<string> {
+        const answer = await this.session.api.get(
+            `/Items/${this.start.Id}/Ancestors`,
+            { params: { userId: this.session.userId } }
+        );
+        const ancestors = (await answer.json()) as Video[];
+        const library = ancestors.find(
+            ({ Type }) => Type === 'CollectionFolder'
+        );
+        expect(library, 'the library of the series').toBeTruthy();
+        return library!.Id;
+    }
+
     async hasWatched(itemId: string) {
         const answer = await this.session.api.post(
             `/UserPlayedItems/${itemId}`,

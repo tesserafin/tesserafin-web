@@ -14,7 +14,12 @@ import React, {
 import { flushSync } from 'react-dom';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
-import { plainCardNavigation } from 'apps/modern/utils/mediaCardNavigation';
+import {
+    CARD_BOX,
+    CARD_LINK,
+    cardLinkOf,
+    plainCardNavigation
+} from 'apps/modern/utils/mediaCardNavigation';
 import { useApi } from 'hooks/useApi';
 import globalize from 'lib/globalize';
 import { LoadingState, MediaCard, MediaGrid, MediaShelf } from 'ui';
@@ -52,7 +57,6 @@ import { type ImageApiClient, toMediaCardProps } from '../utils/mediaCardProps';
 import { classifyLibraryFailure } from '../utils/libraryAccess';
 import { LibraryItemsEmpty, LibraryItemsFailure } from './LibraryItemsGrid';
 
-const CARD = 'a[data-rf-slot="media-card"][href]';
 /** Names the shelf: its scroller is labelled by this id's heading. One Browse shelf per page. */
 const LIBRARY_SHELF_ID = 'rf-library-shelf';
 /** Where a `?page=` target lands below the top of the viewport. */
@@ -402,7 +406,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         const grid = element?.querySelector<HTMLElement>(
             isShelf ? SHELF_SCROLLER : '[data-rf-slot="media-grid"]'
         );
-        const card = element?.querySelector<HTMLElement>(CARD);
+        const card = element?.querySelector<HTMLElement>(CARD_BOX);
         if (!element || !grid || !card) return;
         const style = getComputedStyle(grid);
         const columns = isShelf
@@ -414,7 +418,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
         const rowGap =
             Number.parseFloat(isShelf ? style.columnGap : style.rowGap) || 0;
         element.style.removeProperty('--rf-library-row-height');
-        const cards = element.querySelectorAll<HTMLElement>(CARD);
+        const cards = element.querySelectorAll<HTMLElement>(CARD_BOX);
         let rowHeight = 0;
         cards.forEach((node) => {
             rowHeight = Math.max(rowHeight, node.offsetHeight);
@@ -464,9 +468,11 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
     useLayoutEffect(() => {
         if (!geometry) return;
         let tallest = isShelf ? shelfCardHeight : geometry.rowHeight;
-        root.current?.querySelectorAll<HTMLElement>(CARD).forEach((node) => {
-            tallest = Math.max(tallest, node.offsetHeight);
-        });
+        root.current
+            ?.querySelectorAll<HTMLElement>(CARD_BOX)
+            .forEach((node) => {
+                tallest = Math.max(tallest, node.offsetHeight);
+            });
         if (isShelf) {
             if (tallest > shelfCardHeight) setShelfCardHeight(tallest);
         } else if (tallest > geometry.rowHeight) {
@@ -605,7 +611,10 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
                 )
         );
         if (target.top !== undefined) {
-            const place = cardWithHref(element, items.get(target.index)?.href);
+            const place = cardWithHref(
+                element,
+                items.get(target.index)?.href
+            )?.closest<HTMLElement>(CARD_BOX);
             if (place) {
                 window.scrollBy({
                     top:
@@ -688,14 +697,16 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
             if (!target) return;
             const index = indexByHref.get(target.href);
             if (index !== undefined && total !== undefined) {
-                const box = target.card.getBoundingClientRect();
+                const card =
+                    target.card.closest<HTMLElement>(CARD_BOX) ?? target.card;
+                const box = card.getBoundingClientRect();
                 rememberLibraryPosition(owner, returnKey, {
                     index,
                     href: target.href,
                     total,
                     ...(isShelf
                         ? {
-                              offset: shelfOffset(element, target.card),
+                              offset: shelfOffset(element, card),
                               top: box.top
                           }
                         : {
@@ -799,7 +810,7 @@ export const ContinuousLibraryGrid: FC<ContinuousLibraryGridProps> = ({
                 return;
             }
             focusedLoader.current = undefined;
-            const href = target.closest(CARD)?.getAttribute('href');
+            const href = cardLinkOf(target)?.getAttribute('href');
             const index = href ? indexByHref.get(href) : undefined;
             focusedHref.current = href ?? undefined;
             if (index !== undefined) setPinnedIndex(index);
@@ -1107,7 +1118,7 @@ type MediaCardProps = ReturnType<typeof toMediaCardProps>;
 
 const cardWithHref = (root: HTMLElement | null, href: string | undefined) =>
     href
-        ? [...(root?.querySelectorAll<HTMLElement>(CARD) ?? [])].find(
+        ? [...(root?.querySelectorAll<HTMLElement>(CARD_LINK) ?? [])].find(
               (node) => node.getAttribute('href') === href
           )
         : undefined;

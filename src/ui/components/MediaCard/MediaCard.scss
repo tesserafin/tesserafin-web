@@ -260,6 +260,48 @@ button.rf-media-card[data-rf-hover='zoom']:hover .rf-media-card__image {
     }
 }
 
+/* The artwork as a button (`imageAction`): it looks like the artwork of any other card, with a mark that says it plays. */
+.rf-media-card__image-button {
+    // The card cuts what goes past it.
+    @include focus.inside;
+
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+}
+
+.rf-media-card__play {
+    position: absolute;
+    top: var(--rf-spacing-xs, 6px);
+    left: var(--rf-spacing-xs, 6px);
+    display: grid;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 60%);
+    color: #fff;
+    place-items: center;
+
+    [data-rf-icon] {
+        font-size: 1.3em;
+    }
+}
+
+.rf-media-card__image-button:is(:hover, :focus-visible) .rf-media-card__play {
+    background: var(--rf-color-primary, #00a4dc);
+    color: var(--rf-color-on-primary, #fff);
+}
+
+// Cut to a shape, the artwork has no corner.
+.rf-media-card[data-rf-shape]:not([data-rf-shape='rectangle']) .rf-media-card__play {
+    inset: 0;
+    margin: auto;
+}
+
 [data-rf-reduced-motion] {
     .rf-media-card {
         transition: none;

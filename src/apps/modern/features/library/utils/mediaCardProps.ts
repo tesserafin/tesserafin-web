@@ -2,6 +2,7 @@ import globalize from 'lib/globalize';
 import { ImageType } from 'lib/tesserafin-sdk';
 import { getWatchState } from 'utils/watchState';
 
+import { seriesCardProps } from 'apps/modern/utils/seriesCard';
 import type { ImageApiClient } from 'apps/modern/features/home/utils/mediaCardProps';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { MediaCardProps } from 'ui';
@@ -106,7 +107,8 @@ export const toMediaCardProps = (
         progressPercent: watch.progressPercent,
         played: watch.played,
         playedLabel: globalize.translate('Watched'),
-        href: getItemHref(item, apiClient?.serverId?.())
+        href: getItemHref(item, apiClient?.serverId?.()),
+        ...seriesCardProps(item)
     };
 };
 

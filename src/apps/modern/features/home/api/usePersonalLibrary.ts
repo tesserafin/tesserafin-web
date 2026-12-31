@@ -10,6 +10,7 @@ import { loadUserDataApi } from 'lib/tesserafin-sdk/httpApis';
 import globalize from 'lib/globalize';
 import {
     BaseItemKind,
+    ItemFields,
     ItemFilter,
     ItemSortBy,
     getLibraryApi,
@@ -35,6 +36,10 @@ export function useWatchlist() {
                     filters: [ItemFilter.IsInWatchlist],
                     includeItemTypes: [BaseItemKind.Movie, BaseItemKind.Series],
                     sortBy: [ItemSortBy.SortName],
+                    fields: [
+                        ItemFields.ChildCount,
+                        ItemFields.RecursiveItemCount
+                    ],
                     startIndex: pageParam,
                     limit: pageSize
                 },
