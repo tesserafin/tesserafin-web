@@ -171,8 +171,13 @@ describe('legacy dialog focus return', () => {
         expect(outerBox?.hasAttribute('inert')).toBe(false);
         expect(app.hasAttribute('inert')).toBe(true);
 
+        // A choice that opens another dialog may leave after that one has come.
+        const next = show();
         close(outer.dialog);
         await outer.closed;
+        expect(app.hasAttribute('inert')).toBe(true);
+        close(next.dialog);
+        await next.closed;
         expect(app.hasAttribute('inert')).toBe(false);
     });
 

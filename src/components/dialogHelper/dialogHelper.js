@@ -42,7 +42,8 @@ function DialogHashHandler(dlg, hash, resolve) {
     const self = this;
     self.originalUrl = window.location.href;
     const activeElement = document.activeElement;
-    const behind = silenceBehind(dlg);
+    openDialogs.push(dlg);
+    silenceBehind();
     let removeScrollLockOnClose = false;
     let unlisten;
 
@@ -133,7 +134,8 @@ function DialogHashHandler(dlg, hash, resolve) {
             }
         }
 
-        for (const one of behind) one.removeAttribute('inert');
+        openDialogs.splice(openDialogs.indexOf(dlg), 1);
+        silenceBehind();
 
         // Restore the opener unless another control has already received focus.
         if (
@@ -203,17 +205,23 @@ function DialogHashHandler(dlg, hash, resolve) {
     }
 }
 
-/**
- * What is under a dialog can be neither reached nor read: not every screen reader heeds `aria-modal`.
- * Returns what was reached until then.
- */
-function silenceBehind(dlg) {
-    if (dlg.getAttribute('aria-modal') !== 'true') return [];
-    const behind = [
-        ...document.querySelectorAll('#reactRoot, .dialogContainer')
-    ].filter((one) => !one.contains(dlg) && !one.hasAttribute('inert'));
-    for (const one of behind) one.setAttribute('inert', '');
-    return behind;
+/** In the order in which they were opened. One may close while a later one is open. */
+const openDialogs = [];
+
+/** What is under a dialog can be neither reached nor read: not every screen reader heeds `aria-modal`. */
+function silenceBehind() {
+    const last = openDialogs
+        .map((one) => one.getAttribute('aria-modal'))
+        .lastIndexOf('true');
+    const above = openDialogs.slice(Math.max(0, last));
+    for (const one of document.querySelectorAll(
+        '#reactRoot, .dialogContainer'
+    )) {
+        one.toggleAttribute(
+            'inert',
+            last >= 0 && !above.some((dialog) => one.contains(dialog))
+        );
+    }
 }
 
 /** A dialog is called what its title says. */

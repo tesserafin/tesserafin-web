@@ -31,7 +31,8 @@ export function arriveAt(page: HTMLElement): () => void {
         // One that has another text since is said again.
         heading.blur();
         heading.focus({ preventScroll: true });
-        return true;
+        // It does not take the focus while something hides it.
+        return document.activeElement === heading;
     };
     if (arrive()) return () => undefined;
 
@@ -43,6 +44,10 @@ export function arriveAt(page: HTMLElement): () => void {
         observer.disconnect();
         clearTimeout(timer);
     };
-    observer.observe(page, { childList: true, subtree: true });
+    observer.observe(page, {
+        childList: true,
+        subtree: true,
+        attributeFilter: ['class', 'hidden', 'style']
+    });
     return stop;
 }

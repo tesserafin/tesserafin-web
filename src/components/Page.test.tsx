@@ -75,6 +75,22 @@ describe('Page', () => {
             expect(said[0]).toBe('One');
         });
 
+        it('once nothing hides it', async () => {
+            // The document of a test gives the focus to what a browser would not.
+            const focus = vi
+                .spyOn(HTMLElement.prototype, 'focus')
+                .mockImplementation(() => {});
+            const heading = <h1>Movies</h1>;
+            show({ key: 'next', children: <div hidden>{heading}</div> });
+            expect(document.activeElement).toBe(document.body);
+
+            focus.mockRestore();
+            show({ key: 'next', children: <div>{heading}</div> });
+            await vi.waitFor(() =>
+                expect(document.activeElement?.textContent).toBe('Movies')
+            );
+        });
+
         it('unless something in it has it already', () => {
             show({
                 key: 'next',
