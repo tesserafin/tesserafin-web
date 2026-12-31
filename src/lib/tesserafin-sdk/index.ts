@@ -35,6 +35,7 @@ import { StudioApi } from './generated/api/studio-api';
 import { SystemApi } from './generated/api/system-api';
 import { UserApi } from './generated/api/user-api';
 import { UserViewApi } from './generated/api/user-view-api';
+import { WebhooksApi } from './generated/api/webhooks-api';
 
 /**
  * Per-tag generated-client convenience factories, one per `*Api` class actually consumed so far -
@@ -90,6 +91,10 @@ export const getMovieApi = (api: TesserafinApi): MovieApi =>
  */
 export const getAuthenticationApi = (api: TesserafinApi): AuthenticationApi =>
     new AuthenticationApi(api.configuration, undefined, api.axiosInstance);
+
+/** The applications that are told what happens (`apps/dashboard/features/webhooks/`). */
+export const getWebhooksApi = (api: TesserafinApi): WebhooksApi =>
+    new WebhooksApi(api.configuration, undefined, api.axiosInstance);
 
 /**
  * Added for the dashboard devices and sessions features (`apps/dashboard/features/devices/`,

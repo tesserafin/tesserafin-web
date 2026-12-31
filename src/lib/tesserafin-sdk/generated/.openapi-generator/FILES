@@ -53,6 +53,7 @@ api/user-data-api.ts
 api/user-view-api.ts
 api/video-api.ts
 api/web-socket-tickets-api.ts
+api/webhooks-api.ts
 api/year-api.ts
 base.ts
 common.ts
@@ -145,6 +146,7 @@ models/create-content-pack-request.ts
 models/create-playback-session-request.ts
 models/create-playlist-dto.ts
 models/create-user-by-name.ts
+models/create-webhook-dto.ts
 models/culture-dto.ts
 models/custom-database-option.ts
 models/custom-database-options.ts
@@ -440,3 +442,5 @@ models/video3-dformat.ts
 models/virtual-folder-info.ts
 models/web-socket-message.ts
 models/web-socket-ticket-dto.ts
+models/webhook-delivery.ts
+models/webhook-info.ts

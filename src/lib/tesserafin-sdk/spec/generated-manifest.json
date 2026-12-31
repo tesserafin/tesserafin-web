@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 440,
+    "fileCount": 444,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "8e8a5ce0751e25ef1f06d2f0010b6b108cd42be889145b14fb246afd0c94e012"
+            "sha256": "8e1cb33250a072f81dd2c49f5b76e90447896fa62a7ac6dc6587a7aa05e2bc47"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -14,7 +14,7 @@
         },
         {
             "path": "api.ts",
-            "sha256": "40e742d05df66f771ce7c1e35c59acc6e1b887f558d9db369afaef9b5bda27c2"
+            "sha256": "1b4f245d15692136c5626e0e3b8e8b747ac6abc81d91a07e5d34cb1fae9a1248"
         },
         {
             "path": "api/adoption-api.ts",
@@ -219,6 +219,10 @@
         {
             "path": "api/web-socket-tickets-api.ts",
             "sha256": "085b58b6dd418939d2477a8a8e12552724eca9315d367ba934b5ac309524a8d5"
+        },
+        {
+            "path": "api/webhooks-api.ts",
+            "sha256": "4d895c162bb9968b2e50820d429aa247b5aadb7b700f1c07bd6f220460a73900"
         },
         {
             "path": "api/year-api.ts",
@@ -585,6 +589,10 @@
             "sha256": "a46318dad275e9a45078e6f7c9d8851ca6e4853f09b7830478c14f551e898858"
         },
         {
+            "path": "models/create-webhook-dto.ts",
+            "sha256": "16b30d098bd5e901367db20b71f56b380057eaad9b8b54adb9ec6e6ed469ddc9"
+        },
+        {
             "path": "models/culture-dto.ts",
             "sha256": "4e6d6fab50faf8811d587a9419f2e08f011f71fabc62227026fd4fd89b8d8da0"
         },
@@ -778,7 +786,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "f91b57242075b394a035abe812bb941eb8e986af7b76f39d9ba088a65b04cceb"
+            "sha256": "4da86275de3cf4b080ab09ec3fc3563a668391eb8ba3a48bad8b88fe4bf8b713"
         },
         {
             "path": "models/iso-type.ts",
@@ -1763,6 +1771,14 @@
         {
             "path": "models/web-socket-ticket-dto.ts",
             "sha256": "b0d704498e9ea28a45f2909992d9f3deec50ffc31016824082f94ab30801d2af"
+        },
+        {
+            "path": "models/webhook-delivery.ts",
+            "sha256": "8cdbb7a91e4374c84148e28755e76b5fad0dd9d95ce484defe05c58ee49802d5"
+        },
+        {
+            "path": "models/webhook-info.ts",
+            "sha256": "ebd6ed40eb29af475bd4cde56b6c3bf9e96cd77ebac09252df155e1a4e3376b4"
         }
     ]
 }

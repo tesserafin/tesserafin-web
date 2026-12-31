@@ -64,5 +64,6 @@ export * from './api/user-data-api';
 export * from './api/user-view-api';
 export * from './api/video-api';
 export * from './api/web-socket-tickets-api';
+export * from './api/webhooks-api';
 export * from './api/year-api';
 

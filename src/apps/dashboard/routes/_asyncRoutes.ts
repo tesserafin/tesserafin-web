@@ -9,6 +9,7 @@ export const ASYNC_ADMIN_ROUTES: AsyncRoute[] = [
     { path: 'devices', type: AppType.Dashboard },
     { path: 'settings', type: AppType.Dashboard },
     { path: 'keys', type: AppType.Dashboard },
+    { path: 'webhooks', type: AppType.Dashboard },
     { path: 'jellyfin-import', type: AppType.Dashboard },
     {
         path: 'jellyfin-import/:sessionId',

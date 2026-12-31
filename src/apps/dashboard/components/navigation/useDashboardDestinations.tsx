@@ -60,6 +60,7 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
         entries: [
             ['/networking', 'TabNetworking', <Icon name='lan' key='' />],
             ['/keys', 'HeaderApiKeys', <Icon name='vpn_key' key='' />],
+            ['/webhooks', 'HeaderWebhooks', <Icon name='webhook' key='' />],
             ['/backups', 'HeaderBackups', <Icon name='backup' key='' />],
             [
                 '/jellyfin-import',
