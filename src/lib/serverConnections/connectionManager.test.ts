@@ -119,7 +119,7 @@ describe('the version of the server', () => {
 
         const result = await connectionManager.connectToServer(manualServer());
 
-        expect(MINIMUM_VERSION).toBe('0.3.0');
+        expect(MINIMUM_VERSION).toBe('0.4.0');
         expect(result.State).toBe(ConnectionState.ServerSignIn);
     });
 

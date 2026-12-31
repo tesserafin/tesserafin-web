@@ -14000,8 +14000,8 @@
   },
   "info": {
     "title": "Tesserafin API",
-    "version": "0.3.0",
-    "x-tesserafin-version": "0.3.0"
+    "version": "0.4.0",
+    "x-tesserafin-version": "0.4.0"
   },
   "openapi": "3.0.4",
   "paths": {
@@ -45558,6 +45558,7 @@
         "security": [
           {
             "CustomAuthentication": [
+              "RequiresElevation",
               "DefaultAuthorization"
             ]
           }
@@ -45802,6 +45803,7 @@
         "security": [
           {
             "CustomAuthentication": [
+              "RequiresElevation",
               "DefaultAuthorization"
             ]
           }

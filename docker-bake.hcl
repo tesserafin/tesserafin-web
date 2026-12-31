@@ -8,7 +8,7 @@
 # build timestamps; docker/build-assets.sh passes the flags that do so.
 
 variable "VERSION" {
-  default = "0.3.0"
+  default = "0.4.0"
 }
 
 # Full 40-char commit SHA of the tesserafin-web tree being built.
