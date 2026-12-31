@@ -37,22 +37,23 @@ test('draws the home page of the person in every theme, apart from the page', as
     await serveShell(serve, { answers: [resuming, viewAnswers(MOVIES)] });
     await page.goto('/#/appearance');
     await drawn(page);
-    const heroes = await page
-        .locator('.rf-theme-frame iframe')
-        .evaluateAll((frames) =>
-            frames.map((frame) => {
-                const inside = (frame as HTMLIFrameElement).contentDocument!;
-                const hero = inside.querySelector(
-                    '[data-rf-slot="home-hero"]'
-                )!;
-                return {
-                    theme: inside.documentElement.dataset.rfTheme,
-                    font: getComputedStyle(hero.querySelector('h2')!)
-                        .fontFamily,
-                    page: getComputedStyle(inside.body).backgroundColor
-                };
-            })
-        );
+    const frames = page.locator('.rf-theme-frame iframe');
+    // The theme comes first, then what the home page shows.
+    for (const frame of await frames.all())
+        await expect(
+            frame.contentFrame().locator('[data-rf-slot="home-hero"] h2')
+        ).toBeAttached();
+    const heroes = await frames.evaluateAll((frames) =>
+        frames.map((frame) => {
+            const inside = (frame as HTMLIFrameElement).contentDocument!;
+            const hero = inside.querySelector('[data-rf-slot="home-hero"]')!;
+            return {
+                theme: inside.documentElement.dataset.rfTheme,
+                font: getComputedStyle(hero.querySelector('h2')!).fontFamily,
+                page: getComputedStyle(inside.body).backgroundColor
+            };
+        })
+    );
     expect(heroes.map(({ theme }) => theme)).toEqual([
         'official.classic',
         'official.edition',
