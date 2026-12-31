@@ -33,7 +33,7 @@ function film(
 
     console.log(file);
     mkdirSync(dirname(file), { recursive: true });
-    const partial = `${file}.part.${extension}`;
+    const partial = `${file}.part.${process.pid}.${extension}`;
     execFileSync(
         'ffmpeg',
         [
