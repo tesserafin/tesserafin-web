@@ -87,7 +87,9 @@ test.describe('desktop manager', () => {
         expect(creations).toHaveLength(2);
         expect(creations[1].body).toEqual({
             Name: 'Sunday mornings',
-            Description: null
+            Description: null,
+            Media: 'Any',
+            FillsItself: false
         });
     });
 

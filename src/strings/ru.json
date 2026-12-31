@@ -1207,7 +1207,6 @@
     "MediaSegmentType.Recap": "В предыдущих сериях",
     "PlaylistError.UpdateFailed": "Ошибка обновления плей-листа",
     "HeaderMediaSegmentActions": "Действия с медиасегментами",
-    "Anime": "Аниме",
     "MediaSegmentAction.AskToSkip": "Спрашивать прежде чем пропускать",
     "MediaSegmentSkipPrompt": "Пропустить {0}",
     "HeaderNextEpisode": "Следующий эпизод",

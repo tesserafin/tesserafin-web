@@ -1,8 +1,11 @@
 import Button from 'ui/components/Button/Button';
+import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import React, {
@@ -14,12 +17,17 @@ import React, {
 } from 'react';
 
 import globalize from 'lib/globalize';
+import { ContentPackMedia } from 'lib/tesserafin-sdk/generated/models/content-pack-media';
 
+import type { ContentPackDto } from '../adapters/contentPacksApi';
+import { PACK_MEDIA, packMediaOf } from '../constants/packMedia';
 import { isNameConflictError } from '../utils/contentPackWriteErrors';
 
 export interface ContentPackFormValues {
     Name: string;
     Description?: string | null;
+    Media: ContentPackMedia;
+    FillsItself: boolean;
 }
 
 export interface ContentPackFormDialogProps {
@@ -27,8 +35,8 @@ export interface ContentPackFormDialogProps {
     /** Dialog heading. Create and rename are the same form under two titles. */
     title: string;
     submitLabel: string;
-    initialName?: string;
-    initialDescription?: string | null;
+    /** The pack to change. Without one, the form makes a new one. */
+    pack?: ContentPackDto | null;
     isPending: boolean;
     error: unknown;
     onSubmit: (values: ContentPackFormValues) => void;
@@ -36,10 +44,10 @@ export interface ContentPackFormDialogProps {
 }
 
 /**
- * The create/rename form (#138 §7).
+ * The form of a new pack and of one that is there (#138 §7).
  *
- * One component for both, because they are the same form: a name, an optional description, and a
- * submit. Splitting them would put the trimming rule, the conflict message and the pending state in
+ * One component for both, because they are the same form: a name, an optional description, what the
+ * pack is for, whether it fills itself, and a submit. Splitting them would put the trimming rule, the conflict message and the pending state in
  * two places that could disagree.
  *
  * ## What is validated here, and what is not
@@ -57,27 +65,30 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
     open,
     title,
     submitLabel,
-    initialName = '',
-    initialDescription = '',
+    pack,
     isPending,
     error,
     onSubmit,
     onClose
 }) => {
     const errorId = useId();
-    const [name, setName] = useState(initialName);
-    const [description, setDescription] = useState(initialDescription ?? '');
+    const helpId = useId();
+    const [name, setName] = useState(pack?.Name ?? '');
+    const [description, setDescription] = useState(pack?.Description ?? '');
+    const [media, setMedia] = useState(packMediaOf(pack).value);
+    const [fillsItself, setFillsItself] = useState(Boolean(pack?.FillsItself));
     const [touched, setTouched] = useState(false);
 
-    // Re-seed whenever the dialog is opened for a different pack: a rename dialog reused for a
-    // second pack must show that pack's name, not the previous one's.
+    // Again whenever the dialog is opened for a different pack.
     useEffect(() => {
         if (open) {
-            setName(initialName);
-            setDescription(initialDescription ?? '');
+            setName(pack?.Name ?? '');
+            setDescription(pack?.Description ?? '');
+            setMedia(packMediaOf(pack).value);
+            setFillsItself(Boolean(pack?.FillsItself));
             setTouched(false);
         }
-    }, [open, initialName, initialDescription]);
+    }, [open, pack]);
 
     const trimmed = name.trim();
     const isEmpty = trimmed.length === 0;
@@ -90,7 +101,9 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
             Name: trimmed,
             // An empty description is sent as `null`, not as `''`: "no description" is a value the
             // server understands, and an empty string would be a description that renders as blank.
-            Description: description.trim() === '' ? null : description.trim()
+            Description: description.trim() === '' ? null : description.trim(),
+            Media: media,
+            FillsItself: fillsItself && media !== ContentPackMedia.Any
         });
     };
 
@@ -141,6 +154,58 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
                                 setDescription(event.target.value)
                             }
                         />
+                        <TextField
+                            select
+                            fullWidth
+                            name='contentPackMedia'
+                            label={globalize.translate('LabelContentPackMedia')}
+                            value={media}
+                            onChange={(event) => {
+                                const next = event.target
+                                    .value as ContentPackMedia;
+                                // What one expects of a pack of the films is all the films.
+                                if (media === ContentPackMedia.Any)
+                                    setFillsItself(true);
+                                setMedia(next);
+                            }}
+                            slotProps={{ select: { native: true } }}
+                        >
+                            {PACK_MEDIA.map(({ value, label }) => (
+                                <option key={value} value={value}>
+                                    {globalize.translate(label)}
+                                </option>
+                            ))}
+                        </TextField>
+                        {media !== ContentPackMedia.Any && (
+                            <div>
+                                <FormControlLabel
+                                    control={
+                                        <Checkbox
+                                            name='contentPackFillsItself'
+                                            checked={fillsItself}
+                                            onChange={(event) =>
+                                                setFillsItself(
+                                                    event.target.checked
+                                                )
+                                            }
+                                            slotProps={{
+                                                input: {
+                                                    'aria-describedby': helpId
+                                                }
+                                            }}
+                                        />
+                                    }
+                                    label={globalize.translate(
+                                        'OptionContentPackFillsItself'
+                                    )}
+                                />
+                                <FormHelperText id={helpId}>
+                                    {globalize.translate(
+                                        'OptionContentPackFillsItselfHelp'
+                                    )}
+                                </FormHelperText>
+                            </div>
+                        )}
                     </Stack>
 
                     {message && (

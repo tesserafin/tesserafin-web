@@ -1194,7 +1194,6 @@
     "LabelFallbackMaxStreamingBitrate": "Vara-asetus striimin enimmäisbittinopeudelle (Mbps)",
     "AllowStreamSharingHelp": "Salli Tesserafinin kopioida sama mpegts striimi virittimeltä usealle käyttäjälle. Tämä on hyödyllistä jos virittimeltä saatava striimien määrä ei riitä, mutta voi myös aiheuttaa toisto-ongelmia.",
     "AlwaysBurnInSubtitleWhenTranscodingHelp": "Polta tekstitykset kiinteästi kuvaan aina transkoodatessa. Tämä varmistaa tekstitysten oikean ajoituksen, mutta transkoodausnopeus kärsii.",
-    "Anime": "Anime",
     "LabelAllowFmp4TranscodingContainer": "Salli fMP4 säiliömuoto transkoodauksessa",
     "LabelScreensaverTime": "Näytönsäästäjän aika",
     "LabelQsvDevice": "QSV Laite",

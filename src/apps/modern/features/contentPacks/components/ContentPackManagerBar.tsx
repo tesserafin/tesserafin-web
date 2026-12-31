@@ -251,14 +251,14 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
                                     data-rf-slot='button'
                                     data-rf-button='second'
                                     data-content-packs='rename'
-                                    aria-label={`${globalize.translate('ButtonRename')}: ${pack.Name}`}
+                                    aria-label={`${globalize.translate('Edit')}: ${pack.Name}`}
                                     onClick={(event) => {
                                         restoreFocusTo.current =
                                             event.currentTarget;
                                         setRenaming(pack);
                                     }}
                                 >
-                                    {globalize.translate('ButtonRename')}
+                                    {globalize.translate('Edit')}
                                 </button>
                                 <button
                                     type='button'
@@ -299,10 +299,9 @@ const ContentPackManagerBar: FC<{ packs: ContentPackDto[] }> = ({ packs }) => {
 
             <ContentPackFormDialog
                 open={renaming !== null}
-                title={globalize.translate('HeaderRenameContentPack')}
+                title={globalize.translate('HeaderEditContentPack')}
                 submitLabel={globalize.translate('Save')}
-                initialName={renaming?.Name ?? ''}
-                initialDescription={renaming?.Description ?? ''}
+                pack={renaming}
                 isPending={updateMutation.isPending}
                 error={updateMutation.error}
                 onSubmit={onRename}

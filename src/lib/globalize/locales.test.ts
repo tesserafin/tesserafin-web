@@ -12,6 +12,9 @@ const read = (file: string): Record<string, string> =>
 
 const english = Object.keys(read('en-us.json'));
 
+/** The share of the texts from which a language is offered. */
+const COMPLETE = 0.9;
+
 /** The share of the English texts that each dictionary has, by the name of its language. */
 const shares = Object.fromEntries(
     readdirSync(STRINGS).map((file) => {
@@ -61,13 +64,15 @@ describe('the texts of the interface', () => {
 });
 
 describe('the languages of the interface', () => {
-    it.each(locales)('has 95 % of the texts in $name', ({ lang }) => {
-        expect(shares[normalizeLocaleName(lang)]).toBeGreaterThanOrEqual(0.95);
+    it.each(locales)('has 90 % of the texts in $name', ({ lang }) => {
+        expect(shares[normalizeLocaleName(lang)]).toBeGreaterThanOrEqual(
+            COMPLETE
+        );
     });
 
     it('offers every language that is complete', () => {
         const complete = Object.keys(shares).filter(
-            (lang) => shares[lang] >= 0.95
+            (lang) => shares[lang] >= COMPLETE
         );
         expect(
             locales.map(({ lang }) => normalizeLocaleName(lang)).sort()

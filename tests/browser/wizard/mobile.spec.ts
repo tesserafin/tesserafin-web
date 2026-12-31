@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 
 import { expect, test } from '../support/test';
 import {
+    CHOSEN,
     PACKS_PAGE,
     addCustomPack,
     createUser,
@@ -85,9 +86,9 @@ test('the packs can be chosen and submitted by touch', async ({
     expect(submit?.height).toBeGreaterThanOrEqual(44);
 
     await page.tap(
-        `${PACKS_PAGE} .wizardPackRow[data-pack="Music"] .wizardPackToggle`
+        `${PACKS_PAGE} .wizardPackRow[data-pack="Sport"] .wizardPackToggle`
     );
-    await expect(page.locator('#suggestedPack1Selected')).toBeChecked();
+    await expect(page.locator('#suggestedPack5Selected')).toBeChecked();
     await addCustomPack(page, 'Kids');
     await page.tap(
         `${PACKS_PAGE} .wizardArrangement:has(#radioContentPackFirst)`
@@ -96,7 +97,7 @@ test('the packs can be chosen and submitted by touch', async ({
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
 
-    expect(names().sort()).toEqual(['Kids', 'Music']);
+    expect(names().sort()).toEqual([...CHOSEN, 'Kids', 'Sport'].sort());
     expect(
         server.asked('POST /Users/Configuration').at(-1)?.body
     ).toMatchObject({ ContentPackBrowsingPreference: 'ContentPackFirst' });
@@ -109,17 +110,16 @@ test('every field keeps a usable width, whatever is chosen or typed', async ({
     await serveFirstRun(serve, { layout: 'mobile' });
     await createUser(page);
     await openPacksStep(page);
-    await expect(page.locator(FIELDS)).toHaveCount(10);
-    await expectUsable(page, 'nothing chosen');
+    await expect(page.locator(FIELDS)).toHaveCount(12);
+    await expectUsable(page, 'as it opens');
 
-    await selectPack(page, 'Music');
-    await selectPack(page, 'Movies and series');
-    await expectUsable(page, 'two packs chosen');
+    await selectPack(page, 'Sport');
+    await expectUsable(page, 'another pack chosen');
 
     await renamePack(page, 'Music', LONG_NAME);
     await expectUsable(page, 'a pack with a long name');
     // The caret brings the end of a long name into view.
-    const renamed = page.locator('#suggestedPack1Name');
+    const renamed = page.locator('#suggestedPack2Name');
     await renamed.press('End');
     await expect
         .poll(() =>

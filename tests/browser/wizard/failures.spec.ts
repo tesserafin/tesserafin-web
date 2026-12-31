@@ -2,6 +2,7 @@
 import { reply } from '../support/server';
 import { expect, test } from '../support/test';
 import {
+    CHOSEN,
     LIBRARY_PAGE,
     NAME,
     PACKS_PAGE,
@@ -67,14 +68,13 @@ test('packs that fail in part do not advance, and a second try creates none twic
     });
     await createUser(page);
     await openPacksStep(page);
-    for (const name of ['Music', 'Sport', 'Podcasts'])
-        await selectPack(page, name);
+    for (const name of ['Sport', 'Podcasts']) await selectPack(page, name);
     await submitPacks(page);
 
     await expect(page.locator(PACKS_ERROR)).toBeVisible();
     expect(page.url()).toContain('/wizard/packs');
     // What was created stays.
-    expect(names().sort()).toEqual(['Music', 'Podcasts']);
+    expect(names().sort()).toEqual([...CHOSEN, 'Podcasts'].sort());
 
     accept();
     server.forget();
@@ -199,7 +199,7 @@ test('a pack added twice is there once', async ({ page, serve }) => {
     const { names } = await serveFirstRun(serve);
     await createUser(page);
     await openPacksStep(page);
-    for (const name of ['Opera', 'opera', 'music']) {
+    for (const name of ['Opera', 'opera', 'sport']) {
         await page.fill('#txtCustomPackName', name);
         await page.click('.btnAddCustomPack');
     }
@@ -208,5 +208,5 @@ test('a pack added twice is there once', async ({ page, serve }) => {
     ).toHaveCount(1);
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/);
-    expect(names().sort()).toEqual(['music', 'opera']);
+    expect(names().sort()).toEqual([...CHOSEN, 'opera', 'sport']);
 });

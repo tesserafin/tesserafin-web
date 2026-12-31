@@ -74,6 +74,7 @@ export * from './collection-type-options';
 export * from './container-profile';
 export * from './content-pack-browsing-preference';
 export * from './content-pack-dto';
+export * from './content-pack-media';
 export * from './content-pack-membership-provenance';
 export * from './content-pack-origin';
 export * from './country-info';

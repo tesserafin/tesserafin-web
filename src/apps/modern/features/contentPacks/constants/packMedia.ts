@@ -1,0 +1,63 @@
+import { ContentPackMedia } from 'lib/tesserafin-sdk/generated/models/content-pack-media';
+import type { MediaCardImageAspect } from 'ui';
+
+interface PackMedia {
+    value: ContentPackMedia;
+    label: string;
+    /** The type of the items it holds when it fills itself. */
+    itemType?: string;
+    /** The shape of their pictures. Without one, the theme decides. */
+    imageAspect?: MediaCardImageAspect;
+}
+
+/** What a pack can be for, in the order of the form. */
+export const PACK_MEDIA: readonly PackMedia[] = [
+    { value: ContentPackMedia.Any, label: 'OptionPackForAnything' },
+    {
+        value: ContentPackMedia.Movies,
+        label: 'Movies',
+        itemType: 'Movie',
+        imageAspect: 'poster'
+    },
+    {
+        value: ContentPackMedia.Series,
+        label: 'Series',
+        itemType: 'Series',
+        imageAspect: 'poster'
+    },
+    {
+        value: ContentPackMedia.Music,
+        label: 'TabMusic',
+        itemType: 'MusicAlbum',
+        imageAspect: 'square'
+    },
+    {
+        value: ContentPackMedia.Photos,
+        label: 'Photos',
+        itemType: 'Photo',
+        imageAspect: 'square'
+    },
+    {
+        value: ContentPackMedia.Books,
+        label: 'Books',
+        itemType: 'Book',
+        imageAspect: 'poster'
+    }
+];
+
+interface Pack {
+    Media?: ContentPackMedia | null;
+    FillsItself?: boolean | null;
+}
+
+export const packMediaOf = (pack: Pack | null | undefined): PackMedia =>
+    PACK_MEDIA.find(({ value }) => value === pack?.Media) ?? PACK_MEDIA[0];
+
+/** Whether an item is in the pack because of its type: nobody can take it out. */
+export const isInByItself = (
+    pack: Pack,
+    itemType: string | null | undefined
+): boolean =>
+    Boolean(
+        pack.FillsItself && itemType && packMediaOf(pack).itemType === itemType
+    );

@@ -1,10 +1,8 @@
 /**
  * The capability gate, and the only expression of it in the Web (#138 §7).
  *
- * The gate is exactly `UserPolicy.EnableContentPackManagement === true`. It is NOT
- * `IsAdministrator`: the server publishes a dedicated capability precisely so that a deployment can
- * grant pack management to someone who is not an administrator, and substituting the role here
- * would silently re-impose a policy the server does not have.
+ * It is the rule of the server: an administrator may, and so may whoever was given
+ * `EnableContentPackManagement`.
  *
  * ## What this gate is for, and what it is not
  *
@@ -28,7 +26,8 @@ import { useApi } from 'hooks/useApi';
 
 export const canManageContentPacks = (
     policy: UserPolicy | null | undefined
-): boolean => policy?.EnableContentPackManagement === true;
+): boolean =>
+    Boolean(policy?.IsAdministrator || policy?.EnableContentPackManagement);
 
 /**
  * Whether the acting user may manage content packs.

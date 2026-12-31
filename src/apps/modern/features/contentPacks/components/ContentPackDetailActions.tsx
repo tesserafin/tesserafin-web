@@ -66,8 +66,7 @@ export const isContentPackDeletedState = (
  *
  * ## The gate
  *
- * `useContentPackManagement()` — `EnableContentPackManagement === true`, and nothing else. A
- * non-manager's DOM contains neither control, exactly as on the mosaic. That is a courtesy: the
+ * `useContentPackManagement()`: an administrator, or who was given the right. A non-manager's DOM contains neither control, exactly as on the mosaic. That is a courtesy: the
  * server refuses the write either way.
  */
 const ContentPackDetailActions: FC<{ pack: ContentPackDto }> = ({ pack }) => {
@@ -132,13 +131,13 @@ const ContentPackDetailActions: FC<{ pack: ContentPackDto }> = ({ pack }) => {
                 data-rf-slot='button'
                 data-rf-button='second'
                 data-content-packs='detail-rename'
-                aria-label={`${globalize.translate('ButtonRename')}: ${pack.Name ?? ''}`}
+                aria-label={`${globalize.translate('Edit')}: ${pack.Name ?? ''}`}
                 onClick={(event) => {
                     restoreFocusTo.current = event.currentTarget;
                     setRenaming(true);
                 }}
             >
-                {globalize.translate('ButtonRename')}
+                {globalize.translate('Edit')}
             </button>
             <button
                 type='button'
@@ -157,10 +156,9 @@ const ContentPackDetailActions: FC<{ pack: ContentPackDto }> = ({ pack }) => {
 
             <ContentPackFormDialog
                 open={isRenaming}
-                title={globalize.translate('HeaderRenameContentPack')}
+                title={globalize.translate('HeaderEditContentPack')}
                 submitLabel={globalize.translate('Save')}
-                initialName={pack.Name ?? ''}
-                initialDescription={pack.Description ?? ''}
+                pack={pack}
                 isPending={updateMutation.isPending}
                 error={updateMutation.error}
                 onSubmit={onRename}

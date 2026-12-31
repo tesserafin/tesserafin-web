@@ -986,7 +986,6 @@
     "Alternate": "Alternativno",
     "AlternateDVD": "Alternativni DVD",
     "DeleteServerConfirmation": "Jeste li sigurni da želite obrisati ovaj poslužitelj?",
-    "Anime": "Anime",
     "Editor": "Uređivač",
     "DateModified": "Datum izmjenjivanja",
     "AllowStreamSharingHelp": "Dopusti Tesserafinu da udvostruči mpegts stream iz tunera i podijeli novu kopiju streama sa svojim klijentima. Ovo je korisno kada tuner ima ograničen broj stream-ova, no može uzrokovati poteškoće pri reprodukciji.",

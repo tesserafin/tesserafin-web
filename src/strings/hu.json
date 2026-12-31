@@ -1194,7 +1194,6 @@
     "LabelFallbackMaxStreamingBitrate": "Visszaesési max streamelési bitráta (Mbps)",
     "LabelQsvDevice": "QSV Eszköz",
     "Letterer": "Levelező",
-    "Anime": "Anime",
     "FallbackMaxStreamingBitrateHelp": "A legmagasabb streamelési bitráta van használva visszaesésként amikor az ffprobe nem tudja meghatározni a forrás bitrátáját. Ez segíti a klienseket abban, hogy ne kérjenek egy nagyon nagy transzkódoklási bitrátát, ami azt okozhatja, hogy a lejátszó nem tudja lejátszani, és túl lesz töltődve az enkóder.",
     "HeaderNewPlaylist": "Új lejátszási lista",
     "LabelQsvDeviceHelp": "Add meg az Intel QSV eszközt egy több videókártyás rendszerban. A Linuxon ez a render node, pl. /dev/dri/renderD128. A windowson, ez az eszköz index ami 0-tól kezdődik. Hagyd üresen, hacsaknem tudod, hogy mit csinálsz.",

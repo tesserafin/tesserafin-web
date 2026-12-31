@@ -111,6 +111,16 @@ describe('populated list', () => {
         ).toEqual(['Zulu', 'Alpha', 'Mike']);
     });
 
+    it('leaves out a pack that fills itself while it holds nothing', async () => {
+        packsQuery.data = [
+            { ...packsQuery.data![1], FillsItself: true },
+            { ...packsQuery.data![0], FillsItself: true }
+        ];
+        const { container } = await render();
+        expect(cards(container)).toHaveLength(1);
+        expect(container.textContent).not.toContain('Alpha');
+    });
+
     it('shows VisibleItemCount verbatim, including a zero', async () => {
         const { container } = await render();
 
@@ -231,21 +241,6 @@ describe('management affordances', () => {
         ).toBeNull();
         // Ordinary browsing is unaffected.
         expect(cards(container)).toHaveLength(3);
-    });
-
-    it('are absent for an administrator who lacks the capability', async () => {
-        apiState.user = {
-            Id: 'user-1',
-            Policy: {
-                IsAdministrator: true,
-                EnableContentPackManagement: false
-            }
-        };
-        const { container } = await render();
-
-        expect(
-            container.querySelector('[data-content-packs="manager"]')
-        ).toBeNull();
     });
 
     it('appear for a user who has the capability', async () => {

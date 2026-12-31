@@ -1,38 +1,31 @@
 import { readFileSync } from 'node:fs';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import english from '../../../../../strings/en-us.json';
 
-import { suggestedContentPackNames } from './suggestedPacks';
+import { suggestedContentPacks } from './suggestedPacks';
 
 vi.mock('lib/globalize', () => ({
     default: { translate: (key: keyof typeof english) => english[key] }
 }));
 
-describe('suggestedContentPackNames', () => {
-    let names: string[];
-    beforeAll(() => {
-        names = suggestedContentPackNames();
-    });
-
+describe('suggestedContentPacks', () => {
     it('is the contract §3.7 suggestion list', () => {
-        expect(names).toEqual([
-            'Movies and series',
-            'Music',
-            'Photos and home video',
-            'Sport',
-            'Concerts',
-            'Theatre and performances',
-            'Podcasts',
-            'Audiobooks',
-            'Anime'
+        expect(
+            suggestedContentPacks().map(({ name, media }) => [name, media])
+        ).toEqual([
+            ['Movies', 'Movies'],
+            ['Series', 'Series'],
+            ['Music', 'Music'],
+            ['Photos', 'Photos'],
+            ['Books', 'Books'],
+            ['Sport', 'Any'],
+            ['Concerts', 'Any'],
+            ['Theatre and performances', 'Any'],
+            ['Podcasts', 'Any'],
+            ['Audiobooks', 'Any'],
+            ['Anime', 'Any']
         ]);
-    });
-
-    it('is data — plain strings, no identity a code path could key on', () => {
-        for (const name of names) {
-            expect(typeof name).toBe('string');
-        }
     });
 
     /**
@@ -54,7 +47,7 @@ describe('suggestedContentPackNames', () => {
         });
 
         const importers = files.filter((file) =>
-            /suggestedContentPackNames|constants\/suggestedPacks/.test(
+            /suggestedContentPacks|constants\/suggestedPacks/.test(
                 readFileSync(file, 'utf8')
             )
         );

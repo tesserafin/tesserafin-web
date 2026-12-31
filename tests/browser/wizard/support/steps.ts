@@ -95,6 +95,9 @@ export async function openPacksStep(page: Page): Promise<void> {
 const packRow = (page: Page, name: string) =>
     page.locator(`${PACKS_PAGE} .wizardPackRow[data-pack="${name}"]`);
 
+/** Those that the step chooses: one for each media, which fills itself. */
+export const CHOSEN = ['Books', 'Movies', 'Music', 'Photos', 'Series'];
+
 export async function selectPack(page: Page, name: string): Promise<void> {
     await packRow(page, name).getByRole('checkbox').check();
 }
@@ -114,6 +117,12 @@ export async function addCustomPack(page: Page, name: string): Promise<void> {
         `${PACKS_PAGE} .wizardPackRow[data-custom="true"] input[type="text"]`,
         { timeout: 10_000 }
     );
+}
+
+/** Leaves only what a test chooses itself. */
+export async function clearPacks(page: Page): Promise<void> {
+    for (const name of CHOSEN)
+        await packRow(page, name).getByRole('checkbox').uncheck();
 }
 
 export const submitPacks = (page: Page) =>

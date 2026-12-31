@@ -1180,7 +1180,6 @@
     "MediaSegmentType.Intro": "Introdução",
     "HeaderNewPlaylist": "Nova playlist",
     "VideoCodecTagNotSupported": "A etiqueta do codec de vídeo não é suportada",
-    "Anime": "Animé",
     "AlwaysBurnInSubtitleWhenTranscodingHelp": "Incorpora todas as legendas quando a transcodificação é acionada. Isto assegura que as legendas são sincronizadas após a transcodificação, à custa de uma velocidade de transcodificação reduzida.",
     "AlwaysBurnInSubtitleWhenTranscoding": "Incorporar sempre legendas durante a transcodificação",
     "DateModified": "Data de modificação",

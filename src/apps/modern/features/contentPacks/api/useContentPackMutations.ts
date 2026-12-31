@@ -45,14 +45,10 @@ import {
     removeContentPackItem,
     reorderContentPacks,
     updateContentPack,
-    type ContentPackDto
+    type ContentPackDto,
+    type ContentPackWriteBody
 } from '../adapters/contentPacksApi';
 import { contentPackKeys } from './contentPackKeys';
-
-export interface ContentPackWriteBody {
-    Name: string;
-    Description?: string | null;
-}
 
 export interface ContentPackMembership {
     packId: string;
@@ -109,6 +105,13 @@ export const useUpdateContentPack = () => {
                 }),
                 queryClient.invalidateQueries({
                     queryKey: contentPackKeys.list(user?.Id)
+                }),
+                // It may fill itself with something else now.
+                queryClient.invalidateQueries({
+                    queryKey: contentPackKeys.itemsForPack(user?.Id, packId)
+                }),
+                queryClient.invalidateQueries({
+                    queryKey: contentPackKeys.forItemAll(user?.Id)
                 })
             ]);
         }

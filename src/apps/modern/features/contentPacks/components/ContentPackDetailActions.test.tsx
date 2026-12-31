@@ -74,6 +74,8 @@ const PACK: ContentPackDto = {
     Id: 'pack:opaque/id',
     Name: 'Sunday films',
     Description: 'Rainy afternoons',
+    Media: 'Movies',
+    FillsItself: true,
     VisibleItemCount: 7,
     RepresentativeItemId: 'item-1'
 };
@@ -171,21 +173,6 @@ describe('the capability gate', () => {
         expect(q(container, '[data-probe="detail"]')).not.toBeNull();
     });
 
-    it('is not satisfied by IsAdministrator', async () => {
-        apiState.user = {
-            Id: 'user-1',
-            Policy: {
-                IsAdministrator: true,
-                EnableContentPackManagement: false
-            }
-        };
-        const { container } = await render();
-
-        expect(
-            q(container, '[data-content-packs="detail-manager"]')
-        ).toBeNull();
-    });
-
     it('draws both controls for a manager', async () => {
         const { container } = await render();
 
@@ -221,7 +208,12 @@ describe('rename from the detail route', () => {
         ).mock.calls[0];
         expect(variables).toEqual({
             packId: 'pack:opaque/id',
-            body: { Name: 'Sunday classics', Description: 'Rainy afternoons' }
+            body: {
+                Name: 'Sunday classics',
+                Description: 'Rainy afternoons',
+                Media: 'Movies',
+                FillsItself: true
+            }
         });
     });
 

@@ -101,6 +101,11 @@ const ExpertFields: FC<FieldsProps & { devices: Choice[] }> = ({
             isOn={policy.EnableCollectionManagement}
         />
         <SwitchField
+            name='EnableContentPackManagement'
+            label='AllowContentPackManagement'
+            isOn={policy.EnableContentPackManagement}
+        />
+        <SwitchField
             name='EnableSubtitleManagement'
             label='AllowSubtitleManagement'
             isOn={policy.EnableSubtitleManagement}

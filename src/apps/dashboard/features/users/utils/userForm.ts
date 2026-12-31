@@ -106,6 +106,7 @@ export const readPolicy = (form: FormData, policy: UserPolicy): UserPolicy => {
         EnableLiveTvAccess: form.has('EnableLiveTvAccess'),
         EnableLiveTvManagement: form.has('EnableLiveTvManagement'),
         EnableCollectionManagement: form.has('EnableCollectionManagement'),
+        EnableContentPackManagement: form.has('EnableContentPackManagement'),
         EnableSubtitleManagement: form.has('EnableSubtitleManagement'),
         EnableRemoteControlOfOtherUsers: form.has(
             'EnableRemoteControlOfOtherUsers'

@@ -610,7 +610,6 @@
     "FallbackMaxStreamingBitrateHelp": "Die maksimum stroom bitrate word as 'n terugval gebruik wanneer ffprobe nie in staat is om die brondstroom bitrate te bepaal nie. Dit help om te voorkom dat kliënte 'n buitensporig hoë transkodering bitrate aanvra, wat die speler kan laat faal en die kodeerder kan oorlaai.",
     "ErrorDeletingLyrics": "Daar was 'n fout om die lirieke van die bediener te verwyder. Kontroleer asseblief dat Tesserafin skryftoegang tot die media-gids het en probeer weer.",
     "HeaderAddLyrics": "Voeg Lirieke Toe",
-    "Anime": "Anime",
     "IgnoreDts": "Ignoreer DTS (dekoderings-tydstempel)",
     "Illustrator": "Illustreerder",
     "HeaderNewPlaylist": "Nuwe Snitlys",

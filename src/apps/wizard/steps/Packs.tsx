@@ -10,9 +10,10 @@ import {
     fetchContentPacks
 } from 'apps/modern/features/contentPacks/adapters/contentPacksApi';
 import { saveBrowsingPreference } from 'apps/modern/features/contentPacks/adapters/saveBrowsingPreference';
-import { suggestedContentPackNames } from 'apps/modern/features/contentPacks/constants/suggestedPacks';
+import { suggestedContentPacks } from 'apps/modern/features/contentPacks/constants/suggestedPacks';
 import globalize from 'lib/globalize';
 import { ContentPackBrowsingPreference } from 'lib/tesserafin-sdk/generated/models/content-pack-browsing-preference';
+import { ContentPackMedia } from 'lib/tesserafin-sdk/generated/models/content-pack-media';
 import Button from 'ui/components/Button/Button';
 import { Icon } from 'ui/components/Icon/Icon';
 import { Title } from 'ui/components/Title/Title';
@@ -24,18 +25,26 @@ interface PackRow {
     /** The name it starts with, which stays what it is found by once it is renamed. */
     key: string;
     name: string;
+    media: ContentPackMedia;
     selected: boolean;
     custom: boolean;
 }
 
 const same = (name: string) => name.trim().toLowerCase();
 
-/** The chosen names, each once. */
+/** The chosen packs, each name once. */
 const chosen = (rows: PackRow[]) => [
     ...new Map(
         rows
             .filter((row) => row.selected && row.name.trim())
-            .map((row) => [same(row.name), row.name.trim()])
+            .map((row) => [
+                same(row.name),
+                {
+                    Name: row.name.trim(),
+                    Media: row.media,
+                    FillsItself: row.media !== ContentPackMedia.Any
+                }
+            ])
     ).values()
 ];
 
@@ -63,10 +72,12 @@ const ARRANGEMENTS = [
 const Packs = () => {
     const arrangementTitle = useId();
     const [rows, setRows] = useState<PackRow[]>(() =>
-        suggestedContentPackNames().map((name) => ({
+        suggestedContentPacks().map(({ name, media }) => ({
             key: name,
             name,
-            selected: false,
+            media,
+            // One that fills itself asks for no work, and shows once it holds something.
+            selected: media !== ContentPackMedia.Any,
             custom: false
         }))
     );
@@ -100,7 +111,13 @@ const Packs = () => {
         else
             setRows((all) => [
                 ...all,
-                { key: name, name, selected: true, custom: true }
+                {
+                    key: name,
+                    name,
+                    media: ContentPackMedia.Any,
+                    selected: true,
+                    custom: true
+                }
             ]);
         setAdded('');
         field.current?.focus();
@@ -108,9 +125,9 @@ const Packs = () => {
 
     const submit = async () => {
         const api = wizardApi();
-        const names = chosen(rows);
+        const packs = chosen(rows);
         // A second try, after a failure in the middle, makes only those that are missing.
-        const there = names.length
+        const there = packs.length
             ? new Set(
                   (await fetchContentPacks(api)).map((pack) =>
                       same(pack.Name ?? '')
@@ -118,9 +135,9 @@ const Packs = () => {
               )
             : new Set();
         let failed = false;
-        for (const Name of names) {
-            if (there.has(same(Name))) continue;
-            await createContentPack(api, { Name }).catch(() => {
+        for (const pack of packs) {
+            if (there.has(same(pack.Name))) continue;
+            await createContentPack(api, pack).catch(() => {
                 failed = true;
             });
         }

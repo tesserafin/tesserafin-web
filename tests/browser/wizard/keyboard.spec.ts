@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 
 import { expect, test } from '../support/test';
 import {
+    CHOSEN,
     PACKS_PAGE,
     createUser,
     openPacksStep,
@@ -38,15 +39,15 @@ test('the packs can be chosen, renamed and submitted by keyboard alone', async (
     await openPacksStep(page);
     await page.locator(PACKS_PAGE).focus();
 
-    await tabTo(page, '#suggestedPack1Selected');
+    await tabTo(page, '#suggestedPack5Selected');
     await page.keyboard.press('Space');
-    await expect(page.locator('#suggestedPack1Selected')).toBeChecked();
+    await expect(page.locator('#suggestedPack5Selected')).toBeChecked();
 
     // The name of the same row is the very next stop.
     await page.keyboard.press('Tab');
-    await expect(page.locator('#suggestedPack1Name')).toBeFocused();
+    await expect(page.locator('#suggestedPack5Name')).toBeFocused();
     await page.keyboard.press('Control+a');
-    await page.keyboard.type('Weeknight music');
+    await page.keyboard.type('Weeknight sport');
 
     // In a radio group Tab stops at the chosen one, and an arrow chooses the other.
     await tabTo(page, '#radioMediaFamilyFirst');
@@ -57,7 +58,7 @@ test('the packs can be chosen, renamed and submitted by keyboard alone', async (
     await tabTo(page, `${PACKS_PAGE} button[type="submit"]`);
     await page.keyboard.press('Enter');
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
-    expect(names()).toEqual(['Weeknight music']);
+    expect(names().sort()).toEqual([...CHOSEN, 'Weeknight sport'].sort());
     expect(
         server.asked('POST /Users/Configuration').at(-1)?.body
     ).toMatchObject({ ContentPackBrowsingPreference: 'ContentPackFirst' });

@@ -23,6 +23,7 @@ import {
     useContentPack,
     useContentPackItems
 } from '../api/useContentPackQueries';
+import { packMediaOf } from '../constants/packMedia';
 import ContentPackDetailActions from './ContentPackDetailActions';
 
 /** One page of a pack. Matches the paging convention the library grid already uses. */
@@ -143,8 +144,9 @@ const ContentPackItems: FC<ContentPackItemsProps> = ({
  *
  * ## Aspect
  *
- * One aspect for the grid, taken from the resolved `presentation.mediaCard.imageAspect` — the
- * contract names that value as "the DEFAULT a consuming route may read". A per-family aspect would
+ * One aspect for the grid: that of the media the pack is for, or, for a pack that is for anything, the
+ * resolved `presentation.mediaCard.imageAspect` — the contract names that value as "the DEFAULT a
+ * consuming route may read". A per-family aspect would
  * need a new media-family classifier, and adding a third one is exactly what this milestone is
  * forbidden to do. Artwork selection and destination still differ per item, through the Home
  * adapter, which is where the family differences actually live.
@@ -250,7 +252,10 @@ const ContentPackBrowse: FC = () => {
             <ContentPackItems
                 itemsQuery={itemsQuery}
                 apiClient={apiClient}
-                imageAspect={presentation.mediaCard.imageAspect}
+                imageAspect={
+                    packMediaOf(pack).imageAspect ??
+                    presentation.mediaCard.imageAspect
+                }
                 label={pack?.Name ?? ''}
                 page={page}
                 totalPages={totalPages}

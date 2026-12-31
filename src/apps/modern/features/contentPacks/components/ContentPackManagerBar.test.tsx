@@ -136,12 +136,11 @@ const qa = <T extends Element>(root: ParentNode, selector: string) => [
 ];
 
 describe('the capability gate', () => {
-    it('is exactly EnableContentPackManagement', async () => {
+    it('opens to an administrator and to who was given the right', async () => {
         for (const policy of [
             {},
             { EnableContentPackManagement: false },
-            { IsAdministrator: true },
-            { IsAdministrator: true, EnableContentPackManagement: false }
+            { IsAdministrator: false }
         ]) {
             apiState.user = { Id: 'user-1', Policy: policy };
             const { container, unmount } = await render();
@@ -152,12 +151,18 @@ describe('the capability gate', () => {
             unmount();
         }
 
-        apiState.user = {
-            Id: 'user-1',
-            Policy: { EnableContentPackManagement: true }
-        };
-        const { container } = await render();
-        expect(q(container, '[data-content-packs="manager"]')).not.toBeNull();
+        for (const policy of [
+            { EnableContentPackManagement: true },
+            { IsAdministrator: true, EnableContentPackManagement: false }
+        ]) {
+            apiState.user = { Id: 'user-1', Policy: policy };
+            const { container, unmount } = await render();
+            expect(
+                q(container, '[data-content-packs="manager"]'),
+                JSON.stringify(policy)
+            ).not.toBeNull();
+            unmount();
+        }
     });
 
     it('renders no affordance at all, rather than a disabled one', async () => {
@@ -324,9 +329,42 @@ describe('create and rename', () => {
         await settle(1);
 
         expect(createMutation.mutate).toHaveBeenCalledWith(
-            { Name: 'Road trip', Description: null },
+            {
+                Name: 'Road trip',
+                Description: null,
+                Media: 'Any',
+                FillsItself: false
+            },
             expect.anything()
         );
+    });
+
+    it('offers to fill a pack that is for one media, and does it unless refused', async () => {
+        await openDialog('[data-content-packs="create"]');
+        const form = dialogForm()!;
+        type(form.querySelector<HTMLInputElement>('input')!, 'Shows');
+        expect(form.querySelector('[type="checkbox"]')).toBeNull();
+
+        const media = form.querySelector('select')!;
+        media.value = 'Series';
+        media.dispatchEvent(new Event('change', { bubbles: true }));
+        await settle(1);
+        const fills = form.querySelector<HTMLInputElement>(
+            '[name="contentPackFillsItself"]'
+        );
+        expect(fills?.checked).toBe(true);
+        form.requestSubmit();
+        await settle(1);
+        fills?.click();
+        await settle(1);
+        form.requestSubmit();
+        await settle(1);
+
+        const sent = createMutation.mutate.mock.calls.map(([body]) => body);
+        expect(sent).toMatchObject([
+            { Name: 'Shows', Media: 'Series', FillsItself: true },
+            { Name: 'Shows', Media: 'Series', FillsItself: false }
+        ]);
     });
 
     it('shows the duplicate-name message for a 409 and the generic one otherwise', async () => {
@@ -373,7 +411,15 @@ describe('create and rename', () => {
         await settle(1);
 
         expect(updateMutation.mutate).toHaveBeenCalledWith(
-            { packId: 'pack-2', body: { Name: 'Renamed', Description: null } },
+            {
+                packId: 'pack-2',
+                body: {
+                    Name: 'Renamed',
+                    Description: null,
+                    Media: 'Any',
+                    FillsItself: false
+                }
+            },
             expect.anything()
         );
     });

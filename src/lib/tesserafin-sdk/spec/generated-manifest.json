@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 435,
+    "fileCount": 436,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "05471ff853adcf516c31f5c895493c1e5df44e2d1eea019da8854b664161738a"
+            "sha256": "a5bab91ca17a7d2b9bf0b3f909a3ecd030c6324c59b8c82b59a9b2d36b2f7e66"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -542,7 +542,11 @@
         },
         {
             "path": "models/content-pack-dto.ts",
-            "sha256": "65252e78aaa339e7a61ec8b0ee66707c0b4ae044184a7eb40f5dd7271c75b358"
+            "sha256": "17244ff9cf075835bc03f69bd57eaa5e23d8e1823ede57d65fba5b9bd4174459"
+        },
+        {
+            "path": "models/content-pack-media.ts",
+            "sha256": "40a390aed0c1099a6681ef1996bca7fe0568dd976c4d8900d0f17926e7dc9df6"
         },
         {
             "path": "models/content-pack-membership-provenance.ts",
@@ -558,7 +562,7 @@
         },
         {
             "path": "models/create-content-pack-request.ts",
-            "sha256": "1819042fc712ef9604f3339e6697992945525e583918fd2d5418dca2eb6f0bfd"
+            "sha256": "9a783114da3109483367b2ea2678c5b92a5e2a1d6354af6a57c03a2f83ff1d62"
         },
         {
             "path": "models/create-playback-session-request.ts",
@@ -766,7 +770,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "9abafda076bb374b95a88f5ab952d7ca896ad0ceeed8b96d128b4076a65efb53"
+            "sha256": "078fdab4e5ab980079e653c0ef3a61d80eea45a7cef73113d062f957f7b1e241"
         },
         {
             "path": "models/iso-type.ts",
@@ -1642,7 +1646,7 @@
         },
         {
             "path": "models/update-content-pack-request.ts",
-            "sha256": "64d049c613eabbb016047d5b6b7c4ae9a90f1bdce6bfb9f67c1dac94c084c6b8"
+            "sha256": "3c7dc21ba453988c742664219a1242bdcbee1e7b4851e5b7759f58e2f26cbdde"
         },
         {
             "path": "models/update-library-options-dto.ts",

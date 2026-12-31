@@ -1206,7 +1206,6 @@
     "MediaSegmentType.Preview": "Eelvaate",
     "MediaSegmentType.Outro": "Lõputiitrite",
     "MediaSegmentType.Recap": "Kokkuvõtte",
-    "Anime": "Anime",
     "LabelQsvDeviceHelp": "Määra seade, mida kasutatakse Intel QSV jaoks mitme GPUga süsteemi puhul. Linuxi korral on see renderdussõlm, nt /dev/dri/renderD128. Windowsil on see seadme indeks alates 0'st. Jäta see tühjaks, kui sa ei tea, mida see tähendab.",
     "PlaylistError.UpdateFailed": "Tekkis tõrge esitusloendi muutmisel",
     "HeaderMediaSegmentActions": "Meedialõikude toimingud",

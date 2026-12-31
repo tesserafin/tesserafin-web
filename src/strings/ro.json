@@ -1172,7 +1172,6 @@
     "MediaSegmentAction.Skip": "Sări",
     "MediaSegmentType.Intro": "Introducere",
     "Inker": "Desenator",
-    "Anime": "Animație Japoneză",
     "AlwaysBurnInSubtitleWhenTranscodingHelp": "Inscripționați toate subtitrările atunci când este declanșată transcodarea. Acest lucru asigură sincronizarea subtitrarilor după transcodare cu prețul unei viteze de transcodare reduse.",
     "FallbackMaxStreamingBitrateHelp": "Rata de biți maximă de streaming este utilizată ca alternativă atunci când ffprobe nu poate determina rata de biți a fluxului sursă. Acest lucru ajută la prevenirea clienților să solicite o rată de biți de transcodare excesiv de mare, ceea ce ar putea duce la defecțiunea playerului și la supraîncărcarea codificatorului.",
     "LabelAllowFmp4TranscodingContainer": "Permite containerul de transcodare fMP4",

@@ -14,10 +14,12 @@ import {
     useContentPacks,
     useContentPacksForItem
 } from '../api/useContentPackQueries';
+import { isInByItself } from '../constants/packMedia';
 
 export interface ContentPackAssignmentProps {
     open: boolean;
     itemId: string;
+    itemType?: string | null;
     onClose: () => void;
 }
 
@@ -40,6 +42,9 @@ export interface ContentPackAssignmentProps {
  * A repeated add is a successful no-op at the server, so a row that is already a member does not
  * pre-check anything before sending — see the adapter's note on composite uniqueness.
  *
+ * A pack that fills itself with items of this type holds this one whatever is chosen here: its box is
+ * checked, cannot be changed, and says why.
+ *
  * ## Nothing here is a permission check
  *
  * The component is only rendered when `EnableContentPackManagement` is true, and the caller does
@@ -48,6 +53,7 @@ export interface ContentPackAssignmentProps {
 const ContentPackAssignment: FC<ContentPackAssignmentProps> = ({
     open,
     itemId,
+    itemType,
     onClose
 }) => {
     // Both reads are switched off entirely while the dialog is closed: an affordance that is not on
@@ -98,6 +104,12 @@ const ContentPackAssignment: FC<ContentPackAssignmentProps> = ({
                 {packs.map((pack) => {
                     const packId = pack.Id ?? '';
                     const isMember = memberIds.has(packId);
+                    const isFixed = isInByItself(pack, itemType);
+                    let action = `${globalize.translate('ContentPackAssignAdd')}: ${pack.Name}`;
+                    if (isMember)
+                        action = `${globalize.translate('ContentPackAssignRemove')}: ${pack.Name}`;
+                    if (isFixed)
+                        action = `${pack.Name}: ${globalize.translate('ContentPackAssignFixed')}`;
                     return (
                         <li key={packId} data-content-packs='assign-item'>
                             <label className='rf-toggle-label'>
@@ -107,12 +119,8 @@ const ContentPackAssignment: FC<ContentPackAssignmentProps> = ({
                                     data-content-packs='assign-toggle'
                                     data-pack-id={packId}
                                     checked={isMember}
-                                    disabled={isWriting}
-                                    aria-label={
-                                        isMember
-                                            ? `${globalize.translate('ContentPackAssignRemove')}: ${pack.Name}`
-                                            : `${globalize.translate('ContentPackAssignAdd')}: ${pack.Name}`
-                                    }
+                                    disabled={isWriting || isFixed}
+                                    aria-label={action}
                                     onChange={() => {
                                         const membership = { packId, itemId };
                                         if (isMember) {
@@ -124,6 +132,13 @@ const ContentPackAssignment: FC<ContentPackAssignmentProps> = ({
                                 />
                                 {pack.Name}
                             </label>
+                            {isFixed && (
+                                <p data-content-packs='assign-fixed'>
+                                    {globalize.translate(
+                                        'ContentPackAssignFixed'
+                                    )}
+                                </p>
+                            )}
                         </li>
                     );
                 })}

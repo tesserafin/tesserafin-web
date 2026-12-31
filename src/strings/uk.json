@@ -1209,7 +1209,6 @@
     "HeaderMediaSegmentActions": "Дії з медіа сегментами",
     "MediaSegmentAction.AskToSkip": "Запитати про пропуск",
     "MediaSegmentSkipPrompt": "Пропустити {0}",
-    "Anime": "Аніме",
     "HeaderNextEpisode": "Наступний епізод",
     "HeaderNextVideo": "Наступне відео",
     "AutoSubtitleStylingHelp": "Цей режим автоматично перемикається між вбудованим і користувацьким механізмами стилізації субтитрів залежно від типу вашого пристрою.",

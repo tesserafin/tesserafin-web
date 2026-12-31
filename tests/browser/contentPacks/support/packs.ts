@@ -33,7 +33,7 @@ export const MANAGER: User = {
     policy: { EnableContentPackManagement: true }
 };
 export const VIEWER: User = { id: 'user-a', name: 'Viewer' };
-/** The right to manage packs is one of its own: this administrator does not have it. */
+/** May manage packs without having been given the right. */
 export const ADMINISTRATOR: User = {
     id: 'user-a',
     name: 'Administrator',

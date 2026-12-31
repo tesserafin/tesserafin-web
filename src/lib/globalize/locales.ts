@@ -1,6 +1,7 @@
 /**
  * The languages of the interface. What a translation lacks shows in English, so a language is here
- * once it has at least 95 % of the texts, and not before: `locales.test.ts` holds the list to it.
+ * once it has at least 90 % of the texts, and not before: `locales.test.ts` holds the list to it.
+ * The translations wait until the interface is stable; the share goes back to 95 % with them.
  */
 const locales = [
     {

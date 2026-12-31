@@ -1209,7 +1209,6 @@
     "RenderPgsSubtitleHelp": "İstemcinin gömülü altyazıları kullanmak yerine PGS altyazılarını işleyip işlemeyeceğini belirleyin. Bu, istemci tarafı işleme performansı karşılığında sunucu tarafı kod dönüştürmeyi önleyebilir.",
     "LabelQsvDevice": "QSV Aygıtı",
     "LabelQsvDeviceHelp": "Birden fazla GPU olan sistemde Intel QSV destekleyen aygıtı belirtin. Linux'ta bu, render düğümüdür, örneğin /dev/dri/renderD128. Windows'ta bu, 0'dan başlayan aygıt dizinidir. Ne yaptığınızı bilmiyorsanız boş bırakın.",
-    "Anime": "Anime",
     "HeaderNextEpisode": "Sonraki Bölüm",
     "HeaderNextVideo": "Sonraki Video",
     "CustomSplashScreenSize": "Özel görseller en az 1920x1080 boyutunda ve 16:9 en-boy oranında olmalıdır.",

@@ -397,7 +397,6 @@
     "ActivitiesLoadError": "Ekki tókst að hlaða inn efni",
     "AllowStreamSharingHelp": "Gefa leyfi fyrir Tesserafin til að afrita \"mpegts\" streyminu frá móttakaranum og deila afritaða steyminu með m notenda. Þetta er gagnlegt þegar móttakarinn hefur hámarksfjölda fyrir streymi, en getur valdið spilunarvillum.",
     "AlwaysBurnInSubtitleWhenTranscodingHelp": "Brennir alla texta þegar umkóðun hefst. Þetta tryggir samstillingu texta eftir umkóðun á kostnað hægari umkóðun.",
-    "Anime": "Anime",
     "ApiKeysLoadError": "Tókst ekki að hlaða inn API-lyklum",
     "Authors": "Höfundar",
     "Author": "Höfundur",

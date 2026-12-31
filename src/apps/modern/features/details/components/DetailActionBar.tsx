@@ -391,6 +391,7 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
                                 <ContentPackAssignment
                                     open
                                     itemId={item.Id}
+                                    itemType={item.Type}
                                     onClose={() => {
                                         setContentPacksOpen(false);
                                         contentPacksButtonRef.current?.focus();

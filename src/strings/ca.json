@@ -1181,7 +1181,6 @@
     "LabelDropLyricsHere": "Arrossega i deixa-hi anar les lletres, o clica-hi per a cercar-les.",
     "AllowFmp4TranscodingContainerHelp": "Permet el contenidor de transcodificació fMP4 per a aquest sintonitzador, per a habilitar continguts HEVC i HDR. No tots els sintonitzadors són compatibles amb aquest contenidor. Desactiveu-ho si experimenteu problemes de reproducció.",
     "AllowStreamSharingHelp": "Permet que Tesserafin dupliqui el flux mpegts del sintonitzador i comparteixi aquest flux duplicat amb els seus clients. Això és útil quan el sintonitzador té un límit en la quantitat total de reproduccions, però també pot causar problemes de reproducció.",
-    "Anime": "Anime",
     "HeaderEditPlaylist": "Edició de la llista de reproducció",
     "HeaderNewPlaylist": "Llista de reproducció nova",
     "DateModified": "Data de modificació",

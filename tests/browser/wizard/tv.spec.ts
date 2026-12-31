@@ -4,6 +4,7 @@
  */
 import { expect, test } from '../support/test';
 import {
+    CHOSEN,
     PACKS_PAGE,
     createUser,
     openPacksStep,
@@ -20,8 +21,8 @@ test('the packs can be chosen and submitted with a remote', async ({
     await expect(page.locator('html')).toHaveClass(/layout-tv/);
 
     for (const control of [
-        '#suggestedPack0Selected',
-        '#suggestedPack2Selected',
+        '#suggestedPack5Selected',
+        '#suggestedPack7Selected',
         '#radioContentPackFirst'
     ]) {
         await page.locator(control).focus();
@@ -32,10 +33,9 @@ test('the packs can be chosen and submitted with a remote', async ({
     await page.keyboard.press('Enter');
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
 
-    expect(names().sort()).toEqual([
-        'Movies and series',
-        'Photos and home video'
-    ]);
+    expect(names().sort()).toEqual(
+        [...CHOSEN, 'Sport', 'Theatre and performances'].sort()
+    );
     expect(
         server.asked('POST /Users/Configuration').at(-1)?.body
     ).toMatchObject({ ContentPackBrowsingPreference: 'ContentPackFirst' });

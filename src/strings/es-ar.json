@@ -1081,7 +1081,6 @@
     "AllowSubtitleManagement": "Permitir que este usuario edite subtítulos",
     "AllowFmp4TranscodingContainerHelp": "Permite el contenedor de transcodificación fMP4 para este sintonizador a fin de habilitar contenido HEVC y HDR. No todos los sintonizadores son compatibles con este contenedor. Desactivá si experimentás problemas de reproducción.",
     "AllowStreamSharingHelp": "Permite que Tesserafin duplique el flujo mpegts del sintonizador y comparta este flujo duplicado con tus clientes. Esto es útil cuando el sintonizador tiene un límite total de conteo de flujos, pero también puede causar problemas de reproducción.",
-    "Anime": "Anime",
     "BackdropScreensaver": "Protector de pantalla de fondo",
     "ConfirmDeleteLyrics": "Borrar estas letras las va a eliminar tanto del sistema de archivos como de tu biblioteca de medios. ¿Estás seguro que deseás continuar?",
     "Author": "Autor",

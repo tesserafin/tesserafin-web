@@ -1094,7 +1094,6 @@
     "AlwaysBurnInSubtitleWhenTranscoding": "Toujours incruster les sous-titres lors du transcodage",
     "AlwaysBurnInSubtitleWhenTranscodingHelp": "Incruster tous les sous-titres lorsque le transcodage se déclenche. Cela garantit la synchronisation des sous-titres après le transcodage, au prix d'une vitesse de transcodage réduite.",
     "TabDashboard": "Tableau de bord",
-    "Anime": "Anime",
     "Suggestions": "Suggestions",
     "TabAdvanced": "Avancé",
     "TabLogs": "Journaux",

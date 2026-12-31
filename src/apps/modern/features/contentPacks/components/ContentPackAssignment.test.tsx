@@ -106,11 +106,12 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-const render = async (open = true) => {
+const render = async (open = true, itemType = 'Movie') => {
     const tree = mountRoute(
         <ContentPackAssignment
             open={open}
             itemId={ITEM}
+            itemType={itemType}
             onClose={() => undefined}
         />
     );
@@ -125,6 +126,33 @@ const toggles = () => [
 ];
 
 describe('what the dialog shows', () => {
+    it('keeps the box of a pack that holds every item of this type', async () => {
+        const films = {
+            Id: 'pack-4',
+            Name: 'Films',
+            Media: 'Movies',
+            FillsItself: true
+        } as const;
+        packsQuery.data = [...ALL_PACKS, films];
+        membershipQuery.data = [films];
+        const tree = await render();
+        expect(toggles().map(({ disabled }) => disabled)).toEqual([
+            false,
+            false,
+            false,
+            true
+        ]);
+        expect(toggles()[3].checked).toBe(true);
+        expect(toggles()[3].getAttribute('aria-label')).toBe(
+            'Films: ContentPackAssignFixed'
+        );
+        tree.unmount();
+
+        // A concert was put in it by hand.
+        await render(true, 'MusicVideo');
+        expect(toggles()[3].disabled).toBe(false);
+    });
+
     it('lists every accessible pack, marking the ones the item is already in', async () => {
         await render();
 

@@ -14,6 +14,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ContentPackMedia } from './content-pack-media';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ContentPackOrigin } from './content-pack-origin';
 
 /**
@@ -35,11 +38,23 @@ export interface ContentPackDto {
      */
     'Description'?: string | null;
     /**
+     * Gets or sets a value indicating whether the pack holds everything of its `ContentPackDto.Media`, besides what is put in it.
+     * @type {boolean}
+     * @memberof ContentPackDto
+     */
+    'FillsItself'?: boolean;
+    /**
      * Gets or sets the stable opaque identifier. Unchanged by a rename.
      * @type {string}
      * @memberof ContentPackDto
      */
     'Id'?: string;
+    /**
+     * Gets or sets what the pack is for. The client gives it the experience that suits it.
+     * @type {ContentPackMedia}
+     * @memberof ContentPackDto
+     */
+    'Media'?: ContentPackMedia;
     /**
      * Gets or sets the name.
      * @type {string}

@@ -17,7 +17,11 @@ import { ContentPacksApi } from 'lib/tesserafin-sdk/generated/api/content-packs-
 import type { BaseItemDto } from 'lib/tesserafin-sdk/generated/models/base-item-dto';
 import type { BaseItemDtoQueryResult } from 'lib/tesserafin-sdk/generated/models/base-item-dto-query-result';
 import type { ContentPackDto } from 'lib/tesserafin-sdk/generated/models/content-pack-dto';
+import type { CreateContentPackRequest } from 'lib/tesserafin-sdk/generated/models/create-content-pack-request';
+import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
 import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
+
+export type ContentPackWriteBody = CreateContentPackRequest;
 
 export type { BaseItemDto, BaseItemDtoQueryResult, ContentPackDto };
 
@@ -90,6 +94,8 @@ export const fetchContentPackItems = async (
         packId: query.packId,
         startIndex: query.startIndex,
         limit: query.limit,
+        // What the card of a series says.
+        fields: [ItemFields.ChildCount, ItemFields.RecursiveItemCount],
         enableImages: true,
         enableUserData: true
     });
@@ -115,7 +121,7 @@ export const fetchContentPacksForItem = async (
 /** Operation 3 — create. `409` on a duplicate name, `400` on an invalid one; both propagate. */
 export const createContentPack = async (
     api: TesserafinApi,
-    body: { Name: string; Description?: string | null }
+    body: ContentPackWriteBody
 ): Promise<ContentPackDto> => {
     const { data } = await getContentPacksApi(api).createContentPack({
         createContentPackRequest: body
@@ -132,7 +138,7 @@ export const createContentPack = async (
 export const updateContentPack = async (
     api: TesserafinApi,
     packId: string,
-    body: { Name: string; Description?: string | null }
+    body: ContentPackWriteBody
 ): Promise<ContentPackDto> => {
     const { data } = await getContentPacksApi(api).updateContentPack({
         packId,

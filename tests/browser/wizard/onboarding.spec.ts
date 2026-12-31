@@ -2,10 +2,12 @@
 import { expect, test } from '../support/test';
 import { tokenOf } from '../support/server';
 import {
+    CHOSEN,
     NAME,
     PACKS_PAGE,
     PASSWORD,
     addCustomPack,
+    clearPacks,
     createUser,
     openPacksStep,
     renamePack,
@@ -33,24 +35,24 @@ test('the first administrator is created, signed in, and can seed packs', async 
     ).toEqual(['post /startup/user', 'post /users/authenticatebyname']);
 
     await openPacksStep(page);
-    await expect(page.locator(ROWS)).toHaveCount(9);
-    await selectPack(page, 'Music');
-    await renamePack(page, 'Movies and series', 'Film night');
-    await selectPack(page, 'Movies and series');
+    await expect(page.locator(ROWS)).toHaveCount(11);
+    await selectPack(page, 'Sport');
+    await renamePack(page, 'Movies', 'Film night');
     await addCustomPack(page, 'Grandad’s tapes');
     await page.locator('#radioContentPackFirst').check();
     await submitPacks(page);
     await page.waitForURL(/#\/wizard\/remoteaccess/, { timeout: 30_000 });
 
-    // The three chosen names, and nothing but a name.
+    // One that is for a media fills itself; one that was typed is for anything.
     expect(server.asked('POST /ContentPacks').map(({ body }) => body)).toEqual(
         expect.arrayContaining([
-            { Name: 'Music' },
-            { Name: 'Film night' },
-            { Name: 'Grandad’s tapes' }
+            { Name: 'Music', Media: 'Music', FillsItself: true },
+            { Name: 'Sport', Media: 'Any', FillsItself: false },
+            { Name: 'Film night', Media: 'Movies', FillsItself: true },
+            { Name: 'Grandad’s tapes', Media: 'Any', FillsItself: false }
         ])
     );
-    expect(server.asked('POST /ContentPacks')).toHaveLength(3);
+    expect(server.asked('POST /ContentPacks')).toHaveLength(CHOSEN.length + 2);
     // The arrangement is saved, with the rest of the configuration.
     expect(
         server.asked('POST /Users/Configuration').at(-1)?.body
@@ -95,7 +97,8 @@ test('selecting nothing creates no pack and changes no setting', async ({
     const { server } = await serveFirstRun(serve);
     await createUser(page);
     await openPacksStep(page);
-    await expect(page.locator(`${ROWS} :checked`)).toHaveCount(0);
+    await expect(page.locator(`${ROWS} :checked`)).toHaveCount(CHOSEN.length);
+    await clearPacks(page);
     await expect(
         page.locator(`${PACKS_PAGE} .wizardPacksNoneSelected`)
     ).toBeVisible();

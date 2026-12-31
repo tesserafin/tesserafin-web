@@ -12,6 +12,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ContentPackMedia } from './content-pack-media';
 
 /**
  * The body of an update content pack request.
@@ -26,10 +29,24 @@ export interface UpdateContentPackRequest {
      */
     'Description'?: string | null;
     /**
+     * Gets or sets a value indicating whether the pack holds everything of its `UpdateContentPackRequest.Media`, besides what is put in it. A pack for anything cannot.
+     * @type {boolean}
+     * @memberof UpdateContentPackRequest
+     */
+    'FillsItself'?: boolean;
+    /**
+     * What a content pack is for. A client gives the pack the experience that suits it.
+     * @type {ContentPackMedia}
+     * @memberof UpdateContentPackRequest
+     */
+    'Media'?: ContentPackMedia;
+    /**
      * Gets or sets the new name. Trimmed, non-empty and unique once normalized.
      * @type {string}
      * @memberof UpdateContentPackRequest
      */
     'Name': string;
 }
+
+
 

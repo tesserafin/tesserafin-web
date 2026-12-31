@@ -72,6 +72,8 @@ const ContentPackMosaicGrid: FC<ContentPackMosaicGridProps> = ({
  * find a picture — a count derived that way would be "how many the client happened to receive" and
  * artwork chosen that way would be a choice the server declined to make.
  *
+ * A pack that fills itself has no card while the libraries have nothing for it.
+ *
  * ## The heading, and why it is focusable
  *
  * One `h1` naming the page, present in every state, so the route has a heading hierarchy rather
@@ -138,7 +140,14 @@ const ContentPackMosaic: FC = () => {
         body = (
             <>
                 <ContentPackManagerBar packs={packs} />
-                <ContentPackMosaicGrid packs={packs} apiClient={apiClient} />
+                <ContentPackMosaicGrid
+                    // Who manages the packs still has this one in the bar.
+                    packs={packs.filter(
+                        ({ FillsItself, VisibleItemCount }) =>
+                            !FillsItself || VisibleItemCount
+                    )}
+                    apiClient={apiClient}
+                />
             </>
         );
     }

@@ -109,14 +109,13 @@ const render = async () => {
 const control = (container: HTMLElement) =>
     container.querySelector('[data-detail-action="btnContentPacks"]');
 
-describe('the gate is exactly EnableContentPackManagement', () => {
+describe('who may put an item in a pack', () => {
     it.each([
         ['no policy at all', {}],
         [
             'the capability explicitly false',
             { EnableContentPackManagement: false }
-        ],
-        ['an administrator without it', { IsAdministrator: true }]
+        ]
     ])('is absent with %s', async (_name, policy) => {
         apiState.user = { Id: 'user-1', Policy: policy };
         const { container } = await render();
@@ -124,11 +123,11 @@ describe('the gate is exactly EnableContentPackManagement', () => {
         expect(control(container)).toBeNull();
     });
 
-    it('is present with the capability', async () => {
-        apiState.user = {
-            Id: 'user-1',
-            Policy: { EnableContentPackManagement: true }
-        };
+    it.each([
+        ['the capability', { EnableContentPackManagement: true }],
+        ['an administrator', { IsAdministrator: true }]
+    ])('is present with %s', async (_name, policy) => {
+        apiState.user = { Id: 'user-1', Policy: policy };
         const { container } = await render();
 
         const button = control(container);
