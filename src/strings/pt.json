@@ -222,7 +222,6 @@
     "LabelAudioCodec": "Codec de áudio",
     "LabelArtistsHelp": "Separe artistas múltiplos com um ponto e vírgula.",
     "LabelArtists": "Artistas",
-    "LabelAppNameExample": "Um nome legível por humanos para identificar as chaves da API. Esta definição não afetará a funcionalidade.",
     "LabelAppName": "Nome da aplicação",
     "LabelAllowHWTranscoding": "Permitir transcodificação por hardware",
     "LabelAlbumArtists": "Artistas do Álbum",

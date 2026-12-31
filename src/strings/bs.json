@@ -491,7 +491,6 @@
     "LabelAllowHWTranscoding": "Omogući hardversko transkodiranje",
     "LabelAllowStreamSharing": "Omogući dijeljenje prijenosa",
     "LabelAppName": "Naziv aplikacije",
-    "LabelAppNameExample": "Ljudski čitljiv naziv za identifikaciju API ključeva. Ova postavka neće utjecati na funkcionalnost.",
     "LabelArtists": "Umjetnici",
     "LabelArtistsHelp": "Odvojite više umjetnika tačkom-zarezom.",
     "LabelAudioCodec": "Audio kodek",

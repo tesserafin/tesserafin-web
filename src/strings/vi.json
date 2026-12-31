@@ -370,7 +370,6 @@
     "LabelAudioCodec": "Mã hóa âm thanh",
     "LabelArtistsHelp": "Phân tách các ca sĩ bằng dấu chấm phẩy \";\".",
     "LabelArtists": "Ca sĩ",
-    "LabelAppNameExample": "Tên dễ đọc của con người để xác định khóa API. Cài đặt này sẽ không ảnh hưởng đến chức năng.",
     "LabelAppName": "Tên ứng dụng",
     "LabelAllowHWTranscoding": "Cho phép chuyển mã bằng phần cứng",
     "LabelAlbumArtists": "Tuyển tập ca sĩ",

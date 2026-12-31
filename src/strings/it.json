@@ -312,7 +312,6 @@
     "LabelAlbumArtists": "Artisti album",
     "LabelAllowHWTranscoding": "Consenti transcodifica hardware",
     "LabelAppName": "Nome app",
-    "LabelAppNameExample": "Nome mnemonico per identificare la chiave API. Non ha impatto sulle funzionalità.",
     "LabelArtists": "Artisti",
     "LabelArtistsHelp": "Separa più artisti usando il simbolo (;).",
     "LabelAudioLanguagePreference": "Lingua audio preferita",

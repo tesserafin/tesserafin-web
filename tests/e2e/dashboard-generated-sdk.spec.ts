@@ -12,7 +12,7 @@ test.describe('dashboard keys, logs and activity', () => {
         await signIn(page);
     });
 
-    test('API keys: list, create and revoke', async ({ page }) => {
+    test('API keys: list, create and revoke', async ({ page, request }) => {
         const appName = `step3-e2e-${Date.now()}`;
 
         await expectAuthenticatedOk(page, /\/Auth\/Keys$/i, 'GET', () =>
@@ -22,18 +22,33 @@ test.describe('dashboard keys, logs and activity', () => {
         await page.getByRole('button', { name: 'New API Key' }).click();
         const prompt = page.getByRole('dialog');
         await prompt.getByRole('textbox').fill(appName);
+        await expect(prompt.getByLabel('Allows')).toHaveValue('LibraryChanges');
         await expectAuthenticatedOk(page, /\/Auth\/Keys$/i, 'POST', () =>
             prompt.getByRole('button', { name: 'Create' }).click()
         );
 
-        // The key is shown this once, in front of the list
-        await page
-            .getByRole('dialog')
-            .getByRole('button', { name: 'OK', exact: true })
-            .click();
+        // The key is shown this once, in front of the list, with what to write in Sonarr.
+        const shown = page.getByRole('dialog');
+        const key = await shown.getByLabel('API Key').inputValue();
+        const webhook = await shown.getByLabel('Webhook address').inputValue();
+        const headers = {
+            Authorization: `Basic ${Buffer.from(`any:${key}`).toString('base64')}`
+        };
+        const test = await request.post(webhook, {
+            headers,
+            data: { eventType: 'Test' }
+        });
+        expect(test.status()).toBe(204);
+        const settings = await request.get(
+            webhook.replace('Library/Media/Webhook', 'System/Configuration'),
+            { headers: { Authorization: `MediaBrowser Token="${key}"` } }
+        );
+        expect(settings.status()).toBe(403);
+        await shown.getByRole('button', { name: 'OK', exact: true }).click();
 
         const row = page.getByRole('row').filter({ hasText: appName });
         await expect(row).toHaveCount(1, { timeout: 15_000 });
+        await expect(row).toContainText('Reporting changed files');
 
         await row.getByRole('button').click();
         const confirm = page.getByRole('dialog');

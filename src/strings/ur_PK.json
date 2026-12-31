@@ -135,7 +135,6 @@
     "DoNotRecord": "ریکارڈ نہ کریں",
     "DrmChannelsNotImported": "DRM والے چینلز درآمد نہیں کیے جائیں گے۔",
     "LabelAlbumArtists": "البم کے فنکار",
-    "LabelAppNameExample": "مثال: Sickbeard، Sonarr",
     "LabelBaseUrlHelp": "سرور یو آر ایل میں ایک حسب ضرورت ذیلی ڈائرکٹری شامل کریں۔ مثال کے طور پر: <code>http://example.com/<b>&lt;baseurl&gt;</b></code>",
     "LabelBlockContentWithTags": "ٹیگز والے آئٹمز کو مسدود کریں",
     "LabelCachePathHelp": "سرور کیش فائلوں جیسے امیجز کے لیے حسب ضرورت مقام کی وضاحت کریں۔ سرور ڈیفالٹ استعمال کرنے کے لیے خالی چھوڑ دیں۔",

@@ -419,7 +419,6 @@
     "LabelCriticRating": "Valoración crítica",
     "LabelCountry": "País/Región",
     "LabelCachePathHelp": "Especificá una ubicación personalizada para los archivos de caché del servidor, como las imágenes. Dejá en blanco para usar el servidor predeterminado.",
-    "LabelAppNameExample": "Un nombre legible para identificar las claves de API. Este ajuste no va a afectar la funcionalidad.",
     "EnableDetailsBannerHelp": "Mostrar una imagen de pancarta en la parte superior de la página de detalles del elemento.",
     "EnableDetailsBanner": "Detalles de la pancarta",
     "LabelKidsCategories": "Categorías de niños",

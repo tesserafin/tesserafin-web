@@ -273,7 +273,6 @@
     "LabelAlbumArtists": "Artistas de los álbumes",
     "LabelAllowHWTranscoding": "Activar la conversión acelerada por hardware",
     "LabelAppName": "Nombre de la aplicación",
-    "LabelAppNameExample": "Un nombre legible para identificar las claves API. Esta configuración no afectará la funcionalidad.",
     "LabelArtists": "Artistas",
     "LabelArtistsHelp": "Separar múltiples artistas utilizando punto y coma.",
     "LabelAudioLanguagePreference": "Idioma de audio preferido",

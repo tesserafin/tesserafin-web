@@ -420,7 +420,6 @@
     "LabelCustomRating": "Прилагодена оценка",
     "LabelCustomCertificatePathHelp": "Патека до датотеката PKCS #12 која содржи сертификат и приватен клуч за да се овозможи поддршка за TLS на приспособен домен.",
     "LabelCustomCss": "Прилагоден CSS код",
-    "LabelAppNameExample": "Име што може да се чита од луѓе за идентификација на клучеви на API. Оваа поставка нема да влијае на функционалноста.",
     "LabelCustomCertificatePath": "Прилагодена патека за SSL сертификат",
     "LabelAudioCodec": "Аудио кодек",
     "LabelAlbumArtists": "Изведувачи на албум",

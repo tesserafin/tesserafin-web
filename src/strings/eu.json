@@ -522,7 +522,6 @@
     "LabelAudioCodec": "Audio-kodeka",
     "LabelArtistsHelp": "Artista ugari puntu eta koma erabiliz bereiztea.",
     "LabelArtists": "Artistak",
-    "LabelAppNameExample": "API gakoak identifikatzeko gizakiek irakur dezaketen izen bat. Ezarpen honek ez du funtzionaltasunean eragingo.",
     "LabelAppName": "Aplikazioaren izena",
     "LabelAllowHWTranscoding": "Baimendu hardware bidezko transkodetzea",
     "LabelAlbumArtists": "Albumetako artistak",

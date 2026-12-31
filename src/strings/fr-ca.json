@@ -325,7 +325,6 @@
     "LabelBirthYear": "Année de naissance",
     "LabelBirthDate": "Date de naissance",
     "LabelArtists": "Artistes",
-    "LabelAppNameExample": "Nom humainement lisible pour identifier les clés API. Ce paramètre n'affecte pas les fonctionnalités.",
     "LabelAppName": "Nom de l'application",
     "LabelAlbum": "Album",
     "LabelAirTime": "Heure de diffusion",

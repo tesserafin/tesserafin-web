@@ -724,7 +724,6 @@
     "SeriesDisplayOrderHelp": "Order episodes by air date, DVD order, or absolute numbering.",
     "PleaseEnterNameOrId": "Please enter a name or an external ID.",
     "LabelCustomCertificatePath": "Custom SSL certificate path",
-    "LabelAppNameExample": "A human readable name for identifying API keys. This setting will not affect functionality.",
     "Yesterday": "Yesterday",
     "Yes": "Yes",
     "XmlTvPathHelp": "A path to an XMLTV file. Tesserafin will read this file and periodically check it for updates. You are responsible for creating and updating the file.",

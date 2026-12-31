@@ -236,7 +236,6 @@
     "LabelAlbumArtists": "Albumartister",
     "LabelAllowHWTranscoding": "Tillad hardware-transkodning",
     "LabelAppName": "App-navn",
-    "LabelAppNameExample": "Et læseligt navn til identificering af API-nøgler. Denne indstilling ændrer ikke på funktionaliteten.",
     "LabelArtists": "Artister",
     "LabelArtistsHelp": "Adskil flere kunstnere med et semikolon.",
     "LabelAudioLanguagePreference": "Foretrukket lydsprog",

@@ -748,7 +748,6 @@
     "LabelAllowFmp4TranscodingContainer": "Tillat fMP4-transkodingscontainar",
     "LabelAllowHWTranscoding": "Tillat maskinvaretranskoding",
     "LabelAllowStreamSharing": "Tillat deling av straumar",
-    "LabelAppNameExample": "Eit menneskeleg lesbart namn for å identifisere API-nøklar. Denne innstillinga påverkar ikkje funksjonaliteten.",
     "LabelArtistsHelp": "Skil fleire artistar med semikolon.",
     "LabelAudioCodec": "Lyd-kodek",
     "LabelSelectAudioNormalization": "Lyd-normalisering",

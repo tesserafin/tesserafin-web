@@ -553,7 +553,6 @@
     "HeaderSortOrder": "Orde",
     "PlayCount": "Número de reproducións",
     "LabelAbortedByServerShutdown": "(Abortado polo feche do servidor)",
-    "LabelAppNameExample": "Exemplo: Sickbeard, Sonarr",
     "HeaderUpcomingOnTV": "Proximamente na televisión",
     "HeaderVideoType": "Tipo de vídeo",
     "LabelAccessStart": "Hora de inicio",

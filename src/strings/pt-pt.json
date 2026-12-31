@@ -151,7 +151,6 @@
     "LabelAlbum": "Álbum",
     "LabelAlbumArtists": "Artistas do álbum",
     "LabelAppName": "Nome da aplicação",
-    "LabelAppNameExample": "Um nome legível para identificar chaves API. Esta definição não afeta a funcionalidade.",
     "LabelArtists": "Artistas",
     "LabelArtistsHelp": "Separe múltiplos artistas com ponto e vírgula (;).",
     "LabelAudioLanguagePreference": "Idioma de áudio preferido",

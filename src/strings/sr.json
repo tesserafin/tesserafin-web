@@ -399,7 +399,6 @@
     "LabelAudioCodec": "Аудио кодек",
     "LabelArtistsHelp": "Одвојите више уметника тачком и зарезом.",
     "LabelArtists": "Извођачи",
-    "LabelAppNameExample": "Лако читљиво име за идентификовање АПИ кључева. Ово подешавање неће утицати на функционалност.",
     "LabelAppName": "Назив аликације",
     "LabelAllowHWTranscoding": "Дозволи хардверско прекодирање",
     "LabelAlbumArtists": "Извођачи албума",

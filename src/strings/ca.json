@@ -857,7 +857,6 @@
     "LabelBlockContentWithTags": "Bloqueja elements amb etiquetes",
     "LabelBaseUrl": "URL base",
     "LabelAudioCodec": "Còdec d'àudio",
-    "LabelAppNameExample": "Un nom humà llegible per a identificar les claus de l'API. Aquesta configuració no afectarà la funcionalitat.",
     "LabelAppName": "Nom de l'aplicació",
     "LabelAllowHWTranscoding": "Permet la transcodificació de maquinari",
     "LabelAlbumArtists": "Artistes de l'àlbum",

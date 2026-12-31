@@ -502,7 +502,6 @@
     "LabelBirthYear": "Anul nașterii",
     "LabelBirthDate": "Data nașterii",
     "LabelAudioCodec": "Codec audio",
-    "LabelAppNameExample": "Un nume ușor de citit pentru identificarea cheilor API. Această setare nu va afecta funcționalitatea.",
     "LabelAppName": "Nume app",
     "LabelAllowHWTranscoding": "Permite transcodare hardware",
     "LabelAlbumArtists": "Artiști album",

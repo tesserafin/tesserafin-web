@@ -1,4 +1,5 @@
 import type { AuthenticationInfo } from 'lib/tesserafin-sdk';
+import type { ApiKeyAccess } from 'lib/tesserafin-sdk/generated/models';
 import Box from '@mui/material/Box';
 import Button from 'ui/components/Button/Button';
 import IconButton from '@mui/material/IconButton';
@@ -18,9 +19,10 @@ import { withTableTheme } from 'apps/dashboard/components/table/withTableTheme';
 import { useApiKeys } from 'apps/dashboard/features/keys/api/useApiKeys';
 import { useRevokeKey } from 'apps/dashboard/features/keys/api/useRevokeKey';
 import { useCreateKey } from 'apps/dashboard/features/keys/api/useCreateKey';
+import { CreateKeyDialog } from 'apps/dashboard/features/keys/components/CreateKeyDialog';
 import { NewKeyDialog } from 'apps/dashboard/features/keys/components/NewKeyDialog';
+import { ACCESS_NAMES } from 'apps/dashboard/features/keys/constants/accessNames';
 import globalize from 'lib/globalize';
-import InputDialog from 'components/InputDialog';
 import ConfirmDialog from 'components/ConfirmDialog';
 import { Icon } from 'ui/components/Icon/Icon';
 
@@ -29,7 +31,7 @@ const ApiKeysPage = () => {
         useState(false);
     const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
     const [apiKeyToDelete, setApiKeyToDelete] = useState<number>();
-    const [newKey, setNewKey] = useState<string>();
+    const [newKey, setNewKey] = useState<AuthenticationInfo>();
     const { data, isLoading, isError } = useApiKeys();
     const keys = useMemo(() => data?.Items || [], [data]);
     const revokeKey = useRevokeKey();
@@ -41,6 +43,12 @@ const ApiKeysPage = () => {
                 id: 'AppName',
                 accessorKey: 'AppName',
                 header: globalize.translate('HeaderApp')
+            },
+            {
+                id: 'Access',
+                accessorFn: ({ Access }) =>
+                    Access && globalize.translate(ACCESS_NAMES[Access]),
+                header: globalize.translate('ApiKeyOpens')
             },
             {
                 id: 'DateIssued',
@@ -133,15 +141,11 @@ const ApiKeysPage = () => {
     }, []);
 
     const onConfirmCreate = useCallback(
-        (name: string) => {
+        (app: string, access: ApiKeyAccess) => {
             createKey.mutate(
+                { app, access },
                 {
-                    app: name
-                },
-                {
-                    onSuccess: ({ AccessToken }) => {
-                        setNewKey(AccessToken ?? undefined);
-                    },
+                    onSuccess: setNewKey,
                     onSettled: () => {
                         setIsCreateApiKeyPromptOpen(false);
                     }
@@ -166,16 +170,13 @@ const ApiKeysPage = () => {
                 onConfirm={onConfirmDelete}
                 onCancel={onConfirmDeleteCancel}
             />
-            <InputDialog
-                open={isCreateApiKeyPromptOpen}
-                title={globalize.translate('HeaderNewApiKey')}
-                label={globalize.translate('LabelAppName')}
-                helperText={globalize.translate('LabelAppNameExample')}
-                confirmButtonText={globalize.translate('Create')}
-                onConfirm={onConfirmCreate}
-                onClose={onCreateApiKeyPromptClose}
-            />
-            <NewKeyDialog accessToken={newKey} onClose={onNewKeyClose} />
+            {isCreateApiKeyPromptOpen && (
+                <CreateKeyDialog
+                    onCreate={onConfirmCreate}
+                    onClose={onCreateApiKeyPromptClose}
+                />
+            )}
+            <NewKeyDialog newKey={newKey} onClose={onNewKeyClose} />
             <TablePage
                 id='apiKeysPage'
                 title={globalize.translate('HeaderApiKeys')}

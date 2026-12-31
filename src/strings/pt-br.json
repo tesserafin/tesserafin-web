@@ -320,7 +320,6 @@
     "LabelAlbumArtists": "Artistas do álbum",
     "LabelAllowHWTranscoding": "Permitir a transcodificação de hardware",
     "LabelAppName": "Nome do app",
-    "LabelAppNameExample": "Uma leitura humana para identificar chaves API. Essa configuração não afetará funcionalidade.",
     "LabelArtists": "Artistas",
     "LabelArtistsHelp": "Separe múltiplos artistas usando ponto e vírgula.",
     "LabelAudioLanguagePreference": "Idioma preferido de áudio",

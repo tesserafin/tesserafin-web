@@ -338,7 +338,6 @@
     "LabelAlbumArtists": "Исполнители альбома",
     "LabelAllowHWTranscoding": "Разрешить аппаратное перекодирование",
     "LabelAppName": "Название приложения",
-    "LabelAppNameExample": "Человекочитаемое имя для идентификации API-ключей. Этот параметр не повлияет на функциональность.",
     "LabelArtists": "Исполнители",
     "LabelArtistsHelp": "Разделяйте исполнителей точкой с запятой.",
     "LabelAudioLanguagePreference": "Предпочитаемый язык аудио",

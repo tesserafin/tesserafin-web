@@ -312,7 +312,6 @@
     "LabelAlbumArtists": "Albumartiesten",
     "LabelAllowHWTranscoding": "Hardwarematig transcoderen toestaan",
     "LabelAppName": "Applicatienaam",
-    "LabelAppNameExample": "Een leesbare naam om de API-sleutel te herkennen. Deze instelling heeft geen invloed op de functionaliteit.",
     "LabelArtists": "Artiesten",
     "LabelArtistsHelp": "Scheid meerdere artiesten met een puntkomma.",
     "LabelAudioLanguagePreference": "Gewenste geluidstaal",

@@ -164,7 +164,6 @@
     "LabelAlbumArtists": "فنانو الألبوم",
     "LabelAllowHWTranscoding": "السماح بتحويل الترميز العتادي",
     "LabelAppName": "اسم التطبيق",
-    "LabelAppNameExample": "اسم مقروء يساعد على تمييز مفاتيح API. لن يؤثر هذا الإعداد على الوظائف.",
     "LabelArtists": "الفنانون",
     "LabelArtistsHelp": "افصل بين الفنانين بفاصلة منقوطة.",
     "LabelAudioLanguagePreference": "لغة الصوت المفضلة",

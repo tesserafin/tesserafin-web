@@ -507,7 +507,6 @@
     "LabelAudioCodec": "Códec de audio",
     "LabelArtistsHelp": "Separar múltiples artistas por punto y coma.",
     "LabelArtists": "Artistas",
-    "LabelAppNameExample": "Un nombre legible para identificar las claves del API. Este ajuste no afectará la funcionalidad.",
     "LabelAppName": "Nombre de la aplicación",
     "LabelAllowHWTranscoding": "Permitir transcodificación por hardware",
     "LabelAlbumArtists": "Artistas del álbum",

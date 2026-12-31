@@ -317,7 +317,6 @@
     "LabelAudioCodec": "Codec audio",
     "LabelArtistsHelp": "Pisahkan beberapa artis dengan titik koma.",
     "LabelArtists": "Artis",
-    "LabelAppNameExample": "Nama yang dapat dibaca untuk mengidentifikasi kunci API. Pengaturan ini tidak akan mempengaruhi fungsionalitas.",
     "LabelAppName": "Nama aplikasi",
     "LabelAllowHWTranscoding": "Izinkan transcoding perangkat keras",
     "LabelAlbumArtists": "Artis album",

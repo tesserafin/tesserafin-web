@@ -466,7 +466,6 @@
     "HeaderSeriesStatus": "Serialo būsena",
     "HeaderMedia": "Medija",
     "HeaderThisUserIsCurrentlyDisabled": "Naudotojas šiuo metu yra išjungtas",
-    "LabelAppNameExample": "Žmogaus skaitomas pavadinimas, skirtas API raktams identifikuoti. Šis nustatymas neturi įtakos funkcijoms.",
     "HeaderLibraries": "Bibliotekos",
     "ImportFavoriteChannelsHelp": "Bus importuojami tik tie kanalai, kurie imtuvo įrenginyje pažymėti kaip mėgstamiausi.",
     "LabelAccessEnd": "Pabaigos laikas",

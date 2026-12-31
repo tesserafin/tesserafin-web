@@ -203,7 +203,6 @@
     "LabelAlbumArtists": "Izvođači albuma",
     "LabelAllowHWTranscoding": "Dopusti hardversko transkodiranje",
     "LabelAppName": "Ime aplikacije",
-    "LabelAppNameExample": "Ime za identifikaciju API ključeva koje ljudi mogu pročitati. Ova postavka neće utjecati na funkcionalnost.",
     "LabelArtists": "Izvođači",
     "LabelArtistsHelp": "Odvoji višestruke izvođače sa ; (točka sa zarezom).",
     "LabelAudioLanguagePreference": "Preferirani jezik audio snimaka",

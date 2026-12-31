@@ -250,7 +250,6 @@
     "LabelCustomCss": "Mukautettu CSS",
     "LabelCertificatePassword": "Varmenteen salasana",
     "LabelArtistsHelp": "Erota useita puolipisteellä (;).",
-    "LabelAppNameExample": "Selkokielinen nimi API-avainten tunnistamiseen. Tämä asetus ei vaikuta toiminnallisuuteen.",
     "LabelAppName": "Sovelluksen nimi",
     "LabelAllowHWTranscoding": "Salli laitteistopohjainen transkoodaus",
     "LabelAbortedByServerShutdown": "Keskeytetty palvelimen sammutuksen takia",

@@ -321,7 +321,6 @@
     "LabelAlbumArtists": "Artistas del álbum",
     "LabelAllowHWTranscoding": "Permitir transcodificación por hardware",
     "LabelAppName": "Nombre de la aplicación",
-    "LabelAppNameExample": "Ejemplo: Sickbeard, SonarrUn nombre legible por humanos para identificar claves API. Esta configuración no afectará la funcionalidad.",
     "LabelArtists": "Artistas",
     "LabelArtistsHelp": "Separa artistas múltiples empleando punto y coma (;).",
     "LabelAudioLanguagePreference": "Idioma preferido de audio",

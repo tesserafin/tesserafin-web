@@ -293,7 +293,6 @@
     "LabelAlbum": "Άλμπουμ",
     "LabelAlbumArtists": "Καλλιτέχνες του 'Αλμπουμ",
     "LabelAppName": "Όνομα App",
-    "LabelAppNameExample": "Ένα ευανάγνωστο όνομα για την ταυτοποίηση των κλειδιών API. Αυτή η ρύθμιση δεν επηρεάζει τη λειτουργικότητα.",
     "LabelArtists": "Καλλιτέχνες",
     "LabelArtistsHelp": "Ξεχωρίστε πολλαπλά χρησιμοποιώντας (;).",
     "LabelAudioLanguagePreference": "Προτιμώμενη γλώσσα ήχου",

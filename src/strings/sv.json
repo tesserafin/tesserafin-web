@@ -303,7 +303,6 @@
     "LabelAlbumArtists": "Albumartist",
     "LabelAllowHWTranscoding": "Tillåt hårdvaruomkodning",
     "LabelAppName": "Appens namn",
-    "LabelAppNameExample": "Ett läsbar namn för att identifiera API-nycklar. Denna inställning påverkar inte funktionaliteten.",
     "LabelArtists": "Artister",
     "LabelArtistsHelp": "Separera flera artister med ett semikolon.",
     "LabelAudioLanguagePreference": "Önskat ljudspråk",

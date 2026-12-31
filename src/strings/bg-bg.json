@@ -633,7 +633,6 @@
     "LabelBirthYear": "Година на раждане",
     "LabelBirthDate": "Дата на раждане",
     "LabelAudioCodec": "Аудио кодек",
-    "LabelAppNameExample": "Име, подходящо за четене, за идентификация на API ключ. Тази настройка няма да има ефект върху останалите.",
     "LabelAllowHWTranscoding": "Разреши хардуерно транскодиране",
     "LabelAirsBeforeSeason": "Ще бъде излъчен преди сезон",
     "LabelAirsBeforeEpisode": "Ще бъде излъчен преди епизод",

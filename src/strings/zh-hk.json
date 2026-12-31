@@ -442,7 +442,6 @@
     "LabelBaseUrlHelp": "幫伺服器網址加個自訂嘅子路徑。例子：https://example.com/<baseurl>",
     "LabelBaseUrl": "基本網址",
     "LabelAudioCodec": "音訊編碼",
-    "LabelAppNameExample": "呢個係畀人睇嘅識別名，用嚟認住啲 API 金鑰。呢個設定唔會影響實際功能。",
     "LabelAppName": "APP 名稱",
     "LabelAllowHWTranscoding": "允許硬體轉碼",
     "LabelAlbumArtists": "專輯歌手",

@@ -250,7 +250,6 @@
     "LabelAlbumArtists": "Albumartister",
     "LabelAllowHWTranscoding": "Tillat maskinvare-omkoding",
     "LabelAppName": "Applikasjonsnavn",
-    "LabelAppNameExample": "Et lesbart navn for å identifisere API-nøkler. Denne innstillingen vil ikke påvirke funksjonaliteten.",
     "LabelArtists": "Artister",
     "LabelArtistsHelp": "Separer flere artister med et semikolon.",
     "LabelAudioLanguagePreference": "Foretrukket språk på lydspor",

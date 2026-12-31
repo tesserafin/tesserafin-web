@@ -539,7 +539,6 @@
     "LabelName": "名前",
     "LabelAlbumArtists": "アルバムアーティスト",
     "LabelAllowHWTranscoding": "ハードウェアトランスコーディングを許可",
-    "LabelAppNameExample": "API キーを識別するための人が判読できる名前。この設定は機能には影響しません。",
     "LabelArtists": "アーティスト",
     "LabelAudioCodec": "音声コーディック",
     "LabelAudioLanguagePreference": "優先する音声言語",

@@ -507,7 +507,6 @@
     "LabelAlbum": "Album",
     "LabelAllowHWTranscoding": "Hardveres átkódolás engedélyezése",
     "LabelAppName": "Alkalmazás neve",
-    "LabelAppNameExample": "Ember számára olvasható név az API-kulcsok azonosításához. Ez a beállítás nincs hatással a működésre.",
     "LabelBirthDate": "Születési dátum",
     "LabelBlockContentWithTags": "Blokkolja a címkével ellátott elemeket",
     "LabelCache": "Gyorsítótár",

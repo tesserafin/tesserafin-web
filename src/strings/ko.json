@@ -673,7 +673,6 @@
     "LabelCertificatePasswordHelp": "인증서가 비밀번호를 요구하면, 여기에 입력하십시오.",
     "LabelCertificatePassword": "인증서 비밀번호",
     "LabelBurnSubtitles": "자막 굽기",
-    "LabelAppNameExample": "API 키의 이름을 지정합니다. 기능에는 영향을 주지 않습니다.",
     "LabelAllowHWTranscoding": "하드웨어 트랜스코딩 허용",
     "HideWatchedContentFromLatestMedia": "'최신 미디어'에서 시청한 콘텐츠 숨기기",
     "HeaderSeriesStatus": "시리즈 상태",

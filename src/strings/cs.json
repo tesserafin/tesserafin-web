@@ -278,7 +278,6 @@
     "LabelAlbumArtists": "Umělci alba",
     "LabelAllowHWTranscoding": "Povolit hardwarové překódování",
     "LabelAppName": "Název aplikace",
-    "LabelAppNameExample": "Čitelný název pro identifikaci klíčů k API. Toto nastavení nemá vliv na funkčnost.",
     "LabelArtists": "Umělci",
     "LabelArtistsHelp": "Více interpretů se odděluje pomocí středníku.",
     "LabelAudioLanguagePreference": "Preferovaný jazyk zvuku",
