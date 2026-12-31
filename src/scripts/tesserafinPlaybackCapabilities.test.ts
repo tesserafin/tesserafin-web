@@ -9,7 +9,8 @@ import {
     buildClientCapabilities,
     buildDecodeCapabilities,
     buildOutputProfiles,
-    buildPlaybackConstraints
+    buildPlaybackConstraints,
+    getScreenSize
 } from './tesserafinPlaybackCapabilities';
 
 /** A `canPlayType` stand-in that reports "probably" for any MIME/codec string containing one of
@@ -586,6 +587,41 @@ describe('buildClientCapabilities()', () => {
         expect(capabilities.OutputProfiles).toEqual(
             buildOutputProfiles(inputs)
         );
+    });
+});
+
+describe('getScreenSize()', () => {
+    const read = (
+        width: number,
+        height: number,
+        devicePixelRatio: number,
+        device: BrowserSignals = {}
+    ) =>
+        getScreenSize(device, {
+            screen: { width, height },
+            devicePixelRatio
+        } as Window & typeof globalThis);
+
+    it.each([
+        ['a laptop', 1440, 900, 2, { Width: 2880, Height: 1800 }],
+        [
+            'a phone, held upright',
+            412,
+            915,
+            2.625,
+            { Width: 2402, Height: 1082 }
+        ],
+        ['a page zoomed out', 1920, 1080, 0.5, { Width: 1920, Height: 1080 }]
+    ])(
+        'is that of %s in its own pixels',
+        (_name, width, height, ratio, size) => {
+            expect(read(width, height, ratio)).toEqual(size);
+        }
+    );
+
+    it('is not told by a television, nor by a browser that hides it', () => {
+        expect(read(1920, 1080, 1, { tv: true })).toBeUndefined();
+        expect(read(0, 0, 1)).toBeUndefined();
     });
 });
 

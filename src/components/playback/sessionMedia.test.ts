@@ -761,6 +761,7 @@ describe('planSessionMedia', () => {
     });
 
     it('plans a transcode from the session HLS route, like a remux, and names no encoding option', async () => {
+        vi.stubGlobal('screen', { width: 1920, height: 1080 });
         const hls = `/Playback/Sessions/${SESSION}/Hls/main.m3u8?itemId=${ITEM}&mediaSourceId=${SOURCE}&playSessionId=ps`;
         const { api, calls } = fakeApi({
             create: () => ({
@@ -816,7 +817,8 @@ describe('planSessionMedia', () => {
             MaxAudioChannels: 2,
             MaxBitrate: 1_500_000,
             PreferredAudioStreamIndex: 2,
-            AllowVideoStreamCopy: false
+            AllowVideoStreamCopy: false,
+            ScreenSize: { Width: 1920, Height: 1080 }
         });
         for (const legacy of [
             'ApiKey',

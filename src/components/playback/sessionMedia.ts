@@ -38,6 +38,7 @@ import {
 import {
     buildClientCapabilities,
     buildPlaybackConstraints,
+    getScreenSize,
     type PlaybackCapabilityInputs
 } from 'scripts/tesserafinPlaybackCapabilities';
 import { getHttpStatus } from 'utils/httpStatus';
@@ -371,7 +372,8 @@ export async function planSessionMedia(
                         allowDirectPlay: params.allowDirectPlay,
                         allowDirectStream: params.allowDirectStream,
                         allowVideoStreamCopy: params.allowVideoStreamCopy,
-                        allowAudioStreamCopy: params.allowAudioStreamCopy
+                        allowAudioStreamCopy: params.allowAudioStreamCopy,
+                        screenSize: getScreenSize()
                     })
                 }
             },

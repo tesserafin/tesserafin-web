@@ -14,6 +14,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { PlaybackDecisionResolution } from './playback-decision-resolution';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { PlaybackDecisionSubtitlePlaybackMode } from './playback-decision-subtitle-playback-mode';
 
 /**
@@ -88,6 +91,12 @@ export interface PlaybackDecisionPlaybackConstraints {
      * @memberof PlaybackDecisionPlaybackConstraints
      */
     'PreferredSubtitleStreamIndex'?: number | null;
+    /**
+     * Gets the size of the screen of the viewer, in its own pixels, or null if unknown. It is no reason to convert a larger picture; a picture that is converted anyway is not made larger than it.
+     * @type {PlaybackDecisionResolution}
+     * @memberof PlaybackDecisionPlaybackConstraints
+     */
+    'ScreenSize'?: PlaybackDecisionResolution | null;
     /**
      * The playback start offset, in ticks.
      * @type {number}

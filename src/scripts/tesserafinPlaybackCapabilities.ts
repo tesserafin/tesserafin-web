@@ -27,6 +27,7 @@ import type {
     PlaybackDecisionDecodeProfile as DecodeProfile,
     PlaybackDecisionPlaybackConstraints as PlaybackConstraints,
     PlaybackDecisionPlaybackOutputProfile as PlaybackOutputProfile,
+    PlaybackDecisionResolution as Resolution,
     PlaybackDecisionSubtitleCapability as SubtitleCapability,
     PlaybackDecisionVideoCodecCapability as VideoCodecCapability
 } from 'lib/tesserafin-sdk';
@@ -60,6 +61,8 @@ export interface BrowserSignals {
     vidaa?: boolean;
     xboxOne?: boolean;
     ps4?: boolean;
+    /** Consoles included. */
+    tv?: boolean;
     versionMajor?: number;
 }
 
@@ -758,6 +761,25 @@ export interface PlaybackConstraintsRequest {
     preferredSubtitleLanguages?: string[];
     alwaysBurnInSubtitleWhenTranscoding?: boolean;
     startTimeTicks?: number;
+    screenSize?: Resolution;
+}
+
+/** The size of the screen in its own pixels, for the server to convert no larger than that. */
+export function getScreenSize(
+    device: BrowserSignals = detectBrowser() as BrowserSignals,
+    { screen, devicePixelRatio } = window
+): Resolution | undefined {
+    // A television has its interface drawn smaller than what it shows a film with.
+    if (device.tv) return undefined;
+
+    // A page that is zoomed out has a ratio under one, on the same screen.
+    const ratio = Math.max(1, devicePixelRatio || 1);
+    const sides = [screen.width, screen.height].map((side) =>
+        Math.round(side * ratio)
+    );
+    // A phone is turned to watch a film.
+    const [Height, Width] = sides.sort((a, b) => a - b);
+    return Height > 0 ? { Width, Height } : undefined;
 }
 
 /** Builds the native `PlaybackConstraints` from a caller's request - independent of browser
@@ -780,6 +802,7 @@ export function buildPlaybackConstraints(
         PreferredSubtitleLanguages: request.preferredSubtitleLanguages ?? [],
         AlwaysBurnInSubtitleWhenTranscoding:
             request.alwaysBurnInSubtitleWhenTranscoding ?? false,
-        StartTimeTicks: request.startTimeTicks ?? 0
+        StartTimeTicks: request.startTimeTicks ?? 0,
+        ScreenSize: request.screenSize
     };
 }
