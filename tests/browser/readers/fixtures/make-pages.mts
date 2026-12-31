@@ -11,6 +11,7 @@
  * strip.cbz -- three long pictures, made for a phone
  * named.cbz -- a RAR, whatever its name says
  * tables.pdf -- twelve pages: contents, links, a picture that no browser knows, letters it does not bring
+ * empty.pdf -- without a page
  *
  * Two are made of these with other programs, and kept:
  *
@@ -249,6 +250,10 @@ function buildPdf() {
         `<< /Type /Catalog /Pages ${tree} 0 R /Outlines ${outline} 0 R /Dests << /low [${pages[2]} 0 R /Fit] >> >>`
     );
 
+    return packPdf(objects, catalog);
+}
+
+function packPdf(objects: Buffer[], catalog: number) {
     const parts = [Buffer.from('%PDF-1.5\n')];
     let size = parts[0].length;
     const offsets = objects.map((body, index) => {
@@ -283,6 +288,13 @@ for (const [name, content] of Object.entries({
     'manga.cbz': buildZip(manga),
     'strip.cbz': buildZip(strip),
     'named.cbz': buildRar(manga),
-    'tables.pdf': buildPdf()
+    'tables.pdf': buildPdf(),
+    'empty.pdf': packPdf(
+        [
+            Buffer.from('<< /Type /Catalog /Pages 2 0 R >>'),
+            Buffer.from('<< /Type /Pages /Count 0 /Kids [] >>')
+        ],
+        1
+    )
 }))
     writeFileSync(join(import.meta.dirname, name), content);

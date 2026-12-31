@@ -287,14 +287,20 @@ test('a PDF opens where it was left, and stays there', async ({
     expect(places.at(-1)).toBeCloseTo(5 / 11, 5);
 });
 
-test('a PDF with a password says so', async ({ page, serve }) => {
-    await serveBook(page, serve, { file: 'locked.pdf' });
-    await open(page);
-    await expect(
-        page.getByText('This book opens only with a password.')
-    ).toBeVisible();
-    await expect(reader(page)).toHaveCount(0);
-});
+for (const [what, file, message] of [
+    ['with a password', 'locked.pdf', 'This book opens only with a password.'],
+    [
+        'without a page',
+        'empty.pdf',
+        'This book is in a format that cannot be read here.'
+    ]
+])
+    test(`a PDF ${what} says so`, async ({ page, serve }) => {
+        await serveBook(page, serve, { file });
+        await open(page);
+        await expect(page.getByText(message)).toBeVisible();
+        await expect(reader(page)).toHaveCount(0);
+    });
 
 test('the pages can have the whole screen, and the controls come back', async ({
     page,

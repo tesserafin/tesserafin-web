@@ -172,6 +172,7 @@ export async function openPdf(
     });
     try {
         const pdf = await opening.promise;
+        if (!pdf.numPages) throw new BookError('unknown');
         const [outline, preferences] = await Promise.all([
             pdf.getOutline().catch(() => null),
             pdf.getViewerPreferences().catch(() => null)
