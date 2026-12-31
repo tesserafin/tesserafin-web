@@ -110,31 +110,32 @@ it('stays alive for as long as the server asks', async () => {
     await vi.waitFor(() => expect(sockets).toHaveLength(1));
     const [socket] = sockets;
     socket.open();
-    const ask = () =>
+    const ask = (seconds: number) =>
         socket.dispatchEvent(
             new MessageEvent('message', {
                 data: JSON.stringify({
                     MessageType: ServerMessageType.ForceKeepAlive,
-                    Data: 60
+                    Data: seconds
                 })
             })
         );
 
-    ask();
+    ask(60);
     expect(socket.send.mock.calls).toEqual([
         [JSON.stringify({ MessageType: 'KeepAlive' })]
     ]);
     await vi.advanceTimersByTimeAsync(5 * 30_000);
     expect(socket.send).toHaveBeenCalledTimes(6);
 
-    // Asked again, it answers at once and keeps one rhythm.
-    ask();
+    // Asked again, it answers at once and only keeps the new rhythm.
+    ask(20);
+    expect(socket.send).toHaveBeenCalledTimes(7);
     await vi.advanceTimersByTimeAsync(30_000);
-    expect(socket.send).toHaveBeenCalledTimes(8);
+    expect(socket.send).toHaveBeenCalledTimes(10);
 
     unsubscribe();
     await vi.advanceTimersByTimeAsync(60_000);
-    expect(socket.send).toHaveBeenCalledTimes(8);
+    expect(socket.send).toHaveBeenCalledTimes(10);
 });
 
 it('refuses empty tickets and retries only while subscribed', async () => {
