@@ -592,7 +592,6 @@
     "LabelDisplayLanguageHelp": "Tesserafin-käännös on jatkuva projekti.",
     "LabelDisplayLanguage": "Näytön kieli",
     "LabelDiscNumber": "Levynumero",
-    "LabelDefaultScreen": "Oletusnäyttö",
     "LabelDashboardTheme": "Palvelimen Hallintapaneelin teema",
     "LabelCustomCertificatePathHelp": "Varmenteen ja yksityisen avaimen sisältävän PKCS #12 -tiedoston sijainti oman verkkotunnuksen TLS-tuen käyttöönottamiseksi.",
     "LabelCustomCertificatePath": "Oman SSL-varmenteen sijainti",

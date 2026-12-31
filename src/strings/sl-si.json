@@ -373,7 +373,6 @@
     "LabelCustomCertificatePathHelp": "Pot do PKCS #12 datoteke, ki vsebuje certifikat in zasebni ključ, za omogočanje TLS povezave na domenah po meri.",
     "LabelCustomCss": "CSS koda po meri",
     "LabelCustomCssHelp": "Uveljavite vašo CSS kodo po meri za personalizacijo spletnega vmesnika.",
-    "LabelDefaultScreen": "Privzeti zaslon",
     "LabelDateAdded": "Datum dodajanja",
     "LabelDateTimeLocale": "Lokacija datuma/časa",
     "LabelDiscNumber": "Številka diska",

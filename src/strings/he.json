@@ -499,7 +499,6 @@
     "LabelDisplayMode": "מצב תצוגה",
     "LabelDisplayLanguageHelp": "תרגום Tesserafin הוא פרויקט מתמשך.",
     "LabelDisplayLanguage": "שפת תצוגה",
-    "LabelDefaultScreen": "מסך ברירת-מחדל",
     "LabelImageType": "סוג תמונה",
     "LabelHttpsPortHelp": "מספר פורט ה-TCP עבור שרת ה-HTTPS.",
     "LabelHttpsPort": "מספר פורט HTTPS מקומי",

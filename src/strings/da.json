@@ -686,7 +686,6 @@
     "LabelCertificatePasswordHelp": "Hvis dit certifikat kræver en adgangskode, skriv det venligst her.",
     "LabelDashboardTheme": "Serverkontrolpanel-tema",
     "LabelDateTimeLocale": "Dato og tid område",
-    "LabelDefaultScreen": "Standardskærm",
     "LabelDisplayLanguage": "Visningssprog",
     "LabelDisplayLanguageHelp": "Oversættelse af Tesserafin er et vedvarende projekt.",
     "LabelDisplayMode": "Visningstilstand",

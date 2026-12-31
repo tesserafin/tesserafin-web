@@ -743,7 +743,6 @@
     "LabelCustomCertificatePath": "Vlastní umístění SSL certifikátu",
     "LabelCustomCertificatePathHelp": "Umístění souboru PKCS #12, který obsahuje certifikát a soukromý klíč k povolení podpory TLS na vlastní doméně.",
     "LabelDateTimeLocale": "Místní nastavení data",
-    "LabelDefaultScreen": "Výchozí obrazovka",
     "LabelDynamicExternalId": "{0} ID",
     "LabelHomeNetworkQuality": "Kvalita na domácí síti",
     "LabelLanNetworks": "Sítě LAN",

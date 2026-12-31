@@ -848,7 +848,6 @@
     "LabelDisplayMode": "Mode de visualització",
     "LabelDisplayLanguageHelp": "La traducció de Tesserafin és un projecte en curs.",
     "LabelDisableCustomCss": "Desactiva el codi CSS personalitzat per a tema/marca proporcionat des del servidor.",
-    "LabelDefaultScreen": "Pantalla per defecte",
     "LabelDateTimeLocale": "Data i hora local",
     "LabelCustomRating": "Valoració personalitzada",
     "LabelCustomCertificatePathHelp": "Camí a un fitxer PKCS #12 que contingui un certificat i una clau privada per a activar el suport TLS en un domini personalitzat.",

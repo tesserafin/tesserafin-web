@@ -778,7 +778,6 @@
     "LabelMoviePrefix": "영화 접두사",
     "LabelKeepUpTo": "대기 한계",
     "LabelBaseUrlHelp": "서버 URL에 사용자 지정 하위 디렉터리를 추가합니다. <code>http://example.com/<b>&lt;baseurl&gt;</b></code>",
-    "LabelDefaultScreen": "기본 화면",
     "LabelDateTimeLocale": "날짜/시간 로케일",
     "XmlTvPathHelp": "XMLTV 파일을 저장할 경로를 설정합니다. Tesserafin은 이 파일을 읽어 주기적으로 변경 사항을 확인합니다. 파일 생성 및 파일 업데이트는 사용자가 수동으로 해야 합니다.",
     "MessageTheFollowingLocationWillBeRemovedFromLibrary": "다음과 같은 미디어 저장소들을 라이브러리에서 제거합니다",

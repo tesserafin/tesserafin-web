@@ -14,7 +14,6 @@ import '../../elements/emby-select/emby-select';
 import '../../elements/emby-checkbox/emby-checkbox';
 import toast from '../toast/toast';
 import template from './homeScreenSettings.template.html';
-import { LibraryTab } from '../../types/libraryTab.ts';
 
 function renderViews(page, user, result) {
     let folderHtml = '';
@@ -42,223 +41,6 @@ function renderViews(page, user, result) {
     folderHtml += '</div>';
 
     page.querySelector('.folderGroupList').innerHTML = folderHtml;
-}
-
-function getLandingScreenOptions(type) {
-    const list = [];
-
-    if (type === 'movies') {
-        list.push(
-            {
-                name: globalize.translate('Movies'),
-                value: LibraryTab.Movies,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Suggestions'),
-                value: LibraryTab.Suggestions
-            },
-            {
-                name: globalize.translate('Favorites'),
-                value: LibraryTab.Favorites
-            },
-            {
-                name: globalize.translate('Collections'),
-                value: LibraryTab.Collections
-            },
-            {
-                name: globalize.translate('Genres'),
-                value: LibraryTab.Genres
-            },
-            {
-                name: globalize.translate('Studios'),
-                value: LibraryTab.Studios
-            },
-            {
-                name: globalize.translate('Playlists'),
-                value: LibraryTab.Playlists
-            }
-        );
-    } else if (type === 'tvshows') {
-        list.push(
-            {
-                name: globalize.translate('Shows'),
-                value: LibraryTab.Series,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Suggestions'),
-                value: LibraryTab.Suggestions
-            },
-            {
-                name: globalize.translate('TabUpcoming'),
-                value: LibraryTab.Upcoming
-            },
-            {
-                name: globalize.translate('Genres'),
-                value: LibraryTab.Genres
-            },
-            {
-                name: globalize.translate('Studios'),
-                value: LibraryTab.Studios
-            },
-            {
-                name: globalize.translate('Episodes'),
-                value: LibraryTab.Episodes
-            },
-            {
-                name: globalize.translate('Collections'),
-                value: LibraryTab.Collections
-            },
-            {
-                name: globalize.translate('Playlists'),
-                value: LibraryTab.Playlists
-            }
-        );
-    } else if (type === 'music') {
-        list.push(
-            {
-                name: globalize.translate('Albums'),
-                value: LibraryTab.Albums,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Suggestions'),
-                value: LibraryTab.Suggestions
-            },
-            {
-                name: globalize.translate('HeaderAlbumArtists'),
-                value: LibraryTab.AlbumArtists
-            },
-            {
-                name: globalize.translate('Artists'),
-                value: LibraryTab.Artists
-            },
-            {
-                name: globalize.translate('Playlists'),
-                value: LibraryTab.Playlists
-            },
-            {
-                name: globalize.translate('Songs'),
-                value: LibraryTab.Songs
-            },
-            {
-                name: globalize.translate('Genres'),
-                value: LibraryTab.Genres
-            },
-            {
-                name: globalize.translate('Collections'),
-                value: LibraryTab.Collections
-            }
-        );
-    } else if (type === 'livetv') {
-        list.push(
-            {
-                name: globalize.translate('Programs'),
-                value: LibraryTab.Programs,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Guide'),
-                value: LibraryTab.Guide
-            },
-            {
-                name: globalize.translate('Channels'),
-                value: LibraryTab.Channels
-            },
-            {
-                name: globalize.translate('Recordings'),
-                value: LibraryTab.Recordings
-            },
-            {
-                name: globalize.translate('Schedule'),
-                value: LibraryTab.Schedule
-            },
-            {
-                name: globalize.translate('Series'),
-                value: LibraryTab.SeriesTimers
-            }
-        );
-    } else if (type === 'homevideos') {
-        list.push(
-            {
-                name: globalize.translate('Folders'),
-                value: LibraryTab.Folders,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Photos'),
-                value: LibraryTab.Photos
-            },
-            {
-                name: globalize.translate('HeaderPhotoAlbums'),
-                value: LibraryTab.PhotoAlbums
-            },
-            {
-                name: globalize.translate('HeaderVideos'),
-                value: LibraryTab.Videos
-            }
-        );
-    } else if (type === 'musicvideos') {
-        list.push(
-            {
-                name: globalize.translate('Folders'),
-                value: LibraryTab.Folders,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Suggestions'),
-                value: LibraryTab.Suggestions
-            },
-            {
-                name: globalize.translate('HeaderVideos'),
-                value: LibraryTab.MusicVideos
-            },
-            {
-                name: globalize.translate('Playlists'),
-                value: LibraryTab.Playlists
-            }
-        );
-    } else if (type === 'mixed') {
-        list.push(
-            {
-                name: globalize.translate('Folders'),
-                value: LibraryTab.Folders,
-                isDefault: true
-            },
-            {
-                name: globalize.translate('Suggestions'),
-                value: LibraryTab.Suggestions
-            },
-            {
-                name: globalize.translate('HeaderMedia'),
-                value: LibraryTab.Mixed
-            },
-            {
-                name: globalize.translate('Collections'),
-                value: LibraryTab.Collections
-            },
-            {
-                name: globalize.translate('Playlists'),
-                value: LibraryTab.Playlists
-            }
-        );
-    }
-
-    return list;
-}
-
-function getLandingScreenOptionsHtml(type, userValue) {
-    return getLandingScreenOptions(type)
-        .map((o) => {
-            const selected =
-                userValue === o.value || (o.isDefault && !userValue);
-            const selectedHtml = selected ? ' selected' : '';
-            const optionValue = o.isDefault ? '' : o.value;
-
-            return `<option value="${optionValue}"${selectedHtml}>${escapeHtml(o.name)}</option>`;
-        })
-        .join('');
 }
 
 function renderViewOrder(context, user, result) {
@@ -291,7 +73,7 @@ function renderViewOrder(context, user, result) {
     context.querySelector('.viewOrderList').innerHTML = html;
 }
 
-function getPerLibrarySettingsHtml(item, user, userSettings) {
+function getPerLibrarySettingsHtml(item, user) {
     const collectionType =
         item.Type === 'CollectionFolder' && item.CollectionType == null
             ? 'mixed'
@@ -330,29 +112,6 @@ function getPerLibrarySettingsHtml(item, user, userSettings) {
         html = `<div class="checkboxListContainer">${html}</div>`;
     }
 
-    const landingScreenTypes = [
-        'movies',
-        'tvshows',
-        'music',
-        'livetv',
-        'homevideos',
-        'musicvideos',
-        'mixed'
-    ];
-    if (landingScreenTypes.includes(collectionType)) {
-        const idForLanding =
-            collectionType === 'livetv' ? collectionType : item.Id;
-        html += '<div class="selectContainer">';
-        html += `<select is="emby-select" class="selectLanding" data-folderid="${idForLanding}" label="${globalize.translate('LabelDefaultScreen')}">`;
-
-        const userValue = userSettings.get(`landing-${idForLanding}`);
-
-        html += getLandingScreenOptionsHtml(collectionType, userValue);
-
-        html += '</select>';
-        html += '</div>';
-    }
-
     if (html) {
         let prefix = '';
         prefix += '<div class="verticalSection">';
@@ -368,18 +127,18 @@ function getPerLibrarySettingsHtml(item, user, userSettings) {
     return html;
 }
 
-function renderPerLibrarySettings(context, user, userViews, userSettings) {
+function renderPerLibrarySettings(context, user, userViews) {
     const elem = context.querySelector('.perLibrarySettings');
     let html = '';
 
     for (let i = 0, length = userViews.length; i < length; i++) {
-        html += getPerLibrarySettingsHtml(userViews[i], user, userSettings);
+        html += getPerLibrarySettingsHtml(userViews[i], user);
     }
 
     elem.innerHTML = html;
 }
 
-function loadForm(context, user, userSettings, apiClient) {
+function loadForm(context, user, apiClient) {
     context.querySelector('.chkHidePlayedFromLatest').checked =
         user.Configuration.HidePlayedInLatest || false;
 
@@ -399,12 +158,7 @@ function loadForm(context, user, userSettings, apiClient) {
     Promise.all([promise1, promise2]).then((responses) => {
         renderViewOrder(context, user, responses[0]);
 
-        renderPerLibrarySettings(
-            context,
-            user,
-            responses[0].Items,
-            userSettings
-        );
+        renderPerLibrarySettings(context, user, responses[0].Items);
 
         renderViews(context, user, responses[1]);
 
@@ -453,7 +207,7 @@ function getCheckboxItems(selector, context, isChecked) {
     return list;
 }
 
-async function saveUser(context, user, userSettingsInstance, apiClient) {
+async function saveUser(context, user, apiClient) {
     user.Configuration.HidePlayedInLatest = context.querySelector(
         '.chkHidePlayedFromLatest'
     ).checked;
@@ -492,15 +246,6 @@ async function saveUser(context, user, userSettingsInstance, apiClient) {
 
     user.Configuration.OrderedViews = orderedViews;
 
-    const selectLandings = context.querySelectorAll('.selectLanding');
-    for (i = 0, length = selectLandings.length; i < length; i++) {
-        const selectLanding = selectLandings[i];
-        userSettingsInstance.set(
-            `landing-${selectLanding.getAttribute('data-folderid')}`,
-            selectLanding.value
-        );
-    }
-
     await apiClient.updateUserConfiguration(user.Id, user.Configuration);
     // Invalidate all user queries
     void queryClient.invalidateQueries({
@@ -508,18 +253,11 @@ async function saveUser(context, user, userSettingsInstance, apiClient) {
     });
 }
 
-function save(
-    instance,
-    context,
-    userId,
-    userSettings,
-    apiClient,
-    enableSaveConfirmation
-) {
+function save(instance, context, userId, apiClient, enableSaveConfirmation) {
     loading.show();
 
     apiClient.getUser(userId).then((user) => {
-        saveUser(context, user, userSettings, apiClient).then(
+        saveUser(context, user, apiClient).then(
             () => {
                 loading.hide();
                 if (enableSaveConfirmation) {
@@ -539,19 +277,14 @@ function onSubmit(e) {
     const self = this;
     const apiClient = ServerConnections.getApiClient(self.options.serverId);
     const userId = self.options.userId;
-    const userSettings = self.options.userSettings;
 
-    userSettings.setUserInfo(userId, apiClient).then(() => {
-        const enableSaveConfirmation = self.options.enableSaveConfirmation;
-        save(
-            self,
-            self.options.element,
-            userId,
-            userSettings,
-            apiClient,
-            enableSaveConfirmation
-        );
-    });
+    save(
+        self,
+        self.options.element,
+        userId,
+        apiClient,
+        self.options.enableSaveConfirmation
+    );
 
     // Disable default form submission
     if (e) {
@@ -612,18 +345,15 @@ class HomeScreenSettings {
 
         const userId = self.options.userId;
         const apiClient = ServerConnections.getApiClient(self.options.serverId);
-        const userSettings = self.options.userSettings;
 
         apiClient.getUser(userId).then((user) => {
-            userSettings.setUserInfo(userId, apiClient).then(() => {
-                self.dataLoaded = true;
+            self.dataLoaded = true;
 
-                loadForm(context, user, userSettings, apiClient);
+            loadForm(context, user, apiClient);
 
-                if (autoFocus) {
-                    focusManager.autoFocus(context);
-                }
-            });
+            if (autoFocus) {
+                focusManager.autoFocus(context);
+            }
         });
     }
 

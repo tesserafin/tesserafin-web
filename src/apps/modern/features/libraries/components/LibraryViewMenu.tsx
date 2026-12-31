@@ -6,6 +6,7 @@ import React, { FC, useCallback, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
 import { LibraryRoutes } from 'apps/modern/features/libraries/constants/libraryRoutes';
+import { rememberView } from 'apps/modern/features/libraries/utils/path';
 import useCurrentTab from 'hooks/useCurrentTab';
 import globalize from 'lib/globalize';
 import { Icon } from 'ui/components/Icon/Icon';
@@ -15,7 +16,7 @@ const LIBRARY_VIEW_MENU_ID = 'library-view-menu';
 const LibraryViewMenu: FC = () => {
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
-    const { activeTab } = useCurrentTab();
+    const { activeTab, libraryId } = useCurrentTab();
 
     const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
     const isMenuOpen = Boolean(menuAnchorEl);
@@ -67,6 +68,7 @@ const LibraryViewMenu: FC = () => {
                     <MenuItem
                         key={tab.view}
                         onClick={() => {
+                            if (libraryId) rememberView(libraryId, tab.view);
                             searchParams.set('tab', `${tab.index}`);
                             setSearchParams(searchParams);
                             onMenuClose();

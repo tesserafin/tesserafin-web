@@ -491,7 +491,6 @@
     "LabelCustomCertificatePathHelp": "Шлях да файла PKCS #12, які змяшчае сертыфікат і прыватны ключ для ўключэння падтрымкі TLS на карыстальніцкім дамене.",
     "LabelDashboardTheme": "Тэма панэлі кіравання сервера",
     "LabelDateTimeLocale": "Рэгіянальная налада даты і часу",
-    "LabelDefaultScreen": "Прадвызначаны экран",
     "LabelDisplayLanguageHelp": "Пераклад Tesserafin вядзецца на пастаяннай аснове.",
     "LabelDisplayMode": "Рэжым адлюстравання",
     "LabelDropImageHere": "Перацягніце выяву сюды або націсніце, каб прагледзець.",

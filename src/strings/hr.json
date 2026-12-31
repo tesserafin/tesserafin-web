@@ -752,7 +752,6 @@
     "LabelDisplayMode": "Način prikaza",
     "LabelDiscNumber": "Broj diska",
     "LabelDisableCustomCss": "Onemogući prilagođenu CSS temu ili brendiranje koje server nudi.",
-    "LabelDefaultScreen": "Zadani zaslon",
     "LabelDateTimeLocale": "Lokalizacija datuma i vremena",
     "LabelDashboardTheme": "Tema nadzorne ploče servera",
     "LabelCustomCertificatePathHelp": "Put do PKCS #12 datoteke koja sadrži cerfitikat i privatni ključ kako bi se omogučila podrška za TLS na vlastitoj domeni.",
