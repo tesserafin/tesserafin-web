@@ -616,16 +616,18 @@ export async function describeFocus(page: Page): Promise<FocusReport> {
             // Remove focus, re-read, then put it straight back. `preventScroll` keeps the page from
             // jumping, which would change the very layout other assertions are about to measure.
             el.blur();
+            const justLeft = snapshot();
             // Material says the focus with a class, which React takes away a moment later: up to a
-            // second on a busy computer.
+            // second on a busy computer. And on a television a page takes back a focus that is lost.
             let focusIndicators: string[] = [];
             for (let frame = 0; frame < 60; frame++) {
                 await new Promise((done) => requestAnimationFrame(done));
-                const unfocused = snapshot();
+                const isBack = document.activeElement === el;
+                const unfocused = isBack ? justLeft : snapshot();
                 focusIndicators = Object.keys(focused).filter(
                     (key) => focused[key] !== unfocused[key]
                 );
-                if (frame > 0 && focusIndicators.length) break;
+                if (isBack || (frame > 0 && focusIndicators.length)) break;
             }
             el.focus({ preventScroll: true });
 

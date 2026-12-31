@@ -161,16 +161,20 @@ test.describe('TV: movement and activation with visible focus', () => {
         // everything below is a claim about the 10-foot presentation and not about a big desktop.
         await expectTvLayout(page);
 
-        // Reach Search with the keyboard alone, the way a remote does: Tab into the shell, then
-        // arrow along it. Both are what the picker test established as this project's D-pad.
+        // Reach Search the way a remote does: up to the bar, then along it.
         await page.evaluate(() => {
             (document.activeElement as HTMLElement | null)?.blur();
         });
+        await page.keyboard.press('Tab');
 
+        const inTheBar = () =>
+            page.evaluate(() => !!document.activeElement?.closest('header'));
         const seen: string[] = [];
         let searchFocused = false;
-        for (let i = 0; i < 25; i += 1) {
-            await page.keyboard.press(i === 0 ? 'Tab' : 'ArrowRight');
+        for (let i = 0; i < 40 && !searchFocused; i += 1) {
+            await page.keyboard.press(
+                (await inTheBar()) ? 'ArrowRight' : 'ArrowUp'
+            );
             const focus = await describeFocus(page);
             seen.push(
                 `${focus.tag}[${focus.role ?? '-'}] "${focus.accessibleName}"`
@@ -182,29 +186,6 @@ test.describe('TV: movement and activation with visible focus', () => {
                     focus.focusVisible,
                     `the focused control must paint a visible indicator under the TV layout (outline ${focus.outlineWidthPx}px, shadow ${focus.boxShadow}, changed properties: ${focus.focusIndicators.join(', ') || 'none'})`
                 ).toBe(true);
-                break;
-            }
-            // Arrow movement that never changes focus means the shell is not remote-navigable.
-            if (i > 3 && new Set(seen).size === 1) break;
-        }
-
-        // If arrow keys alone do not reach it, Tab must — a 10-foot shell has to be reachable by
-        // one of the two, and failing here is a real usability defect, not a harness detail.
-        if (!searchFocused) {
-            // Everything the home page shows may come first.
-            for (let i = 0; i < 100 && !searchFocused; i += 1) {
-                await page.keyboard.press('Tab');
-                const focus = await describeFocus(page);
-                seen.push(
-                    `TAB ${focus.tag}[${focus.role ?? '-'}] "${focus.accessibleName}"`
-                );
-                if (/search|rechercher/i.test(focus.accessibleName)) {
-                    searchFocused = true;
-                    expect(
-                        focus.focusVisible,
-                        `the focused control must paint a visible indicator under the TV layout (outline ${focus.outlineWidthPx}px, shadow ${focus.boxShadow}, changed properties: ${focus.focusIndicators.join(', ') || 'none'})`
-                    ).toBe(true);
-                }
             }
         }
 

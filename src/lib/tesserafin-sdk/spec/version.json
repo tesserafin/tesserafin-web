@@ -11,8 +11,8 @@
     "schemaCount": 374,
     "source": "~/Repos/tesserafin-journey-wt/openapi/openapi.json",
     "sourceRepository": "tesserafin/tesserafin",
-    "sourceCommit": "58eccd0e29ec780f20bda1cce6a465747013896f",
-    "sourceRef": "58eccd0e29ec780f20bda1cce6a465747013896f",
+    "sourceCommit": "c03523b6605dc86ca4037fc38af45761210d1860",
+    "sourceRef": "c03523b6605dc86ca4037fc38af45761210d1860",
     "canonicalSpecSha256": "39146fcc9cf12a7302ab8a40a31f8244477e06a01bbdf8262e5a5ee9beb5f6fe",
     "specSha256": "0c1a64fcefb8f23dc32ef12c1a37664c7d46f2a27be6d5ebc08e0c44637fd481",
     "transformVersion": 1,
@@ -23,5 +23,5 @@
     },
     "generatedManifestSha256": "6212c8dec9f367543f80146bd61bf0ed2d77db6a48b31bbc9eb7c4b9ee333182",
     "generatedFileCount": 437,
-    "generatedAt": "2026-12-31T04:47:42.638Z"
+    "generatedAt": "2026-12-31T05:47:12.720Z"
 }
