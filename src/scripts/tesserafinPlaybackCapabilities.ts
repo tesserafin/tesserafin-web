@@ -325,6 +325,7 @@ interface CodecFlags {
     hasAac: boolean;
     hasMp3: boolean;
     hasOpus: boolean;
+    hasWebmOpus: boolean;
     hasFlac: boolean;
     hasAlac: boolean;
 }
@@ -346,6 +347,7 @@ function detectCodecFlags(resolved: ResolvedInputs): CodecFlags {
         hasMp3: canPlayAudioFormat(audioProbe, 'mp3', browser),
         // With a video, not in an Ogg file: Safari has played the first for longer.
         hasOpus: playable(videoProbe, 'audio/mp4; codecs="opus"'),
+        hasWebmOpus: playable(videoProbe, 'video/webm; codecs="opus"'),
         hasFlac: canPlayAudioFormat(audioProbe, 'flac', browser),
         hasAlac: canPlayAudioFormat(audioProbe, 'alac', browser)
     };
@@ -376,7 +378,10 @@ function buildAudioCodecList(flags: CodecFlags): AudioCodecCapability[] {
     if (flags.hasAc3) codecs.push(audioCodecCapability('ac3'));
     if (flags.hasEac3) codecs.push(audioCodecCapability('eac3'));
     if (flags.hasDts) codecs.push(audioCodecCapability('dca'));
-    if (flags.hasOpus) codecs.push(audioCodecCapability('opus'));
+    // The server converts a sound that is not in this list, whatever the profile of the file says.
+    if (flags.hasOpus || flags.hasWebmOpus) {
+        codecs.push(audioCodecCapability('opus'));
+    }
     if (flags.hasFlac) codecs.push(audioCodecCapability('flac'));
     if (flags.hasAlac) codecs.push(audioCodecCapability('alac'));
     return codecs;
@@ -435,9 +440,7 @@ function buildVideoDirectPlayProfiles(
         profiles.push(
             decodeProfile(MediaKind.Video, ['webm'], webmVideoCodecs, [
                 'vorbis',
-                ...(playable(videoProbe, 'video/webm; codecs="opus"')
-                    ? ['opus']
-                    : [])
+                ...(flags.hasWebmOpus ? ['opus'] : [])
             ])
         );
     }
@@ -537,7 +540,10 @@ export function buildDecodeCapabilities(
 
     const videoCodecs = buildVideoCodecList(flags, resolved);
     const audioCodecs = buildAudioCodecList(flags);
-    const videoAudioCodecs = audioCodecs.map((c) => c.Codec as string);
+    // Outside a WebM file, Opus has its own answer.
+    const videoAudioCodecs = audioCodecs
+        .map((c) => c.Codec as string)
+        .filter((codec) => codec !== 'opus' || flags.hasOpus);
 
     const directPlayProfiles: DecodeProfile[] = [
         ...buildVideoDirectPlayProfiles(flags, resolved, videoAudioCodecs),

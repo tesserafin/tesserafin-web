@@ -106,6 +106,26 @@ function bareDevice(): PlaybackCapabilityInputs {
 }
 
 describe('buildDecodeCapabilities()', () => {
+    it('keeps Opus out of the other files when it plays only in a WebM file', () => {
+        const decode = buildDecodeCapabilities({
+            ...bareDevice(),
+            videoProbe: probe([
+                'avc1.42E01E',
+                'video/webm; codecs="vp9"',
+                'video/webm; codecs="opus"'
+            ])
+        });
+        const sounds = (container: string) =>
+            decode.DirectPlayProfiles?.find(
+                (p) => p.Type === 'Video' && p.Containers?.includes(container)
+            )?.AudioCodecs;
+
+        // The server converts a sound that is not in the general list.
+        expect(decode.AudioCodecs?.map((c) => c.Codec)).toContain('opus');
+        expect(sounds('webm')).toEqual(['vorbis', 'opus']);
+        expect(sounds('mp4')).not.toContain('opus');
+    });
+
     // Chrome 159 and Firefox 157 play these, and answer '' for `audio/opus` and `audio/oga`.
     it('finds Opus by the names a browser knows', () => {
         const opus = [
