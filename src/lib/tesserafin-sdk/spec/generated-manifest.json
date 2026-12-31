@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 437,
+    "fileCount": 440,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "807679bc9d502a576b964fdca3c30f79fe5b3c039b5cd8fb95d41024d31724bd"
+            "sha256": "8e8a5ce0751e25ef1f06d2f0010b6b108cd42be889145b14fb246afd0c94e012"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -26,7 +26,7 @@
         },
         {
             "path": "api/authentication-api.ts",
-            "sha256": "60cf3e5f0bd7ecd832bc2bf0a86ec91392c23d03e03c67d774ee44f38589e156"
+            "sha256": "4cf447999b65e5a7bf8ebaa6c9a9bc0ff37f7e11e75da733ea71976180704a91"
         },
         {
             "path": "api/backup-api.ts",
@@ -86,7 +86,7 @@
         },
         {
             "path": "api/library-api.ts",
-            "sha256": "3289a646596cf8cc846d03a2094e4326a0b13c2817c01320c9571602071ac31b"
+            "sha256": "7ced4c57d9458db995c9c01a212c202784713d9ea7546bb8827dceafb2b7abcc"
         },
         {
             "path": "api/library-structure-api.ts",
@@ -377,6 +377,10 @@
             "sha256": "f7654f354fd7927a8db4a2ab0fbf40351c5e64379f59c3b65ede3dbc20c3b68e"
         },
         {
+            "path": "models/api-key-access.ts",
+            "sha256": "6cdee746ab9d17477cb997754f3c6e8ef4cc6520f6be2bed3e852e1432275a22"
+        },
+        {
             "path": "models/artist-info-remote-search-query.ts",
             "sha256": "54446670419b58a4cc2b105d8f0737b767e979d2468f98b2d4889eb379b2ccce"
         },
@@ -406,7 +410,7 @@
         },
         {
             "path": "models/authentication-info.ts",
-            "sha256": "0c0a5dd3a55bfa297107e07a9b2b881a33bb201633f44448a4cafcdb15f71195"
+            "sha256": "df21054a904adb6b85f618e0f4fbc2f02822dfaff046e000aed72c56b52c7bdd"
         },
         {
             "path": "models/authentication-result.ts",
@@ -774,7 +778,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "214c1e8a5885561aa5b422c924fbeef7302813bb02e6785b586dae8b798d55c0"
+            "sha256": "f91b57242075b394a035abe812bb941eb8e986af7b76f39d9ba088a65b04cceb"
         },
         {
             "path": "models/iso-type.ts",
@@ -883,6 +887,14 @@
         {
             "path": "models/media-attachment.ts",
             "sha256": "9597577263968e2683c3c8a23214ab0161d1589f2af7075226a32ddbb76a897e"
+        },
+        {
+            "path": "models/media-manager-folder-dto.ts",
+            "sha256": "48005bb550d998e291ecf9677095cacd0dd89f92cc481d8e99aa1b78df1a5e07"
+        },
+        {
+            "path": "models/media-manager-webhook-dto.ts",
+            "sha256": "1f4e9475f8388c8dcd9a719636cad77805f0da1fa9fe9ae4352e73242fea8acb"
         },
         {
             "path": "models/media-path-info.ts",

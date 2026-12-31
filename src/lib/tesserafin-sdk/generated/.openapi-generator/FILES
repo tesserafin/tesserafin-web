@@ -93,6 +93,7 @@ models/adoption-user-state-dto.ts
 models/album-info-remote-search-query.ts
 models/album-info.ts
 models/all-theme-media-result.ts
+models/api-key-access.ts
 models/artist-info-remote-search-query.ts
 models/artist-info.ts
 models/audio-db-settings.ts
@@ -220,6 +221,8 @@ models/lyric-line-cue.ts
 models/lyric-line.ts
 models/lyric-metadata.ts
 models/media-attachment.ts
+models/media-manager-folder-dto.ts
+models/media-manager-webhook-dto.ts
 models/media-path-info.ts
 models/media-protocol.ts
 models/media-segment-dto-query-result.ts

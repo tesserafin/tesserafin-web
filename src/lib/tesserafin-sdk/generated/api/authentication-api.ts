@@ -21,6 +21,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { ApiKeyAccess } from '../models';
+// @ts-ignore
 import type { AuthenticateUserByName } from '../models';
 // @ts-ignore
 import type { AuthenticateWithPasskeyRequest } from '../models';
@@ -211,12 +213,15 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
          * 
          * @summary Create a new api key.
          * @param {string} app Name of the app using the authentication key.
+         * @param {ApiKeyAccess} access What the key opens.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createKey: async (app: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createKey: async (app: string, access: ApiKeyAccess, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'app' is not null or undefined
             assertParamExists('createKey', 'app', app)
+            // verify required parameter 'access' is not null or undefined
+            assertParamExists('createKey', 'access', access)
             const localVarPath = `/Auth/Keys`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -234,6 +239,10 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
 
             if (app !== undefined) {
                 localVarQueryParameter['app'] = app;
+            }
+
+            if (access !== undefined) {
+                localVarQueryParameter['access'] = access;
             }
 
 
@@ -623,11 +632,12 @@ export const AuthenticationApiFp = function(configuration?: Configuration) {
          * 
          * @summary Create a new api key.
          * @param {string} app Name of the app using the authentication key.
+         * @param {ApiKeyAccess} access What the key opens.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createKey(app: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthenticationInfo>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createKey(app, options);
+        async createKey(app: string, access: ApiKeyAccess, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthenticationInfo>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createKey(app, access, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthenticationApi.createKey']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -803,7 +813,7 @@ export const AuthenticationApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         createKey(requestParameters: AuthenticationApiCreateKeyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthenticationInfo> {
-            return localVarFp.createKey(requestParameters.app, options).then((request) => request(axios, basePath));
+            return localVarFp.createKey(requestParameters.app, requestParameters.access, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1113,6 +1123,13 @@ export interface AuthenticationApiCreateKeyRequest {
      * @memberof AuthenticationApiCreateKey
      */
     readonly app: string
+
+    /**
+     * What the key opens.
+     * @type {ApiKeyAccess}
+     * @memberof AuthenticationApiCreateKey
+     */
+    readonly access: ApiKeyAccess
 }
 
 /**
@@ -1249,7 +1266,7 @@ export class AuthenticationApi extends BaseAPI implements AuthenticationApiInter
      * @memberof AuthenticationApi
      */
     public createKey(requestParameters: AuthenticationApiCreateKeyRequest, options?: RawAxiosRequestConfig) {
-        return AuthenticationApiFp(this.configuration).createKey(requestParameters.app, options).then((request) => request(this.axios, this.basePath));
+        return AuthenticationApiFp(this.configuration).createKey(requestParameters.app, requestParameters.access, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

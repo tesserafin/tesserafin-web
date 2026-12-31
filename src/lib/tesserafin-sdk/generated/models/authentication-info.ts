@@ -12,6 +12,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ApiKeyAccess } from './api-key-access';
 
 /**
  * 
@@ -19,6 +22,12 @@
  * @interface AuthenticationInfo
  */
 export interface AuthenticationInfo {
+    /**
+     * What an application may do with its key.
+     * @type {ApiKeyAccess}
+     * @memberof AuthenticationInfo
+     */
+    'Access'?: ApiKeyAccess;
     /**
      * Gets or sets the access token. Only the answer to the creation of a key holds it.
      * @type {string}
@@ -92,4 +101,6 @@ export interface AuthenticationInfo {
      */
     'UserName'?: string | null;
 }
+
+
 

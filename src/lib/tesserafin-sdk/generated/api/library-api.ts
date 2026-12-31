@@ -41,6 +41,8 @@ import type { ItemSortBy } from '../models';
 // @ts-ignore
 import type { LocationType } from '../models';
 // @ts-ignore
+import type { MediaManagerWebhookDto } from '../models';
+// @ts-ignore
 import type { MediaType } from '../models';
 // @ts-ignore
 import type { MediaUpdateInfoDto } from '../models';
@@ -1903,7 +1905,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary Reports that new movies have been added by an external source.
+         * @summary Reports files or folders that another application added, changed or deleted.
          * @param {MediaUpdateInfoDto} mediaUpdateInfoDto The update paths.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2015,6 +2017,45 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Receives the webhook of Sonarr, Radarr, Lidarr or their like, and reads the folder that changed again. The key of the application is the password.
+         * @param {MediaManagerWebhookDto} mediaManagerWebhookDto What the application says.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        receiveMediaManagerWebhook: async (mediaManagerWebhookDto: MediaManagerWebhookDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'mediaManagerWebhookDto' is not null or undefined
+            assertParamExists('receiveMediaManagerWebhook', 'mediaManagerWebhookDto', mediaManagerWebhookDto)
+            const localVarPath = `/Library/Media/Webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mediaManagerWebhookDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2649,7 +2690,7 @@ export const LibraryApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Reports that new movies have been added by an external source.
+         * @summary Reports files or folders that another application added, changed or deleted.
          * @param {MediaUpdateInfoDto} mediaUpdateInfoDto The update paths.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2685,6 +2726,19 @@ export const LibraryApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postUpdatedSeries(tvdbId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.postUpdatedSeries']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Receives the webhook of Sonarr, Radarr, Lidarr or their like, and reads the folder that changed again. The key of the application is the password.
+         * @param {MediaManagerWebhookDto} mediaManagerWebhookDto What the application says.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async receiveMediaManagerWebhook(mediaManagerWebhookDto: MediaManagerWebhookDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.receiveMediaManagerWebhook(mediaManagerWebhookDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LibraryApi.receiveMediaManagerWebhook']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3008,7 +3062,7 @@ export const LibraryApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary Reports that new movies have been added by an external source.
+         * @summary Reports files or folders that another application added, changed or deleted.
          * @param {LibraryApiPostUpdatedMediaRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3035,6 +3089,16 @@ export const LibraryApiFactory = function (configuration?: Configuration, basePa
          */
         postUpdatedSeries(requestParameters: LibraryApiPostUpdatedSeriesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postUpdatedSeries(requestParameters.tvdbId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Receives the webhook of Sonarr, Radarr, Lidarr or their like, and reads the folder that changed again. The key of the application is the password.
+         * @param {LibraryApiReceiveMediaManagerWebhookRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        receiveMediaManagerWebhook(requestParameters: LibraryApiReceiveMediaManagerWebhookRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.receiveMediaManagerWebhook(requestParameters.mediaManagerWebhookDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -3345,7 +3409,7 @@ export interface LibraryApiInterface {
 
     /**
      * 
-     * @summary Reports that new movies have been added by an external source.
+     * @summary Reports files or folders that another application added, changed or deleted.
      * @param {LibraryApiPostUpdatedMediaRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -3372,6 +3436,16 @@ export interface LibraryApiInterface {
      * @memberof LibraryApiInterface
      */
     postUpdatedSeries(requestParameters?: LibraryApiPostUpdatedSeriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+
+    /**
+     * 
+     * @summary Receives the webhook of Sonarr, Radarr, Lidarr or their like, and reads the folder that changed again. The key of the application is the password.
+     * @param {LibraryApiReceiveMediaManagerWebhookRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LibraryApiInterface
+     */
+    receiveMediaManagerWebhook(requestParameters: LibraryApiReceiveMediaManagerWebhookRequest, options?: RawAxiosRequestConfig): AxiosPromise<void>;
 
     /**
      * 
@@ -4928,6 +5002,20 @@ export interface LibraryApiPostUpdatedSeriesRequest {
 }
 
 /**
+ * Request parameters for receiveMediaManagerWebhook operation in LibraryApi.
+ * @export
+ * @interface LibraryApiReceiveMediaManagerWebhookRequest
+ */
+export interface LibraryApiReceiveMediaManagerWebhookRequest {
+    /**
+     * What the application says.
+     * @type {MediaManagerWebhookDto}
+     * @memberof LibraryApiReceiveMediaManagerWebhook
+     */
+    readonly mediaManagerWebhookDto: MediaManagerWebhookDto
+}
+
+/**
  * Request parameters for refreshItem operation in LibraryApi.
  * @export
  * @interface LibraryApiRefreshItemRequest
@@ -5320,7 +5408,7 @@ export class LibraryApi extends BaseAPI implements LibraryApiInterface {
 
     /**
      * 
-     * @summary Reports that new movies have been added by an external source.
+     * @summary Reports files or folders that another application added, changed or deleted.
      * @param {LibraryApiPostUpdatedMediaRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5352,6 +5440,18 @@ export class LibraryApi extends BaseAPI implements LibraryApiInterface {
      */
     public postUpdatedSeries(requestParameters: LibraryApiPostUpdatedSeriesRequest = {}, options?: RawAxiosRequestConfig) {
         return LibraryApiFp(this.configuration).postUpdatedSeries(requestParameters.tvdbId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Receives the webhook of Sonarr, Radarr, Lidarr or their like, and reads the folder that changed again. The key of the application is the password.
+     * @param {LibraryApiReceiveMediaManagerWebhookRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LibraryApi
+     */
+    public receiveMediaManagerWebhook(requestParameters: LibraryApiReceiveMediaManagerWebhookRequest, options?: RawAxiosRequestConfig) {
+        return LibraryApiFp(this.configuration).receiveMediaManagerWebhook(requestParameters.mediaManagerWebhookDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
