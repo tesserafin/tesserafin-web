@@ -200,6 +200,14 @@ export const BookReader: FC<BookReaderProps> = ({
         (event: KeyboardEvent) => {
             if (!view || event.defaultPrevented) return;
             if (event.ctrlKey || event.altKey || event.metaKey) return;
+            // Something the application shows above the reader has the keys pressed in it.
+            const target = event.target as Node | null;
+            if (
+                target?.ownerDocument === document &&
+                target !== document.body &&
+                !reader.current?.contains(target)
+            )
+                return;
             // The list of chapters is open: the keys are for it.
             if (reader.current?.querySelector('[role="dialog"]')) return;
 

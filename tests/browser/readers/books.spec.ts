@@ -116,6 +116,26 @@ test('the keys turn the pages, and the last page is the end', async ({
     await expect(line(page)).toHaveValue('0');
 });
 
+test('a message above the reader has its own keys', async ({ page, serve }) => {
+    await serveBook(page, serve, { file: 'novel.epub' });
+    await read(page);
+    const first = await visibleText(page);
+    await page.evaluate(() => {
+        const message = document.createElement('button');
+        message.textContent = 'Not yet';
+        message.onclick = () => {
+            message.textContent = 'Heard';
+        };
+        document.body.append(message);
+        message.focus();
+    });
+    await page.keyboard.press('Space');
+    await expect(page.getByText('Heard')).toHaveCount(1);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(300);
+    expect(await visibleText(page)).toBe(first);
+});
+
 test('a click at the side of a page turns it, and one in the middle does not', async ({
     page,
     serve

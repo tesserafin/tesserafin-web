@@ -14,10 +14,10 @@ const getViewport = (doc, viewport) => {
     // get `viewport` `meta` element
     const meta = parseViewport(doc.querySelector('meta[name="viewport"]')
         ?.getAttribute('content'))
-    if (meta) return Object.fromEntries(meta)
+    if (meta?.length) return Object.fromEntries(meta)
 
     // fallback to book's viewport
-    if (typeof viewport === 'string') return parseViewport(viewport)
+    if (typeof viewport === 'string') return Object.fromEntries(parseViewport(viewport))
     if (viewport?.width && viewport.height) return viewport
 
     // if no viewport (possibly with image directly in spine), get image size

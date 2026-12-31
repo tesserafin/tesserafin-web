@@ -164,8 +164,13 @@ const parseXML = async blob => {
         // so parse the XML declaration manually
         || str.match(/^<\?xml\s+version\s*=\s*["']1.\d+"\s+encoding\s*=\s*["']([A-Za-z0-9._-]*)["']/)?.[1]
     if (encoding && encoding.toLowerCase() !== 'utf-8') {
-        const str = new TextDecoder(encoding).decode(buffer)
-        return parser.parseFromString(str, MIME.XML)
+        try {
+            const str = new TextDecoder(encoding).decode(buffer)
+            return parser.parseFromString(str, MIME.XML)
+        } catch (e) {
+            // an encoding that no browser knows
+            console.warn(e)
+        }
     }
     return doc
 }
