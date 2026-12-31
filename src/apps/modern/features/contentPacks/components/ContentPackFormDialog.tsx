@@ -79,7 +79,9 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
     const [fillsItself, setFillsItself] = useState(Boolean(pack?.FillsItself));
     const [touched, setTouched] = useState(false);
 
-    // Again whenever the dialog is opened for a different pack.
+    // Again whenever the dialog is opened, or for a different pack. The same pack may be read again
+    // meanwhile, for the count of its items: what was typed stays.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: see above.
     useEffect(() => {
         if (open) {
             setName(pack?.Name ?? '');
@@ -88,7 +90,7 @@ const ContentPackFormDialog: FC<ContentPackFormDialogProps> = ({
             setFillsItself(Boolean(pack?.FillsItself));
             setTouched(false);
         }
-    }, [open, pack]);
+    }, [open, pack?.Id]);
 
     const trimmed = name.trim();
     const isEmpty = trimmed.length === 0;

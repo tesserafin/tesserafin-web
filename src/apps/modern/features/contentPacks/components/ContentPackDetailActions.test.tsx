@@ -217,6 +217,31 @@ describe('rename from the detail route', () => {
         });
     });
 
+    it('keeps what is typed when the pack is read again meanwhile', async () => {
+        let readAgain = () => {};
+        const Refreshed: React.FC = () => {
+            const [pack, setPack] = React.useState(PACK);
+            readAgain = () => setPack({ ...PACK, VisibleItemCount: 8 });
+            return <DetailRoute pack={pack} />;
+        };
+        const { container } = mountRoute(<RouteProbe label='list' />, {
+            path: DETAIL_PATH,
+            detailElement: <Refreshed />
+        });
+        await settle(2);
+        click(q(container, '[data-content-packs="detail-rename"]'));
+        await settle(2);
+        const input = document.querySelector<HTMLInputElement>(
+            '[role="dialog"] input[name="contentPackName"]'
+        );
+        type(input!, 'Another name');
+
+        readAgain();
+        await settle(2);
+
+        expect(input?.value).toBe('Another name');
+    });
+
     it('leaves the URL and the opaque id untouched', async () => {
         const { container } = await render();
         const before = observed.pathname;

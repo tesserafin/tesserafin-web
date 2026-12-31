@@ -118,7 +118,7 @@ const ContentPackAssignment: FC<ContentPackAssignmentProps> = ({
                                     data-rf-slot='checkbox'
                                     data-content-packs='assign-toggle'
                                     data-pack-id={packId}
-                                    checked={isMember}
+                                    checked={isMember || isFixed}
                                     disabled={isWriting || isFixed}
                                     aria-label={action}
                                     onChange={() => {
