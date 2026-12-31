@@ -67,10 +67,12 @@ describe.each([
                 poster: poster?.querySelector('img') ? 'image' : 'placeholder',
                 sections: sectionsOf(view),
                 actions: actionsOf(view),
-                images: calls
-                    .filter(({ target }) => target === 'getScaledImageUrl')
-                    .map(({ args }) => JSON.stringify(args))
-                    .sort(),
+                // The addresses, not how often the page was drawn before its answers had all come.
+                images: new Set(
+                    calls
+                        .filter(({ target }) => target === 'getScaledImageUrl')
+                        .map(({ args }) => JSON.stringify(args))
+                ),
                 focusable: [
                     ...view.querySelectorAll('a[href], button, select')
                 ].map((element) => element.outerHTML.slice(0, 80))
