@@ -23,6 +23,7 @@ import {
     contentPackKeys,
     ITEMS_KEY_PACK_ID_INDEX,
     ITEMS_KEY_PAGE_INDEX,
+    ITEMS_KEY_USER_ID_INDEX,
     type ContentPackItemsPageArgs
 } from './contentPackKeys';
 import { retryUnlessNotFound } from './contentPackErrors';
@@ -74,11 +75,15 @@ export const useContentPack = (packId: string | undefined) => {
  * convention — would also hold the previous data across a change of `packId`, because to TanStack
  * Query "the previous query" is whatever ran last, not "the previous page of this pack". On a
  * route transition that paints pack A's items under pack B's heading until B answers. This
- * placeholder reads the previous query's own key and keeps its data only when the pack id in it is
- * the one being asked for now, read in the same order.
+ * placeholder reads the previous query's own key and keeps its data only when the user and the pack
+ * in it are the ones being asked for now, read in the same order.
  */
 const keepPreviousPageOfSamePack =
-    (packId: string | undefined, { by, genreId }: ContentPackItemsPageArgs) =>
+    (
+        userId: string | undefined,
+        packId: string | undefined,
+        { by, genreId }: ContentPackItemsPageArgs
+    ) =>
     (
         previousData: ContentPackItemsPage | undefined,
         previousQuery: { queryKey: QueryKey } | undefined
@@ -87,7 +92,8 @@ const keepPreviousPageOfSamePack =
         const previousPage = previousKey[ITEMS_KEY_PAGE_INDEX] as
             | ContentPackItemsPageArgs
             | undefined;
-        return previousKey[ITEMS_KEY_PACK_ID_INDEX] === packId &&
+        return previousKey[ITEMS_KEY_USER_ID_INDEX] === userId &&
+            previousKey[ITEMS_KEY_PACK_ID_INDEX] === packId &&
             previousPage?.by === by &&
             previousPage?.genreId === genreId
             ? previousData
@@ -116,7 +122,7 @@ export const useContentPackItems = (
             }),
         enabled: !!api && !!user?.Id && !!packId && (options?.enabled ?? true),
         retry: retryUnlessNotFound,
-        placeholderData: keepPreviousPageOfSamePack(packId, page)
+        placeholderData: keepPreviousPageOfSamePack(user?.Id, packId, page)
     });
 };
 

@@ -159,56 +159,67 @@ describe('the server owns the answer', () => {
 });
 
 describe('a stale pack cannot paint over the active route', () => {
-    it('shows no items at all while a DIFFERENT pack loads', async () => {
-        const pages: Record<string, { items: { Id: string }[] }> = {
-            [PACK_A]: { items: [{ Id: 'a1' }] },
-            [PACK_B]: { items: [{ Id: 'b1' }] }
-        };
-        adapter.fetchContentPackItems.mockImplementation(
-            (_api: unknown, query: { packId: string }) =>
-                Promise.resolve({
-                    ...pages[query.packId],
-                    totalRecordCount: 1,
-                    startIndex: 0
-                })
-        );
+    it.each([
+        ['pack', PACK_B, 'user-1'],
+        ['user', PACK_A, 'user-2']
+    ])(
+        'shows no items at all while those of a DIFFERENT %s load',
+        async (_what, nextPack, nextUser) => {
+            const pages: Record<string, { items: { Id: string }[] }> = {
+                [PACK_A]: { items: [{ Id: 'a1' }] },
+                [PACK_B]: { items: [{ Id: 'b1' }] }
+            };
+            adapter.fetchContentPackItems.mockImplementation(
+                (_api: unknown, query: { packId: string }) =>
+                    Promise.resolve({
+                        ...pages[query.packId],
+                        totalRecordCount: 1,
+                        startIndex: 0
+                    })
+            );
 
-        const client = createTestQueryClient({ gcTime: Infinity });
-        let packId = PACK_A;
-        let latest: ReturnType<typeof queries.useContentPackItems>;
-        const Consumer = () => {
-            latest = queries.useContentPackItems(packId, PAGE);
-            return null;
-        };
+            const client = createTestQueryClient({ gcTime: Infinity });
+            let packId = PACK_A;
+            let latest: ReturnType<typeof queries.useContentPackItems>;
+            const Consumer = () => {
+                latest = queries.useContentPackItems(packId, PAGE);
+                return null;
+            };
 
-        const tree = mountHook(<Consumer />, client);
-        await settle(4);
-        expect(latest!.data?.items).toEqual([{ Id: 'a1' }]);
+            const tree = mountHook(<Consumer />, client);
+            await settle(4);
+            expect(latest!.data?.items).toEqual([{ Id: 'a1' }]);
 
-        // Re-render the SAME observer at pack B, with B's response still in flight — the exact
-        // shape of a route transition, and the only shape in which a placeholder could leak.
-        let resolveB: (value: unknown) => void = () => undefined;
-        adapter.fetchContentPackItems.mockImplementation(
-            () =>
-                new Promise((resolve) => {
-                    resolveB = resolve;
-                })
-        );
-        packId = PACK_B;
-        // A FRESH element: re-rendering the identical element reference makes React bail out of the
-        // update entirely, and the observer would never see the new argument.
-        tree.rerender(<Consumer />);
-        await settle(2);
+            // Re-render the SAME observer at pack B, with B's response still in flight — the exact
+            // shape of a route transition, and the only shape in which a placeholder could leak.
+            let resolveB: (value: unknown) => void = () => undefined;
+            adapter.fetchContentPackItems.mockImplementation(
+                () =>
+                    new Promise((resolve) => {
+                        resolveB = resolve;
+                    })
+            );
+            packId = nextPack;
+            apiState.user = { Id: nextUser };
+            // A FRESH element: re-rendering the identical element reference makes React bail out of the
+            // update entirely, and the observer would never see the new argument.
+            tree.rerender(<Consumer />);
+            await settle(2);
 
-        // The placeholder refuses to carry pack A's page across a change of pack.
-        expect(latest!.data).toBeUndefined();
-        expect(latest!.isPending).toBe(true);
+            // The placeholder refuses to carry the page across either change.
+            expect(latest!.data).toBeUndefined();
+            expect(latest!.isPending).toBe(true);
 
-        resolveB({ items: [{ Id: 'b1' }], totalRecordCount: 1, startIndex: 0 });
-        await settle(4);
-        expect(latest!.data?.items).toEqual([{ Id: 'b1' }]);
-        tree.unmount();
-    });
+            resolveB({
+                items: [{ Id: 'b1' }],
+                totalRecordCount: 1,
+                startIndex: 0
+            });
+            await settle(4);
+            expect(latest!.data?.items).toEqual([{ Id: 'b1' }]);
+            tree.unmount();
+        }
+    );
 
     it('DOES keep the current page while the next page of the SAME pack loads', async () => {
         adapter.fetchContentPackItems.mockResolvedValue({

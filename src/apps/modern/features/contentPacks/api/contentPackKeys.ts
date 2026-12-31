@@ -40,6 +40,7 @@ export interface ContentPackItemsPageArgs {
 const ROOT = 'ContentPacks' as const;
 
 /** Positions inside {@link contentPackKeys.items}; see `keepPreviousPageOfSamePack`. */
+export const ITEMS_KEY_USER_ID_INDEX = 1;
 export const ITEMS_KEY_PACK_ID_INDEX = 4;
 export const ITEMS_KEY_PAGE_INDEX = 5;
 

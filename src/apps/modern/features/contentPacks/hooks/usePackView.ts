@@ -20,7 +20,7 @@ export const usePackView = (
     const [searchParams, setSearchParams] = useSearchParams();
     const key = `pack-view-${packId}`;
     const genreId = searchParams.get('genre') ?? undefined;
-    const wanted = searchParams.get('view') ?? userSettings.get(key);
+    const wanted = searchParams.get('view') || userSettings.get(key);
 
     const views = packMediaOf(pack).views ?? NO_VIEWS;
     const index = Math.max(

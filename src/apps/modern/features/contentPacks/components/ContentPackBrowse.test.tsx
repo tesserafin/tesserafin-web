@@ -446,8 +446,11 @@ describe('the orders of a pack for music', () => {
         expect(asked()?.[1]).toMatchObject({ by: 'AlbumArtist' });
         unmount();
 
-        await render();
-        expect(asked()?.[1]).toMatchObject({ by: 'AlbumArtist' });
+        for (const address of [undefined, '/contentpacks/pack%3A1?view=']) {
+            const again = await render(address);
+            expect(asked()?.[1]).toMatchObject({ by: 'AlbumArtist' });
+            again.unmount();
+        }
     });
 
     it('wait for the pack when one was chosen, since its media may have changed', async () => {
