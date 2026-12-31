@@ -808,7 +808,6 @@
     "Logo": "Logótipo",
     "LabelVaapiDeviceHelp": "Este é o nó de renderização usado para aceleração de hardware.",
     "LabelVaapiDevice": "Dispositivo VA-API",
-    "LabelTheme": "Tema",
     "LabelParentNumber": "Número parente",
     "HeaderNavigation": "Navegação",
     "EnableStreamLooping": "Transmissões em direto em loop automático",

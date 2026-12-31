@@ -202,6 +202,8 @@ export class Server {
         await page.route('**/*', async (route) => {
             const request = route.request();
             const url = new URL(request.url());
+            // What the page made itself. Only WebKit asks about it here.
+            if (url.protocol === 'blob:') return route.fallback();
             const path = decodeURIComponent(url.pathname);
             if (files.has(path)) return route.fallback();
 

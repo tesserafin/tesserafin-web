@@ -27,15 +27,11 @@ const MOUNTS = {
     '/__harness__/': join(HERE, 'readers/harness'),
     '/__journeys__/': join(HERE, 'journeys/fixtures'),
     '/__vendor__/pdfjs/': join(REPO, 'node_modules/pdfjs-dist/build'),
-    '/__vendor__/epubjs/': join(REPO, 'node_modules/epubjs/dist'),
-    // EPUB.js expects JSZip on the page.
-    '/__vendor__/jszip/': join(REPO, 'node_modules/jszip/dist'),
     '/': join(REPO, 'dist')
 };
 
 const TYPES = {
     css: 'text/css; charset=utf-8',
-    epub: 'application/epub+zip',
     html: 'text/html; charset=utf-8',
     js: 'text/javascript; charset=utf-8',
     json: 'application/json; charset=utf-8',
@@ -50,14 +46,16 @@ const TYPES = {
     woff2: 'font/woff2'
 };
 
-// `style-src` allows `blob:` because EPUB.js gives a book its own style sheets that way.
+// `blob:` is where the reader takes the pages of a book from, with their pictures, styles and fonts.
 const POLICY = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline' blob:",
     "img-src 'self' data: blob:",
-    "connect-src 'self'"
+    "font-src 'self' data: blob:",
+    "frame-src 'self' blob:",
+    "connect-src 'self' blob:"
 ].join('; ');
 
 /** The file of an address, or null when there is none in its folder. */

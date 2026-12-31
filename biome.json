@@ -10,6 +10,7 @@
             "!.idea",
             "!.vscode",
             "!src/lib/tesserafin-sdk/generated",
+            "!src/lib/foliate-js",
             "!src/themes/official",
             "!tests/e2e/vendor",
             "!**/*.scss",

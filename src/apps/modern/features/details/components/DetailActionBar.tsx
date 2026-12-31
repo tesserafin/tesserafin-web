@@ -155,6 +155,10 @@ function playLabel(
             );
         }
     }
+    // A book has no hours and minutes to resume from.
+    if (item.MediaType === 'Book') {
+        return globalize.translate(isResumable ? 'BookContinue' : 'BookRead');
+    }
     if (isResumable) {
         return globalize.translate(
             'ResumeAt',
@@ -250,7 +254,11 @@ const DetailActionBar: FC<DetailActionBarProps> = ({
                 {canPlay && gates.isResumable ? (
                     <ActionButton
                         name='btnReplay'
-                        label={globalize.translate('PlayFromBeginning')}
+                        label={globalize.translate(
+                            item.MediaType === 'Book'
+                                ? 'BookReadFromBeginning'
+                                : 'PlayFromBeginning'
+                        )}
                         shortLabel={globalize.translate('FromBeginning')}
                         onClick={actions.replay}
                     />

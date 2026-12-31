@@ -27,7 +27,9 @@ npm run test:oneamp-browser       # by itself: it measures sound as it plays
 - **Components.** `dialogs`, `playerMenus` and `oneamp` also mount real modules on a page of their own
   (`<suite>/harness`, built by `webpack.config.js`), with stand-ins for the parts of the application
   that need a server.
-- **Readers.** The PDF and book players need the whole application, so `readers/harness` makes the same
-  calls to pdf.js and EPUB.js as they do, on the worker of the production build. EPUB.js uses the
-  parser of the browser there; `npm run test:epub-xmldom-fallback` covers the one it brings.
+- **Readers.** `readers/books.spec.ts` opens a book of each format in the application, also in Firefox
+  and WebKit. `readers/fixtures/make-books.mjs` says how each was made: the Kindle ones come from calibre.
+  The PDF player has a page of its own in `readers/harness`, which makes the same calls to pdf.js, on
+  the worker of the production build. `npm run test:epub-xmldom-fallback` covers a library no longer in
+  the application, as long as the repository asks for that check.
   `node tests/browser/readers/fixtures/make-fixtures.mjs` writes the documents again, byte for byte.

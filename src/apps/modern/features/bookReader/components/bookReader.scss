@@ -1,0 +1,134 @@
+#bookPlayer {
+    overflow: hidden;
+}
+
+.rf-book {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--rf-color-text);
+    background: var(--rf-color-surface-raised);
+}
+
+.rf-book__bar,
+.rf-book__line {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline:
+        max(0.5rem, env(safe-area-inset-left))
+        max(0.5rem, env(safe-area-inset-right));
+}
+
+.rf-book__bar {
+    min-height: 3rem;
+
+    /* What cannot go further. */
+    [aria-disabled] {
+        opacity: 0.4;
+        cursor: default;
+    }
+}
+
+.rf-book__top {
+    padding-top: env(safe-area-inset-top);
+}
+
+.rf-book__bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.rf-book__names {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0.35rem;
+
+    > * {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    p {
+        color: var(--rf-color-text-muted);
+        font-size: 0.85rem;
+    }
+}
+
+.rf-book__page {
+    flex: 1;
+    min-height: 0;
+    color: var(--rf-book-ink);
+    background: var(--rf-book-page);
+
+    &:focus-visible {
+        outline: 2px solid var(--rf-color-primary);
+        outline-offset: -2px;
+    }
+
+    /* The pages of the book lay themselves out. */
+    > * {
+        height: 100%;
+        outline: none;
+    }
+}
+
+.rf-book__line {
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    font-variant-numeric: tabular-nums;
+
+    > span {
+        min-width: 3em;
+        text-align: end;
+    }
+}
+
+.rf-book__gap {
+    flex: 1;
+}
+
+.rf-book__contents {
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    ol ol {
+        padding-inline-start: 1.25rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        background: none;
+        border: 0;
+        border-radius: var(--rf-radius-sm);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: color-mix(in srgb, currentcolor 12%, transparent);
+        }
+
+        &[aria-current] {
+            color: var(--rf-color-primary);
+            font-weight: 600;
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+    }
+}

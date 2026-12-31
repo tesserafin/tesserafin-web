@@ -713,7 +713,6 @@
     "MessagePasswordResetForUsers": "Iš naujo nustatyti šių naudotojų slaptažodžiai. Dabar jie gali prisijungti naudodami PIN kodus, kurie buvo naudojami iš naujo nustatant slaptažodžius.",
     "LabelPleaseRestart": "Pakeitimai įsigalios rankiniu būdu perkrovus žiniatinklio klientą.",
     "ValueTimeLimitMultiHour": "Laiko limitas: {0} valandų",
-    "LabelTheme": "Tema",
     "MessageForgotPasswordInNetworkRequired": "Norėdami pradėti slaptažodžio atstatymo procesą, pabandykite dar kartą prisijungti prie savo namų tinklo.",
     "Controls": "Valdikliai",
     "PasswordResetComplete": "Slaptažodis buvo iš naujo nustatytas.",

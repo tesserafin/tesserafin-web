@@ -2488,6 +2488,14 @@ export class PlaybackManager {
 
             loading.hide();
 
+            if (!player) {
+                showPlaybackInfoErrorMessage(
+                    self,
+                    `PlaybackError.${MediaError.MEDIA_NOT_SUPPORTED}`
+                );
+                return Promise.reject();
+            }
+
             options.items = items;
 
             return player.play(options);

@@ -438,7 +438,8 @@ export class ComicsPlayer {
 
     canPlayItem(item) {
         return (
-            item.Path && FILE_EXTENSIONS.some((ext) => item.Path.endsWith(ext))
+            item.Path &&
+            FILE_EXTENSIONS.some((ext) => item.Path.toLowerCase().endsWith(ext))
         );
     }
 }

@@ -41,12 +41,16 @@ export default defineConfig({
         },
         {
             name: 'firefox',
-            testMatch: ['playback/codecs.spec.ts', 'journeys/**'],
+            testMatch: [
+                'playback/codecs.spec.ts',
+                'journeys/**',
+                'readers/books.spec.ts'
+            ],
             use: devices['Desktop Firefox']
         },
         {
             name: 'webkit',
-            testMatch: 'journeys/**',
+            testMatch: ['journeys/**', 'readers/books.spec.ts'],
             // It has no graphics chip on the machines of CI, and draws slowly there.
             expect: { timeout: 30_000 },
             use: devices['Desktop Safari']

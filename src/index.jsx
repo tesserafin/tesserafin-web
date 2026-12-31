@@ -115,11 +115,6 @@ build: ${__JF_BUILD_VERSION__}`
         globalize.updateCurrentCulture
     );
 
-    // Load iOS specific styles
-    if (browser.iOS) {
-        import('./styles/ios.scss');
-    }
-
     // Register API request error handlers
     ServerConnections.getApiClients().forEach((apiClient) => {
         Events.off(apiClient, 'requestfail', appRouter.onRequestFail);
