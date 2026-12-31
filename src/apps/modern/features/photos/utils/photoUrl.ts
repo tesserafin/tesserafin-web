@@ -4,9 +4,9 @@ import { ImageType } from 'lib/tesserafin-sdk';
 import type { ImageApiClient } from '../../home/utils/mediaCardProps';
 
 /** The server keeps each size it makes: a few of them, whatever the size of the window. */
-const WIDTHS = [320, 480, 720, 1080, 1600];
+const WIDTHS = [320, 480, 720, 1080, 1600, 2560];
 
-/** The address of a photo, large enough for a tile that it covers. */
+/** The address of a photo, large enough for a tile that it covers, up to the largest of the sizes. */
 export const photoUrl = (
     photo: BaseItemDto,
     apiClient: ImageApiClient | undefined,

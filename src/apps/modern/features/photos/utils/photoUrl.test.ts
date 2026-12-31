@@ -38,7 +38,8 @@ describe('photoUrl', () => {
     it('follows a fine screen, up to twice the points', () => {
         vi.stubGlobal('window', { devicePixelRatio: 3 });
         expect(widthFor(300, 150)).toBe(720);
-        expect(widthFor(4000, 2000)).toBe(1600);
+        expect(widthFor(1000, 500)).toBe(2560);
+        expect(widthFor(4000, 2000)).toBe(2560);
     });
 
     it('has none for what has no picture', () => {

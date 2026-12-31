@@ -19,7 +19,7 @@ import { Icon } from 'ui/components/Icon/Icon';
 
 import { PhotoWall } from '../../photos/components/PhotoWall';
 import type { WallArrangement } from '../../photos/utils/arrangeTiles';
-import { openPhotos } from '../../photos/utils/openPhotos';
+import { type LaterPhotos, openPhotos } from '../../photos/utils/openPhotos';
 import { useContentPackWall } from '../api/useContentPackQueries';
 import { WHOLE_SCREEN } from '../hooks/usePackView';
 
@@ -39,6 +39,10 @@ interface FromPack {
 }
 
 const NO_PHOTOS: BaseItemDto[] = [];
+
+/** What someone put in the pack by hand may be something else. */
+const onlyPhotos = (items: BaseItemDto[]) =>
+    items.filter(({ MediaType }) => MediaType === 'Photo');
 
 /**
  * The photos of a pack on a wall, in the page or on the whole screen. One that is chosen is shown alone,
@@ -81,18 +85,35 @@ export const PackPhotos: FC<PackPhotosProps> = ({
 
     const show = useCallback(
         (first: BaseItemDto | undefined, isPlaying: boolean) => {
-            // What someone put here by hand may be something else.
-            const shown = photos.filter(
-                ({ MediaType }) => MediaType === 'Photo'
-            );
+            const shown = onlyPhotos(photos);
+            let given = shown.length;
+            const getLater = async (): Promise<LaterPhotos> => {
+                let later: BaseItemDto[];
+                let isLast: boolean;
+                let isError: boolean;
+                do {
+                    // The wall may be asking for the same page.
+                    const result = await fetchNextPage({
+                        cancelRefetch: false
+                    });
+                    later = onlyPhotos(
+                        result.data?.pages.flatMap(({ items }) => items) ?? []
+                    ).slice(given);
+                    isLast = !result.hasNextPage;
+                    isError = result.isFetchNextPageError;
+                } while (later.length === 0 && !isLast && !isError);
+                given += later.length;
+                return { photos: later, isLast };
+            };
             void openPhotos(
                 shown,
                 Math.max(0, first ? shown.indexOf(first) : 0),
                 user,
-                isPlaying
+                isPlaying,
+                getLater
             );
         },
-        [photos, user]
+        [fetchNextPage, photos, user]
     );
     const onOpen = useCallback(
         (photo: BaseItemDto) => show(photo, false),
@@ -176,7 +197,7 @@ export const PackPhotos: FC<PackPhotosProps> = ({
         );
     }
 
-    const wall = (
+    const wallThat = (isShown: boolean) => (
         <PhotoWall
             photos={photos}
             total={data?.pages[0].totalRecordCount ?? photos.length}
@@ -184,7 +205,7 @@ export const PackPhotos: FC<PackPhotosProps> = ({
             apiClient={apiClient}
             aria-label={name}
             onOpen={onOpen}
-            onNearEnd={onNearEnd}
+            onNearEnd={isShown ? onNearEnd : undefined}
         />
     );
     const play = (
@@ -209,7 +230,8 @@ export const PackPhotos: FC<PackPhotosProps> = ({
                     {globalize.translate('Fullscreen')}
                 </Button>
             </div>
-            {wall}
+            {/* It stays behind the whole screen, where it was, and asks for nothing meanwhile. */}
+            {wallThat(!isWhole)}
             {isFetchNextPageError && (
                 <Button variant='outlined' onClick={() => fetchNextPage()}>
                     {globalize.translate('Retry')}
@@ -243,7 +265,7 @@ export const PackPhotos: FC<PackPhotosProps> = ({
                             </Button>
                         </div>
                     </div>
-                    {wall}
+                    {wallThat(true)}
                 </div>
             </Dialog>
         </>

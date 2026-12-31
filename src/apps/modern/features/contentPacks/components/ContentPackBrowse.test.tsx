@@ -572,6 +572,40 @@ describe('photos', () => {
         ]);
     });
 
+    it('alone, are followed by those that were not here yet', async () => {
+        wallQuery.hasNextPage = true;
+        const { container } = await render();
+        links(container)[2].click();
+        const getLater = openPhotos.mock.calls[0][4];
+        const answer = (
+            pages: BaseItemDto[][],
+            hasNextPage: boolean,
+            isFetchNextPageError = false
+        ) =>
+            wallQuery.fetchNextPage.mockResolvedValueOnce({
+                data: { pages: pages.map((items) => ({ items })) },
+                hasNextPage,
+                isFetchNextPageError
+            });
+        const first = [photo('a'), photo('film', 'Video'), photo('b')];
+        const ids = async () => {
+            const { photos, isLast } = await getLater();
+            return [photos.map(({ Id }: BaseItemDto) => Id), isLast];
+        };
+
+        // A page that could not come may be asked for again.
+        answer([first], true, true);
+        expect(await ids()).toEqual([[], false]);
+
+        // One without a photo is not the end.
+        answer([first, [photo('other', 'Video')]], true);
+        answer([first, [photo('other', 'Video')], [photo('c')]], true);
+        expect(await ids()).toEqual([['c'], false]);
+
+        answer([first, [photo('c')], [photo('d')]], false);
+        expect(await ids()).toEqual([['d'], true]);
+    });
+
     it('stay when more of them could not come, which one may ask again', async () => {
         Object.assign(wallQuery, {
             isError: true,

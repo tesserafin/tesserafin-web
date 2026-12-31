@@ -140,3 +140,25 @@ test('a slide show starts at the first photo and goes on by itself', async ({
         timeout: 15_000
     });
 });
+
+test('one goes from photo to photo to the last, though they come a page at a time', async ({
+    page,
+    serve
+}) => {
+    await servePacks(serve, { packs: photos() });
+    await openPack(page, 'pack-photos');
+    await wall(page)
+        .getByRole('link', { name: 'Photo 1', exact: true })
+        .click();
+    const shown = alone(page).locator('.swiper-slide-active img');
+    await expect(shown).toHaveAttribute('src', /photo-1\//);
+
+    await expect(async () => {
+        for (let step = 0; step < 10; step++) {
+            await page.keyboard.press('ArrowRight');
+        }
+        await expect(shown).toHaveAttribute('src', /photo-230\//, {
+            timeout: 100
+        });
+    }).toPass();
+});

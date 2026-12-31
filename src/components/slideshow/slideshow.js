@@ -26,6 +26,11 @@ import '../../elements/emby-button/paper-icon-button-light';
 const transitionEndEventName = dom.whichTransitionEvent();
 
 /**
+ * How many items there still are when the later ones are asked for.
+ */
+const ITEMS_AHEAD = 10;
+
+/**
  * Flag to use fake image to fix blurry zoomed image.
  * At least WebKit doesn't restore quality for zoomed images.
  */
@@ -420,6 +425,34 @@ export default function (options) {
     }
 
     /**
+     * Adds the later items to a slideshow that is near the end of those it was given.
+     * @param {Swiper} swiper - The Swiper instance.
+     * @param {Function} getLater - Asks for the later items.
+     */
+    function addLaterItems(swiper, getLater) {
+        let isAsking = false;
+        let isLast = false;
+
+        const lookAhead = async () => {
+            const left = swiper.virtual.slides.length - swiper.activeIndex;
+            if (isAsking || isLast || left > ITEMS_AHEAD) return;
+
+            isAsking = true;
+            try {
+                const later = await getLater();
+                if (swiper.destroyed) return;
+                isLast = later.isLast;
+                swiper.virtual.appendSlide(later.photos);
+            } finally {
+                isAsking = false;
+            }
+        };
+
+        swiper.on('slideChange', lookAhead);
+        void lookAhead();
+    }
+
+    /**
      * Initializes the Swiper instance and binds the relevant events.
      * @param {HTMLElement} dialog - Element containing the dialog.
      * @param {Object} options - Options used to initialize the Swiper instance.
@@ -478,6 +511,10 @@ export default function (options) {
             }
 
             if (swiperInstance.autoplay?.running) onAutoplayStart();
+
+            if (swiperOptions.getLater) {
+                addLaterItems(swiperInstance, swiperOptions.getLater);
+            }
         });
     }
 

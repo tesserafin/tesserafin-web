@@ -30,7 +30,7 @@ interface PhotoWallProps {
     'aria-label': string;
     /** A photo was chosen. What is not a photo opens its page. */
     onOpen: (photo: BaseItemDto) => void;
-    /** The end of the wall is near: it is time for more photos. */
+    /** The end of the wall is near: it is time for more photos. Another function is asked anew. */
     onNearEnd?: () => void;
 }
 
@@ -57,7 +57,7 @@ export const PhotoWall: FC<PhotoWallProps> = ({
     const [width, setWidth] = useState(0);
     const [shown, setShown] = useState<Shown>({ top: 0, bottom: 0 });
     // It stays in the page wherever the wall is moved to, or the focus would be lost with it.
-    const [focused, setFocused] = useState<number>();
+    const [focused, setFocused] = useState<string>();
 
     const wall = useMemo(
         () =>
@@ -148,11 +148,11 @@ export const PhotoWall: FC<PhotoWallProps> = ({
             style={{ height: wall.height }}
         >
             {wall.tiles.map((tile, index) => {
+                const photo = photos[index];
                 const isShown =
-                    index === focused ||
+                    photo.Id === focused ||
                     (tile.top < shown.bottom &&
                         tile.top + tile.height > shown.top);
-                const photo = photos[index];
                 return isShown ? (
                     <li
                         key={photo.Id}
@@ -169,7 +169,7 @@ export const PhotoWall: FC<PhotoWallProps> = ({
                             }
                             data-index={index}
                             onClick={onClick}
-                            onFocus={() => setFocused(index)}
+                            onFocus={() => setFocused(photo.Id)}
                             onBlur={() => setFocused(undefined)}
                         >
                             <img
