@@ -42,6 +42,7 @@ function DialogHashHandler(dlg, hash, resolve) {
     const self = this;
     self.originalUrl = window.location.href;
     const activeElement = document.activeElement;
+    const behind = silenceBehind(dlg);
     let removeScrollLockOnClose = false;
     let unlisten;
 
@@ -132,6 +133,8 @@ function DialogHashHandler(dlg, hash, resolve) {
             }
         }
 
+        for (const one of behind) one.removeAttribute('inert');
+
         // Restore the opener unless another control has already received focus.
         if (
             activeElement?.isConnected &&
@@ -198,6 +201,19 @@ function DialogHashHandler(dlg, hash, resolve) {
     } else {
         inputManager.on(dlg, onBackCommand);
     }
+}
+
+/**
+ * What is under a dialog can be neither reached nor read: not every screen reader heeds `aria-modal`.
+ * Returns what was reached until then.
+ */
+function silenceBehind(dlg) {
+    if (dlg.getAttribute('aria-modal') !== 'true') return [];
+    const behind = [
+        ...document.querySelectorAll('#reactRoot, .dialogContainer')
+    ].filter((one) => !one.contains(dlg) && !one.hasAttribute('inert'));
+    for (const one of behind) one.setAttribute('inert', '');
+    return behind;
 }
 
 /** A dialog is called what its title says. */

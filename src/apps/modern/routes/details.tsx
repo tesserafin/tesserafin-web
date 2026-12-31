@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import Page from 'components/Page';
+import type { ItemDto } from 'types/base/models/item-dto';
 
+import { useItemDetailsPrimary } from '../features/details/api/useItemDetails';
 import ItemDetailsPage from '../features/details/components/ItemDetailsPage';
+import { parseDetailsRouteParams } from '../features/details/utils/routeParams';
+import { videoTitle } from '../features/videoPlayer/videoTitle';
 
 /**
  * `/details` — the Item Details route.
@@ -18,9 +22,17 @@ import ItemDetailsPage from '../features/details/components/ItemDetailsPage';
  */
 const Details = () => {
     const [searchParams] = useSearchParams();
+    // The question that the page below asks, so it is asked once.
+    const { data } = useItemDetailsPrimary(
+        useMemo(() => parseDetailsRouteParams(searchParams), [searchParams])
+    );
 
     return (
-        <Page id='itemDetailPage' className='libraryPage itemDetailPage'>
+        <Page
+            id='itemDetailPage'
+            title={data && videoTitle(data.item as ItemDto).whole}
+            className='libraryPage itemDetailPage'
+        >
             <ItemDetailsPage searchParams={searchParams} />
         </Page>
     );

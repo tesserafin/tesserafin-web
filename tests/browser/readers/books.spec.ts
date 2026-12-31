@@ -229,8 +229,8 @@ test('the paper and the size of the text are those chosen last', async ({
 
     await command(page, 'Paper color').click();
     await command(page, 'Paper color').click();
-    await command(page, 'Larger').click();
-    await command(page, 'Larger').click();
+    await command(page, 'Text size: Larger').click();
+    await command(page, 'Text size: Larger').click();
     const chosen = {
         color: 'rgb(70, 53, 31)',
         size: 20.8,
@@ -254,7 +254,7 @@ test('a book of drawn pages shows two at once, and ends', async ({
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => visibleText(page)).toMatch(/Drawing 2\s+Drawing 3/);
     // Its text has the size it was drawn with.
-    await expect(command(page, 'Larger')).toHaveCount(0);
+    await expect(command(page, 'Text size: Larger')).toHaveCount(0);
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => visibleText(page)).toContain('Drawing 6');

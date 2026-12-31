@@ -66,7 +66,7 @@ const isButton = (target: EventTarget | null) =>
 
 /** The keys of a keyboard, the commands of a remote, the wheel of a mouse. */
 export function useShortcuts(
-    { isShown, show, hide, isBusy }: ShownControls,
+    { isShown, show, hide, isBusy, lastFocused }: ShownControls,
     { main, line, record }: Parts
 ) {
     /** On a TV with the controls away, the arrows look for a place in the film, and Enter pauses it. */
@@ -123,6 +123,13 @@ export function useShortcuts(
         }
         if (key === 'Enter') {
             show();
+            return;
+        }
+        if (key === 'Tab' && !isShown) {
+            // Without them there is nothing to go to, and the focus would leave the page. Back where one was.
+            const { current } = lastFocused;
+            show(current?.isConnected ? current : main.current);
+            event.preventDefault();
             return;
         }
         if (key === 'Escape' || key === 'Back') {

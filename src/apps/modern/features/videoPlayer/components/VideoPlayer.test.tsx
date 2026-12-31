@@ -136,6 +136,8 @@ vi.mock('lib/globalize', () => ({
     }
 }));
 
+import focusManager from 'components/focusManager';
+
 import { VideoPlayer } from './VideoPlayer';
 
 (
@@ -237,6 +239,37 @@ it('leaves the film alone after three seconds, and comes back with a key', async
     key('KeyK');
     expect(manager.playPause).toHaveBeenCalledOnce();
     expect(isAway()).toBe(false);
+});
+
+it('brings Tab back to the control one was at, and never out of the page', async () => {
+    await show();
+    const controls = [
+        ...container.querySelectorAll<HTMLElement>(
+            '[data-rf-slot="player-controls"] button'
+        )
+    ];
+    const last = controls.at(-1)!;
+    act(() => last.focus());
+    act(() => vi.advanceTimersByTime(3100));
+    expect(isAway()).toBe(true);
+    expect(document.activeElement).toBe(document.body);
+
+    const tab = () => {
+        const event = new KeyboardEvent('keydown', {
+            code: 'Tab',
+            bubbles: true,
+            cancelable: true
+        });
+        act(() => {
+            document.body.dispatchEvent(event);
+        });
+        return event.defaultPrevented;
+    };
+    expect(tab()).toBe(true);
+    expect(isAway()).toBe(false);
+    expect(focusManager.focus).toHaveBeenLastCalledWith(last);
+    // From there it goes on as in any page.
+    expect(tab()).toBe(false);
 });
 
 it('answers the keys of a player, and leaves the shortcuts of the browser', async () => {

@@ -2,6 +2,7 @@ import { useIsFetching } from '@tanstack/react-query';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
+import { isArrival } from 'components/router/arrival';
 import { useApi } from 'hooks/useApi';
 import { plainCardNavigation } from 'apps/modern/utils/mediaCardNavigation';
 import {
@@ -59,7 +60,9 @@ export function useHomeReturnPosition(queries = 'Home') {
     }, [key, navigate, user?.Id, user?.ServerId]);
 
     useEffect(() => {
-        const cancel = () => {
+        const cancel = ({ type, target }: Event) => {
+            // That was the page, not the viewer.
+            if (type === 'focusin' && isArrival(target)) return;
             if (pending.current) pending.current.saved = undefined;
             forgetHomePosition(key);
         };

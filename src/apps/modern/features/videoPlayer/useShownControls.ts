@@ -33,6 +33,8 @@ export interface ShownControls {
     hide: () => void;
     /** A menu or a dialog is open: it has the keys, and the controls stay. */
     isBusy: () => boolean;
+    /** What had the focus when they went away. */
+    lastFocused: RefObject<HTMLElement | null>;
 }
 
 interface ControlParts {
@@ -52,6 +54,7 @@ export function useShownControls(
     const [isShown, setIsShown] = useState(true);
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
     const isPressed = useRef(false);
+    const lastFocused = useRef<HTMLElement>(null);
 
     const isBusy = useCallback(
         () => isMenuOpen.current || isDialogOpen(),
@@ -61,8 +64,10 @@ export function useShownControls(
     const hide = useCallback(() => {
         clearTimeout(timer.current);
         const focused = document.activeElement;
-        if (focused instanceof HTMLElement && root.current?.contains(focused))
+        if (focused instanceof HTMLElement && root.current?.contains(focused)) {
+            lastFocused.current = focused;
             focused.blur();
+        }
         mouseManager.hideCursor();
         setIsShown(false);
     }, [root]);
@@ -147,5 +152,5 @@ export function useShownControls(
         };
     }, [main, show, wait]);
 
-    return { isShown, show, hide, isBusy };
+    return { isShown, show, hide, isBusy, lastFocused };
 }

@@ -583,9 +583,7 @@ export const BrowseDestination: FC<BrowseDestinationProps> = ({
                         data-rf-slot='icon-button'
                         aria-pressed={viewMode === 'list'}
                         aria-label={globalize.translate('List')}
-                        title={globalize.translate(
-                            viewMode === 'list' ? 'List' : 'Grid'
-                        )}
+                        title={globalize.translate('List')}
                         onClick={onToggleViewMode}
                     >
                         {viewMode === 'list' ? (

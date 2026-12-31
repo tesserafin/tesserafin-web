@@ -317,11 +317,7 @@ const LibraryView: FC = () => {
                             data-rf-slot='icon-button'
                             aria-pressed={density === 'compact'}
                             aria-label={globalize.translate('Compact')}
-                            title={globalize.translate(
-                                density === 'compact'
-                                    ? 'Compact'
-                                    : 'Comfortable'
-                            )}
+                            title={globalize.translate('Compact')}
                             onClick={onToggleDensity}
                         >
                             {density === 'compact' ? (

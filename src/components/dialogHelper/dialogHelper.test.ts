@@ -157,6 +157,25 @@ describe('legacy dialog focus return', () => {
         expect(document.activeElement).toBe(opener);
     });
 
+    it('keeps what is under it out of reach until it is closed', async () => {
+        const app = document.body.appendChild(document.createElement('div'));
+        app.id = 'reactRoot';
+        const outer = show();
+        expect(app.hasAttribute('inert')).toBe(true);
+
+        const inner = show();
+        const outerBox = outer.dialog.parentElement;
+        expect(outerBox?.hasAttribute('inert')).toBe(true);
+        close(inner.dialog);
+        await inner.closed;
+        expect(outerBox?.hasAttribute('inert')).toBe(false);
+        expect(app.hasAttribute('inert')).toBe(true);
+
+        close(outer.dialog);
+        await outer.closed;
+        expect(app.hasAttribute('inert')).toBe(false);
+    });
+
     it('is called what its title says', () => {
         const dialog = createDialog({ enableHistory: false });
         dialog.innerHTML = '<h3 class="formDialogHeaderTitle">Rename</h3>';

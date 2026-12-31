@@ -11,6 +11,7 @@ import React, {
 } from 'react';
 
 import autoFocuser from 'components/autoFocuser';
+import { arriveAt } from 'components/router/arrival';
 import { latestPosition } from 'components/router/pagePosition';
 import viewManager from 'components/viewManager/viewManager';
 import { setDocumentTitle } from 'utils/documentTitle';
@@ -64,6 +65,8 @@ const Page: FC<PropsWithChildren<PageProps>> = ({
 
     useEffect(() => {
         setDocumentTitle(title);
+        // Another title is another page, though the same component shows it: a film, then one like it.
+        if (element.current) return arriveAt(element.current);
     }, [title]);
 
     useLayoutEffect(() => {

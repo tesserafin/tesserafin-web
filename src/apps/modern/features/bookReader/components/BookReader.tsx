@@ -493,7 +493,7 @@ export const BookReader: FC<BookReaderProps> = ({
                             />
                             <Command
                                 icon='text_decrease'
-                                label={globalize.translate('Smaller')}
+                                label={`${globalize.translate('LabelTextSize')}: ${globalize.translate('Smaller')}`}
                                 disabled={look.scale === SCALES[0]}
                                 onClick={() =>
                                     setLook({
@@ -504,7 +504,7 @@ export const BookReader: FC<BookReaderProps> = ({
                             />
                             <Command
                                 icon='text_increase'
-                                label={globalize.translate('Larger')}
+                                label={`${globalize.translate('LabelTextSize')}: ${globalize.translate('Larger')}`}
                                 disabled={look.scale === SCALES.at(-1)}
                                 onClick={() =>
                                     setLook({

@@ -7,6 +7,8 @@ vi.mock('components/autoFocuser', () => ({ default: { autoFocus: vi.fn() } }));
 vi.mock('components/viewManager/viewManager', () => ({
     default: { hideView: vi.fn() }
 }));
+const layout = vi.hoisted(() => ({ tv: false }));
+vi.mock('components/layoutManager', () => ({ default: layout }));
 
 import { setServerName } from 'utils/documentTitle';
 import Page, { type PageProps } from './Page';
@@ -14,8 +16,8 @@ import Page, { type PageProps } from './Page';
 let container: HTMLDivElement;
 let root: Root;
 
-const show = (props: Partial<PageProps>) =>
-    act(() => root.render(<Page id='page' {...props} />));
+const show = ({ key, ...props }: Partial<PageProps> & { key?: string }) =>
+    act(() => root.render(<Page key={key} id='page' {...props} />));
 
 beforeEach(() => {
     vi.stubGlobal('scrollTo', vi.fn());
@@ -43,5 +45,55 @@ describe('Page', () => {
         show({});
         show({ title: 'A user' });
         expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0);
+    });
+
+    describe('gives the focus to its heading', () => {
+        // The browser announces the first page by itself.
+        beforeEach(() => show({}));
+
+        it('when it opens, also from a link that stays on the screen', () => {
+            const link = document.body.appendChild(
+                document.createElement('button')
+            );
+            link.focus();
+            show({ key: 'next', children: <h1>Movies</h1> });
+            expect(document.activeElement?.textContent).toBe('Movies');
+            link.remove();
+        });
+
+        it('when it has one, and again for another title', async () => {
+            show({ key: 'next' });
+            expect(document.activeElement).toBe(document.body);
+
+            const said: string[] = [];
+            container.addEventListener('focusin', ({ target }) =>
+                said.push((target as HTMLElement).textContent)
+            );
+            show({ key: 'next', title: 'One', children: <h1>One</h1> });
+            show({ key: 'next', title: 'Two', children: <h1>Two</h1> });
+            await vi.waitFor(() => expect(said.at(-1)).toBe('Two'));
+            expect(said[0]).toBe('One');
+        });
+
+        it('unless something in it has it already', () => {
+            show({
+                key: 'next',
+                children: (
+                    <>
+                        <h1>Search</h1>
+                        {/* biome-ignore lint/a11y/noAutofocus: as the search has. */}
+                        <input autoFocus />
+                    </>
+                )
+            });
+            expect(document.activeElement?.tagName).toBe('INPUT');
+        });
+
+        it('not on a television', () => {
+            layout.tv = true;
+            show({ key: 'next', children: <h1>Movies</h1> });
+            expect(document.activeElement).toBe(document.body);
+            layout.tv = false;
+        });
     });
 });

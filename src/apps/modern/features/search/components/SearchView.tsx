@@ -11,6 +11,7 @@ import type { CollectionType } from 'lib/tesserafin-sdk';
 
 import SearchField from './SearchField';
 import SearchResults from './SearchResults';
+import SearchStatus from './SearchStatus';
 
 import '../../library/components/LibraryView.scss';
 import './Search.scss';
@@ -57,6 +58,11 @@ const SearchView: FC = () => {
                 onSearch={setQuery}
                 library={parentId && library?.Name}
                 onSearchEverywhere={searchEverywhere}
+            />
+            <SearchStatus
+                parentId={parentId}
+                collectionType={collectionType}
+                term={query.trim() && settled}
             />
             <SearchResults
                 parentId={parentId}
