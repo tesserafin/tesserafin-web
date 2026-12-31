@@ -1,7 +1,15 @@
 // @vitest-environment jsdom
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    onTestFinished,
+    vi
+} from 'vitest';
 
 vi.mock('components/autoFocuser', () => ({ default: { autoFocus: vi.fn() } }));
 vi.mock('components/viewManager/viewManager', () => ({
@@ -131,6 +139,7 @@ describe('Page', () => {
                 const menu = document.body.appendChild(
                     document.createElement('button')
                 );
+                onTestFinished(() => menu.remove());
                 show({ key: 'next' });
                 menu.dispatchEvent(new Event(act, { bubbles: true }));
                 menu.focus();
@@ -138,7 +147,6 @@ describe('Page', () => {
                 // The page is told of the change after this turn.
                 await new Promise((resolve) => setTimeout(resolve));
                 expect(document.activeElement).toBe(menu);
-                menu.remove();
             }
         );
 
