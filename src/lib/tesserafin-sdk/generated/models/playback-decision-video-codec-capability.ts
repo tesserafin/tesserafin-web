@@ -59,6 +59,12 @@ export interface PlaybackDecisionVideoCodecCapability {
      */
     'Profiles': Array<string>;
     /**
+     * Whether the client draws an interlaced picture without its comb lines, as a television does. Without it, the server converts such a video: a browser decodes it, but shows both fields at once.
+     * @type {boolean}
+     * @memberof PlaybackDecisionVideoCodecCapability
+     */
+    'SupportsInterlaced'?: boolean;
+    /**
      * The video range types (for example `\"SDR\"`, `\"HDR10\"`) the client supports for this codec.
      * @type {Array<string>}
      * @memberof PlaybackDecisionVideoCodecCapability
