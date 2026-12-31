@@ -155,9 +155,12 @@ async function play(server: Server, page: Page, item: Film) {
         }
     } catch (error) {
         run.error = String(error).split('\n')[0];
-        await page.screenshot({
-            path: join(out, `${server.name}-${filmOf(item)}.png`)
-        });
+        await page
+            .screenshot({
+                path: join(out, `${server.name}-${filmOf(item)}.png`)
+            })
+            // The error above says more.
+            .catch(() => {});
     }
     await page.goBack();
     await sleep(3);

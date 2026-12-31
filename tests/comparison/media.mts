@@ -7,7 +7,7 @@
  *     node tests/comparison/media.mts SOURCES FILMS
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, renameSync } from 'node:fs';
+import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const LENGTH = 300;
@@ -34,18 +34,22 @@ function film(
     console.log(file);
     mkdirSync(dirname(file), { recursive: true });
     const partial = `${file}.part.${process.pid}.${extension}`;
-    execFileSync(
-        'ffmpeg',
-        [
-            ...words('-hide_banner -v error -nostdin -y -i'),
-            source,
-            ...words(`-map 0:v:0 -map 0:a:${sound} ${options}`),
-            ...words(`-t ${LENGTH} -map_metadata -1`),
-            partial
-        ],
-        { stdio: 'inherit' }
-    );
-    renameSync(partial, file);
+    try {
+        execFileSync(
+            'ffmpeg',
+            [
+                ...words('-hide_banner -v error -nostdin -y -i'),
+                source,
+                ...words(`-map 0:v:0 -map 0:a:${sound} ${options}`),
+                ...words(`-t ${LENGTH} -map_metadata -1`),
+                partial
+            ],
+            { stdio: 'inherit' }
+        );
+        renameSync(partial, file);
+    } finally {
+        rmSync(partial, { force: true });
+    }
 }
 
 // "Tears of Steel" is wider than a television, which puts it between two black bands.
