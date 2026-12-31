@@ -24,6 +24,14 @@ function probe(supported: string[]): MediaTypeProbe {
 
 const NOTHING = probe([]);
 
+/** Plays only the types it is given, word for word: a browser does not answer for a name that is close. */
+function exactly(supported: string[]): MediaTypeProbe {
+    return {
+        canPlayType: (type: string) =>
+            supported.includes(type) ? 'probably' : ''
+    };
+}
+
 /** A desktop-Chrome-like browser/device matrix entry: H264/HEVC/VP8/VP9/AV1 all decodable, MSE
  * present (so HLS works via MSE even without native HLS), MKV decodable, common audio codecs
  * decodable, no AC3/EAC3/DTS. */
@@ -97,6 +105,37 @@ function bareDevice(): PlaybackCapabilityInputs {
 }
 
 describe('buildDecodeCapabilities()', () => {
+    // Chrome 159 and Firefox 157 play these, and answer '' for `audio/opus` and `audio/oga`.
+    it('finds Opus by the names a browser knows', () => {
+        const opus = [
+            'audio/mp4; codecs="opus"',
+            'audio/ogg; codecs="opus"',
+            'video/webm; codecs="opus"'
+        ];
+        const decode = buildDecodeCapabilities({
+            ...chromeDesktop().inputs,
+            videoProbe: exactly([
+                'video/mp4; codecs="avc1.42E01E, mp4a.40.2"',
+                'video/webm; codecs="vp9"',
+                'video/x-matroska',
+                ...opus
+            ]),
+            audioProbe: exactly(['audio/aac', 'audio/ogg', ...opus])
+        });
+        const sounds = (container: string) =>
+            decode.DirectPlayProfiles?.find((p) =>
+                p.Containers?.includes(container)
+            )?.AudioCodecs;
+
+        expect(decode.AudioCodecs?.map((c) => c.Codec)).toContain('opus');
+        expect(sounds('mkv')).toContain('opus');
+        expect(sounds('mp4')).toContain('opus');
+        expect(sounds('webm')).toEqual(['vorbis', 'opus']);
+        // Files of sound alone.
+        expect(sounds('opus')).toEqual([]);
+        expect(sounds('oga')).toEqual([]);
+    });
+
     it('declares codec, container, and HLS capability for a Chrome-desktop-like device', () => {
         const { inputs } = chromeDesktop();
         const decode = buildDecodeCapabilities(inputs);
@@ -121,7 +160,7 @@ describe('buildDecodeCapabilities()', () => {
         const webmProfile = decode.DirectPlayProfiles?.find((p) =>
             p.Containers?.includes('webm')
         );
-        expect(webmProfile?.VideoCodecs?.sort()).toEqual(['vp8', 'vp9'].sort());
+        expect(webmProfile?.VideoCodecs).toEqual(['vp8', 'vp9', 'av1']);
 
         const mkvProfile = decode.DirectPlayProfiles?.find((p) =>
             p.Containers?.includes('mkv')
@@ -210,9 +249,12 @@ describe('buildDecodeCapabilities()', () => {
         );
     });
 
-    it('excludes MKV direct play on Firefox even when the container probe hits', () => {
+    it.each([
+        [159, false],
+        [160, true]
+    ])('Firefox %i plays an MKV file as it is: %s', (versionMajor, plays) => {
         const decode = buildDecodeCapabilities({
-            browser: { firefox: true, versionMajor: 145 },
+            browser: { firefox: true, versionMajor },
             videoProbe: probe(['avc1.42E01E', 'x-matroska']),
             audioProbe: NOTHING,
             supportsMediaSourceExtensions: false,
@@ -220,10 +262,11 @@ describe('buildDecodeCapabilities()', () => {
             supportsCanvas2D: false
         });
 
-        const mkvProfile = decode.DirectPlayProfiles?.find((p) =>
-            p.Containers?.includes('mkv')
-        );
-        expect(mkvProfile).toBeUndefined();
+        expect(
+            decode.DirectPlayProfiles?.some((p) =>
+                p.Containers?.includes('mkv')
+            )
+        ).toBe(plays);
     });
 
     it('declares no DTS capability when the probe does not hit', () => {

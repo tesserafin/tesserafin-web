@@ -215,8 +215,15 @@ function canPlayDts(videoProbe: MediaTypeProbe): boolean {
     );
 }
 
-/** `format` is a codec or a container (`'aac'`, `'opus'`, ...), asked for as `audio/<format>`, with
- * two exceptions: `alac` on what Apple makes, and `webma` as `audio/webm`. No browser plays `mp2`. */
+/** What a browser calls a format whose name is not the one of its type. No browser knows `audio/opus`. */
+const AUDIO_TYPES: Partial<Record<string, string>> = {
+    oga: 'audio/ogg',
+    opus: 'audio/ogg; codecs="opus"',
+    webma: 'audio/webm'
+};
+
+/** `format` is a codec or a container (`'aac'`, `'opus'`, ...). `alac` also goes by the browsers of
+ * Apple, which play it. No browser plays `mp2`. */
 function canPlayAudioFormat(
     audioProbe: MediaTypeProbe,
     format: string,
@@ -228,15 +235,19 @@ function canPlayAudioFormat(
         }
     }
 
-    const typeString = format === 'webma' ? 'audio/webm' : `audio/${format}`;
-    return playable(audioProbe, typeString);
+    return playable(audioProbe, AUDIO_TYPES[format] ?? `audio/${format}`);
 }
 
 function canPlayMkv(
     videoProbe: MediaTypeProbe,
     browser: BrowserSignals
 ): boolean {
-    if (browser.vidaa || browser.firefox) {
+    if (browser.vidaa) {
+        return false;
+    }
+
+    // Before that version, Firefox can load a whole MKV file before it starts it.
+    if (browser.firefox && (browser.versionMajor ?? 0) < 160) {
         return false;
     }
 
@@ -333,7 +344,8 @@ function detectCodecFlags(resolved: ResolvedInputs): CodecFlags {
         hasDts: canPlayDts(videoProbe),
         hasAac: canPlayAudioFormat(audioProbe, 'aac', browser),
         hasMp3: canPlayAudioFormat(audioProbe, 'mp3', browser),
-        hasOpus: canPlayAudioFormat(audioProbe, 'opus', browser),
+        // With a video, not in an Ogg file: Safari has played the first for longer.
+        hasOpus: playable(audioProbe, 'audio/mp4; codecs="opus"'),
         hasFlac: canPlayAudioFormat(audioProbe, 'flac', browser),
         hasAlac: canPlayAudioFormat(audioProbe, 'alac', browser)
     };
@@ -372,7 +384,7 @@ function buildAudioCodecList(flags: CodecFlags): AudioCodecCapability[] {
 
 function buildWebmVideoCodecs(
     flags: CodecFlags,
-    browser: BrowserSignals
+    { browser, videoProbe }: ResolvedInputs
 ): string[] {
     const codecs: string[] = [];
     if (flags.hasVp8) codecs.push('vp8');
@@ -383,6 +395,12 @@ function buildWebmVideoCodecs(
                 (browser.versionMajor ?? 0) < 17))
     ) {
         codecs.push('vp9');
+    }
+    if (
+        flags.hasAv1 &&
+        playable(videoProbe, 'video/webm; codecs="av01.0.15M.08"')
+    ) {
+        codecs.push('av1');
     }
     return codecs;
 }
@@ -409,14 +427,17 @@ function buildVideoDirectPlayProfiles(
     videoAudioCodecs: string[]
 ): DecodeProfile[] {
     const { videoProbe, browser } = resolved;
-    const webmVideoCodecs = buildWebmVideoCodecs(flags, browser);
+    const webmVideoCodecs = buildWebmVideoCodecs(flags, resolved);
     const mp4VideoCodecs = buildMp4VideoCodecs(flags, browser);
     const profiles: DecodeProfile[] = [];
 
     if (webmVideoCodecs.length) {
         profiles.push(
             decodeProfile(MediaKind.Video, ['webm'], webmVideoCodecs, [
-                'vorbis'
+                'vorbis',
+                ...(playable(videoProbe, 'video/webm; codecs="opus"')
+                    ? ['opus']
+                    : [])
             ])
         );
     }
