@@ -345,7 +345,7 @@ function detectCodecFlags(resolved: ResolvedInputs): CodecFlags {
         hasAac: canPlayAudioFormat(audioProbe, 'aac', browser),
         hasMp3: canPlayAudioFormat(audioProbe, 'mp3', browser),
         // With a video, not in an Ogg file: Safari has played the first for longer.
-        hasOpus: playable(audioProbe, 'audio/mp4; codecs="opus"'),
+        hasOpus: playable(videoProbe, 'audio/mp4; codecs="opus"'),
         hasFlac: canPlayAudioFormat(audioProbe, 'flac', browser),
         hasAlac: canPlayAudioFormat(audioProbe, 'alac', browser)
     };

@@ -51,6 +51,7 @@ function chromeDesktop(): {
                 'av01.0.15M.10',
                 'vp8',
                 'vp9',
+                'opus',
                 'x-matroska'
             ]),
             audioProbe: probe(['aac', 'mp3', 'opus', 'flac']),
