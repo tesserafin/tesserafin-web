@@ -10,9 +10,12 @@ export interface Pack {
     Id: string;
     Name: string;
     Description?: string | null;
+    Media?: string;
     VisibleItemCount: number;
     RepresentativeItemId?: string;
     items: Item[];
+    /** Its album artists. */
+    artists?: Item[];
 }
 
 export interface Packs {
@@ -21,7 +24,7 @@ export interface Packs {
     memberships: Record<string, string[]>;
 }
 
-const packDto = ({ items: _, ...pack }: Pack) => pack;
+const packDto = ({ items: _, artists: __, ...pack }: Pack) => pack;
 
 export const packAnswers = (mine: Packs): Answers => {
     const ofPack =
@@ -63,6 +66,9 @@ export const packAnswers = (mine: Packs): Answers => {
             return reply(204);
         }),
         'GET /ContentPacks/:pack/Items': ofPack(({ items }) => list(items)),
+        'GET /ContentPacks/:pack/Groups': ofPack(({ artists = [] }) =>
+            list(artists)
+        ),
         // Adding an item again is not an error.
         'POST /ContentPacks/:pack/Items/:item': ofPack(
             ({ Id }, { params: { item } }) => {

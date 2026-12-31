@@ -2,8 +2,10 @@ import React, { type FC, useCallback } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 
 import { useApi } from 'hooks/useApi';
+import { useItem } from 'hooks/useItem';
 import globalize from 'lib/globalize';
-import type { MediaCardImageAspect } from 'ui';
+import { ContentPackGrouping } from 'lib/tesserafin-sdk/generated/models/content-pack-grouping';
+import type { MediaCardImageAspect, TabItem } from 'ui';
 import {
     EmptyState,
     ErrorState,
@@ -12,6 +14,7 @@ import {
     MediaGrid,
     Pagination,
     Surface,
+    Tabs,
     Title,
     usePresentation
 } from 'ui';
@@ -24,6 +27,7 @@ import {
     useContentPackItems
 } from '../api/useContentPackQueries';
 import { packMediaOf } from '../constants/packMedia';
+import { usePackView } from '../hooks/usePackView';
 import ContentPackDetailActions from './ContentPackDetailActions';
 
 /** One page of a pack. Matches the paging convention the library grid already uses. */
@@ -42,6 +46,8 @@ interface ContentPackItemsProps {
     apiClient: ImageApiClient | undefined;
     imageAspect: MediaCardImageAspect;
     label: string;
+    /** Where the card of a genre leads: to its items in this pack. */
+    genreHref?: (genreId: string) => string;
     page: number;
     totalPages: number;
     onRetry: () => void;
@@ -62,6 +68,7 @@ const ContentPackItems: FC<ContentPackItemsProps> = ({
     apiClient,
     imageAspect,
     label,
+    genreHref,
     page,
     totalPages,
     onRetry,
@@ -107,8 +114,14 @@ const ContentPackItems: FC<ContentPackItemsProps> = ({
                 {toMediaCardPropsArray(items, apiClient, {
                     imageAspect,
                     preferThumb: false
-                }).map((cardProps) => (
-                    <MediaCard key={cardProps.href} {...cardProps} />
+                }).map((cardProps, index) => (
+                    <MediaCard
+                        key={items[index].Id}
+                        {...cardProps}
+                        href={
+                            genreHref?.(items[index].Id ?? '') ?? cardProps.href
+                        }
+                    />
                 ))}
             </MediaGrid>
 
@@ -165,10 +178,22 @@ const ContentPackBrowse: FC = () => {
 
     const page = parsePage(searchParams.get('page'));
     const packQuery = useContentPack(packId);
-    const itemsQuery = useContentPackItems(packId, {
-        startIndex: (page - 1) * CONTENT_PACK_PAGE_SIZE,
-        limit: CONTENT_PACK_PAGE_SIZE
-    });
+    const view = usePackView(packId, packQuery.data);
+    const { data: genre } = useItem(view.genreId);
+    const itemsQuery = useContentPackItems(
+        packId,
+        {
+            startIndex: (page - 1) * CONTENT_PACK_PAGE_SIZE,
+            limit: CONTENT_PACK_PAGE_SIZE,
+            by: view.by,
+            genreId: view.genreId
+        },
+        { enabled: !view.needsPack || packQuery.isSuccess }
+    );
+    const onViewChange = useCallback(
+        (_: number, { id }: TabItem) => view.choose(id),
+        [view.choose]
+    );
 
     const goToPage = useCallback(
         (next: number) => {
@@ -249,6 +274,19 @@ const ContentPackBrowse: FC = () => {
              */}
             {pack ? <ContentPackDetailActions pack={pack} /> : null}
 
+            {view.views.length > 0 && (
+                <Tabs
+                    items={view.views.map(({ id, label }) => ({
+                        id,
+                        label: globalize.translate(label)
+                    }))}
+                    value={view.index}
+                    onChange={onViewChange}
+                    aria-label={pack?.Name ?? ''}
+                />
+            )}
+            {genre && <Title kind='section'>{genre.Name}</Title>}
+
             <ContentPackItems
                 itemsQuery={itemsQuery}
                 apiClient={apiClient}
@@ -257,6 +295,12 @@ const ContentPackBrowse: FC = () => {
                     presentation.mediaCard.imageAspect
                 }
                 label={pack?.Name ?? ''}
+                genreHref={
+                    view.by === ContentPackGrouping.Genre
+                        ? (id) =>
+                              `#/contentpacks/${encodeURIComponent(packId ?? '')}?genre=${id}`
+                        : undefined
+                }
                 page={page}
                 totalPages={totalPages}
                 onRetry={onRetry}

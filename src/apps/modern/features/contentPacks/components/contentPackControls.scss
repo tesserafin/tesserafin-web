@@ -26,7 +26,6 @@ $rf-content-pack-touch-target: 44px;
      * caught it in the captures. The container stacks; only the rows inside it are rows.
      */
     display: block;
-    margin-bottom: 1rem;
 }
 
 /*
@@ -42,7 +41,7 @@ $rf-content-pack-touch-target: 44px;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0;
-    margin: 0;
+    margin: var(--rf-spacing-md, 16px) 0 0;
     list-style: none;
 }
 
@@ -74,12 +73,19 @@ $rf-content-pack-touch-target: 44px;
  */
 .rf-content-packs,
 .rf-content-pack {
-    padding: 0 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rf-spacing-md, 16px);
+    padding: var(--rf-spacing-md, 16px) 1.5rem 2rem;
+
+    > p {
+        margin: 0;
+    }
 }
 
 @media (max-width: 600px) {
     .rf-content-packs,
     .rf-content-pack {
-        padding: 0 1rem 2rem;
+        padding: var(--rf-spacing-md, 16px) 1rem 2rem;
     }
 }

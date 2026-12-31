@@ -22,6 +22,7 @@ import {
 import {
     contentPackKeys,
     ITEMS_KEY_PACK_ID_INDEX,
+    ITEMS_KEY_PAGE_INDEX,
     type ContentPackItemsPageArgs
 } from './contentPackKeys';
 import { retryUnlessNotFound } from './contentPackErrors';
@@ -74,18 +75,23 @@ export const useContentPack = (packId: string | undefined) => {
  * Query "the previous query" is whatever ran last, not "the previous page of this pack". On a
  * route transition that paints pack A's items under pack B's heading until B answers. This
  * placeholder reads the previous query's own key and keeps its data only when the pack id in it is
- * the one being asked for now.
+ * the one being asked for now, read in the same order.
  */
 const keepPreviousPageOfSamePack =
-    (packId: string | undefined) =>
+    (packId: string | undefined, { by, genreId }: ContentPackItemsPageArgs) =>
     (
         previousData: ContentPackItemsPage | undefined,
         previousQuery: { queryKey: QueryKey } | undefined
     ): ContentPackItemsPage | undefined => {
-        const previousPackId = (previousQuery?.queryKey as unknown[])?.[
-            ITEMS_KEY_PACK_ID_INDEX
-        ];
-        return previousPackId === packId ? previousData : undefined;
+        const previousKey = (previousQuery?.queryKey ?? []) as unknown[];
+        const previousPage = previousKey[ITEMS_KEY_PAGE_INDEX] as
+            | ContentPackItemsPageArgs
+            | undefined;
+        return previousKey[ITEMS_KEY_PACK_ID_INDEX] === packId &&
+            previousPage?.by === by &&
+            previousPage?.genreId === genreId
+            ? previousData
+            : undefined;
     };
 
 /**
@@ -106,12 +112,11 @@ export const useContentPackItems = (
         queryFn: () =>
             fetchContentPackItems(api!, {
                 packId: packId!,
-                startIndex: page.startIndex,
-                limit: page.limit
+                ...page
             }),
         enabled: !!api && !!user?.Id && !!packId && (options?.enabled ?? true),
         retry: retryUnlessNotFound,
-        placeholderData: keepPreviousPageOfSamePack(packId)
+        placeholderData: keepPreviousPageOfSamePack(packId, page)
     });
 };
 

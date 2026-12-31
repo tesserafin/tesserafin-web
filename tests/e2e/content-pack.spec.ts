@@ -1,10 +1,29 @@
+import type { Page } from '@playwright/test';
+
 import { expect, test } from '../support/test';
 import { signIn } from './support/b2';
 import { withApi } from './support/server';
 
-/** A pack for one media on a real server: it holds every series without anybody putting one in it. */
+/** Packs for one media on a real server: they hold everything of it without anybody putting it in. */
 
-const NAME = `Every series ${Date.now()}`;
+const NAME = `Filled pack ${Date.now()}`;
+
+/** Makes one that is for this media, and opens it. */
+async function addPack(page: Page, media: string) {
+    await page.locator('[data-content-packs="create"]').click();
+    const form = page.locator('[data-content-packs="form"]');
+    await form.getByLabel(/^Name/).fill(NAME);
+    await form.getByLabel('What it is for').selectOption(media);
+    await expect(form.getByLabel('Fill it by itself')).toBeChecked();
+    await form.getByRole('button', { name: 'Add' }).click();
+    await expect(form).toHaveCount(0);
+
+    await page
+        .locator('.rf-media-card')
+        .filter({ hasText: NAME })
+        .first()
+        .click();
+}
 
 test.afterEach(async () => {
     await withApi(async ({ api }) => {
@@ -20,19 +39,7 @@ test.afterEach(async () => {
 test('a pack for the series fills itself', async ({ page }) => {
     await signIn(page);
     await page.goto('/#/contentpacks');
-    await page.locator('[data-content-packs="create"]').click();
-    const form = page.locator('[data-content-packs="form"]');
-    await form.getByLabel(/^Name/).fill(NAME);
-    await form.getByLabel('What it is for').selectOption('Series');
-    await expect(form.getByLabel('Fill it by itself')).toBeChecked();
-    await form.getByRole('button', { name: 'Add' }).click();
-    await expect(form).toHaveCount(0);
-
-    await page
-        .locator('.rf-media-card')
-        .filter({ hasText: NAME })
-        .first()
-        .click();
+    await addPack(page, 'Series');
     const series = page
         .locator('.rf-media-card')
         .filter({ hasText: 'Long Series' });
@@ -46,4 +53,34 @@ test('a pack for the series fills itself', async ({ page }) => {
     });
     await expect(box).toBeChecked();
     await expect(box).toBeDisabled();
+});
+
+test('a pack for music is read by album, by artist or by genre', async ({
+    page
+}) => {
+    await signIn(page);
+    await page.goto('/#/contentpacks');
+    await addPack(page, 'Music');
+    const cards = page.locator('main .rf-media-card');
+    await expect(cards).toContainText([
+        'First Album',
+        'Second Album',
+        'Third Album'
+    ]);
+
+    await page.getByRole('tab', { name: 'Artists' }).click();
+    await expect(cards).toContainText(['Another Band', 'The Probes']);
+    await expect(cards).toHaveCount(2);
+
+    await page.getByRole('tab', { name: 'Genres' }).click();
+    await expect(cards).toContainText(['Jazz', 'Rock']);
+    await cards.first().click();
+    await expect(page.getByRole('heading', { name: 'Jazz' })).toBeVisible();
+    await expect(cards).toContainText(['First Album', 'Third Album']);
+    await expect(cards).toHaveCount(2);
+
+    // The pack opens again as it was read last.
+    await page.goto('/#/contentpacks');
+    await page.locator('.rf-media-card').filter({ hasText: NAME }).click();
+    await expect(cards).toContainText(['Jazz', 'Rock']);
 });

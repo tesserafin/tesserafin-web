@@ -122,7 +122,7 @@ const ContentPackDetailActions: FC<{ pack: ContentPackDto }> = ({ pack }) => {
 
     return (
         <div
-            className='rf-content-pack-controls'
+            className='rf-content-pack-manage-item'
             data-content-packs='detail-manager'
         >
             <button

@@ -1,3 +1,5 @@
+import type { ContentPackGrouping } from 'lib/tesserafin-sdk/generated/models/content-pack-grouping';
+
 /**
  * The canonical query keys of the content-pack slice (#138).
  *
@@ -29,12 +31,17 @@
 export interface ContentPackItemsPageArgs {
     startIndex: number;
     limit: number;
+    /** The groups of the items, in place of the items. */
+    by?: ContentPackGrouping;
+    /** Only the items of this genre. */
+    genreId?: string;
 }
 
 const ROOT = 'ContentPacks' as const;
 
-/** Position of `packId` inside {@link contentPackKeys.items}; see `keepPreviousPageOfSamePack`. */
+/** Positions inside {@link contentPackKeys.items}; see `keepPreviousPageOfSamePack`. */
 export const ITEMS_KEY_PACK_ID_INDEX = 4;
+export const ITEMS_KEY_PAGE_INDEX = 5;
 
 export const contentPackKeys = {
     /** Everything the slice caches for one user. The invalidation of last resort. */

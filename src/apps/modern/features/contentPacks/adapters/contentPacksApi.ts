@@ -21,6 +21,8 @@ import type { CreateContentPackRequest } from 'lib/tesserafin-sdk/generated/mode
 import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
 import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 
+import type { ContentPackItemsPageArgs } from '../api/contentPackKeys';
+
 export type ContentPackWriteBody = CreateContentPackRequest;
 
 export type { BaseItemDto, BaseItemDtoQueryResult, ContentPackDto };
@@ -40,10 +42,8 @@ export interface ContentPackItemsPage {
     startIndex: number;
 }
 
-export interface ContentPackItemsQuery {
+export interface ContentPackItemsQuery extends ContentPackItemsPageArgs {
     packId: string;
-    startIndex: number;
-    limit: number;
 }
 
 /**
@@ -83,22 +83,27 @@ export const fetchContentPack = async (
  * *visible* items; it is used for paging and nothing else. In particular the browse surface never
  * compares it against `ContentPackDto.VisibleItemCount` to infer that hidden items exist — that
  * inference is exactly what gate 7 forbids.
+ *
+ * With `by`, operation 11: the artists or the genres of those items, as a page of the same shape.
  */
 export const fetchContentPackItems = async (
     api: TesserafinApi,
     query: ContentPackItemsQuery
 ): Promise<ContentPackItemsPage> => {
-    const { data }: { data: BaseItemDtoQueryResult } = await getContentPacksApi(
-        api
-    ).getContentPackItems({
-        packId: query.packId,
-        startIndex: query.startIndex,
-        limit: query.limit,
-        // What the card of a series says.
-        fields: [ItemFields.ChildCount, ItemFields.RecursiveItemCount],
-        enableImages: true,
-        enableUserData: true
-    });
+    const { packId, startIndex, limit, by, genreId } = query;
+    const packs = getContentPacksApi(api);
+    const { data }: { data: BaseItemDtoQueryResult } = by
+        ? await packs.getContentPackGroups({ packId, by, startIndex, limit })
+        : await packs.getContentPackItems({
+              packId,
+              startIndex,
+              limit,
+              genreIds: genreId ? [genreId] : undefined,
+              // What the card of a series says.
+              fields: [ItemFields.ChildCount, ItemFields.RecursiveItemCount],
+              enableImages: true,
+              enableUserData: true
+          });
 
     return {
         items: data.Items ?? [],

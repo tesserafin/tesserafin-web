@@ -27,6 +27,8 @@ import type { BaseItemKind } from '../models';
 // @ts-ignore
 import type { ContentPackDto } from '../models';
 // @ts-ignore
+import type { ContentPackGrouping } from '../models';
+// @ts-ignore
 import type { ContentPackMembershipProvenance } from '../models';
 // @ts-ignore
 import type { CreateContentPackRequest } from '../models';
@@ -210,6 +212,60 @@ export const ContentPacksApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
+         * 
+         * @summary Gets the album artists or the genres of the items in a content pack, by name.
+         * @param {string} packId The content pack id.
+         * @param {ContentPackGrouping} by What the items are grouped by.
+         * @param {number} [startIndex] Optional. The record index to start at.
+         * @param {number} [limit] Optional. The maximum number of records to return.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentPackGroups: async (packId: string, by: ContentPackGrouping, startIndex?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'packId' is not null or undefined
+            assertParamExists('getContentPackGroups', 'packId', packId)
+            // verify required parameter 'by' is not null or undefined
+            assertParamExists('getContentPackGroups', 'by', by)
+            const localVarPath = `/ContentPacks/{packId}/Groups`
+                .replace(`{${"packId"}}`, encodeURIComponent(String(packId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication CustomAuthentication required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (by !== undefined) {
+                localVarQueryParameter['by'] = by;
+            }
+
+            if (startIndex !== undefined) {
+                localVarQueryParameter['startIndex'] = startIndex;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Expressed as a filter on the existing item query, so paging, sorting and every other item filter keep their usual meaning and there is exactly one authorization implementation.
          * @summary Gets the items in a content pack that the current user may see.
          * @param {string} packId The content pack id.
@@ -219,6 +275,7 @@ export const ContentPacksApiAxiosParamCreator = function (configuration?: Config
          * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
          * @param {Array<SortOrder>} [sortOrder] Optional. Sort order, ascending or descending.
          * @param {Array<BaseItemKind>} [includeItemTypes] Optional. Filter by item kind, comma delimited.
+         * @param {Array<string>} [genreIds] Optional. Filter by genre, comma delimited.
          * @param {Array<ItemFields>} [fields] Optional. The fields to return.
          * @param {boolean} [enableImages] Optional. Include image information in the output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return per image type.
@@ -227,7 +284,7 @@ export const ContentPacksApiAxiosParamCreator = function (configuration?: Config
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getContentPackItems: async (packId: string, startIndex?: number, limit?: number, searchTerm?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, includeItemTypes?: Array<BaseItemKind>, fields?: Array<ItemFields>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getContentPackItems: async (packId: string, startIndex?: number, limit?: number, searchTerm?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, includeItemTypes?: Array<BaseItemKind>, genreIds?: Array<string>, fields?: Array<ItemFields>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'packId' is not null or undefined
             assertParamExists('getContentPackItems', 'packId', packId)
             const localVarPath = `/ContentPacks/{packId}/Items`
@@ -268,6 +325,10 @@ export const ContentPacksApiAxiosParamCreator = function (configuration?: Config
 
             if (includeItemTypes) {
                 localVarQueryParameter['includeItemTypes'] = includeItemTypes;
+            }
+
+            if (genreIds) {
+                localVarQueryParameter['genreIds'] = genreIds;
             }
 
             if (fields) {
@@ -559,6 +620,22 @@ export const ContentPacksApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Gets the album artists or the genres of the items in a content pack, by name.
+         * @param {string} packId The content pack id.
+         * @param {ContentPackGrouping} by What the items are grouped by.
+         * @param {number} [startIndex] Optional. The record index to start at.
+         * @param {number} [limit] Optional. The maximum number of records to return.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getContentPackGroups(packId: string, by: ContentPackGrouping, startIndex?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentPackGroups(packId, by, startIndex, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentPacksApi.getContentPackGroups']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Expressed as a filter on the existing item query, so paging, sorting and every other item filter keep their usual meaning and there is exactly one authorization implementation.
          * @summary Gets the items in a content pack that the current user may see.
          * @param {string} packId The content pack id.
@@ -568,6 +645,7 @@ export const ContentPacksApiFp = function(configuration?: Configuration) {
          * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
          * @param {Array<SortOrder>} [sortOrder] Optional. Sort order, ascending or descending.
          * @param {Array<BaseItemKind>} [includeItemTypes] Optional. Filter by item kind, comma delimited.
+         * @param {Array<string>} [genreIds] Optional. Filter by genre, comma delimited.
          * @param {Array<ItemFields>} [fields] Optional. The fields to return.
          * @param {boolean} [enableImages] Optional. Include image information in the output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return per image type.
@@ -576,8 +654,8 @@ export const ContentPacksApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getContentPackItems(packId: string, startIndex?: number, limit?: number, searchTerm?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, includeItemTypes?: Array<BaseItemKind>, fields?: Array<ItemFields>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentPackItems(packId, startIndex, limit, searchTerm, sortBy, sortOrder, includeItemTypes, fields, enableImages, imageTypeLimit, enableImageTypes, enableUserData, options);
+        async getContentPackItems(packId: string, startIndex?: number, limit?: number, searchTerm?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, includeItemTypes?: Array<BaseItemKind>, genreIds?: Array<string>, fields?: Array<ItemFields>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentPackItems(packId, startIndex, limit, searchTerm, sortBy, sortOrder, includeItemTypes, genreIds, fields, enableImages, imageTypeLimit, enableImageTypes, enableUserData, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ContentPacksApi.getContentPackItems']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -699,6 +777,16 @@ export const ContentPacksApiFactory = function (configuration?: Configuration, b
             return localVarFp.getContentPack(requestParameters.packId, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Gets the album artists or the genres of the items in a content pack, by name.
+         * @param {ContentPacksApiGetContentPackGroupsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentPackGroups(requestParameters: ContentPacksApiGetContentPackGroupsRequest, options?: RawAxiosRequestConfig): AxiosPromise<BaseItemDtoQueryResult> {
+            return localVarFp.getContentPackGroups(requestParameters.packId, requestParameters.by, requestParameters.startIndex, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Expressed as a filter on the existing item query, so paging, sorting and every other item filter keep their usual meaning and there is exactly one authorization implementation.
          * @summary Gets the items in a content pack that the current user may see.
          * @param {ContentPacksApiGetContentPackItemsRequest} requestParameters Request parameters.
@@ -706,7 +794,7 @@ export const ContentPacksApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         getContentPackItems(requestParameters: ContentPacksApiGetContentPackItemsRequest, options?: RawAxiosRequestConfig): AxiosPromise<BaseItemDtoQueryResult> {
-            return localVarFp.getContentPackItems(requestParameters.packId, requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.sortBy, requestParameters.sortOrder, requestParameters.includeItemTypes, requestParameters.fields, requestParameters.enableImages, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.enableUserData, options).then((request) => request(axios, basePath));
+            return localVarFp.getContentPackItems(requestParameters.packId, requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.sortBy, requestParameters.sortOrder, requestParameters.includeItemTypes, requestParameters.genreIds, requestParameters.fields, requestParameters.enableImages, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.enableUserData, options).then((request) => request(axios, basePath));
         },
         /**
          * A pack that holds items but none the caller may see is omitted. A pack that is genuinely empty is returned with a zero count, so an empty pack stays distinguishable from one that does not exist.
@@ -805,6 +893,16 @@ export interface ContentPacksApiInterface {
      * @memberof ContentPacksApiInterface
      */
     getContentPack(requestParameters: ContentPacksApiGetContentPackRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentPackDto>;
+
+    /**
+     * 
+     * @summary Gets the album artists or the genres of the items in a content pack, by name.
+     * @param {ContentPacksApiGetContentPackGroupsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentPacksApiInterface
+     */
+    getContentPackGroups(requestParameters: ContentPacksApiGetContentPackGroupsRequest, options?: RawAxiosRequestConfig): AxiosPromise<BaseItemDtoQueryResult>;
 
     /**
      * Expressed as a filter on the existing item query, so paging, sorting and every other item filter keep their usual meaning and there is exactly one authorization implementation.
@@ -938,6 +1036,41 @@ export interface ContentPacksApiGetContentPackRequest {
 }
 
 /**
+ * Request parameters for getContentPackGroups operation in ContentPacksApi.
+ * @export
+ * @interface ContentPacksApiGetContentPackGroupsRequest
+ */
+export interface ContentPacksApiGetContentPackGroupsRequest {
+    /**
+     * The content pack id.
+     * @type {string}
+     * @memberof ContentPacksApiGetContentPackGroups
+     */
+    readonly packId: string
+
+    /**
+     * What the items are grouped by.
+     * @type {ContentPackGrouping}
+     * @memberof ContentPacksApiGetContentPackGroups
+     */
+    readonly by: ContentPackGrouping
+
+    /**
+     * Optional. The record index to start at.
+     * @type {number}
+     * @memberof ContentPacksApiGetContentPackGroups
+     */
+    readonly startIndex?: number
+
+    /**
+     * Optional. The maximum number of records to return.
+     * @type {number}
+     * @memberof ContentPacksApiGetContentPackGroups
+     */
+    readonly limit?: number
+}
+
+/**
  * Request parameters for getContentPackItems operation in ContentPacksApi.
  * @export
  * @interface ContentPacksApiGetContentPackItemsRequest
@@ -991,6 +1124,13 @@ export interface ContentPacksApiGetContentPackItemsRequest {
      * @memberof ContentPacksApiGetContentPackItems
      */
     readonly includeItemTypes?: Array<BaseItemKind>
+
+    /**
+     * Optional. Filter by genre, comma delimited.
+     * @type {Array<string>}
+     * @memberof ContentPacksApiGetContentPackItems
+     */
+    readonly genreIds?: Array<string>
 
     /**
      * Optional. The fields to return.
@@ -1154,6 +1294,18 @@ export class ContentPacksApi extends BaseAPI implements ContentPacksApiInterface
     }
 
     /**
+     * 
+     * @summary Gets the album artists or the genres of the items in a content pack, by name.
+     * @param {ContentPacksApiGetContentPackGroupsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentPacksApi
+     */
+    public getContentPackGroups(requestParameters: ContentPacksApiGetContentPackGroupsRequest, options?: RawAxiosRequestConfig) {
+        return ContentPacksApiFp(this.configuration).getContentPackGroups(requestParameters.packId, requestParameters.by, requestParameters.startIndex, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Expressed as a filter on the existing item query, so paging, sorting and every other item filter keep their usual meaning and there is exactly one authorization implementation.
      * @summary Gets the items in a content pack that the current user may see.
      * @param {ContentPacksApiGetContentPackItemsRequest} requestParameters Request parameters.
@@ -1162,7 +1314,7 @@ export class ContentPacksApi extends BaseAPI implements ContentPacksApiInterface
      * @memberof ContentPacksApi
      */
     public getContentPackItems(requestParameters: ContentPacksApiGetContentPackItemsRequest, options?: RawAxiosRequestConfig) {
-        return ContentPacksApiFp(this.configuration).getContentPackItems(requestParameters.packId, requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.sortBy, requestParameters.sortOrder, requestParameters.includeItemTypes, requestParameters.fields, requestParameters.enableImages, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.enableUserData, options).then((request) => request(this.axios, this.basePath));
+        return ContentPacksApiFp(this.configuration).getContentPackItems(requestParameters.packId, requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.sortBy, requestParameters.sortOrder, requestParameters.includeItemTypes, requestParameters.genreIds, requestParameters.fields, requestParameters.enableImages, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.enableUserData, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

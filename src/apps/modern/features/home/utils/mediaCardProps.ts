@@ -263,8 +263,8 @@ const getItemHref = (item: BaseItemDto, fallbackServerId?: string): string => {
 /**
  * Adapts one `tesserafin-sdk` `BaseItemDto` to `ui`'s `MediaCardProps` (RFC-0005 §6/§11 W13.6, WP4).
  * `subtitle` follows a single rule that happens to reproduce every `/home` section's previous
- * per-card configuration: episodes show their series name, everything else falls back to its
- * production year (movies/series), or nothing (library tiles, which have neither).
+ * per-card configuration: episodes show their series name, albums their artist, everything else falls
+ * back to its production year (movies/series), or nothing (library tiles, which have neither).
  */
 export const toMediaCardProps = (
     item: BaseItemDto,
@@ -277,6 +277,7 @@ export const toMediaCardProps = (
         title: item.Name ?? '',
         subtitle:
             item.SeriesName ??
+            item.AlbumArtist ??
             (item.ProductionYear ? String(item.ProductionYear) : undefined),
         imageUrl: getItemImageUrl(item, apiClient, options),
         imageAspect: options.imageAspect,

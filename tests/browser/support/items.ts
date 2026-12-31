@@ -141,6 +141,10 @@ export const ALBUM = item('album-1', 'Fixture Album', 'MusicAlbum', {
     ArtistItems: [{ Id: 'artist-1', Name: 'Fixture Artist' }]
 });
 
+export const ARTIST = item('artist-1', 'Fixture Artist', 'MusicArtist', {
+    IsFolder: true
+});
+
 export const BOOK = item('book-1', 'Fixture Book', 'Book', {
     MediaType: 'Book'
 });

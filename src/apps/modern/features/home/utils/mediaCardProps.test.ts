@@ -68,6 +68,20 @@ describe('toMediaCardProps()', () => {
         expect(props.href).toBe('#/details?id=movie-1&serverId=srv-1');
     });
 
+    it('names the artist of an album', () => {
+        const album = {
+            Id: 'album-1',
+            Name: 'An album',
+            Type: 'MusicAlbum' as const,
+            AlbumArtist: 'A band',
+            ProductionYear: 1999
+        };
+        expect(
+            toMediaCardProps(album, undefined, { imageAspect: 'square' })
+                .subtitle
+        ).toBe('A band');
+    });
+
     it('prefers the series name over the year for an episode subtitle', () => {
         const apiClient = fakeApiClient();
         const episode = item({

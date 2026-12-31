@@ -1,4 +1,5 @@
 /** The content packs with the keys of a remote. */
+import { ALBUM, ARTIST } from '../support/items';
 import { expect, test } from '../support/test';
 import {
     PAGE,
@@ -72,6 +73,40 @@ test.describe('TV / remote', () => {
         await expect(page.locator(sel('pack-name'))).toHaveCount(0);
         await settled(page);
         expect(await cardTitles(page)).toHaveLength(3);
+    });
+
+    test('music is read by artist from the remote, and again after a return', async ({
+        page,
+        serve
+    }) => {
+        await servePacks(serve, {
+            layout: 'tv',
+            packs: {
+                packs: [
+                    {
+                        Id: 'pack-music',
+                        Name: 'Music',
+                        Media: 'Music',
+                        VisibleItemCount: 1,
+                        items: [ALBUM],
+                        artists: [ARTIST]
+                    }
+                ],
+                memberships: {}
+            }
+        });
+        await openPack(page, 'pack-music');
+        await expect.poll(() => cardTitles(page)).toEqual([ALBUM.Name]);
+
+        await page.getByRole('tab', { name: 'Albums' }).focus();
+        await page.keyboard.press('ArrowRight');
+        await expect(page.getByRole('tab', { name: 'Artists' })).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect.poll(() => cardTitles(page)).toEqual([ARTIST.Name]);
+
+        await openList(page);
+        await openPack(page, 'pack-music');
+        await expect.poll(() => cardTitles(page)).toEqual([ARTIST.Name]);
     });
 
     test('reorder works from the remote, and is not drag-only', async ({

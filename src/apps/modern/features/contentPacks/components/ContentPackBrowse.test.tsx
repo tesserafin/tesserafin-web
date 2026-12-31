@@ -46,10 +46,22 @@ const apiState: {
 } = {};
 vi.mock('hooks/useApi', () => ({ useApi: () => apiState }));
 
+const settings = new Map<string, string>();
+vi.mock('scripts/settings/userSettings', () => ({
+    get: (name: string) => settings.get(name),
+    set: (name: string, value: string) => settings.set(name, value)
+}));
+vi.mock('hooks/useItem', () => ({
+    useItem: (id?: string) => ({
+        data: id ? { Id: id, Name: 'Jazz' } : undefined
+    })
+}));
+
 const packQuery = {
     data: undefined as ContentPackDto | undefined,
     isPending: false,
     isError: false,
+    isSuccess: true,
     error: null as unknown,
     refetch: vi.fn()
 };
@@ -67,8 +79,12 @@ const useContentPackItemsSpy = vi.fn();
 
 vi.mock('../api/useContentPackQueries', () => ({
     useContentPack: () => packQuery,
-    useContentPackItems: (packId: string | undefined, page: unknown) => {
-        useContentPackItemsSpy(packId, page);
+    useContentPackItems: (
+        packId: string | undefined,
+        page: unknown,
+        options: { enabled: boolean }
+    ) => {
+        useContentPackItemsSpy(packId, page, options.enabled);
         return itemsQuery;
     }
 }));
@@ -144,6 +160,8 @@ beforeEach(() => {
     itemsQuery.error = null;
     itemsQuery.refetch = vi.fn();
     useContentPackItemsSpy.mockClear();
+    settings.clear();
+    packQuery.isSuccess = true;
 });
 
 afterEach(() => {
@@ -212,19 +230,21 @@ describe('the opaque pack id reaches the query untouched', () => {
     it('decodes the route parameter and passes it through, with the paging window', async () => {
         await render('/contentpacks/pack%3A1?page=3');
 
-        expect(useContentPackItemsSpy).toHaveBeenCalledWith('pack:1', {
-            startIndex: 100,
-            limit: 50
-        });
+        expect(useContentPackItemsSpy).toHaveBeenCalledWith(
+            'pack:1',
+            { startIndex: 100, limit: 50 },
+            true
+        );
     });
 
     it('treats a missing or nonsense page as page one', async () => {
         await render('/contentpacks/pack%3A1?page=zero');
 
-        expect(useContentPackItemsSpy).toHaveBeenCalledWith('pack:1', {
-            startIndex: 0,
-            limit: 50
-        });
+        expect(useContentPackItemsSpy).toHaveBeenCalledWith(
+            'pack:1',
+            { startIndex: 0, limit: 50 },
+            true
+        );
     });
 });
 
@@ -394,5 +414,72 @@ describe('presentation', () => {
             container.querySelector('[data-rf-slot="surface"]')
         ).not.toBeNull();
         expect(container.innerHTML).not.toMatch(/classic|frosted/i);
+    });
+});
+
+describe('the orders of a pack for music', () => {
+    const MUSIC: ContentPackDto = { ...PACK, Media: 'Music' };
+    const tabs = (container: HTMLElement) => [
+        ...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+    ];
+    const asked = () => useContentPackItemsSpy.mock.lastCall;
+
+    it('are not offered for another media', async () => {
+        settings.set('pack-view-pack:1', 'artists');
+        const { container } = await render();
+        expect(tabs(container)).toEqual([]);
+        expect(asked()?.[1]).toMatchObject({ by: undefined });
+    });
+
+    it('open on the albums, and remember the one that is chosen', async () => {
+        packQuery.data = MUSIC;
+        const { container, unmount } = await render();
+        expect(tabs(container).map((tab) => tab.textContent)).toEqual([
+            'Albums',
+            'Artists',
+            'Genres'
+        ]);
+        expect(asked()?.[1]).toMatchObject({ by: undefined });
+
+        tabs(container)[1].click();
+        await settle(2);
+        expect(asked()?.[1]).toMatchObject({ by: 'AlbumArtist' });
+        unmount();
+
+        await render();
+        expect(asked()?.[1]).toMatchObject({ by: 'AlbumArtist' });
+    });
+
+    it('wait for the pack when one was chosen, since its media may have changed', async () => {
+        settings.set('pack-view-pack:1', 'artists');
+        packQuery.data = undefined;
+        packQuery.isPending = true;
+        packQuery.isSuccess = false;
+        await render();
+        expect(asked()?.[2]).toBe(false);
+    });
+
+    it('lead from a genre to its items in the same pack', async () => {
+        packQuery.data = MUSIC;
+        itemsQuery.data = {
+            items: [{ Id: 'jazz', Name: 'Jazz', Type: 'MusicGenre' }],
+            totalRecordCount: 1,
+            startIndex: 0
+        };
+        const genres = await render('/contentpacks/pack%3A1?view=genres');
+        expect(asked()?.[1]).toMatchObject({ by: 'Genre' });
+        expect(
+            genres.container
+                .querySelector(
+                    '[data-rf-slot="media-card"] a, a[href*="genre="]'
+                )
+                ?.getAttribute('href')
+        ).toBe('#/contentpacks/pack%3A1?genre=jazz');
+        genres.unmount();
+
+        const { container } = await render('/contentpacks/pack%3A1?genre=jazz');
+        expect(asked()?.[1]).toMatchObject({ by: undefined, genreId: 'jazz' });
+        expect(tabs(container)[2].getAttribute('aria-selected')).toBe('true');
+        expect(container.querySelector('h2')?.textContent).toBe('Jazz');
     });
 });

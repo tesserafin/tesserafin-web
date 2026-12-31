@@ -135,6 +135,7 @@ models/collection-type.ts
 models/container-profile.ts
 models/content-pack-browsing-preference.ts
 models/content-pack-dto.ts
+models/content-pack-grouping.ts
 models/content-pack-media.ts
 models/content-pack-membership-provenance.ts
 models/content-pack-origin.ts

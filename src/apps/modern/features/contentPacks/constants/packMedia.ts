@@ -1,3 +1,4 @@
+import { ContentPackGrouping } from 'lib/tesserafin-sdk/generated/models/content-pack-grouping';
 import { ContentPackMedia } from 'lib/tesserafin-sdk/generated/models/content-pack-media';
 import type { MediaCardImageAspect } from 'ui';
 
@@ -8,6 +9,16 @@ interface PackMedia {
     itemType?: string;
     /** The shape of their pictures. Without one, the theme decides. */
     imageAspect?: MediaCardImageAspect;
+    /** The orders it can be read in, the first one unless another is chosen. */
+    views?: readonly PackView[];
+}
+
+export interface PackView {
+    /** Also what the address and the settings of the user hold. */
+    id: string;
+    label: string;
+    /** What it lists in place of the items. */
+    by?: ContentPackGrouping;
 }
 
 /** What a pack can be for, in the order of the form. */
@@ -29,7 +40,16 @@ export const PACK_MEDIA: readonly PackMedia[] = [
         value: ContentPackMedia.Music,
         label: 'TabMusic',
         itemType: 'MusicAlbum',
-        imageAspect: 'square'
+        imageAspect: 'square',
+        views: [
+            { id: 'albums', label: 'Albums' },
+            {
+                id: 'artists',
+                label: 'Artists',
+                by: ContentPackGrouping.AlbumArtist
+            },
+            { id: 'genres', label: 'Genres', by: ContentPackGrouping.Genre }
+        ]
     },
     {
         value: ContentPackMedia.Photos,
