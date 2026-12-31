@@ -621,6 +621,19 @@ describe('photos', () => {
         expect(wallQuery.fetchNextPage).toHaveBeenCalledOnce();
     });
 
+    it('are offered one after the other only where there is one', async () => {
+        const some = await render();
+        expect(some.container.textContent).toContain('ButtonSlideshow');
+        some.unmount();
+
+        wallQuery.data = {
+            pages: [{ items: [photo('film', 'Video')], totalRecordCount: 1 }]
+        };
+        const none = await render();
+        expect(links(none.container)).toHaveLength(1);
+        expect(none.container.textContent).not.toContain('ButtonSlideshow');
+    });
+
     it('that are none, or did not come, say so', async () => {
         wallQuery.data = { pages: [{ items: [], totalRecordCount: 0 }] };
         const empty = await render();

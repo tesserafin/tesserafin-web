@@ -208,7 +208,8 @@ export const PackPhotos: FC<PackPhotosProps> = ({
             onNearEnd={isShown ? onNearEnd : undefined}
         />
     );
-    const play = (
+    // A pack for photos may hold a video, which the slideshow passes over.
+    const play = onlyPhotos(photos).length > 0 && (
         <Button
             variant='outlined'
             startIcon={<Icon name='play_arrow' />}
