@@ -19,7 +19,7 @@ export class ConnectionSocket {
     private socket?: WebSocket;
     private attempt?: AbortController;
     private retryTimer?: ReturnType<typeof setTimeout>;
-    private keepAliveTimer?: ReturnType<typeof setTimeout>;
+    private keepAliveTimer?: ReturnType<typeof setInterval>;
     private delay = 1000;
 
     constructor(private readonly api: TesserafinApi) {}
@@ -67,7 +67,7 @@ export class ConnectionSocket {
         this.attempt = undefined;
         clearTimeout(this.retryTimer);
         this.retryTimer = undefined;
-        clearTimeout(this.keepAliveTimer);
+        clearInterval(this.keepAliveTimer);
         this.delay = 1000;
         socket?.close();
     }
@@ -134,11 +134,12 @@ export class ConnectionSocket {
                 typeof message.Data === 'number' &&
                 message.Data > 0
             ) {
-                clearTimeout(this.keepAliveTimer);
-                this.keepAliveTimer = setTimeout(
-                    () => this.send(SessionMessageType.KeepAlive),
-                    message.Data * 500
-                );
+                // The server drops a socket that it has not heard for that many seconds. It says so
+                // again before it does: a browser slows the timers of a page that is not shown.
+                const answer = () => this.send(SessionMessageType.KeepAlive);
+                answer();
+                clearInterval(this.keepAliveTimer);
+                this.keepAliveTimer = setInterval(answer, message.Data * 500);
                 return;
             }
             for (const listener of this.listeners.get(message.MessageType) ??
@@ -149,7 +150,7 @@ export class ConnectionSocket {
         socket.addEventListener('close', () => {
             if (this.socket !== socket) return;
             this.socket = undefined;
-            clearTimeout(this.keepAliveTimer);
+            clearInterval(this.keepAliveTimer);
             this.retry();
         });
     }
