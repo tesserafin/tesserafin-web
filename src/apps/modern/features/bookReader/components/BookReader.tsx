@@ -12,6 +12,7 @@ import React, {
 } from 'react';
 import Screenfull from 'screenfull';
 
+import layoutManager from 'components/layoutManager';
 import globalize from 'lib/globalize';
 import { getKeyName } from 'scripts/keyboardNavigation';
 import { Icon, type IconName } from 'ui/components/Icon/Icon';
@@ -36,6 +37,8 @@ export interface BookReaderProps {
     opening: Promise<BookView | undefined>;
     /** Where it was left, from 0 to 1. */
     startAt: number;
+    /** A comic is read the other way round from now on. */
+    onTurnAround: (isRightToLeft: boolean) => void;
     /** The first page is there. */
     onOpen: (view: BookView) => void;
     onFail: (error: unknown) => void;
@@ -50,8 +53,10 @@ const Command: FC<{
     icon: IconName;
     label: string;
     disabled?: boolean;
+    /** For what is on or off. */
+    pressed?: boolean;
     onClick: () => void;
-}> = ({ icon, label, disabled, onClick }) => (
+}> = ({ icon, label, disabled, pressed, onClick }) => (
     <button
         type='button'
         data-rf-slot='icon-button'
@@ -59,6 +64,7 @@ const Command: FC<{
         aria-label={label}
         // Not `disabled`: the focus of a remote would be lost with it.
         aria-disabled={disabled || undefined}
+        aria-pressed={pressed}
         onClick={disabled ? undefined : onClick}
     >
         <Icon name={icon} />
@@ -112,6 +118,7 @@ export const BookReader: FC<BookReaderProps> = ({
     title,
     opening,
     startAt,
+    onTurnAround,
     onOpen,
     onFail,
     onExit
@@ -125,6 +132,14 @@ export const BookReader: FC<BookReaderProps> = ({
     const [canGoBack, setCanGoBack] = useState(false);
     const [look, setLook] = useState(readLook);
     const [hasContents, setHasContents] = useState(false);
+    /** Pictures can have the whole screen. */
+    const [isBare, setIsBare] = useState(false);
+    // What the view knows of its pages: this only says that it changed.
+    const [, setSheetsChange] = useState(0);
+    const onSheetsChange = useCallback(
+        () => setSheetsChange((changes) => changes + 1),
+        []
+    );
     const [isFullscreen, setIsFullscreen] = useState(Screenfull.isFullscreen);
     const contentsTitle = useId();
 
@@ -149,6 +164,7 @@ export const BookReader: FC<BookReaderProps> = ({
                 setWhere(book.where);
                 setCanGoBack(book.canGoBack);
             });
+            book.addEventListener('zoom', onSheetsChange);
             await book.open(host, start);
             if (isGone) return;
             setView(book);
@@ -161,7 +177,7 @@ export const BookReader: FC<BookReaderProps> = ({
         return () => {
             isGone = true;
         };
-    }, [opening]);
+    }, [opening, onSheetsChange]);
 
     useEffect(() => {
         if (!view) return;
@@ -221,8 +237,9 @@ export const BookReader: FC<BookReaderProps> = ({
                     case 'ArrowLeft':
                     case 'ArrowRight': {
                         const isLeft = key === 'ArrowLeft';
+                        const side = isLeft ? 'left' : 'right';
                         if (isOnPage)
-                            return view.turn(isLeft ? 'left' : 'right');
+                            return view.pan(side) ? true : view.turn(side);
                         if (isOnLine) return false;
                         const stops = stopsIn(group);
                         stops[
@@ -232,20 +249,24 @@ export const BookReader: FC<BookReaderProps> = ({
                         return;
                     }
                     case 'ArrowUp':
-                        return moveBetween(-1);
-                    case 'ArrowDown':
-                        return moveBetween(1);
+                    case 'ArrowDown': {
+                        const isUp = key === 'ArrowUp';
+                        if (isOnPage && view.pan(isUp ? 'up' : 'down')) return;
+                        // The bars come back first.
+                        if (isBare) return setIsBare(false);
+                        return moveBetween(isUp ? -1 : 1);
+                    }
                     case 'KeyJ':
                         return view.turn('left');
                     case 'KeyL':
                         return view.turn('right');
                     case 'PageUp':
-                        return view.previous();
+                        return view.readOn(-1);
                     case 'PageDown':
-                        return view.next();
+                        return view.readOn(1);
                     case 'Space':
                         if (!isOnPage) return false;
-                        return event.shiftKey ? view.previous() : view.next();
+                        return view.readOn(event.shiftKey ? -1 : 1);
                     case 'Home':
                         return isOnLine ? false : view.goToProgress(0);
                     case 'End':
@@ -262,10 +283,10 @@ export const BookReader: FC<BookReaderProps> = ({
             setHeld(null);
             Promise.resolve(done).catch(complain);
         },
-        [view, moveBetween, onExit]
+        [view, isBare, moveBetween, onExit]
     );
 
-    /** The outer thirds of the page turn it. */
+    /** The outer thirds of the page turn it. The middle of a picture gives it the whole screen, or not. */
     const onPress = useCallback(
         (event: MouseEvent) => {
             const box = page.current?.getBoundingClientRect();
@@ -275,6 +296,7 @@ export const BookReader: FC<BookReaderProps> = ({
             const place = (screenPlaceOf(event) - box.left) / box.width;
             if (place < 1 / 3) view.turn('left')?.catch(complain);
             else if (place > 2 / 3) view.turn('right')?.catch(complain);
+            else if (view.sheets) setIsBare((isBareNow) => !isBareNow);
         },
         [view]
     );
@@ -288,16 +310,21 @@ export const BookReader: FC<BookReaderProps> = ({
             detail.addEventListener('click', onPress);
             watched.push(detail);
         };
+        const onSwipe = (event: Event) => {
+            view.turn((event as CustomEvent).detail)?.catch(complain);
+        };
         const watched = view.documents;
         for (const shown of watched) {
             shown.addEventListener('keydown', onKey);
             shown.addEventListener('click', onPress);
         }
         view.addEventListener('document', watch);
+        view.addEventListener('swipe', onSwipe);
         document.addEventListener('keydown', onKey);
         host.addEventListener('click', onPress);
         return () => {
             view.removeEventListener('document', watch);
+            view.removeEventListener('swipe', onSwipe);
             document.removeEventListener('keydown', onKey);
             host.removeEventListener('click', onPress);
             for (const shown of watched) {
@@ -313,12 +340,27 @@ export const BookReader: FC<BookReaderProps> = ({
         { style: 'percent' }
     ).format(Math.floor(where.progress * 100) / 100);
     const chapters = view?.book.toc ?? [];
+    const sheets = view?.sheets;
+    const count = view?.book.sections.length ?? 0;
+    const shown = where.pages && [
+        ...new Set([where.pages.first + 1, where.pages.last + 1])
+    ];
+    // A page has a number, which one can say to somebody else.
+    const place = shown
+        ? globalize.translate('PaginationPageLabel', shown.join('–'), count)
+        : percent;
+    // The line goes from page to page, or by hundredths of a text. So does a remote in a long book.
+    const end = sheets ? Math.max(1, count - 1) : 1;
+    const pageStep = layoutManager.tv ? Math.ceil(end / 100) : 1;
+    const step = sheets ? pageStep : 0.01;
+    const at = held ?? where.progress;
     const { page: paper, ink } = PAPERS[look.paper];
 
     return (
         <div
             ref={reader}
-            className='rf-book'
+            className={isBare ? 'rf-book rf-book--bare' : 'rf-book'}
+            data-sheets={sheets ? '' : undefined}
             style={
                 {
                     '--rf-book-page': paper,
@@ -361,26 +403,36 @@ export const BookReader: FC<BookReaderProps> = ({
                         type='range'
                         data-rf-slot='slider'
                         min={0}
-                        max={1}
-                        step={0.01}
-                        value={held ?? where.progress}
+                        max={end}
+                        step={step}
+                        value={sheets ? Math.round(at * end) : at}
                         disabled={!view}
                         style={
                             {
-                                '--rf-slider-at': held ?? where.progress
+                                '--rf-slider-at': at
                             } as CSSProperties
                         }
                         aria-label={globalize.translate('BookPlace')}
-                        aria-valuetext={[percent, where.chapter?.label]
+                        aria-valuetext={[place, where.chapter?.label]
                             .filter(Boolean)
                             .join(' · ')}
                         onChange={(event) => {
-                            setHeld(event.target.valueAsNumber);
-                            go(view?.seek(event.target.valueAsNumber));
+                            const next = event.target.valueAsNumber / end;
+                            setHeld(next);
+                            go(view?.seek(next));
                         }}
                         onBlur={() => setHeld(null)}
                     />
-                    <span>{percent}</span>
+                    <span
+                        // As wide for every page: the line beside it keeps its length.
+                        style={
+                            shown && {
+                                minWidth: `${3 * String(count).length + 4}ch`
+                            }
+                        }
+                    >
+                        {shown ? `${shown.join('–')} / ${count}` : percent}
+                    </span>
                 </div>
                 <div className='rf-book__bar' data-stops=''>
                     <Command
@@ -400,6 +452,32 @@ export const BookReader: FC<BookReaderProps> = ({
                             label={globalize.translate('TableOfContents')}
                             onClick={() => setHasContents(true)}
                         />
+                    )}
+                    {sheets && view && (
+                        <>
+                            <Command
+                                icon='swap_horiz'
+                                label={globalize.translate('BookRightToLeft')}
+                                pressed={view.isRightToLeft}
+                                onClick={() => {
+                                    view.isRightToLeft = !view.isRightToLeft;
+                                    onTurnAround(view.isRightToLeft);
+                                    onSheetsChange();
+                                }}
+                            />
+                            <Command
+                                icon='zoom_out'
+                                label={globalize.translate('Smaller')}
+                                disabled={!sheets.canShrink}
+                                onClick={() => sheets.step(-1)}
+                            />
+                            <Command
+                                icon='zoom_in'
+                                label={globalize.translate('Larger')}
+                                disabled={!sheets.canGrow}
+                                onClick={() => sheets.step(1)}
+                            />
+                        </>
                     )}
                     {!view?.isFixed && (
                         <>

@@ -81,3 +81,26 @@ export function sheetsOf({ paper, scale }: Look) {
     `;
     return { before, after };
 }
+
+const DIRECTIONS = 'bookDirections';
+
+type Direction = 'ltr' | 'rtl';
+
+const readDirections = (): Record<string, Direction> => {
+    try {
+        return JSON.parse(appSettings.get(DIRECTIONS) || '{}');
+    } catch {
+        return {};
+    }
+};
+
+/** Which way the books of a series are read, if somebody said it here. */
+export const readDirection = (series: string): Direction | undefined =>
+    readDirections()[series];
+
+export const keepDirection = (series: string, direction: Direction) => {
+    appSettings.set(
+        DIRECTIONS,
+        JSON.stringify({ ...readDirections(), [series]: direction })
+    );
+};

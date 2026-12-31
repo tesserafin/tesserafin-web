@@ -87,6 +87,7 @@
     > span {
         min-width: 3em;
         text-align: end;
+        white-space: nowrap;
     }
 }
 
@@ -131,4 +132,139 @@
             opacity: 0.7;
         }
     }
+}
+
+/* A picture has the light around it that the theme gives to a page. */
+.rf-book[data-sheets] .rf-book__page {
+    background: var(--rf-color-background);
+}
+
+.rf-book--bare :is(.rf-book__top, .rf-book__bottom) {
+    display: none;
+}
+
+.rf-sheets {
+    display: flex;
+    overflow: auto;
+
+    /* Two fingers change the size of the page, not of the application. */
+    touch-action: pan-x pan-y;
+}
+
+/* In the middle, and from its corner where it is larger than the screen. */
+.rf-sheets__spread {
+    display: flex;
+    flex: none;
+    margin: auto;
+}
+
+.rf-sheets__page {
+    flex: none;
+    overflow: hidden;
+    background: #fff;
+
+    > * {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.rf-sheets__page > .rf-sheets__missing {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 1rem;
+    color: var(--rf-color-text-muted);
+    text-align: center;
+    background: var(--rf-color-surface-raised);
+}
+
+/* Two sheets of paper, where a picture may go on from one page to the next. */
+.rf-sheets__page:has(> .rf-pdf) {
+    outline: 1px solid rgb(0 0 0 / 20%);
+    outline-offset: -1px;
+}
+
+.rf-pdf {
+    /* What `pdf.js` counts the size of the letters with. */
+    --scale-round-x: 1px;
+    --scale-round-y: 1px;
+
+    position: relative;
+
+    > canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    > a {
+        position: absolute;
+
+        &:hover,
+        &:focus-visible {
+            background: rgb(255 220 0 / 25%);
+        }
+    }
+}
+
+/* The words of a page, over their picture: as `text_layer_builder.css` of `pdf.js` has them. */
+.rf-pdf__text {
+    --min-font-size: 1;
+    --text-scale-factor:
+        calc(
+            var(--total-scale-factor) * var(--min-font-size)
+        );
+    --min-font-size-inv: calc(1 / var(--min-font-size));
+
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    line-height: 1;
+    text-align: initial;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-size-adjust: none;
+    transform-origin: 0 0;
+
+    :is(span, br) {
+        position: absolute;
+        color: transparent;
+        white-space: pre;
+        cursor: text;
+        user-select: text;
+        transform-origin: 0% 0%;
+    }
+
+    > :not(.markedContent),
+    .markedContent span:not(.markedContent) {
+        --font-height: 0;
+        --scale-x: 1;
+        --rotate: 0deg;
+
+        font-size: calc(var(--text-scale-factor) * var(--font-height));
+        transform:
+            rotate(var(--rotate)) scaleX(var(--scale-x))
+            scale(var(--min-font-size-inv));
+    }
+
+    .markedContent {
+        display: contents;
+    }
+
+    ::selection {
+        color: transparent;
+        background: color-mix(in srgb, accentcolor, transparent 50%);
+    }
+}
+
+/* `pdf.js` measures letters with it. */
+.hiddenCanvasElement {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: none;
+    width: 0;
+    height: 0;
 }

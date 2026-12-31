@@ -72,6 +72,14 @@ export const chapter = (page: Page) =>
 export const sheets = (page: Page): Frame[] =>
     page.frames().filter((frame) => frame.url().startsWith('blob:'));
 
+/** What the pages on the screen are called, for a book made of pictures. */
+export const shownPages = (page: Page) =>
+    page
+        .locator('.rf-sheets__page')
+        .evaluateAll((pages) =>
+            pages.map((one) => one.getAttribute('aria-label'))
+        );
+
 /** What is written in the part of the text that is on the screen. */
 export async function visibleText(page: Page) {
     const texts = await Promise.all(

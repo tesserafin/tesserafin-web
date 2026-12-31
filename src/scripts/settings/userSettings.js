@@ -74,11 +74,6 @@ const defaultSubtitleAppearanceSettings = {
     verticalPosition: -3
 };
 
-const defaultComicsPlayerSettings = {
-    langDir: 'ltr',
-    pagesPerView: 1
-};
-
 export class UserSettings {
     /**
      * Bind UserSettings instance to user.
@@ -756,38 +751,6 @@ export class UserSettings {
     }
 
     /**
-     * Get comics player settings.
-     * @param {string} mediaSourceId - Media Source Id.
-     * @return {Object} Comics player settings.
-     */
-    getComicsPlayerSettings(mediaSourceId) {
-        const settings = JSON.parse(
-            this.get('comicsPlayerSettings', false) || '{}'
-        );
-        return Object.assign(
-            defaultComicsPlayerSettings,
-            settings[mediaSourceId]
-        );
-    }
-
-    /**
-     * Set comics player settings.
-     * @param {Object} value - Comics player settings.
-     * @param {string} mediaSourceId - Media Source Id.
-     */
-    setComicsPlayerSettings(value, mediaSourceId) {
-        const settings = JSON.parse(
-            this.get('comicsPlayerSettings', false) || '{}'
-        );
-        settings[mediaSourceId] = value;
-        return this.set(
-            'comicsPlayerSettings',
-            JSON.stringify(settings),
-            false
-        );
-    }
-
-    /**
      * Set filter.
      * @param {string} key - Filter key.
      * @param {string} value - Filter value.
@@ -887,10 +850,6 @@ export const getSubtitleAppearanceSettings =
     currentSettings.getSubtitleAppearanceSettings.bind(currentSettings);
 export const setSubtitleAppearanceSettings =
     currentSettings.setSubtitleAppearanceSettings.bind(currentSettings);
-export const getComicsPlayerSettings =
-    currentSettings.getComicsPlayerSettings.bind(currentSettings);
-export const setComicsPlayerSettings =
-    currentSettings.setComicsPlayerSettings.bind(currentSettings);
 export const setFilter = currentSettings.setFilter.bind(currentSettings);
 export const getFilter = currentSettings.getFilter.bind(currentSettings);
 export const customCss = currentSettings.customCss.bind(currentSettings);

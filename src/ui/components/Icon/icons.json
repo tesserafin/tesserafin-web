@@ -173,6 +173,7 @@
     "stop": "e047",
     "storage": "e1db",
     "subtitles": "e048",
+    "swap_horiz": "e8d4",
     "sync_alt": "ea18",
     "tablet": "e32f",
     "text_decrease": "eadd",
@@ -197,5 +198,7 @@
     "volume_up": "e050",
     "vpn_key": "e0da",
     "warning": "f083",
-    "widgets": "e1bd"
+    "widgets": "e1bd",
+    "zoom_in": "e8ff",
+    "zoom_out": "e900"
 }

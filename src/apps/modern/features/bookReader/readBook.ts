@@ -6,10 +6,12 @@ import { renderComponent } from 'utils/reactUtils';
 import { BookView, type Where } from './BookView';
 import { BookError } from './book';
 import { BookReader } from './components/BookReader';
-import { openBook } from './openBook';
+import { keepDirection, readDirection } from './look';
+import { openBookAt } from './openBook';
 
 const PROBLEMS = {
     protected: 'BookIsProtected',
+    password: 'BookHasPassword',
     unknown: 'BookFormatUnknown'
 };
 
@@ -17,14 +19,13 @@ const PROBLEMS = {
 export const messageOf = (error: unknown) =>
     error instanceof BookError ? PROBLEMS[error.problem] : 'BookUnreadable';
 
-async function download(item: BaseItemDto) {
+async function findBook(item: BaseItemDto) {
     const api = ServerConnections.getTesserafinApi(item.ServerId ?? undefined);
     if (!api || !item.Id) throw new Error('no server for this book');
-    const response = await fetch(
-        await getItemDownloadUrl(api, { itemId: item.Id })
+    return openBookAt(
+        await getItemDownloadUrl(api, { itemId: item.Id }),
+        item.Path ?? ''
     );
-    if (!response.ok) throw new Error(`the server said ${response.status}`);
-    return response.blob();
 }
 
 interface Reading {
@@ -40,13 +41,18 @@ export function readBook(
     item: BaseItemDto,
     { element, startAt, onMove, onExit }: Reading
 ) {
+    const series = item.SeriesName || item.Id || '';
     let isClosed = false;
     let view: BookView | undefined;
 
     const opening = (async () => {
-        const book = await openBook(await download(item));
-        if (isClosed) book.destroy?.();
-        else view = new BookView(book);
+        const book = await findBook(item);
+        if (isClosed) {
+            book.destroy?.();
+            return;
+        }
+        if (book.loadSheet) book.dir = readDirection(series) ?? book.dir;
+        view = new BookView(book);
         return view;
     })();
 
@@ -60,6 +66,8 @@ export function readBook(
                 title: item.Name ?? '',
                 opening,
                 startAt,
+                onTurnAround: (isRightToLeft: boolean) =>
+                    keepDirection(series, isRightToLeft ? 'rtl' : 'ltr'),
                 onOpen: (shown: BookView) => {
                     // What it says from here on is the reader's doing.
                     shown.addEventListener('relocate', () =>

@@ -37,7 +37,7 @@ export class Viewer {
         readonly start: { Id: string; Name: string }
     ) {}
 
-    static async create(type: 'Series' | 'Movie', title: string) {
+    static async create(type: 'Series' | 'Movie' | 'Book', title: string) {
         const name = `journey-${Date.now()}`;
         await withApi(async ({ api }) => {
             const made = await api.post('/Users/New', {

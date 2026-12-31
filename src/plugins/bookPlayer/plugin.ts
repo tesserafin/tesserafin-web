@@ -10,7 +10,7 @@ import Events from 'utils/events';
 const LENGTH = 1000;
 const TICKS_PER_MILLISECOND = 10000;
 
-const FORMATS = /\.(epub|mobi|azw|azw3|fb2|fbz|fb2\.zip)$/i;
+const FORMATS = /\.(epub|mobi|azw|azw3|fb2|fbz|fb2\.zip|pdf|cbz|cbr|cb7|cbt)$/i;
 
 interface PlayOptions {
     items: BaseItemDto[];
@@ -18,7 +18,7 @@ interface PlayOptions {
     startPositionTicks?: number;
 }
 
-/** Reads books laid out for the screen: EPUB, Kindle and FictionBook. */
+/** Reads books: EPUB, Kindle and FictionBook, comics and PDF files. */
 export class BookPlayer {
     name = 'Book Player';
     type = PluginType.MediaPlayer;

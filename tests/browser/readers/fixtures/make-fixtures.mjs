@@ -8,7 +8,6 @@
  *
  *     node tests/browser/readers/fixtures/make-fixtures.mjs
  *
- * sample.pdf  -- 3 pages, Helvetica text, no images, no fonts embedded.
  * xml/*       -- loose XML documents for the Node xmldom fallback harness
  *                (scripts/epub-xmldom-fallback.test.mjs). They are the same
  *                document shapes an EPUB carries, kept outside the archive
@@ -22,69 +21,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-
-/* ------------------------------------------------------------------ PDF -- */
-
-const PAGE_TEXTS = [
-    'Tesserafin PDF fixture page one',
-    'Tesserafin PDF fixture page two',
-    'Tesserafin PDF fixture page three'
-];
-
-/** A 3-page PDF with a cross-reference table computed from real byte offsets. */
-function buildPdf() {
-    const objects = [];
-    const add = (body) => {
-        objects.push(body);
-        return objects.length; // 1-based object number
-    };
-
-    // 1 catalog, 2 pages tree, 3 font, then per page: page object + content
-    const catalogNum = 1;
-    const pagesNum = 2;
-    const fontNum = 3;
-    objects.push(null, null, null); // placeholders for 1..3
-
-    const pageNums = [];
-    for (const text of PAGE_TEXTS) {
-        const stream = 'BT\n/F1 24 Tf\n72 700 Td\n(' + text + ') Tj\nET\n';
-        const contentNum = add(
-            `<< /Length ${stream.length} >>\nstream\n${stream}endstream`
-        );
-        const pageNum = add(
-            `<< /Type /Page /Parent ${pagesNum} 0 R ` +
-                `/MediaBox [0 0 612 792] ` +
-                `/Resources << /Font << /F1 ${fontNum} 0 R >> >> ` +
-                `/Contents ${contentNum} 0 R >>`
-        );
-        pageNums.push(pageNum);
-    }
-
-    objects[catalogNum - 1] = `<< /Type /Catalog /Pages ${pagesNum} 0 R >>`;
-    objects[pagesNum - 1] =
-        `<< /Type /Pages /Count ${pageNums.length} ` +
-        `/Kids [${pageNums.map((n) => `${n} 0 R`).join(' ')}] >>`;
-    objects[fontNum - 1] =
-        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
-
-    let pdf = '%PDF-1.4\n';
-    const offsets = [];
-    objects.forEach((body, i) => {
-        offsets[i] = pdf.length;
-        pdf += `${i + 1} 0 obj\n${body}\nendobj\n`;
-    });
-
-    const xrefOffset = pdf.length;
-    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-    for (const offset of offsets) {
-        pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
-    }
-    pdf +=
-        `trailer\n<< /Size ${objects.length + 1} /Root ${catalogNum} 0 R >>\n` +
-        `startxref\n${xrefOffset}\n%%EOF\n`;
-
-    return Buffer.from(pdf, 'latin1');
-}
 
 /* ----------------------------------------------------------------- EPUB -- */
 
@@ -261,7 +197,6 @@ const XML_FIXTURES = [
 mkdirSync(join(HERE, 'xml'), { recursive: true });
 
 for (const [name, data] of [
-    ['sample.pdf', buildPdf()],
     ...XML_FIXTURES.map(([name, text]) => [join('xml', name), utf8(text)])
 ]) {
     const target = join(HERE, name);

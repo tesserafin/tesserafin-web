@@ -1,5 +1,8 @@
+import { type Zip, readArchive, readZip } from './archives';
 import { type Book, BookError } from './book';
 import { guardBook } from './guardBook';
+import { openComic } from './openComic';
+import { openPdf } from './openPdf';
 
 /** Fonts are scrambled this way in books nobody locked. */
 const SCRAMBLED_FONTS = new Set([
@@ -13,25 +16,6 @@ async function bytesOf(file: Blob, from: number, to: number) {
     return new Uint8Array(await file.slice(from, to).arrayBuffer());
 }
 
-async function readZip(file: Blob) {
-    const { BlobReader, BlobWriter, TextWriter, ZipReader, configure } =
-        await import('@zip.js/zip.js/lib/zip-core-native.js');
-    configure({ useWebWorkers: false });
-    const entries = new Map(
-        (await new ZipReader(new BlobReader(file)).getEntries()).flatMap(
-            (entry) => (entry.directory ? [] : [[entry.filename, entry]])
-        )
-    );
-    return {
-        names: [...entries.keys()],
-        loadText: (name: string) =>
-            entries.get(name)?.getData(new TextWriter()) ?? null,
-        loadBlob: (name: string, type?: string) =>
-            entries.get(name)?.getData(new BlobWriter(type)) ?? null,
-        getSize: (name: string) => entries.get(name)?.uncompressedSize ?? 0
-    };
-}
-
 /**
  * What scrambled fonts are unscrambled with. Over plain HTTP the browser has none: the fonts stay
  * unreadable, and the text is shown in another.
@@ -43,8 +27,6 @@ const sha1 = async (text: string) =>
             new TextEncoder().encode(text)
         )) ?? 1
     );
-
-type Zip = Awaited<ReturnType<typeof readZip>>;
 
 /** Whether the text itself is encrypted, by whichever shop. */
 async function isLocked(zip: Zip) {
@@ -68,9 +50,16 @@ async function openZip(file: Blob): Promise<Book> {
     }
 
     const inner = zip.names.find((name) => /\.fb2$/i.test(name));
-    const book = inner && (await zip.loadBlob(inner));
+    const novel = inner && (await zip.loadBlob(inner));
+    const book = novel ? await openFictionBook(novel) : await openComic(zip);
     if (!book) throw new BookError('unknown');
-    return openFictionBook(book);
+    return book;
+}
+
+async function openArchive(file: Blob): Promise<Book> {
+    const comic = await openComic(await readArchive(file));
+    if (!comic) throw new BookError('unknown');
+    return comic;
 }
 
 async function openFictionBook(file: Blob): Promise<Book> {
@@ -96,12 +85,22 @@ async function openKindle(file: Blob): Promise<Book> {
     )) as unknown as Book;
 }
 
+/** RAR, 7z, and TAR, which says so after its first name. */
+const isArchive = (head: string) =>
+    head.startsWith('Rar!\x1a\x07') ||
+    head.startsWith('7z\xbc\xaf\x27\x1c') ||
+    head.slice(257, 262) === 'ustar';
+
 /** Reads a book. What it is, its content says: a name can lie. */
 export async function openBook(file: Blob): Promise<Book> {
     const start = await bytesOf(file, 0, 1024);
     const head = textOf(start);
     let book: Book;
     if (head.startsWith('PK\x03\x04')) book = await openZip(file);
+    // It may have something before it.
+    else if (head.includes('%PDF-'))
+        book = await openPdf({ data: await file.arrayBuffer() });
+    else if (isArchive(head)) book = await openArchive(file);
     else if (head.slice(60, 68) === 'BOOKMOBI') book = await openKindle(file);
     // Kindle's newest format, as its shop sends it.
     else if (head.slice(1, 7) === 'DRMION') throw new BookError('protected');
@@ -114,7 +113,32 @@ export async function openBook(file: Blob): Promise<Book> {
     else throw new BookError('unknown');
 
     if (!book.sections?.length) throw new BookError('unknown');
-    return guardBook(book);
+    // What is only pictures has no document that could act.
+    return book.loadSheet ? book : guardBook(book);
+}
+
+async function download(address: string) {
+    const response = await fetch(address);
+    if (!response.ok) throw new Error(`the server said ${response.status}`);
+    return response.blob();
+}
+
+/**
+ * Opens a book of the server. A comic or a PDF can be large: its first page is there before the rest,
+ * if it is what its name says and the server can send parts of it.
+ */
+export async function openBookAt(address: string, name: string) {
+    try {
+        if (/\.pdf$/i.test(name)) return await openPdf({ url: address });
+        if (/\.cbz$/i.test(name)) {
+            const comic = await openComic(await readZip(address));
+            if (comic) return comic;
+        }
+    } catch (error) {
+        if (error instanceof BookError) throw error;
+        console.warn('[bookPlayer] not read in parts, so as a whole', error);
+    }
+    return openBook(await download(address));
 }
 
 /** What the first two bytes say of a text: without them it is UTF-8, or close enough for its first tag. */

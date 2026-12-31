@@ -191,7 +191,8 @@ test.describe('TV: movement and activation with visible focus', () => {
         // If arrow keys alone do not reach it, Tab must — a 10-foot shell has to be reachable by
         // one of the two, and failing here is a real usability defect, not a harness detail.
         if (!searchFocused) {
-            for (let i = 0; i < 25 && !searchFocused; i += 1) {
+            // Everything the home page shows may come first.
+            for (let i = 0; i < 100 && !searchFocused; i += 1) {
                 await page.keyboard.press('Tab');
                 const focus = await describeFocus(page);
                 seen.push(

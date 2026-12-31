@@ -13,9 +13,6 @@ const Assets = [
     '@jellyfin/libass-wasm/dist/js/subtitles-octopus-worker.js',
     '@jellyfin/libass-wasm/dist/js/subtitles-octopus-worker.wasm',
     '@jellyfin/libass-wasm/dist/js/subtitles-octopus-worker-legacy.js',
-    // pdfjs-dist 4+ ships the worker as an ES module only; it is loaded from
-    // this origin as `libraries/pdf.worker.mjs` (see src/plugins/pdfPlayer).
-    'pdfjs-dist/build/pdf.worker.mjs',
     'libpgs/dist/libpgs.worker.js',
     'hls.js/dist/hls.worker.js'
 ];
@@ -81,6 +78,25 @@ const config = {
                     from: 'favicons',
                     to: 'favicons'
                 },
+                // See `src/apps/modern/features/bookReader/openPdf.ts`.
+                ...[
+                    'legacy/build/pdf.worker.min.mjs',
+                    'cmaps',
+                    'standard_fonts',
+                    'wasm',
+                    'iccs'
+                ].map((name) => {
+                    const from = path.resolve(
+                        __dirname,
+                        `node_modules/pdfjs-dist/${name}`
+                    );
+                    return {
+                        from,
+                        to: path.join('libraries/pdfjs', path.basename(name)),
+                        // It runs the scripts of a document, which nothing here asks for.
+                        filter: (file) => !/quickjs/i.test(file)
+                    };
+                }),
                 ...Assets.map((asset) => {
                     return {
                         from: path.resolve(__dirname, `node_modules/${asset}`),

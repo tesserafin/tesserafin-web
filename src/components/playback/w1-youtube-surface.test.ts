@@ -92,10 +92,8 @@ describe('W1 — inherited YouTube player surface', () => {
             'htmlAudioPlayer/plugin',
             'htmlVideoPlayer/plugin',
             'photoPlayer/plugin',
-            'comicsPlayer/plugin',
             'bookPlayer/plugin',
             'backdropScreensaver/plugin',
-            'pdfPlayer/plugin',
             'logoScreensaver/plugin',
             'sessionPlayer/plugin',
             'stillWatching/plugin'

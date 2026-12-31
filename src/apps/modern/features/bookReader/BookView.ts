@@ -1,4 +1,5 @@
 import type { Book, Chapter, Place } from './book';
+import { SheetView, type Way } from './SheetView';
 import { SectionProgress, TOCProgress } from 'lib/foliate-js/progress.js';
 
 /** What a book says of a page: where in its section, and how much of it the page is. */
@@ -6,6 +7,8 @@ interface Relocation {
     index: number;
     fraction?: number;
     size?: number;
+    /** The last of the pages on the screen, where these are pictures. */
+    last?: number;
     range: Range | null;
 }
 
@@ -23,6 +26,8 @@ export interface Where {
     /** From 0 to 1, which is the last page. */
     progress: number;
     chapter?: Chapter;
+    /** The pages on the screen, from 0, for a book that has them. */
+    pages?: { first: number; last: number };
 }
 
 /** The last page of a section is still in it, however near its end. */
@@ -30,7 +35,8 @@ const LAST_OF_SECTION = 0.999;
 
 /**
  * A book laid out in pages, in `host`. It says `relocate` with a `Where` when another page is shown, and
- * `document` with the `Document` of a section that comes, for the keys pressed in it.
+ * `document` with the `Document` of a section that comes, for the keys pressed in it. Of a book made of
+ * pictures, it says `zoom` when their size changes.
  */
 export class BookView extends EventTarget {
     readonly book: Book;
@@ -67,35 +73,75 @@ export class BookView extends EventTarget {
         return this.book.dir === 'rtl';
     }
 
-    async open(host: HTMLElement, progress: number) {
-        const { book } = this;
-        if (book.splitTOCHref && book.getTOCFragment) {
-            await this.#chapters.init({
-                toc: book.toc ?? [],
-                ids: book.sections.map(({ id }) => id),
-                splitHref: book.splitTOCHref.bind(book),
-                getFragment: book.getTOCFragment.bind(book)
-            });
-        }
+    /** For a comic that does not say how it is read. */
+    set isRightToLeft(isRightToLeft) {
+        this.book.dir = isRightToLeft ? 'rtl' : 'ltr';
+        this.sheets?.turnAround();
+    }
 
-        const Pages = this.isFixed
-            ? (await import('lib/foliate-js/fixed-layout.js')).FixedLayout
-            : (await import('lib/foliate-js/paginator.js')).Paginator;
+    /** The pages, where these are pictures. */
+    get sheets() {
+        return this.#renderer instanceof SheetView ? this.#renderer : undefined;
+    }
+
+    async open(host: HTMLElement, progress: number) {
+        const chapters = this.#findChapters();
+        // Those of a PDF may be at its end, which has to come first.
+        if (this.book.loadSheet) chapters.then(() => this.#tellChapter());
+        else await chapters;
+
+        const Pages = await this.#choosePages();
         if (this.#isDestroyed) return;
 
         // Not by its tag: `webcomponents.js` takes the class from an element it did not register.
-        const renderer = new Pages() as unknown as Renderer;
-        this.#renderer = renderer;
+        const renderer = new Pages();
+        this.#renderer = renderer as unknown as Renderer;
         renderer.addEventListener('load', (event) =>
             this.#onDocument((event as CustomEvent).detail)
         );
         renderer.addEventListener('relocate', (event) =>
             this.#onRelocate((event as CustomEvent).detail)
         );
-        renderer.open(book);
+        for (const name of ['zoom', 'swipe'])
+            renderer.addEventListener(name, (event) =>
+                this.dispatchEvent(
+                    new CustomEvent(name, {
+                        detail: (event as CustomEvent).detail
+                    })
+                )
+            );
+        // Its links are in the document of the application.
+        if (renderer instanceof SheetView)
+            renderer.addEventListener('click', (event) =>
+                this.#onClick(event, this.where.pages?.first ?? 0)
+            );
         host.append(renderer);
-        renderer.setStyles?.(this.#styles);
+        this.#renderer.open(this.book);
+        this.#renderer.setStyles?.(this.#styles);
         await this.#show(progress);
+    }
+
+    async #findChapters() {
+        const { book } = this;
+        if (!book.splitTOCHref || !book.getTOCFragment) return;
+        await this.#chapters.init({
+            toc: book.toc ?? [],
+            ids: book.sections.map(({ id }) => id),
+            splitHref: book.splitTOCHref.bind(book),
+            getFragment: book.getTOCFragment.bind(book)
+        });
+    }
+
+    #tellChapter() {
+        const { pages } = this.where;
+        if (pages && !this.#isDestroyed) this.#tellPages(pages);
+    }
+
+    async #choosePages() {
+        if (this.book.loadSheet) return SheetView;
+        return this.isFixed
+            ? (await import('lib/foliate-js/fixed-layout.js')).FixedLayout
+            : (await import('lib/foliate-js/paginator.js')).Paginator;
     }
 
     /** How the text looks: sheets that go before those of the book, and after. */
@@ -141,6 +187,17 @@ export class BookView extends EventTarget {
             : this.next();
     }
 
+    /** Moves over a page that is larger than the screen. Not if it ends there. */
+    pan(way: Way) {
+        return this.sheets?.pan(way) ?? false;
+    }
+
+    /** What one reads next: further down the page, or the page after it. */
+    async readOn(step: -1 | 1) {
+        if (this.pan(step > 0 ? 'down' : 'up')) return;
+        await (step > 0 ? this.next() : this.previous());
+    }
+
     async goToProgress(progress: number) {
         this.#leaveTrail();
         await this.#show(progress);
@@ -182,8 +239,9 @@ export class BookView extends EventTarget {
 
     destroy() {
         this.#isDestroyed = true;
-        // It can only leave what it has shown.
-        if (this.#renderer?.getContents().length) this.#renderer.destroy();
+        // The others can only leave what they have shown.
+        if (this.sheets || this.#renderer?.getContents().length)
+            this.#renderer?.destroy();
         this.#renderer?.remove();
         this.book.destroy?.();
     }
@@ -194,6 +252,12 @@ export class BookView extends EventTarget {
     }
 
     async #show(progress: number) {
+        if (this.book.loadSheet) {
+            const last = this.book.sections.length - 1;
+            const index = Math.round(Math.min(1, progress) * last);
+            await this.#goTo({ index });
+            return;
+        }
         // The end is the last page of the text, not of the notes behind it.
         const last = this.#progress.sizes.findLastIndex(
             (size: number) => size > 0
@@ -211,7 +275,21 @@ export class BookView extends EventTarget {
         await this.#renderer?.goTo(place);
     }
 
-    #onRelocate({ index, fraction = 0, size = 1, range }: Relocation) {
+    #tellPages(pages: { first: number; last: number }) {
+        const end = this.book.sections.length - 1;
+        this.where = {
+            progress: pages.last >= end ? 1 : pages.first / end,
+            chapter: this.#chapters.getProgress(pages.first, null) ?? undefined,
+            pages
+        };
+        this.dispatchEvent(new CustomEvent('relocate', { detail: this.where }));
+    }
+
+    #onRelocate({ index, fraction = 0, size = 1, last, range }: Relocation) {
+        if (last !== undefined) {
+            this.#tellPages({ first: index, last });
+            return;
+        }
         const { sizes, sizeTotal } = this.#progress;
         const before = sizes
             .slice(0, index)

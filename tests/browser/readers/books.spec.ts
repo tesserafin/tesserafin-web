@@ -263,7 +263,7 @@ for (const [what, shelf, message] of [
     ],
     [
         'a file that is no book',
-        { file: 'sample.pdf', path: '/books/novel.epub' },
+        { file: 'zip.mjs', path: '/books/novel.epub' },
         'This book is in a format that cannot be read here.'
     ],
     [
