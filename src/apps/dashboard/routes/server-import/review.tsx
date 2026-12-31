@@ -163,7 +163,10 @@ export const Component = () => {
                                     }
                                 >
                                     {globalize.translate(
-                                        'ServerImportAppliedNotice'
+                                        session.State ===
+                                            AdoptionSessionState.Applied
+                                            ? 'ServerImportAppliedNotice'
+                                            : `ServerImportState${session.State}`
                                     )}
                                 </Alert>
                             )}

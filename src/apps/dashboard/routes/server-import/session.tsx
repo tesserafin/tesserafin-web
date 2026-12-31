@@ -49,6 +49,9 @@ export const Component = () => {
         session?.State === AdoptionSessionState.Captured ||
         session?.State === AdoptionSessionState.Planned;
 
+    // The page stays when the address goes to another import: its choices are not those of this one.
+    useEffect(() => setMapping(null), [sessionId]);
+
     useEffect(() => {
         if (ready && session && !mapping) setMapping(startingMapping(session));
     }, [mapping, ready, session]);
