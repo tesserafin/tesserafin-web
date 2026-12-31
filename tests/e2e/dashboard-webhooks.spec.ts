@@ -16,7 +16,7 @@ interface Message {
     item?: string;
 }
 
-test('webhooks: an application hears that a film starts, pauses and goes on', async ({
+test('webhooks: an application hears that a film starts, pauses, goes on and stops', async ({
     page
 }) => {
     let secret = '';
@@ -51,6 +51,10 @@ test('webhooks: an application hears that a film starts, pauses and goes on', as
     const row = page.getByRole('row').filter({ hasText: name });
 
     try {
+        // Most servers are reached at an http address of the home network, where browsers have no clipboard to write to.
+        await page.addInitScript(() =>
+            Object.defineProperty(navigator, 'clipboard', { value: undefined })
+        );
         await signIn(page);
         await openDashboardRoute(page, 'webhooks');
         await page.getByRole('button', { name: 'New webhook' }).click();
@@ -66,12 +70,18 @@ test('webhooks: an application hears that a film starts, pauses and goes on', as
         await dialog
             .getByLabel('Webhook address')
             .fill(`http://127.0.0.1:${port}/`);
+        await expect(dialog).not.toContainText('This address was not accepted');
         await dialog.getByRole('button', { name: 'Create' }).click();
 
         const key = dialog.getByLabel('Signing key');
         await expect(key).toHaveValue(/^whsec_/);
         secret = await key.inputValue();
+        await dialog.getByRole('button', { name: 'Copy the key' }).click();
         await dialog.getByRole('button', { name: 'OK', exact: true }).click();
+        await page.getByRole('button', { name: 'New webhook' }).click();
+        await dialog.getByLabel('App name').press('ControlOrMeta+V');
+        await expect(dialog.getByLabel('App name')).toHaveValue(secret);
+        await dialog.getByRole('button', { name: 'Cancel' }).click();
 
         await expect(row).toContainText('Nothing since the server started');
         await row.getByRole('button', { name: 'Send a test message' }).click();
@@ -97,12 +107,16 @@ test('webhooks: an application hears that a film starts, pauses and goes on', as
         await heard('playback.paused');
         await player.evaluate((video: HTMLVideoElement) => video.play());
         await heard('playback.resumed');
+
+        // A closed tab says nothing. The server notices that it is gone.
+        await page.goto('about:blank');
+        await heard('playback.stopped');
     } finally {
         application.close();
     }
 
     // Nobody there any more, and then no webhook either.
-    await openDashboardRoute(page, 'webhooks');
+    await page.goto('/web/#/dashboard/webhooks');
     await row.getByRole('button', { name: 'Send a test message' }).click();
     await expect(row).toContainText('No answer');
     await row.getByRole('button', { name: 'Delete' }).click();

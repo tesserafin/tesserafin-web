@@ -132,6 +132,8 @@ const WebhooksPage = () => {
                 confirmButtonText={globalize.translate('Delete')}
                 onConfirm={() =>
                     deleteWebhook.mutate(toDelete!.Id!, {
+                        onError: () =>
+                            toast(globalize.translate('ErrorDefault')),
                         onSettled: () => setToDelete(undefined)
                     })
                 }
@@ -139,7 +141,12 @@ const WebhooksPage = () => {
             />
             {isCreating && (
                 <CreateWebhookDialog
-                    isRefused={createWebhook.isError}
+                    isPending={createWebhook.isPending}
+                    refusedUrl={
+                        createWebhook.isError
+                            ? createWebhook.variables.Url
+                            : undefined
+                    }
                     onCreate={(webhook) =>
                         createWebhook.mutate(webhook, {
                             onSuccess: () => setIsCreating(false)

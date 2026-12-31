@@ -33,8 +33,12 @@ export const ShownOnceDialog = ({
 }: PropsWithChildren<ShownOnceDialogProps>) => {
     const titleId = useId();
     const onCopy = useCallback(async () => {
-        await copy(value ?? '');
-        toast(globalize.translate('Copied'));
+        try {
+            await copy(value ?? '');
+            toast(globalize.translate('Copied'));
+        } catch {
+            toast(globalize.translate('CopyFailed'));
+        }
     }, [value]);
 
     return (

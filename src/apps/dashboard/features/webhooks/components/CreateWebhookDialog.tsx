@@ -11,21 +11,25 @@ import type { CreateWebhookDto } from 'lib/tesserafin-sdk';
 import Button from 'ui/components/Button/Button';
 
 interface CreateWebhookDialogProps {
-    /** The server refused the address. */
-    isRefused: boolean;
+    /** The server has not answered yet. */
+    isPending: boolean;
+    /** The address that the server refused. */
+    refusedUrl?: string;
     onClose: () => void;
     onCreate: (webhook: CreateWebhookDto) => void;
 }
 
 /** Asks for the name and the address of an application. */
 export const CreateWebhookDialog = ({
-    isRefused,
+    isPending,
+    refusedUrl,
     onClose,
     onCreate
 }: CreateWebhookDialogProps) => {
     const titleId = useId();
     const [name, setName] = useState('');
     const [url, setUrl] = useState('');
+    const isRefused = !!refusedUrl && url.trim() === refusedUrl;
     const onSubmit = (event: FormEvent) => {
         event.preventDefault();
         onCreate({ Name: name.trim(), Url: url.trim() });
@@ -76,7 +80,7 @@ export const CreateWebhookDialog = ({
                     </Button>
                     <Button
                         type='submit'
-                        disabled={!name.trim() || !url.trim()}
+                        disabled={isPending || !name.trim() || !url.trim()}
                     >
                         {globalize.translate('Create')}
                     </Button>
