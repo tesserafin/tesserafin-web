@@ -163,7 +163,8 @@ function DialogHashHandler(dlg, hash, resolve) {
         }
     }
 
-    dlg.addEventListener('_close', onDialogClosed);
+    // Once: a dialog that stays in the page may open again, with a handler of its own.
+    dlg.addEventListener('_close', onDialogClosed, { once: true });
 
     nameAfterTitle(dlg, hash);
     dlg.classList.remove('hide');
