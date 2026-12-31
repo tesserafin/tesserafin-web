@@ -98,7 +98,8 @@ class FB2Converter {
     }
     anchor(node) {
         const el = this.convert(node, { 'a': ['a', STYLE] })
-        el.setAttribute('href', node.getAttributeNS(NS.XLINK, 'href'))
+        const href = node.getAttributeNS(NS.XLINK, 'href')
+        if (href) el.setAttribute('href', href)
         if (node.getAttribute('type') === 'note')
             el.setAttributeNS(NS.EPUB, 'epub:type', 'noteref')
         return el

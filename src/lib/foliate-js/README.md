@@ -11,7 +11,10 @@ the changes below again where they are still needed, change the commit here, and
 Changed here, each in one line or two:
 
 - `mobi.js`: the files inside a book keep their type, and a book without optional headers opens;
-- `fb2.js`: an encoding that the browser does not know no longer stops the book;
+- `fb2.js`: an encoding that the browser does not know no longer stops the book, and a link to nowhere is
+  not a link;
+- `epub.js`: the series of an EPUB 3 is kept, and so are several prefixes on one line;
+- `paginator.js`: a chapter that does not load is passed over, and the page that is shown stays;
 - `fixed-layout.js`: the size of the pages is found when the book writes it for all of them, or leaves the
   one of a page empty.
 

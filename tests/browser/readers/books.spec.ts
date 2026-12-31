@@ -116,6 +116,29 @@ test('the keys turn the pages, and the last page is the end', async ({
     await expect(line(page)).toHaveValue('0');
 });
 
+test('a chapter that is missing is passed over, in both directions', async ({
+    page,
+    serve
+}) => {
+    await serveBook(page, serve, { file: 'gaps.epub' });
+    await read(page);
+    // The first one is missing too.
+    await expect
+        .poll(() => visibleText(page))
+        .toContain('Here begins chapter 2 of the novel.');
+    const turnTo = async (key: string, title: string) => {
+        await expect(async () => {
+            await page.keyboard.press(key);
+            await expect(chapter(page)).toHaveText(title, { timeout: 200 });
+        }).toPass();
+    };
+    await turnTo('PageDown', '4. A Slow Bell');
+    await expect
+        .poll(() => visibleText(page))
+        .toContain('Here begins chapter 4 of the novel.');
+    await turnTo('PageUp', '2. New Charts');
+});
+
 test('a message above the reader has its own keys', async ({ page, serve }) => {
     await serveBook(page, serve, { file: 'novel.epub' });
     await read(page);

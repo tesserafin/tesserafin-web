@@ -8,6 +8,7 @@
  * picture.epub -- a book of drawn pages, two of which are seen at once
  * hostile.epub -- a book that tries whatever a page can do to the application around it
  * locked.epub  -- a book as a shop locks it
+ * gaps.epub    -- the novel without its first and its third chapter, which it still names
  *
  * The Kindle ones are made of novel.epub with calibre 8, and kept:
  *
@@ -96,7 +97,7 @@ const contents = (list) =>
         `<body><nav epub:type="toc"><h1>Contents</h1>${list}</nav></body>`
     );
 
-/** `files`: name, type and content of each, and whether it is a page one reads on to. */
+/** `files`: name, type and content of each, whether it is a page one reads on to, and whether it is lost. */
 function epub({ id, title, layout, files, others = {} }) {
     const items = files
         .map(
@@ -140,7 +141,9 @@ ${spine}
             ...others,
             'OEBPS/book.opf': opf,
             ...Object.fromEntries(
-                files.map(({ name, content }) => [`OEBPS/${name}`, content])
+                files
+                    .filter(({ isLost }) => !isLost)
+                    .map(({ name, content }) => [`OEBPS/${name}`, content])
             )
         }).map(([name, content]) => ({ name, data: Buffer.from(content) }))
     );
@@ -309,6 +312,15 @@ const locked = {
     }
 };
 
+const gaps = {
+    ...novel,
+    id: 'gaps',
+    files: novel.files.map((file) => ({
+        ...file,
+        isLost: /^chapter[13]/.test(file.name)
+    }))
+};
+
 /* ---------------------------------------------------------- FictionBook -- */
 
 const fictionBook = `<?xml version="1.0" encoding="UTF-8"?>
@@ -352,6 +364,7 @@ for (const [name, content] of Object.entries({
     ]),
     'picture.epub': epub(picture),
     'hostile.epub': epub(hostile),
-    'locked.epub': epub(locked)
+    'locked.epub': epub(locked),
+    'gaps.epub': epub(gaps)
 }))
     writeFileSync(join(HERE, name), content);

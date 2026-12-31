@@ -155,7 +155,7 @@ const getPrefixes = doc => {
     const value = doc.documentElement.getAttributeNS(NS.EPUB, 'prefix')
         || doc.documentElement.getAttribute('prefix')
     if (value) for (const [, prefix, url] of value
-        .matchAll(/(.+): +(.+)[ \t\r\n]*/g)) map.set(prefix, url)
+        .matchAll(/([^\s:]+):\s+(\S+)/g)) map.set(prefix, url)
     return map
 }
 
@@ -276,10 +276,10 @@ const getMetadata = opf => {
         belongsTo: {
             collection: belongsTo.collection?.map(makeCollection),
             series: belongsTo.series?.map(makeCollection)
-            ?? legacyMeta?.['calibre:series'] ? {
-                name: legacyMeta?.['calibre:series'],
-                position: parseFloat(legacyMeta?.['calibre:series_index']),
-            } : null,
+                ?? (legacyMeta?.['calibre:series'] ? {
+                    name: legacyMeta?.['calibre:series'],
+                    position: parseFloat(legacyMeta?.['calibre:series_index']),
+                } : null),
         },
         altIdentifier: dc.identifier?.map(makeAltIdentifier),
         source: dc.source?.map(makeAltIdentifier), // NOTE: not in webpub schema

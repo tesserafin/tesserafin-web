@@ -970,6 +970,8 @@ export class Paginator extends HTMLElement {
     }
     async #display(promise) {
         const { index, src, anchor, onLoad, select } = await promise
+        // Without it, the page that is shown stays.
+        if (index !== this.#index && !src) return false
         this.#index = index
         const hasFocus = this.#view?.document?.hasFocus()
         if (src) {
@@ -997,12 +999,13 @@ export class Paginator extends HTMLElement {
         await this.scrollToAnchor((typeof anchor === 'function'
             ? anchor(this.#view.document) : anchor) ?? 0, select)
         if (hasFocus) this.focusView()
+        return true
     }
     #canGoToIndex(index) {
         return index >= 0 && index <= this.sections.length - 1
     }
     async #goTo({ index, anchor, select}) {
-        if (index === this.#index) await this.#display({ index, anchor, select })
+        if (index === this.#index) return this.#display({ index, anchor, select })
         else {
             const oldIndex = this.#index
             const onLoad = detail => {
@@ -1010,19 +1013,31 @@ export class Paginator extends HTMLElement {
                 this.setStyles(this.#styles)
                 this.dispatchEvent(new CustomEvent('load', { detail }))
             }
-            await this.#display(Promise.resolve(this.sections[index].load())
+            return this.#display(Promise.resolve(this.sections[index].load())
                 .then(src => ({ index, src, anchor, onLoad, select }))
                 .catch(e => {
                     console.warn(e)
                     console.warn(new Error(`Failed to load section ${index}`))
-                    return {}
+                    return { index }
                 }))
         }
+    }
+    // Goes to the next section that loads.
+    async #goOn(dir, anchor, from = this.#index) {
+        let index = this.#adjacentIndex(dir, from)
+        while (index != null && !await this.#goTo({ index, anchor }))
+            index = this.#adjacentIndex(dir, index)
+        return index != null
     }
     async goTo(target) {
         if (this.#locked) return
         const resolved = await target
-        if (this.#canGoToIndex(resolved.index)) return this.#goTo(resolved)
+        if (!this.#canGoToIndex(resolved.index)) return
+        if (await this.#goTo(resolved) || this.#view) return
+        // A book has to open somewhere.
+        if (!await this.#goOn(1, () => 0, resolved.index)
+            && !await this.#goOn(-1, () => 0, resolved.index))
+            throw new Error('No section loads')
     }
     #scrollPrev(distance) {
         if (!this.#view) return true
@@ -1053,21 +1068,21 @@ export class Paginator extends HTMLElement {
     get atEnd() {
         return this.#adjacentIndex(1) == null && this.page >= this.pages - 2
     }
-    #adjacentIndex(dir) {
-        for (let index = this.#index + dir; this.#canGoToIndex(index); index += dir)
+    #adjacentIndex(dir, from = this.#index) {
+        for (let index = from + dir; this.#canGoToIndex(index); index += dir)
             if (this.sections[index]?.linear !== 'no') return index
     }
     async #turnPage(dir, distance) {
         if (this.#locked) return
         this.#locked = true
-        const prev = dir === -1
-        const shouldGo = await (prev ? this.#scrollPrev(distance) : this.#scrollNext(distance))
-        if (shouldGo) await this.#goTo({
-            index: this.#adjacentIndex(dir),
-            anchor: prev ? () => 1 : () => 0,
-        })
-        if (shouldGo || !this.hasAttribute('animated')) await wait(100)
-        this.#locked = false
+        try {
+            const prev = dir === -1
+            const shouldGo = await (prev ? this.#scrollPrev(distance) : this.#scrollNext(distance))
+            if (shouldGo) await this.#goOn(dir, prev ? () => 1 : () => 0)
+            if (shouldGo || !this.hasAttribute('animated')) await wait(100)
+        } finally {
+            this.#locked = false
+        }
     }
     prev(distance) {
         return this.#turnPage(-1, distance)
