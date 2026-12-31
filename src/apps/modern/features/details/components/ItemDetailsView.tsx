@@ -118,7 +118,7 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
     const nextUp = useNextUp(item, user);
     const seriesSchedule = useSeriesSchedule(item);
     const similar = useSimilarItems(item);
-    const saga = useSaga(item).data;
+    const { data: saga, isLoading: isSagaLoading } = useSaga(item);
     const collections = useItemCollections(item, user);
     const specials = useSpecialFeatures(item, user);
     const additionalParts = useAdditionalParts(item, user);
@@ -504,9 +504,13 @@ const ItemDetailsView: FC<ItemDetailsViewProps> = ({ item, user, params }) => {
                     name='collectionsCollapsible'
                     heading={globalize.translate('Collections')}
                     // The saga is already there, film by film.
-                    items={(collections.data ?? []).filter(
-                        (collection) => collection.Name !== saga?.Name
-                    )}
+                    items={
+                        isSagaLoading
+                            ? []
+                            : (collections.data ?? []).filter(
+                                  (collection) => collection.Name !== saga?.Name
+                              )
+                    }
                 />
                 <ItemsSection
                     name='similarCollapsible'
