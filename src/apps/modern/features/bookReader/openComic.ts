@@ -5,7 +5,6 @@ export interface Archive {
     names: string[];
     loadText: (name: string) => Promise<string> | null;
     loadBlob: (name: string, type?: string) => Promise<Blob> | null;
-    close?: () => void;
 }
 
 /** Whether a page can be shown, the browser says: some know TIFF or JPEG XL. */
@@ -41,14 +40,17 @@ export const pagesOf = (names: string[]) =>
 const folderOf = (name: string) => name.slice(0, name.lastIndexOf('/') + 1);
 
 /** What `ComicInfo.xml` says of the pages: the format of the programs that sort comics. */
-function readInfo(text: string) {
+function readInfo(text: string, pages: number) {
     const info = new DOMParser().parseFromString(text, 'application/xml');
     const chapters = [...info.querySelectorAll('Pages > Page[Bookmark]')]
         .map((page) => ({
             label: page.getAttribute('Bookmark') ?? '',
             href: page.getAttribute('Image') ?? ''
         }))
-        .filter(({ label, href }) => label && /^\d+$/.test(href));
+        .filter(
+            ({ label, href }) =>
+                label && /^\d+$/.test(href) && Number(href) < pages
+        );
     return {
         chapters,
         isRightToLeft:
@@ -105,13 +107,17 @@ export async function openComic(archive: Archive): Promise<Book | undefined> {
     const pages = pagesOf(archive.names);
     if (!pages.length) return;
 
-    const infoName = archive.names.find((name) =>
+    const infos = archive.names.filter((name) =>
         /(^|\/)ComicInfo\.xml$/i.test(name)
     );
+    // Several, in their folders, each tell of a part.
+    const infoName =
+        infos.find((name) => !folderOf(name)) ??
+        (infos.length === 1 ? infos[0] : undefined);
     let info: ReturnType<typeof readInfo> | undefined;
     try {
         const text = infoName && (await archive.loadText(infoName));
-        if (text) info = readInfo(text);
+        if (text) info = readInfo(text, pages.length);
     } catch (error) {
         // The pages can be read without it.
         console.warn('[bookPlayer] what the comic says of itself', error);
@@ -130,7 +136,6 @@ export async function openComic(archive: Archive): Promise<Book | undefined> {
             const file = await archive.loadBlob(name, typeOf(name));
             if (!file) throw new Error('the page is not in the archive');
             return loadPicture(file);
-        },
-        destroy: archive.close
+        }
     };
 }

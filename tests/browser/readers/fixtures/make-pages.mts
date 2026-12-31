@@ -2,7 +2,7 @@
 /**
  * Writes the comics and the PDF the reader is tested with, the same byte for byte each time.
  *
- *     node tests/browser/readers/fixtures/make-pages.mjs
+ *     node tests/browser/readers/fixtures/make-pages.mts
  *
  * comic.cbz -- twelve pages in two chapters. The sixth is a picture over two pages, the ninth is damaged,
  *              and macOS left a file. The red of a page is ten times its number.
@@ -30,9 +30,14 @@ const JPEG_2000 =
 
 /* ---------------------------------------------------------------- comics -- */
 
+interface Entry {
+    name: string;
+    data: Buffer;
+}
+
 /** A picture of one colour. */
-function png(width, height, color) {
-    const chunk = (type, data) => {
+function png(width: number, height: number, color: number[]) {
+    const chunk = (type: string, data: Buffer) => {
         const body = Buffer.concat([Buffer.from(type), data]);
         const size = Buffer.alloc(4);
         size.writeUInt32BE(data.length);
@@ -57,10 +62,10 @@ function png(width, height, color) {
     ]);
 }
 
-const pageOf = (number, width = 20, height = 30) =>
+const pageOf = (number: number, width = 20, height = 30) =>
     png(width, height, [number * 10, 80, 120]);
 
-const comicInfo = (rest) =>
+const comicInfo = (rest: string) =>
     Buffer.from(
         `<?xml version="1.0"?>\n<ComicInfo><Title>Gulls</Title>${rest}</ComicInfo>\n`
     );
@@ -96,10 +101,10 @@ const strip = [1, 2, 3].map((number) => ({
     data: pageOf(number, 20, 200)
 }));
 
-function buildTar(entries) {
+function buildTar(entries: Entry[]) {
     const blocks = entries.flatMap(({ name, data }) => {
         const header = Buffer.alloc(512);
-        const octal = (value, length) =>
+        const octal = (value: number, length: number) =>
             `${value.toString(8).padStart(length - 1, '0')}\0`;
         header.write(name, 0);
         header.write(octal(0o644, 8), 100);
@@ -118,8 +123,8 @@ function buildTar(entries) {
 }
 
 /** RAR 4, with what it holds as it is. */
-function buildRar(entries) {
-    const block = (type, flags, rest) => {
+function buildRar(entries: Entry[]) {
+    const block = (type: number, flags: number, rest: Buffer) => {
         const header = Buffer.alloc(7 + rest.length);
         header.writeUInt8(type, 2);
         header.writeUInt16LE(flags, 3);
@@ -156,20 +161,23 @@ const PAGES = 12;
 const PORTRAIT = [612, 792];
 
 function buildPdf() {
-    const objects = [];
+    const objects: Buffer[] = [];
     /** Returns the number of the object, which is what the others call it. */
-    const add = (body) => objects.push(Buffer.from(body, 'latin1'));
-    const addStream = (entries, data) =>
+    const add = (body: string | Buffer) =>
+        objects.push(
+            typeof body === 'string' ? Buffer.from(body, 'latin1') : body
+        );
+    const addStream = (entries: string, data: string | Buffer) =>
         add(
             Buffer.concat([
                 Buffer.from(
                     `<< ${entries} /Length ${data.length} >>\nstream\n`
                 ),
-                Buffer.from(data),
+                typeof data === 'string' ? Buffer.from(data) : data,
                 Buffer.from('\nendstream')
             ])
         );
-    const write = (number, body) => {
+    const write = (number: number, body: string) => {
         objects[number - 1] = Buffer.from(body, 'latin1');
     };
 
@@ -217,8 +225,8 @@ function buildPdf() {
     }
 
     const outline = add('');
-    const [ebb, low, flow] = [add(''), add(''), add('')];
-    write(outline, `<< /First ${ebb} 0 R /Last ${flow} 0 R /Count 3 >>`);
+    const [ebb, low, flow, harbour] = [add(''), add(''), add(''), add('')];
+    write(outline, `<< /First ${ebb} 0 R /Last ${harbour} 0 R /Count 4 >>`);
     write(
         ebb,
         `<< /Title (1. Ebb) /Parent ${outline} 0 R /Next ${flow} 0 R /First ${low} 0 R /Last ${low} 0 R /Count 1 /Dest [${pages[1]} 0 R /Fit] >>`
@@ -226,7 +234,11 @@ function buildPdf() {
     write(low, `<< /Title (Low water) /Parent ${ebb} 0 R /Dest /low >>`);
     write(
         flow,
-        `<< /Title (2. Flow) /Parent ${outline} 0 R /Prev ${ebb} 0 R /Dest [${pages[6]} 0 R /Fit] >>`
+        `<< /Title (2. Flow) /Parent ${outline} 0 R /Prev ${ebb} 0 R /Next ${harbour} 0 R /Dest [${pages[6]} 0 R /Fit] >>`
+    );
+    write(
+        harbour,
+        `<< /Title (The harbour) /Parent ${outline} 0 R /Prev ${flow} 0 R /A << /S /URI /URI (https://outside.example/harbour) >> >>`
     );
     write(
         tree,

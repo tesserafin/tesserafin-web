@@ -1,6 +1,6 @@
 /**
  * Books made of pictures, in the production build: comics in every archive they come in, and PDF files.
- * Where they come from: `fixtures/make-pages.mjs`.
+ * Where they come from: `fixtures/make-pages.mts`.
  */
 import type { Page } from '@playwright/test';
 
@@ -215,6 +215,26 @@ test('a PDF has its words, its links, its contents and every picture', async ({
         .toEqual(['Page 2 of 12', 'Page 3 of 12']);
     await command(page, 'Back to where you were').click();
     await expect.poll(() => shownPages(page)).toEqual(['Page 1 of 12']);
+
+    // One that leads out of the book, and leaves it open.
+    const outside = page.evaluate(
+        () =>
+            new Promise((resolve) => {
+                window.open = (...asked) => {
+                    resolve(asked);
+                    return null;
+                };
+            })
+    );
+    await command(page, 'Table of Contents').click();
+    await reader(page).getByRole('button', { name: 'The harbour' }).click();
+    expect(await outside).toEqual([
+        'https://outside.example/harbour',
+        '_blank',
+        'noopener,noreferrer'
+    ]);
+    await expect.poll(() => shownPages(page)).toEqual(['Page 1 of 12']);
+
     await page.getByRole('link', { name: 'Link on the page' }).click();
     await expect(page.getByText('Tide tables, page 7')).toBeAttached();
     await expect(chapter(page)).toHaveText('2. Flow');

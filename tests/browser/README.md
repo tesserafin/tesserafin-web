@@ -29,7 +29,7 @@ npm run test:oneamp-browser       # by itself: it measures sound as it plays
   that need a server.
 - **Readers.** `readers/books.spec.ts` opens a book of each format in the application and
   `readers/pages.spec.ts` comics and PDF files, also in Firefox and WebKit. `make-books.mjs` and
-  `make-pages.mjs` in `readers/fixtures` write them, and say how the few that other programs made came to
+  `make-pages.mts` in `readers/fixtures` write them, and say how the few that other programs made came to
   be. `npm run test:epub-xmldom-fallback` covers a library no longer in the application, as long as the
   repository asks for that check.
   `node tests/browser/readers/fixtures/make-fixtures.mjs` writes the documents again, byte for byte.

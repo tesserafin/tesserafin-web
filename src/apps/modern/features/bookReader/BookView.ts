@@ -223,7 +223,13 @@ export class BookView extends EventTarget {
         }
     }
 
+    /** Goes to a place in the book. What is outside opens beside it, if it is of the web. */
     async goToAddress(href: string) {
+        if (this.book.isExternal?.(href)) {
+            if (/^https?:/i.test(href))
+                window.open(href, '_blank', 'noopener,noreferrer');
+            return;
+        }
         const place = await this.book.resolveHref(href);
         if (!place || place.index < 0) return;
         this.#leaveTrail();
@@ -330,12 +336,8 @@ export class BookView extends EventTarget {
         const written = link.getAttribute('href') ?? '';
         const href =
             this.book.sections[index]?.resolveHref?.(written) ?? written;
-        if (!this.book.isExternal?.(href)) {
-            this.goToAddress(href).catch((error: unknown) => {
-                console.error('[bookPlayer] a link leads nowhere', error);
-            });
-        } else if (/^https?:/i.test(href)) {
-            window.open(href, '_blank', 'noopener,noreferrer');
-        }
+        this.goToAddress(href).catch((error: unknown) => {
+            console.error('[bookPlayer] a link leads nowhere', error);
+        });
     }
 }

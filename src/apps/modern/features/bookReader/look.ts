@@ -96,7 +96,8 @@ const readDirections = (): Record<string, Direction> => {
 
 /** Which way the books of a series are read, if somebody said it here. */
 export const readDirection = (series: string): Direction | undefined =>
-    readDirections()[series];
+    // Of what was said, not of what every object has: a series can be called "constructor".
+    new Map(Object.entries(readDirections())).get(series);
 
 export const keepDirection = (series: string, direction: Direction) => {
     appSettings.set(

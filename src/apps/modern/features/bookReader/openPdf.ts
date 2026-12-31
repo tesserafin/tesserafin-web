@@ -20,15 +20,17 @@ type Destination = string | unknown[] | null;
 interface Entry {
     title: string;
     dest: Destination;
+    /** An address outside. PDF.js gives one only to the web, to mail and to a telephone. */
+    url: string | null;
     items: Entry[];
 }
 
 const addressOf = (dest: Destination) =>
     dest ? `#${encodeURIComponent(JSON.stringify(dest))}` : undefined;
 
-const chapterOf = ({ title, dest, items }: Entry): Chapter => ({
+const chapterOf = ({ title, dest, url, items }: Entry): Chapter => ({
     label: title,
-    href: addressOf(dest),
+    href: addressOf(dest) ?? url ?? undefined,
     subitems: items.length ? items.map(chapterOf) : null
 });
 
