@@ -43,4 +43,4 @@ Tesserafin Web is a fork of [Jellyfin Web](https://github.com/jellyfin/jellyfin-
    npm run build:development
    ```
 
-Review the [Contributing Guide](./CONTRIBUTING.md) for more information on our process and tech stack.
+[CONTRIBUTING.md](./CONTRIBUTING.md) says what a pull request needs, and where the code is.

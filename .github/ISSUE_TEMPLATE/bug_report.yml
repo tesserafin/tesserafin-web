@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the browser does not work as it should, or a file does not play
+type: Bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Leave out passwords, tokens, personal paths and addresses.
+
+        - A suspected vulnerability belongs in the repository's Security tab → Report a vulnerability, not here.
+        - A problem in the server, its container or its installation belongs in [tesserafin](https://github.com/tesserafin/tesserafin/issues).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: A picture or a short video often says it best.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a film.
+        2. Select "Play".
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Server version
+      description: The first page of the dashboard shows it. The browser client comes with the server.
+      placeholder: 0.4.0
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 146 on Windows 11, Safari on an iPhone 15…
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: The file
+      description: For a file that does not play or plays badly, what `ffprobe` says of it, without its path.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The messages of the browser console. For playback, also the whole FFmpeg log from Dashboard → Logs.
+      render: text

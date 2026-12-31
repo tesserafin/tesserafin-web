@@ -9,24 +9,6 @@
     ],
     "entries": [
         {
-            "file": ".github/ISSUE_TEMPLATE/1-bug-report.yml",
-            "host": "jellyfin.org",
-            "class": "attribution",
-            "why": "Links the Jellyfin Code of Conduct in the bug-report checklist. Inherited prose shown to a human filing an issue; nothing fetches it. Rewriting the issue templates in Tesserafin's own voice is presentation work and belongs to B2/E1, not B1."
-        },
-        {
-            "file": ".github/ISSUE_TEMPLATE/2-playback-issue.yml",
-            "host": "jellyfin.org",
-            "class": "attribution",
-            "why": "Same Code of Conduct link in the playback-issue checklist. See above."
-        },
-        {
-            "file": ".github/pull_request_template.md",
-            "host": "jellyfin.org",
-            "class": "attribution",
-            "why": "Points contributors at the upstream contributing guide. Prose in a template, read by humans on github.com; no automation resolves it."
-        },
-        {
             "file": "src/apps/dashboard/constants/helpLinks.ts",
             "host": "jellyfin.org",
             "class": "inert-link",

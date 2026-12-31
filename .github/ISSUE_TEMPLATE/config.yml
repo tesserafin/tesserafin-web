@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Feature Request
-    url: https://github.com/tesserafin/tesserafin-web/issues/new/choose
-    about: Open a feature request issue to propose an enhancement.
-  - name: Help Or Question
-    url: https://github.com/tesserafin/tesserafin-web/issues
-    about: Search existing issues for help before opening a new one.
+  - name: Help or a question
+    url: https://github.com/tesserafin/tesserafin/blob/master/docs/support.md
+    about: Where a problem goes, what helps most in a report, and what the project promises in return.

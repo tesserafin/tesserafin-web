@@ -1,151 +1,65 @@
 # Contributing to Tesserafin Web
 
-> **Tesserafin Web** is a fork of [Jellyfin Web](https://github.com/jellyfin/jellyfin-web).
-> The guidelines below are inherited from the upstream project and still apply where relevant;
-> upstream references are kept as attribution and because the shared tooling still applies.
+This guide is for the browser client. The server has
+[its own](https://github.com/tesserafin/tesserafin/blob/master/CONTRIBUTING.md).
+The [code of conduct](https://github.com/tesserafin/tesserafin/blob/master/CODE_OF_CONDUCT.md) gives the address to
+write to when something goes wrong.
 
-## Language
+## Before you write code
 
-All GitHub collaboration on Tesserafin — issue titles and bodies, pull-request titles and
-bodies, comments, commit messages, and branch names — **MUST** be written in English. New code
-comments and new documentation **MUST** also be in English.
+- **A bug:** [open an issue](https://github.com/tesserafin/tesserafin-web/issues) with the version, the browser and the
+  steps, or send the correction straight away. For a vulnerability, follow [SECURITY.md](SECURITY.md) instead, and tell
+  nobody else.
+- **Something new:** open an issue first and wait for an answer. The
+  [roadmap](https://github.com/tesserafin/tesserafin/issues/129) says what comes next. A new setting needs a reason: what
+  is good for everybody is simply on.
+- **A translation:** not now. The interface still changes every week, so new texts are in English only, in
+  `src/strings/en-us.json`.
 
-Thanks for taking the time to contribute! :purple_heart:
-Jellyfin is an entirely volunteer-driven project, so without contributors like you it could not exist!
+[README.md](README.md) says how to install and start the client. It needs a server, or the browser tests, which bring
+their own answers.
 
-Below are some general guidelines and information about this project.
-If you have any questions, please open an issue or discussion on the [Tesserafin project](https://github.com/tesserafin) to discuss them.
+## A pull request
 
-## Contributor Guidelines
+1. **One subject.** A correction and a clean-up are two pull requests.
+2. **The checks pass before anybody reviews it.** `npm run validate` on your machine first, and the browser tests of
+   what you touched ([how](tests/browser/README.md)).
+3. **A test that fails without your change**, for a correction as for something new. If you could not write one, or
+   could not try something, say so in the description: "not tried in Safari" is useful.
+4. **A picture before and after**, when something looks different, on a wide screen and on a phone.
+5. **English** for the code, the documentation and the discussion.
 
-### New Code
+`main` moves by fast-forward only, so rebase your branch instead of merging `main` into it.
 
-* New files **MUST** be written in TypeScript.
-* New Tesserafin-owned API interactions **MUST** use the Tesserafin SDK (`src/lib/tesserafin-sdk`), generated from the Tesserafin server OpenAPI contract. The active connection provides the SDK instance for HTTP requests and WebSocket subscriptions.
-* New app pages **MUST** be written using React components using `src/components/Page.tsx` as the base component.
-* **SHOULD** be covered by unit tests when possible (legacy component/view code is deemed untestable).
-* **SHOULD** avoid whitespace only changes in unchanged sections of code.
-* **SHOULD NOT** overuse dynamic imports. We use dynamic imports at the page level; otherwise we should let our build tooling deal with code-splitting for the best bundle sizes.
-* **SHOULD NOT** reference browser globals. Globals exist for plugins/legacy compatibility. Use direct imports for any dependencies instead.
-* You **MAY** add your GitHub username to the list of contributors in [CONTRIBUTORS.md](./CONTRIBUTORS.md).
+## Tools that write code
 
-### Localization
+You may use them, for the code and for the text. Say so in the pull request, under *Code assistance*. The three rules are
+the same as for everybody: one subject, the checks pass first, and **you answer for every line**. If you cannot explain
+a change, do not send it.
 
-* The English texts are in `src/strings/en-us.json`, and each translation is in a file beside it.
-* The interface offers a language once it has 95 % of the English texts, and not before: a test fails otherwise. To offer one, complete its file, then add it to `src/lib/globalize/locales.ts`.
-* A change of an English text in a pull request **MUST** come with its translation in every offered language.
+## The code
 
-### Git Blame
-
-This repository maintains a [`.git-blame-ignore-revs`](./.git-blame-ignore-revs) file listing large mechanical commits (e.g. codebase-wide reformatting) that should be skipped by `git blame` so it keeps pointing to the commit that meaningfully changed a line.
-
-To use it locally, run:
-
-```sh
-git config blame.ignoreRevsFile .git-blame-ignore-revs
-```
-
-GitHub also picks up this file automatically when browsing blame views on the web.
-
-### Pull Requests
-
-* **SHOULD** use [Conventional Commits](https://www.conventionalcommits.org/) for PR titles and commit messages, matching the style used across Tesserafin (e.g. `refactor(brand): ...`).
-  * **SHOULD NOT** rebase once reviews are in progress.
-* **MUST** test that the change works as expected before marking a PR as ready for review.
-* **MUST** fully complete the PR template. Failing to do so will result in the PR being closed as invalid without review.
-* **SHOULD** represent a singular focus (i.e. a PR to fix a bug should not include unrelated refactoring).
-* **SHOULD NOT** update from `master` needlessly once opened (only update if conflicts exist).
-
-#### Targeting a Release Branch
-
-You may be asked to update your Pull Request to target a release branch as part of our patch / bug-fix release process. Follow these steps to properly update your PR.
-
-1. `git rebase --onto release-X.Y.Z master` (Fetch the release branch if it does not exist in your local copy and replace `release-X.Y.Z` with the latest release branch.)
-2. Force push your branch.
-3. Update the target branch on Github by clicking "Edit" -> Change base branch to point to the release branch.
-
-## Application Architecture
-
-### Tech Stack
-
-* [Bulletproof React based structure](https://forum.jellyfin.org/t-proposed-update-to-the-structure-of-jellyfin-web) ([official reference](https://github.com/alan2207/bulletproof-react/blob/master/README.md)) &mdash; General file structure
-* [TypeScript](https://www.typescriptlang.org/docs/handbook/intro.html) &mdash; Programming language
-* [Jellyfin TypeScript SDK](https://typescript-sdk.jellyfin.org/) &mdash; Jellyfin API library
-* [React](https://react.dev/reference/react) &mdash; User Interface library
-* [React Router](https://reactrouter.com/) &mdash; Routing library
-* [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview) &mdash; State management library for server data
-* [MUI](https://mui.com/material-ui/getting-started/) components (in Dashboard and Modern layouts) &mdash; UI component library
-* [Webpack](https://webpack.js.org/concepts/) &mdash; Bundler / build tooling
-* [Vitest](https://vitest.dev/api/) &mdash; Test library
-
-#### Legacy Stack
-
-| Library | Replacement |
+| Where | What |
 | --- | --- |
-| [Emby WebComponents](./src/elements) | MUI components (Dashboard + Modern apps ONLY; Untested on TVs) |
-| [App Router](./src/components/router/appRouter.js) | React Router |
-| [View Manager](./src/components/viewManager) | React Router |
-| [Jellyfin ApiClient](https://github.com/jellyfin-archive/jellyfin-apiclient-javascript) | Jellyfin TypeScript SDK |
-| [jQuery](https://api.jquery.com/) | None (use plain JavaScript/TypeScript) |
+| `src/apps/modern` | The interface, on a computer, a phone and a television |
+| `src/apps/dashboard` | The pages of the administrator |
+| `src/apps/wizard` | The first start |
+| `src/apps/legacy` | What is left of the previous interface. **Nothing new goes there** |
+| `src/ui` | The components, the icons and the tokens of the design |
+| `src/lib/tesserafin-sdk` | The client of the API, generated from the contract of the server. Never edit `generated/` |
+| `src/plugins` | The players |
+| `tests/browser` | A real browser, without a server |
+| `tests/e2e` | A real browser and a real server |
 
-#### Supported Browsers
+- **TypeScript and React** for every new file. The components come from `src/ui` first, then from
+  [MUI](https://mui.com/material-ui/getting-started/); what the server says is kept by
+  [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview).
+- **Colours, sizes and spaces are tokens** (`src/ui/tokens`), so that a theme can change them.
+- **A mouse, a keyboard, a remote and a screen reader** must all reach what you add.
+- **No request to anybody but the server.** The content security policy of the page forbids it.
+- The browsers that must work are under `browserslist` in [package.json](package.json).
 
-This codebase supports a wide variety of platforms including TVs that are stuck on ancient versions of browser engines.
-As a result, we can only use JavaScript and CSS features that are either directly supported by these browser versions or can be otherwise compiled or polyfilled for compatibility.
-The official list of supported browser versions can be found in the `browserlist` section of the [package.json file](./package.json).
+## Licence
 
-## Application Components
-
-* Main App `src/apps/modern`
-  * The user interface, for desktop, mobile and TV layouts, built with MUI components
-  * Still loads some pages and features from `src/apps/legacy`
-* `src/apps/legacy`
-  * What is left of the previous user interface: the player, the playback queue, lists, server selection and part of the settings
-  * No new code goes there
-* Dashboard App `src/apps/dashboard`
-  * Admin dashboard and metadata editor pages
-  * Almost completely rewritten using MUI components
-  * No TV support (dashboard pages are not available)
-* Wizard App `src/apps/wizard`
-  * First time setup wizard
-* Plugins `src/plugins`
-  * This is a terrible name as it has nothing to do with server plugins
-  * Modular functionality that is loaded dynamically at runtime
-  * ALL media player implementations are plugins
-  * Allows native wrapper overrides
-
-## Directory Structure
-
-> [!NOTE]
-> We are in the process of refactoring to a [new structure](https://forum.jellyfin.org/t-proposed-update-to-the-structure-of-jellyfin-web) based on [Bulletproof React](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) architecture guidelines.
-> Most new code should be organized under the appropriate app directory unless it is common/shared.
-
-```
-.
-└── src
-    ├── apps
-    │   ├── dashboard           # Admin dashboard app
-    │   ├── legacy              # Legacy app
-    │   ├── modern              # New modern (React based) app
-    │   └── wizard              # Startup wizard app
-    ├── assets                  # Static assets
-    ├── components              # Higher order visual components and React components
-    ├── constants               # Common constant values
-    ├── elements                # Basic webcomponents and React equivalents 🧹
-    ├── hooks                   # Custom React hooks
-    ├── lib                     # Reusable libraries
-    │   ├── globalize           # Custom localization library
-    │   ├── jellyfin-apiclient  # Supporting code for the deprecated apiclient package
-    │   └── scroller            # Content scrolling library
-    ├── plugins                 # Client plugins (features dynamically loaded at runtime)
-    ├── scripts                 # Random assortment of visual components and utilities 🐉 ❌
-    ├── strings                 # Translation files (en-us.json is the source)
-    ├── styles                  # Common app Sass stylesheets
-    ├── themes                  # Sass and MUI themes
-    ├── types                   # Common TypeScript interfaces/types
-    └── utils                   # Utility functions
-```
-
-* ❌ &mdash; Deprecated, do **not** create new files here
-* 🧹 &mdash; Needs cleanup
-* 🐉 &mdash; Serious mess (Here be dragons)
+Tesserafin Web is under [GPL-2.0-or-later](LICENSE), and what you send is too. You keep your copyright. It is a fork of
+[Jellyfin Web](https://github.com/jellyfin/jellyfin-web), whose authors keep theirs.
