@@ -47,14 +47,16 @@ function missingSheet(): Sheet {
 
 /**
  * The pages of a book made of pictures: one, or two side by side where there is room. It says `relocate`
- * as the renderers of `lib/foliate-js` do, `zoom` when the size changes, and `swipe` with the side a
- * finger went to.
+ * as the renderers of `lib/foliate-js` do, `zoom` when the size changes, and `swipe` with the side of
+ * the page that a finger asks for: the right one, when it goes to the left.
  */
 export class SheetView extends HTMLElement {
     #book!: Book;
     #spread = document.createElement('div');
     #sheets = new Map<number, Promise<Sheet>>();
     #frames = new Map<Sheet, HTMLElement>();
+    /** The pages that could not be loaded: asked for again when one comes back to them. */
+    #missing = new Set<number>();
     /** The pages on the screen, by their place in the book. */
     #shown: number[] = [];
     #onScreen: Sheet[] = [];
@@ -100,21 +102,25 @@ export class SheetView extends HTMLElement {
     }
 
     async goTo({ index }: Place) {
+        const journey = this.#setOff();
         // The first page is a cover: the second faces the third.
         const isSecond =
             index > 1 && index % 2 === 0 && (await this.#isPair(index - 1));
-        await this.#show(isSecond ? index - 1 : index);
+        await this.#show(isSecond ? index - 1 : index, journey);
     }
 
     async next() {
         const next = (this.#shown.at(-1) ?? -1) + 1;
-        if (next < this.#book.sections.length) await this.#show(next);
+        if (next < this.#book.sections.length)
+            await this.#show(next, this.#setOff());
     }
 
     async prev() {
         const last = (this.#shown[0] ?? 0) - 1;
         if (last < 0) return;
-        await this.#show((await this.#isPair(last - 1)) ? last - 1 : last);
+        const journey = this.#setOff();
+        const isSecond = await this.#isPair(last - 1);
+        await this.#show(isSecond ? last - 1 : last, journey);
     }
 
     /** The other way round, for a book that does not say how it is read. */
@@ -157,6 +163,7 @@ export class SheetView extends HTMLElement {
                 this.#book.loadSheet?.(index) ?? Promise.reject(new Error())
             ).catch((error: unknown) => {
                 console.warn('[bookPlayer] a page cannot be shown', error);
+                this.#missing.add(index);
                 return missingSheet();
             });
             this.#sheets.set(index, sheet);
@@ -204,8 +211,14 @@ export class SheetView extends HTMLElement {
         );
     }
 
-    async #show(first: number) {
-        const journey = ++this.#journey;
+    #setOff() {
+        for (const index of this.#missing) this.#forget(index);
+        this.#missing.clear();
+        return ++this.#journey;
+    }
+
+    async #show(first: number, journey: number) {
+        if (journey !== this.#journey) return;
         const shown = (await this.#isPair(first))
             ? [first, first + 1]
             : [first];
@@ -325,10 +338,13 @@ export class SheetView extends HTMLElement {
         this.#arrange();
         this.#drawSoon();
         // Turned on its side, a screen has room for two.
+        const journey = this.#journey;
         this.#isPair(first)
             .then((isPair) => {
-                if (this.#shown[0] !== first) return;
-                if (isPair !== this.#shown.length > 1) return this.#show(first);
+                if (journey !== this.#journey || this.#shown[0] !== first)
+                    return;
+                if (isPair !== this.#shown.length > 1)
+                    return this.#show(first, this.#setOff());
             })
             .catch(() => undefined);
     }

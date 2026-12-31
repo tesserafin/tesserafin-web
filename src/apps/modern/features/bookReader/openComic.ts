@@ -108,15 +108,19 @@ export async function openComic(archive: Archive): Promise<Book | undefined> {
     const infoName = archive.names.find((name) =>
         /(^|\/)ComicInfo\.xml$/i.test(name)
     );
-    const info = infoName && (await archive.loadText(infoName));
-    const { chapters, isRightToLeft } = info
-        ? readInfo(info)
-        : { chapters: [], isRightToLeft: false };
+    let info: ReturnType<typeof readInfo> | undefined;
+    try {
+        const text = infoName && (await archive.loadText(infoName));
+        if (text) info = readInfo(text);
+    } catch (error) {
+        // The pages can be read without it.
+        console.warn('[bookPlayer] what the comic says of itself', error);
+    }
 
     return {
         sections: sheetSections(pages.length),
-        toc: chapters.length ? chapters : readFolders(pages),
-        dir: isRightToLeft ? 'rtl' : 'ltr',
+        toc: info?.chapters.length ? info.chapters : readFolders(pages),
+        dir: info?.isRightToLeft ? 'rtl' : 'ltr',
         rendition: { layout: 'pre-paginated' },
         resolveHref: (href) => ({ index: Number(href) }),
         splitTOCHref: (href) => [Number(href), null],

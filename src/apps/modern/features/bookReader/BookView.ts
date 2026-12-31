@@ -85,7 +85,9 @@ export class BookView extends EventTarget {
     }
 
     async open(host: HTMLElement, progress: number) {
-        const chapters = this.#findChapters();
+        const chapters = this.#findChapters().catch((error: unknown) => {
+            console.warn('[bookPlayer] a book without its chapters', error);
+        });
         // Those of a PDF may be at its end, which has to come first.
         if (this.book.loadSheet) chapters.then(() => this.#tellChapter());
         else await chapters;
