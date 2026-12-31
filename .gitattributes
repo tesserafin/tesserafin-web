@@ -34,10 +34,5 @@ LICENSE         text
 
 *.gitattributes linguist-language=gitattributes
 
-# The Node xmldom fallback harness parses a document whose line endings really
-# are CRLF. `text=auto` above would normalise them away on commit, silently
-# deleting the property under test and leaving `make-fixtures.mjs` unable to
-# reproduce the file byte for byte.
-tests/browser/readers/fixtures/xml/container-crlf.xml -text
 *.wasm          binary
 *.webm          binary

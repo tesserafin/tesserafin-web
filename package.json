@@ -27,7 +27,6 @@
         "cross-env": "10.1.0",
         "css-loader": "7.1.5",
         "cssnano": "7.1.9",
-        "epubjs": "0.3.93",
         "esbuild-loader": "4.5.0",
         "expose-loader": "5.0.1",
         "harfbuzzjs": "1.6.4",
@@ -112,9 +111,6 @@
     "overrides": {
         "css-select": "7.0.0",
         "css-what": "8.1.0",
-        "epubjs": {
-            "@xmldom/xmldom": "0.8.15"
-        },
         "get-uri": {
             "basic-ftp": "6.2.4"
         },
@@ -162,7 +158,6 @@
         "verify:delivery-budget": "node scripts/verify-delivery-budget.mjs",
         "audit:dependencies": "node scripts/dependency-audit.mjs --scan --work dependency-audit-out --waivers ci/dependency-audit-waivers.json --summary dependency-audit-out/summary.md",
         "test:dependency-audit": "node --test scripts/dependency-audit-file.test.mjs && node scripts/dependency-audit.test.mjs",
-        "test:epub-xmldom-fallback": "node scripts/epub-xmldom-fallback.test.mjs",
         "test:console-url-hygiene": "node scripts/console-url-hygiene.test.mjs",
         "verify:credential-transport-inventory": "node ci/credential-transport-inventory.mjs",
         "lint": "biome check .",
@@ -174,7 +169,7 @@
         "test:oneamp-browser": "webpack --config tests/browser/webpack.config.js --config-name oneamp && playwright test --config tests/browser/oneamp",
         "test:watch": "vitest --config vite.config.ts",
         "stylelint": "stylelint \"src/**/*.{css,scss}\"",
-        "validate": "npm run typecheck && npm run lint && npm run stylelint && npm run test && npm run test:console-controls && npm run test:epub-xmldom-fallback && npm run verify:console-url-hygiene && npm run test:console-url-hygiene && npm run verify:websocket-ticket-contract && npm run verify:legacy-sdk-imports",
+        "validate": "npm run typecheck && npm run lint && npm run stylelint && npm run test && npm run test:console-controls && npm run verify:console-url-hygiene && npm run test:console-url-hygiene && npm run verify:websocket-ticket-contract && npm run verify:legacy-sdk-imports",
         "validate:full": "npm run validate && npm run verify:brand-assets && npm run build:production && npm run verify:bundle-syntax && npm run verify:a1-acceptance-roster && npm run verify:credential-transport-inventory && npm run verify:console-url-hygiene:bundle && npm run verify:delivery-budget && npm run verify:tesserafin-sdk-fresh && npm run verify:tokens-fresh && npm run verify:no-new-reefin && npm run verify:no-runtime-jellyfin && npm run test:no-runtime-jellyfin-origin && npm run verify:version-single-source",
         "secret-scan:controls": "./ci/tests/secret-scan.test.sh",
         "secret-scan:tree": "./ci/secret-scan.sh --mode tree --repo-name tesserafin-web",

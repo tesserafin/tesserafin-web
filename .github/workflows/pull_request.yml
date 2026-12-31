@@ -80,8 +80,6 @@ jobs:
           - test:no-runtime-jellyfin-origin
           # Neither old client comes back.
           - verify:legacy-sdk-imports
-          # The `@xmldom/xmldom` override is above the range EPUB.js declares.
-          - test:epub-xmldom-fallback
           # A playback or api url carries the session token: no `console.*` may print one (#75).
           - verify:console-url-hygiene
           - test:console-url-hygiene
