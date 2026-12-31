@@ -22,7 +22,7 @@ export function arriveAt(page: HTMLElement): () => void {
 
     const arrive = () => {
         const { activeElement } = document;
-        // The page has a better place for it, or the viewer has.
+        // The page has a better place for it.
         if (page.contains(activeElement) && !isArrival(activeElement))
             return true;
         for (const heading of page.querySelectorAll('h1')) {
@@ -40,11 +40,20 @@ export function arriveAt(page: HTMLElement): () => void {
     const observer = new MutationObserver(() => {
         if (arrive()) stop();
     });
-    const timer = setTimeout(() => observer.disconnect(), PATIENCE_MS);
+    const waiting = new AbortController();
     const stop = () => {
         observer.disconnect();
         clearTimeout(timer);
+        waiting.abort();
     };
+    const timer = setTimeout(stop, PATIENCE_MS);
+    // From there on, the focus is where the viewer wants it.
+    for (const act of ['keydown', 'pointerdown']) {
+        document.addEventListener(act, stop, {
+            capture: true,
+            signal: waiting.signal
+        });
+    }
     observer.observe(page, {
         childList: true,
         subtree: true,

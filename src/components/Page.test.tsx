@@ -125,6 +125,23 @@ describe('Page', () => {
             expect(document.activeElement?.tagName).toBe('INPUT');
         });
 
+        it.each(['keydown', 'pointerdown'])(
+            'unless the viewer did something while it was on its way (%s)',
+            async (act) => {
+                const menu = document.body.appendChild(
+                    document.createElement('button')
+                );
+                show({ key: 'next' });
+                menu.dispatchEvent(new Event(act, { bubbles: true }));
+                menu.focus();
+                show({ key: 'next', children: <h1>Movies</h1> });
+                // The page is told of the change after this turn.
+                await new Promise((resolve) => setTimeout(resolve));
+                expect(document.activeElement).toBe(menu);
+                menu.remove();
+            }
+        );
+
         it('not on a television', () => {
             layout.tv = true;
             show({ key: 'next', children: <h1>Movies</h1> });
