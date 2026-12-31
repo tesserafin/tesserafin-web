@@ -104,9 +104,13 @@ test('an intro set by hand is offered by the player, until there is none', async
             { Type: 'Outro', Origin: 'Manual' }
         ]);
     } finally {
-        await withApi(async ({ api }) => {
+        await withApi(async ({ api, userId }) => {
             await api.delete(`/MediaSegments/${episodeId}/Intro`);
             await api.delete(`/MediaSegments/${episodeId}/Outro`);
+            await api.post(`/UserItems/${episodeId}/UserData`, {
+                params: { userId },
+                data: { PlaybackPositionTicks: 0 }
+            });
         });
     }
 });

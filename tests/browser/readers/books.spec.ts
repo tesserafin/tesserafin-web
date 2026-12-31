@@ -126,17 +126,23 @@ test('a chapter that is missing is passed over, in both directions', async ({
     await expect
         .poll(() => visibleText(page))
         .toContain('Here begins chapter 2 of the novel.');
-    const turnTo = async (key: string, title: string) => {
+
+    // A key is for the page that is shown: none is pressed before the last one has been seen to act.
+    const turnTo = async (key: string, sentence: string) => {
         await expect(async () => {
+            const before = await visibleText(page);
+            if (before.includes(sentence)) return;
             await page.keyboard.press(key);
-            await expect(chapter(page)).toHaveText(title, { timeout: 200 });
+            await expect
+                .poll(() => visibleText(page), { timeout: 2000 })
+                .not.toBe(before);
+            expect(await visibleText(page)).toContain(sentence);
         }).toPass();
     };
-    await turnTo('PageDown', '4. A Slow Bell');
-    await expect
-        .poll(() => visibleText(page))
-        .toContain('Here begins chapter 4 of the novel.');
-    await turnTo('PageUp', '2. New Charts');
+    await turnTo('PageDown', 'Here begins chapter 4 of the novel.');
+    await expect(chapter(page)).toHaveText('4. A Slow Bell');
+    await turnTo('PageUp', 'Here begins chapter 2 of the novel.');
+    await expect(chapter(page)).toHaveText('2. New Charts');
 });
 
 test('a message above the reader has its own keys', async ({ page, serve }) => {

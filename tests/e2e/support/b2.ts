@@ -616,16 +616,18 @@ export async function describeFocus(page: Page): Promise<FocusReport> {
             // Remove focus, re-read, then put it straight back. `preventScroll` keeps the page from
             // jumping, which would change the very layout other assertions are about to measure.
             el.blur();
-            // Material says the focus with a class, which React takes away a moment later.
-            await new Promise((done) =>
-                requestAnimationFrame(() => requestAnimationFrame(done))
-            );
-            const unfocused = snapshot();
+            // Material says the focus with a class, which React takes away a moment later: up to a
+            // second on a busy computer.
+            let focusIndicators: string[] = [];
+            for (let frame = 0; frame < 60; frame++) {
+                await new Promise((done) => requestAnimationFrame(done));
+                const unfocused = snapshot();
+                focusIndicators = Object.keys(focused).filter(
+                    (key) => focused[key] !== unfocused[key]
+                );
+                if (frame > 0 && focusIndicators.length) break;
+            }
             el.focus({ preventScroll: true });
-
-            const focusIndicators = Object.keys(focused).filter(
-                (key) => focused[key] !== unfocused[key]
-            );
 
             const outlineWidthPx =
                 focused.outline === 'none'
