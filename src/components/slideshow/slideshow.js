@@ -149,6 +149,7 @@ export default function (options) {
     let hideTimeout;
     /** Last coordinates of the mouse pointer. */
     let lastMouseMoveData;
+    let wasFullscreen;
 
     /**
      * Creates the HTML markup for the dialog and the OSD.
@@ -156,6 +157,7 @@ export default function (options) {
      */
     function createElements(slideshowOptions) {
         currentOptions = slideshowOptions;
+        wasFullscreen = screenfull.isFullscreen;
 
         dialog = dialogHelper.createDialog({
             size: 'fullscreen',
@@ -668,8 +670,8 @@ export default function (options) {
      * Closes the dialog and destroys the Swiper instance.
      */
     function onDialogClosed() {
-        // Exits fullscreen
-        fullscreenExit();
+        // The page that opened it may have been on the whole screen before.
+        if (!wasFullscreen) fullscreenExit();
 
         const swiper = swiperInstance;
         if (swiper) {

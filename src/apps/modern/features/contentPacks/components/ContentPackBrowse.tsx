@@ -29,6 +29,7 @@ import {
 import { packMediaOf } from '../constants/packMedia';
 import { usePackView } from '../hooks/usePackView';
 import ContentPackDetailActions from './ContentPackDetailActions';
+import { PackPhotos } from './PackPhotos';
 
 /** One page of a pack. Matches the paging convention the library grid already uses. */
 export const CONTENT_PACK_PAGE_SIZE = 50;
@@ -188,7 +189,7 @@ const ContentPackBrowse: FC = () => {
             by: view.by,
             genreId: view.genreId
         },
-        { enabled: !view.needsPack || packQuery.isSuccess }
+        { enabled: (!view.needsPack || packQuery.isSuccess) && !view.wall }
     );
     const onViewChange = useCallback(
         (_: number, { id }: TabItem) => view.choose(id),
@@ -254,6 +255,18 @@ const ContentPackBrowse: FC = () => {
         )
     );
 
+    const choice = view.views.length > 0 && (
+        <Tabs
+            items={view.views.map(({ id, label }) => ({
+                id,
+                label: globalize.translate(label)
+            }))}
+            value={view.index}
+            onChange={onViewChange}
+            aria-label={pack?.Name ?? ''}
+        />
+    );
+
     return (
         <Surface className='rf-content-pack'>
             <Title kind='page' data-content-packs='pack-name'>
@@ -274,39 +287,38 @@ const ContentPackBrowse: FC = () => {
              */}
             {pack ? <ContentPackDetailActions pack={pack} /> : null}
 
-            {view.views.length > 0 && (
-                <Tabs
-                    items={view.views.map(({ id, label }) => ({
-                        id,
-                        label: globalize.translate(label)
-                    }))}
-                    value={view.index}
-                    onChange={onViewChange}
-                    aria-label={pack?.Name ?? ''}
-                />
-            )}
+            {choice}
             {genre && <Title kind='section'>{genre.Name}</Title>}
 
-            <ContentPackItems
-                itemsQuery={itemsQuery}
-                apiClient={apiClient}
-                imageAspect={
-                    packMediaOf(pack).imageAspect ??
-                    presentation.mediaCard.imageAspect
-                }
-                label={pack?.Name ?? ''}
-                genreHref={
-                    view.by === ContentPackGrouping.Genre
-                        ? (id) =>
-                              `#/contentpacks/${encodeURIComponent(packId ?? '')}?genre=${id}`
-                        : undefined
-                }
-                page={page}
-                totalPages={totalPages}
-                onRetry={onRetry}
-                onPreviousPage={goToPrevious}
-                onNextPage={goToNext}
-            />
+            {view.wall ? (
+                <PackPhotos
+                    packId={packId}
+                    name={pack?.Name ?? ''}
+                    arrangement={view.wall}
+                    choice={choice}
+                />
+            ) : (
+                <ContentPackItems
+                    itemsQuery={itemsQuery}
+                    apiClient={apiClient}
+                    imageAspect={
+                        packMediaOf(pack).imageAspect ??
+                        presentation.mediaCard.imageAspect
+                    }
+                    label={pack?.Name ?? ''}
+                    genreHref={
+                        view.by === ContentPackGrouping.Genre
+                            ? (id) =>
+                                  `#/contentpacks/${encodeURIComponent(packId ?? '')}?genre=${id}`
+                            : undefined
+                    }
+                    page={page}
+                    totalPages={totalPages}
+                    onRetry={onRetry}
+                    onPreviousPage={goToPrevious}
+                    onNextPage={goToNext}
+                />
+            )}
         </Surface>
     );
 };

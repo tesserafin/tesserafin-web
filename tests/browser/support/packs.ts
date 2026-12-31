@@ -65,7 +65,11 @@ export const packAnswers = (mine: Packs): Answers => {
             mine.packs.splice(mine.packs.indexOf(pack), 1);
             return reply(204);
         }),
-        'GET /ContentPacks/:pack/Items': ofPack(({ items }) => list(items)),
+        'GET /ContentPacks/:pack/Items': ofPack(({ items }, { query }) => {
+            const start = Number(query('startIndex') ?? 0);
+            const end = start + Number(query('limit') ?? items.length);
+            return list(items.slice(start, end), items.length, start);
+        }),
         'GET /ContentPacks/:pack/Groups': ofPack(({ artists = [] }) =>
             list(artists)
         ),

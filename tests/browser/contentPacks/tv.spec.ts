@@ -1,5 +1,6 @@
 /** The content packs with the keys of a remote. */
 import { ALBUM, ARTIST } from '../support/items';
+import { photoPack } from '../support/photos';
 import { expect, test } from '../support/test';
 import {
     PAGE,
@@ -107,6 +108,44 @@ test.describe('TV / remote', () => {
         await openList(page);
         await openPack(page, 'pack-music');
         await expect.poll(() => cardTitles(page)).toEqual([ARTIST.Name]);
+    });
+
+    test('photos are gone through with the arrows, on the whole screen', async ({
+        page,
+        serve
+    }) => {
+        await servePacks(serve, {
+            layout: 'tv',
+            packs: { packs: [photoPack(230)], memberships: {} }
+        });
+        await openPack(page, 'pack-photos');
+        await page.getByRole('button', { name: 'Full screen' }).focus();
+        await page.keyboard.press('Enter');
+        const whole = page.getByRole('dialog', { name: 'Summer' });
+        const focused = whole.locator('.rf-photo-wall a:focus');
+        await expect(focused).toHaveAttribute('data-index', '0');
+
+        // Down to photos that were not there at first, each one in sight.
+        const place = async () =>
+            Number(await focused.getAttribute('data-index'));
+        for (let before = 0; before < 100; before = await place()) {
+            await page.keyboard.press('ArrowDown');
+            await expect.poll(place).toBeGreaterThan(before);
+            await expect(focused).toBeInViewport({ ratio: 0.9 });
+        }
+
+        const chosen = await focused.getAttribute('data-index');
+        await page.keyboard.press('Enter');
+        await expect(page.locator('.slideshowDialog')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.slideshowDialog')).toHaveCount(0);
+        await expect(focused).toHaveAttribute('data-index', chosen ?? '');
+
+        await page.keyboard.press('Escape');
+        await expect(whole).toHaveCount(0);
+        await expect(
+            page.getByRole('button', { name: 'Full screen' })
+        ).toBeFocused();
     });
 
     test('reorder works from the remote, and is not drag-only', async ({

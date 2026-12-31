@@ -1,0 +1,25 @@
+.rf-pack-photos__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rf-spacing-sm, 8px);
+    margin-block: var(--rf-spacing-md, 16px);
+}
+
+.rf-pack-photos__whole .MuiDialog-paper {
+    background: var(--rf-color-background);
+    color: var(--rf-color-text);
+}
+
+.rf-pack-photos__screen {
+    padding: 0 max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+}
+
+/* Above the photos: once they are moved, it is out of the way. */
+.rf-pack-photos__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--rf-spacing-md, 16px);
+    padding-inline: var(--rf-spacing-md, 16px);
+}

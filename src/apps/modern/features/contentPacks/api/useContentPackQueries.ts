@@ -7,7 +7,11 @@
  * and `RepresentativeItemId`, and a hook that recomputed any of them would quietly become the
  * product's answer the first time it disagreed with the server's.
  */
-import { useQuery, type QueryKey } from '@tanstack/react-query';
+import {
+    useInfiniteQuery,
+    useQuery,
+    type QueryKey
+} from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';
 
@@ -16,6 +20,7 @@ import {
     fetchContentPackItems,
     fetchContentPacks,
     fetchContentPacksForItem,
+    fetchContentPackWall,
     type ContentPackDto,
     type ContentPackItemsPage
 } from '../adapters/contentPacksApi';
@@ -123,6 +128,33 @@ export const useContentPackItems = (
         enabled: !!api && !!user?.Id && !!packId && (options?.enabled ?? true),
         retry: retryUnlessNotFound,
         placeholderData: keepPreviousPageOfSamePack(user?.Id, packId, page)
+    });
+};
+
+/** How many photos are asked for at a time. */
+const WALL_PAGE_SIZE = 100;
+
+/** The items of one pack for a wall of photos, a page more each time its end is near. */
+export const useContentPackWall = (packId: string | undefined) => {
+    const { api, user } = useApi();
+
+    return useInfiniteQuery({
+        queryKey: contentPackKeys.wall(user?.Id, packId),
+        queryFn: ({ pageParam }) =>
+            fetchContentPackWall(api!, {
+                packId: packId!,
+                startIndex: pageParam,
+                limit: WALL_PAGE_SIZE
+            }),
+        initialPageParam: 0,
+        getNextPageParam: ({ items, startIndex, totalRecordCount }) => {
+            const next = startIndex + items.length;
+            return items.length > 0 && next < totalRecordCount
+                ? next
+                : undefined;
+        },
+        enabled: !!api && !!user?.Id && !!packId,
+        retry: retryUnlessNotFound
     });
 };
 

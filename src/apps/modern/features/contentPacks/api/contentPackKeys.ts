@@ -67,6 +67,10 @@ export const contentPackKeys = {
         page: ContentPackItemsPageArgs
     ) => ['User', userId, ROOT, 'items', packId, page] as const,
 
+    /** The items of one pack as a wall of photos, all its pages together. */
+    wall: (userId: string | undefined, packId: string | undefined) =>
+        ['User', userId, ROOT, 'items', packId, 'wall'] as const,
+
     /** Every cached "which packs contain this item" answer, for any item. */
     forItemAll: (userId: string | undefined) =>
         ['User', userId, ROOT, 'forItem'] as const,

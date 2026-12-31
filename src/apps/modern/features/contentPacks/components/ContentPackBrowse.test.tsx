@@ -76,6 +76,20 @@ const itemsQuery = {
     refetch: vi.fn()
 };
 const useContentPackItemsSpy = vi.fn();
+const wallQuery = {
+    data: undefined as
+        | { pages: { items: BaseItemDto[]; totalRecordCount: number }[] }
+        | undefined,
+    isPending: false,
+    isError: false,
+    refetch: vi.fn(),
+    hasNextPage: false,
+    isFetchingNextPage: false,
+    isFetchNextPageError: false,
+    fetchNextPage: vi.fn()
+};
+const openPhotos = vi.fn();
+vi.mock('../../photos/utils/openPhotos', () => ({ openPhotos }));
 
 vi.mock('../api/useContentPackQueries', () => ({
     useContentPack: () => packQuery,
@@ -86,7 +100,8 @@ vi.mock('../api/useContentPackQueries', () => ({
     ) => {
         useContentPackItemsSpy(packId, page, options.enabled);
         return itemsQuery;
-    }
+    },
+    useContentPackWall: () => wallQuery
 }));
 
 const ContentPackBrowse = (await import('./ContentPackBrowse')).default;
@@ -484,5 +499,104 @@ describe('the orders of a pack for music', () => {
         expect(asked()?.[1]).toMatchObject({ by: undefined, genreId: 'jazz' });
         expect(tabs(container)[2].getAttribute('aria-selected')).toBe('true');
         expect(container.querySelector('h2')?.textContent).toBe('Jazz');
+    });
+});
+
+describe('photos', () => {
+    const photo = (Id: string, MediaType = 'Photo'): BaseItemDto => ({
+        Id,
+        Name: Id,
+        Type: MediaType === 'Photo' ? 'Photo' : 'Movie',
+        MediaType: MediaType as BaseItemDto['MediaType'],
+        PrimaryImageAspectRatio: 1.5,
+        ServerId: 'server-1'
+    });
+    const links = (container: HTMLElement) => [
+        ...container.querySelectorAll<HTMLAnchorElement>('.rf-photo-wall a')
+    ];
+
+    beforeEach(() => {
+        packQuery.data = { ...PACK, Media: 'Photos' };
+        Object.assign(wallQuery, {
+            data: {
+                pages: [
+                    {
+                        items: [photo('a'), photo('film', 'Video'), photo('b')],
+                        totalRecordCount: 3
+                    }
+                ]
+            },
+            isPending: false,
+            isError: false,
+            hasNextPage: false,
+            isFetchNextPageError: false
+        });
+        // jsdom lays nothing out: a wall without a width has nothing to show.
+        vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(
+            900
+        );
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    it('are on a wall, and their cards are not asked for', async () => {
+        const { container } = await render();
+        expect(links(container)).toHaveLength(3);
+        expect(useContentPackItemsSpy.mock.calls.at(-1)?.[2]).toBe(false);
+        expect(container.querySelector('[role="alert"]')).toBeNull();
+    });
+
+    it('open where they were chosen, among the photos only', async () => {
+        const { container } = await render();
+        links(container)[2].click();
+        const [shown, index, , isPlaying] = openPhotos.mock.calls[0];
+        expect(shown.map(({ Id }: BaseItemDto) => Id)).toEqual(['a', 'b']);
+        expect([index, isPlaying]).toEqual([1, false]);
+
+        // What is no photo has its page, and a new tab may be asked for.
+        openPhotos.mockClear();
+        const film = new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true
+        });
+        links(container)[1].dispatchEvent(film);
+        const newTab = new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            ctrlKey: true
+        });
+        links(container)[0].dispatchEvent(newTab);
+        expect(openPhotos).not.toHaveBeenCalled();
+        expect([film.defaultPrevented, newTab.defaultPrevented]).toEqual([
+            false,
+            false
+        ]);
+    });
+
+    it('stay when more of them could not come, which one may ask again', async () => {
+        Object.assign(wallQuery, {
+            isError: true,
+            isFetchNextPageError: true,
+            hasNextPage: true
+        });
+        const { container } = await render();
+        expect(links(container)).toHaveLength(3);
+        expect(wallQuery.fetchNextPage).not.toHaveBeenCalled();
+        [...container.querySelectorAll('button')]
+            .find(({ textContent }) => textContent === 'Retry')
+            ?.click();
+        expect(wallQuery.fetchNextPage).toHaveBeenCalledOnce();
+    });
+
+    it('that are none, or did not come, say so', async () => {
+        wallQuery.data = { pages: [{ items: [], totalRecordCount: 0 }] };
+        const empty = await render();
+        expect(empty.container.textContent).toContain(
+            'MessageContentPackEmpty'
+        );
+        empty.unmount();
+
+        Object.assign(wallQuery, { data: undefined, isError: true });
+        const failed = await render();
+        expect(failed.container.textContent).toContain('ErrorDefault');
     });
 });

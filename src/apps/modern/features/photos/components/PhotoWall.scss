@@ -1,0 +1,39 @@
+/* Photos side by side. `arrangeTiles.ts` says where each one goes. */
+.rf-photo-wall {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rf-photo-wall__tile {
+    position: absolute;
+
+    a {
+        display: block;
+        height: 100%;
+        overflow: hidden;
+        border-radius: var(--rf-shape-radius-sm, 4px);
+
+        /* Its place, until the photo is there. */
+        background: var(--rf-color-surface);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--rf-motion-duration-fast, 150ms);
+    }
+
+    a:hover img {
+        transform: scale(1.03);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rf-photo-wall__tile img {
+        transition: none;
+    }
+}

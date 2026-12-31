@@ -84,3 +84,45 @@ test('a pack for music is read by album, by artist or by genre', async ({
     await page.locator('.rf-media-card').filter({ hasText: NAME }).click();
     await expect(cards).toContainText(['Jazz', 'Rock']);
 });
+
+test('a pack for photos is a wall of them, and each one is shown alone', async ({
+    page
+}) => {
+    await signIn(page);
+    await page.goto('/#/contentpacks');
+    await addPack(page, 'Photos');
+    const wall = page.getByRole('list', { name: NAME });
+    const photos = wall.getByRole('img');
+    await expect(photos.first()).toHaveAttribute('alt', 'Summer 01');
+
+    // Each one is there, in the shape of its tile.
+    for (const view of ['Mosaic', 'Masonry', 'Rows']) {
+        await page.getByRole('tab', { name: view }).click();
+        await expect
+            .poll(() =>
+                photos.evaluateAll(
+                    (all) =>
+                        all.length >= 12 &&
+                        all.every(
+                            (img) => (img as HTMLImageElement).naturalWidth > 0
+                        )
+                )
+            )
+            .toBe(true);
+    }
+
+    await page.getByRole('button', { name: 'Full screen' }).click();
+    const whole = page.getByRole('dialog', { name: NAME });
+    await whole.getByRole('link', { name: 'Summer 03' }).click();
+    const shown = page.locator('.slideshowDialog .swiper-slide-active img');
+    await expect
+        .poll(() =>
+            shown.evaluate((img) => (img as HTMLImageElement).naturalWidth)
+        )
+        .toBeGreaterThan(0);
+    await page.keyboard.press('ArrowRight');
+    await page.goBack();
+    await page.goBack();
+    await expect(whole).toHaveCount(0);
+    await expect(wall).toBeVisible();
+});

@@ -2,6 +2,8 @@ import { ContentPackGrouping } from 'lib/tesserafin-sdk/generated/models/content
 import { ContentPackMedia } from 'lib/tesserafin-sdk/generated/models/content-pack-media';
 import type { MediaCardImageAspect } from 'ui';
 
+import type { WallArrangement } from '../../photos/utils/arrangeTiles';
+
 interface PackMedia {
     value: ContentPackMedia;
     label: string;
@@ -19,6 +21,8 @@ export interface PackView {
     label: string;
     /** What it lists in place of the items. */
     by?: ContentPackGrouping;
+    /** Photos on a wall, in place of cards. */
+    wall?: WallArrangement;
 }
 
 /** What a pack can be for, in the order of the form. */
@@ -55,7 +59,12 @@ export const PACK_MEDIA: readonly PackMedia[] = [
         value: ContentPackMedia.Photos,
         label: 'Photos',
         itemType: 'Photo',
-        imageAspect: 'square'
+        imageAspect: 'square',
+        views: [
+            { id: 'mosaic', label: 'PhotosMosaic', wall: 'mosaic' },
+            { id: 'masonry', label: 'PhotosMasonry', wall: 'masonry' },
+            { id: 'rows', label: 'PhotosRows', wall: 'rows' }
+        ]
     },
     {
         value: ContentPackMedia.Books,

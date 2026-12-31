@@ -1,4 +1,5 @@
 /** The content packs on a phone, whose navigation is a dock and the menu behind it. */
+import { photoPack } from '../support/photos';
 import { expect, test } from '../support/test';
 import {
     PAGE,
@@ -35,6 +36,28 @@ test.describe('mobile', () => {
             'Archive',
             'Nothing yet'
         ]);
+    });
+
+    test('photos have the whole screen, and the back of the phone leaves it', async ({
+        page,
+        serve
+    }) => {
+        await servePacks(serve, {
+            packs: { packs: [photoPack(30)], memberships: {} }
+        });
+        await openPack(page, 'pack-photos');
+        await page.getByRole('button', { name: 'Full screen' }).tap();
+        const whole = page.getByRole('dialog', { name: 'Summer' });
+        const size = page.viewportSize();
+        await expect
+            .poll(() => whole.boundingBox())
+            .toEqual({ x: 0, y: 0, ...size });
+        const wall = await whole.getByRole('list').boundingBox();
+        expect(wall?.width).toBeGreaterThan((size?.width ?? 0) - 10);
+
+        await page.goBack();
+        await expect(whole).toHaveCount(0);
+        await expect(page).toHaveURL(/#\/contentpacks\/pack-photos$/);
     });
 
     test('nothing is clipped horizontally on either route', async ({

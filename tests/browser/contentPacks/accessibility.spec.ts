@@ -1,6 +1,7 @@
 /** The content packs break no accessibility rule, whatever their state and in either official theme. */
 import { expectAccessible } from '../support/axe';
 import { MOVIE } from '../support/items';
+import { photoPack } from '../support/photos';
 import { SERVER_ID } from '../support/server';
 import { expect, test } from '../support/test';
 import { THEMES, artworkSettled, waitForResolvedTheme } from '../support/theme';
@@ -58,6 +59,25 @@ for (const theme of THEMES)
                 await waitForResolvedTheme(page, theme);
                 await expectAccessible(page);
             });
+
+        test('photos, in the page and on the whole screen', async ({
+            page,
+            serve
+        }) => {
+            await servePacks(serve, {
+                theme,
+                packs: { packs: [photoPack(30)], memberships: {} }
+            });
+            await openPack(page, 'pack-photos');
+            await waitForResolvedTheme(page, theme);
+            await expectAccessible(page);
+
+            await page.getByRole('button', { name: 'Full screen' }).click();
+            await expect(
+                page.getByRole('dialog').getByRole('link').first()
+            ).toBeFocused();
+            await expectAccessible(page);
+        });
 
         test('a pack, a missing one, and their dialogs', async ({
             page,

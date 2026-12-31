@@ -19,6 +19,8 @@ import type { BaseItemDtoQueryResult } from 'lib/tesserafin-sdk/generated/models
 import type { ContentPackDto } from 'lib/tesserafin-sdk/generated/models/content-pack-dto';
 import type { CreateContentPackRequest } from 'lib/tesserafin-sdk/generated/models/create-content-pack-request';
 import { ItemFields } from 'lib/tesserafin-sdk/generated/models/item-fields';
+import { ItemSortBy } from 'lib/tesserafin-sdk/generated/models/item-sort-by';
+import { SortOrder } from 'lib/tesserafin-sdk/generated/models/sort-order';
 import type { TesserafinApi } from 'lib/tesserafin-sdk/client';
 
 import type { ContentPackItemsPageArgs } from '../api/contentPackKeys';
@@ -105,6 +107,26 @@ export const fetchContentPackItems = async (
               enableUserData: true
           });
 
+    return {
+        items: data.Items ?? [],
+        totalRecordCount: data.TotalRecordCount ?? 0,
+        startIndex: data.StartIndex ?? query.startIndex
+    };
+};
+
+/** Operation 9 for a wall of photos: the last ones taken first, with the shape of each. */
+export const fetchContentPackWall = async (
+    api: TesserafinApi,
+    query: { packId: string; startIndex: number; limit: number }
+): Promise<ContentPackItemsPage> => {
+    const { data } = await getContentPacksApi(api).getContentPackItems({
+        ...query,
+        sortBy: [ItemSortBy.PremiereDate, ItemSortBy.SortName],
+        sortOrder: [SortOrder.Descending, SortOrder.Ascending],
+        fields: [ItemFields.PrimaryImageAspectRatio],
+        enableImages: true,
+        enableUserData: false
+    });
     return {
         items: data.Items ?? [],
         totalRecordCount: data.TotalRecordCount ?? 0,

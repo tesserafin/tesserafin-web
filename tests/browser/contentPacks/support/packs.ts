@@ -8,6 +8,7 @@ import {
     SERIES,
     itemAnswers
 } from '../../support/items';
+import { photoAnswers } from '../../support/photos';
 import { type Packs, packAnswers } from '../../support/packs';
 import type { ServerOptions, User } from '../../support/server';
 import type { Serve } from '../../support/test';
@@ -104,6 +105,7 @@ export const servePacks = (
         users: [structuredClone(user)],
         answers: [
             packAnswers(mine),
+            photoAnswers,
             itemAnswers([FILM, TAIL, RECORD, NOVEL, BARE])
         ]
     });
