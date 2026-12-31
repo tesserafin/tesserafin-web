@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { playbackManager } from 'components/playback/playbackmanager';
+import toast from 'components/toast/toast';
 import { seriesCardProps } from './seriesCard';
 
 vi.mock('components/playback/playbackmanager', () => ({
     playbackManager: { play: vi.fn() }
 }));
+vi.mock('components/toast/toast', () => ({ default: vi.fn() }));
 vi.mock('lib/globalize', () => ({
     default: {
         translate: (key: string, ...values: unknown[]) =>
@@ -58,6 +60,15 @@ describe('seriesCardProps()', () => {
                 ids: ['lost'],
                 serverId: 'server'
             })
+        );
+    });
+
+    it('says so when it cannot start', async () => {
+        vi.spyOn(console, 'error').mockImplementationOnce(() => undefined);
+        vi.mocked(playbackManager.play).mockRejectedValueOnce(new Error());
+        seriesCardProps(lost).imageAction?.onClick({} as never);
+        await vi.waitFor(() =>
+            expect(toast).toHaveBeenCalledWith('ErrorDefault')
         );
     });
 

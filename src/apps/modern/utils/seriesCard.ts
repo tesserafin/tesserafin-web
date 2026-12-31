@@ -1,3 +1,4 @@
+import toast from 'components/toast/toast';
 import globalize from 'lib/globalize';
 import type { MediaCardProps } from 'ui';
 
@@ -23,10 +24,15 @@ const count = (
 };
 
 const resume = async (id: string, serverId: string | null | undefined) => {
-    const { playbackManager } = await import(
-        'components/playback/playbackmanager'
-    );
-    await playbackManager.play({ ids: [id], serverId });
+    try {
+        const { playbackManager } = await import(
+            'components/playback/playbackmanager'
+        );
+        await playbackManager.play({ ids: [id], serverId });
+    } catch (error) {
+        console.error('[seriesCard] failed to go on with a series', error);
+        toast(globalize.translate('ErrorDefault'));
+    }
 };
 
 /**
