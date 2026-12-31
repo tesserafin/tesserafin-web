@@ -29,6 +29,8 @@ their own answers.
 4. **A picture before and after**, when something looks different, on a wide screen and on a phone.
 5. **English** for the code, the documentation and the discussion.
 
+The [design documents](docs/tesserafin/README.md) say what was decided, and why.
+
 `main` moves by fast-forward only, so rebase your branch instead of merging `main` into it.
 
 ## Tools that write code
