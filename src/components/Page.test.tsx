@@ -92,6 +92,25 @@ describe('Page', () => {
             );
         });
 
+        it('that is not hidden, wherever it stands among them', () => {
+            const { focus } = HTMLElement.prototype;
+            vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(
+                function (this: HTMLElement, options) {
+                    if (!this.closest('[hidden]')) focus.call(this, options);
+                }
+            );
+            show({
+                key: 'next',
+                children: (
+                    <>
+                        <h1 hidden>Loading</h1>
+                        <h1>Movies</h1>
+                    </>
+                )
+            });
+            expect(document.activeElement?.textContent).toBe('Movies');
+        });
+
         it('unless something in it has it already', () => {
             show({
                 key: 'next',

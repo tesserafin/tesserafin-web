@@ -25,14 +25,15 @@ export function arriveAt(page: HTMLElement): () => void {
         // The page has a better place for it, or the viewer has.
         if (page.contains(activeElement) && !isArrival(activeElement))
             return true;
-        const heading = page.querySelector('h1');
-        if (!heading) return false;
-        heading.tabIndex = -1;
-        // One that has another text since is said again.
-        heading.blur();
-        heading.focus({ preventScroll: true });
-        // It does not take the focus while something hides it.
-        return document.activeElement === heading;
+        for (const heading of page.querySelectorAll('h1')) {
+            heading.tabIndex = -1;
+            // One that has another text since is said again.
+            heading.blur();
+            heading.focus({ preventScroll: true });
+            // It does not take the focus while something hides it.
+            if (document.activeElement === heading) return true;
+        }
+        return false;
     };
     if (arrive()) return () => undefined;
 
