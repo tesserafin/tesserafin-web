@@ -751,9 +751,12 @@ absence({
             )
             .map((site) => `${site.file} @ ${site.offset}`);
         for (const { name, pattern, chunks } of KNOWN_KEY_SITES) {
-            const count = found.filter((site) =>
-                pattern.test(site.context)
-            ).length;
+            // Two neighbouring sites fall into each other's context: chunks are counted, not matches.
+            const count = new Set(
+                found
+                    .filter((site) => pattern.test(site.context))
+                    .map((site) => site.file)
+            ).size;
             if (count !== chunks) {
                 problems.push(`expected ${chunks} ${name}, found ${count}`);
             }
