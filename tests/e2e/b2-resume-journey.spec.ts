@@ -97,7 +97,15 @@ test.describe('resuming by keyboard', () => {
                         )
                         .toBeGreaterThanOrEqual(SEEDED_SECONDS - 0.1);
                 } finally {
+                    // The player says where it stopped as it leaves: said after the reset, that would
+                    // leave the film half watched for the tests that follow.
+                    const stopped = page
+                        .waitForResponse(/\/Sessions\/Playing\/Stopped$/, {
+                            timeout: 5_000
+                        })
+                        .catch(() => undefined);
                     await page.keyboard.press('Escape').catch(() => undefined);
+                    await stopped;
                     await undo();
                 }
             });
