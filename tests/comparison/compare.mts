@@ -2,7 +2,7 @@
 /**
  * The same films, on the same machine, in the web client of each server. See README.md.
  *
- *     node tests/comparison/compare.mjs --media DIR --out DIR [--runs 5] [--only NAME] \
+ *     node tests/comparison/compare.mts --media DIR --out DIR [--runs 5] [--only NAME] \
  *         [--device /dev/dri/renderD128] [--hardware vaapi] [--tesserafin IMAGE] [--jellyfin IMAGE]
  */
 import { execFileSync } from 'node:child_process';
@@ -11,16 +11,16 @@ import { cpus, totalmem } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { chromium } from '@playwright/test';
+import { type Browser, chromium, type Page } from '@playwright/test';
 
-import { Jellyfin, Tesserafin } from './servers.mjs';
+import { type Film, Jellyfin, type Server, Tesserafin } from './servers.mts';
 import {
     install,
     isHeard,
     placeOf,
     timeOfJump,
     timeOfStart
-} from './watch.mjs';
+} from './watch.mts';
 
 /** Longer than this is a failure: nobody waits. */
 const PATIENCE = 30;
@@ -45,15 +45,19 @@ const { values: options } = parseArgs({
     }
 });
 
+if (!options.media || !options.out) {
+    console.error('--media and --out are needed: see README.md');
+    process.exit(2);
+}
 const media = resolve(options.media);
 const out = resolve(options.out);
 mkdirSync(out, { recursive: true });
 const films = readdirSync(media).sort();
 /** The servers do not all name a film alike: its folder does. */
-const filmOf = ({ Path }) => basename(dirname(Path));
+const filmOf = ({ Path }: Film) => basename(dirname(Path));
 
 const { device } = options;
-const servers = [
+const servers: Server[] = [
     new Tesserafin({
         name: 'tesserafin',
         image: options.tesserafin,
@@ -71,11 +75,11 @@ const servers = [
     })
 ];
 
-const sleep = (seconds) =>
+const sleep = (seconds: number) =>
     new Promise((done) => setTimeout(done, seconds * 1000));
 
 /** How the server serves the film: from the arguments of its FFmpeg. */
-function methodOf(command) {
+function methodOf(command: string | null) {
     if (!command) return 'file as it is';
     const video = /-(?:codec|c):v(?::0)? (\S+)/.exec(command)?.[1];
     const audio = /-(?:codec|c):a(?::0)? (\S+)/.exec(command)?.[1];
@@ -83,7 +87,16 @@ function methodOf(command) {
     return audio === 'copy' ? 'new container' : `sound: ${audio}`;
 }
 
-async function open(server, chrome) {
+interface Run {
+    start?: number;
+    jumps: number[];
+    cpu?: number;
+    command?: string | null;
+    method?: string;
+    error: string | null;
+}
+
+async function open(server: Server, chrome: Browser) {
     const context = await chrome.newContext({
         viewport: { width: 1920, height: 1080 },
         locale: 'en-US'
@@ -95,13 +108,15 @@ async function open(server, chrome) {
     return page;
 }
 
-async function jump(server, page, share) {
+async function jump(server: Server, page: Page, share: number) {
     const line = server.line(page);
     // The controls come with the mouse.
     await page.mouse.move(900, 400);
     await page.mouse.move(960, 460);
     await line.waitFor();
-    const { x, y, width, height } = await line.boundingBox();
+    const box = await line.boundingBox();
+    if (!box) throw new Error('no time line');
+    const { x, y, width, height } = box;
     return timeOfJump(
         page,
         () => page.mouse.click(x + width * share, y + height / 2),
@@ -110,8 +125,8 @@ async function jump(server, page, share) {
 }
 
 /** One film, played once: what a viewer waits for, and what it costs. */
-async function play(server, page, item) {
-    const run = { jumps: [], error: null };
+async function play(server: Server, page: Page, item: Film) {
+    const run: Run = { jumps: [], error: null };
     await server.forget(item);
     await page.goto(server.details(item));
     const button = server.playButton(page);
@@ -162,14 +177,14 @@ const report = {
     browser: `Chromium ${browser.version()}`,
     patience: PATIENCE,
     watched: WATCHED,
-    servers: {},
-    films: {}
+    servers: {} as Record<string, object>,
+    films: {} as Record<string, Record<string, Run[]>>
 };
 const save = () =>
     writeFileSync(join(out, 'results.json'), JSON.stringify(report, null, 2));
 
 try {
-    const pages = new Map();
+    const pages = new Map<Server, Page>();
     for (const server of servers) {
         const start = await server.start();
         const scan = await server.setUp(films.length);
@@ -196,13 +211,15 @@ try {
             const order = run % 2 ? [...servers].reverse() : servers;
             for (const server of order) {
                 const item = server.items.find((film) => filmOf(film) === name);
-                const result = await play(server, pages.get(server), item);
+                const page = pages.get(server);
+                if (!item || !page) throw new Error(`${name}: not read`);
+                const result = await play(server, page, item);
                 report.films[name][server.name].push(result);
                 console.log(
                     name,
                     server.name,
                     result.error ??
-                        `${result.method} start=${result.start.toFixed(2)} jumps=${result.jumps.map((jumped) => jumped.toFixed(2))} cpu=${result.cpu.toFixed(1)}`
+                        `${result.method} start=${result.start?.toFixed(2)} jumps=${result.jumps.map((jumped) => jumped.toFixed(2))} cpu=${result.cpu?.toFixed(1)}`
                 );
                 save();
             }

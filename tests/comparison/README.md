@@ -6,7 +6,7 @@ as it comes out, also where another server is better.
 
 ```bash
 tests/comparison/media.sh SOURCES FILMS      # once: seven films from two free ones
-node tests/comparison/compare.mjs --media FILMS --out RESULTS \
+node tests/comparison/compare.mts --media FILMS --out RESULTS \
     --device /dev/dri/renderD128 --hardware vaapi \
     --tesserafin ghcr.io/tesserafin/server:VERSION --jellyfin jellyfin/jellyfin:VERSION
 ```

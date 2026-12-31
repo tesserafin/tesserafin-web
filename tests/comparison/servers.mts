@@ -1,30 +1,76 @@
 /** The servers that are compared: how each one starts, and where its web client has what is clicked. */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { expect } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+
+export interface Film {
+    Id: string;
+    ServerId: string;
+    Path: string;
+    RunTimeTicks: number;
+    MediaStreams?: unknown[];
+}
+
+interface Options {
+    name: string;
+    image: string;
+    port: number;
+    /** The folder of the films. */
+    media: string;
+    /** The graphics card. */
+    device?: string;
+}
 
 const USER = 'bench';
 const PASSWORD = 'bench-password';
 const CLIENT =
     'Client="Comparison", Device="Bench", DeviceId="comparison-bench", Version="1"';
 
-const docker = (...args) =>
+const docker = (...args: string[]) =>
     execFileSync('docker', args, { encoding: 'utf8', stdio: 'pipe' }).trim();
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function until(what, seconds, check) {
+async function until<T>(
+    what: string,
+    seconds: number,
+    check: () => Promise<T | false | null>
+): Promise<T> {
     const end = Date.now() + seconds * 1000;
+    let cause: unknown;
     while (true) {
-        const answer = await check().catch(() => null);
+        const answer = await check().catch((error: unknown) => {
+            cause = error;
+            return null;
+        });
         if (answer) return answer;
-        if (Date.now() > end) throw new Error(`${what}: ${seconds} s passed`);
+        if (Date.now() > end) {
+            throw new Error(
+                `${what}: ${seconds} s passed${cause ? `, last answer: ${cause}` : ''}`
+            );
+        }
         await sleep(250);
     }
 }
 
-class Server {
-    constructor({ name, image, port, media, device }) {
-        Object.assign(this, { name, image, port, media, device });
+export abstract class Server {
+    readonly name: string;
+    readonly image: string;
+    readonly hardware?: string;
+    items: Film[] = [];
+    protected readonly port: number;
+    protected readonly media: string;
+    protected readonly device?: string;
+    protected readonly container: string;
+    protected readonly url: string;
+    private token: string | null;
+    private userId = '';
+
+    constructor({ name, image, port, media, device }: Options) {
+        this.name = name;
+        this.image = image;
+        this.port = port;
+        this.media = media;
+        this.device = device;
         this.container = `comparison-${name}`;
         this.url = `http://127.0.0.1:${port}`;
         this.token = null;
@@ -32,14 +78,18 @@ class Server {
 
     /** What the server is, as its owner reads it. */
     async version() {
-        const { ProductName, Version } = await this.call(
-            'GET',
-            '/System/Info/Public'
-        );
+        const { ProductName, Version } = await this.call<{
+            ProductName: string;
+            Version: string;
+        }>('GET', '/System/Info/Public');
         return `${ProductName} ${Version}`;
     }
 
-    async call(method, path, body) {
+    protected async call<T>(
+        method: string,
+        path: string,
+        body?: unknown
+    ): Promise<T> {
         const answer = await fetch(this.url + path, {
             method,
             headers: {
@@ -54,7 +104,7 @@ class Server {
             );
         }
         const text = await answer.text();
-        return text ? JSON.parse(text) : null;
+        return (text ? JSON.parse(text) : null) as T;
     }
 
     /** From nothing to a server that answers. Seconds. */
@@ -79,18 +129,20 @@ class Server {
     }
 
     /** The account and the library, as the setup of the server makes them. Seconds until everything is read. */
-    async setUp(count) {
+    async setUp(count: number) {
         await this.call('GET', '/Startup/User');
         await this.call('POST', '/Startup/User', {
             Name: USER,
             Password: PASSWORD
         });
         await this.call('POST', '/Startup/Complete');
-        const { AccessToken, User } = await this.call(
-            'POST',
-            '/Users/AuthenticateByName',
-            { Username: USER, Pw: PASSWORD }
-        );
+        const { AccessToken, User } = await this.call<{
+            AccessToken: string;
+            User: { Id: string };
+        }>('POST', '/Users/AuthenticateByName', {
+            Username: USER,
+            Pw: PASSWORD
+        });
         this.token = AccessToken;
         this.userId = User.Id;
         await this.configure();
@@ -104,7 +156,7 @@ class Server {
             `${this.name} reads the films`,
             300,
             async () => {
-                const { Items } = await this.call(
+                const { Items } = await this.call<{ Items: Film[] }>(
                     'GET',
                     `/Items?userId=${this.userId}&recursive=true&includeItemTypes=Movie&fields=MediaStreams,Path`
                 );
@@ -118,13 +170,16 @@ class Server {
         const seconds = (Date.now() - begin) / 1000;
         // Pictures and the rest: the measures wait for a server that has nothing else to do.
         await until(`${this.name} is at rest`, 900, async () => {
-            const tasks = await this.call('GET', '/ScheduledTasks');
+            const tasks = await this.call<{ State: string }[]>(
+                'GET',
+                '/ScheduledTasks'
+            );
             return tasks.every(({ State }) => State === 'Idle');
         });
         return seconds;
     }
 
-    async configure() {
+    protected async configure() {
         // As it is after the setup.
     }
 
@@ -136,7 +191,7 @@ class Server {
             'cat',
             '/sys/fs/cgroup/cpu.stat'
         );
-        return Number(/usage_usec (\d+)/.exec(stat)[1]) / 1e6;
+        return Number(/usage_usec (\d+)/.exec(stat)?.[1]) / 1e6;
     }
 
     /** Megabytes the server itself holds, without what the system keeps of its files. */
@@ -147,20 +202,20 @@ class Server {
             'cat',
             '/sys/fs/cgroup/memory.stat'
         );
-        return Number(/^anon (\d+)/m.exec(stat)[1]) / 1e6;
+        return Number(/^anon (\d+)/m.exec(stat)?.[1]) / 1e6;
     }
 
     /** The film as one that was never played: it starts at its beginning. */
-    forget = ({ Id }) =>
+    forget = ({ Id }: Film) =>
         this.call('DELETE', `/UserPlayedItems/${Id}?userId=${this.userId}`);
 
     /** The first FFmpeg since a date, as the server wrote it in its log: a short one may be gone already. */
-    ffmpeg(since) {
+    ffmpeg(since: Date) {
         const lines = this.logs('--since', since.toISOString()).split('\n');
         return lines.find((line) => /ffmpeg .* -i .* -map /.test(line)) ?? null;
     }
 
-    logs(...args) {
+    logs(...args: string[]) {
         const { stdout, stderr } = spawnSync(
             'docker',
             ['logs', ...args, this.container],
@@ -176,10 +231,20 @@ class Server {
             // It was not there.
         }
     }
+
+    abstract signIn(page: Page): Promise<void>;
+
+    abstract playButton(page: Page): Locator;
+
+    /** Where the viewer presses to jump. */
+    abstract line(page: Page): Locator;
+
+    details = (item: Film) =>
+        `${this.url}/web/#/details?id=${item.Id}&serverId=${item.ServerId}`;
 }
 
 export class Tesserafin extends Server {
-    async signIn(page) {
+    override async signIn(page: Page) {
         await page.goto(`${this.url}/web/#/login`);
         await page.getByLabel(/^User/).first().fill(USER);
         await page
@@ -190,28 +255,30 @@ export class Tesserafin extends Server {
         await page.waitForURL('**/#/home**');
     }
 
-    details = (item) =>
-        `${this.url}/web/#/details?id=${item.Id}&serverId=${item.ServerId}`;
-
-    playButton = (page) =>
-        page
+    override playButton(page: Page) {
+        return page
             .locator('[data-detail-section="mainDetailButtons"]')
             .getByRole('button', { name: /^(Play|Resume)/ })
             .first();
+    }
 
-    line = (page) => page.locator('.rf-player-line__track').first();
+    override line(page: Page) {
+        return page.locator('.rf-player-line__track').first();
+    }
 }
 
 export class Jellyfin extends Server {
-    constructor({ hardware, ...options }) {
+    override readonly hardware?: string;
+
+    constructor({ hardware, ...options }: Options & { hardware?: string }) {
         super(options);
         this.hardware = hardware;
     }
 
     /** Hardware is off until the owner turns it on: `hardware` is what they would choose here. */
-    async configure() {
+    protected override async configure() {
         if (!this.hardware) return;
-        const encoding = await this.call(
+        const encoding = await this.call<object>(
             'GET',
             '/System/Configuration/encoding'
         );
@@ -234,11 +301,11 @@ export class Jellyfin extends Server {
         // It looks at what the card can do when it starts, and only there.
         docker('restart', this.container);
         await until(`${this.name} starts again`, 180, () =>
-            this.call('GET', '/System/Configuration')
+            this.call<object>('GET', '/System/Configuration')
         );
     }
 
-    async signIn(page) {
+    override async signIn(page: Page) {
         await page.goto(`${this.url}/web/#/login`);
         const manual = page.locator('.btnManual');
         const name = page.locator('#txtManualName');
@@ -253,11 +320,13 @@ export class Jellyfin extends Server {
         await page.waitForURL('**/#/home**');
     }
 
-    details = (item) =>
-        `${this.url}/web/#/details?id=${item.Id}&serverId=${item.ServerId}`;
+    override playButton(page: Page) {
+        return page
+            .locator('.itemDetailPage:not(.hide) .btnPlay:visible')
+            .first();
+    }
 
-    playButton = (page) =>
-        page.locator('.itemDetailPage:not(.hide) .btnPlay:visible').first();
-
-    line = (page) => page.locator('.osdPositionSlider').first();
+    override line(page: Page) {
+        return page.locator('.osdPositionSlider').first();
+    }
 }
