@@ -50,7 +50,13 @@ class PlayQueueManager {
 
     queue(items) {
         this.cancelContinuation();
+        // What one adds plays before the films the player only offers.
+        let end = this._playlist.length;
+        const current = this.getCurrentPlaylistIndex();
+        while (end > current + 1 && this._playlist[end - 1].isOfSaga) end--;
+        const offered = this._playlist.splice(end);
         this.appendItems(items);
+        this._playlist.push(...offered);
     }
 
     appendItems(items) {
@@ -319,6 +325,17 @@ class PlayQueueManager {
 
     getShuffleMode() {
         return this._shuffleMode;
+    }
+
+    /**
+     * Whether the next item is only offered: a film the player brought with the saga of another one.
+     * It is hours long, and nobody asked for it, unless the queue repeats.
+     */
+    isNextOffered() {
+        return (
+            this._repeatMode === 'RepeatNone' &&
+            !!this.getNextItemInfo()?.item.isOfSaga
+        );
     }
 
     getNextItemInfo() {

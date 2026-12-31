@@ -4260,8 +4260,7 @@ export class PlaybackManager {
                 }
             }
 
-            // The next film of a saga is offered: it is hours long, and nobody asked for it.
-            if (nextItem?.item.isOfSaga) nextItem = null;
+            if (self._playQueueManager.isNextOffered()) nextItem = null;
 
             const nextMediaType = nextItem?.item.MediaType ?? null;
             const playbackStopInfo = {
@@ -4658,6 +4657,11 @@ export class PlaybackManager {
 
     getNextItem() {
         return this._playQueueManager.getNextItemInfo();
+    }
+
+    /** Whether the next item waits for the viewer to start it. */
+    isNextOffered() {
+        return this._playQueueManager.isNextOffered();
     }
 
     nextItem(player = this._currentPlayer) {

@@ -87,7 +87,7 @@ export const UpNext: FC<{ video: VideoPlayback }> = ({ video }) => {
     );
     const isAutomatic =
         (user?.Configuration?.EnableNextEpisodeAutoPlay ?? true) &&
-        !playbackManager.getNextItem()?.item.isOfSaga;
+        !playbackManager.isNextOffered();
     const image = getImageUrl(next, { height: PICTURE_HEIGHT });
     const heading = isAutomatic
         ? globalize.translate(

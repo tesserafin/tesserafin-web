@@ -168,6 +168,33 @@ describe('a film of a saga', { timeout: 30000 }, () => {
         expect(created).toHaveBeenCalledTimes(1);
     });
 
+    it('gives way to what one adds to the queue, and stops after it', async () => {
+        await manager.play({ items: [film('first')] });
+        await manager.queue({ items: [film('added'), film('last')] });
+        expect(await queued()).toEqual([
+            'first',
+            'added',
+            'last',
+            'second',
+            'third'
+        ]);
+        for (const id of ['added', 'last']) {
+            Events.trigger(player, 'stopped');
+            await vi.waitFor(() => expect(playing()).toBe(id));
+        }
+        Events.trigger(player, 'stopped');
+        await vi.waitFor(() => expect(manager.getCurrentPlayer()).toBeNull());
+    });
+
+    it('starts again when one repeats it', async () => {
+        await manager.play({ items: [film('second')] });
+        manager.setRepeatMode('RepeatOne', player);
+        created.mockClear();
+        Events.trigger(player, 'stopped');
+        await vi.waitFor(() => expect(created).toHaveBeenCalled());
+        expect(created.mock.calls).toEqual([['second', null]]);
+    });
+
     it('is played alone without a saga, and when the server cannot tell', async () => {
         getSaga.mockResolvedValueOnce({ data: '' });
         await manager.play({ items: [film('second')] });

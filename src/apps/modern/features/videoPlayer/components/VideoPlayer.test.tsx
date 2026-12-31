@@ -34,6 +34,7 @@ const manager = vi.hoisted(() => ({
     isPlayingVideo: vi.fn(() => true),
     nextItem: vi.fn(),
     getNextItem: vi.fn(),
+    isNextOffered: vi.fn(() => false),
     currentTime: () => 0,
     duration: () => 0,
     playPause: vi.fn(),
