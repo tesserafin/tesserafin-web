@@ -17,7 +17,7 @@
 import type { AdoptionUserAction } from './adoption-user-action';
 
 /**
- * What happens to one Jellyfin account.
+ * What happens to one source account.
  * @export
  * @interface AdoptionUserMappingDto
  */
@@ -35,7 +35,7 @@ export interface AdoptionUserMappingDto {
      */
     'NewAccountName'?: string | null;
     /**
-     * Gets or sets the Jellyfin user id.
+     * Gets or sets the source user id.
      * @type {string}
      * @memberof AdoptionUserMappingDto
      */

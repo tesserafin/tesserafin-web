@@ -12,7 +12,7 @@ export const useBuildPlan = (sessionId: string) => {
     return useMutation({
         mutationFn: async (mapping: AdoptionMappingDto) =>
             (
-                await getAdoptionApi(api!).buildJellyfinImportPlan({
+                await getAdoptionApi(api!).buildImportPlan({
                     sessionId,
                     adoptionMappingDto: mapping
                 })

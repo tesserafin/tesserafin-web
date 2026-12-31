@@ -13,11 +13,12 @@ import { AdoptionSessionState } from 'lib/tesserafin-sdk';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { useImportReport } from 'apps/dashboard/features/jellyfinImport/api/useImportReport';
-import { useImportSession } from 'apps/dashboard/features/jellyfinImport/api/useImportSession';
-import { useRollbackImport } from 'apps/dashboard/features/jellyfinImport/api/useRollbackImport';
-import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/RefusalAlert';
-import { REPORT_COLUMNS } from 'apps/dashboard/features/jellyfinImport/utils/messages';
+import { useImportReport } from 'apps/dashboard/features/serverImport/api/useImportReport';
+import { useImportSession } from 'apps/dashboard/features/serverImport/api/useImportSession';
+import { useRollbackImport } from 'apps/dashboard/features/serverImport/api/useRollbackImport';
+import RefusalAlert from 'apps/dashboard/features/serverImport/components/RefusalAlert';
+import { REPORT_COLUMNS } from 'apps/dashboard/features/serverImport/utils/messages';
+import { sourceText } from 'apps/dashboard/features/serverImport/utils/sources';
 import ConfirmDialog from 'components/ConfirmDialog';
 import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
@@ -61,14 +62,14 @@ export const Component = () => {
 
     return (
         <Page
-            id='jellyfinImportReportPage'
-            title={globalize.translate('HeaderJellyfinImportReport')}
+            id='serverImportReportPage'
+            title={globalize.translate('HeaderServerImportReport')}
             className='type-interior'
         >
             <Box className='content-primary'>
                 <Stack spacing={3}>
                     <Typography variant='h1'>
-                        {globalize.translate('HeaderJellyfinImportReport')}
+                        {globalize.translate('HeaderServerImportReport')}
                     </Typography>
                     {session?.State && (
                         <Typography
@@ -76,7 +77,7 @@ export const Component = () => {
                             data-session-state={session.State}
                         >
                             {globalize.translate(
-                                `JellyfinImportState${session.State}`
+                                `ServerImportState${session.State}`
                             )}
                             {report.data?.AppliedAt &&
                                 ` · ${new Date(report.data.AppliedAt).toLocaleString()}`}
@@ -95,8 +96,8 @@ export const Component = () => {
                                 {globalize.translate(
                                     session?.State ===
                                         AdoptionSessionState.Applying
-                                        ? 'JellyfinImportApplying'
-                                        : 'JellyfinImportRollingBack',
+                                        ? 'ServerImportApplying'
+                                        : 'ServerImportRollingBack',
                                     session?.Progress ?? 0
                                 )}
                             </Typography>
@@ -112,18 +113,18 @@ export const Component = () => {
                                     color='inherit'
                                     onClick={() =>
                                         navigate(
-                                            `/dashboard/jellyfin-import/${sessionId}/review`
+                                            `/dashboard/server-import/${sessionId}/review`
                                         )
                                     }
                                 >
                                     {globalize.translate(
-                                        'ButtonJellyfinImportResume'
+                                        'ButtonServerImportResume'
                                     )}
                                 </Button>
                             }
                         >
                             {globalize.translate(
-                                'JellyfinImportApplyInterrupted'
+                                'ServerImportApplyInterrupted'
                             )}
                         </Alert>
                     )}
@@ -142,7 +143,7 @@ export const Component = () => {
                                         </Typography>
                                         <Typography color='text.secondary'>
                                             {globalize.translate(
-                                                `JellyfinImportReport${column}`
+                                                `ServerImportReport${column}`
                                             )}
                                         </Typography>
                                     </Box>
@@ -151,19 +152,20 @@ export const Component = () => {
                             <Table
                                 size='small'
                                 aria-label={globalize.translate(
-                                    'HeaderJellyfinImportAccounts'
+                                    'HeaderServerImportAccounts'
                                 )}
                             >
                                 <TableHead>
                                     <TableRow>
                                         <TableCell>
-                                            {globalize.translate(
-                                                'LabelJellyfinImportSourceAccount'
+                                            {sourceText(
+                                                session?.Source,
+                                                'LabelServerImportSourceAccount'
                                             )}
                                         </TableCell>
                                         <TableCell>
                                             {globalize.translate(
-                                                'LabelJellyfinImportTargetAccount'
+                                                'LabelServerImportTargetAccount'
                                             )}
                                         </TableCell>
                                         {REPORT_COLUMNS.map((column) => (
@@ -172,7 +174,7 @@ export const Component = () => {
                                                 align='right'
                                             >
                                                 {globalize.translate(
-                                                    `JellyfinImportReport${column}`
+                                                    `ServerImportReport${column}`
                                                 )}
                                             </TableCell>
                                         ))}
@@ -199,8 +201,8 @@ export const Component = () => {
                                                     >
                                                         {globalize.translate(
                                                             a.AccountRollback
-                                                                ? `JellyfinImportAccountRollback${a.AccountRollback}`
-                                                                : 'JellyfinImportAccountCreated'
+                                                                ? `ServerImportAccountRollback${a.AccountRollback}`
+                                                                : 'ServerImportAccountCreated'
                                                         )}
                                                     </Typography>
                                                 )}
@@ -225,17 +227,20 @@ export const Component = () => {
                         </>
                     )}
 
-                    <RefusalAlert error={rollback.error} />
+                    <RefusalAlert
+                        error={rollback.error}
+                        source={session?.Source}
+                    />
                     <Stack direction='row' spacing={2}>
                         <Button
                             variant='outlined'
                             onClick={() =>
                                 navigate(
-                                    `/dashboard/jellyfin-import/${sessionId}/review`
+                                    `/dashboard/server-import/${sessionId}/review`
                                 )
                             }
                         >
-                            {globalize.translate('ButtonJellyfinImportDetails')}
+                            {globalize.translate('ButtonServerImportDetails')}
                         </Button>
                         {session?.State && ROLLBACK_FROM.has(session.State) && (
                             <Button
@@ -244,7 +249,7 @@ export const Component = () => {
                                 onClick={() => setConfirming(true)}
                             >
                                 {globalize.translate(
-                                    'ButtonJellyfinImportRollback'
+                                    'ButtonServerImportRollback'
                                 )}
                             </Button>
                         )}
@@ -253,10 +258,10 @@ export const Component = () => {
             </Box>
             <ConfirmDialog
                 open={confirming}
-                title={globalize.translate('ButtonJellyfinImportRollback')}
-                text={globalize.translate('JellyfinImportRollbackConfirm')}
+                title={globalize.translate('ButtonServerImportRollback')}
+                text={globalize.translate('ServerImportRollbackConfirm')}
                 confirmButtonText={globalize.translate(
-                    'ButtonJellyfinImportRollback'
+                    'ButtonServerImportRollback'
                 )}
                 confirmButtonColor='error'
                 onConfirm={() => {
@@ -269,4 +274,4 @@ export const Component = () => {
     );
 };
 
-Component.displayName = 'JellyfinImportReportPage';
+Component.displayName = 'ServerImportReportPage';

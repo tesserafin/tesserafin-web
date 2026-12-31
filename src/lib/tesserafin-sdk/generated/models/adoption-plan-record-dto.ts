@@ -29,7 +29,7 @@ import type { AdoptionRollbackOutcome } from './adoption-rollback-outcome';
 import type { AdoptionUserStateDto } from './adoption-user-state-dto';
 
 /**
- * One Jellyfin account and item, and what the plan does with it.
+ * One source account and item, and what the plan does with it.
  * @export
  * @interface AdoptionPlanRecordDto
  */
@@ -53,7 +53,7 @@ export interface AdoptionPlanRecordDto {
      */
     'Category'?: AdoptionRecordCategory;
     /**
-     * Gets or sets the Jellyfin item path after folder mapping.
+     * Gets or sets the source item path after folder mapping.
      * @type {string}
      * @memberof AdoptionPlanRecordDto
      */
@@ -65,25 +65,25 @@ export interface AdoptionPlanRecordDto {
      */
     'RollbackOutcome'?: AdoptionRollbackOutcome | null;
     /**
-     * Gets or sets the Jellyfin item id.
+     * Gets or sets the source item id.
      * @type {string}
      * @memberof AdoptionPlanRecordDto
      */
     'SourceItemId': string;
     /**
-     * Gets or sets the Jellyfin item name.
+     * Gets or sets the source item name.
      * @type {string}
      * @memberof AdoptionPlanRecordDto
      */
     'SourceItemName'?: string | null;
     /**
-     * Gets or sets the Jellyfin state.
+     * Gets or sets the source state.
      * @type {AdoptionUserStateDto}
      * @memberof AdoptionPlanRecordDto
      */
     'SourceState'?: AdoptionUserStateDto | null;
     /**
-     * Gets or sets the Jellyfin user id.
+     * Gets or sets the source user id.
      * @type {string}
      * @memberof AdoptionPlanRecordDto
      */

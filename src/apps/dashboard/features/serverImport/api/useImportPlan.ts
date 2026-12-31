@@ -15,7 +15,7 @@ export const useImportPlan = (sessionId: string | undefined) => {
         queryKey: planKey(sessionId ?? ''),
         queryFn: async ({ signal }) =>
             (
-                await getAdoptionApi(api!).getJellyfinImportPlan(
+                await getAdoptionApi(api!).getImportPlan(
                     { sessionId: sessionId! },
                     { signal }
                 )
@@ -41,7 +41,7 @@ export const usePlanRecords = (
         queryKey: [...recordsKey(sessionId ?? ''), query],
         queryFn: async ({ signal }) =>
             (
-                await getAdoptionApi(api!).getJellyfinImportPlanRecords(
+                await getAdoptionApi(api!).getImportPlanRecords(
                     { sessionId: sessionId!, ...query },
                     { signal }
                 )

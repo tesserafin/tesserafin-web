@@ -2,11 +2,11 @@
     "provenanceSchema": 2,
     "root": "src/lib/tesserafin-sdk/generated",
     "algorithm": "sha256",
-    "fileCount": 444,
+    "fileCount": 445,
     "files": [
         {
             "path": ".openapi-generator/FILES",
-            "sha256": "8e1cb33250a072f81dd2c49f5b76e90447896fa62a7ac6dc6587a7aa05e2bc47"
+            "sha256": "f1126b8bb6df1978392a0b866b28101c8e20618a8bcd65d98f1d4ea3f6db4798"
         },
         {
             "path": ".openapi-generator/VERSION",
@@ -18,7 +18,7 @@
         },
         {
             "path": "api/adoption-api.ts",
-            "sha256": "b6c8db51b2ad3fd7dcf344152ed13e43e06e3f0f145784e62e06a37b10d85831"
+            "sha256": "4550f5f506f75a234449acc92f211b8d876a19fcf512c5f8e3e47fd186ac862f"
         },
         {
             "path": "api/artist-api.ts",
@@ -286,23 +286,23 @@
         },
         {
             "path": "models/adoption-failure-reason.ts",
-            "sha256": "2b5536dd092c8f0e233b9fffe106d09902711444d7f999f729778c90600fe1b6"
+            "sha256": "0ce30a7c9c76c9a25706fc1886381dc9142a6dfe1a5571d7c560f8522c57a1bc"
         },
         {
             "path": "models/adoption-mapping-dto.ts",
-            "sha256": "5df909f7775d5f1875849958d2feaa27c0294d257c79507c909dfc654e8bbe75"
+            "sha256": "3159afad491b41593a749858ede2219e8b54c9c03d1bcd28ea455543f8a65c6c"
         },
         {
             "path": "models/adoption-new-account-dto.ts",
-            "sha256": "78d3e852bf1c278ea609739ef03bc7cded7bbdc96e7fab12d99df2eee23b1902"
+            "sha256": "8a9e7d09d12eec2f9c5d704e229cf3a417f4b03f8750741ed7e9879cd1e8ed8d"
         },
         {
             "path": "models/adoption-path-mapping-dto.ts",
-            "sha256": "652c13ed6e541906150767ddb2bc5f01d0e169ff6a670a18a6624cd00641dbd8"
+            "sha256": "3634496ecd6032a31ab451970a6255dd169b37314966b50907b2f2a52059dc10"
         },
         {
             "path": "models/adoption-plan-account-dto.ts",
-            "sha256": "195dfb7c3ad97797fb4e56f58091081ea172ceeb3fbfb03415a4106658c4e5e7"
+            "sha256": "e627282f82bf3e3c9d7491042cf20f67432f157e14f648e5ee178b5ea388d35d"
         },
         {
             "path": "models/adoption-plan-dto-status-counts.ts",
@@ -318,7 +318,7 @@
         },
         {
             "path": "models/adoption-plan-record-dto.ts",
-            "sha256": "83ff960e3e3b0385834783639d0b01ad5436b325e6b6fd0743610fc1ecb94400"
+            "sha256": "54d17f78078a81d8670f43f7a0b29dbcdc1d217bd24e124effefbcb3fbddbc78"
         },
         {
             "path": "models/adoption-record-category.ts",
@@ -326,15 +326,15 @@
         },
         {
             "path": "models/adoption-record-status.ts",
-            "sha256": "73111668dc09149058ce2353110588babbfc0359f5fa3b0db259b40006ed08e3"
+            "sha256": "9ba517d10955706c985fea49602c0a107d59bac0e0e0d9acd6bbb293c1f63cd2"
         },
         {
             "path": "models/adoption-report-account-dto.ts",
-            "sha256": "5ff83deb05449a41e31dee73ee4d6237830ba45349e859d4958fbf1229c2e745"
+            "sha256": "df88d59beffc83e370afb74cfe2b96405abe37c1ff7d09c6d970182ac4c4d4f1"
         },
         {
             "path": "models/adoption-report-dto.ts",
-            "sha256": "d85a1e3aa9a0954162a733d965194e58f152b254eff0c5bdb14cbe42b2981f80"
+            "sha256": "20f27ebf7062bcc9ba979a7db99c50322887fa6b3e998229472aa038aeb8d487"
         },
         {
             "path": "models/adoption-rollback-outcome.ts",
@@ -342,27 +342,31 @@
         },
         {
             "path": "models/adoption-session-dto.ts",
-            "sha256": "6100ca0fa08901e30348f219ec240bb3a003b5f061fa24f45815c5aa4c7aa736"
+            "sha256": "9970df0fa8909d30f446f95aee154c13b9dd1ddd4905e6914e4756128a841652"
         },
         {
             "path": "models/adoption-session-state.ts",
-            "sha256": "792da77d70bc768864c286c1474bf310df7f5f586b945a75b1a80fda9208eebe"
+            "sha256": "d9a4bf1e46ea2a9804f4e426f6ad59c140901f0a20c597109d471a51bb8b3bbe"
         },
         {
             "path": "models/adoption-source-library-dto.ts",
-            "sha256": "b67550b9707b4b3c1dfcca069a5adb459418c13d4e15c090f0d46e8c486b532d"
+            "sha256": "600008f1e5fab91ef729f618e35342588b2b38a7baa0b91d91b2332013736ab1"
         },
         {
             "path": "models/adoption-source-user-dto.ts",
-            "sha256": "9834f952888ee82d04b59563c519e1fa4e87f23bbf8c75ec67ad2bdd1063197a"
+            "sha256": "6de50a84341cb4431b4707ba5c60f7c15d94d7992bd734e5f038d1f8feb79448"
+        },
+        {
+            "path": "models/adoption-source.ts",
+            "sha256": "439b5119ea08eb252e1b93f1f6d92d84afe7bb75ea89bec018ec86bbf60fd8e5"
         },
         {
             "path": "models/adoption-user-action.ts",
-            "sha256": "d6758ae24a58f6d354696a7a64286f901689dbc4eb1f42486d626dee84877f7c"
+            "sha256": "19ad90056564dcb464ac4cde9b72132c8c22326536fc16939e479a042800ddd3"
         },
         {
             "path": "models/adoption-user-mapping-dto.ts",
-            "sha256": "de8db4e1be7caccc057fc0811c3b8fdfee05d1414b337e25975d5d832b879290"
+            "sha256": "9ee1c11ee6932cd9f683990509fb7834d3cc5bd01b98472a53cbe079ed6200ef"
         },
         {
             "path": "models/adoption-user-state-dto.ts",
@@ -786,7 +790,7 @@
         },
         {
             "path": "models/index.ts",
-            "sha256": "4da86275de3cf4b080ab09ec3fc3563a668391eb8ba3a48bad8b88fe4bf8b713"
+            "sha256": "b05a74821e2413f331df355b7334bf9c5843d256f0f637415a8fe4955bdcb5f3"
         },
         {
             "path": "models/iso-type.ts",
@@ -1533,8 +1537,8 @@
             "sha256": "340a5aac836d1220f50362c9ef1564b1d38d74594ecc1a0a67d9065d7c286420"
         },
         {
-            "path": "models/start-jellyfin-adoption-request.ts",
-            "sha256": "e545fcc5b1773164cf9c1afd3e723ff5c13b5dcd5e15ce080063a94b1dd14732"
+            "path": "models/start-adoption-request.ts",
+            "sha256": "a491dde0db52ea96637986237288af17320ed6bba3281e2626d51eda226904d9"
         },
         {
             "path": "models/startup-configuration-dto.ts",

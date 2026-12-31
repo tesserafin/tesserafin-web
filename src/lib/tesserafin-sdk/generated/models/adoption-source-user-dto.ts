@@ -14,19 +14,19 @@
 
 
 /**
- * A Jellyfin account as captured.
+ * A source account as captured.
  * @export
  * @interface AdoptionSourceUserDto
  */
 export interface AdoptionSourceUserDto {
     /**
-     * Gets or sets the Jellyfin user id.
+     * Gets or sets the source user id.
      * @type {string}
      * @memberof AdoptionSourceUserDto
      */
     'Id': string;
     /**
-     * Gets or sets the Jellyfin user name.
+     * Gets or sets the source user name.
      * @type {string}
      * @memberof AdoptionSourceUserDto
      */

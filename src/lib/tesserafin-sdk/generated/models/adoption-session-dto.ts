@@ -23,13 +23,16 @@ import type { AdoptionMappingDto } from './adoption-mapping-dto';
 import type { AdoptionSessionState } from './adoption-session-state';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { AdoptionSource } from './adoption-source';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { AdoptionSourceLibraryDto } from './adoption-source-library-dto';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AdoptionSourceUserDto } from './adoption-source-user-dto';
 
 /**
- * A Jellyfin import session. It never carries the Jellyfin API key.
+ * An import session. It never carries the key of the source server.
  * @export
  * @interface AdoptionSessionDto
  */
@@ -77,19 +80,25 @@ export interface AdoptionSessionDto {
      */
     'Progress'?: number;
     /**
+     * Gets or sets the kind of the source server.
+     * @type {AdoptionSource}
+     * @memberof AdoptionSessionDto
+     */
+    'Source'?: AdoptionSource;
+    /**
      * Gets or sets the captured libraries.
      * @type {Array<AdoptionSourceLibraryDto>}
      * @memberof AdoptionSessionDto
      */
     'SourceLibraries'?: Array<AdoptionSourceLibraryDto>;
     /**
-     * Gets or sets the Jellyfin server name, once captured.
+     * Gets or sets the source server name, once captured.
      * @type {string}
      * @memberof AdoptionSessionDto
      */
     'SourceServerName'?: string | null;
     /**
-     * Gets or sets the Jellyfin server address.
+     * Gets or sets the source server address.
      * @type {string}
      * @memberof AdoptionSessionDto
      */
@@ -101,7 +110,7 @@ export interface AdoptionSessionDto {
      */
     'SourceUsers'?: Array<AdoptionSourceUserDto>;
     /**
-     * Gets or sets the Jellyfin version, once known.
+     * Gets or sets the source version, once known.
      * @type {string}
      * @memberof AdoptionSessionDto
      */

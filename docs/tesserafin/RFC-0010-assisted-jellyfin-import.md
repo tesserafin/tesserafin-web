@@ -205,7 +205,7 @@ S5 deletes the CLI. There are no users of the CLI to keep, per the no-legacy rul
 ## 8. Explicitly later
 
 Importing Jellyfin permissions, parental ratings or library access (the admin grants access in the wizard instead). A forced password change at first sign-in ([#606](https://github.com/tesserafin/tesserafin/issues/606)). Playlists and collections, which Jellyfin
-12.0 made relational. Likes and ratings. Other sources: Plex, Emby, Kodi. Importing from a Jellyfin
+12.0 made relational. Likes and ratings. Other sources: Emby, Kodi (Plex came with §10). Importing from a Jellyfin
 database file instead of the API. A non-admin "import my own history" flow.
 
 ## 9. Maintainer decisions (2026-12-18)
@@ -231,3 +231,23 @@ Additional conditions, all in this document:
   API contract only (§§4–5).
 
 GO for S2, then S3–S5 in order. Disposition recorded in #144.
+
+## 10. Amendment: Plex (2026-12-31)
+
+Plex 1.40 and later is the second source. Only the capture depends on the source; the mapping, the plan, the
+apply, the journal and the rollback of §3.3 to §3.7 are the same code.
+
+- **Contract.** The routes are `/Adoption/Sessions`, and a session has a `Source` (`Jellyfin` or `Plex`).
+  `NotJellyfin` became `WrongServer`. This replaces `/Adoption/Jellyfin/Sessions` of §4; there is no
+  second set of routes.
+- **Capture.** `/identity` without the token, then `/` and `/diagnostics/databases` with it. The last one is
+  the copy of its database that Plex gives to its owner. The listings of Plex only answer for the owner of the
+  token, and its history does not hold what somebody marked as watched by hand. The copy holds both, for
+  every account, in one consistent picture. It is deleted at the end of the capture.
+- **Secrets.** The token follows the rules of the API key in §3.1. Nothing is asked of plex.tv.
+- **Web.** The page is **Import from Jellyfin or Plex** at `/dashboard/server-import`. The first step chooses the source.
+- **Evidence.** `ci/adoption/rehearse-plex-capture.sh` in the server repository, on Plex 1.40.0 and 1.43.6, and
+  the whole wizard with `SERVER_IMPORT_E2E_SOURCE=Plex scripts/server-import-e2e.sh`. Both use servers without a Plex account.
+  A server that belongs to one was not tried.
+
+The contract is in [`import-contract.md`](https://github.com/tesserafin/tesserafin/blob/master/docs/adoption/import-contract.md).

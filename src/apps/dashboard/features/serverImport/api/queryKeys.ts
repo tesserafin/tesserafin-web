@@ -1,4 +1,4 @@
-export const QUERY_KEY = 'JellyfinImport';
+export const QUERY_KEY = 'ServerImport';
 
 export const sessionsKey = () => [QUERY_KEY, 'sessions'] as const;
 export const sessionKey = (sessionId: string) =>

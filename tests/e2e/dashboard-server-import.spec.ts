@@ -1,8 +1,8 @@
 /**
- * RFC-0010 S3 + S4: the Jellyfin import wizard, Connect → Map → Review → Import → Roll back,
+ * RFC-0010 S3 + S4: the import wizard, Connect → Map → Review → Import → Roll back,
  * against a real Tesserafin
- * (server ci/serve-e2e.sh) and a real Jellyfin that indexes the same films under another folder.
- * Run through scripts/jellyfin-import-e2e.sh, which starts Jellyfin and sets the variables below;
+ * (server ci/serve-e2e.sh) and a real Jellyfin or Plex that indexes the same films under another folder.
+ * Run through scripts/server-import-e2e.sh, which starts that server and sets the variables below;
  * skipped anywhere else.
  */
 import { readFileSync } from 'node:fs';
@@ -14,19 +14,22 @@ import { signIn } from './support/b2';
 import { openDashboardRoute } from './support/calls';
 import { BASE_URL, signInToApi, USER } from './support/server';
 
-const JELLYFIN_URL = process.env.JELLYFIN_IMPORT_E2E_URL ?? '';
-const KEY_FILE = process.env.JELLYFIN_IMPORT_E2E_KEY_FILE ?? '';
-const SOURCE_FOLDER = process.env.JELLYFIN_IMPORT_E2E_SOURCE_FOLDER ?? '';
-const TARGET_FOLDER = process.env.JELLYFIN_IMPORT_E2E_TARGET_FOLDER ?? '';
-const MEMBER = process.env.JELLYFIN_IMPORT_E2E_MEMBER ?? '';
+const SOURCE = process.env.SERVER_IMPORT_E2E_SOURCE ?? 'Jellyfin';
+const KEY_LABEL = SOURCE === 'Plex' ? 'Plex token' : 'Jellyfin API key';
+const SOURCE_URL = process.env.SERVER_IMPORT_E2E_URL ?? '';
+const KEY_FILE = process.env.SERVER_IMPORT_E2E_KEY_FILE ?? '';
+const SOURCE_FOLDER = process.env.SERVER_IMPORT_E2E_SOURCE_FOLDER ?? '';
+const TARGET_FOLDER = process.env.SERVER_IMPORT_E2E_TARGET_FOLDER ?? '';
+const MEMBER = process.env.SERVER_IMPORT_E2E_MEMBER ?? '';
 const MEMBER_PASSWORD = 'e2e-member-password-7f3a';
-const LIBRARY = process.env.JELLYFIN_IMPORT_E2E_LIBRARY ?? '';
-const RESUME_TICKS = 10_000_000; // the script seeds the member at 1 s on Jellyfin
+const MEMBER_OWN_PASSWORD = 'e2e-member-own-password-91c2';
+const LIBRARY = process.env.SERVER_IMPORT_E2E_LIBRARY ?? '';
+const RESUME_TICKS = 10_000_000; // the script seeds the member at 1 s on that server
 const TICKS_PER_SECOND = 10_000_000;
 
-test.skip(!JELLYFIN_URL || !KEY_FILE, 'needs scripts/jellyfin-import-e2e.sh');
+test.skip(!SOURCE_URL || !KEY_FILE, 'needs scripts/server-import-e2e.sh');
 
-test('Import a real Jellyfin and roll it back, without the key or a password ever coming back', async ({
+test(`Import a real ${SOURCE} and roll it back, without the key or a password ever coming back`, async ({
     page,
     browser
 }) => {
@@ -40,32 +43,39 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     });
 
     await signIn(page);
-    await openDashboardRoute(page, 'jellyfin-import');
+    await openDashboardRoute(page, 'server-import');
     await expect(
-        page.getByRole('heading', { name: 'Import from Jellyfin' })
+        page.getByRole('heading', { name: 'Import from Jellyfin or Plex' })
     ).toBeVisible({ timeout: 15_000 });
 
+    await page.getByRole('button', { name: SOURCE, exact: true }).click();
+
+    await expect(
+        page.getByText(SOURCE === 'Plex' ? ':32400.' : ':8096.')
+    ).toBeVisible();
+
     // A public address over plain http is refused by the server, and the wizard says why.
-    await page.getByLabel('Jellyfin server address').fill('http://example.com');
-    await page.getByLabel('Jellyfin API key').fill(apiKey);
-    await page.getByRole('button', { name: 'Read Jellyfin' }).click();
+    await page
+        .getByLabel(`${SOURCE} server address`)
+        .fill('http://example.com');
+    await page.getByLabel(KEY_LABEL).fill(apiKey);
+    await page.getByRole('button', { name: `Read ${SOURCE}` }).click();
     await expect(
         page.locator('[data-refusal-code="source-url-https-required"]')
     ).toBeVisible();
 
     // Connect.
-    await page.getByLabel('Jellyfin server address').fill(JELLYFIN_URL);
-    await page.getByLabel('Jellyfin API key').fill(apiKey);
+    await page.getByLabel(`${SOURCE} server address`).fill(SOURCE_URL);
+    await page.getByLabel(KEY_LABEL).fill(apiKey);
     const started = page.waitForResponse(
         (r) =>
-            /\/Adoption\/Jellyfin\/Sessions$/i.test(
-                new URL(r.url()).pathname
-            ) && r.request().method() === 'POST'
+            /\/Adoption\/Sessions$/i.test(new URL(r.url()).pathname) &&
+            r.request().method() === 'POST'
     );
-    await page.getByRole('button', { name: 'Read Jellyfin' }).click();
+    await page.getByRole('button', { name: `Read ${SOURCE}` }).click();
     expect((await started).status()).toBe(202);
     await expect(page).toHaveURL(
-        /#\/dashboard\/jellyfin-import\/[0-9a-f-]{32,36}$/
+        /#\/dashboard\/server-import\/[0-9a-f-]{32,36}$/
     );
 
     // Map: the server's suggestion — same-name account mapped, the other one created, one folder pair.
@@ -83,7 +93,9 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     await expect(memberRow.getByLabel('New account name')).toHaveValue(MEMBER);
     const pair = page.locator('[data-path-row]');
     await expect(pair).toHaveCount(1);
-    await expect(pair.getByLabel('Jellyfin folder')).toHaveValue(SOURCE_FOLDER);
+    await expect(pair.getByLabel(`${SOURCE} folder`)).toHaveValue(
+        SOURCE_FOLDER
+    );
     await expect(pair.getByLabel('Tesserafin folder')).toHaveValue(
         TARGET_FOLDER
     );
@@ -151,6 +163,12 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
 
     // The member signs in with the password the administrator chose, and is no administrator.
     const member = await signInToApi(MEMBER, MEMBER_PASSWORD);
+    // The password of the administrator only serves to choose another one.
+    const changed = await member.api.post('/Users/Password', {
+        params: { userId: member.userId },
+        data: { CurrentPw: MEMBER_PASSWORD, NewPw: MEMBER_OWN_PASSWORD }
+    });
+    expect(changed.status()).toBe(204);
     const me = await member.api.get('/Users/Me');
     const policy = (await me.json()).Policy as {
         IsAdministrator: boolean;
@@ -189,7 +207,7 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
             true
         );
     });
-    await signIn(player, MEMBER, MEMBER_PASSWORD);
+    await signIn(player, MEMBER, MEMBER_OWN_PASSWORD);
     await player.evaluate((id) => {
         window.location.hash = `#/details?id=${id}`;
     }, itemId);
@@ -257,5 +275,5 @@ test('Import a real Jellyfin and roll it back, without the key or a password eve
     expect(bodies.length).toBeGreaterThan(3);
     expect(bodies.filter((b) => b.includes(apiKey))).toEqual([]);
     expect(bodies.filter((b) => b.includes(MEMBER_PASSWORD))).toEqual([]);
-    await expect(page.getByLabel('Jellyfin API key')).toHaveCount(0);
+    await expect(page.getByLabel(KEY_LABEL)).toHaveCount(0);
 });

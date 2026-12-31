@@ -14,7 +14,7 @@
 
 
 /**
- * Where a Jellyfin import session stands.
+ * Where an import session stands.
  * @export
  * @enum {string}
  */

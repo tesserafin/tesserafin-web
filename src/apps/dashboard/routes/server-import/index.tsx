@@ -8,18 +8,25 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import React, { useCallback, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { useDeleteImportSession } from 'apps/dashboard/features/jellyfinImport/api/useDeleteImportSession';
-import { useImportSessions } from 'apps/dashboard/features/jellyfinImport/api/useImportSessions';
-import { useStartImport } from 'apps/dashboard/features/jellyfinImport/api/useStartImport';
-import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/RefusalAlert';
+import { useDeleteImportSession } from 'apps/dashboard/features/serverImport/api/useDeleteImportSession';
+import { useImportSessions } from 'apps/dashboard/features/serverImport/api/useImportSessions';
+import { useStartImport } from 'apps/dashboard/features/serverImport/api/useStartImport';
+import RefusalAlert from 'apps/dashboard/features/serverImport/components/RefusalAlert';
+import {
+    DEFAULT_PORT,
+    sourceText
+} from 'apps/dashboard/features/serverImport/utils/sources';
 import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
 import globalize from 'lib/globalize';
+import { AdoptionSource } from 'lib/tesserafin-sdk';
 import { Icon } from 'ui/components/Icon/Icon';
 
 export const Component = () => {
@@ -27,6 +34,9 @@ export const Component = () => {
     const { data: sessions, isPending, isError } = useImportSessions();
     const startImport = useStartImport();
     const deleteSession = useDeleteImportSession();
+    const [source, setSource] = useState<AdoptionSource>(
+        AdoptionSource.Jellyfin
+    );
     const [serverUrl, setServerUrl] = useState('');
     const [apiKey, setApiKey] = useState('');
 
@@ -34,47 +44,67 @@ export const Component = () => {
         (e: FormEvent) => {
             e.preventDefault();
             startImport.mutate(
-                { ServerUrl: serverUrl.trim(), ApiKey: apiKey },
+                {
+                    Source: source,
+                    ServerUrl: serverUrl.trim(),
+                    ApiKey: apiKey
+                },
                 {
                     onSuccess: (session) => {
                         // The key is not kept anywhere in the page once the server has it.
                         setApiKey('');
                         if (session.Id)
-                            navigate(
-                                `/dashboard/jellyfin-import/${session.Id}`
-                            );
+                            navigate(`/dashboard/server-import/${session.Id}`);
                     }
                 }
             );
         },
-        [apiKey, navigate, serverUrl, startImport]
+        [apiKey, navigate, serverUrl, source, startImport]
     );
 
     if (isPending) return <Loading />;
 
     return (
         <Page
-            id='jellyfinImportPage'
-            title={globalize.translate('HeaderJellyfinImport')}
+            id='serverImportPage'
+            title={globalize.translate('HeaderServerImport')}
             className='type-interior'
         >
             <Box className='content-primary'>
                 <Stack spacing={3}>
                     <Typography variant='h1'>
-                        {globalize.translate('HeaderJellyfinImport')}
+                        {globalize.translate('HeaderServerImport')}
                     </Typography>
                     <Typography>
-                        {globalize.translate('JellyfinImportIntro')}
+                        {globalize.translate('ServerImportIntro')}
                     </Typography>
                     <Box component='form' onSubmit={onSubmit}>
                         <Stack spacing={2}>
+                            <ToggleButtonGroup
+                                exclusive
+                                value={source}
+                                onChange={(_, value: AdoptionSource | null) =>
+                                    value && setSource(value)
+                                }
+                                aria-label={globalize.translate(
+                                    'LabelServerImportSource'
+                                )}
+                            >
+                                {Object.values(AdoptionSource).map((name) => (
+                                    <ToggleButton key={name} value={name}>
+                                        {name}
+                                    </ToggleButton>
+                                ))}
+                            </ToggleButtonGroup>
                             <TextField
-                                id='jellyfinImportServerUrl'
-                                label={globalize.translate(
-                                    'LabelJellyfinImportServerUrl'
+                                id='serverImportServerUrl'
+                                label={sourceText(
+                                    source,
+                                    'LabelServerImportServerUrl'
                                 )}
                                 helperText={globalize.translate(
-                                    'JellyfinImportServerUrlHelp'
+                                    'ServerImportServerUrlHelp',
+                                    DEFAULT_PORT[source]
                                 )}
                                 value={serverUrl}
                                 onChange={(e) => setServerUrl(e.target.value)}
@@ -83,12 +113,14 @@ export const Component = () => {
                                 autoComplete='off'
                             />
                             <TextField
-                                id='jellyfinImportApiKey'
-                                label={globalize.translate(
-                                    'LabelJellyfinImportApiKey'
+                                id='serverImportApiKey'
+                                label={sourceText(
+                                    source,
+                                    'LabelServerImportKey'
                                 )}
-                                helperText={globalize.translate(
-                                    'JellyfinImportApiKeyHelp'
+                                helperText={sourceText(
+                                    source,
+                                    'ServerImportKeyHelp'
                                 )}
                                 value={apiKey}
                                 onChange={(e) => setApiKey(e.target.value)}
@@ -96,14 +128,18 @@ export const Component = () => {
                                 type='password'
                                 autoComplete='off'
                             />
-                            <RefusalAlert error={startImport.error} />
+                            <RefusalAlert
+                                error={startImport.error}
+                                source={source}
+                            />
                             <Box>
                                 <Button
                                     type='submit'
                                     disabled={startImport.isPending}
                                 >
-                                    {globalize.translate(
-                                        'ButtonJellyfinImportConnect'
+                                    {sourceText(
+                                        source,
+                                        'ButtonServerImportConnect'
                                     )}
                                 </Button>
                             </Box>
@@ -119,7 +155,7 @@ export const Component = () => {
                         <Box>
                             <Typography variant='h2'>
                                 {globalize.translate(
-                                    'HeaderJellyfinImportSessions'
+                                    'HeaderServerImportSessions'
                                 )}
                             </Typography>
                             <List>
@@ -157,7 +193,7 @@ export const Component = () => {
                                         <ListItemButton
                                             onClick={() =>
                                                 navigate(
-                                                    `/dashboard/jellyfin-import/${session.Id}`
+                                                    `/dashboard/server-import/${session.Id}`
                                                 )
                                             }
                                         >
@@ -167,10 +203,12 @@ export const Component = () => {
                                                     session.SourceUrl
                                                 }
                                                 secondary={[
-                                                    session.SourceVersion,
+                                                    session.SourceVersion &&
+                                                        `${session.Source} ${session.SourceVersion}`,
                                                     session.State &&
-                                                        globalize.translate(
-                                                            `JellyfinImportState${session.State}`
+                                                        sourceText(
+                                                            session.Source,
+                                                            `ServerImportState${session.State}`
                                                         ),
                                                     session.CreatedAt &&
                                                         new Date(
@@ -192,4 +230,4 @@ export const Component = () => {
     );
 };
 
-Component.displayName = 'JellyfinImportPage';
+Component.displayName = 'ServerImportPage';

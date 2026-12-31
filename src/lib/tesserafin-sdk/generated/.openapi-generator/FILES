@@ -88,6 +88,7 @@ models/adoption-session-dto.ts
 models/adoption-session-state.ts
 models/adoption-source-library-dto.ts
 models/adoption-source-user-dto.ts
+models/adoption-source.ts
 models/adoption-user-action.ts
 models/adoption-user-mapping-dto.ts
 models/adoption-user-state-dto.ts
@@ -382,7 +383,7 @@ models/similarity-algorithm.ts
 models/song-info.ts
 models/sort-order.ts
 models/special-view-option-dto.ts
-models/start-jellyfin-adoption-request.ts
+models/start-adoption-request.ts
 models/startup-configuration-dto.ts
 models/startup-remote-access-dto.ts
 models/startup-user-dto.ts

@@ -14,19 +14,19 @@
 
 
 /**
- * A Jellyfin library as captured.
+ * A source library as captured.
  * @export
  * @interface AdoptionSourceLibraryDto
  */
 export interface AdoptionSourceLibraryDto {
     /**
-     * Gets or sets the collection type, when Jellyfin reports one.
+     * Gets or sets the collection type, when the source server reports one.
      * @type {string}
      * @memberof AdoptionSourceLibraryDto
      */
     'CollectionType'?: string | null;
     /**
-     * Gets or sets the folders of the library, as Jellyfin sees them.
+     * Gets or sets the folders of the library, as the source server sees them.
      * @type {Array<string>}
      * @memberof AdoptionSourceLibraryDto
      */

@@ -11,8 +11,7 @@ export const useImportSessions = () => {
     return useQuery({
         queryKey: sessionsKey(),
         queryFn: async ({ signal }) =>
-            (await getAdoptionApi(api!).getJellyfinImportSessions({ signal }))
-                .data,
+            (await getAdoptionApi(api!).getImportSessions({ signal })).data,
         enabled: !!api
     });
 };

@@ -14,7 +14,7 @@
 
 
 /**
- * Why a Jellyfin capture failed. Each value is a fixed reason; no failure carries source data.
+ * Why a capture failed. Each value is a fixed reason; no failure carries source data.
  * @export
  * @enum {string}
  */
@@ -22,7 +22,7 @@
 export const AdoptionFailureReason = {
     Unreachable: 'Unreachable',
     Unauthorized: 'Unauthorized',
-    NotJellyfin: 'NotJellyfin',
+    WrongServer: 'WrongServer',
     UnsupportedVersion: 'UnsupportedVersion',
     SourceChanged: 'SourceChanged',
     LimitExceeded: 'LimitExceeded',

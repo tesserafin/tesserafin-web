@@ -1,7 +1,4 @@
-import {
-    getAdoptionApi,
-    type StartJellyfinAdoptionRequest
-} from 'lib/tesserafin-sdk';
+import { getAdoptionApi, type StartAdoptionRequest } from 'lib/tesserafin-sdk';
 import { useMutation } from '@tanstack/react-query';
 
 import { useApi } from 'hooks/useApi';
@@ -13,10 +10,10 @@ export const useStartImport = () => {
     const { api } = useApi();
 
     return useMutation({
-        mutationFn: async (request: StartJellyfinAdoptionRequest) =>
+        mutationFn: async (request: StartAdoptionRequest) =>
             (
-                await getAdoptionApi(api!).startJellyfinImport({
-                    startJellyfinAdoptionRequest: request
+                await getAdoptionApi(api!).startImport({
+                    startAdoptionRequest: request
                 })
             ).data,
         onSuccess: () => {

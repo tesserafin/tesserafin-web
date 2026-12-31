@@ -14,13 +14,13 @@
 
 
 /**
- * One folder prefix: Jellyfin\'s path on the left, the Tesserafin path to the same files on the right.
+ * One folder prefix: the path on the source server on the left, the Tesserafin path to the same files on the right.
  * @export
  * @interface AdoptionPathMappingDto
  */
 export interface AdoptionPathMappingDto {
     /**
-     * Gets or sets the Jellyfin folder prefix.
+     * Gets or sets the folder prefix on the source server.
      * @type {string}
      * @memberof AdoptionPathMappingDto
      */

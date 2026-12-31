@@ -28,7 +28,7 @@ const shares = Object.fromEntries(
 
 /** The texts whose key is put together in the code, by the start of that key. */
 const BUILT =
-    /^(Health|JellyfinImport|LogLevel\.|MediaSegment(Action|Origin|Type)\.|PlaybackError|StorageType\.)/;
+    /^(Health|ServerImport|LogLevel\.|MediaSegment(Action|Origin|Type)\.|PlaybackError|StorageType\.)/;
 
 const SOURCE = resolve(__dirname, '../..');
 const code = readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })

@@ -21,7 +21,7 @@ export const useImportSession = (sessionId: string | undefined) => {
         queryKey: sessionKey(sessionId ?? ''),
         queryFn: async ({ signal }) =>
             (
-                await getAdoptionApi(api!).getJellyfinImportSession(
+                await getAdoptionApi(api!).getImportSession(
                     { sessionId: sessionId! },
                     { signal }
                 )

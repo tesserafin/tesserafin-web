@@ -17,7 +17,7 @@
 import type { AdoptionUserAction } from './adoption-user-action';
 
 /**
- * The plan of one Jellyfin account.
+ * The plan of one source account.
  * @export
  * @interface AdoptionPlanAccountDto
  */
@@ -53,13 +53,13 @@ export interface AdoptionPlanAccountDto {
      */
     'NewAccountName'?: string | null;
     /**
-     * Gets or sets the Jellyfin user name.
+     * Gets or sets the source user name.
      * @type {string}
      * @memberof AdoptionPlanAccountDto
      */
     'SourceName': string;
     /**
-     * Gets or sets the Jellyfin user id.
+     * Gets or sets the source user id.
      * @type {string}
      * @memberof AdoptionPlanAccountDto
      */

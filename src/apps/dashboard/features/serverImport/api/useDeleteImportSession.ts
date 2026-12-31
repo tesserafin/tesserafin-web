@@ -11,7 +11,7 @@ export const useDeleteImportSession = () => {
 
     return useMutation({
         mutationFn: (sessionId: string) =>
-            getAdoptionApi(api!).deleteJellyfinImportSession({ sessionId }),
+            getAdoptionApi(api!).deleteImportSession({ sessionId }),
         onSuccess: () => {
             void queryClient.invalidateQueries({ queryKey: [QUERY_KEY] });
         }

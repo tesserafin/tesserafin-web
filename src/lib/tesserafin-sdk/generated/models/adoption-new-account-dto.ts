@@ -32,7 +32,7 @@ export interface AdoptionNewAccountDto {
      */
     'Password': string;
     /**
-     * Gets or sets the Jellyfin account the new account replaces.
+     * Gets or sets the source account the new account replaces.
      * @type {string}
      * @memberof AdoptionNewAccountDto
      */

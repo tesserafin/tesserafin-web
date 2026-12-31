@@ -63,8 +63,8 @@ const SECTIONS: { id: string; name: string; entries: Entry[] }[] = [
             ['/webhooks', 'HeaderWebhooks', <Icon name='webhook' key='' />],
             ['/backups', 'HeaderBackups', <Icon name='backup' key='' />],
             [
-                '/jellyfin-import',
-                'HeaderJellyfinImport',
+                '/server-import',
+                'HeaderServerImport',
                 <Icon name='move_down' key='' />
             ],
             ['/logs', 'TabLogs', <Icon name='article' key='' />],

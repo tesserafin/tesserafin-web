@@ -11,8 +11,7 @@ export const useRollbackImport = (sessionId: string) => {
 
     return useMutation({
         mutationFn: async () =>
-            (await getAdoptionApi(api!).rollbackJellyfinImport({ sessionId }))
-                .data,
+            (await getAdoptionApi(api!).rollbackImport({ sessionId })).data,
         onSuccess: (session) => {
             queryClient.setQueryData(sessionKey(sessionId), session);
             void queryClient.invalidateQueries({ queryKey: [QUERY_KEY] });

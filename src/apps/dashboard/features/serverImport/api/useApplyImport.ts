@@ -13,7 +13,7 @@ export const useApplyImport = (sessionId: string) => {
     return useMutation({
         mutationFn: async (request: AdoptionApplyDto) =>
             (
-                await getAdoptionApi(api!).applyJellyfinImport({
+                await getAdoptionApi(api!).applyImport({
                     sessionId,
                     adoptionApplyDto: request
                 })

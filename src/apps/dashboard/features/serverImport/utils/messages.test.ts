@@ -1,6 +1,6 @@
 import { AxiosError, AxiosHeaders } from 'axios';
 import { AdoptionSessionState, AdoptionUserAction } from 'lib/tesserafin-sdk';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import strings from '../../../../../strings/en-us.json';
 import { startingMapping } from './mapping';
@@ -19,6 +19,10 @@ import {
     refusalKey,
     statusKey
 } from './messages';
+import { PLEX_TEXTS } from './sources';
+
+// Its start needs a page.
+vi.mock('lib/globalize', () => ({ default: { translate: vi.fn() } }));
 
 const english = strings as Record<string, string>;
 
@@ -31,26 +35,40 @@ const problem = (detail: unknown) =>
         data: { status: 400, detail }
     });
 
-describe('Jellyfin import messages', () => {
+describe('Import messages', () => {
     it('has an English string for every server status, category, failure, state and action', () => {
         const keys = [
             ...ALL_STATUSES.map(statusKey),
             ...ALL_CATEGORIES.map(categoryKey),
             ...ALL_FAILURES.map(failureKey),
             ...Object.values(AdoptionSessionState).map(
-                (s) => `JellyfinImportState${s}`
+                (s) => `ServerImportState${s}`
             ),
             ...Object.values(AdoptionUserAction).map(
-                (a) => `JellyfinImportAction${a}`
+                (a) => `ServerImportAction${a}`
             ),
             ...ALL_APPLY_OUTCOMES.map(applyOutcomeKey),
             ...ALL_ROLLBACK_OUTCOMES.map(rollbackOutcomeKey),
             ...ALL_ROLLBACK_OUTCOMES.map(
-                (o) => `JellyfinImportAccountRollback${o}`
+                (o) => `ServerImportAccountRollback${o}`
             ),
-            ...REPORT_COLUMNS.map((c) => `JellyfinImportReport${c}`)
+            ...REPORT_COLUMNS.map((c) => `ServerImportReport${c}`),
+            ...Object.values(PLEX_TEXTS)
         ];
         expect(keys.filter((k) => !english[k])).toEqual([]);
+    });
+
+    it('names Jellyfin in no text that a Plex import shows', () => {
+        const shown = Object.keys(english).filter(
+            (key) =>
+                key.includes('ServerImport') &&
+                !['HeaderServerImport', 'ServerImportIntro'].includes(key) &&
+                !PLEX_TEXTS[key]
+        );
+        expect(shown.length).toBeGreaterThan(80);
+        expect(shown.filter((key) => /Jellyfin/.test(english[key]))).toEqual(
+            []
+        );
     });
 
     it('translates every refusal code the server documents', () => {
@@ -83,7 +101,7 @@ describe('Jellyfin import messages', () => {
         ];
         for (const code of codes) {
             const key = refusalKey(code);
-            expect(key, code).not.toBe('JellyfinImportRefusalUnknown');
+            expect(key, code).not.toBe('ServerImportRefusalUnknown');
             expect(english[key], key).toBeTruthy();
         }
         expect(english[refusalKey('something-new')]).toBeTruthy();

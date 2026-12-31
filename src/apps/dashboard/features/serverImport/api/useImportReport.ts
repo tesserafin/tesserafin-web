@@ -15,7 +15,7 @@ export const useImportReport = (
         queryKey: reportKey(sessionId ?? ''),
         queryFn: async ({ signal }) =>
             (
-                await getAdoptionApi(api!).getJellyfinImportReport(
+                await getAdoptionApi(api!).getImportReport(
                     { sessionId: sessionId! },
                     { signal }
                 )

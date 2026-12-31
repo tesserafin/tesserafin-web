@@ -129,14 +129,14 @@ const KNOWN_WEBSOCKET_PRODUCERS = 1;
 
 /**
  * Where the shipped bundle may name a key, each in as many chunks as it says. No url carries the
- * session token. These are other credentials in another place, a JSON body: the key of the server the
- * Jellyfin import reads, and those of the metadata providers, which the dashboard and the first run
+ * session token. These are other credentials in another place, a JSON body: the key of the server that
+ * the import reads, and those of the metadata providers, which the dashboard and the first run
  * store and the first run tries.
  */
 const KNOWN_KEY_SITES = [
     {
-        name: 'Jellyfin import request body',
-        pattern: /\{ServerUrl:[^{}]{1,30},ApiKey\s*:/,
+        name: 'import request body',
+        pattern: /\{Source:\w+,ServerUrl:[^{}]{1,30},ApiKey\s*:/,
         chunks: 1
     },
     {

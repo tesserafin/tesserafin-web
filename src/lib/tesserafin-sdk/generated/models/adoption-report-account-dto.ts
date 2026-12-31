@@ -20,7 +20,7 @@ import type { AdoptionRollbackOutcome } from './adoption-rollback-outcome';
 import type { AdoptionUserAction } from './adoption-user-action';
 
 /**
- * One Jellyfin account in the final report.
+ * One source account in the final report.
  * @export
  * @interface AdoptionReportAccountDto
  */
@@ -74,13 +74,13 @@ export interface AdoptionReportAccountDto {
      */
     'RolledBack'?: number;
     /**
-     * Gets or sets the Jellyfin account name.
+     * Gets or sets the source account name.
      * @type {string}
      * @memberof AdoptionReportAccountDto
      */
     'SourceName': string;
     /**
-     * Gets or sets the Jellyfin account id.
+     * Gets or sets the source account id.
      * @type {string}
      * @memberof AdoptionReportAccountDto
      */

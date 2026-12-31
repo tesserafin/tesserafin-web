@@ -26,7 +26,7 @@ import type { AdoptionSessionState } from './adoption-session-state';
  */
 export interface AdoptionReportDto {
     /**
-     * Gets or sets one entry per Jellyfin account.
+     * Gets or sets one entry per source account.
      * @type {Array<AdoptionReportAccountDto>}
      * @memberof AdoptionReportDto
      */

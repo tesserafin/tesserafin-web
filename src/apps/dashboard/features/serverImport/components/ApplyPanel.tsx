@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography';
 import {
     type AdoptionPlanAccountDto,
     type AdoptionPlanDto,
+    type AdoptionSource,
     AdoptionUserAction
 } from 'lib/tesserafin-sdk';
 import React, { type FC, useMemo, useState } from 'react';
@@ -29,8 +30,9 @@ interface NewAccountInput {
 
 interface ApplyPanelProps {
     sessionId: string;
+    source: AdoptionSource | undefined;
     plan: AdoptionPlanDto;
-    /** Jellyfin accounts whose Tesserafin account an interrupted apply already created. */
+    /** The accounts of the other server whose Tesserafin account an interrupted apply already created. */
     alreadyCreated: ReadonlySet<string>;
     onStarted: () => void;
 }
@@ -41,6 +43,7 @@ interface ApplyPanelProps {
  */
 const ApplyPanel: FC<ApplyPanelProps> = ({
     sessionId,
+    source,
     plan,
     alreadyCreated,
     onStarted
@@ -92,10 +95,10 @@ const ApplyPanel: FC<ApplyPanelProps> = ({
     return (
         <Box data-apply-panel>
             <Typography variant='h2'>
-                {globalize.translate('HeaderJellyfinImportApply')}
+                {globalize.translate('HeaderServerImportApply')}
             </Typography>
             <Typography color='text.secondary' sx={{ mb: 2 }}>
-                {globalize.translate('JellyfinImportApplyHelp')}
+                {globalize.translate('ServerImportApplyHelp')}
             </Typography>
             <Stack spacing={3}>
                 {toCreate.map((account) => {
@@ -107,7 +110,7 @@ const ApplyPanel: FC<ApplyPanelProps> = ({
                         >
                             <Typography variant='h3'>
                                 {globalize.translate(
-                                    'JellyfinImportNewAccount',
+                                    'ServerImportNewAccount',
                                     account.NewAccountName ?? ''
                                 )}
                             </Typography>
@@ -116,10 +119,10 @@ const ApplyPanel: FC<ApplyPanelProps> = ({
                                     type='password'
                                     autoComplete='new-password'
                                     label={globalize.translate(
-                                        'LabelJellyfinImportPassword'
+                                        'LabelServerImportPassword'
                                     )}
                                     helperText={globalize.translate(
-                                        'JellyfinImportPasswordHelp'
+                                        'ServerImportPasswordHelp'
                                     )}
                                     value={value.password}
                                     onChange={(e) =>
@@ -132,7 +135,7 @@ const ApplyPanel: FC<ApplyPanelProps> = ({
                                     type='password'
                                     autoComplete='new-password'
                                     label={globalize.translate(
-                                        'LabelJellyfinImportPasswordConfirm'
+                                        'LabelServerImportPasswordConfirm'
                                     )}
                                     value={value.confirm}
                                     error={
@@ -148,7 +151,7 @@ const ApplyPanel: FC<ApplyPanelProps> = ({
                             </Stack>
                             <Typography variant='body2' color='text.secondary'>
                                 {globalize.translate(
-                                    'JellyfinImportLibrariesHelp'
+                                    'ServerImportLibrariesHelp'
                                 )}
                             </Typography>
                             <FormGroup row>
@@ -195,26 +198,26 @@ const ApplyPanel: FC<ApplyPanelProps> = ({
                 })}
                 {mismatch && (
                     <Alert severity='warning'>
-                        {globalize.translate('JellyfinImportPasswordMismatch')}
+                        {globalize.translate('ServerImportPasswordMismatch')}
                     </Alert>
                 )}
-                <RefusalAlert error={apply.error} />
+                <RefusalAlert error={apply.error} source={source} />
                 <Box>
                     <Button
                         color='warning'
                         disabled={apply.isPending || mismatch || missing}
                         onClick={() => setConfirming(true)}
                     >
-                        {globalize.translate('ButtonJellyfinImportApply')}
+                        {globalize.translate('ButtonServerImportApply')}
                     </Button>
                 </Box>
             </Stack>
             <ConfirmDialog
                 open={confirming}
-                title={globalize.translate('HeaderJellyfinImportApply')}
-                text={globalize.translate('JellyfinImportApplyConfirm')}
+                title={globalize.translate('HeaderServerImportApply')}
+                text={globalize.translate('ServerImportApplyConfirm')}
                 confirmButtonText={globalize.translate(
-                    'ButtonJellyfinImportApply'
+                    'ButtonServerImportApply'
                 )}
                 confirmButtonColor='warning'
                 onConfirm={onConfirm}

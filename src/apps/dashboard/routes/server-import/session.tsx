@@ -20,21 +20,22 @@ import {
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { useBuildPlan } from 'apps/dashboard/features/jellyfinImport/api/useBuildPlan';
-import { useImportSession } from 'apps/dashboard/features/jellyfinImport/api/useImportSession';
-import RefusalAlert from 'apps/dashboard/features/jellyfinImport/components/RefusalAlert';
+import { useBuildPlan } from 'apps/dashboard/features/serverImport/api/useBuildPlan';
+import { useImportSession } from 'apps/dashboard/features/serverImport/api/useImportSession';
+import RefusalAlert from 'apps/dashboard/features/serverImport/components/RefusalAlert';
 import {
     replaceUser,
     startingMapping
-} from 'apps/dashboard/features/jellyfinImport/utils/mapping';
-import { failureKey } from 'apps/dashboard/features/jellyfinImport/utils/messages';
+} from 'apps/dashboard/features/serverImport/utils/mapping';
+import { failureKey } from 'apps/dashboard/features/serverImport/utils/messages';
+import { sourceText } from 'apps/dashboard/features/serverImport/utils/sources';
 import Page from 'components/Page';
 import Loading from 'components/loading/LoadingComponent';
 import { useUsers } from 'hooks/useUsers';
 import globalize from 'lib/globalize';
 import { Icon } from 'ui/components/Icon/Icon';
 
-const BACK = '/dashboard/jellyfin-import';
+const BACK = '/dashboard/server-import';
 
 export const Component = () => {
     const { sessionId } = useParams();
@@ -77,8 +78,8 @@ export const Component = () => {
 
     return (
         <Page
-            id='jellyfinImportSessionPage'
-            title={globalize.translate('HeaderJellyfinImport')}
+            id='serverImportSessionPage'
+            title={globalize.translate('HeaderServerImport')}
             className='type-interior'
         >
             <Box className='content-primary'>
@@ -86,7 +87,7 @@ export const Component = () => {
                     <Typography variant='h1'>
                         {session?.SourceServerName ||
                             session?.SourceUrl ||
-                            globalize.translate('HeaderJellyfinImport')}
+                            globalize.translate('HeaderServerImport')}
                     </Typography>
                     {isError && (
                         <Alert severity='error'>
@@ -95,8 +96,9 @@ export const Component = () => {
                     )}
                     {session?.SourceVersion && (
                         <Typography color='text.secondary'>
-                            {globalize.translate(
-                                'JellyfinImportSourceSummary',
+                            {sourceText(
+                                session.Source,
+                                'ServerImportSourceSummary',
                                 session.SourceVersion,
                                 session.SourceUsers?.length ?? 0,
                                 session.ItemCount ?? 0
@@ -113,7 +115,10 @@ export const Component = () => {
                         >
                             <Busy size='1.5rem' />
                             <Typography>
-                                {globalize.translate('JellyfinImportCapturing')}
+                                {sourceText(
+                                    session.Source,
+                                    'ServerImportCapturing'
+                                )}
                             </Typography>
                         </Stack>
                     )}
@@ -123,7 +128,10 @@ export const Component = () => {
                             severity='error'
                             data-failure={session.Failure ?? ''}
                         >
-                            {globalize.translate(failureKey(session.Failure))}
+                            {sourceText(
+                                session.Source,
+                                failureKey(session.Failure)
+                            )}
                         </Alert>
                     )}
 
@@ -132,35 +140,37 @@ export const Component = () => {
                             <Box>
                                 <Typography variant='h2'>
                                     {globalize.translate(
-                                        'HeaderJellyfinImportAccounts'
+                                        'HeaderServerImportAccounts'
                                     )}
                                 </Typography>
                                 <Typography color='text.secondary'>
-                                    {globalize.translate(
-                                        'JellyfinImportAccountsHelp'
+                                    {sourceText(
+                                        session.Source,
+                                        'ServerImportAccountsHelp'
                                     )}
                                 </Typography>
                                 <Table
                                     size='small'
                                     aria-label={globalize.translate(
-                                        'HeaderJellyfinImportAccounts'
+                                        'HeaderServerImportAccounts'
                                     )}
                                 >
                                     <TableHead>
                                         <TableRow>
                                             <TableCell>
-                                                {globalize.translate(
-                                                    'LabelJellyfinImportSourceAccount'
+                                                {sourceText(
+                                                    session.Source,
+                                                    'LabelServerImportSourceAccount'
                                                 )}
                                             </TableCell>
                                             <TableCell>
                                                 {globalize.translate(
-                                                    'LabelJellyfinImportAction'
+                                                    'LabelServerImportAction'
                                                 )}
                                             </TableCell>
                                             <TableCell>
                                                 {globalize.translate(
-                                                    'LabelJellyfinImportTargetAccount'
+                                                    'LabelServerImportTargetAccount'
                                                 )}
                                             </TableCell>
                                         </TableRow>
@@ -191,7 +201,7 @@ export const Component = () => {
                                                                 color='text.secondary'
                                                             >
                                                                 {globalize.translate(
-                                                                    'JellyfinImportStateCount',
+                                                                    'ServerImportStateCount',
                                                                     source.StateCount ??
                                                                         0
                                                                 )}
@@ -202,7 +212,7 @@ export const Component = () => {
                                                                 select
                                                                 size='small'
                                                                 label={globalize.translate(
-                                                                    'LabelJellyfinImportAction'
+                                                                    'LabelServerImportAction'
                                                                 )}
                                                                 value={
                                                                     entry.Action ??
@@ -255,7 +265,7 @@ export const Component = () => {
                                                                             }
                                                                         >
                                                                             {globalize.translate(
-                                                                                `JellyfinImportAction${action}`
+                                                                                `ServerImportAction${action}`
                                                                             )}
                                                                         </MenuItem>
                                                                     )
@@ -270,7 +280,7 @@ export const Component = () => {
                                                                     size='small'
                                                                     fullWidth
                                                                     label={globalize.translate(
-                                                                        'LabelJellyfinImportTargetAccount'
+                                                                        'LabelServerImportTargetAccount'
                                                                     )}
                                                                     value={
                                                                         entry.TargetUserId ??
@@ -326,7 +336,7 @@ export const Component = () => {
                                                                     size='small'
                                                                     fullWidth
                                                                     label={globalize.translate(
-                                                                        'LabelJellyfinImportNewAccountName'
+                                                                        'LabelServerImportNewAccountName'
                                                                     )}
                                                                     value={
                                                                         entry.NewAccountName ??
@@ -366,12 +376,13 @@ export const Component = () => {
                             <Box>
                                 <Typography variant='h2'>
                                     {globalize.translate(
-                                        'HeaderJellyfinImportFolders'
+                                        'HeaderServerImportFolders'
                                     )}
                                 </Typography>
                                 <Typography color='text.secondary'>
-                                    {globalize.translate(
-                                        'JellyfinImportFoldersHelp'
+                                    {sourceText(
+                                        session.Source,
+                                        'ServerImportFoldersHelp'
                                     )}
                                 </Typography>
                                 {!!session.SourceLibraries?.length && (
@@ -399,8 +410,9 @@ export const Component = () => {
                                                 <TextField
                                                     size='small'
                                                     fullWidth
-                                                    label={globalize.translate(
-                                                        'LabelJellyfinImportSourceFolder'
+                                                    label={sourceText(
+                                                        session.Source,
+                                                        'LabelServerImportSourceFolder'
                                                     )}
                                                     value={path.Source}
                                                     onChange={(e) =>
@@ -415,7 +427,7 @@ export const Component = () => {
                                                     size='small'
                                                     fullWidth
                                                     label={globalize.translate(
-                                                        'LabelJellyfinImportTargetFolder'
+                                                        'LabelServerImportTargetFolder'
                                                     )}
                                                     value={path.Target}
                                                     onChange={(e) =>
@@ -477,21 +489,24 @@ export const Component = () => {
                                             }
                                         >
                                             {globalize.translate(
-                                                'ButtonJellyfinImportAddFolder'
+                                                'ButtonServerImportAddFolder'
                                             )}
                                         </Button>
                                     </Box>
                                 </Stack>
                             </Box>
 
-                            <RefusalAlert error={buildPlan.error} />
+                            <RefusalAlert
+                                error={buildPlan.error}
+                                source={session.Source}
+                            />
                             <Stack direction='row' spacing={2}>
                                 <Button
                                     onClick={onBuild}
                                     disabled={buildPlan.isPending}
                                 >
                                     {globalize.translate(
-                                        'ButtonJellyfinImportBuildPlan'
+                                        'ButtonServerImportBuildPlan'
                                     )}
                                 </Button>
                                 {session.State ===
@@ -505,7 +520,7 @@ export const Component = () => {
                                         }
                                     >
                                         {globalize.translate(
-                                            'ButtonJellyfinImportReview'
+                                            'ButtonServerImportReview'
                                         )}
                                     </Button>
                                 )}
@@ -524,4 +539,4 @@ export const Component = () => {
     );
 };
 
-Component.displayName = 'JellyfinImportSessionPage';
+Component.displayName = 'ServerImportSessionPage';

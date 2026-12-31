@@ -14,7 +14,7 @@
 
 
 /**
- * What happens to one Jellyfin account.
+ * What happens to one source account.
  * @export
  * @enum {string}
  */
